@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError, OptionalReadFailure } from './core/device-error';
@@ -663,7 +664,10 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
       return this.publish(await this.snapshot());
     });
   }
-  private switchProfile(profile: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  private switchProfile(
+    profile: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'settingGroup', item: 'darmoshark-profile' }, consent, () => {
       if (this.readIssues.length)
         throw this.fail(
@@ -721,7 +725,7 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
     mode: number,
     consent: { confirm: true },
     color?: { r: number; g: number; b: number }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (this.readIssues.length)
         throw this.fail(
@@ -786,7 +790,10 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
       };
     });
   }
-  private change(change: DarmosharkChange, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  private change(
+    change: DarmosharkChange,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     // Record edits share this gate, before consent; profile and lighting paths check it separately.
     if (this.readIssues.length)
       return Promise.reject(
@@ -851,51 +858,58 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
       };
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'dpi', value }, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'dpi', stage, value }, consent);
   }
-  setDpiTable(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiTable(
+    stages: { x: number; y: number }[],
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'table', stages }, consent);
   }
-  setActiveDpiStage(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'stage', value }, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'polling', value }, consent);
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'lod', value }, consent);
   }
-  setAngleTuning(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleTuning(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'angle', value }, consent);
   }
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'motion', value }, consent);
   }
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'line', value }, consent);
   }
-  setDebounce(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDebounce(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'debounce', value }, consent);
   }
-  setSleepTimeout(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setSleepTimeout(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'sleep', value }, consent);
   }
   setDpiColor(
     stage: number,
     color: { r: number; g: number; b: number },
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'color', stage, color }, consent);
   }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (id === 'darmoshark-light-mode') {
       if (
         !values ||
@@ -951,21 +965,25 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
     }
     return this.change({ kind: 'group', id, values }, consent);
   }
-  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setButtonAction(
+    button: number,
+    actionId: string,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'button', button, actionId }, consent);
   }
   setKeyboardBinding(
     button: number,
     binding: DeviceKeyboardBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'keyboard', button, binding }, consent);
   }
   setMacroBinding(
     button: number,
     binding: DeviceMacroBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ kind: 'macro-binding', button, binding }, consent);
   }
 }

@@ -411,8 +411,8 @@ test('ULX and SLX writes wait for transport and fresh GET before publishing', as
     const s = sessionFor(d);
     await s.connect();
     d.sends = [];
-    const dpi = await s.setDpi(1200, { confirm: true });
-    const rate = await s.setPollingRate(1000, { confirm: true });
+    const dpi = (await s.setDpi(1200, { confirm: true })).state;
+    const rate = (await s.setPollingRate(1000, { confirm: true })).state;
     assert.equal(dpi.dpi.current, 1200);
     assert.equal(rate.pollingRate.current, 1000);
     const count = snapshotCommands(family).length;
@@ -469,8 +469,8 @@ test('an observed 8 kHz setting remains selectable after changing rate', async (
   d.rate = 8000;
   const s = sessionFor(d);
   await s.connect();
-  assert.ok((await s.setPollingRate(1000, { confirm: true })).pollingRate.options.includes(8000));
-  assert.equal((await s.setPollingRate(8000, { confirm: true })).pollingRate.current, 8000);
+  assert.ok((await s.setPollingRate(1000, { confirm: true })).state.pollingRate.options.includes(8000));
+  assert.equal((await s.setPollingRate(8000, { confirm: true })).state.pollingRate.current, 8000);
   await s.disconnect();
 });
 
@@ -504,7 +504,7 @@ test('ULX and SLX delayed writes retry only target GETs before verifying the com
         }
         d.respond(data);
       };
-      const state = await s[setter](target, { confirm: true });
+      const state = (await s[setter](target, { confirm: true })).state;
       assert.equal(state[setting].current, target);
       assert.equal(
         field === 'dpi' ? state.pollingRate.current : state.dpi.current,
@@ -550,7 +550,7 @@ test('structured Finalmouse settings use the same delayed readback verification'
       }
       d.respond(data);
     };
-    const state = await s.setSettingGroup(id, values, { confirm: true });
+    const state = (await s.setSettingGroup(id, values, { confirm: true })).state;
     const group = state.settingGroups.find(group => group.id === id);
     assert.deepEqual(Object.fromEntries(group.fields.map(field => [field.key, field.current])), values);
     assert.equal(targetReads, 4);
@@ -683,7 +683,7 @@ test('all five exact endpoints expose and verify independent advanced controls',
     assert.equal(initial.sleepTimer, undefined);
     assert.equal(s.setSleepTimer, undefined);
     d.sends = [];
-    const lod = await s.setLiftOffDistance(2, { confirm: true });
+    const lod = (await s.setLiftOffDistance(2, { confirm: true })).state;
     assert.equal(lod.liftOffDistance.current, 2);
     assert.equal(lod.motionSync.current, false);
     assert.equal(lod.dpi.current, 1600);
@@ -699,10 +699,10 @@ test('all five exact endpoints expose and verify independent advanced controls',
       d.sends.map(x => x.data[1] & 0x7f),
       [...reads, 21, 21, ...reads]
     );
-    const motion = await s.setMotionSync(true, { confirm: true });
+    const motion = (await s.setMotionSync(true, { confirm: true })).state;
     assert.equal(motion.motionSync.current, true);
     assert.equal(motion.liftOffDistance.current, 2);
-    assert.equal((await s.setMotionSync(false, { confirm: true })).motionSync.current, false);
+    assert.equal((await s.setMotionSync(false, { confirm: true })).state.motionSync.current, false);
     await s.disconnect();
   }
 });
@@ -725,7 +725,7 @@ test('absent or malformed optional replies downgrade individual capabilities wit
       const probes = d.sends.filter(x => (x.data[1] & 0x7f) === operation).length;
       d.onSend = undefined;
       d.emit(2, frame(operation, 1, 1));
-      assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
+      assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
       assert.equal(d.sends.filter(x => (x.data[1] & 0x7f) === operation).length, probes);
       const count = d.sends.length;
       await assert.rejects(
@@ -767,7 +767,7 @@ test('unknown advanced raw values remain hidden and preserved across other setti
     const s = sessionFor(d);
     const state = await s.connect();
     assert.equal(state[field === 'lod' ? 'liftOffDistance' : 'motionSync'], undefined);
-    const result = await s.setDpi(1200, { confirm: true });
+    const result = (await s.setDpi(1200, { confirm: true })).state;
     assert.equal(result.dpi.current, 1200);
     assert.equal(d[field], value);
     await s.disconnect();
@@ -797,13 +797,13 @@ test('advanced invalid values, missing consent, and incompatible 8 kHz emit no I
   for (const value of [0, 1, 'true', null, undefined])
     await assert.rejects(s.setMotionSync(value, { confirm: true }));
   assert.equal(d.sends.length, count);
-  assert.equal((await s.setPollingRate(4000, { confirm: true })).motionSync.current, false);
-  const enabled = await s.setMotionSync(true, { confirm: true });
+  assert.equal((await s.setPollingRate(4000, { confirm: true })).state.motionSync.current, false);
+  const enabled = (await s.setMotionSync(true, { confirm: true })).state;
   assert.ok(!enabled.pollingRate.options.includes(8000));
   const count2 = d.sends.length;
   await assert.rejects(s.setPollingRate(8000, { confirm: true }), /compatible MotionSync/);
   assert.equal(d.sends.length, count2);
-  assert.ok((await s.setMotionSync(false, { confirm: true })).pollingRate.options.includes(8000));
+  assert.ok((await s.setMotionSync(false, { confirm: true })).state.pollingRate.options.includes(8000));
   await s.disconnect();
 });
 
@@ -837,7 +837,7 @@ test('advanced no-op verifies the displayed full snapshot without SET', async ()
   const s = sessionFor(d);
   await s.connect();
   d.sends = [];
-  assert.equal((await s.setLiftOffDistance(1, { confirm: true })).liftOffDistance.current, 1);
+  assert.equal((await s.setLiftOffDistance(1, { confirm: true })).state.liftOffDistance.current, 1);
   assert.equal(d.sends.length, snapshotCommands().length);
   assert.equal(d.sends.filter(x => x.data[2]).length, 0);
   await s.disconnect();
@@ -898,7 +898,7 @@ test('8 kHz with stored MotionSync on retains a valid current option and can low
     assert.equal(state.motionSync, undefined);
     assert.ok(state.pollingRate.options.includes(8000));
     assert.equal(canApplyHardwareValue(state, 'pollingRate', 4000), true);
-    const lower = await s.setPollingRate(4000, { confirm: true });
+    const lower = (await s.setPollingRate(4000, { confirm: true })).state;
     assert.equal(lower.pollingRate.current, 4000);
     assert.equal(d.motion, 1);
     assert.equal(lower.motionSync.current, true);
@@ -1001,7 +1001,7 @@ test('five exact endpoints expose separate Bhop groups and shared commands verif
     const command = { kind: 'settingGroup', groupId: 'bhopMode', values: { mode: 2 } };
     assert.equal(canApplyHardwareCommand(state, command), true);
     d.sends = [];
-    const changed = await performHardwareCommand(s, command);
+    const changed = (await performHardwareCommand(s, command)).state;
     assert.equal(changed.settingGroups[0].fields[0].current, 2);
     assert.equal(changed.settingGroups[1].fields[0].current, 500);
     assert.equal(changed.dpi.current, 1600);
@@ -1017,7 +1017,8 @@ test('five exact endpoints expose separate Bhop groups and shared commands verif
       d.sends.map(x => x.data[1]),
       [...reads, 0x97, 0x97, ...reads]
     );
-    const window = await s.setSettingGroup('bhopPassthrough', { passthroughMs: 1500 }, { confirm: true });
+    const window = (await s.setSettingGroup('bhopPassthrough', { passthroughMs: 1500 }, { confirm: true }))
+      .state;
     assert.equal(window.settingGroups[1].fields[0].current, 1500);
     assert.equal(d.bhop, 2);
     assert.ok(d.sends.every(x => x.reportId === (pid === 0x0100 ? 4 : 1)));
@@ -1053,7 +1054,7 @@ test('ULX Bhop requires observed complete supported firmware, while exact SLX do
       code: 'unavailable'
     });
     assert.equal(d.sends.length, count);
-    assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
+    assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
     await s.disconnect();
   }
   const d = new Device();
@@ -1104,7 +1105,7 @@ test('unknown Bhop values hide only their group and are preserved across unrelat
       false
     );
     assert.equal(state.settingGroups.filter(group => group.id.startsWith('bhop')).length, 1);
-    assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
+    assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
     assert.equal(d[field], raw);
     d[field] = field === 'bhop' ? 8 : 400;
     await assert.rejects(s.setLiftOffDistance(2, { confirm: true }), /changed since/);
@@ -1158,7 +1159,7 @@ test('Bhop groups reject invalid or incomplete input without I/O and capture val
   const values = { mode: 1 };
   const writing = s.setSettingGroup('bhopMode', values, { confirm: true });
   values.mode = 3;
-  assert.equal((await writing).settingGroups[0].fields[0].current, 1);
+  assert.equal((await writing).state.settingGroups[0].fields[0].current, 1);
   await s.disconnect();
 });
 
@@ -1244,11 +1245,13 @@ test('receiver indicator mode and RGB use complete preflight, independent target
     true
   );
   d.sends = [];
-  state = await performHardwareCommand(s, {
-    kind: 'settingGroup',
-    groupId: 'receiverLedMode',
-    values: { mode: 4 }
-  });
+  state = (
+    await performHardwareCommand(s, {
+      kind: 'settingGroup',
+      groupId: 'receiverLedMode',
+      values: { mode: 4 }
+    })
+  ).state;
   assert.equal(state.settingGroups.find(group => group.id === 'receiverLedMode').fields[0].current, 4);
   assert.equal(
     state.settingGroups.some(group => group.id === 'receiverLedColor'),
@@ -1264,7 +1267,7 @@ test('receiver indicator mode and RGB use complete preflight, independent target
   );
   await s.setSettingGroup('receiverLedMode', { mode: 2 }, { confirm: true });
   d.sends = [];
-  state = await s.setSettingGroup('receiverLedColor', { r: 4, g: 5, b: 6 }, { confirm: true });
+  state = (await s.setSettingGroup('receiverLedColor', { r: 4, g: 5, b: 6 }, { confirm: true })).state;
   assert.deepEqual(
     state.settingGroups.find(group => group.id === 'receiverLedColor').fields.map(field => field.current),
     [4, 5, 6]
@@ -1289,7 +1292,7 @@ test('receiver indicator unknowns and absent first color stay hidden and preserv
     initial.settingGroups.some(group => group.id.startsWith('receiverLed')),
     false
   );
-  assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
+  assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
   assert.equal(d.ledMode, 3);
   d.ledMode = 1;
   await assert.rejects(s.setLiftOffDistance(2, { confirm: true }), /changed since/);
@@ -1387,7 +1390,7 @@ test('TMR click-mode changes write both sides and reveal only calibrated analog 
   d.sends = [];
   const command = { kind: 'settingGroup', groupId: 'tmrClickMode', values: { left: 0, right: 1 } };
   assert.equal(canApplyHardwareCommand(state, command), true);
-  state = await performHardwareCommand(s, command);
+  state = (await performHardwareCommand(s, command)).state;
   assert.deepEqual(d.clickModes, { left: 0, right: 1 });
   assert.equal(
     state.settingGroups.some(group => group.id === 'tmrLeftActuation'),
@@ -1410,7 +1413,7 @@ test('per-side TMR actuation uses current MSP and preserves the other threshold 
   const s = sessionFor(d);
   await s.connect();
   d.sends = [];
-  let state = await s.setSettingGroup('tmrLeftActuation', { actuationMm: 0.2 }, { confirm: true });
+  let state = (await s.setSettingGroup('tmrLeftActuation', { actuationMm: 0.2 }, { confirm: true })).state;
   assert.equal(d.actuation.leftUm, 444);
   assert.equal(d.actuation.rightUm, 630);
   assert.equal(d.actuation.leftHysteresisUm, 15);
@@ -1420,7 +1423,7 @@ test('per-side TMR actuation uses current MSP and preserves the other threshold 
     d.sends.filter(send => send.data[2]).map(send => send.data.slice(0, 8)),
     [[6, 0xb5, 4, 0x76, 0x02, 0xbc, 0x01, 0]]
   );
-  state = await s.setSettingGroup('tmrRightActuation', { actuationMm: 0.4 }, { confirm: true });
+  state = (await s.setSettingGroup('tmrRightActuation', { actuationMm: 0.4 }, { confirm: true })).state;
   assert.equal(d.actuation.rightUm, 700);
   assert.equal(d.actuation.leftUm, 444);
   assert.equal(state.settingGroups.find(group => group.id === 'tmrRightActuation').fields[0].current, 0.4);
@@ -1447,7 +1450,7 @@ test('missing calibration or an unknown TMR value hides only the dependent contr
     code: 'unavailable'
   });
   assert.equal(d.sends.length, before);
-  assert.equal((await s.setDpi(1200, { confirm: true })).dpi.current, 1200);
+  assert.equal((await s.setDpi(1200, { confirm: true })).state.dpi.current, 1200);
   assert.equal(d.msp.leftUm, 0);
   assert.equal(d.actuation.rightUm, 900);
   await s.disconnect();
@@ -1472,7 +1475,7 @@ test('TMR input validation, invocation capture and stale calibration fail before
     writing = s.setSettingGroup('tmrClickMode', values, { confirm: true });
   values.left = 1;
   assert.deepEqual(
-    (await writing).settingGroups
+    (await writing).state.settingGroups
       .find(group => group.id === 'tmrClickMode')
       .fields.map(field => field.current),
     [0, 1]

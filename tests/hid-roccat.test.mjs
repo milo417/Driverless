@@ -246,17 +246,17 @@ test('single settings writes preserve lighting, sensitivities, inactive profiles
   try {
     await s.connect();
     const readsBefore = d.settingsReads;
-    let state = await s.setDpi(2400, consent);
+    let state = (await s.setDpi(2400, consent)).state;
     assert.equal(state.dpi.current, 2400);
     assert.equal(state.telemetry.dpiY, 1800);
     assert.equal(d.writes.length, 1);
     assert.equal(d.settingsReads, readsBefore + 4);
     for (let index = 0; index < 39; index++)
       if (index !== 9) assert.equal(d.reports[2][index], original[2][index]);
-    state = await s.setDpiStage(1, 1200, consent);
+    state = (await s.setDpiStage(1, 1200, consent)).state;
     assert.deepEqual(state.telemetry.dpiStages[0], { x: 1200, y: 1200 });
-    assert.equal((await s.setActiveDpiStage(1, consent)).dpi.current, 1200);
-    assert.equal((await s.setPollingRate(500, consent)).pollingRate.current, 500);
+    assert.equal((await s.setActiveDpiStage(1, consent)).state.dpi.current, 1200);
+    assert.equal((await s.setPollingRate(500, consent)).state.pollingRate.current, 500);
     assert.equal(d.writes.length, 4);
     assert.deepEqual(d.reports[2].slice(19, 39), original[2].slice(19, 39));
     for (const index of [0, 1, 3, 4]) assert.deepEqual(d.reports[index], original[index]);
@@ -273,11 +273,11 @@ test('all source-defined DPI boundaries, active stages and rate codes round-trip
   try {
     await s.connect();
     for (const value of [100, 12000])
-      assert.equal((await s.setDpiStage(1, value, consent)).telemetry.dpiStages[0].x, value);
+      assert.equal((await s.setDpiStage(1, value, consent)).state.telemetry.dpiStages[0].x, value);
     for (let stage = 1; stage <= 5; stage++)
-      assert.equal((await s.setActiveDpiStage(stage, consent)).activeDpiStage.current, stage);
+      assert.equal((await s.setActiveDpiStage(stage, consent)).state.activeDpiStage.current, stage);
     for (const [index, rate] of [125, 250, 500, 1000].entries()) {
-      assert.equal((await s.setPollingRate(rate, consent)).pollingRate.current, rate);
+      assert.equal((await s.setPollingRate(rate, consent)).state.pollingRate.current, rate);
       assert.equal(d.reports[2][18], index);
     }
   } finally {

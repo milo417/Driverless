@@ -42,7 +42,7 @@ for (const row of [
         memory = device.memory.slice();
       assert.deepEqual(initial.macros.slots[3].events, events());
       assert.equal(initial.macros.slots[3].references, 1);
-      const state = await session.setMacro(slot, events(), consent);
+      const state = (await session.setMacro(slot, events(), consent)).state;
       assert.equal(device.writes().length, 0);
       assert.deepEqual(device.memory, memory);
       assert.deepEqual(state.macros.slots[3].events, events());
@@ -94,7 +94,7 @@ test('Scyrox no-op captures the submitted events and keeps consent checks', asyn
     const values = events(),
       pending = session.setMacro(slot, values, consent);
     values[1].milliseconds = 999;
-    assert.deepEqual((await pending).macros.slots[3].events, events());
+    assert.deepEqual((await pending).state.macros.slots[3].events, events());
     assert.equal(device.writes().length, 0);
   } finally {
     await session.disconnect();

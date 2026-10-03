@@ -31,7 +31,7 @@ for (const variant of [
       assert.deepEqual(color(state, 1), { r: 17, g: 34, b: 51 });
       assert.deepEqual(group(state, 5).color, { r: 'r', g: 'g', b: 'b' });
       assert.equal(group(state, 5).section, 'lighting');
-      state = await session.setSettingGroup('dpiColor:5', { r: 1, g: 254, b: 128 }, consent);
+      state = (await session.setSettingGroup('dpiColor:5', { r: 1, g: 254, b: 128 }, consent)).state;
       assert.deepEqual(color(state, 5), { r: 1, g: 254, b: 128 });
       assert.equal(device.writes().length, 1);
       assert.deepEqual([...device.writes()[0].slice(0, 10)], [7, 0, 0, 60, 4, 1, 254, 128, 214, 0]);
@@ -44,7 +44,8 @@ for (const variant of [
       assert.equal(device.io[firstWrite + 1][0], 8);
       assert.equal(device.io[firstWrite + 1][3], 60);
       for (const value of [0, 255]) {
-        state = await session.setSettingGroup('dpiColor:1', { r: value, g: value, b: value }, consent);
+        state = (await session.setSettingGroup('dpiColor:1', { r: value, g: value, b: value }, consent))
+          .state;
         assert.deepEqual(color(state, 1), { r: value, g: value, b: value });
       }
       const writes = device.writes().length;
@@ -114,7 +115,7 @@ test('Scyrox color payload validation and fixed-profile operation remain exact',
       }),
       true
     );
-    const next = await session.setSettingGroup('dpiColor:1', { r: 0, g: 255, b: 255 }, consent);
+    const next = (await session.setSettingGroup('dpiColor:1', { r: 0, g: 255, b: 255 }, consent)).state;
     assert.equal(next.settingsTarget, state.settingsTarget);
     assert.equal(device.writes().length, 1);
   } finally {

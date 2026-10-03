@@ -1,4 +1,4 @@
-import type { DeviceRuntimeState } from './runtime';
+import type { WriteResult } from './write-result';
 
 export type DpiDomain =
   | { kind: 'grid'; min: number; max: number; step: number; origin: number }
@@ -62,7 +62,7 @@ export interface DpiOperationRequest {
  * requested changes and all preserved protocol fields. This makes no claim
  * about retention across a power cycle. */
 export type DpiOperationResult =
-  | { kind: 'confirmed'; state: DeviceRuntimeState; mutation: 'noop' | 'issued' }
+  | (WriteResult & { kind: 'confirmed'; mutation: 'noop' | 'issued' })
   | { kind: 'rejected' | 'conflict'; reason: string }
   | { kind: 'uncertain'; reason: string; phase: 'write' | 'readback' };
 export interface DpiOperationPort {

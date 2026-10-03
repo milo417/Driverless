@@ -162,7 +162,7 @@ for (const fault of ['page', 'checksum', 'unknown-value', 'timeout'])
       assert.equal(state.motionSync, undefined);
       assert.equal(state.liftOffDistance.current, 1);
       assert.ok(state.featureIssues.some(x => x.feature === 'sensor'));
-      assert.equal((await s.setLiftOffDistance(2, yes)).liftOffDistance.current, 2);
+      assert.equal((await s.setLiftOffDistance(2, yes)).state.liftOffDistance.current, 2);
       assert.equal(d.writes().length, 1);
       assert.equal(d.opened, true);
       d.failedPages.clear();
@@ -268,7 +268,7 @@ test('AULA same-value edits do not write; returned state cannot mutate the inter
     const state = await s.connect();
     state.motionSync.current = false;
     state.telemetry.activeProfile = 4;
-    assert.equal((await s.setMotionSync(true, yes)).motionSync.current, true);
+    assert.equal((await s.setMotionSync(true, yes)).state.motionSync.current, true);
     assert.equal(d.writes().length, 0);
     await s.setMotionSync(false, yes);
     assert.equal(d.writes().length, 1);

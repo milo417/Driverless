@@ -63,13 +63,15 @@ const cases = [
   ['buttonMapping', 3, 4, 5, 'setButtonMapping', [4, 3, { confirm: true }]]
 ];
 
+const writeResult = { state, transition: { intent: { kind: 'scalar', setting: 'dpi', value: 1700 } } };
+
 function recordingSession(calls) {
   return Object.fromEntries(
     [...new Set(cases.map(row => row[4]))].map(method => [
       method,
       async (...args) => {
         calls.push([method, args]);
-        return state;
+        return writeResult;
       }
     ])
   );
@@ -87,7 +89,7 @@ test('the shared action table exposes current values and dispatches every write 
       true,
       `${kind} dispatch gate`
     );
-    assert.equal(await performHardwareWrite(session, kind, value, target), state);
+    assert.equal(await performHardwareWrite(session, kind, value, target), writeResult);
     assert.deepEqual(calls, [[method, expectedArgs]], `${kind} setter call`);
   }
   for (const [kind, method] of [
@@ -301,7 +303,7 @@ test('named LOD levels preserve zero option IDs without treating them as millime
   const session = {
     async setLiftOffDistance(...args) {
       calls.push(args);
-      return named;
+      return { state: named };
     }
   };
   assert.equal(canDispatchHardwareWrite(named, session, 'liftOffDistance', 0), true);

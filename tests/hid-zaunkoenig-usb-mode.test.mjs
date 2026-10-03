@@ -103,13 +103,13 @@ for (const productId of [0xa3cf, 0xa462])
         ['angleSnapping', 1]
       ]) {
         assert.equal(canDispatchHardwareWrite(state, s, kind, value), true);
-        state = await performHardwareWrite(s, kind, value);
+        state = (await performHardwareWrite(s, kind, value)).state;
       }
       const buttons = { kind: 'settingGroup', groupId: 'buttons', values: { swapButtons: 0 } };
       assert.equal(canDispatchHardwareCommand(state, s, buttons), true);
-      state = await performHardwareCommand(s, buttons);
+      state = (await performHardwareCommand(s, buttons)).state;
       assert.equal(canDispatchHardwareCommand(state, s, request(0)), true);
-      state = await performHardwareCommand(s, request(0));
+      state = (await performHardwareCommand(s, request(0))).state;
       assert.equal(state.dpi.current, 1600);
       assert.equal(state.liftOffDistance.current, 3);
       assert.equal(state.angleSnapping.current, true);
@@ -163,7 +163,7 @@ for (const productId of [0xa3cf, 0xa462])
       assert.equal(initial.pollingRate.current, 4000);
       assert.equal(canApplyHardwareCommand(initial, command), true);
       assert.equal(canDispatchHardwareCommand(initial, s, command), true);
-      const state = await performHardwareCommand(s, command);
+      const state = (await performHardwareCommand(s, command)).state;
       assert.equal(d.word, original & 0xdfff);
       assert.deepEqual(state.pollingRate, { current: 1000, options: [1000] });
       assert.equal(state.dpi.current, 800);
@@ -175,7 +175,7 @@ for (const productId of [0xa3cf, 0xa462])
       assert.equal(d.sent.length, sent);
       await assert.rejects(s.setPollingRate(4000, confirm));
       assert.equal(d.sent.length, sent);
-      const restored = await s.setSettingGroup('usb-speed', { mode: 1 }, confirm);
+      const restored = (await s.setSettingGroup('usb-speed', { mode: 1 }, confirm)).state;
       assert.equal(d.word, original);
       assert.equal(restored.pollingRate.current, 4000);
       assert.equal(d.sent.length, 2);
@@ -209,7 +209,7 @@ test('Zaunkoenig USB mode validates before I/O and captures the requested value'
     const values = { mode: 0 },
       pending = s.setSettingGroup('usb-speed', values, confirm);
     values.mode = 1;
-    const state = await pending;
+    const state = (await pending).state;
     assert.equal(state.pollingRate.current, 1000);
     assert.equal(d.word & 0x2000, 0);
   } finally {

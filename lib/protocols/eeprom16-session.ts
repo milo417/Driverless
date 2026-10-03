@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import { hasValidCollectionUsage } from './core/descriptor';
 import { sameBytes as equal } from './bytes';
 import type {
@@ -575,7 +576,7 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
     value: number,
     consent: { confirm: true },
     requestedStage?: number
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (
         !Number.isInteger(value) ||
@@ -689,7 +690,7 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
       | 'sensorMode',
     value: number | boolean,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     const target: WriteTarget =
       kind === 'rippleControl' || kind === 'sensorMode'
         ? { setting: 'settingGroup', item: kind }
@@ -807,7 +808,7 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (!values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length !== 1)
       return Promise.reject(
         this.fail('invalid-value', 'Invalid EEPROM setting group.', {
@@ -830,7 +831,7 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
     target: WriteTarget,
     command: HardwareCommand,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       const shown = this.shown ? structuredClone(this.shown) : undefined;
       if (!shown || !this.state || !canApplyHardwareCommand(this.state, command))
@@ -1017,7 +1018,11 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
     }
     return this.publish(after);
   }
-  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setButtonAction(
+    button: number,
+    actionId: string,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.buttonMacroChange(
       { setting: 'buttonAction', item: button },
       { kind: 'buttonAction', button, actionId },
@@ -1028,7 +1033,7 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
     button: number,
     binding: DeviceKeyboardBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.buttonMacroChange(
       { setting: 'keyboardBinding', item: button },
       { kind: 'keyboardBinding', button, binding },
@@ -1039,48 +1044,52 @@ class EepromSession extends HidSession<DeviceRuntimeState, Snapshot> implements 
     slot: number,
     events: DeviceMacroEvent[],
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.buttonMacroChange({ setting: 'macro', item: slot }, { kind: 'macro', slot, events }, consent);
   }
-  deleteMacro(slot: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  deleteMacro(slot: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.buttonMacroChange({ setting: 'macro', item: slot }, { kind: 'deleteMacro', slot }, consent);
   }
   setMacroBinding(
     button: number,
     binding: DeviceMacroBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.buttonMacroChange(
       { setting: 'macroBinding', item: button },
       { kind: 'macroBinding', button, binding },
       consent
     );
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.controlChange('liftOffDistance', value, consent);
   }
-  setDebounce(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDebounce(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.controlChange('debounce', value, consent);
   }
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.controlChange('motionSync', value, consent);
   }
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.controlChange('angleSnapping', value, consent);
   }
-  setSleepTimeout(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setSleepTimeout(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.controlChange('sleepTimeout', value, consent);
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'dpi' }, 'dpi', value, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'dpiStage', item: stage }, 'dpi', value, consent, stage);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'pollingRate' }, 'rate', value, consent);
   }
-  setActiveDpiStage(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'activeDpiStage', item: value }, 'stage', value, consent);
   }
 }

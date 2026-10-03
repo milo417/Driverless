@@ -29,20 +29,20 @@ for (const variant of [
       assert.equal(field(initial, 'dpiEffectBrightness').current, 5);
       assert.deepEqual(field(initial, 'dpiEffectSpeed').options, [1, 2, 3, 4, 5]);
       assert.equal(device.writes().length, 0);
-      let state = await session.setSettingGroup('dpiEffectBrightness', { level: 9 }, consent);
+      let state = (await session.setSettingGroup('dpiEffectBrightness', { level: 9 }, consent)).state;
       setPair(expected, 78, 230);
       assert.deepEqual(device.memory, expected);
       assert.equal(field(state, 'dpiEffectMode').current, 0);
-      state = await session.setSettingGroup('dpiEffectSpeed', { level: 5 }, consent);
+      state = (await session.setSettingGroup('dpiEffectSpeed', { level: 5 }, consent)).state;
       setPair(expected, 80, 5);
       assert.deepEqual(device.memory, expected);
-      state = await session.setSettingGroup('dpiEffectMode', { mode: 2 }, consent);
+      state = (await session.setSettingGroup('dpiEffectMode', { mode: 2 }, consent)).state;
       setPair(expected, 76, 2);
       setPair(expected, 82, 1);
       assert.deepEqual(device.memory, expected);
       assert.equal(field(state, 'dpiEffectMode').current, 2);
       assert.deepEqual(device.writes().map(address), [78, 80, 76, 82]);
-      state = await session.setSettingGroup('dpiEffectMode', { mode: 0 }, consent);
+      state = (await session.setSettingGroup('dpiEffectMode', { mode: 0 }, consent)).state;
       setPair(expected, 82, 0);
       assert.deepEqual(device.memory, expected);
       assert.equal(device.memory[76], 2);
@@ -71,7 +71,7 @@ test('Scyrox native brightness lookup keeps all ten exact raw values', async () 
     await session.connect();
     for (let level = 1; level <= 10; level++) {
       const before = device.memory.slice(),
-        state = await session.setSettingGroup('dpiEffectBrightness', { level }, consent);
+        state = (await session.setSettingGroup('dpiEffectBrightness', { level }, consent)).state;
       setPair(before, 78, codes[level - 1]);
       assert.deepEqual(device.memory, before);
       assert.equal(field(state, 'dpiEffectBrightness').current, level);

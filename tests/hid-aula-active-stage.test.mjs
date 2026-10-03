@@ -113,7 +113,7 @@ test('AULA active-stage command is reachable without numeric DPI and writes exac
     s.addEventListener('writephasechange', e => phases.push(e.detail));
     d.sends = [];
     const after = await performHardwareCommand(s, command(8));
-    assert.equal(group(after).fields[0].current, 8);
+    assert.equal(group(after.state).fields[0].current, 8);
     assert.deepEqual(phases, ['checking', 'sending', 'verifying']);
     const expected = before.slice();
     expected[4] = 7;
@@ -143,7 +143,7 @@ test('AULA stage input shape, consent, and returned-state mutation cannot bypass
     await assert.rejects(s.setSettingGroup('aula-stage-count', { stage: 2 }, yes));
     await assert.rejects(s.setSettingGroup(id, { stage: 2 }));
     assert.equal(d.sends.length, n);
-    assert.equal(group(await select(s, 2)).fields[0].current, 2);
+    assert.equal(group((await select(s, 2)).state).fields[0].current, 2);
   } finally {
     await s.disconnect();
   }
@@ -242,7 +242,7 @@ test('AULA stage edit preserves its known subset without claiming unread pages',
   d.failedPages.add(250);
   try {
     await s.connect();
-    assert.equal(group(await select(s, 2)).fields[0].current, 2);
+    assert.equal(group((await select(s, 2)).state).fields[0].current, 2);
     assert.equal(d.writes().length, 1);
   } finally {
     await s.disconnect();
@@ -258,7 +258,7 @@ test('AULA stage replies retain GET address selection and source SET acknowledge
       if (q[0] === 8) d.emit(aulaFrame(8, Array(10).fill(255), ((q[2] << 8) | q[3]) === 0 ? 10 : 0));
     };
     d.transform = (frame, q) => (q[0] === 7 ? aulaFrame(7, [], 123) : frame);
-    assert.equal(group(await select(s, 2)).fields[0].current, 2);
+    assert.equal(group((await select(s, 2)).state).fields[0].current, 2);
     assert.equal(d.writes().length, 1);
   } finally {
     await s.disconnect();

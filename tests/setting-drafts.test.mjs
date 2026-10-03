@@ -161,3 +161,103 @@ test('same HID object retains its setting drafts across actual session component
   assert.match(restored, /value="017"/);
   assert.match(button(restored, 'aria-label="应用角度"'), /disabled=""/);
 });
+
+test('group transition proof requires exact object, intent, first baseline and captured field rules', () => {
+  const group = {
+    id: 'xy',
+    label: label('axes'),
+    section: 'performance',
+    fields: [
+      { key: 'x', kind: 'number', label: label('X'), current: 800, min: 100, max: 3200, step: 50 },
+      { key: 'y', kind: 'number', label: label('Y'), current: 1200, min: 300, max: 3000, step: 150 }
+    ]
+  };
+  const before = {
+    ...state,
+    connection: 'receiver',
+    settingsTarget: 'onboard:3',
+    telemetry: { activeProfile: 3 },
+    settingGroups: [group]
+  };
+  const values = { x: 1600, y: 1500 };
+  const after = {
+    ...before,
+    settingsTarget: 'software',
+    telemetry: { battery: 50 },
+    settingGroups: [
+      { ...group, fields: group.fields.map(field => ({ ...field, current: values[field.key] })) }
+    ]
+  };
+  const result = {
+    state: after,
+    transition: {
+      before,
+      fromTarget: before.settingsTarget,
+      toTarget: after.settingsTarget,
+      intent: { kind: 'settingGroup', groupId: group.id, values }
+    }
+  };
+  for (const scenario of [
+    'own',
+    'newer',
+    'away-back',
+    'different-group',
+    'different-values',
+    'different-submission',
+    'scalar-intent',
+    'changed-source',
+    'changed-before-value',
+    'changed-before-rule',
+    'changed-after-rule',
+    'changed-captured-rule',
+    'missing-group',
+    'different-session',
+    'different-link',
+    'missing-proof'
+  ]) {
+    const cache = new Map();
+    const key = `group:${group.id}`;
+    const baseline = drafts.settingGroupDraftBaseline(group);
+    const scope = drafts.settingDraftScope(before, 'same');
+    drafts.rememberSettingDraft(cache, key, scope, baseline, { fields: values, color: '' });
+    if (scenario === 'different-submission')
+      drafts.rememberSettingDraft(cache, key, scope, baseline, { fields: { x: 2000, y: 1500 }, color: '' });
+    const submitted = cache.get(key);
+    drafts.rememberSettingDraft(cache, 'group:sibling', scope, 1, 2);
+    if (scenario === 'newer' || scenario === 'away-back')
+      drafts.rememberSettingDraft(cache, key, scope, baseline, { fields: { x: 2000, y: 1500 }, color: '' });
+    if (scenario === 'away-back')
+      drafts.rememberSettingDraft(cache, key, scope, baseline, { fields: values, color: '' });
+    const accepted = structuredClone(result);
+    const captured = structuredClone(group);
+    if (scenario === 'different-group') accepted.transition.intent.groupId = 'sibling';
+    if (scenario === 'different-values') accepted.transition.intent.values.x = 2000;
+    if (scenario === 'scalar-intent')
+      accepted.transition.intent = { kind: 'scalar', setting: 'dpi', value: 1600 };
+    if (scenario === 'changed-source') {
+      accepted.transition.before.telemetry.activeProfile = 4;
+      accepted.transition.before.settingsTarget = 'onboard:4';
+      accepted.transition.fromTarget = 'onboard:4';
+    }
+    if (scenario === 'changed-before-value')
+      accepted.transition.before.settingGroups[0].fields[0].current = 1200;
+    if (scenario === 'changed-before-rule') accepted.transition.before.settingGroups[0].fields[0].step = 100;
+    if (scenario === 'changed-after-rule') accepted.state.settingGroups[0].fields[0].step = 100;
+    if (scenario === 'changed-captured-rule') captured.fields[0].step = 100;
+    if (scenario === 'missing-group') accepted.state.settingGroups = [];
+    if (scenario === 'different-link') accepted.state.connection = 'wired';
+    if (scenario === 'missing-proof') delete accepted.transition;
+    const confirmed = drafts.confirmSettingDraft(
+      cache,
+      key,
+      submitted,
+      accepted.state,
+      scenario === 'different-session' ? 'other' : 'same',
+      true,
+      { result: accepted, group: captured, values }
+    );
+    assert.equal(confirmed, scenario === 'own', scenario);
+    assert.equal(cache.has(key), scenario !== 'own', scenario);
+    assert.ok(cache.has('group:sibling'), `${scenario}: sibling`);
+  }
+});

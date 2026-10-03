@@ -49,7 +49,7 @@ test('official UI and Driverless produce identical SET bytes and final state on 
     await session.setLiftOffDistance(2, allow);
     await session.setDebounce(6, allow);
     await session.setSleepTimeout(5, allow);
-    const state = await session.setAngleSnapping(true, allow);
+    const state = (await session.setAngleSnapping(true, allow)).state;
     assert.deepEqual(device.writes, expectedWrites);
     assert.deepEqual(device.snapshot(), official.snapshot());
     assert.equal(config(device.snapshot().config), capture.final.configHex);
@@ -100,7 +100,7 @@ for (const kind of ['drop-response', 'bad-checksum', 'truncate-response', 'wrong
     const { device, session } = await connected();
     device.inject({ kind, opcode: 7 });
     try {
-      const result = await session.setDpi(1200, allow);
+      const result = (await session.setDpi(1200, allow)).state;
       assert.equal(result.dpi.current, 1200);
       assert.equal(device.writes.length, 1);
       assert.ok(device.trace.filter(row => row.kind === 'send' && row.bytes[0] === 8).length > 100);
@@ -137,7 +137,7 @@ test('expanded independent oracle verifies media and keyboard data before bindin
   const initial = await session.connect(),
     expected = device.memory();
   assert.equal(initial.buttonActions.buttons[4].current, 'mouse.forward');
-  const media = await session.setButtonAction(5, 'media.play-pause', allow);
+  const media = (await session.setButtonAction(5, 'media.play-pause', allow)).state;
   expected.set([2, 130, 205, 0, 66, 205, 0, 245], 384);
   expected.set([5, 0, 0, 80], 112);
   assert.deepEqual(device.memory(), expected);
@@ -149,7 +149,7 @@ test('expanded independent oracle verifies media and keyboard data before bindin
       [112, 5, 0, 0, 80]
     ]
   );
-  const keyboard = await session.setKeyboardBinding(5, { usage: 6, modifiers: 1 }, allow);
+  const keyboard = (await session.setKeyboardBinding(5, { usage: 6, modifiers: 1 }, allow)).state;
   expected.set([4, 128, 1, 0, 129, 6, 0, 65, 6, 0, 64, 1, 0, 193], 384);
   assert.deepEqual(device.memory(), expected);
   assert.deepEqual(keyboard.buttonActions.buttons[4].keyboard, { usage: 6, modifiers: 1 });
@@ -179,7 +179,7 @@ test('independent Scyrox oracle persists literal macro bytes, matching button sl
         { type: 'key', usage: 4, pressed: false },
         { type: 'delay', milliseconds: 0 }
       ];
-    let state = await session.setMacro(4, events, allow);
+    let state = (await session.setMacro(4, events, allow)).state;
     assert.deepEqual(state.macros.slots[3].events, events);
     const expected = before.slice(),
       header = new Uint8Array(31);
@@ -189,10 +189,10 @@ test('independent Scyrox oracle persists literal macro bytes, matching button sl
     expected.set([2, 129, 4, 0, 0, 250, 65, 4, 0, 0, 0, 143], 1951);
     assert.deepEqual(device.memory(), expected);
     assert.deepEqual(device.writes.at(-1).slice(2, 6), [7, 159, 1, 2]);
-    state = await session.setMacroBinding(4, { slot: 4, mode: 'repeat', repeat: 250 }, allow);
+    state = (await session.setMacroBinding(4, { slot: 4, mode: 'repeat', repeat: 250 }, allow)).state;
     assert.deepEqual(device.memory().slice(108, 112), Uint8Array.of(6, 3, 250, 82));
     assert.equal(state.macros.slots[3].references, 1);
-    state = await session.deleteMacro(4, allow);
+    state = (await session.deleteMacro(4, allow)).state;
     assert.equal(state.buttonActions.buttons[3].current, 'mouse.disabled');
     assert.deepEqual(state.macros.slots[3].events, []);
     assert.ok(

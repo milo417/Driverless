@@ -125,7 +125,13 @@ export function DpiControls({
       ? offer && (await onApplyDpi(makeDpiSlotRequest(offer, value)))
       : await onApply(kind, value, stage);
     if (next)
-      store.dispatch({ type: 'confirm', submission, source: dpiScalarSource(next, sessionId, stage) });
+      store.dispatch({
+        type: 'confirm',
+        submission,
+        source: dpiScalarSource(next.state, sessionId, stage),
+        result: next,
+        sessionId
+      });
   }
 
   return (

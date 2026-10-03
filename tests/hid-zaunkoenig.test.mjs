@@ -227,14 +227,14 @@ test('M2K and M3K implement DPI, polling, LOD, angle snapping and button swap wi
     const connected = session(device);
     await connected.connect();
     const original = device.word;
-    const changed = await connected.setDpi(1600, confirm);
+    const changed = (await connected.setDpi(1600, confirm)).state;
     assert.equal(changed.dpi.current, 1600);
     assert.equal(device.word & 0xfe00, original & 0xfe00);
     assert.deepEqual([...device.sends[0]], [pid === 0xa3cf ? 15 : 31, original >>> 8, 0, 0]);
-    assert.equal((await connected.setPollingRate(4000, confirm)).pollingRate.current, 4000);
-    assert.equal((await connected.setLiftOffDistance(3, confirm)).liftOffDistance.current, 3);
-    assert.equal((await connected.setAngleSnapping(true, confirm)).angleSnapping.current, true);
-    const swapped = await connected.setSettingGroup('buttons', { swapButtons: 0 }, confirm);
+    assert.equal((await connected.setPollingRate(4000, confirm)).state.pollingRate.current, 4000);
+    assert.equal((await connected.setLiftOffDistance(3, confirm)).state.liftOffDistance.current, 3);
+    assert.equal((await connected.setAngleSnapping(true, confirm)).state.angleSnapping.current, true);
+    const swapped = (await connected.setSettingGroup('buttons', { swapButtons: 0 }, confirm)).state;
     assert.equal(swapped.settingGroups[0].fields[0].current, 0);
     assert.equal(device.word & 0x2000, original & 0x2000, 'USB speed remains unchanged');
     assert.equal(device.sends.length, 5);
@@ -283,7 +283,7 @@ test('invalid inputs do no I/O and callers cannot mutate a captured edit or publ
   const values = { swapButtons: 0 };
   const edit = connected.setSettingGroup('buttons', values, confirm);
   values.swapButtons = 1;
-  const state = await edit;
+  const state = (await edit).state;
   assert.equal(state.settingGroups[0].fields[0].current, 0);
   await connected.disconnect();
 });

@@ -25,7 +25,7 @@ for (const variant of [
       const original = device.memory.slice();
       assert.equal(group(state, 'angleTune').fields[0].current, 0);
       assert.deepEqual(group(state, 'stageCount').fields[0].options, [2, 3, 4, 5]);
-      state = await session.setSettingGroup('angleTune', { degrees: -30 }, consent);
+      state = (await session.setSettingGroup('angleTune', { degrees: -30 }, consent)).state;
       assert.equal(group(state, 'angleTune').fields[0].current, -30);
       assert.deepEqual(device.writes().map(address), [191, 189]);
       assert.deepEqual([...device.writes()[0].slice(0, 8)], [7, 0, 0, 191, 2, 1, 84, 0]);
@@ -34,15 +34,15 @@ for (const variant of [
       expected.set([1, 84], 191);
       expected.set([226, 115], 189);
       assert.deepEqual(device.memory, expected);
-      state = await session.setSettingGroup('angleTune', { degrees: 30 }, consent);
+      state = (await session.setSettingGroup('angleTune', { degrees: 30 }, consent)).state;
       assert.equal(group(state, 'angleTune').fields[0].current, 30);
       assert.equal(device.writes().length, 3);
-      state = await session.setSettingGroup('stageCount', { count: 5 }, consent);
+      state = (await session.setSettingGroup('stageCount', { count: 5 }, consent)).state;
       assert.equal(state.telemetry.dpiStages.length, 5);
       assert.equal(state.activeDpiStage.current, 2);
       assert.deepEqual([...device.writes().at(-1).slice(0, 8)], [7, 0, 0, 2, 2, 5, 80, 0]);
       assert.deepEqual(state.telemetry.dpiStages[4], { x: 2000, y: 2250 });
-      state = await session.setSettingGroup('stageCount', { count: 2 }, consent);
+      state = (await session.setSettingGroup('stageCount', { count: 2 }, consent)).state;
       assert.equal(state.telemetry.dpiStages.length, 2);
       assert.equal(device.memory[4], 1);
       expected.set([30, 55], 189);
@@ -82,7 +82,7 @@ for (const fault of ['angle-checksum', 'enable-checksum', 'unknown-enable', 'unk
       const io = device.io.length;
       await assert.rejects(session.setSettingGroup('angleTune', { degrees: 10 }, consent));
       assert.equal(device.io.length, io);
-      assert.equal((await session.setPollingRate(500, consent)).pollingRate.current, 500);
+      assert.equal((await session.setPollingRate(500, consent)).state.pollingRate.current, 500);
     } finally {
       await session.disconnect();
     }
@@ -103,7 +103,7 @@ for (const sensor of ['3950', '3955'])
       assert.equal(device.io.length, io);
       assert.deepEqual(device.memory, before);
       await session.setActiveDpiStage(1, consent);
-      state = await session.setSettingGroup('stageCount', { count: 1 }, consent);
+      state = (await session.setSettingGroup('stageCount', { count: 1 }, consent)).state;
       assert.equal(state.telemetry.dpiStages.length, 1);
       assert.equal(state.activeDpiStage.current, 1);
       assert.deepEqual(device.memory.slice(12, 44), before.slice(12, 44));

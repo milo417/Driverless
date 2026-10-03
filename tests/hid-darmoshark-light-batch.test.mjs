@@ -63,12 +63,12 @@ test('M3XS Pro v2: each effect on each profile preserves all three mode records 
   try {
     let state = await s.connect();
     for (let p = 0; p < 5; p++) {
-      state = await s.setSettingGroup('darmoshark-profile', { profile: p + 1 }, yes);
+      state = (await s.setSettingGroup('darmoshark-profile', { profile: p + 1 }, yes)).state;
       for (const mode of [3, 0, 2, 1]) {
         const command = { kind: 'settingGroup', groupId: 'darmoshark-light-mode', values: { mode } };
         assert.equal(canDispatchHardwareCommand(state, s, command), expected[p].lightPages[0][6] !== mode);
         if (expected[p].lightPages[0][6] !== mode) sent++;
-        state = await performHardwareCommand(s, command);
+        state = (await performHardwareCommand(s, command)).state;
         expected[p].lightPages[0][6] = mode;
         assert.equal(state.settingGroups.find(g => g.id === command.groupId).fields[0].current, mode);
         assert.equal(state.telemetry.activeProfile, p + 1);
@@ -162,7 +162,7 @@ test('profile switching retries the new profile lighting after a prior optional 
       initial.settingGroups.some(g => g.id === 'darmoshark-light-mode'),
       false
     );
-    const next = await s.setSettingGroup('darmoshark-profile', { profile: 1 }, yes);
+    const next = (await s.setSettingGroup('darmoshark-profile', { profile: 1 }, yes)).state;
     assert.equal(next.settingGroups.find(g => g.id === 'darmoshark-light-mode').fields[0].current, 0);
   } finally {
     await s.disconnect();
@@ -240,7 +240,10 @@ test('light mode invalid input, missing consent and same-value changes cannot wr
     const values = { mode: 1 },
       p = s.setSettingGroup('darmoshark-light-mode', values, yes);
     values.mode = 3;
-    assert.equal((await p).settingGroups.find(g => g.id === 'darmoshark-light-mode').fields[0].current, 1);
+    assert.equal(
+      (await p).state.settingGroups.find(g => g.id === 'darmoshark-light-mode').fields[0].current,
+      1
+    );
   } finally {
     await s.disconnect();
   }

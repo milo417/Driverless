@@ -37,6 +37,7 @@ import {
   type HardwareWriteKind
 } from '@/lib/protocols/control-actions';
 import { DpiOperationConflict, type DpiOperationRequest } from '@/lib/protocols/dpi-operations';
+import type { WriteResult } from '@/lib/protocols/write-result';
 import { retainedDpiDraftsFor } from '@/lib/protocols/dpi-drafts';
 import { retainedButtonDraftsFor } from '@/lib/protocols/button-drafts';
 import { retainedSettingDraftsFor } from '@/lib/protocols/setting-drafts';
@@ -528,10 +529,10 @@ export function HardwareSession({
   );
 
   const run = useCallback(
-    async (
+    async <T,>(
       kind: Exclude<Operation, 'close' | null>,
-      action: (current: MouseSession) => Promise<DeviceRuntimeState>,
-      onAccepted?: (next: DeviceRuntimeState) => void
+      action: (current: MouseSession) => Promise<T>,
+      accept: (result: T) => DeviceRuntimeState
     ) => {
       if (!connected || activeOperation.current !== null || (sessionClosed && kind !== 'connect')) return;
       activeOperation.current = kind;
@@ -569,8 +570,8 @@ export function HardwareSession({
         const next = await action(current);
         stopObserving?.();
         if (token !== generation.current) return;
-        onAccepted?.(next);
-        dispatch({ type: 'readback-accepted', readback: next, readAt: new Date().toISOString() });
+        const readback = accept(next);
+        dispatch({ type: 'readback-accepted', readback, readAt: new Date().toISOString() });
         setDpiSessionId(sessionIdentity.current);
         onStatusChange('ready');
         return next;
@@ -631,7 +632,11 @@ export function HardwareSession({
     if (initialRead.current || !connected) return;
     const timer = setTimeout(() => {
       initialRead.current = true;
-      void run('connect', current => current.connect());
+      void run(
+        'connect',
+        current => current.connect(),
+        next => next
+      );
     }, 0);
     return () => clearTimeout(timer);
   }, [connected, run]);
@@ -698,7 +703,11 @@ export function HardwareSession({
       return;
     // Apply (or the explicitly labelled stage radio) is the write instruction.
     // Every operation uses the same lock, cancellation and verified readback path.
-    return run('write', current => performHardwareWrite(current, kind, value, stage));
+    return run(
+      'write',
+      current => performHardwareWrite(current, kind, value, stage),
+      result => result.state
+    );
   }
 
   async function applyDpi(request: DpiOperationRequest) {
@@ -714,25 +723,33 @@ export function HardwareSession({
       return;
     }
     const captured = structuredClone(request);
-    return run('write', async current => {
-      const result = await performDpiOperation(current, captured);
-      if (result.kind === 'conflict') throw new DpiOperationConflict(result.reason);
-      if (result.kind !== 'confirmed')
-        throw new Error(
-          result.kind === 'uncertain'
-            ? l(
-                `DPI 结果未确认，设备可能已改变。${result.reason}`,
-                `DPI is unconfirmed; the device may have changed. ${result.reason}`
-              )
-            : result.reason
-        );
-      return result.state;
-    });
+    return run(
+      'write',
+      async current => {
+        const result = await performDpiOperation(current, captured);
+        if (result.kind === 'conflict') throw new DpiOperationConflict(result.reason);
+        if (result.kind !== 'confirmed')
+          throw new Error(
+            result.kind === 'uncertain'
+              ? l(
+                  `DPI 结果未确认，设备可能已改变。${result.reason}`,
+                  `DPI is unconfirmed; the device may have changed. ${result.reason}`
+                )
+              : result.reason
+          );
+        return result;
+      },
+      (result: WriteResult) => result.state
+    );
   }
 
   function readSettings() {
     const reconnect = !session.current;
-    void run(reconnect ? 'connect' : 'read', current => (reconnect ? current.connect() : current.read()));
+    void run(
+      reconnect ? 'connect' : 'read',
+      current => (reconnect ? current.connect() : current.read()),
+      next => next
+    );
   }
 
   const applyCommand: HardwareControlsProps['onApplyCommand'] = (command, onAccepted) => {
@@ -750,8 +767,9 @@ export function HardwareSession({
       'write',
       current => performHardwareCommand(current, captured),
       next => {
-        confirmMacroDraftWrite(macroDraftCache, captured, next, dpiSessionId);
+        confirmMacroDraftWrite(macroDraftCache, captured, next.state, dpiSessionId);
         onAccepted?.(next);
+        return next.state;
       }
     );
   };
@@ -872,7 +890,13 @@ export function HardwareSession({
             <button
               type="button"
               className="mc-button"
-              onClick={() => void run('connect', current => current.connect())}
+              onClick={() =>
+                void run(
+                  'connect',
+                  current => current.connect(),
+                  next => next
+                )
+              }
             >
               <RefreshCw size={15} />
               {l('重新读取', 'Read again')}
@@ -936,7 +960,13 @@ export function HardwareSession({
             type="button"
             className="device-text-action"
             disabled={busy}
-            onClick={() => void run('read', current => current.read())}
+            onClick={() =>
+              void run(
+                'read',
+                current => current.read(),
+                next => next
+              )
+            }
           >
             <RefreshCw size={14} />
             {l('刷新设置', 'Refresh settings')}

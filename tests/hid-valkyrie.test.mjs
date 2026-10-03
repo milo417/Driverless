@@ -235,7 +235,7 @@ test('DPI writes preserve linked/split axes, disabled entries, RGB and all eight
     await s.connect();
     const initial = Uint8Array.from(d.dpi),
       start = d.sends.length;
-    let state = await s.setDpi(1200, consent);
+    let state = (await s.setDpi(1200, consent)).state;
     assert.equal(state.dpi.current, 1200);
     assert.equal(state.telemetry.dpiY, 1200);
     assert.equal(d.writes.length, 1);
@@ -244,14 +244,14 @@ test('DPI writes preserve linked/split axes, disabled entries, RGB and all eight
     assert.ok(sequence.slice(0, setAt).some(q => q[0] === 0x90));
     assert.ok(sequence.slice(setAt + 1).some(q => q[0] === 0x90));
     for (let i = 8; i < 64; i++) if (![10, 11, 26, 27].includes(i)) assert.equal(d.dpi[i], initial[i]);
-    state = await s.setDpiStage(3, 2000, consent);
+    state = (await s.setDpiStage(3, 2000, consent)).state;
     assert.deepEqual(state.telemetry.dpiStages[2], { x: 2000, y: 1200 });
     assert.equal(state.dpi.stageAxes[3], 'x');
-    state = await s.setActiveDpiStage(3, consent);
+    state = (await s.setActiveDpiStage(3, consent)).state;
     assert.equal(state.activeDpiStage.current, 3);
     assert.equal(state.dpi.current, 2000);
     assert.equal(state.dpi.axes, 'x');
-    state = await s.setDpi(2500, consent);
+    state = (await s.setDpi(2500, consent)).state;
     assert.equal(state.telemetry.dpiY, 1200);
     assert.equal(d.dpi[3], 0xc7, 'GET byte 3 is not invented as a count');
     const writes = d.writes.length;
@@ -268,16 +268,16 @@ test('polling, lift-off, motion sync and snapping use individual SETs followed b
     try {
       await s.connect();
       const initial = Uint8Array.from(d.dpi);
-      assert.equal((await s.setPollingRate(500, consent)).pollingRate.current, 500);
+      assert.equal((await s.setPollingRate(500, consent)).state.pollingRate.current, 500);
       assert.deepEqual(d.dpi, initial);
       assert.equal(d.writes[0][0], 8);
       if (candidate.lod.length) {
         assert.equal(
-          (await s.setLiftOffDistance(candidate.lod[0], consent)).liftOffDistance.current,
+          (await s.setLiftOffDistance(candidate.lod[0], consent)).state.liftOffDistance.current,
           candidate.lod[0]
         );
-        assert.equal((await s.setMotionSync(false, consent)).motionSync.current, false);
-        assert.equal((await s.setAngleSnapping(true, consent)).angleSnapping.current, true);
+        assert.equal((await s.setMotionSync(false, consent)).state.motionSync.current, false);
+        assert.equal((await s.setAngleSnapping(true, consent)).state.angleSnapping.current, true);
         assert.deepEqual(
           d.writes.map(q => q[0]),
           [8, 17, 20, 18]
@@ -595,7 +595,7 @@ for (const candidate of VALKYRIE_CANDIDATES)
           await s.connect();
           const expected = d.dpi.slice();
           expected.set([18, 52, 86], 46);
-          const state = await s.setSettingGroup('valkyrie-color-3', { r: 18, g: 52, b: 86 }, consent);
+          const state = (await s.setSettingGroup('valkyrie-color-3', { r: 18, g: 52, b: 86 }, consent)).state;
           assert.deepEqual(d.dpi, expected);
           assert.equal(d.active, 1);
           assert.equal(d.profile, 2);
@@ -626,7 +626,8 @@ for (const candidate of VALKYRIE_CANDIDATES)
             view = new DataView(expected.buffer);
           view.setUint16(12, 50, true);
           view.setUint16(28, candidate.dpiMax, true);
-          const state = await s.setSettingGroup('valkyrie-axes-3', { x: 50, y: candidate.dpiMax }, consent);
+          const state = (await s.setSettingGroup('valkyrie-axes-3', { x: 50, y: candidate.dpiMax }, consent))
+            .state;
           assert.deepEqual(d.dpi, expected);
           assert.deepEqual(state.telemetry.dpiStages[2], { x: 50, y: candidate.dpiMax });
           assert.equal(state.dpi.stageAxes[3], 'x');
@@ -776,7 +777,7 @@ for (const candidate of VALKYRIE_CANDIDATES.slice(0, 1))
           d.onReceive = undefined;
           const state = await s.read();
           assert.equal(state.telemetry.dpiStages[0].x, 650);
-          assert.equal((await s.setPollingRate(500, consent)).pollingRate.current, 500);
+          assert.equal((await s.setPollingRate(500, consent)).state.pollingRate.current, 500);
         } finally {
           await s.disconnect();
         }
@@ -797,7 +798,7 @@ for (const candidate of VALKYRIE_CANDIDATES.slice(0, 1))
         );
         assert.equal(d.writes.length, 0);
         const original = d.dpi.slice(),
-          next = await s.setSettingGroup('valkyrie-ripple', { enabled: 1 }, consent);
+          next = (await s.setSettingGroup('valkyrie-ripple', { enabled: 1 }, consent)).state;
         assert.deepEqual([...d.writes[0].slice(0, 8)], [19, 1, 0, 0, 0, 0, 0, 235]);
         assert.ok(d.writes[0].slice(8).every(v => v === 0));
         assert.deepEqual(d.dpi, original);

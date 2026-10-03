@@ -257,7 +257,7 @@ test('DPI transaction targets actual active stage, confirms full snapshot, publi
   let published = 0;
   s.addEventListener('statechange', () => published++);
   await s.connect();
-  const state = await s.setDpi(26000, { confirm: true });
+  const state = (await s.setDpi(26000, { confirm: true })).state;
   assert.equal(published, 2);
   assert.equal(state.dpi.current, 26000);
   assert.equal(state.telemetry.dpiY, 850);
@@ -280,11 +280,11 @@ test('HTXU MID05 connects with a high inactive stage, writes 32000 and rejects 3
     assert.equal(writes(d).length, 0);
     // FIX-01's ceiling reached through FIX-04's semantics: a bare number sets X
     // and preserves the stage's own Y, which stage 0 holds at 1600.
-    const updated = await s.setDpi(32000, { confirm: true });
+    const updated = (await s.setDpi(32000, { confirm: true })).state;
     assert.equal(updated.dpi.current, 32000);
     assert.equal(updated.telemetry.dpiY, 1600);
     assert.equal(writes(d).length, 1);
-    const paired = await s.setDpi({ x: 32000, y: 32000 }, { confirm: true });
+    const paired = (await s.setDpi({ x: 32000, y: 32000 }, { confirm: true })).state;
     assert.equal(paired.dpi.current, 32000);
     assert.equal(paired.telemetry.dpiY, 32000);
     for (let i = 0; i < 44; i++) if (i < 12 || i > 15) assert.equal(d.bytes[i], original[i]);
@@ -314,7 +314,7 @@ test('shared controls can edit inactive stages and retain actual active DPI, sta
       offset = 12 + (selected - 1) * 4;
     assert.equal(state.dpi.axes, 'x');
     assert.equal(canDispatchHardwareWrite(state, s, 'dpiStage', value, selected), selected !== 2);
-    state = await performHardwareWrite(s, 'dpiStage', value, selected);
+    state = (await performHardwareWrite(s, 'dpiStage', value, selected)).state;
     assert.deepEqual(state.telemetry.dpiStages[selected - 1], { x: value, y: selected === 2 ? 850 : 26000 });
     assert.equal(state.telemetry.activeStage, 1);
     assert.equal(state.dpi.current, 1600);
@@ -362,8 +362,8 @@ test('polling writes preserve DPI; no-op never sendsSET', async () => {
   await s.setDpi(1600, { confirm: true });
   await s.setPollingRate(1000, { confirm: true });
   assert.equal(writes(d).length, 0);
-  const a = await s.setDpi(800, { confirm: true });
-  const b = await s.setPollingRate(8000, { confirm: true });
+  const a = (await s.setDpi(800, { confirm: true })).state;
+  const b = (await s.setPollingRate(8000, { confirm: true })).state;
   assert.equal(a.dpi.current, 800);
   assert.equal(b.dpi.current, 800);
   assert.equal(b.pollingRate.current, 8000);
@@ -509,7 +509,7 @@ test('non-echo SET acknowledgements require independently correct full-profile r
       d.emit(crc(ack));
     };
     if (applied) {
-      const state = await s.setPollingRate(500, { confirm: true });
+      const state = (await s.setPollingRate(500, { confirm: true })).state;
       assert.equal(state.pollingRate.current, 500);
       assert.equal(publications, 2);
       await s.disconnect();
@@ -569,17 +569,17 @@ test('FIX-04 paired writes copy caller values, preserve other stages and require
   const pending = s.setDpiStage(2, pair, { confirm: true });
   pair.x = 50;
   pair.y = 50;
-  let state = await pending;
+  let state = (await pending).state;
   assert.deepEqual(state.telemetry.dpiStages[1], { x: 12850, y: 26000 });
   assert.equal(state.telemetry.activeStage, 1);
   assert.equal(state.dpi.current, 1600);
-  state = await s.setDpi({ x: 800, y: 850 }, { confirm: true });
+  state = (await s.setDpi({ x: 800, y: 850 }, { confirm: true })).state;
   assert.equal(state.telemetry.dpiX, 800);
   assert.equal(state.telemetry.dpiY, 850);
-  state = await s.setDpi(900, { confirm: true });
+  state = (await s.setDpi(900, { confirm: true })).state;
   assert.equal(state.telemetry.dpiX, 900);
   assert.equal(state.telemetry.dpiY, 850);
-  state = await s.setDpi({ x: 900, y: 950 }, { confirm: true });
+  state = (await s.setDpi({ x: 900, y: 950 }, { confirm: true })).state;
   assert.equal(state.telemetry.dpiX, 900);
   assert.equal(state.telemetry.dpiY, 950);
   assert.equal(writes(d).length, 4);

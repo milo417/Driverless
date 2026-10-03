@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { DeviceDpiTable, DeviceSettingGroup } from './settings-types';
 import type { DeviceRuntimeState } from './runtime';
 import { DeviceError } from './core/device-error';
@@ -161,17 +162,24 @@ export interface RazerSessionOptions {
 export interface RazerSession extends EventTarget {
   connect(): Promise<RazerDeviceState>;
   read(): Promise<RazerDeviceState>;
-  setDpi(value: number, consent: { confirm: true }): Promise<RazerDeviceState>;
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<RazerDeviceState>;
-  setDpiTable(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<RazerDeviceState>;
-  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<RazerDeviceState>;
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<RazerDeviceState>;
-  setPollingRate(value: number, consent: { confirm: true }): Promise<RazerDeviceState>;
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<RazerDeviceState>>;
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<RazerDeviceState>>;
+  setDpiTable(
+    stages: { x: number; y: number }[],
+    consent: { confirm: true }
+  ): Promise<WriteResult<RazerDeviceState>>;
+  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<WriteResult<RazerDeviceState>>;
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<RazerDeviceState>>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<RazerDeviceState>>;
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<RazerDeviceState>;
+  ): Promise<WriteResult<RazerDeviceState>>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -510,7 +518,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     return current;
   }
 
-  private editFamilyDpi(value: number, consent: { confirm: true }): Promise<RazerDeviceState> {
+  private editFamilyDpi(value: number, consent: { confirm: true }): Promise<WriteResult<RazerDeviceState>> {
     return this.writeSetting({ setting: 'dpi' }, consent, () => {
       if (!Number.isInteger(value) || value < 100 || value > this.match.candidate.profile.dpiMax)
         throw this.fail('invalid-value', 'Invalid Razer DPI.', { setting: 'dpi' });
@@ -546,7 +554,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     stage: number | undefined,
     value: number | undefined,
     consent: { confirm: true }
-  ): Promise<RazerDeviceState> {
+  ): Promise<WriteResult<RazerDeviceState>> {
     return this.writeSetting(tableEditTarget(stage, value), consent, () => {
       const table = this.shown?.table;
       if (
@@ -958,7 +966,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     stage: number | undefined,
     value: number | undefined,
     consent: { confirm: true }
-  ): Promise<RazerDeviceState> {
+  ): Promise<WriteResult<RazerDeviceState>> {
     if (this.match.candidate.profile.format === 'openrazer')
       return this.editFamilyTable(stage, value, consent);
     return this.writeSetting(tableEditTarget(stage, value), consent, () => {
@@ -998,7 +1006,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       };
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<RazerDeviceState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<RazerDeviceState>> {
     // Do not let an omitted runtime argument accidentally become a stage-switch command.
     if (typeof value !== 'number')
       return Promise.reject(
@@ -1007,7 +1015,11 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     if (this.match.candidate.profile.format === 'openrazer') return this.editFamilyDpi(value, consent);
     return this.editDpiTable(undefined, value, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<RazerDeviceState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<RazerDeviceState>> {
     if (typeof stage !== 'number' || typeof value !== 'number')
       return Promise.reject(
         this.fail('invalid-value', 'Invalid Razer DPI stage edit.', {
@@ -1017,7 +1029,10 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       );
     return this.editDpiTable(stage, value, consent);
   }
-  setDpiTable(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<RazerDeviceState> {
+  setDpiTable(
+    stages: { x: number; y: number }[],
+    consent: { confirm: true }
+  ): Promise<WriteResult<RazerDeviceState>> {
     return this.writeSetting({ setting: 'dpiTable' }, consent, () => {
       if (!this.smartTrackingEndpoint() || !this.state?.dpiTable)
         throw this.fail('unavailable', 'Razer independent DPI table editing is unavailable.', {
@@ -1051,7 +1066,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       };
     });
   }
-  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<RazerDeviceState> {
+  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<WriteResult<RazerDeviceState>> {
     return this.writeSetting({ setting: 'sleepTimeout' }, consent, () => {
       if (!this.smartTrackingEndpoint() || !this.state?.sleepTimeout)
         throw this.fail('unavailable', 'Razer sleep timeout is unavailable.', {
@@ -1077,7 +1092,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       };
     });
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<RazerDeviceState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<RazerDeviceState>> {
     if (typeof stage !== 'number')
       return Promise.reject(
         this.fail('invalid-value', 'Invalid Razer DPI stage.', {
@@ -1087,7 +1102,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       );
     return this.editDpiTable(stage, undefined, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<RazerDeviceState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<RazerDeviceState>> {
     return this.writeSetting({ setting: 'pollingRate' }, consent, () => {
       if (!this.match.candidate.profile.pollingRates.includes(value))
         throw this.fail('invalid-value', 'Unsupported Razer polling rate.', {
@@ -1147,7 +1162,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<RazerDeviceState> {
+  ): Promise<WriteResult<RazerDeviceState>> {
     return this.writeSetting({ setting: 'settingGroup', item: id }, consent, () => {
       const group = this.state?.settingGroups?.find(group => group.id === id);
       if (!group || !this.smartTrackingEndpoint())

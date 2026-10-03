@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import type { WriteResult } from '../../lib/protocols/write-result';
 import { useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HardwareControls } from '../../components/mouse-controls/hardware-controls';
@@ -76,18 +77,17 @@ export function CorsairR01Fixture({ caseName = 'normal' }: { caseName?: string }
       void session.disconnect();
     };
   }, [observe, session]);
-  async function execute(
-    operation: (session: MouseSession) => Promise<DeviceRuntimeState>,
-    refresh = false,
-    onAccepted?: (next: DeviceRuntimeState) => void
+  async function execute<T>(
+    operation: (session: MouseSession) => Promise<T>,
+    accept: (result: T) => DeviceRuntimeState,
+    refresh = false
   ) {
     if (busy || readOnly || (stale && !refresh)) return undefined;
     setWorking(true);
     setError('');
     try {
       const next = await operation(session);
-      onAccepted?.(next);
-      setState(next);
+      setState(accept(next));
       setStale(false);
       return next;
     } catch (cause) {
@@ -128,7 +128,13 @@ export function CorsairR01Fixture({ caseName = 'normal' }: { caseName?: string }
       </button>
       <button
         disabled={!state || busy || readOnly}
-        onClick={() => void execute(current => current.read(), true)}
+        onClick={() =>
+          void execute(
+            current => current.read(),
+            next => next,
+            true
+          )
+        }
       >
         重新读取模拟设备
       </button>
@@ -142,10 +148,19 @@ export function CorsairR01Fixture({ caseName = 'normal' }: { caseName?: string }
         initialTab="performance"
         dpiSessionId={`corsair-r01-${caseName}`}
         onApply={(kind, value, stage) =>
-          execute(current => performHardwareWrite(current, kind, value, stage))
+          execute(
+            current => performHardwareWrite(current, kind, value, stage),
+            result => result.state
+          )
         }
         onApplyCommand={(command, onAccepted) =>
-          execute(current => performHardwareCommand(current, command), false, onAccepted)
+          execute(
+            current => performHardwareCommand(current, command),
+            (result: WriteResult) => {
+              onAccepted?.(result);
+              return result.state;
+            }
+          )
         }
       />
       <details open>

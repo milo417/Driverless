@@ -105,7 +105,7 @@ for (const profile of [0, 1, 4])
           { y: 51, x: 50 },
           { y: 1800, x: 1600 }
         ],
-        after = await s.setDpiTable(stages, yes);
+        after = (await s.setDpiTable(stages, yes)).state;
       assert.deepEqual(after.telemetry.dpiStages, [
         { x: 50, y: 51 },
         { x: 1600, y: 1800 }

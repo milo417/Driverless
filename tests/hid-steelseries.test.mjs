@@ -187,7 +187,7 @@ test('DPI write preserves other slots, active/count, verifies live then saves an
   const d = new Device();
   const s = session(d);
   await s.connect();
-  const result = await s.setDpi(1600, { confirm: true });
+  const result = (await s.setDpi(1600, { confirm: true })).state;
   assert.equal(result.dpi.current, 1600);
   assert.deepEqual(d.slots, [8, 36, 36, 0, 0]);
   assert.equal(d.active, 2);
@@ -208,7 +208,7 @@ test('polling writes validated code, no-op never stores', async () => {
   await s.setDpi(800, { confirm: true });
   await s.setPollingRate(1000, { confirm: true });
   assert.equal(mutations(d).length, 0);
-  const result = await s.setPollingRate(125, { confirm: true });
+  const result = (await s.setPollingRate(125, { confirm: true })).state;
   assert.equal(result.pollingRate.current, 125);
   assert.deepEqual(
     mutations(d).map(b => Array.from(b.slice(0, 3))),
@@ -377,7 +377,7 @@ test('active-stage switch publishes actual DPI, preserves hidden slots and verif
     const initial = await s.connect();
     assert.deepEqual(initial.activeDpiStage, { current: 2, options: [1, 2, 3] });
     const slots = [...d.slots];
-    const result = await s.setActiveDpiStage(1, { confirm: true });
+    const result = (await s.setActiveDpiStage(1, { confirm: true })).state;
     assert.deepEqual(result.activeDpiStage, { current: 1, options: [1, 2, 3] });
     assert.equal(result.telemetry.activeStage, 1);
     assert.equal(result.dpi.current, 400);
@@ -399,7 +399,7 @@ test('active-stage switch publishes actual DPI, preserves hidden slots and verif
       assert.equal(commands.filter(bytes => bytes[0] === 0x13).length, 10);
       assert.equal(commands.filter(bytes => bytes[0] === 0x14).length, 2);
     }
-    assert.equal((await s.setActiveDpiStage(3, { confirm: true })).dpi.current, 1600);
+    assert.equal((await s.setActiveDpiStage(3, { confirm: true })).state.dpi.current, 1600);
   } finally {
     await s.disconnect();
   }
@@ -417,7 +417,7 @@ test('active-stage invalid values and absent consent do zero I/O; no-op never wr
       await assert.rejects(s.setActiveDpiStage(stage, { confirm: true }));
     assert.equal(d.sends.length, sends);
     assert.equal(d.opened, true);
-    const state = await s.setActiveDpiStage(2, { confirm: true });
+    const state = (await s.setActiveDpiStage(2, { confirm: true })).state;
     assert.equal(state.activeDpiStage.current, 2);
     assert.equal(mutations(d).length, 0);
   } finally {

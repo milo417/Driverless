@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidCollection, HidDevice } from '../hid';
 import { reportBytes } from './core/descriptor';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
@@ -335,7 +336,7 @@ class Session extends HidSession<DeviceRuntimeState, KsnakeConfig> implements Mo
     value: number,
     consent: { confirm: true },
     stage?: number
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (
         operation === 'dpi'
@@ -397,22 +398,30 @@ class Session extends HidSession<DeviceRuntimeState, KsnakeConfig> implements Mo
       };
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.setConfig({ setting: 'dpi' }, 'dpi', value, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.setConfig({ setting: 'dpiStage', item: stage }, 'dpi', value, consent, stage);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.setConfig({ setting: 'activeDpiStage', item: stage }, 'stage', stage, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.setConfig({ setting: 'pollingRate' }, 'polling', value, consent);
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.setConfig({ setting: 'liftOffDistance' }, 'lod', value, consent);
   }
-  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setButtonAction(
+    button: number,
+    actionId: string,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'buttonAction', item: button }, consent, () => {
       const action = KSNAKE_BUTTON_ACTIONS.find(row => row.id === actionId);
       if (!action || !Number.isInteger(button) || button < 2 || button > 6)

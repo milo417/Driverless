@@ -130,7 +130,7 @@ test('formal factory reads AA independently and shared button command verifies l
     assert.equal(canApplyHardwareCommand(initial, command(3, 'mouse:forward')), true);
     assert.equal(canApplyHardwareCommand(initial, command(1, 'mouse:right')), false);
     assert.equal(canApplyHardwareCommand(initial, command(7, 'mouse:left')), false);
-    const state = await performHardwareCommand(s, command(3, 'mouse:forward'));
+    const state = (await performHardwareCommand(s, command(3, 'mouse:forward'))).state;
     assert.equal(state.buttonActions.buttons[2].current, 'mouse:forward');
     const expected = original();
     expected[10] = 5;
@@ -240,7 +240,7 @@ test('well-framed optional numeric failures do not disable button remapping', as
   d.brightness = 101;
   try {
     await s.connect();
-    const state = await s.setButtonAction(3, 'mouse:left', consent);
+    const state = (await s.setButtonAction(3, 'mouse:left', consent)).state;
     assert.equal(state.buttonActions.buttons[2].current, 'mouse:left');
     assert.equal(state.pollingRate, undefined);
     assert.deepEqual(
@@ -323,7 +323,7 @@ test('left click can move only after another physical button has been assigned i
   try {
     await s.connect();
     await s.setButtonAction(2, 'mouse:left', consent);
-    const state = await s.setButtonAction(1, 'mouse:right', consent);
+    const state = (await s.setButtonAction(1, 'mouse:right', consent)).state;
     assert.equal(state.buttonActions.buttons[0].current, 'mouse:right');
     assert.equal(state.buttonActions.buttons[1].current, 'mouse:left');
     assert.deepEqual(d.buttonBytes.slice(30), original().slice(30));

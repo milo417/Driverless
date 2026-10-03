@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError, OptionalReadFailure, toDeviceError } from './core/device-error';
@@ -379,14 +380,14 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     setting: keyof typeof SETTING_TARGETS,
     value: number,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.edit(SETTING_TARGETS[setting], [{ setting, value }], consent);
   }
   private edit(
     target: WriteTarget,
     changes: { setting: AulaSetting; value: number }[],
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (changes.some(({ setting, value }) => !validAulaSetting(setting, value)))
         throw this.fail('invalid-value', 'Unsupported AULA setting value.', {
@@ -442,27 +443,30 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       };
     });
   }
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return typeof value === 'boolean'
       ? this.set('motion-sync', Number(value), consent)
       : Promise.reject(
           this.fail('invalid-value', 'Expected a boolean.', { keepSession: true, setting: 'motionSync' })
         );
   }
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return typeof value === 'boolean'
       ? this.set('angle-snapping', Number(value), consent)
       : Promise.reject(
           this.fail('invalid-value', 'Expected a boolean.', { keepSession: true, setting: 'angleSnapping' })
         );
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('lod', value, consent);
   }
-  setDebounce(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDebounce(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('debounce', value, consent);
   }
-  private setActiveStage(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  private setActiveStage(
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'settingGroup', item: 'aula-active-dpi-stage' }, consent, () => {
       if (!Number.isInteger(value) || value < 1 || value > (this.shown?.stage?.count ?? 0))
         throw this.fail('invalid-value', 'Unsupported AULA active DPI stage.', { setting: 'settingGroup' });
@@ -505,7 +509,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     const field =
       id === 'aula-ripple'
         ? 'enabled'
@@ -531,7 +535,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     if (id === 'aula-active-dpi-stage') return this.setActiveStage(values.stage, consent);
     return this.set(id === 'aula-ripple' ? 'ripple' : 'sleep', values[field], consent);
   }
-  setDpi(): Promise<DeviceRuntimeState> {
+  setDpi(): Promise<WriteResult<DeviceRuntimeState>> {
     return Promise.reject(
       this.fail('unsupported', 'AULA numeric DPI editing is not implemented.', {
         keepSession: true,
@@ -539,7 +543,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       })
     );
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     if (!this.shown || !aulaPollingOptions(this.match.productId, this.shown.identity).includes(value))
       return Promise.reject(
         this.fail('invalid-value', 'Unsupported AULA endpoint polling rate.', {

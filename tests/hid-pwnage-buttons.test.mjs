@@ -80,7 +80,7 @@ for (const profile of [0, 4])
       assert.equal(state.buttonActions.buttons.length, 5);
       assert.equal(state.buttonActions.keyboard.modifierMask, 15);
       assert.deepEqual(state.buttonActions.buttons[0].options, ['left-click']);
-      const after = await s.setButtonAction(5, 'dpi-cycle-up', yes),
+      const after = (await s.setButtonAction(5, 'dpi-cycle-up', yes)).state,
         writes = d.writes();
       assert.equal(writes.length, 1);
       assert.equal(
@@ -100,7 +100,7 @@ for (const profile of [0, 4])
 test('Pwnage keyboard combination applies the native modifier byte and independent readback', async () => {
   const { d, s } = await connect();
   try {
-    const state = await s.setKeyboardBinding(4, { modifiers: 3, usage: 40 }, yes);
+    const state = (await s.setKeyboardBinding(4, { modifiers: 3, usage: 40 }, yes)).state;
     assert.equal(d.writes().length, 1);
     assert.deepEqual(state.buttonActions.buttons[3].keyboard, { modifiers: 3, usage: 40 });
     assert.equal(
@@ -126,7 +126,7 @@ test('Pwnage disabled state is read exactly, and the final left-click binding st
     await assert.rejects(s.setKeyboardBinding(1, { usage: 4, modifiers: 0 }, yes), /left-click/);
     assert.equal(d.writes().length, 0);
     await s.setButtonAction(4, 'left-click', yes);
-    const disabled = await s.setButtonAction(1, 'disabled', yes);
+    const disabled = (await s.setButtonAction(1, 'disabled', yes)).state;
     assert.equal(disabled.buttonActions.buttons[0].current, 'disabled');
     assert.equal(disabled.buttonActions.buttons[3].current, 'left-click');
     assert.equal(d.writes().length, 2);

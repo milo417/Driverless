@@ -282,7 +282,7 @@ for (const sensor of ['3950', '3955'])
     try {
       const before = device.memory.slice(),
         wide = sensor === '3955';
-      let state = await session.setDpi(1600, consent);
+      let state = (await session.setDpi(1600, consent)).state;
       assert.equal(state.dpi.current, 1600);
       assert.equal(state.telemetry.dpiY, 1600);
       const expected = before.slice();
@@ -291,11 +291,11 @@ for (const sensor of ['3950', '3955'])
       assert.equal(device.writes().length, 1);
       const writeIndex = device.io.findIndex(q => q[0] === 7);
       assert.equal(device.io[writeIndex + 1][0], 8);
-      state = await session.setDpiStage(3, wide ? 50000 : 30000, consent);
+      state = (await session.setDpiStage(3, wide ? 50000 : 30000, consent)).state;
       assert.equal(state.telemetry.dpiStages[2].x, wide ? 50000 : 30000);
-      state = await session.setActiveDpiStage(3, consent);
+      state = (await session.setActiveDpiStage(3, consent)).state;
       assert.equal(state.activeDpiStage.current, 3);
-      state = await session.setPollingRate(8000, consent);
+      state = (await session.setPollingRate(8000, consent)).state;
       assert.equal(state.pollingRate.current, 8000);
       assert.equal(device.memory[0], 64);
       assert.equal(device.memory[4], 2);
@@ -323,7 +323,7 @@ test('source controls and coupled sleep fields retain non-target state', async (
     await session.setSettingGroup('scanning20k', { enabled: 1 }, consent);
     assert.equal(device.memory[8], 1);
     const writes = device.writes().length,
-      state = await session.setSleepTimeout(30, consent);
+      state = (await session.setSleepTimeout(30, consent)).state;
     assert.equal(device.writes().length, writes + 2);
     assert.deepEqual([...device.memory.slice(173, 175)], [180, 161]);
     assert.deepEqual([...device.memory.slice(183, 185)], [180, 161]);
@@ -639,7 +639,7 @@ test('all fixed Scyrox actions and all six buttons preserve other keys, macro re
       await s.connect();
       const expected = d.memory.slice();
       for (const [id, type, value] of vectors) {
-        const state = await s.setButtonAction(5, id, consent);
+        const state = (await s.setButtonAction(5, id, consent)).state;
         const data = [type, value >>> 8, value & 255];
         data.push((85 - data.reduce((a, b) => a + b, 0)) & 255);
         expected.set(data, 112);
@@ -681,7 +681,7 @@ test('all media actions use the button own shortcut slot, bind after data, and p
       data = [2, 130, usage & 255, usage >>> 8, 66, usage & 255, usage >>> 8];
     data.push((85 - data.reduce((a, b) => a + b, 0)) & 255);
     const before = d.writes().length,
-      state = await s.setButtonAction(5, action.id, consent);
+      state = (await s.setButtonAction(5, action.id, consent)).state;
     expected.set(data, 384);
     expected.set([5, 0, 0, 80], 112);
     assert.deepEqual(d.memory, expected);
@@ -703,7 +703,7 @@ test('keyboard shortcuts copy caller values, preserve other storage, and accept 
   const pending = s.setKeyboardBinding(4, binding, consent);
   binding.usage = 4;
   binding.modifiers = 0;
-  const state = await pending;
+  const state = (await pending).state;
   expected.set([6, 128, 1, 0, 128, 2, 0, 129, 41, 0, 65, 41, 0, 64, 2, 0, 64, 1, 0, 181], 352);
   expected.set([5, 0, 0, 80], 108);
   assert.deepEqual(d.memory, expected);
@@ -777,11 +777,11 @@ test('keyboard vocabulary and modifier combinations round-trip the real session 
   const { device: d, session: s } = await connected();
   for (const { usage, label } of buttons.SCYROX_KEYBOARD_USAGES) {
     assert.equal(typeof label.en, 'string');
-    const state = await s.setKeyboardBinding(5, { usage, modifiers: 0 }, consent);
+    const state = (await s.setKeyboardBinding(5, { usage, modifiers: 0 }, consent)).state;
     assert.deepEqual(state.buttonActions.buttons[4].keyboard, { usage, modifiers: 0 });
   }
   for (const modifiers of buttons.SCYROX_KEYBOARD_MODIFIERS) {
-    const state = await s.setKeyboardBinding(5, { usage: 6, modifiers }, consent);
+    const state = (await s.setKeyboardBinding(5, { usage: 6, modifiers }, consent)).state;
     assert.deepEqual(state.buttonActions.buttons[4].keyboard, { usage: 6, modifiers });
   }
   assert.ok(d.writes().every(row => row[0] === 7));
@@ -896,7 +896,7 @@ test('Scyrox macro save disables its live binding, retains exact actions/timing,
     events[0].usage = 5;
     events[2].usage = 5;
     events[1].milliseconds = 65535;
-    const state = await session.setMacro(4, events, consent),
+    const state = (await session.setMacro(4, events, consent)).state,
       writes = device.writes();
     assert.deepEqual([...writes[0].slice(2, 9)], [0, 108, 4, 0, 0, 0, 85]);
     assert.deepEqual([...writes.at(-1).slice(2, 9)], [0, 108, 4, 6, 3, 1, 75]);
@@ -914,16 +914,16 @@ test('Scyrox macro save disables its live binding, retains exact actions/timing,
 test('Scyrox saves an empty slot before binding, supports repeat 250, and deletes with all 384 bytes cleared', async () => {
   const { session, device } = await connectedMacros({ bound: false });
   try {
-    let state = await session.setMacro(5, scyroxMacroTap, consent);
+    let state = (await session.setMacro(5, scyroxMacroTap, consent)).state;
     assert.deepEqual(state.macros.slots[4].events, scyroxMacroTap);
     const writes = device.writes(),
       countWrite = writes.findLast(q => q[2] * 256 + q[3] === 768 + 4 * 384 + 31);
     assert.equal(countWrite[4], 1);
     assert.equal(countWrite[5], 2);
     assert.equal(writes.at(-1), countWrite);
-    state = await session.setMacroBinding(5, { slot: 5, mode: 'repeat', repeat: 250 }, consent);
+    state = (await session.setMacroBinding(5, { slot: 5, mode: 'repeat', repeat: 250 }, consent)).state;
     assert.equal(state.buttonActions.buttons[4].macro.repeat, 250);
-    state = await session.deleteMacro(5, consent);
+    state = (await session.deleteMacro(5, consent)).state;
     assert.deepEqual(state.macros.slots[4].events, []);
     assert.equal(state.buttonActions.buttons[4].current, 'mouse.disabled');
     assert.ok(device.memory.slice(2304, 2688).every(byte => byte === 0));

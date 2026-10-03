@@ -200,7 +200,7 @@ for (const connection of ['wired', 'receiver'])
         start = d.sends.length;
       const pending = s.setSettingGroup(command.groupId, command.values, { confirm: true });
       command.values.brightness = 10;
-      const next = await pending;
+      const next = (await pending).state;
       assert.deepEqual(next.telemetry.mouseLed, [0, 3]);
       assert.deepEqual(d.stages, before);
       assert.deepEqual(d.colors, colors);
@@ -220,11 +220,13 @@ for (const connection of ['wired', 'receiver'])
       });
       assert.equal(d.sends.filter(frame => frame[2] === 2).length, count);
       if (connection === 'receiver') {
-        const result = await performHardwareCommand(s, {
-          kind: 'settingGroup',
-          groupId: 'dongleLed',
-          values: { enabled: 0 }
-        });
+        const result = (
+          await performHardwareCommand(s, {
+            kind: 'settingGroup',
+            groupId: 'dongleLed',
+            values: { enabled: 0 }
+          })
+        ).state;
         assert.equal(result.telemetry.dongleLed, 0);
         assert.deepEqual(d.mouseLed, [0, 3]);
       } else {
@@ -861,13 +863,13 @@ test('Pulsar writes follow source frame vectors and independently GET all change
     session = sessionFor(device);
   try {
     await session.connect();
-    const changed = await session.setDpi(1701, { confirm: true });
+    const changed = (await session.setDpi(1701, { confirm: true })).state;
     assert.equal(changed.dpi.current, 1701);
     assert.equal(changed.dpi.axes, 'x');
     assert.equal(changed.telemetry.dpiY, 800);
     assert.equal(changed.telemetry.dpiStages[1].bound, false);
     assert.deepEqual(changed.telemetry.dpiStages[0], { x: 400, y: 400, bound: true });
-    assert.equal((await session.setPollingRate(500, { confirm: true })).pollingRate.current, 500);
+    assert.equal((await session.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
     assert.deepEqual(
       device.sends.filter(q => q[2] === 2).map(q => q[1]),
       [4, 2, 7]
@@ -891,7 +893,7 @@ test('Pulsar battery-only no-op publishes the fresh state without a SET', async 
     session.addEventListener('statechange', event => published.push(event.detail));
     await session.connect();
     device.battery = 18;
-    const state = await session.setDpi(1600, { confirm: true });
+    const state = (await session.setDpi(1600, { confirm: true })).state;
     assert.equal(state.telemetry.batteryPercent, 90);
     assert.deepEqual(published.at(-1), state);
     assert.equal(published.length, 2);
@@ -907,7 +909,7 @@ test('Pulsar bound DPI writes update both axes; independent stages remain untouc
   const session = sessionFor(device);
   try {
     await session.connect();
-    const state = await session.setDpi(51, { confirm: true });
+    const state = (await session.setDpi(51, { confirm: true })).state;
     assert.equal(state.dpi.axes, 'xy');
     assert.equal(state.telemetry.dpiX, 51);
     assert.equal(state.telemetry.dpiY, 51);
@@ -927,8 +929,8 @@ for (const kind of ['current', 'stored'])
       await session.connect();
       const state =
         kind === 'current'
-          ? await session.setDpi(400, { confirm: true })
-          : await session.setDpiStage(1, 400, { confirm: true });
+          ? (await session.setDpi(400, { confirm: true })).state
+          : (await session.setDpiStage(1, 400, { confirm: true })).state;
       assert.deepEqual(state.telemetry.dpiStages, [
         { x: 400, y: 400, bound: true },
         { x: 1600, y: 800, bound: false }
@@ -953,7 +955,7 @@ test('Pulsar stored-stage edits and active-stage switches preserve bindings and 
     const initial = await session.connect();
     assert.deepEqual(initial.dpi.editableStages, [1, 2]);
     assert.deepEqual(initial.activeDpiStage, { current: 2, options: [1, 2] });
-    const edited = await session.setDpiStage(1, 1200, { confirm: true });
+    const edited = (await session.setDpiStage(1, 1200, { confirm: true })).state;
     assert.equal(edited.dpi.current, 1600);
     assert.equal(edited.dpi.axes, 'x');
     assert.equal(edited.activeDpiStage.current, 2);
@@ -961,11 +963,11 @@ test('Pulsar stored-stage edits and active-stage switches preserve bindings and 
       { x: 1200, y: 1200, bound: true },
       { x: 1600, y: 800, bound: false }
     ]);
-    const independent = await session.setDpiStage(2, 1701, { confirm: true });
+    const independent = (await session.setDpiStage(2, 1701, { confirm: true })).state;
     assert.equal(independent.dpi.current, 1701);
     assert.equal(independent.telemetry.dpiY, 800);
     assert.deepEqual(independent.telemetry.dpiStages[1], { x: 1701, y: 800, bound: false });
-    const active = await session.setActiveDpiStage(1, { confirm: true });
+    const active = (await session.setActiveDpiStage(1, { confirm: true })).state;
     assert.equal(active.dpi.current, 1200);
     assert.equal(active.dpi.axes, 'xy');
     assert.equal(active.activeDpiStage.current, 1);
@@ -1091,7 +1093,7 @@ test('Pulsar a queued refresh invalidates edits only when configuration changes'
       assert.equal(results[0].status, 'fulfilled');
       assert.equal(results[1].status, changed ? 'rejected' : 'fulfilled');
       assert.equal(device.sends.filter(q => q[2] === 2).length, changed ? 0 : 2);
-      if (!changed) assert.equal(results[1].value.telemetry.batteryPercent, 90);
+      if (!changed) assert.equal(results[1].value.state.telemetry.batteryPercent, 90);
     } finally {
       await session.disconnect();
     }
@@ -1129,7 +1131,7 @@ test('Pulsar advanced writes preserve sensor mode and all known configuration', 
       s = sessionFor(d);
     try {
       const before = await s.connect();
-      const next = await s[method](value, { confirm: true });
+      const next = (await s[method](value, { confirm: true })).state;
       assert.equal(next[method === 'setMotionSync' ? 'motionSync' : 'liftOffDistance'].current, value);
       assert.deepEqual(next.telemetry.dpiStages, before.telemetry.dpiStages);
       assert.equal(next.telemetry.activeProfile, before.telemetry.activeProfile);
@@ -1160,7 +1162,7 @@ test('Pulsar absent optional responses leave legacy DPI usable', async () => {
     await assert.rejects(s.setMotionSync(true, { confirm: true }));
     await assert.rejects(s.setLiftOffDistance(1, { confirm: true }));
     assert.equal(d.sends.length, count);
-    assert.equal((await s.setDpi(1800, { confirm: true })).dpi.current, 1800);
+    assert.equal((await s.setDpi(1800, { confirm: true })).state.dpi.current, 1800);
   } finally {
     await s.disconnect();
   }
@@ -1291,20 +1293,20 @@ test('Pulsar angle and sensor mode settings roundtrip across both endpoints pres
       assert.equal(state.angleSnapping.current, false);
       assert.equal(state.settingGroups[0].fields[0].current, 1);
       for (let degrees = -30; degrees <= 30; degrees++) {
-        state = await s.setAngleTuning(degrees, { confirm: true });
+        state = (await s.setAngleTuning(degrees, { confirm: true })).state;
         assert.equal(state.angleTuning.current, degrees);
         assert.deepEqual(d.angleTune, [Number(degrees !== 0), degrees & 255]);
         assert.deepEqual(state.telemetry.dpiStages, stages);
         assert.deepEqual(d.sensorSettings, [1, 0]);
       }
-      state = await s.setAngleSnapping(true, { confirm: true });
+      state = (await s.setAngleSnapping(true, { confirm: true })).state;
       assert.equal(state.angleSnapping.current, true);
-      state = await s.setSettingGroup('sensorMode', { mode: 0 }, { confirm: true });
+      state = (await s.setSettingGroup('sensorMode', { mode: 0 }, { confirm: true })).state;
       assert.deepEqual(d.sensorSettings, [0, 0]);
       assert.equal(state.motionSync.current, false);
-      state = await s.setMotionSync(true, { confirm: true });
+      state = (await s.setMotionSync(true, { confirm: true })).state;
       assert.deepEqual(d.sensorSettings, [0, 1]);
-      state = await s.setSettingGroup('sensorMode', { mode: 1 }, { confirm: true });
+      state = (await s.setSettingGroup('sensorMode', { mode: 1 }, { confirm: true })).state;
       assert.deepEqual(d.sensorSettings, [1, 1]);
       assert.equal(state.motionSync.current, true);
       const writes = d.sends.filter(q => q[2] === 2).length;
@@ -1494,7 +1496,7 @@ test('Pulsar DPI color editing preserves all six DPI records, other colors and s
         const before = structuredClone(d.colors),
           color = { r: stage === 6 ? 0 : 255, g: stage, b: 255 };
         before[stage - 1] = [stage, color.r, color.g, color.b];
-        const state = await s.setDpiColor(stage, color, { confirm: true });
+        const state = (await s.setDpiColor(stage, color, { confirm: true })).state;
         assert.deepEqual(d.colors, before);
         assert.deepEqual(state.dpiColors.colors[stage - 1], color);
         assert.deepEqual(state.telemetry.dpiStages, original.telemetry.dpiStages);
@@ -1575,7 +1577,7 @@ test('Pulsar color validation has zero I/O and captures invocation values', asyn
     const color = { r: 0, g: 0, b: 0 };
     const write = s.setDpiColor(1, color, { confirm: true });
     color.r = 255;
-    assert.deepEqual((await write).dpiColors.colors[0], { r: 0, g: 0, b: 0 });
+    assert.deepEqual((await write).state.dpiColors.colors[0], { r: 0, g: 0, b: 0 });
   } finally {
     await s.disconnect();
   }

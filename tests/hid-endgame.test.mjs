@@ -132,16 +132,16 @@ test('XM2 8K 3367:1966 exposes only the independently compared wired configurati
       ['endgame-dpi-1-axes', 'endgame-dpi-2-axes', 'endgame-dpi-3-axes']
     );
     const original = d.bytes.slice();
-    const after = await s.setDpiStage(2, 26000, { confirm: true });
+    const after = (await s.setDpiStage(2, 26000, { confirm: true })).state;
     assert.equal(after.dpiStageControls.stages[1].value, 26000);
     for (let i = 0; i < 1024; i++) if (i < 40 || i > 44) assert.equal(d.bytes[i], original[i]);
-    assert.equal((await s.setLiftOffDistance(2, { confirm: true })).liftOffDistance.current, 2);
-    assert.equal((await s.setMotionSync(true, { confirm: true })).motionSync.current, true);
+    assert.equal((await s.setLiftOffDistance(2, { confirm: true })).state.liftOffDistance.current, 2);
+    assert.equal((await s.setMotionSync(true, { confirm: true })).state.motionSync.current, true);
     const sends = d.sends.length;
     await assert.rejects(s.setPollingRate(8000, { confirm: true }), /Motion Sync/);
     assert.equal(d.sends.length, sends);
     await s.setMotionSync(false, { confirm: true });
-    assert.equal((await s.setPollingRate(8000, { confirm: true })).pollingRate.current, 8000);
+    assert.equal((await s.setPollingRate(8000, { confirm: true })).state.pollingRate.current, 8000);
     const stores = d.sends.filter(row => row.id === 0xa0).length;
     await assert.rejects(s.setDpiStage(1, 30000, { confirm: true }));
     await assert.rejects(s.setPollingRate(500, { confirm: true }));
@@ -184,7 +184,7 @@ test('Purple Frost 3367:1976 has its own 50-step DPI range and A7 LOD encoding',
       ['endgame-dpi-1-axes', 'endgame-dpi-2-axes', 'endgame-dpi-3-axes']
     );
     const before = d.bytes.slice();
-    state = await s.setDpiStage(2, 30000, { confirm: true });
+    state = (await s.setDpiStage(2, 30000, { confirm: true })).state;
     assert.equal(state.dpiStageControls.stages[1].value, 30000);
     for (let i = 0; i < 1024; i++) if (i < 40 || i > 44) assert.equal(d.bytes[i], before[i]);
     for (const [value, code] of [
@@ -193,17 +193,17 @@ test('Purple Frost 3367:1976 has its own 50-step DPI range and A7 LOD encoding',
       [0.7, 0xa7]
     ]) {
       const snapshot = d.bytes.slice();
-      state = await s.setLiftOffDistance(value, { confirm: true });
+      state = (await s.setLiftOffDistance(value, { confirm: true })).state;
       assert.equal(d.bytes[9], code);
       assert.equal(state.liftOffDistance.current, value);
       for (let i = 0; i < 1024; i++) if (i !== 9) assert.equal(d.bytes[i], snapshot[i]);
     }
-    state = await s.setPollingRate(8000, { confirm: true });
-    state = await s.setMotionSync(true, { confirm: true });
+    state = (await s.setPollingRate(8000, { confirm: true })).state;
+    state = (await s.setMotionSync(true, { confirm: true })).state;
     assert.equal(state.pollingRate.current, 8000);
     assert.equal(state.motionSync.current, true);
     await s.setPollingRate(1000, { confirm: true });
-    state = await s.setPollingRate(8000, { confirm: true });
+    state = (await s.setPollingRate(8000, { confirm: true })).state;
     assert.equal(state.motionSync.current, true);
     const count = d.sends.length;
     for (const value of [0, 0.8, 1.7, 3])
@@ -347,14 +347,14 @@ test('v2 tuning reaches shared controls with exact labels, no-op handling and in
     const draft = { mode: 2 };
     const pending = s.setSettingGroup('cpiDownshift', draft, { confirm: true });
     draft.mode = 0;
-    state = await pending;
+    state = (await pending).state;
     assert.deepEqual(d.bytes, expected);
     assert.equal(state.settingGroups.find(group => group.id === 'cpiDownshift').fields[0].current, 2);
     const writes = d.sends.filter(row => row.id === 0xa0).length;
     await s.setSettingGroup('cpiDownshift', { mode: 2 }, { confirm: true });
     assert.equal(d.sends.filter(row => row.id === 0xa0).length, writes);
     expected[11] = 0xa9;
-    state = await s.setSettingGroup('smoothing', { mode: 1 }, { confirm: true });
+    state = (await s.setSettingGroup('smoothing', { mode: 1 }, { confirm: true })).state;
     assert.deepEqual(d.bytes, expected);
     assert.equal(state.settingGroups.find(group => group.id === 'cpiDownshift').fields[0].current, 2);
     assert.equal(state.settingGroups.find(group => group.id === 'smoothing').fields[0].current, 1);
@@ -420,14 +420,14 @@ test('OP1 8K v2 3367:1978 retains its piecewise range and the independently matc
     assert.equal(state.hardwareVerified, false);
     assert.equal(state.connection, 'wired');
     assert.equal(state.dpi, undefined);
-    state = await s.setDpiStage(3, 30000, { confirm: true });
+    state = (await s.setDpiStage(3, 30000, { confirm: true })).state;
     assert.equal(state.dpiStageControls.stages[2].value, 30000);
-    state = await s.setPollingRate(125, { confirm: true });
+    state = (await s.setPollingRate(125, { confirm: true })).state;
     assert.equal(state.pollingRate.current, 125);
-    state = await s.setLiftOffDistance(1.7, { confirm: true });
+    state = (await s.setLiftOffDistance(1.7, { confirm: true })).state;
     assert.equal(d.bytes[9], 10);
     assert.equal(state.liftOffDistance.current, 1.7);
-    state = await s.setSettingGroup('smoothing', { mode: 2 }, { confirm: true });
+    state = (await s.setSettingGroup('smoothing', { mode: 2 }, { confirm: true })).state;
     assert.equal(d.bytes[11], 2);
     assert.equal(state.settingGroups.find(group => group.id === 'smoothing').fields[0].current, 2);
     assert.equal(
@@ -499,7 +499,7 @@ test('confirmed stage write queries twice, stores once, checks status and reads 
   s.addEventListener('statechange', () => publications++);
   await s.connect();
   const original = Uint8Array.from(d.bytes);
-  const state = await s.setDpiStage(2, 1600, { confirm: true });
+  const state = (await s.setDpiStage(2, 1600, { confirm: true })).state;
   assert.equal(publications, 2);
   assert.equal(state.dpiStageControls.stages[1].value, 1600);
   assert.deepEqual(
@@ -516,7 +516,7 @@ test('polling write preserves unrelated bytes and publishes v2 discrete DPI valu
   const initial = await s.connect();
   assert.equal(initial.dpiStageControls.values.length, 1400);
   const original = Uint8Array.from(d.bytes);
-  const state = await s.setPollingRate(125, { confirm: true });
+  const state = (await s.setPollingRate(125, { confirm: true })).state;
   assert.equal(state.pollingRate.current, 125);
   for (let i = 0; i < 1024; i++) if (i !== 5) assert.equal(d.bytes[i], original[i]);
   await s.disconnect();
@@ -692,7 +692,7 @@ test('Endgame displayed Motion Sync and Glass Mode reject polling before I/O wit
       assert.equal(d.sends.length, sends);
       assert.equal(d.opened, true);
       await s.read();
-      const state = await s.setDpiStage(1, 800, { confirm: true });
+      const state = (await s.setDpiStage(1, 800, { confirm: true })).state;
       assert.equal(state.dpiStageControls.stages[0].value, 800);
       assert.equal(d.sends.filter(x => x.id === 0xa0).length, 1);
     } finally {
@@ -825,7 +825,7 @@ test('XM2 v2 exposes Force max Sensor FPS as a complete performance setting with
     assert.equal(canDispatchHardwareCommand(initial, s, command), true);
     const pending = s.setSettingGroup('forceMaxSensorFps', values, { confirm: true });
     values.enabled = 0;
-    const changed = await pending;
+    const changed = (await pending).state;
     assert.equal(changed.settingGroups.find(entry => entry.id === 'forceMaxSensorFps').fields[0].current, 1);
     assert.deepEqual(d.bytes, expected);
     assert.deepEqual(
@@ -888,7 +888,7 @@ for (const [pid, method, value, offset, code, key] of [
       assert.equal(initial[key].current, key === 'motionSync' ? false : pid === 0x1980 ? 0.8 : 1);
       const expected = d.bytes.slice();
       expected[offset] = code;
-      const next = await s[method](value, { confirm: true });
+      const next = (await s[method](value, { confirm: true })).state;
       assert.equal(next[key].current, value);
       assert.deepEqual(d.bytes, expected);
       assert.deepEqual(
@@ -900,7 +900,7 @@ for (const [pid, method, value, offset, code, key] of [
       assert.equal(d.sends.filter(x => x.id === 0xa0).length, stores);
       if (key === 'motionSync') {
         assert.equal(next.pollingRate.options.includes(8000), pid === 0x1980);
-        const off = await s.setMotionSync(false, { confirm: true });
+        const off = (await s.setMotionSync(false, { confirm: true })).state;
         assert.equal(off.motionSync.current, false);
         assert.equal(off.pollingRate.options.includes(8000), true);
         expected[12] = 0;
@@ -983,7 +983,7 @@ test('OP1 observed 8k with stored Motion Sync keeps the current option so the ra
     assert.equal(canDispatchHardwareWrite(state, s, 'pollingRate', 4000), true);
     assert.equal(canApplyHardwareValue(state, 'motionSync', 0), false);
     await assert.rejects(s.setMotionSync(false, { confirm: true }));
-    const next = await performHardwareWrite(s, 'pollingRate', 4000);
+    const next = (await performHardwareWrite(s, 'pollingRate', 4000)).state;
     assert.deepEqual(
       d.sends.map(x => x.id),
       [0xa1, 0xa1, 0xa1, 0xa1, 0xa0, 0xa1, 0xa1]

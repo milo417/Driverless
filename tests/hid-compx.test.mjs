@@ -550,7 +550,7 @@ test('classic ripple control uses a bounded semantic group with source-exact pag
       const values = { enabled: 1 };
       const change = s.setSettingGroup('rippleControl', values, { confirm: true });
       values.enabled = 0;
-      const after = await change;
+      const after = (await change).state;
       assert.deepEqual(after.telemetry.compxSettings, expected);
       assert.equal(after.settingGroups.find(group => group.id === 'rippleControl').fields[0].current, 1);
       assert.equal(d.writes.length, 1);
@@ -591,7 +591,7 @@ test('unknown ripple raw value hides only the group and is preserved by other wr
     const sends = d.sends.length;
     await assert.rejects(s.setSettingGroup('rippleControl', { enabled: 1 }, { confirm: true }));
     assert.equal(d.sends.length, sends);
-    const after = await s.setDpiColor(2, { r: 1, g: 2, b: 3 }, { confirm: true });
+    const after = (await s.setDpiColor(2, { r: 1, g: 2, b: 3 }, { confirm: true })).state;
     assert.equal(after.telemetry.compxSettings.rippleControl, 7);
     assert.equal(d.settings.rippleControl, 7);
   } finally {
@@ -616,7 +616,7 @@ test('classic color writes edit dormant stage six and preserve all DPI/settings 
       const expected = structuredClone(before.telemetry.compxSettings),
         stages = structuredClone(d.stages);
       expected.dpiColors[5] = { r: 17, g: 34, b: 51 };
-      const after = await s.setDpiColor(6, { r: 17, g: 34, b: 51 }, { confirm: true });
+      const after = (await s.setDpiColor(6, { r: 17, g: 34, b: 51 }, { confirm: true })).state;
       assert.deepEqual(after.telemetry.compxSettings, expected);
       assert.deepEqual(d.stages, stages);
       assert.equal(d.activeStage, 2);
@@ -818,13 +818,13 @@ test('LAMZU and WLMOUSE scalar DPI and polling writes require independent full G
     });
     assert.equal(initial.hardwareVerified, false);
     assert.equal(initial.dpi.default, undefined);
-    const dpi = await s.setDpi(1250, { confirm: true });
+    const dpi = (await s.setDpi(1250, { confirm: true })).state;
     assert.equal(dpi.dpi.current, 1250);
     assert.equal(dpi.telemetry.dpiY, 1250);
     assert.deepEqual(r.stages, [original[0], { x: 1250, y: 1250 }, original[2]]);
     assert.equal(dpi.telemetry.activeStage, 2);
     assert.equal(dpi.telemetry.activeProfile, profile);
-    const rate = await s.setPollingRate(8000, { confirm: true });
+    const rate = (await s.setPollingRate(8000, { confirm: true })).state;
     assert.equal(rate.pollingRate.current, 8000);
     assert.deepEqual(rate.telemetry.dpiStages, dpi.telemetry.dpiStages);
     assert.equal(r.writes.length, 2);
@@ -867,7 +867,7 @@ test('writes require consent and valid model/transport values before any refresh
   for (const value of [0, 2000, 8000, 1000.5, '1000'])
     await assert.rejects(s.setPollingRate(value, { confirm: true }), /Invalid/);
   assert.equal(r.sends.length, count);
-  assert.equal((await s.setPollingRate(500, { confirm: true })).pollingRate.current, 500);
+  assert.equal((await s.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
   await s.disconnect();
 });
 
@@ -969,7 +969,7 @@ test('pending ACKs poll only GET and a persistent pending write cannot become su
   let pending = 2;
   r.onRead = q =>
     q[4] === 1 && q[5] === 0 ? (pending-- > 0 ? opaqueAck(0xa0) : opaqueAck()) : r.response(q);
-  assert.equal((await s.setPollingRate(1000, { confirm: true })).pollingRate.current, 1000);
+  assert.equal((await s.setPollingRate(1000, { confirm: true })).state.pollingRate.current, 1000);
   assert.equal(r.writes.length, 1);
   assert.equal(r.reads, r.sends.length + 2);
   await s.disconnect();
@@ -1116,7 +1116,7 @@ test('every configured model and transport reads and applies DPI and polling thr
         assert.equal(initial.model, candidate.model);
         assert.equal(initial.dpi.axes, 'xy');
         assert.deepEqual(initial.pollingRate.options, [...candidate.pollingRates]);
-        const dpi = await s.setDpi(candidate.dpiMax, { confirm: true });
+        const dpi = (await s.setDpi(candidate.dpiMax, { confirm: true })).state;
         assert.equal(dpi.dpi.current, candidate.dpiMax);
         assert.deepEqual(dpi.telemetry.dpiStages, [
           { x: 400, y: 500 },
@@ -1124,7 +1124,7 @@ test('every configured model and transport reads and applies DPI and polling thr
           { x: 6400, y: 6450 }
         ]);
         const rate = candidate.pollingRates.at(-1) === 1000 ? 500 : candidate.pollingRates.at(-1);
-        assert.equal((await s.setPollingRate(rate, { confirm: true })).pollingRate.current, rate);
+        assert.equal((await s.setPollingRate(rate, { confirm: true })).state.pollingRate.current, rate);
         assert.equal(r.writes.length, 2);
         assert.equal(
           r.sends.some(q => q[4] === 0 && q[5] === 139),
@@ -1181,7 +1181,7 @@ test('all 49 endpoints share stored stage edits and active selection at their fu
         const choices = Array.from({ length: candidate.maxStages }, (_, i) => i + 1);
         assert.deepEqual(initial.dpi.editableStages, choices);
         assert.deepEqual(initial.activeDpiStage, { current: 2, options: choices });
-        const edited = await s.setDpiStage(candidate.maxStages, candidate.dpiMax, { confirm: true });
+        const edited = (await s.setDpiStage(candidate.maxStages, candidate.dpiMax, { confirm: true })).state;
         const expected = [...original.slice(0, -1), { x: candidate.dpiMax, y: candidate.dpiMax }];
         assert.deepEqual(edited.telemetry.dpiStages, expected);
         assert.equal(edited.dpi.current, original[1].x);
@@ -1189,7 +1189,7 @@ test('all 49 endpoints share stored stage edits and active selection at their fu
         assert.equal(edited.telemetry.activeProfile, r.profile);
         assert.deepEqual(r.writes[0].slice(0, 8), [0, 0, 2, 26, 1, 1, r.profile, candidate.maxStages]);
         assert.ok(r.writes[0].slice(8 + candidate.maxStages * 4).every(byte => byte === 0));
-        const selected = await s.setActiveDpiStage(candidate.maxStages, { confirm: true });
+        const selected = (await s.setActiveDpiStage(candidate.maxStages, { confirm: true })).state;
         assert.deepEqual(selected.telemetry.dpiStages, expected);
         assert.equal(selected.dpi.current, candidate.dpiMax);
         assert.equal(selected.activeDpiStage.current, candidate.maxStages);
@@ -1205,7 +1205,7 @@ test('all 49 endpoints share stored stage edits and active selection at their fu
           ...Array(56).fill(0)
         ]);
         // Selecting a stored asymmetric stage must preserve its separate axes.
-        const first = await s.setActiveDpiStage(1, { confirm: true });
+        const first = (await s.setActiveDpiStage(1, { confirm: true })).state;
         assert.equal(first.dpi.current, original[0].x);
         assert.equal(first.telemetry.dpiY, original[0].y);
         assert.deepEqual(first.telemetry.dpiStages, expected);
@@ -1337,7 +1337,7 @@ test('all 49 endpoints apply six shared advanced controls with full independent 
         const expected = structuredClone(before.telemetry.compxSettings);
         for (const [method, value, field, stored] of methods) {
           expected[field] = stored;
-          const after = await s[method](value, { confirm: true });
+          const after = (await s[method](value, { confirm: true })).state;
           assert.deepEqual(
             after.telemetry.compxSettings,
             expected,
@@ -1387,7 +1387,7 @@ test('model and reported sensor restrict LOD and DPI; unknown WLMOUSE LOD mode i
     state = await ws.connect();
   assert.equal(state.liftOffDistance, undefined);
   await assert.rejects(ws.setLiftOffDistance(2, { confirm: true }));
-  const after = await ws.setDebounce(8, { confirm: true });
+  const after = (await ws.setDebounce(8, { confirm: true })).state;
   assert.equal(after.telemetry.compxSettings.lodMode, 11);
   assert.equal(w.writes.length, 1);
   await ws.disconnect();
@@ -1404,11 +1404,11 @@ test('sleep minutes map to exact seconds; WLMOUSE disable is explicit and LAMZU 
         initial = await s.connect();
       assert.equal(initial.sleepTimeout.current, 0);
       assert.equal(initial.telemetry.sleepTimeoutSeconds, null);
-      const noop = await s.setSleepTimeout(0, { confirm: true });
+      const noop = (await s.setSleepTimeout(0, { confirm: true })).state;
       assert.equal(noop.telemetry.compxSettings.sleepSeconds, sentinel);
       assert.equal(w.writes.length, 0);
-      assert.equal((await s.setSleepTimeout(1, { confirm: true })).telemetry.sleepTimeoutSeconds, 60);
-      const off = await s.setSleepTimeout(0, { confirm: true });
+      assert.equal((await s.setSleepTimeout(1, { confirm: true })).state.telemetry.sleepTimeoutSeconds, 60);
+      const off = (await s.setSleepTimeout(0, { confirm: true })).state;
       assert.equal(off.sleepTimeout.current, 0);
       assert.equal(off.telemetry.compxSettings.sleepSeconds, 65535);
       assert.deepEqual(w.writes.at(-1).slice(0, 9), [0, 0, 2, 3, 0, 7, 1, 255, 255]);
@@ -1422,7 +1422,7 @@ test('sleep minutes map to exact seconds; WLMOUSE disable is explicit and LAMZU 
   const count = l.sends.length;
   for (const value of [0, 2, 15, 31, NaN]) await assert.rejects(s.setSleepTimeout(value, { confirm: true }));
   assert.equal(l.sends.length, count);
-  const result = await s.setSleepTimeout(1 / 6, { confirm: true });
+  const result = (await s.setSleepTimeout(1 / 6, { confirm: true })).state;
   assert.equal(result.telemetry.sleepTimeoutSeconds, 10);
   await s.disconnect();
   const disabled = new ConfigDevice();
@@ -1495,7 +1495,7 @@ test('all 49 classic endpoints enable independent tables and disable only after 
         assert.deepEqual(axes(initial).fields[0].options, [0, 1]);
         const original = structuredClone(d.stages),
           other = structuredClone(d.settings);
-        const enabled = await s.setSettingGroup('dpiAxes', { independent: 1 }, { confirm: true });
+        const enabled = (await s.setSettingGroup('dpiAxes', { independent: 1 }, { confirm: true })).state;
         assert.deepEqual(d.stages, original);
         assert.equal(enabled.dpiTable.axes, 'independent');
         assert.equal(enabled.dpiTable.maxStages, candidate.maxStages);
@@ -1509,7 +1509,7 @@ test('all 49 classic endpoints enable independent tables and disable only after 
           x: (i + 1) * 400,
           y: (i + 1) * 400 + 50
         }));
-        const next = await s.setDpiTable(values, { confirm: true });
+        const next = (await s.setDpiTable(values, { confirm: true })).state;
         assert.deepEqual(next.telemetry.dpiStages, values);
         assert.equal(next.activeDpiStage.current, 2);
         assert.equal(d.writes.at(-1)[3], 26);
@@ -1518,10 +1518,10 @@ test('all 49 classic endpoints enable independent tables and disable only after 
         await s.setSettingGroup('dpiAxes', { independent: 1 }, { confirm: true });
         assert.equal(d.writes.length, count);
         const linked = values.map(({ x }) => ({ x, y: x }));
-        const synced = await s.setDpiTable(linked, { confirm: true });
+        const synced = (await s.setDpiTable(linked, { confirm: true })).state;
         assert.deepEqual(axes(synced).fields[0].options, [0, 1]);
         assert.equal(axes(synced).description, undefined);
-        const disabled = await s.setSettingGroup('dpiAxes', { independent: 0 }, { confirm: true });
+        const disabled = (await s.setSettingGroup('dpiAxes', { independent: 0 }, { confirm: true })).state;
         assert.equal(disabled.dpiTable, undefined);
         assert.deepEqual(d.stages, linked);
         assert.equal(d.writes.length, 4);
@@ -1582,7 +1582,7 @@ test('classic axes and table validate complete immutable input before any I/O', 
     const result = s.setDpiTable(values, { confirm: true });
     values[0].x = 99;
     values.push({ x: 50, y: 50 });
-    assert.deepEqual((await result).telemetry.dpiStages, saved);
+    assert.deepEqual((await result).state.telemetry.dpiStages, saved);
   } finally {
     await s.disconnect();
   }
@@ -1679,7 +1679,7 @@ test('classic performance mode applies every pair in official order with indepen
             const values = { mode: to },
               promise = s.setSettingGroup('performanceMode', values, { confirm: true });
             values.mode = 99;
-            const after = await promise;
+            const after = (await promise).state;
             assert.deepEqual(after.telemetry.compxSettings, expected);
             assert.equal(events, 1);
             const expectedCommands = [];
@@ -1926,7 +1926,7 @@ test('classic main-button actions all reach independent mutable storage and pres
           const before = await s.connect(),
             expected = structuredClone(before.telemetry.compxSettings);
           expected.buttonAssignments[3] = { id: 4, type: action.type, data: [...action.data] };
-          const after = await s.setButtonAction(4, action.id, { confirm: true });
+          const after = (await s.setButtonAction(4, action.id, { confirm: true })).state;
           assert.deepEqual(after.telemetry.compxSettings, expected);
           assert.equal(after.buttonActions.buttons.find(r => r.id === 4).current, action.id);
           assert.equal(d.writes.length, action.id === 'mouse.back' ? 0 : 1);
@@ -1954,19 +1954,16 @@ test('every classic endpoint exposes its own parameter capabilities and applies 
           before.buttonActions.parameters.find(p => p.actionId === 'dpi.lock').fields[0].max,
           candidate.dpiMax
         );
-        const after = await s.setButtonParameters(
-          4,
-          'dpi.lock',
-          { dpi: candidate.dpiMax },
-          { confirm: true }
-        );
+        const after = (
+          await s.setButtonParameters(4, 'dpi.lock', { dpi: candidate.dpiMax }, { confirm: true })
+        ).state;
         assert.deepEqual(after.buttonActions.buttons.find(r => r.id === 4).parameters, {
           dpi: candidate.dpiMax
         });
         const combo = { usage: 0, modifiers: 15 },
           promise = s.setKeyboardBinding(5, combo, { confirm: true });
         combo.modifiers = 0;
-        const keyboard = await promise;
+        const keyboard = (await promise).state;
         assert.deepEqual(keyboard.buttonActions.buttons.find(r => r.id === 5).keyboard, {
           usage: 0,
           modifiers: 15
@@ -2009,7 +2006,7 @@ test('classic parameters reject malformed values before IO, preserve last-left, 
     const values = { count: 7, interval: 257 },
       p = s.setButtonParameters(4, 'mouse.repeat-click', values, { confirm: true });
     values.count = 99;
-    const state = await p;
+    const state = (await p).state;
     assert.deepEqual(state.telemetry.compxSettings.buttonAssignments[3], {
       id: 4,
       type: 2,
@@ -2087,7 +2084,7 @@ test('classic performance gates respect firmware/catalog and preserve unknown mo
           await assert.rejects(s.setButtonAction(4, 'mouse.right', { confirm: true }));
           assert.equal(d.sends.length, sends);
         }
-        const after = await s.setDpi(1800, { confirm: true });
+        const after = (await s.setDpi(1800, { confirm: true })).state;
         assert.deepEqual(after.telemetry.compxSettings, before.telemetry.compxSettings);
       } finally {
         await s.disconnect();

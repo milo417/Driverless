@@ -339,13 +339,15 @@ async function mountedSession(readback = fixture, options = {}) {
   const behavior = {
     connect: async () => readback,
     read: async () => readback,
-    write: async value => ({ ...readback, dpi: { ...readback.dpi, current: value } }),
+    write: async value => ({ state: { ...readback, dpi: { ...readback.dpi, current: value } } }),
     command: async (_id, values) => ({
-      ...readback,
-      settingGroups: readback.settingGroups.map(group => ({
-        ...group,
-        fields: group.fields.map(field => ({ ...field, current: values[field.key] }))
-      }))
+      state: {
+        ...readback,
+        settingGroups: readback.settingGroups.map(group => ({
+          ...group,
+          fields: group.fields.map(field => ({ ...field, current: values[field.key] }))
+        }))
+      }
     }),
     close: async () => {},
     lookup: async () => {
@@ -681,7 +683,15 @@ const commandFixture = {
 const settingCommand = { kind: 'settingGroup', groupId: 'profile-mode', values: { mode: 2 } };
 
 test('a command completion accepts once before the session publishes readback', async () => {
-  const { h, calls } = await mountedSession(commandFixture);
+  const { h, calls, behavior } = await mountedSession(commandFixture);
+  const expected = await behavior.command('profile-mode', { mode: 2 });
+  expected.transition = {
+    intent: settingCommand,
+    before: commandFixture,
+    fromTarget: 'onboard:1',
+    toTarget: 'software'
+  };
+  behavior.command = async () => expected;
   const accepted = [];
   const next = await sessionControls(h).onApplyCommand(settingCommand, result => {
     accepted.push(result);
@@ -690,14 +700,16 @@ test('a command completion accepts once before the session publishes readback', 
     assert.equal(sessionControls(h).busy, true);
   });
   await h.settle();
-  assert.deepEqual(accepted, [next]);
-  assert.equal(sessionControls(h).state, next);
-  assert.equal(next.settingGroups[0].fields[0].current, 2);
+  assert.equal(next, expected);
+  assert.equal(accepted.length, 1);
+  assert.equal(accepted[0], expected);
+  assert.equal(sessionControls(h).state, next.state);
+  assert.equal(next.state.settingGroups[0].fields[0].current, 2);
   assert.deepEqual(calls, ['connect', ['command', 'profile-mode', { mode: 2 }, { confirm: true }]]);
   h.unmount();
 });
 
-for (const outcome of ['refused', 'rejected', 'closed', 'unmounted'])
+for (const outcome of ['refused', 'rejected', 'closed', 'reconnected', 'unmounted'])
   test(`${outcome} command completion never accepts its submitted draft`, async () => {
     const { h, behavior, calls } = await mountedSession(commandFixture);
     const accepted = [];
@@ -706,10 +718,15 @@ for (const outcome of ['refused', 'rejected', 'closed', 'unmounted'])
     const close = sessionTool(h, 'Close session').props.onClick;
     const command = outcome === 'refused' ? { ...settingCommand, values: { mode: 1 } } : settingCommand;
     const completion = sessionControls(h).onApplyCommand(command, next => accepted.push(next));
-    if (outcome === 'closed') close();
+    if (outcome === 'closed' || outcome === 'reconnected') close();
+    if (outcome === 'reconnected') {
+      await h.settle();
+      sessionTool(h, 'Read settings again').props.onClick();
+      await h.settle();
+    }
     if (outcome === 'unmounted') h.unmount();
     if (outcome === 'rejected') pending.reject(new Error('Independent readback failed'));
-    else pending.resolve(commandFixture);
+    else pending.resolve({ state: commandFixture, transition: { before: commandFixture } });
     await completion;
     await h.settle();
     assert.deepEqual(accepted, []);
@@ -742,7 +759,7 @@ test('the synchronous operation lock blocks a second write and read before React
     assert.equal(phases.at(-1), phase);
   }
   const next = { ...fixture, dpi: { ...fixture.dpi, current: 1800 } };
-  pending.resolve(next);
+  pending.resolve({ state: next });
   await Promise.all([first, second]);
   await h.settle();
   assert.equal(sessionControls(h).busy, false);
@@ -853,7 +870,10 @@ for (const interruption of ['disconnect', 'close'])
     assert.equal(sessionControls(h).busy, true);
     stoppedDownload();
     assert.equal(downloads.length, 1, 'An earlier outcome cannot download while reconnecting');
-    pendingWrite.resolve({ ...fixture, dpi: { ...fixture.dpi, current: 1800 } });
+    pendingWrite.resolve({
+      state: { ...fixture, dpi: { ...fixture.dpi, current: 1800 } },
+      transition: { before: fixture }
+    });
     await write;
     await h.settle();
     readAgain();
@@ -930,6 +950,55 @@ test('native DPI conflict and stale offers preserve the current session until a 
   await h.settle();
   assert.equal(sessions.length, 1);
   assert.equal(sessionControls(h).readbackStale, false);
+  h.unmount();
+});
+
+test('a native confirmed outcome returns the same write result and publishes only its state', async () => {
+  const { createDpiOperationRegistry, makeDpiSlotRequest } = await vite.ssrLoadModule(
+    '/lib/protocols/dpi-operations.ts'
+  );
+  const registry = createDpiOperationRegistry({
+    snapshot: () => ({
+      observed: {
+        target: {
+          kind: 'stored-bank',
+          sessionId: 'native',
+          deviceId: 'device',
+          linkId: 'wired',
+          profileId: '1',
+          bankId: 'dpi'
+        },
+        enabledSlots: [{ id: '1', stage: 1, x: 1600 }]
+      },
+      revision: { config: '1', capability: '1' },
+      rules: [{ slotId: '1', axes: 'x-only', domain: { kind: 'values', values: [1600, 1800] } }]
+    }),
+    write() {
+      throw new Error('No device write expected');
+    }
+  });
+  const state = { ...fixture, dpiControl: registry.describe() };
+  const { h, sessions } = await mountedSession(state);
+  const next = { ...state, dpi: { ...fixture.dpi, current: 1800 } };
+  const result = {
+    kind: 'confirmed',
+    mutation: 'issued',
+    state: next,
+    transition: {
+      intent: { kind: 'scalar', setting: 'dpi', value: 1800 },
+      before: state,
+      fromTarget: 'onboard:1',
+      toTarget: 'software'
+    }
+  };
+  sessions[0].dpiOperations = { describe: () => registry.describe(), execute: async () => result };
+  const accepted = await sessionControls(h).onApplyDpi(
+    makeDpiSlotRequest(state.dpiControl.operations[0], 1800)
+  );
+  await h.settle();
+  assert.equal(accepted, result, 'the existing kind check preserves the successful shared result');
+  assert.equal(accepted.transition, result.transition);
+  assert.equal(sessionControls(h).state, next);
   h.unmount();
 });
 
@@ -1587,7 +1656,7 @@ test('direct Apply routes one operation with explicit consent and never writes o
         name,
         async (...args) => {
           calls.push([name, ...args]);
-          return performanceFixture;
+          return { state: performanceFixture };
         }
       ]
     )
@@ -1602,7 +1671,7 @@ test('direct Apply routes one operation with explicit consent and never writes o
   ];
   for (const [kind, value, stage, expected] of cases) {
     calls.length = 0;
-    assert.equal(await performHardwareWrite(session, kind, value, stage), performanceFixture);
+    assert.equal((await performHardwareWrite(session, kind, value, stage)).state, performanceFixture);
     assert.deepEqual(calls, [expected]);
   }
   for (const kind of ['liftOffDistance', 'debounce', 'activeDpiStage', 'dpiStage']) {

@@ -142,7 +142,7 @@ test('MCHOSE independent Y edits preserve X, both links, profile, capability mar
       const values = { y: 1250 },
         pending = s.setSettingGroup(group.id, values, { confirm: true });
       values.y = 2000;
-      const state = await pending;
+      const state = (await pending).state;
       assert.deepEqual(d.raw, expected);
       assert.deepEqual(state.telemetry.dpiStages[1], { x: 800, y: 1250 });
       assert.equal(state.dpiControl.operations[0].rule.axes, 'x-only');
@@ -442,7 +442,7 @@ test('DPI edit changes only targeted X bytes and preserves full other-link/Y/but
     s = session(d);
   await s.connect();
   const before = d.raw.slice();
-  const state = await s.setDpi(650, { confirm: true });
+  const state = (await s.setDpi(650, { confirm: true })).state;
   const expected = before.slice();
   put16(expected, 8, 650);
   assert.equal(state.dpi.current, 650);
@@ -450,7 +450,7 @@ test('DPI edit changes only targeted X bytes and preserves full other-link/Y/but
   assert.deepEqual(d.raw, expected);
   assert.equal(d.writes().length, 1);
   assert.deepEqual(d.writes()[0].bytes, Uint8Array.from([0x57, ...expected]));
-  const state2 = await s.setDpiStage(1, 1250, { confirm: true });
+  const state2 = (await s.setDpiStage(1, 1250, { confirm: true })).state;
   put16(expected, 4, 1250);
   assert.deepEqual(d.raw, expected);
   assert.equal(state2.dpi.current, 650);
@@ -479,7 +479,7 @@ test('valid stored MCHOSE stages stay editable when current DPI or active index 
     if (fault === 'odd-current') assert.equal(canApplyHardwareValue(state, 'dpiStage', 1250, 3), false);
     else assert.equal(state.activeDpiStage, undefined);
     assert.equal(canDispatchHardwareWrite(state, s, 'dpiStage', 1250, 1), true);
-    const after = await performHardwareWrite(s, 'dpiStage', 1250, 1),
+    const after = (await performHardwareWrite(s, 'dpiStage', 1250, 1)).state,
       expected = before.slice();
     put16(expected, 4, 1250);
     assert.deepEqual(d.raw, expected);
@@ -780,7 +780,7 @@ test('identity checks tolerate changing battery, firmware and reserved telemetry
   const initial = await s.connect();
   assert.equal(initial.model, 'MCHOSE A7 V2 Ultra+');
   assert.equal(initial.telemetry.batteryPercent, lastBattery);
-  const state = await s.setDpi(650, { confirm: true });
+  const state = (await s.setDpi(650, { confirm: true })).state;
   assert.equal(state.dpi.current, 650);
   assert.equal(state.telemetry.batteryPercent, lastBattery);
   assert.equal(state.telemetry.firmware, `0x${lastFirmware.toString(16)}`);
@@ -870,7 +870,7 @@ test('all fixed button actions use standalone SET52 and preserve full configurat
     await s.connect();
     let expected = d.raw.slice();
     for (const [action, type, value] of vectors) {
-      const state = await s.setButtonAction(5, action, { confirm: true });
+      const state = (await s.setButtonAction(5, action, { confirm: true })).state;
       expected.set([0x30 | type, value >>> 16, (value >>> 8) & 255, value & 255], 32);
       assert.deepEqual(d.raw, expected);
       assert.equal(state.buttonActions.buttons[4].current, action);
@@ -943,7 +943,7 @@ test('keyboard binding has reviewed usages/modifiers, snapshots caller input, an
   const pending = s.setKeyboardBinding(5, binding, { confirm: true });
   binding.usage = 4;
   binding.modifiers = 0;
-  const state = await pending;
+  const state = (await pending).state;
   expected.set([0x32, 1, 6, 0], 32);
   assert.deepEqual(d.raw, expected);
   assert.deepEqual(state.buttonActions.buttons[4].keyboard, { usage: 6, modifiers: 1 });

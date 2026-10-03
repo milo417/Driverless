@@ -37,7 +37,7 @@ for (const pid of [64310, 64309])
     const s = await open(d),
       old = d.flash.slice();
     try {
-      const state = await s.setPollingRate(8000, yes);
+      const state = (await s.setPollingRate(8000, yes)).state;
       assert.equal(state.pollingRate.current, 8000);
       assert.deepEqual(state.pollingRate.options, [125, 250, 500, 1000, 2000, 4000, 8000]);
       const writes = d.writes(),
@@ -55,9 +55,9 @@ for (const pid of [64310, 64309])
       old[1] = 21;
       assert.deepEqual(d.flash, old);
       d.sends = [];
-      assert.equal((await s.setPollingRate(8000, yes)).pollingRate.current, 8000);
+      assert.equal((await s.setPollingRate(8000, yes)).state.pollingRate.current, 8000);
       assert.equal(d.writes().length, 0);
-      assert.equal((await s.setPollingRate(500, yes)).pollingRate.current, 500);
+      assert.equal((await s.setPollingRate(500, yes)).state.pollingRate.current, 500);
       assert.deepEqual(
         d.writes().map(hex),
         fixture.vectors.find(v => v.rate === 500).frames.map(f => f.hex)
@@ -80,7 +80,7 @@ test('AULA polling bounds follow both native PID options and responding type', a
     try {
       await assert.rejects(s.setPollingRate(8000, yes), /Unsupported/);
       assert.equal(d.sends.length, 0);
-      assert.equal((await s.setPollingRate(1000, yes)).pollingRate.current, 1000);
+      assert.equal((await s.setPollingRate(1000, yes)).state.pollingRate.current, 1000);
     } finally {
       await s.disconnect();
     }

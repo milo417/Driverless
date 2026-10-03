@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import { buttonActionRow, basicButtonRow } from './button-options';
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
@@ -967,7 +968,7 @@ class KooneSession extends HidSession implements MouseSession {
     value: number,
     consent: { confirm: true },
     stage?: number
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(changeTarget(kind, value, stage), consent, () => {
       const valid = validChangeValue(kind, value, this.state?.dpi?.max ?? 30000);
       if (!valid || (kind === 'dpi-stage' && (!Number.isInteger(stage) || stage! < 1 || stage! > 6)))
@@ -1193,7 +1194,7 @@ class KooneSession extends HidSession implements MouseSession {
     slot: number,
     events: DeviceMacroEvent[],
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'macro', item: slot }, consent, () => {
       if (
         !this.state ||
@@ -1208,7 +1209,7 @@ class KooneSession extends HidSession implements MouseSession {
       return this.macroWriteBody(slot, encodeKooneMacroEvents(events));
     });
   }
-  deleteMacro(slot: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  deleteMacro(slot: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'macro', item: slot }, consent, () => {
       if (
         !this.state ||
@@ -1227,7 +1228,7 @@ class KooneSession extends HidSession implements MouseSession {
     button: number,
     binding: DeviceMacroBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (
       !validKooneMacroBinding(binding) ||
       !this.state?.macros?.slots.some(
@@ -1248,7 +1249,11 @@ class KooneSession extends HidSession implements MouseSession {
     }
     return this.changeButton('macroBinding', button, 'macro.binding', frame, consent);
   }
-  setButtonMapping(button: number, action: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setButtonMapping(
+    button: number,
+    action: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'buttonMapping', item: button }, consent, () => {
       if (
         !Number.isInteger(button) ||
@@ -1306,7 +1311,7 @@ class KooneSession extends HidSession implements MouseSession {
     actionId: string,
     frame: Uint8Array<ArrayBuffer>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting, item: button }, consent, () => {
       if (
         !this.state ||
@@ -1353,7 +1358,11 @@ class KooneSession extends HidSession implements MouseSession {
       };
     });
   }
-  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setButtonAction(
+    button: number,
+    actionId: string,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     let frame: Uint8Array<ArrayBuffer>;
     try {
       frame = encodeKooneButtonAction(button, actionId);
@@ -1367,7 +1376,7 @@ class KooneSession extends HidSession implements MouseSession {
     actionId: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (actionId !== 'dpi.lock')
       return Promise.reject(
         this.fail('invalid-value', 'Invalid KO-ONE parameterized action.', {
@@ -1394,7 +1403,7 @@ class KooneSession extends HidSession implements MouseSession {
     button: number,
     binding: DeviceKeyboardBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     let frame: Uint8Array<ArrayBuffer>;
     try {
       frame = encodeKooneKeyboardBinding(button, binding);
@@ -1403,7 +1412,11 @@ class KooneSession extends HidSession implements MouseSession {
     }
     return this.changeButton('keyboardBinding', button, 'keyboard.combo', frame, consent);
   }
-  setDpiColor(stage: number, color: KooneRgb, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiColor(
+    stage: number,
+    color: KooneRgb,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'dpiColor', item: stage }, consent, () => {
       if (!this.state?.dpiColors || !Number.isInteger(stage) || stage < 1 || stage > 6 || !validRgb(color))
         throw this.fail('unavailable', 'This KO-ONE DPI color is unavailable.', {
@@ -1451,7 +1464,7 @@ class KooneSession extends HidSession implements MouseSession {
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'settingGroup', item: id }, consent, () => {
       const group = this.state?.settingGroups?.find(candidate => candidate.id === id);
       if (!this.state || !group || !['rippleControl', 'competitiveMode', 'wheelScroll'].includes(id))

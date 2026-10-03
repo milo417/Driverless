@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidCollection, HidDevice } from '../hid';
 import { hasValidCollectionUsage, reportBytes as byteLength } from './core/descriptor';
 import type { DeviceRuntimeState } from './runtime';
@@ -43,19 +44,23 @@ export interface KeychronM6Options {
 export interface KeychronM6Session extends EventTarget {
   connect(): Promise<DeviceRuntimeState>;
   read(): Promise<DeviceRuntimeState>;
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState>;
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState>;
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>>;
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>>;
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>>;
+  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>>;
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>>;
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>>;
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>>;
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState>;
+  ): Promise<WriteResult<DeviceRuntimeState>>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -392,7 +397,7 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
     value: number,
     consent: { confirm: true },
     stage?: number
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(operationTarget(operation, value, stage), consent, () => {
       const invalid =
         operation === 'active-stage'
@@ -484,25 +489,29 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
       };
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('dpi', value, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('dpi-stage', value, consent, stage);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('active-stage', stage, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('polling-rate', value, consent);
   }
-  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('sleep-timeout', minutes, consent);
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('lift-off-distance', value, consent);
   }
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return typeof value === 'boolean'
       ? this.set('motion-sync', Number(value), consent)
       : Promise.reject(
@@ -512,7 +521,7 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
           })
         );
   }
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return typeof value === 'boolean'
       ? this.set('angle-snapping', Number(value), consent)
       : Promise.reject(
@@ -526,7 +535,7 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (
       id !== 'keychron-ripple' ||
       !values ||

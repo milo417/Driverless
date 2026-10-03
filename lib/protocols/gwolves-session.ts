@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidDevice } from '../hid';
 import { hasValidCollectionUsage, reportBytes } from './core/descriptor';
 import { DeviceError } from './core/device-error';
@@ -69,9 +70,13 @@ export interface GwolvesSession extends EventTarget {
   connect(): Promise<GwolvesDeviceState>;
   read(): Promise<GwolvesDeviceState>;
   /** Scalar controls edit X only; {x,y} explicitly sets both axes. */
-  setDpi(value: GWolvesDpiValue, consent: { confirm: true }): Promise<GwolvesDeviceState>;
-  setDpiStage(stage: number, value: GWolvesDpiValue, consent: { confirm: true }): Promise<GwolvesDeviceState>;
-  setPollingRate(value: number, consent: { confirm: true }): Promise<GwolvesDeviceState>;
+  setDpi(value: GWolvesDpiValue, consent: { confirm: true }): Promise<WriteResult<GwolvesDeviceState>>;
+  setDpiStage(
+    stage: number,
+    value: GWolvesDpiValue,
+    consent: { confirm: true }
+  ): Promise<WriteResult<GwolvesDeviceState>>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<GwolvesDeviceState>>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -248,7 +253,7 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
     value: GWolvesDpiValue,
     consent: { confirm: true },
     stage?: number
-  ): Promise<GwolvesDeviceState> {
+  ): Promise<WriteResult<GwolvesDeviceState>> {
     return this.writeSetting(target, consent, () => {
       if (operation === 'dpi' ? !validGWolvesDpiValue(value) : !GWOLVES_RATES.some(rate => rate === value))
         throw this.fail('invalid-value', 'Unsupported G-Wolves setting value.', {
@@ -293,14 +298,14 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
       };
     });
   }
-  setDpi(value: GWolvesDpiValue, consent: { confirm: true }): Promise<GwolvesDeviceState> {
+  setDpi(value: GWolvesDpiValue, consent: { confirm: true }): Promise<WriteResult<GwolvesDeviceState>> {
     return this.setValue({ setting: 'dpi' }, 'dpi', value, consent);
   }
   setDpiStage(
     stage: number,
     value: GWolvesDpiValue,
     consent: { confirm: true }
-  ): Promise<GwolvesDeviceState> {
+  ): Promise<WriteResult<GwolvesDeviceState>> {
     if (!Number.isInteger(stage))
       return Promise.reject(
         this.fail('unavailable', 'G-Wolves DPI stage is not enabled.', {
@@ -310,7 +315,7 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
       );
     return this.setValue({ setting: 'dpiStage', item: stage }, 'dpi', value, consent, stage);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<GwolvesDeviceState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<GwolvesDeviceState>> {
     return this.setValue({ setting: 'pollingRate' }, 'polling', value, consent);
   }
 }

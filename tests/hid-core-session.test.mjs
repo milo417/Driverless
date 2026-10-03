@@ -942,7 +942,7 @@ test('with no shown state a write queues behind the connect ahead of it, and sen
     return 'written';
   });
   await connecting;
-  assert.equal(written, 'written');
+  assert.deepEqual(written, { state: 'written' });
   assert.deepEqual(device.writes(), ['set 1 01']);
 
   const fresh = new Device();
@@ -1000,7 +1000,7 @@ test('a write emits checking, then every sending and verifying call in order, wi
     await session.sending(async () => {});
     return 'written';
   });
-  assert.equal(result, 'written');
+  assert.deepEqual(result, { state: 'written' });
   assert.deepEqual(seen, ['checking', 'sending', 'verifying', 'verifying', 'sending']);
   assert.deepEqual(device.writes(), ['set 1 01']);
 });
@@ -1131,4 +1131,32 @@ test('the registry gives a session navigator.hid, unless the caller brings its o
   } finally {
     delete globalThis.navigator.hid;
   }
+});
+
+test('write transition ownership clones proof and cannot leak into later success or failure', async () => {
+  const { session } = await connected();
+  const proof = {
+    intent: { kind: 'scalar', setting: 'dpi', value: 1600 },
+    before: { settingsTarget: 'old' },
+    fromTarget: 'old',
+    toTarget: 'new'
+  };
+  assert.throws(() => session.attachWriteTransition(proof), { code: 'internal' });
+  const first = await session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+    session.attachWriteTransition(proof);
+    proof.before.settingsTarget = 'mutated';
+    return 'first';
+  });
+  assert.equal(first.state, 'first');
+  assert.equal(first.transition.before.settingsTarget, 'old');
+  assert.throws(() => session.attachWriteTransition(proof), { code: 'internal' });
+  await assert.rejects(
+    session.writeSetting({ setting: 'dpi' }, yes, () => async () => {
+      session.attachWriteTransition(proof);
+      throw session.fail('invalid-value', 'fixture failure', { keepSession: true });
+    })
+  );
+  const next = await session.writeSetting({ setting: 'dpi' }, yes, () => async () => 'next');
+  assert.deepEqual(next, { state: 'next' });
+  await session.disconnect();
 });
