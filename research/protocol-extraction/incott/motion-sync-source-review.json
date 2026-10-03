@@ -1,0 +1,187 @@
+{
+  "reviewedAt": "2026-10-03",
+  "base": "cb772a690acb4191a60e2315bd98a403bf4856db",
+  "upstreamRevision": "ed8f64c66cac4b7666727db4fd20f8f4c981dbab",
+  "hardwareVerified": false,
+  "scope": {
+    "vendorId": "093A",
+    "productId": "522C",
+    "guard": 1,
+    "modelId": "0e",
+    "receiverFlag": 2,
+    "slotBytes": [
+      "f0",
+      "f1"
+    ],
+    "policy": "Flag/slot gates are conservative captured-tuple coverage, not established firmware requirements."
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/src/incott/index.ts",
+      "path": "output/reviews/mouse-protocol-r44/root-sources/upstream-src_incott_index.ts",
+      "sha256": "9ea90211e4a9a41c5c0fd3a62b4ff58739f05c6ae2ebad7d0e56cbbd12480406",
+      "bytes": 77945,
+      "contentType": "text/plain; charset=utf-8",
+      "role": "inert original source; no vendor code execution"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/src/drivers/incott/hid.ts",
+      "path": "output/reviews/mouse-protocol-r44/root-sources/upstream-src_drivers_incott_hid.ts",
+      "sha256": "6a94f4a2ea45c90e5d1cd0f18e968b87cce953badd38a0193e22f5952214bbf3",
+      "bytes": 67679,
+      "contentType": "text/plain; charset=utf-8",
+      "role": "inert original source; no vendor code execution"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/captures/incott-8k-wireless/write-roundtrip.hex",
+      "path": "output/reviews/mouse-protocol-r44/root-sources/upstream-captures_incott-8k-wireless_write-roundtrip.hex",
+      "sha256": "79f7bed05acaf403b47a25b21d80408ea213f92f571011706d788f200e8174ce",
+      "bytes": 9598,
+      "contentType": "text/plain; charset=utf-8",
+      "role": "inert original source; no vendor code execution"
+    },
+    {
+      "url": "https://incott.net/mouse/js/chunk-v1013.js",
+      "path": "output/reviews/mouse-protocol-r44/root-sources/official-js_chunk-v1013.js",
+      "sha256": "80acfa3e286b69b414d42721d39fd67713a83b2be0dc9aab32bc4afb69db478d",
+      "bytes": 707809,
+      "contentType": "application/javascript",
+      "role": "inert original source; no vendor code execution"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/captures/incott-8k-wireless/device-enumeration.txt",
+      "path": "output/reviews/mouse-protocol-r44/root-sources/upstream-captures_incott-8k-wireless_device-enumeration.txt",
+      "sha256": "7e37e1e6e07587782e51350f00960d80eef502193c86fdfc1a1c3e548b592e2c",
+      "bytes": 1124,
+      "contentType": "text/plain; charset=utf-8",
+      "role": "inert original source; no vendor code execution"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/captures/incott-8k-wireless/query-sweep-0x80-0x8f.hex",
+      "path": "output/reviews/mouse-protocol-r44/root-sources/upstream-captures_incott-8k-wireless_query-sweep-0x80-0x8f.hex",
+      "sha256": "4bdf3c74dbac31a7c3f410c833434c57510db96e122ad7aa4bb2cf0f5e5eee4d",
+      "bytes": 1292,
+      "contentType": "text/plain; charset=utf-8",
+      "role": "inert original source; no vendor code execution"
+    },
+    {
+      "url": "https://incott.net/mouse/js/text_en-v106.js",
+      "path": "output/reviews/mouse-protocol-r44/root-sources/official-js_text_en-v106.js",
+      "sha256": "2d9e3c6aaa8cfdd3c3c11ff7dc2089ea2b44ff6764f9f2074e9f87dfd9f92232",
+      "bytes": 11684,
+      "contentType": "application/javascript",
+      "role": "inert original source; no vendor code execution"
+    }
+  ],
+  "literalSpans": [
+    {
+      "source": "official-js_chunk-v1013.js",
+      "startByte": 670236,
+      "endByte": 670626,
+      "bytes": 390,
+      "sha256": "4ead6f9e1da3f5ec0783ed7edc8a8f24fe0c3d05de145a9c093dacb3ab2df678",
+      "path": "official-span-async-setMt.txt"
+    },
+    {
+      "source": "official-js_chunk-v1013.js",
+      "startByte": 672643,
+      "endByte": 673465,
+      "bytes": 822,
+      "sha256": "02af2acb7bdb330fdc89f61bc18b9c6e5cecd513444100f1d92b2739c4005600",
+      "path": "official-span-async-fromData.txt"
+    },
+    {
+      "source": "official-js_chunk-v1013.js",
+      "startByte": 564988,
+      "endByte": 565257,
+      "bytes": 269,
+      "sha256": "83ad66d80a1a75aca89eb4db3265eee5e3ef6b351aa717d861c93836ea168ee8",
+      "path": "official-span-function-onMotion.txt"
+    },
+    {
+      "source": "official-js_chunk-v1013.js",
+      "startByte": 656769,
+      "endByte": 659143,
+      "bytes": 2374,
+      "sha256": "108980d6de602e74c84011140b56522433d6aa43c717b55e0a8e0c6fe01bcd37",
+      "path": "official-span-async-readDps.txt"
+    },
+    {
+      "source": "upstream-captures_incott-8k-wireless_write-roundtrip.hex",
+      "startByte": 4847,
+      "endByte": 5829,
+      "bytes": 982,
+      "sha256": "a3baea8ee529df2060481ad9f8e56d1ce462c0a7d264ac81a9a50a938626232c",
+      "path": "literal-capture-motion-sync.txt"
+    },
+    {
+      "source": "upstream-captures_incott-8k-wireless_query-sweep-0x80-0x8f.hex",
+      "startByte": 1223,
+      "endByte": 1292,
+      "bytes": 69,
+      "sha256": "e36fee4785f6e3e356c4148533d392f5472fd7a2d7b9a65651ab68952c2b9b9a",
+      "path": "literal-capture-identity.txt"
+    },
+    {
+      "source": "official-js_text_en-v106.js",
+      "startByte": 3427,
+      "endByte": 3595,
+      "bytes": 168,
+      "sha256": "7909221fba1a0c0eedabcc10e2fc8c162fa508465dbee854b85da2c10c27f2dc",
+      "path": "literal-official-motion-label.txt"
+    }
+  ],
+  "softwareBodies": {
+    "get": [
+      132,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "setOff": [
+      4,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "setOn": [
+      4,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reportIdSeparate": 9
+  },
+  "capturePrefixes": {
+    "off": [
+      "TX 09 04 04 00",
+      "TX 09 84 04",
+      "RX 09 84 04 00 00 00 00 00"
+    ],
+    "on": [
+      "TX 09 04 04 01",
+      "TX 09 84 04",
+      "RX 09 84 04 01 00 00 00 00"
+    ],
+    "limitation": "Abbreviated literal prefixes, not full frames; never padded as hardware fixtures. TX introduction differs from literal report-ID prefixes."
+  },
+  "limitations": [
+    "No physical validation here; complete opaque tails/cross-setting effects are unverified.",
+    "No nonce; delayed identical same-selector GET freshness cannot be authenticated.",
+    "Firmware coverage and power-cycle persistence are unverified.",
+    "No native admission, model-name, sensor-selection or DPI-ceiling change."
+  ],
+  "rootDecisionSha256": "af8317be3dccc041d69502e6a0d2dd74b5aeb2215b7082845eab0dbb43a2ec81"
+}

@@ -9,6 +9,8 @@ import { requireTransport, type HidTransport } from './core/transport';
 import type { WriteTarget } from './core/write-gate';
 import {
   decodeIncottDpiReply,
+  decodeIncottMotionSync,
+  incottMotionSyncWriteRequest,
   decodeIncottIdentity,
   decodeIncottOnline,
   decodeIncottProfile,
@@ -29,9 +31,11 @@ const SOURCE = 'https://incott.net/mouse/update/g23g24/incott-app(1.4.0.3).zip';
 const WEB = 'https://incott.net/mouse/js/chunk-v1013.js';
 const RATES = [1000, 500, 250, 125, 8000, 4000, 2000];
 const QUERY_ATTEMPTS = 3;
-type Issue = 'dpi' | 'polling-rate' | 'profile';
+type Issue = 'dpi' | 'polling-rate' | 'profile' | 'sensor';
 interface Snapshot {
   identity: IncottIdentity;
+  motion?: ReturnType<typeof decodeIncottMotionSync>;
+  motionStable: boolean;
   profile?: number;
   rate?: Uint8Array;
   stages?: ReturnType<typeof decodeIncottStageState>;
@@ -41,13 +45,25 @@ type Change =
   | { kind: 'dpi'; stage: number; value: number }
   | { kind: 'table'; values: { x: number; y: number }[] }
   | { kind: 'rate'; value: number }
+  | { kind: 'motion'; value: boolean }
   | { kind: 'active'; value: number };
 interface Write {
   packet: Uint8Array<ArrayBuffer>;
   expected: Snapshot;
 }
+function sameMotion(a: Snapshot, b: Snapshot): boolean {
+  return (
+    a.motionStable &&
+    b.motionStable &&
+    !!a.motion === !!b.motion &&
+    (!a.motion || sameBytes(a.motion.raw, b.motion!.raw))
+  );
+}
 function same(a: Snapshot, b: Snapshot, required?: Change['kind']): boolean {
+  if (!sameMotion(a, b)) return false;
   if (!sameBytes(a.identity.raw, b.identity.raw) || a.profile !== b.profile) return false;
+  if (required === 'motion' && (!!a.rate !== !!b.rate || !!a.stages !== !!b.stages || !!a.dpi !== !!b.dpi))
+    return false;
   if (required === 'rate' && (!a.rate || !b.rate)) return false;
   if (['dpi', 'table', 'active'].includes(required ?? '') && (!a.dpi || !b.dpi || !a.stages || !b.stages))
     return false;
@@ -110,6 +126,22 @@ function plan(before: Snapshot, change: Change): Write[] {
   const next = structuredClone(before),
     writes: Write[] = [];
   const add = (packet: Uint8Array<ArrayBuffer>) => writes.push({ packet, expected: structuredClone(next) });
+  if (change.kind === 'motion') {
+    if (typeof change.value !== 'boolean')
+      throw new DeviceError('invalid-value', 'Incott Motion Sync requires a Boolean.', {
+        setting: 'motionSync'
+      });
+    if (!next.motionStable || next.motion?.current === undefined)
+      throw new DeviceError('unavailable', 'Stable Incott Motion Sync readback is unavailable.', {
+        setting: 'motionSync'
+      });
+    if (next.motion.current !== change.value) {
+      next.motion.current = change.value;
+      next.motion.raw[2] = Number(change.value);
+      add(incottMotionSyncWriteRequest(change.value));
+    }
+    return writes;
+  }
   if (change.kind === 'rate') {
     const index = RATES.indexOf(change.value);
     const highRate = before.identity.link === 'receiver' && before.identity.is8kReceiver;
@@ -271,6 +303,29 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       !this.decoded(await this.query(incottStateReadRequest('online')), decodeIncottOnline)
     )
       throw this.fail('device-not-ready', 'The Incott receiver has no online mouse.');
+    // This captured tuple bounds initial coverage; it is not a firmware requirement.
+    const motionScope =
+      this.match.vendorId === 0x093a &&
+      this.match.productId === 0x522c &&
+      identity.raw[1] === 1 &&
+      identity.modelId === 0x0e &&
+      identity.raw[3] === 2 &&
+      identity.raw[4] === 0xf0 &&
+      identity.raw[5] === 0xf1;
+    let motion: Snapshot['motion'];
+    if (motionScope) {
+      // Always sample, even after a feature issue: optional() intentionally latches other reads.
+      try {
+        motion = this.decoded(
+          await this.query(incottStateReadRequest('motion')),
+          decodeIncottMotionSync,
+          true
+        );
+      } catch (error) {
+        if (!(error instanceof OptionalReadFailure)) throw error;
+        this.issues.set('sensor', error.message);
+      }
+    }
     const profile = await this.optional('profile', async () =>
       this.decoded(await this.query(incottStateReadRequest('profile')), decodeIncottProfile, true)
     );
@@ -333,7 +388,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
         'Incott identity or active profile changed during reading. Refresh to inspect the current target.',
         { keepSession: true, refresh: true }
       );
-    return { identity, profile: endProfile, rate, stages, dpi };
+    return { identity, profile: endProfile, rate, stages, dpi, motion, motionStable: true };
   }
   private async stable(): Promise<Snapshot> {
     const first = await this.snapshot(),
@@ -355,15 +410,21 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       (first.stages && last.stages && !sameBytes(first.stages.raw, last.stages.raw)) ||
       (first.dpi &&
         last.dpi &&
-        !same(
-          { ...first, rate: undefined, profile: undefined },
-          { ...last, rate: undefined, profile: undefined }
+        !first.dpi.every(
+          (entry, index) =>
+            sameBytes(entry.x.raw, last.dpi![index].x.raw) && sameBytes(entry.y.raw, last.dpi![index].y.raw)
         ))
     ) {
       this.issues.set('dpi', 'Incott DPI settings changed during reading.');
       delete last.dpi;
       delete last.stages;
     }
+    last.motionStable = sameMotion(first, last);
+    if (!last.motionStable)
+      this.issues.set('sensor', 'Incott Motion Sync changed during reading. Refresh before editing.');
+    else if (last.motion?.current !== undefined) this.issues.delete('sensor');
+    else if (last.motion)
+      this.issues.set('sensor', 'Incott Motion Sync returned an unknown value; its raw state is preserved.');
     if (this.issues.has('dpi')) {
       delete last.dpi;
       delete last.stages;
@@ -384,6 +445,8 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       telemetry: { activeProfile: snapshot.profile === undefined ? undefined : snapshot.profile + 1 },
       featureIssues: [...this.issues].map(([feature, message]) => ({ feature, message }))
     };
+    if (snapshot.motionStable && snapshot.motion?.current !== undefined)
+      state.motionSync = { current: snapshot.motion.current };
     if (snapshot.rate) {
       const current = decodeIncottRate(snapshot.rate);
       state.telemetry!.pollingRateHz = current;
@@ -478,6 +541,9 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
         return this.publish(before);
       };
     });
+  }
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
+    return this.change({ setting: 'motionSync' }, { kind: 'motion', value }, consent);
   }
   setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change(
