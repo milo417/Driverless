@@ -927,6 +927,11 @@ export function HardwareSession({
                 {state.telemetry.charging ? l(' · 充电中', ' · Charging') : ''}
               </span>
             )}
+            {state.telemetry?.activeProfile !== undefined && (
+              <span>
+                {l('配置编号', 'Profile number')} {state.telemetry.activeProfile}
+              </span>
+            )}
           </div>
           <button
             type="button"

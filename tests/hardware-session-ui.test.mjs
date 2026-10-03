@@ -288,8 +288,8 @@ const deferredSessionResult = () => {
   return { promise, resolve, reject };
 };
 const sessionText = node =>
-  typeof node === 'string'
-    ? node
+  typeof node === 'string' || typeof node === 'number'
+    ? String(node)
     : Array.isArray(node)
       ? node.map(sessionText).join('')
       : node?.props
@@ -371,6 +371,7 @@ async function mountedSession(readback = fixture, options = {}) {
   }
   mocks['@/lib/connect-flow'] = await vite.ssrLoadModule('/lib/connect-flow.ts');
   mocks['@/lib/session-diagnostic'] = sessionDiagnostic;
+  mocks['@/lib/i18n'] = { useI18n: () => ({ locale: options.locale ?? 'en', t: value => value }) };
   mocks['@/lib/hid'] = {
     api: (...args) => {
       networkCalls.push(args);
@@ -612,6 +613,46 @@ test('failed reconnect and failed close keep write uncertainty until a successfu
   h.unmount();
 });
 
+test('the fresh device bar shows exact profile observations in both languages', async () => {
+  for (const [locale, label, refresh, connection, charging] of [
+    ['zh', '配置编号', '刷新设置', '有线连接', '充电中'],
+    ['en', 'Profile number', 'Refresh settings', 'Wired connection', 'Charging']
+  ]) {
+    const readback = {
+      ...fixture,
+      connection: 'wired',
+      telemetry: { ...fixture.telemetry, activeProfile: 3, batteryPercent: 0, charging: true }
+    };
+    const { h, behavior, calls } = await mountedSession(readback, { locale });
+    const bar = () => h.find(node => node.props?.className === 'hs-devicebar');
+    assert.match(sessionText(bar()), new RegExp(`${label} 3`));
+    assert.match(sessionText(bar()), new RegExp(`${connection}0% · ${charging}`));
+    h.flush();
+    assert.deepEqual(calls, ['connect'], 'Rendering does not request another read or write');
+    for (const activeProfile of [0, undefined]) {
+      behavior.read = async () => ({
+        ...readback,
+        settingsTarget: 'opaque-target-do-not-display',
+        telemetry: { ...readback.telemetry, activeProfile }
+      });
+      h.find(node => node.type === 'button' && sessionText(node) === refresh).props.onClick();
+      await h.settle();
+      const values = sessionText(bar());
+      if (activeProfile === 0) assert.match(values, new RegExp(`${label} 0`));
+      else assert.doesNotMatch(values, new RegExp(label));
+      assert.doesNotMatch(values, /opaque-target-do-not-display/);
+    }
+    behavior.read = async () => {
+      throw new Error('Read failed');
+    };
+    h.find(node => node.type === 'button' && sessionText(node) === refresh).props.onClick();
+    await h.settle();
+    assert.ok(!h.nodes().some(node => node.props?.className === 'hs-devicebar'));
+    assert.equal(sessionControls(h).readbackStale, true);
+    h.unmount();
+  }
+});
+
 test('the synchronous operation lock blocks a second write and read before React rerenders', async () => {
   const { h, behavior, calls, sessions, phases } = await mountedSession();
   const pending = deferredSessionResult();
@@ -685,6 +726,7 @@ test('a failed close retains ownership until read again retries it and a complet
   diagnosticButton(h).props.onClick();
   assert.equal(downloads[1].data.lastSuccessfulReadback, null);
   assert.equal(downloads[1].data.outcome.result, 'closed');
+  assert.ok(!h.nodes().some(node => node.props?.className === 'hs-devicebar'));
   sessionTool(h, 'Read settings again').props.onClick();
   await h.settle();
   assert.equal(sessions.length, 3);
@@ -719,6 +761,7 @@ for (const interruption of ['disconnect', 'close'])
     await h.settle();
     const stoppedPhase = phases.at(-1);
     assert.equal(stoppedPhase, interruption === 'disconnect' ? 'failed' : 'closed');
+    assert.ok(!h.nodes().some(node => node.props?.className === 'hs-devicebar'));
     const stoppedText = h.nodes().map(sessionText).join('');
     assert.match(
       stoppedText,
