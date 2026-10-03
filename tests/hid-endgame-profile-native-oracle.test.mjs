@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 
-const vite = await createDefaultWebSocketTestServer(import.meta.url);
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/endgame-profile-codec.ts');
 const { ENDGAME_PROFILE_CANDIDATES } = await vite.ssrLoadModule(

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 import { readFile } from 'node:fs/promises';
 
-const vite = await createDefaultWebSocketTestServer(import.meta.url);
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/darmoshark-codec.ts');
 const candidates = await vite.ssrLoadModule('/lib/protocols/darmoshark-candidates.ts');
