@@ -421,9 +421,16 @@ function isHidppState(value) {
         value.liftOffDistance.levels[3] === 'high'))
   );
 }
-export function isNativeState(value) {
+export function isNativeState(value, context) {
+  const validFamily =
+    context === undefined
+      ? isRazerState(value) || isHidppState(value)
+      : context.snapshot.vendorId === 0x1532
+        ? isRazerState(value)
+        : context.snapshot.vendorId === 0x046d && isHidppState(value);
   return (
-    (isRazerState(value) || isHidppState(value)) &&
+    validFamily &&
+    (context === undefined || value.adapterId === context.adapter.adapterId) &&
     new TextEncoder().encode(JSON.stringify(value)).byteLength <= MAX_STATE_BYTES
   );
 }

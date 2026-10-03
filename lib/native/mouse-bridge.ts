@@ -7,6 +7,7 @@ import {
   isCandidatesReply,
   isInspectionReply,
   isStateReply,
+  isNativeState,
   isSessionFailure,
   isWriteFrame,
   type Source,
@@ -317,6 +318,8 @@ export class MouseBridgeConnection extends EventTarget {
       }
       if (!isStateReply(value, this.source!, id, selectionId ? undefined : client.generation!))
         throw new BridgeError('invalid_response');
+      if (!this.selected || !isNativeState(value.state, this.selected))
+        throw new BridgeError('invalid_response');
       this.lease(value.expiresAt);
       client.accept(value.generation, value.observedRevision);
       return value.state;
@@ -448,6 +451,12 @@ export class MouseBridgeConnection extends EventTarget {
         error.mayHaveChanged ||= sent;
         throw error;
       }
+      if (
+        !this.selected ||
+        !isNativeState(accepted.result.state, this.selected) ||
+        (accepted.result.transition && !isNativeState(accepted.result.transition.before, this.selected))
+      )
+        throw new BridgeError('invalid_response');
       this.lease(accepted.expiresAt);
       client.accept(generation, accepted.observedRevision);
       return accepted.result;
