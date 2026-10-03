@@ -7,6 +7,11 @@ export const RAZER_FAMILY_EVIDENCE = [
   `https://github.com/openrazer/openrazer/blob/${RAZER_UPSTREAM_COMMIT}/driver/razerchromacommon.c`,
   `https://github.com/openrazer/openrazer/blob/${RAZER_UPSTREAM_COMMIT}/daemon/openrazer_daemon/hardware/mouse.py`
 ] as const;
+const BRIGHTNESS_EVIDENCE = Object.freeze([
+  'https://github.com/openrazer/openrazer/blob/eea6927e6620a402b3120097baba5077826f8144/driver/razermouse_driver.c#L2264',
+  'https://github.com/openrazer/openrazer/blob/eea6927e6620a402b3120097baba5077826f8144/driver/razerchromacommon.c#L714',
+  'https://github.com/openrazer/openrazer/blob/eea6927e6620a402b3120097baba5077826f8144/driver/razercommon.h#L29'
+]);
 export interface RazerCandidate {
   readonly vendorId: 0x1532;
   readonly productId: number;
@@ -19,6 +24,7 @@ export interface RazerCandidate {
   readonly pollingWriteTransaction: number | null;
   readonly batteryTransaction: number | null;
   readonly chargingTransaction: number | null;
+  readonly overallBrightness: boolean;
   readonly battery: boolean;
   readonly charging: boolean;
   readonly firmware: false;
@@ -42,6 +48,7 @@ function device(
   delayMs: number,
   extendedMax?: number
 ): RazerCandidate {
+  const overallBrightness = productId === 0x0099 || productId === 0x00cb;
   return Object.freeze({
     vendorId: 0x1532,
     productId,
@@ -61,6 +68,7 @@ function device(
     pollingWriteTransaction: productId === 0x0091 ? 0xff : pollingTransaction,
     batteryTransaction,
     chargingTransaction,
+    overallBrightness,
     battery: batteryTransaction !== null,
     charging: chargingTransaction !== null,
     firmware: false,
@@ -68,7 +76,9 @@ function device(
       ? 'source-confirmed-mouse-feature'
       : 'descriptor-dependent',
     delayMs,
-    evidence: RAZER_FAMILY_EVIDENCE
+    evidence: overallBrightness
+      ? Object.freeze([...RAZER_FAMILY_EVIDENCE, ...BRIGHTNESS_EVIDENCE])
+      : RAZER_FAMILY_EVIDENCE
   });
 }
 function v4(productId: number, connection: 'wired' | 'receiver'): RazerCandidate {
@@ -89,6 +99,7 @@ function v4(productId: number, connection: 'wired' | 'receiver'): RazerCandidate
     pollingWriteTransaction: null,
     batteryTransaction: null,
     chargingTransaction: null,
+    overallBrightness: false,
     battery: true,
     charging: true,
     firmware: false,

@@ -15,6 +15,7 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false }
 });
 after(() => vite.close());
+const { RAZER_CANDIDATES } = await vite.ssrLoadModule('/lib/protocols/razer-candidates.ts');
 const { ADAPTER_CANDIDATES, catalogSupport, adapterFunctions } = await vite.ssrLoadModule(
   '/lib/protocols/adapter-metadata.ts'
 );
@@ -744,4 +745,25 @@ test('unspecified wireless is never inferred to mean Bluetooth', () => {
     filterCatalog(view, { ...EMPTY_CATALOG_FILTERS, connection: 'unknown' }).map(item => item.record.id),
     ['unknown']
   );
+});
+
+test('Razer overall brightness catalog metadata belongs only to the two exact candidate flags', async () => {
+  assert.deepEqual(
+    RAZER_CANDIDATES.filter(row => row.overallBrightness).map(row => row.productId),
+    [0x99, 0xcb]
+  );
+  for (const row of RAZER_CANDIDATES) {
+    const metadata = ADAPTER_CANDIDATES.find(
+      adapter => adapter.vendorId === row.vendorId && adapter.productId === row.productId
+    );
+    if (row.profile.format === 'openrazer')
+      assert.equal(metadata.conditionalFeatures.includes('lighting'), row.overallBrightness);
+    const description = adapterFunctions(metadata, true);
+    assert.equal(description.includes('overall brightness'), row.overallBrightness);
+    if (row.overallBrightness) {
+      assert.match(description, /No hardware verification/);
+      assert.ok(row.evidence.some(url => url.includes('eea6927e6620a402b3120097baba5077826f8144')));
+      assert.ok(row.evidence.some(url => url.includes('6820f9da169d354bc7e6e93a0aa8683a6bb75792')));
+    }
+  }
 });

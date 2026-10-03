@@ -730,6 +730,7 @@ test('battery and charging fluctuations do not make configuration stale', async 
 });
 
 class FamilyMouse extends Mouse {
+  overallBrightness = 127;
   constructor(candidate) {
     super();
     this.candidate = candidate;
@@ -752,6 +753,15 @@ class FamilyMouse extends Mouse {
     )
       return super.respond(q);
     const key = `${q[6]}:${q[7]}`;
+    if (key === '15:132' || key === '15:4') {
+      assert.equal(this.candidate.overallBrightness, true, 'non-target must not query brightness');
+      assert.equal(q[1], 0x1f);
+      if (key === '15:4') {
+        this.overallBrightness = q[10];
+        return reply(q, [0, 0, 0]); // ACK does not echo desired level or selectors.
+      }
+      return reply(q, [0xab, 0xcd, this.overallBrightness]); // No selector echo guarantee.
+    }
     if (key === '4:133') {
       const offset = 3 + (this.table[1] - 1) * 7;
       return reply(q, [q[8], ...this.table.slice(offset + 1, offset + 5), 0, 0]);
@@ -2296,3 +2306,350 @@ test('a razer value this build cannot read costs the writes, not the device', as
   assert.ok(ok.pollingRate);
   await clean.disconnect();
 });
+
+const brightnessGroup = state => state.settingGroups?.find(group => group.id === 'overallBrightness');
+const brightnessSets = mouse => mouse.sends.filter(q => q[6] === 15 && q[7] === 4);
+const brightnessGet = q => q[6] === 15 && q[7] === 132;
+
+test('overall brightness source vectors and response association preserve only the proven byte contract', () => {
+  const profile = getRazerCandidate(0x1532, 0x99).profile;
+  const vector = (header, checksum) =>
+    Uint8Array.from(Buffer.from(header + '00'.repeat(77) + checksum + '00', 'hex'));
+  const get = { operation: 'overall-brightness', transaction: 31 };
+  assert.deepEqual(codec.encodeRazerRead(get, profile), vector('001f000000030f84010000', '89'));
+  for (const [level, hex, checksum] of [
+    [0, '00', '09'],
+    [128, '80', '89'],
+    [255, 'ff', 'f6']
+  ]) {
+    const q = { operation: 'set-overall-brightness', transaction: 31, level };
+    assert.deepEqual(codec.encodeRazerWrite(q, profile), vector('001f000000030f040100' + hex, checksum));
+    assert.equal(
+      codec.decodeRazerReply(reply(codec.encodeRazerWrite(q, profile), [0, 0, 0]), q, profile).status,
+      'ready'
+    );
+    assert.throws(() => codec.encodeRazerWrite(q));
+  }
+  for (const level of [-1, 0.5, NaN, Infinity, 256])
+    assert.throws(() =>
+      codec.encodeRazerWrite({ operation: 'set-overall-brightness', transaction: 31, level }, profile)
+    );
+  assert.throws(() => codec.encodeRazerRead(get));
+  const frame = codec.encodeRazerRead(get, profile);
+  assert.equal(
+    codec.decodeRazerOverallBrightness(codec.decodeRazerReply(reply(frame, [9, 8, 0]), get, profile).payload),
+    0
+  );
+  assert.throws(() => codec.decodeRazerOverallBrightness(new Uint8Array(2)));
+  assert.equal(codec.decodeRazerReply(reply(frame, [0, 0, 127], 1), get, profile).status, 'busy');
+  assert.throws(
+    () => codec.decodeRazerReply(unsupportedOptionalReply(frame), get, profile),
+    codec.RazerUnsupportedRead
+  );
+  for (const [offset, value] of [
+    [1, 255],
+    [6, 7],
+    [7, 4],
+    [5, 2],
+    [0, 3],
+    [0, 4],
+    [2, 1],
+    [4, 1],
+    [89, 1]
+  ]) {
+    const bad = reply(frame, [0, 0, 127]);
+    bad.setUint8(offset, value);
+    recalculate(bad);
+    assert.throws(() => codec.decodeRazerReply(bad, get, profile));
+  }
+  const bad = reply(frame, [0, 0, 127]);
+  bad.setUint8(88, bad.getUint8(88) ^ 1);
+  assert.throws(() => codec.decodeRazerReply(bad, get, profile));
+});
+
+test('both exact brightness models expose raw zero and write 127 to 128 once with independent GET', async () => {
+  await Promise.all(
+    [0x99, 0xcb].map(async pid => {
+      const mouse = new FamilyMouse(getRazerCandidate(0x1532, pid)),
+        s = session(mouse);
+      mouse.overallBrightness = 0;
+      assert.equal(brightnessGroup(await s.connect()).fields[0].current, 0);
+      mouse.overallBrightness = 127;
+      await s.read();
+      const result = await s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: true });
+      assert.equal(brightnessGroup(result.state).fields[0].current, 128);
+      assert.equal(result.transition, undefined);
+      assert.equal(brightnessSets(mouse).length, 1);
+      assert.deepEqual([...brightnessSets(mouse)[0].slice(8, 11)], [1, 0, 128]);
+      const at = mouse.sends.findIndex(q => q[6] === 15 && q[7] === 4);
+      assert.equal(mouse.sends.slice(at + 1).filter(brightnessGet).length, 2);
+      assert.ok(
+        mouse.sends.filter(q => q[6] === 4).every(q => q[1] === getRazerCandidate(0x1532, pid).dpiTransaction)
+      );
+      await s.disconnect();
+    })
+  );
+});
+
+test('brightness validates consent, exact fields and captured primitive; no-op emits no write phases', async () => {
+  const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x99)),
+    phases = [],
+    s = session(mouse);
+  s.addEventListener('writephasechange', event => phases.push(event.detail));
+  await s.connect();
+  const sent = mouse.sends.length;
+  await assert.rejects(s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: false }));
+  for (const values of [
+    {},
+    { level: 128, extra: 1 },
+    { level: -1 },
+    { level: 256 },
+    { level: 1.5 },
+    { level: NaN }
+  ])
+    await assert.rejects(s.setSettingGroup('overallBrightness', values, { confirm: true }));
+  assert.equal(mouse.sends.length, sent);
+  phases.length = 0;
+  assert.equal(
+    brightnessGroup((await s.setSettingGroup('overallBrightness', { level: 127 }, { confirm: true })).state)
+      .fields[0].current,
+    127
+  );
+  assert.equal(brightnessSets(mouse).length, 0);
+  assert.deepEqual(phases, ['checking']);
+  const values = { level: 128 };
+  const pending = s.setSettingGroup('overallBrightness', values, { confirm: true });
+  values.level = 255;
+  assert.equal(brightnessGroup((await pending).state).fields[0].current, 128);
+  await s.disconnect();
+});
+
+test('unsupported brightness isolates the group while DPI and polling remain writable', async () => {
+  const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0xcb)),
+    s = session(mouse);
+  mouse.onRead = q => (brightnessGet(q) ? unsupportedOptionalReply(q) : mouse.respond(q));
+  const state = await s.connect();
+  assert.equal(brightnessGroup(state), undefined);
+  assert.ok(state.featureIssues.some(issue => issue.feature === 'lighting' && issue.kind === 'read'));
+  const before = mouse.sends.length;
+  await assert.rejects(s.setSettingGroup('overallBrightness', { level: 1 }, { confirm: true }));
+  assert.equal(mouse.sends.length, before);
+  assert.equal((await s.setDpi(1800, { confirm: true })).state.dpi.current, 1800);
+  assert.equal((await s.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
+  assert.equal(brightnessSets(mouse).length, 0);
+  await s.disconnect();
+});
+
+for (const drift of ['raw', 'availability', 'queued'])
+  test(`brightness ${drift} drift rejects stale writes without SET`, async () => {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x99)),
+      s = session(mouse);
+    await s.connect();
+    if (drift === 'queued') {
+      const first = s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: true });
+      const second = s.setSettingGroup('overallBrightness', { level: 129 }, { confirm: true });
+      const rejected = assert.rejects(second, error => error.code === 'stale');
+      await first;
+      await rejected;
+      assert.equal(brightnessSets(mouse).length, 1);
+    } else {
+      if (drift === 'raw') mouse.overallBrightness = 128;
+      else mouse.onRead = q => (brightnessGet(q) ? unsupportedOptionalReply(q) : mouse.respond(q));
+      await assert.rejects(
+        s.setSettingGroup('overallBrightness', { level: 129 }, { confirm: true }),
+        error => error.code === 'stale'
+      );
+      assert.equal(brightnessSets(mouse).length, 0);
+      assert.equal(mouse.opened, true);
+      await assert.rejects(s.setDpi(1800, { confirm: true }));
+      await s.read();
+    }
+    await s.disconnect();
+  });
+
+for (const fault of [
+  'unchanged',
+  'unsupported',
+  'timeout',
+  'unplug',
+  'ack-again',
+  'dpi',
+  'table',
+  'rate',
+  'set-unsupported'
+])
+  test(`brightness ${fault} after SET retires without publishing success or retry`, async () => {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x99)),
+      s = session(mouse);
+    await s.connect();
+    let publications = 0;
+    s.addEventListener('statechange', () => publications++);
+    let written = false;
+    mouse.onRead = q => {
+      if (q[6] === 15 && q[7] === 4) {
+        written = true;
+        if (fault === 'unchanged') return reply(q, [0, 0, 0]);
+        if (fault === 'set-unsupported') return reply(q, [], 5);
+        const ack = mouse.respond(q);
+        if (fault === 'dpi') mouse.table[12]++;
+        if (fault === 'table') mouse.table[4]++;
+        if (fault === 'rate') mouse.rate = 2;
+        return ack;
+      }
+      if (written && brightnessGet(q)) {
+        if (fault === 'unsupported') return unsupportedOptionalReply(q);
+        if (fault === 'timeout') return reply(q, [0, 0, 0], 4);
+        if (fault === 'unplug') {
+          mouse.opened = false;
+          throw new Error('Disconnected');
+        }
+        if (fault === 'ack-again') {
+          const ack = reply(q, [0, 0, 128]);
+          ack.setUint8(7, 4);
+          return recalculate(ack);
+        }
+      }
+      return mouse.respond(q);
+    };
+    await assert.rejects(
+      s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: true }),
+      error => error.mayHaveChanged === true
+    );
+    assert.equal(brightnessSets(mouse).length, 1);
+    assert.equal(publications, 0);
+    await assert.rejects(s.read());
+    assert.equal(brightnessSets(mouse).length, 1);
+  });
+
+for (const fault of ['unstable', 'bad-checksum', 'wrong-transaction', 'wrong-command', 'failed', 'size'])
+  test(`brightness ${fault} GET remains fatal rather than optional`, async () => {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0xcb)),
+      s = session(mouse);
+    let reads = 0,
+      publications = 0;
+    s.addEventListener('statechange', () => publications++);
+    mouse.onRead = q => {
+      if (!brightnessGet(q)) return mouse.respond(q);
+      if (fault === 'unstable') return reply(q, [0, 0, reads++]);
+      const bad = unsupportedOptionalReply(q);
+      if (fault === 'bad-checksum') bad.setUint8(88, bad.getUint8(88) ^ 1);
+      else {
+        if (fault === 'wrong-transaction') bad.setUint8(1, 255);
+        if (fault === 'wrong-command') bad.setUint8(7, 4);
+        if (fault === 'failed' || fault === 'size') {
+          bad.setUint8(0, fault === 'failed' ? 3 : 2);
+          bad.setUint8(5, 2);
+        }
+        recalculate(bad);
+      }
+      return bad;
+    };
+    await assert.rejects(s.connect());
+    assert.equal(publications, 0);
+    assert.equal(brightnessSets(mouse).length, 0);
+  });
+
+test('brightness busy replies poll the same GET and SET without resending', async () => {
+  const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x99)),
+    s = session(mouse);
+  let last;
+  mouse.onRead = q => {
+    if (q[6] === 15 && q !== last) {
+      last = q;
+      return reply(q, [0, 0, 0], 1);
+    }
+    return mouse.respond(q);
+  };
+  await s.connect();
+  assert.equal(
+    brightnessGroup((await s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: true })).state)
+      .fields[0].current,
+    128
+  );
+  assert.equal(brightnessSets(mouse).length, 1);
+  await s.disconnect();
+});
+
+test('all non-target candidates retain their connect/read/DPI/polling traces and reject brightness without I/O', async () => {
+  await Promise.all(
+    RAZER_CANDIDATES.filter(candidate => !candidate.overallBrightness).map(async candidate => {
+      const mouse = new FamilyMouse(candidate),
+        s = session(mouse);
+      await s.connect();
+      await s.read();
+      await s.setDpi(2400, { confirm: true });
+      await s.setPollingRate(500, { confirm: true });
+      assert.equal(
+        mouse.sends.some(q => q[6] === 15),
+        false
+      );
+      const before = mouse.sends.length;
+      await assert.rejects(s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: true }));
+      assert.equal(mouse.sends.length, before);
+      if (candidate.profile.format === 'captured-v4') {
+        assert.deepEqual(
+          mouse.sends.slice(0, snapshotReads(candidate.productId).length).map(q => `${q[6]}:${q[7]}`),
+          snapshotReads(candidate.productId)
+        );
+      } else {
+        const pass = ['4:133', candidate.profile.polling === 'legacy' ? '0:133' : '0:192', '4:134'];
+        const snapshot = [
+          ...(candidate.battery ? ['7:128'] : []),
+          ...(candidate.charging ? ['7:132'] : []),
+          ...pass,
+          ...pass
+        ];
+        assert.deepEqual(
+          mouse.sends.slice(0, snapshot.length).map(q => `${q[6]}:${q[7]}`),
+          snapshot
+        );
+      }
+      await s.disconnect();
+    })
+  );
+});
+
+for (const fault of ['availability', 'persistent-busy', 'late-cancel'])
+  test(`brightness ${fault} prevents publication and late work cannot revive the session`, async () => {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x99)),
+      s = session(mouse);
+    let publications = 0;
+    s.addEventListener('statechange', () => publications++);
+    if (fault === 'availability') {
+      let reads = 0;
+      mouse.onRead = q => (brightnessGet(q) && reads++ > 0 ? unsupportedOptionalReply(q) : mouse.respond(q));
+      await assert.rejects(s.connect(), error => error.code === 'changed-during-read');
+    } else if (fault === 'persistent-busy') {
+      mouse.onRead = q => (brightnessGet(q) ? reply(q, [0, 0, 0], 1) : mouse.respond(q));
+      await assert.rejects(s.connect());
+      assert.equal(mouse.sends.filter(brightnessGet).length, 1);
+    } else {
+      await s.connect();
+      publications = 0;
+      let resolveAck, entered;
+      const waiting = new Promise(resolve => {
+        entered = resolve;
+      });
+      mouse.onRead = q => {
+        if (q[6] === 15 && q[7] === 4) {
+          entered();
+          return new Promise(resolve => {
+            resolveAck = () => resolve(mouse.respond(q));
+          });
+        }
+        return mouse.respond(q);
+      };
+      const mutation = s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: true });
+      const rejected = assert.rejects(mutation, error => error.mayHaveChanged === true);
+      await waiting;
+      s.cancel();
+      const sent = mouse.sends.length;
+      resolveAck();
+      await rejected;
+      await tick();
+      assert.equal(mouse.sends.length, sent);
+      assert.equal(brightnessSets(mouse).length, 1);
+    }
+    assert.equal(publications, 0);
+    await assert.rejects(s.read());
+  });
