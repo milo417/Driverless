@@ -1,7 +1,7 @@
 #define _DEFAULT_SOURCE
 #include <hidapi.h>
-#if HID_API_VERSION < HID_API_MAKE_VERSION(0, 14, 0)
-#error "Inspector requires hidapi 0.14 or newer public API"
+#if HID_API_VERSION < HID_API_MAKE_VERSION(0, 15, 0)
+#error "Inspector requires hidapi 0.15 or newer public API"
 #endif
 #ifdef __APPLE__
 #include <hidapi_darwin.h>
@@ -18,7 +18,7 @@
 #define MAX_CANDIDATES 64U
 #define MAX_PATH 4096U
 #define MAX_TEXT 256U
-#define MAX_LINE 128U
+#define MAX_LINE 185U
 #define MAX_OUTPUT 16384U
 #define MAX_DESCRIPTOR 4096U
 #ifdef INSPECTOR_MOCK
@@ -44,6 +44,8 @@ typedef struct {
 } Inventory;
 static Inventory current;
 static bool initialized;
+static hid_device *held;
+#include "razer-candidates.generated.h"
 static char output[MAX_OUTPUT + 1U];
 static size_t output_length;
 static bool output_valid;
@@ -90,10 +92,32 @@ static void publish(void) {
     (void)fflush(stdout);
 }
 
+static bool native_eligible(unsigned short vendor, unsigned short pid, hid_bus_type bus,
+                            int interface_number) {
+    for (size_t i = 0; i < sizeof(native_razer_facts) / sizeof(native_razer_facts[0]); ++i) {
+        const struct NativeRazerFact *fact = &native_razer_facts[i];
+        if (vendor == fact->vendor && pid == fact->pid && (int)bus == fact->bus &&
+            interface_number == fact->interface_number && fact->report_id == 0U &&
+            fact->report_bytes == 90U)
+            return true;
+    }
+    return false;
+}
+
 static bool eligible(const struct hid_device_info *info) {
-    return info->vendor_id == 0x24ae &&
-           (info->product_id == 0x1205 || info->product_id == 0x4405) &&
-           info->bus_type == HID_API_BUS_USB && info->usage_page == 0xff00 && info->usage == 0x000e;
+    return native_eligible(info->vendor_id, info->product_id, info->bus_type, info->interface_number) ||
+           (info->vendor_id == 0x24ae &&
+            (info->product_id == 0x1205 || info->product_id == 0x4405) &&
+            info->bus_type == HID_API_BUS_USB && info->usage_page == 0xff00 && info->usage == 0x000e);
+}
+
+/* A single owner closes both temporary inspection and persistent configuration handles. */
+static void close_handle(void) {
+    if (held) {
+        hid_device *device = held;
+        held = NULL;
+        hid_close(device);
+    }
 }
 
 static bool copy_text(wchar_t **target, const wchar_t *source) {
@@ -150,8 +174,12 @@ static const char *collect(Inventory *inventory) {
     static const unsigned short pids[] = {0x1205, 0x4405};
     if (!initialize())
         return "inventory_failed";
-    for (size_t p = 0; p < sizeof(pids) / sizeof(pids[0]); ++p) {
-        struct hid_device_info *head = hid_enumerate(0x24ae, pids[p]);
+    const size_t rapoo_count = sizeof(pids) / sizeof(pids[0]);
+    const size_t native_count = sizeof(native_razer_facts) / sizeof(native_razer_facts[0]);
+    for (size_t p = 0; p < rapoo_count + native_count; ++p) {
+        unsigned short vendor = p < rapoo_count ? 0x24ae : native_razer_facts[p - rapoo_count].vendor;
+        unsigned short pid = p < rapoo_count ? pids[p] : native_razer_facts[p - rapoo_count].pid;
+        struct hid_device_info *head = hid_enumerate(vendor, pid);
         const char *failure = NULL;
         size_t visited = 0;
         for (struct hid_device_info *info = head; info; info = info->next) {
@@ -159,7 +187,7 @@ static const char *collect(Inventory *inventory) {
                 failure = "inventory_failed";
                 break;
             }
-            if (!eligible(info) || info->product_id != pids[p])
+            if (!eligible(info) || info->vendor_id != vendor || info->product_id != pid)
                 continue;
             if (inventory->count == MAX_CANDIDATES) {
                 failure = "too_many_candidates";
@@ -267,13 +295,17 @@ static void list_candidates(void) {
     publish();
 }
 
-static void inspect_candidate(const char *id) {
+static void inspect_candidate(const char *id, bool retain) {
     Candidate *selected = NULL;
     for (size_t i = 0; i < current.count; ++i)
         if (!strcmp(id, current.entries[i].id))
             selected = &current.entries[i];
     if (!selected) {
         error_response("invalid_candidate");
+        return;
+    }
+    if (retain && !native_eligible(selected->vendor, selected->pid, selected->bus, selected->interface_number)) {
+        error_response("native_ineligible");
         return;
     }
     Inventory fresh = {0};
@@ -291,20 +323,22 @@ static void inspect_candidate(const char *id) {
         error_response("identity_changed");
         return;
     }
-    hid_device *device = hid_open_path(selected->path);
-    if (!device) {
+    held = hid_open_path(selected->path);
+    if (!held) {
         error_response("open_failed");
         return;
     }
-    if (!identity_equal(selected, hid_get_device_info(device))) {
-        hid_close(device);
+    if (!identity_equal(selected, hid_get_device_info(held))) {
+        close_handle();
         error_response("identity_changed");
         return;
     }
     unsigned char descriptor[MAX_DESCRIPTOR];
-    int length = hid_get_report_descriptor(device, descriptor, sizeof(descriptor));
-    hid_close(device);
-    if (length < 1 || length > (int)sizeof(descriptor)) {
+    int length = hid_get_report_descriptor(held, descriptor, sizeof(descriptor));
+    if (!retain)
+        close_handle();
+    if (length < 1 || length > (int)sizeof(descriptor) || (retain && length == (int)sizeof(descriptor))) {
+        close_handle();
         error_response("descriptor_failed");
         return;
     }
@@ -319,23 +353,90 @@ static void inspect_candidate(const char *id) {
     publish();
 }
 
+static bool lower_hex(const char *text, size_t size) {
+    for (size_t i = 0; i < size; ++i)
+        if (!((text[i] >= '0' && text[i] <= '9') || (text[i] >= 'a' && text[i] <= 'f')))
+            return false;
+    return true;
+}
+
+static void success_response(void) {
+    begin_output();
+    append("{\"ok\":true,\"source\":\"%s\"}", SOURCE);
+    publish();
+}
+
+static void feature(const char *hex) {
+    if (!held) {
+        error_response("not_open");
+        return;
+    }
+    unsigned char report[91] = {0};
+    if (hex) {
+        for (size_t i = 0; i < 90U; ++i) {
+            unsigned int value = 0;
+            for (size_t j = 0; j < 2U; ++j) {
+                unsigned char c = (unsigned char)hex[i * 2U + j];
+                value = value * 16U + (c <= '9' ? (unsigned int)(c - '0') : (unsigned int)(c - 'a') + 10U);
+            }
+            report[i + 1U] = (unsigned char)value;
+        }
+        if (hid_send_feature_report(held, report, sizeof(report)) != (int)sizeof(report)) {
+            close_handle();
+            error_response("feature_send_failed");
+            return;
+        }
+        success_response();
+    } else {
+        if (hid_get_feature_report(held, report, sizeof(report)) != (int)sizeof(report)) {
+            close_handle();
+            error_response("feature_receive_failed");
+            return;
+        }
+        if (report[0] != 0) {
+            close_handle();
+            error_response("feature_report_id");
+            return;
+        }
+        begin_output();
+        append("{\"ok\":true,\"source\":\"%s\",\"reportHex\":\"", SOURCE);
+        for (size_t i = 1; i < sizeof(report); ++i)
+            append("%02x", (unsigned int)report[i]);
+        append("\"}");
+        publish();
+    }
+}
+
 static bool command(const char *line) {
     if (!strcmp(line, "quit"))
         return false;
-    if (!strcmp(line, "list")) {
-        list_candidates();
+    if (!strcmp(line, "close")) {
+        close_handle();
+        success_response();
         return true;
     }
-    if (strlen(line) == 40U && !strncmp(line, "inspect ", 8U)) {
-        bool valid = true;
-        for (size_t i = 8; i < 40; ++i)
-            if (!((line[i] >= '0' && line[i] <= '9') || (line[i] >= 'a' && line[i] <= 'f')))
-                valid = false;
-        if (valid) {
-            inspect_candidate(line + 8);
-            return true;
-        }
+    if (!strcmp(line, "receive")) {
+        feature(NULL);
+        return true;
     }
+    const size_t length = strlen(line);
+    if (length == 185U && !strncmp(line, "send ", 5U) && lower_hex(line + 5, 180U)) {
+        feature(line + 5);
+        return true;
+    }
+    bool inspect = length == 40U && !strncmp(line, "inspect ", 8U) && lower_hex(line + 8, 32U);
+    bool open = length == 37U && !strncmp(line, "open ", 5U) && lower_hex(line + 5, 32U);
+    bool list = !strcmp(line, "list");
+    if (inspect || open || list) {
+        if (held)
+            error_response("busy");
+        else if (list)
+            list_candidates();
+        else
+            inspect_candidate(line + (inspect ? 8 : 5), open);
+        return true;
+    }
+    close_handle();
     error_response("unsupported_command");
     return true;
 }
@@ -348,9 +449,10 @@ int main(void) {
     while ((c = getchar()) != EOF) {
         if (c == '\n') {
             line[length] = '\0';
-            if (invalid)
+            if (invalid) {
+                close_handle();
                 error_response("unsupported_command");
-            else if (!command(line))
+            } else if (!command(line))
                 break;
             length = 0;
             invalid = false;
@@ -360,8 +462,11 @@ int main(void) {
             line[length++] = (char)c;
         }
     }
-    if (c == EOF && (length || invalid))
+    if (c == EOF && (length || invalid)) {
+        close_handle();
         error_response("unsupported_command");
+    }
+    close_handle();
     clear_inventory(&current);
     if (initialized)
         (void)hid_exit();

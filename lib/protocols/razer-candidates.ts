@@ -25,6 +25,13 @@ export interface RazerCandidate {
   readonly batteryTransaction: number | null;
   readonly chargingTransaction: number | null;
   readonly overallBrightness: boolean;
+  /** Experimental native transport facts; independent of command/brightness support. */
+  readonly nativeAccess: Readonly<{
+    busType: 1;
+    interfaceNumber: 3;
+    reportId: 0;
+    reportBytes: 90;
+  }> | null;
   readonly battery: boolean;
   readonly charging: boolean;
   readonly firmware: false;
@@ -69,6 +76,10 @@ function device(
     batteryTransaction,
     chargingTransaction,
     overallBrightness,
+    nativeAccess:
+      productId === 0x0099 || productId === 0x00cb
+        ? Object.freeze({ busType: 1, interfaceNumber: 3, reportId: 0, reportBytes: 90 })
+        : null,
     battery: batteryTransaction !== null,
     charging: chargingTransaction !== null,
     firmware: false,
@@ -100,6 +111,7 @@ function v4(productId: number, connection: 'wired' | 'receiver'): RazerCandidate
     batteryTransaction: null,
     chargingTransaction: null,
     overallBrightness: false,
+    nativeAccess: null,
     battery: true,
     charging: true,
     firmware: false,

@@ -20,6 +20,7 @@ import { DeviceResult } from '@/components/panel/device-result';
 import { ConnectSteps } from '@/components/panel/connect-steps';
 import { MouseShowcase } from '@/components/panel/mouse-showcase';
 import {
+  createMouseSession,
   getHid,
   snapshotDevice,
   matchRuntimeAdapter,
@@ -313,6 +314,13 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
   }
 
   const device = devices[selected];
+  const hardwareSelection = useMemo(
+    () =>
+      device
+        ? { owner: device, createSession: () => createMouseSession(device), access: 'webhid' as const }
+        : null,
+    [device]
+  );
   const adapter = useMemo(() => (device && !demo ? matchRuntimeAdapter(device) : null), [device, demo]);
   const handleHardwareStatus = useCallback(
     (phase: HardwareSessionPhase) => {
@@ -534,7 +542,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
       adapter && active ? (
         <HardwareSession
           key={`hardware-${submissionId}-${sessionEpoch}-${selected}`}
-          device={device}
+          selection={hardwareSelection!}
           adapter={adapter}
           snapshot={snapshot}
           connected={!disconnected}

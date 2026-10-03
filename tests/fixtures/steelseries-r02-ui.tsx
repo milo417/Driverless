@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HardwareSession } from '../../components/hardware-session';
 import type { HardwareSessionPhase } from '../../lib/connect-flow';
-import { matchRuntimeAdapter, snapshotDevice } from '../../lib/hid';
+import { createMouseSession, matchRuntimeAdapter, snapshotDevice } from '../../lib/hid';
 import { AeroxDevice } from '../helpers/steelseries-aerox-device.mjs';
 import vectors from './steelseries-aerox-buttons.json';
 
@@ -37,6 +37,11 @@ window.fetch = (input, init) => {
 };
 const snapshot = snapshotDevice(device);
 const adapter = matchRuntimeAdapter(device)!;
+const selection = {
+  owner: device,
+  createSession: () => createMouseSession(device),
+  access: 'webhid' as const
+};
 Object.assign(window, {
   steelseriesR02: {
     snapshot: () => ({
@@ -108,7 +113,7 @@ function App() {
       </div>
       {mounted && (
         <HardwareSession
-          device={device}
+          selection={selection}
           adapter={adapter}
           snapshot={snapshot}
           connected={true}

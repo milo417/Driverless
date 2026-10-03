@@ -23,17 +23,7 @@ const { outputFiles } = await build({
   platform: 'browser',
   jsx: 'automatic',
   loader: { '.css': 'empty' },
-  define: { 'process.env.NODE_ENV': '"development"' },
-  plugins: [
-    {
-      name: 'no-webhid-inspector-dependency',
-      setup(builder) {
-        builder.onLoad({ filter: /\/lib\/(hid|protocols\/.*)\.ts$/ }, () => {
-          throw Error('The native inspector must run independently of the WebHID stack.');
-        });
-      }
-    }
-  ]
+  define: { 'process.env.NODE_ENV': '"development"' }
 });
 const bundle = outputFiles[0].text;
 const code = 'c'.repeat(64);
@@ -58,7 +48,9 @@ const evidence = (source = 'mock', overrides = {}) => ({
   descriptor: { hex: '05010902', byteLength: 4, sha256: 'e'.repeat(64), possiblyTruncated: false },
   ...overrides
 });
-const response = (body, status = 200) => ({ ok: status >= 200 && status < 300, json: async () => body });
+const expiry = () => new Date(Date.now() + 60_000).toISOString();
+const response = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const deferred = () => {
   let resolve;
   const promise = new Promise(done => {
@@ -74,7 +66,7 @@ async function until(check, message = 'Expected DOM state') {
   }
   assert.fail(message);
 }
-async function page(t, source = 'mock') {
+async function page(t, source = 'mock', settingsFixture = null) {
   const console = new VirtualConsole();
   const messages = [];
   console.on('jsdomError', value => messages.push(value.message));
@@ -90,6 +82,8 @@ async function page(t, source = 'mock') {
   const downloads = [];
   let blob;
   window.Blob = Blob;
+  window.TextEncoder = TextEncoder;
+  window.TextDecoder = TextDecoder;
   window.URL.createObjectURL = value => {
     blob = value;
     return 'blob:inspector-test';
@@ -103,9 +97,26 @@ async function page(t, source = 'mock') {
     const next = handlers.shift();
     if (next) return next(requests.at(-1));
     const route = new URL(url).pathname;
-    if (route === '/v1/pair') return response({ protocol: 1, source, sessionId: token });
-    if (route === '/v1/candidates') return response({ source, candidates });
-    if (route === '/v1/inspect') return response({ source, inspection: evidence(source) });
+    if (route === '/v1/pair') return response({ protocol: 2, source, sessionId: token, expiresAt: expiry() });
+    if (route === '/v1/candidates')
+      return response({ source, candidates: settingsFixture?.candidates ?? candidates, expiresAt: expiry() });
+    if (route === '/v1/inspect')
+      return response({
+        source,
+        inspection: settingsFixture?.inspection ?? evidence(source),
+        selection: settingsFixture?.selection ?? null,
+        expiresAt: expiry()
+      });
+    if (route === '/v1/connect')
+      return response({
+        protocol: 2,
+        source,
+        generation: '3'.repeat(32),
+        operationId: requests.at(-1).body.operationId,
+        observedRevision: '4'.repeat(32),
+        state: settingsFixture.state,
+        expiresAt: expiry()
+      });
     if (route === '/v1/disconnect') return response({ closed: true });
     throw Error('Unexpected request');
   };
@@ -153,7 +164,8 @@ test('actual React controls require explicit actions and export the exact mock o
   assert.equal(p.button('List interfaces').disabled, true);
   assert.equal(p.button('Inspect selected interface').disabled, true);
   assert.equal(p.button('Export JSON').disabled, true);
-  assert.match(p.text(), /Configuration reading and writing are unavailable/);
+  assert.match(p.text(), /Source reviewed; physical hardware unverified/);
+  assert.match(p.text(), /Rapoo remains descriptor inspection only/);
   assert.match(p.text(), /--native --origin https:\/\/driverless.test/);
   await p.pair();
   assert.equal(p.requests.length, 1, 'Pair does not enumerate');
@@ -221,7 +233,7 @@ test('disconnect cancels inspection even when busy and suppresses its late resul
   await until(() => p.button('Inspecting…'));
   const request = p.requests.at(-1);
   assert.equal(p.button('Disconnect / cancel').disabled, false);
-  p.handlers.push(() => response({ error: 'invalid_session', message: 'safe' }, 401));
+  p.handlers.push(() => response({ closed: true }));
   p.button('Disconnect / cancel').click();
   await until(() => p.text().includes('Disconnected'));
   assert.equal(request.signal.aborted, true);
@@ -229,7 +241,7 @@ test('disconnect cancels inspection even when busy and suppresses its late resul
   await p.pair();
   await p.list();
   await p.select(1);
-  pending.resolve(response({ source: 'mock', inspection: evidence() }));
+  pending.resolve(response({ source: 'mock', inspection: evidence(), selection: null, expiresAt: expiry() }));
   await delay(20);
   assert.equal(p.button('Export JSON').disabled, true);
   assert.doesNotMatch(p.text(), /Unverified descriptor evidence/);
@@ -267,7 +279,12 @@ test('second owner denial, unreachable companion and timeout give safe recovery 
   assert.equal(p.button('List interfaces').disabled, true);
   assert.equal(p.button('Export JSON').disabled, true);
   assert.equal(p.button('Pair').disabled, false);
-  assert.equal(p.window.document.querySelectorAll('input[type="radio"]').length, 0);
+  assert.equal(
+    p.window.document.querySelectorAll('input[type="radio"]').length,
+    2,
+    'Prior public inventory remains visible after owner loss'
+  );
+  assert.equal(p.window.document.querySelector('fieldset').disabled, true);
 });
 
 test('malformed evidence, unexpected private fields and changed source fail closed', async t => {
@@ -276,7 +293,12 @@ test('malformed evidence, unexpected private fields and changed source fail clos
   await p.list();
   await p.select();
   p.handlers.push(() =>
-    response({ source: 'mock', inspection: evidence('mock', { path: '/private/device' }) })
+    response({
+      source: 'mock',
+      inspection: evidence('mock', { path: '/private/device' }),
+      selection: null,
+      expiresAt: expiry()
+    })
   );
   p.button('Inspect selected interface').click();
   await until(() => p.text().includes('The companion returned incompatible data.'));
@@ -290,7 +312,9 @@ test('malformed evidence, unexpected private fields and changed source fail clos
   await p.pair();
   await p.list();
   await p.select();
-  p.handlers.push(() => response({ source: 'native', inspection: evidence('native') }));
+  p.handlers.push(() =>
+    response({ source: 'native', inspection: evidence('native'), selection: null, expiresAt: expiry() })
+  );
   p.button('Inspect selected interface').click();
   await until(() => p.text().includes('The companion returned incompatible data.'));
   assert.equal(p.button('Export JSON').disabled, true);
@@ -299,7 +323,7 @@ test('malformed evidence, unexpected private fields and changed source fail clos
 test('empty inventory is qualified and a lost connection releases its known owner without retrying', async t => {
   const p = await page(t);
   await p.pair();
-  p.handlers.push(() => response({ source: 'mock', candidates: [] }));
+  p.handlers.push(() => response({ source: 'mock', candidates: [], expiresAt: expiry() }));
   p.button('List interfaces').click();
   await until(() => p.text().includes('No candidate interfaces were returned.'));
   assert.match(p.text(), /does not establish that a device is absent or unsupported/);
@@ -329,13 +353,15 @@ test('native provenance stays unverified, capacity evidence is qualified, and Ch
   const record = evidence('native', {
     descriptor: { hex: '00'.repeat(4096), byteLength: 4096, sha256: 'a'.repeat(64), possiblyTruncated: true }
   });
-  p.handlers.push(() => response({ source: 'native', inspection: record }));
+  p.handlers.push(() =>
+    response({ source: 'native', inspection: record, selection: null, expiresAt: expiry() })
+  );
   await p.inspect();
   assert.match(p.text(), /Source: native · Descriptor evidence is unverified/);
   assert.match(p.text(), /Possibly truncated/);
   p.button('中文').click();
   await until(() => p.text().includes('未经验证的描述符证据'));
-  assert.match(p.text(), /原生接口检查/);
+  assert.match(p.text(), /原生鼠标 Bridge/);
   assert.match(p.text(), /来源：native/);
   assert.match(p.text(), /可能被截断/);
   assert.equal(p.window.document.documentElement.lang, 'zh-CN');
@@ -370,7 +396,7 @@ test('invalid port never requests another host and unmount aborts and releases a
   assert.equal(request.signal.aborted, true);
   assert.equal(p.requests.at(-1).url, 'http://127.0.0.1:17848/v1/disconnect');
   assert.equal(p.requests.at(-1).keepalive, true);
-  pending.resolve(response({ source: 'mock', inspection: evidence() }));
+  pending.resolve(response({ source: 'mock', inspection: evidence(), selection: null, expiresAt: expiry() }));
   await delay(10);
   assert.equal(p.window.document.querySelector('.mouse-bridge'), null);
 });
@@ -395,4 +421,149 @@ test('unknown and inherited error codes render a safe fallback without unmountin
     p.button('EN').click();
     await until(() => p.button('Pair'));
   }
+});
+
+test('admitted native selection opens existing HardwareSession only on explicit action and retains stale view through replacement pairing', async t => {
+  const metadata = {
+    vendorId: 0x1532,
+    productId: 0x0099,
+    usagePage: 0xff00,
+    usage: 1,
+    interfaceNumber: 3,
+    releaseNumber: 256,
+    busType: 1
+  };
+  const observation = evidence('mock', { candidate: metadata });
+  const snapshot = {
+    vendorId: 0x1532,
+    productId: 0x0099,
+    productName: 'Basilisk V3',
+    collections: [
+      {
+        path: '0',
+        usagePage: 0xff00,
+        usage: 1,
+        input: [],
+        output: [],
+        feature: [{ id: 0, items: [{ size: 8, count: 90 }] }]
+      }
+    ]
+  };
+  const selection = {
+    selectionId: '2'.repeat(32),
+    snapshot,
+    adapter: {
+      adapterId: 'razer-basilisk-v3',
+      model: 'Basilisk V3',
+      vendorId: 0x1532,
+      productId: 0x0099,
+      connection: 'wired',
+      writeMode: 'experimental-device',
+      hardwareVerified: false,
+      evidence: []
+    }
+  };
+  const state = {
+    adapterId: 'razer-basilisk-v3',
+    model: 'Basilisk V3',
+    protocolVersion: 'Razer 90-byte Feature',
+    connection: 'wired',
+    writeMode: 'experimental-device',
+    hardwareVerified: false,
+    identityVerified: false,
+    evidenceLevel: 'source-reviewed-synthetic-tested',
+    telemetry: { dpiX: 1600, dpiY: 1600 },
+    dpi: { axes: 'xy', current: 1600, min: 100, max: 26000, step: 50 },
+    pollingRate: { current: 1000, options: [125, 500, 1000] }
+  };
+  const p = await page(t, 'mock', {
+    candidates: [1, 2].map(n => ({ ...metadata, id: String(n).repeat(32) })),
+    inspection: observation,
+    selection,
+    state
+  });
+  await p.pair();
+  await p.list();
+  await p.select();
+  await p.inspect();
+  assert.equal(p.requests.length, 3);
+  assert.match(p.text(), /Descriptor admitted/);
+  assert.ok(!p.window.document.querySelector('.hs-devicebar'));
+  p.button('Open settings').click();
+  await until(() => p.window.document.querySelector('.hs-devicebar'));
+  assert.equal(p.requests.length, 4);
+  assert.equal(p.requests.at(-1).url, 'http://127.0.0.1:17847/v1/connect');
+  assert.equal(p.button('List interfaces').disabled, true);
+  assert.equal(p.button('Inspect selected interface').disabled, true);
+  assert.match(p.text(), /do not grant write consent/);
+  assert.ok(p.window.document.querySelector('.hs-technical'));
+  const oldControls = p.window.document.querySelector('.hardware-session');
+  p.button('Disconnect / cancel').click();
+  await until(() => p.text().includes('Previous readback and drafts remain for review'));
+  assert.match(p.text(), /The local Bridge session stopped/);
+  assert.doesNotMatch(p.text(), /The USB device disconnected/);
+  assert.match(p.text(), /1600/);
+  await p.pair();
+  await p.list();
+  await p.select();
+  await p.inspect();
+  assert.equal(p.requests.filter(request => request.url.endsWith('/connect')).length, 1);
+  assert.equal(
+    p.window.document.querySelector('.hardware-session'),
+    oldControls,
+    'Stale HardwareSession remains until Open settings'
+  );
+  p.button('Open settings').click();
+  await until(() => p.requests.filter(request => request.url.endsWith('/connect')).length === 2);
+});
+
+test('native descriptor refusal retains a local export and offers no settings session', async t => {
+  const metadata = {
+    vendorId: 0x1532,
+    productId: 0x0099,
+    usagePage: 0xff00,
+    usage: 1,
+    interfaceNumber: 3,
+    releaseNumber: 256,
+    busType: 1
+  };
+  const observation = evidence('mock', { candidate: metadata });
+  const p = await page(t, 'mock', {
+    candidates: [1, 2].map(n => ({ ...metadata, id: String(n).repeat(32) })),
+    inspection: observation,
+    selection: null
+  });
+  await p.pair();
+  await p.list();
+  await p.select();
+  p.handlers.push(() =>
+    response({
+      source: 'mock',
+      inspection: observation,
+      selection: null,
+      admissionError: {
+        code: 'native_admission_failed',
+        message: 'Feature0 aggregate is not exactly 720 bits.'
+      },
+      expiresAt: expiry()
+    })
+  );
+  await p.inspect();
+  assert.match(p.text(), /Native descriptor admission refused: Feature0 aggregate/);
+  assert.equal(p.button('Open settings'), undefined);
+  p.button('Export JSON').click();
+  assert.deepEqual(JSON.parse(await p.downloads[0].blob.text()), observation);
+  assert.equal(p.requests.length, 3);
+});
+
+test('unconfirmed cleanup leaves explicit disconnect retry available', async t => {
+  const p = await page(t);
+  await p.pair();
+  p.handlers.push(() => response({ error: 'invalid_session', message: 'revoked' }, 401));
+  p.button('Disconnect / cancel').click();
+  await until(() => p.text().includes('The companion is unavailable.'));
+  assert.equal(p.button('Disconnect / cancel').disabled, false);
+  p.button('Disconnect / cancel').click();
+  await until(() => p.text().includes('Disconnected'));
+  assert.equal(p.requests.filter(request => request.url.endsWith('/disconnect')).length, 2);
 });

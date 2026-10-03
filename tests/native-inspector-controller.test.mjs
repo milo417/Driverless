@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { ChildProcess, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -100,8 +100,8 @@ async function post(controller, path, body, sessionId, options = {}) {
 async function pair(controller) {
   const result = await post(controller, '/v1/pair', { code: controller.pairingCode });
   assert.equal(result.status, 200, JSON.stringify(result.body));
-  assert.deepEqual(Object.keys(result.body), ['protocol', 'source', 'sessionId']);
-  assert.equal(result.body.protocol, 1);
+  assert.deepEqual(Object.keys(result.body), ['protocol', 'source', 'sessionId', 'expiresAt']);
+  assert.equal(result.body.protocol, 2);
   assert.match(result.body.sessionId, /^[a-f0-9]{64}$/);
   return result.body.sessionId;
 }
@@ -635,5 +635,106 @@ test('CLI requires explicit launch options and signals clean up compiled fake ch
     } finally {
       if (child.exitCode === null) child.kill('SIGKILL');
     }
+  }
+});
+
+test('a Pair body pending across failed retirement cannot acquire a replacement owner', async () => {
+  const oldScenario = process.env.INSPECTOR_FAKE_SCENARIO;
+  const oldLog = process.env.INSPECTOR_FAKE_LOG;
+  const log = join(temporary, `unreaped-${++fixtureNumber}.log`);
+  process.env.INSPECTOR_FAKE_SCENARIO = 'open_stall';
+  process.env.INSPECTOR_FAKE_LOG = log;
+  const controller = {
+    ...(await startInspectorController({ origin, mode: 'mock', port: 0, workerPath: fakeBinary })),
+    log
+  };
+  const token = await pair(controller);
+  const candidates = await list(controller, token);
+  const originalKill = ChildProcess.prototype.kill;
+  const suppressedChildren = new Set();
+  let slow;
+  const suppressedSignals = [];
+  // Only this test's compiled fake child ignores kill delivery. Never leave it unreaped.
+  ChildProcess.prototype.kill = function (signal) {
+    if (this.spawnfile === fakeBinary) {
+      suppressedChildren.add(this);
+      suppressedSignals.push(signal);
+      return true;
+    }
+    return originalKill.call(this, signal);
+  };
+  try {
+    const inspecting = post(controller, '/v1/inspect', { candidateId: candidates[0].id }, token);
+    await eventually(
+      async () => (await calls(controller.log)).some(event => event.startsWith('open:')),
+      'compiled fake open did not stall'
+    );
+    const body = JSON.stringify({ code: controller.pairingCode });
+    let resolveStarted;
+    const started = new Promise(resolve => {
+      resolveStarted = resolve;
+    });
+    const delayedReply = new Promise((resolveReply, reject) => {
+      slow = request(
+        `${controller.url}/v1/pair`,
+        {
+          method: 'POST',
+          headers: {
+            Origin: origin,
+            'Content-Type': 'application/json',
+            'Content-Length': Buffer.byteLength(body),
+            Expect: '100-continue'
+          }
+        },
+        response => {
+          let text = '';
+          response.setEncoding('utf8');
+          response.on('data', chunk => {
+            text += chunk;
+          });
+          response.once('end', () => resolveReply({ status: response.statusCode, body: JSON.parse(text) }));
+        }
+      );
+      slow.once('error', reject);
+      // The server's 100 response proves it received this request before retirement.
+      slow.once('continue', () => {
+        slow.write(body.slice(0, -1));
+        resolveStarted();
+      });
+      slow.flushHeaders();
+    });
+    await started;
+    const disconnected = await post(controller, '/v1/disconnect', {}, token);
+    assert.equal(disconnected.status, 503);
+    assert.equal(disconnected.body.error, 'controller_unavailable');
+    await inspecting;
+    const child = [...suppressedChildren][0];
+    assert.ok(child?.pid);
+    process.kill(child.pid, 0);
+    assert.deepEqual(suppressedSignals, ['SIGTERM', 'SIGTERM', 'SIGKILL']);
+    assert.equal((await post(controller, '/v1/pair', { code: controller.pairingCode })).status, 503);
+    slow.end(body.slice(-1));
+    const delayed = await delayedReply;
+    assert.equal(delayed.status, 503);
+    assert.equal(delayed.body.error, 'controller_unavailable');
+    assert.equal(Object.hasOwn(delayed.body, 'sessionId'), false);
+    assert.equal((await post(controller, '/v1/candidates', {}, token)).status, 503);
+  } finally {
+    ChildProcess.prototype.kill = originalKill;
+    slow?.destroy();
+    const child = [...suppressedChildren][0];
+    if (child && child.exitCode === null && child.signalCode === null) {
+      const reaped = new Promise(resolve => child.once('close', resolve));
+      originalKill.call(child, 'SIGKILL');
+      await reaped;
+      assert.throws(() => process.kill(child.pid, 0), { code: 'ESRCH' });
+    }
+    // Failed retirement deliberately leaves the controller unavailable even after this
+    // test's external cleanup. API close still stops the HTTP server before rejecting.
+    await assert.rejects(controller.close(), /previous native process has not stopped/);
+    if (oldScenario === undefined) delete process.env.INSPECTOR_FAKE_SCENARIO;
+    else process.env.INSPECTOR_FAKE_SCENARIO = oldScenario;
+    if (oldLog === undefined) delete process.env.INSPECTOR_FAKE_LOG;
+    else process.env.INSPECTOR_FAKE_LOG = oldLog;
   }
 });

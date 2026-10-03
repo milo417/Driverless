@@ -17,7 +17,7 @@ const { canApplyHardwareValue, performHardwareWrite } = await vite.ssrLoadModule
   '/lib/protocols/control-actions.ts'
 );
 const { acceptsHardwareStatus } = await vite.ssrLoadModule('/components/device-panel.tsx');
-const { matchRuntimeAdapter, snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
+const { matchRuntimeAdapter, snapshotDevice, createMouseSession } = await vite.ssrLoadModule('/lib/hid.ts');
 const { closeRetainedMouseSessions, retainedMouseSessionsFor } = await vite.ssrLoadModule(
   '/lib/protocols/session-cleanup.ts'
 );
@@ -42,7 +42,7 @@ const knownDevice = {
 const render = (device, extra = {}) =>
   renderToStaticMarkup(
     React.createElement(HardwareSession, {
-      device,
+      selection: { owner: device, createSession: () => createMouseSession(device), access: 'webhid' },
       adapter: matchRuntimeAdapter(device),
       snapshot: snapshotDevice(device),
       connected: true,
@@ -234,7 +234,7 @@ test('a session that ends with a device error shows its sentence and keeps the d
     'components/hardware-session.tsx',
     'HardwareSession',
     {
-      device: {},
+      selection: { owner: {}, createSession: mocks['@/lib/hid'].createMouseSession, access: 'webhid' },
       adapter,
       snapshot: { vendorId: 0x046d, productId: 0xc084, collections: [] },
       connected: true,
@@ -399,11 +399,17 @@ async function mountedSession(readback = fixture, options = {}) {
       return current;
     }
   };
+  const selection = {
+    owner: {},
+    createSession: mocks['@/lib/hid'].createMouseSession,
+    access: options.access ?? 'webhid',
+    ...(options.access === 'native' ? { source: 'mock' } : {})
+  };
   const h = await mount(
     'components/hardware-session.tsx',
     'HardwareSession',
     {
-      device: {},
+      selection,
       adapter: {
         adapterId: readback.adapterId,
         connection: readback.connection ?? 'receiver',
@@ -421,7 +427,7 @@ async function mountedSession(readback = fixture, options = {}) {
   await new Promise(resolve => setTimeout(resolve, 0));
   await h.settle();
   assert.equal(phases.at(-1), options.initialPhase ?? 'ready');
-  return { h, behavior, calls, sessions, phases, downloads, networkCalls };
+  return { h, behavior, calls, sessions, phases, downloads, networkCalls, selection };
 }
 
 const diagnosticButton = h =>
@@ -553,7 +559,7 @@ test('unplugging keeps a local diagnostic download while replacing a device inva
   const pending = deferredSessionResult();
   behavior.connect = () => pending.promise;
   h.rerender({
-    device: {},
+    selection: { owner: {}, createSession: () => sessions[0], access: 'webhid' },
     snapshot: { vendorId: 7, productId: 8, collections: [] },
     connected: true
   });
@@ -2162,4 +2168,47 @@ test('stored editable stages retain explicitly reported stage switching when the
   assert.equal(canApplyHardwareValue(state, 'dpiStage', 800, 2), false);
   assert.equal(canApplyHardwareValue(state, 'activeDpiStage', 1), true);
   assert.equal(canApplyHardwareValue(state, 'dpi', 800), false);
+});
+
+test('selection factory and callback rerenders retain the live session; a new owner closes and reads once', async () => {
+  const { h, selection, sessions, calls } = await mountedSession();
+  h.rerender({
+    selection: {
+      ...selection,
+      createSession: () => {
+        throw Error('A live session must not be reset');
+      }
+    },
+    onStatusChange: () => {}
+  });
+  await h.settle();
+  assert.equal(sessions.length, 1);
+  assert.equal(calls.filter(x => x === 'cancel').length, 0);
+  h.rerender({ selection: { ...selection, owner: {} } });
+  assert.equal(sessionControls(h).state, null);
+  await new Promise(resolve => setTimeout(resolve, 0));
+  await h.settle();
+  assert.equal(sessions.length, 2);
+  assert.equal(calls.filter(x => x === 'cancel').length, 1);
+  assert.equal(calls.filter(x => x === 'close').length, 1);
+  h.unmount();
+  await h.settle();
+  assert.equal(calls.filter(x => x === 'cancel').length, 2);
+});
+
+test('native ownership loss keeps disabled stale controls and diagnostic export with accurate provenance', async () => {
+  const { h, downloads } = await mountedSession(fixture, { access: 'native' });
+  h.rerender({ connected: false });
+  const controls = sessionControls(h);
+  assert.equal(controls.connected, false);
+  assert.equal(controls.readbackStale, true);
+  assert.equal(controls.state.dpi.current, 1600);
+  assert.match(h.nodes().map(sessionText).join(''), /local Bridge session stopped/);
+  assert.doesNotMatch(h.nodes().map(sessionText).join(''), /USB device disconnected/);
+  diagnosticButton(h).props.onClick();
+  assert.equal(downloads[0].data.source, 'mock');
+  assert.equal(downloads[0].data.identityVerified, false);
+  assert.equal(downloads[0].data.hardwareVerified, false);
+  assert.equal(downloads[0].data.lastSuccessfulReadback.values.dpi, 1600);
+  h.unmount();
 });
