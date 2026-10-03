@@ -79,7 +79,12 @@ async function boundedJson(response: Response, check: () => void): Promise<unkno
     reader.releaseLock();
   }
 }
-type Pending = { epoch: number; abort: AbortController; timer: ReturnType<typeof setTimeout> };
+type Pending = {
+  epoch: number;
+  abort: AbortController;
+  timer: ReturnType<typeof setTimeout>;
+  retirement?: { reason: string | null; cause?: DeviceError };
+};
 
 /** One authenticated companion owner. Credentials, fetches and the held session live here. */
 export class MouseBridgeConnection extends EventTarget {
@@ -129,7 +134,7 @@ export class MouseBridgeConnection extends EventTarget {
   }
   private current(request: Pending) {
     if (this.pending !== request || request.epoch !== this.epoch || request.abort.signal.aborted)
-      throw new BridgeError('invalid_session');
+      throw new BridgeError(request.retirement?.reason ?? 'invalid_session');
   }
   private begin(authenticated = true): Pending {
     if (this.pending) throw new BridgeError('operation_busy');
@@ -197,7 +202,18 @@ export class MouseBridgeConnection extends EventTarget {
         : 'invalid_response'
     );
   }
-  private failed(cause: unknown, write = false): never {
+  private failed(request: Pending, cause: unknown, write = false): never {
+    if (request.retirement) {
+      if (write)
+        throw (
+          request.retirement.cause ??
+          connectionError(
+            'The local companion connection stopped. The mouse may have changed. Read current values again.',
+            true
+          )
+        );
+      throw new BridgeError(request.retirement.reason ?? 'invalid_session');
+    }
     if (cause instanceof DeviceError) {
       if (cause.terminal) this.retire('session_failed', cause);
       throw cause;
@@ -230,7 +246,7 @@ export class MouseBridgeConnection extends EventTarget {
       this.lease(value.expiresAt);
       return value.source;
     } catch (cause) {
-      return this.failed(cause);
+      return this.failed(request, cause);
     } finally {
       this.finish(request);
     }
@@ -248,7 +264,7 @@ export class MouseBridgeConnection extends EventTarget {
       this.lease(value.expiresAt);
       return value.candidates;
     } catch (cause) {
-      return this.failed(cause);
+      return this.failed(request, cause);
     } finally {
       this.finish(request);
     }
@@ -273,7 +289,7 @@ export class MouseBridgeConnection extends EventTarget {
         ...(value.admissionError ? { admissionError: value.admissionError } : {})
       };
     } catch (cause) {
-      return this.failed(cause);
+      return this.failed(request, cause);
     } finally {
       this.finish(request);
     }
@@ -305,7 +321,7 @@ export class MouseBridgeConnection extends EventTarget {
       client.accept(value.generation, value.observedRevision);
       return value.state;
     } catch (cause) {
-      return this.failed(cause);
+      return this.failed(request, cause);
     } finally {
       this.finish(request);
     }
@@ -436,7 +452,7 @@ export class MouseBridgeConnection extends EventTarget {
       client.accept(generation, accepted.observedRevision);
       return accepted.result;
     } catch (cause) {
-      return this.failed(cause, true);
+      return this.failed(request, cause, true);
     } finally {
       client.writing = false;
       this.finish(request);
@@ -447,8 +463,11 @@ export class MouseBridgeConnection extends EventTarget {
     this.active = false;
     this.epoch++;
     this.lastError = reason;
-    this.pending?.abort.abort();
-    if (this.pending) clearTimeout(this.pending.timer);
+    if (this.pending) {
+      this.pending.retirement = { reason, cause };
+      this.pending.abort.abort();
+      clearTimeout(this.pending.timer);
+    }
     this.pending = null;
     if (this.leaseTimer) clearTimeout(this.leaseTimer);
     this.leaseTimer = null;
