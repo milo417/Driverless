@@ -280,11 +280,13 @@ for (const replacement of ['disconnect/reconnect', 'definition', 'demo', 'unmoun
       await h.settle();
       await h.connect();
     } else if (replacement === 'definition') {
+      const input = {
+        files: [{ size: 100, text: async () => JSON.stringify(h.state().definition) }],
+        value: 'C:\\fakepath\\definition.json'
+      };
       h.find(
         node => node.props?.type === 'file' && node.props['aria-label'] === 'Import VIA definition'
-      ).props.onChange({
-        target: { files: [{ size: 100, text: async () => JSON.stringify(h.state().definition) }] }
-      });
+      ).props.onChange({ target: input, currentTarget: input });
       await h.settle();
     } else {
       // Demo entry exists once a connection has been explicitly released.
@@ -359,9 +361,10 @@ test('a new accepted readback shape makes a retained comparison incompatible', a
 test('a comparison error cannot overwrite an existing device/definition error', async () => {
   const h = await keyboard();
   await h.connect();
+  const input = { files: [{ size: 262145, text: async () => '' }], value: 'C:\\fakepath\\definition.json' };
   h.find(
     node => node.props?.type === 'file' && node.props['aria-label'] === 'Import VIA definition'
-  ).props.onChange({ target: { files: [{ size: 262145, text: async () => '' }] } });
+  ).props.onChange({ target: input, currentTarget: input });
   await h.settle();
   h.calls.length = 0;
   await h.import(savedFile('bad.json', { schemaVersion: 2 }));
