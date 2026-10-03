@@ -9,6 +9,7 @@ import { requireTransport, type HidHost, type HidTransport, type InputReport } f
 import type { WriteTarget } from './core/write-gate';
 import {
   decodeFinalmouseValue,
+  decodeFinalmouseBattery,
   decodeFinalmouseColor,
   decodeFinalmouseClickModes,
   decodeFinalmouseActuation,
@@ -66,7 +67,13 @@ export interface FinalmouseDeviceState {
   liftOffDistance?: { current: number; options: number[] };
   motionSync?: { current: boolean };
   settingGroups?: DeviceSettingGroup[];
-  telemetry: { dpiX: number; dpiY: number; pollingRateHz: number; firmware?: string };
+  telemetry: {
+    dpiX: number;
+    dpiY: number;
+    pollingRateHz: number;
+    firmware?: string;
+    batteryPercent?: number;
+  };
 }
 export interface FinalmouseSessionOptions {
   hidApi?: HidHost;
@@ -90,7 +97,7 @@ export interface FinalmouseSession extends EventTarget {
 type Reply =
   number | FinalmouseColor | FinalmouseClickModes | FinalmouseActuation | FinalmouseMsp | FinalmouseFirmware;
 type NumericAdvancedRead = Exclude<FinalmouseSetting, 'dpi' | 'polling-rate'>;
-type AdvancedRead = Exclude<FinalmouseRead, 'dpi' | 'polling-rate' | 'mouse-firmware'>;
+type AdvancedRead = Exclude<FinalmouseRead, 'dpi' | 'polling-rate' | 'mouse-firmware' | 'battery-status'>;
 type Snapshot = {
   dpi: number;
   'polling-rate': number;
@@ -221,6 +228,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
     return !!match && match.productId === this.match.productId && match.family === this.match.family;
   }
 
+  private query(operation: 'battery-status', optional: true): Promise<number | undefined>;
   private query(operation: 'mouse-firmware', optional?: boolean): Promise<FinalmouseFirmware | undefined>;
   private query(operation: 'indicator-color', optional?: false): Promise<FinalmouseColor>;
   private query(operation: 'indicator-color', optional: true): Promise<FinalmouseColor | undefined>;
@@ -252,7 +260,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
     input: InputReport,
     operation: FinalmouseRead,
     optional: boolean
-  ): { value: Reply } | undefined {
+  ): { value: Reply | undefined } | undefined {
     if (input.reportId !== this.match.inputReportId || !(input.data instanceof DataView)) return undefined;
     if (
       input.data.byteLength >= 2 &&
@@ -262,22 +270,24 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
     try {
       return {
         value:
-          operation === 'mouse-firmware'
-            ? decodeFinalmouseFirmware(input.data, this.match.family)
-            : operation === 'indicator-color'
-              ? decodeFinalmouseColor(input.data, this.match.family)
-              : operation === 'click-mode'
-                ? decodeFinalmouseClickModes(input.data, this.match.family)
-                : operation === 'tmr-actuation'
-                  ? decodeFinalmouseActuation(input.data, this.match.family)
-                  : operation === 'tmr-msp'
-                    ? decodeFinalmouseMsp(input.data, this.match.family)
-                    : decodeFinalmouseValue(input.data, this.match.family, operation)
+          operation === 'battery-status'
+            ? decodeFinalmouseBattery(input.data, this.match.family)
+            : operation === 'mouse-firmware'
+              ? decodeFinalmouseFirmware(input.data, this.match.family)
+              : operation === 'indicator-color'
+                ? decodeFinalmouseColor(input.data, this.match.family)
+                : operation === 'click-mode'
+                  ? decodeFinalmouseClickModes(input.data, this.match.family)
+                  : operation === 'tmr-actuation'
+                    ? decodeFinalmouseActuation(input.data, this.match.family)
+                    : operation === 'tmr-msp'
+                      ? decodeFinalmouseMsp(input.data, this.match.family)
+                      : decodeFinalmouseValue(input.data, this.match.family, operation)
       };
     } catch (error) {
-      // An optional, first-use query may be absent or use an unreviewed firmware
-      // response shape. Ignore it until the bounded probe expires; core reads
-      // and subsequent reads of established capabilities remain strict.
+      // Optional telemetry and first-use settings may be absent or use an unreviewed
+      // response shape. Ignore them until the bounded probe expires; core reads
+      // and subsequent reads of established settings remain strict.
       if (optional) return undefined;
       throw error;
     }
@@ -421,7 +431,8 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
     return this.match.family === 'slx' || finalmouseFirmwareSupportsBhop(snapshot['mouse-firmware']);
   }
 
-  private publish(snapshot: Snapshot): FinalmouseDeviceState {
+  private async publish(snapshot: Snapshot): Promise<FinalmouseDeviceState> {
+    const batteryPercent = await this.query('battery-status', true);
     this.check();
     const dpi = snapshot.dpi,
       pollingRateHz = snapshot['polling-rate'];
@@ -455,6 +466,7 @@ class Session extends HidSession<FinalmouseDeviceState, Snapshot> implements Fin
         dpiX: dpi,
         dpiY: dpi,
         pollingRateHz,
+        ...(batteryPercent !== undefined ? { batteryPercent } : {}),
         ...(snapshot['mouse-firmware']?.text ? { firmware: snapshot['mouse-firmware'].text } : {})
       }
     };

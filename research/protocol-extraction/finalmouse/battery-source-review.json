@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-03",
+  "scope": "Optional Finalmouse battery percentage only. Current official XPanel source inspected as inert text; no vendor execution or hardware qualification.",
+  "findings": {
+    "command": 38,
+    "requestHeader": [2, 166, 0],
+    "payloadBytes": 63,
+    "replyPayloadLength": {
+      "min": 3,
+      "max": 60
+    },
+    "replyContract": "Existing channel and masked command; exactly 63 report bytes, coherent first header byte = declared payload length + 2. SOC is payload byte 0; voltage and extra bytes are ignored.",
+    "soc": "0 through 100 preserved including zero; 101 through 255 unknown and omitted.",
+    "exactCandidates": ["361d:0100", "361d:0300", "361d:0301", "361d:0310", "361d:0311"],
+    "channels": {
+      "ulx": {
+        "output": 4,
+        "input": 5
+      },
+      "slx": {
+        "output": 1,
+        "input": 2
+      }
+    },
+    "ownership": "One optional GET in existing async publication after complete settings read or verified write. No setting, Snapshot, preflight, equality, advanced establishment, timer, cached telemetry or SET route.",
+    "optional": "Resolved send without accepted reply omits fresh percentage and retries on the next publication. Coherent unknown resolves immediately. Send rejection/hang, cancellation, disconnect and ownership/identity loss remain terminal. Post-SET terminal error retains mayHaveChanged.",
+    "limits": "Current shared vendor client exposes this route for the five already admitted families; physical per-firmware support and strict fresh same-command correlation are unverified. Missing battery can add the existing default 1800ms bounded query timeout per publication."
+  },
+  "sources": [
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/YNk7IF1T.js",
+      "sha256": "6da38da1751d0fea00b4f22ec003550dab31ba7af3771db29c3d8bf1a5be9cfa",
+      "bytes": 2778
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/DQiw7AMr.js",
+      "sha256": "b809b95eefa42cfe9ac5b27746029016ec2abdc0dc4d6b31ade83458c8921f88",
+      "bytes": 2009
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/idjvmUDg.js",
+      "sha256": "8a78acbf01f69f855eb0ca089db04709c30812ac876c67fd803522c8edcd11c2",
+      "bytes": 34595
+    },
+    {
+      "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/ByjTDMi_.js",
+      "sha256": "f8cbe3439009202e11a7f617dd98078e0b086ed74f52212b0bf4a4253b001acb",
+      "bytes": 8328
+    }
+  ],
+  "sourceEvidenceReceipt": {
+    "sourceManifestSha256": "2397aa8852d27d2b4fbe17b78fff22ab3d0202ff4fdffcc82c25b3529e7d519c",
+    "excerptsSha256": "d54f5ab48b1ac4f89e91582c7270b97553f5ee14b1023bace3b79906124d0d87",
+    "designReviewSha256": "7dc375f5137a282e4cc5f13de010dfe5af217ace3fb4d49fc45f9c1a84bbb13b",
+    "rootDecisionSha256": "9307130f5ab0019f124debc9a7c628ed7eab0c5ff1f681260741adc695ae1232",
+    "spans": [
+      {
+        "source": "YNk7IF1T.js",
+        "label": "exact USB constants",
+        "startByte": 34,
+        "endByteExclusive": 214,
+        "sha256": "391268707d2e742cc46ebb80581d10be9ab69ceede1a62f9a0ed415616db3bf2"
+      },
+      {
+        "source": "YNk7IF1T.js",
+        "label": "family enum",
+        "startByte": 144,
+        "endByteExclusive": 644,
+        "sha256": "d597bb542b16cabae9d9eed82abe43b3afc8e1f063156187c6295c47247bc81b"
+      },
+      {
+        "source": "YNk7IF1T.js",
+        "label": "telemetry store setters",
+        "startByte": 1768,
+        "endByteExclusive": 2028,
+        "sha256": "2200953868ec60cf2c631e6d6958c24108dd7750392116c314525b2dfe6ea36d"
+      },
+      {
+        "source": "YNk7IF1T.js",
+        "label": "exports",
+        "startByte": 2338,
+        "endByteExclusive": 2778,
+        "sha256": "153551e53dc1f8ade90ba75026e5e695c5b186dac8b7b49bee954ac2329e404b"
+      },
+      {
+        "source": "DQiw7AMr.js",
+        "label": "percent UI reads official store",
+        "startByte": 834,
+        "endByteExclusive": 1394,
+        "sha256": "aa4d50452ebdc6b001b36528c32dd35ccc40faef0155cdf4e6708635b0c157cb"
+      },
+      {
+        "source": "DQiw7AMr.js",
+        "label": "percentage formatting",
+        "startByte": 1513,
+        "endByteExclusive": 1683,
+        "sha256": "28aaf389cede6a79d72dfcc712d95f226c20ffaa6bdff87ef9bed69df9d26ef9"
+      },
+      {
+        "source": "idjvmUDg.js",
+        "label": "channel constants",
+        "startByte": 3576,
+        "endByteExclusive": 3846,
+        "sha256": "feb8de0da49b6dd0a501e9368baae04399bdd9462260d3a4b2f89b28ec23b7a9"
+      },
+      {
+        "source": "idjvmUDg.js",
+        "label": "family/channel selector",
+        "startByte": 3721,
+        "endByteExclusive": 4031,
+        "sha256": "db24b24321c73581f70061e081a43f7b127c50c54667d59c1a68e46cb6c0a6db"
+      },
+      {
+        "source": "idjvmUDg.js",
+        "label": "frame builder and sender",
+        "startByte": 6337,
+        "endByteExclusive": 7137,
+        "sha256": "6af6c15883a6d5fcd4fefc46bb3fc23c18c1b34ce43ee1965ead72fdaf4f8668"
+      },
+      {
+        "source": "idjvmUDg.js",
+        "label": "request and decoder",
+        "startByte": 7244,
+        "endByteExclusive": 7474,
+        "sha256": "536d31e647bed7554e12e74dd95c81a07debde6a5bef5e02ecd8ae7f43b07742"
+      },
+      {
+        "source": "idjvmUDg.js",
+        "label": "little endian decoder",
+        "startByte": 4968,
+        "endByteExclusive": 5038,
+        "sha256": "43d479b33abd39b7334bf51baedef5f8fe910c8b5af043fb324d7088d9c807dd"
+      },
+      {
+        "source": "idjvmUDg.js",
+        "label": "input dispatcher",
+        "startByte": 5716,
+        "endByteExclusive": 6196,
+        "sha256": "e5d0da452a58bcd4245c59f3568713b286ed533b339ae0ff110af0453124154f"
+      },
+      {
+        "source": "idjvmUDg.js",
+        "label": "battery request exposed by client",
+        "startByte": 21196,
+        "endByteExclusive": 21336,
+        "sha256": "a16805ff542b0461a59bf53b6f80f8fea3b1ee81338f7300d93bc5d8ecc87628"
+      },
+      {
+        "source": "idjvmUDg.js",
+        "label": "semantic response mapping",
+        "startByte": 27292,
+        "endByteExclusive": 27442,
+        "sha256": "f7af15e32973150135cfb74c38c3f4141687436906a34a6be228b099e0d3a600"
+      },
+      {
+        "source": "idjvmUDg.js",
+        "label": "SOC range publication",
+        "startByte": 30197,
+        "endByteExclusive": 30285,
+        "sha256": "c4948d75a38f33f865da8a4733749c55ec524b953bfa202436df18bf37fd91fa"
+      },
+      {
+        "source": "ByjTDMi_.js",
+        "label": "imports map PID constants",
+        "startByte": 0,
+        "endByteExclusive": 400,
+        "sha256": "920bf550eb4df14b6c568f79d77649874da06fab3dc1ca235976958c2586ce16"
+      },
+      {
+        "source": "ByjTDMi_.js",
+        "label": "exact family determination",
+        "startByte": 864,
+        "endByteExclusive": 1334,
+        "sha256": "c02c2cdf7418dc6a3f0f44d56da23c4d5f1aefba2252a604e89b444f227014b6"
+      }
+    ]
+  },
+  "excludedRetiredSource": {
+    "url": "https://xpanel.finalmouse.com/_app/immutable/chunks/Do-R1UTi.js",
+    "sha256": "483791e9c13183e652da65fd96dd002c04bcbf6978e504ae351d895c221790de",
+    "reason": "Returned HTML fallback; not JavaScript protocol evidence."
+  },
+  "implementation": {
+    "files": [
+      "lib/protocols/finalmouse-codec.ts",
+      "lib/protocols/finalmouse-session.ts",
+      "tests/hid-finalmouse.test.mjs",
+      "tests/helpers/finalmouse-snapshot-device.mjs"
+    ],
+    "hardwareVerified": false,
+    "firmwareCompatibilityVerified": false
+  },
+  "structureDecision": {
+    "decision": "Retain existing owners; narrow read-union exclusion and async publication change.",
+    "reason": "No superseded battery implementation exists to delete; no helper/glue/adapter or shared-core change is justified."
+  }
+}
