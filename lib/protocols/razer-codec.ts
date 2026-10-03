@@ -1,5 +1,6 @@
 export type RazerRead =
   | 'overall-brightness'
+  | 'scroll-smart-reel'
   | 'dpi-stages'
   | 'polling-rate'
   | 'battery'
@@ -14,6 +15,7 @@ export type RazerRead =
   | 'rotation';
 export type RazerWrite =
   | { operation: 'set-overall-brightness'; transaction: number; level: number }
+  | { operation: 'set-scroll-smart-reel'; transaction: number; enabled: number }
   | { operation: 'set-rotation'; transaction: number; enabled: number; degrees: number }
   | { operation: 'set-dpi-stages'; transaction: number; stages: RazerDpiStage[]; activeStage: number }
   | { operation: 'set-polling-rate'; transaction: number; value: number; selector?: 0 | 1 }
@@ -49,6 +51,7 @@ export interface RazerDpiStage {
 
 const READS: Record<RazerRead, readonly [number, number, number, number]> = {
   'overall-brightness': [0x0f, 0x84, 3, 1],
+  'scroll-smart-reel': [2, 0x97, 2, 1],
   'dpi-stages': [4, 0x86, 80, 1],
   'polling-rate': [0, 0xc0, 2, 1],
   battery: [7, 0x80, 2, 0],
@@ -96,6 +99,14 @@ function specification(
       if (!Number.isInteger(query.level) || query.level < 0 || query.level > 255)
         throw new Error('Invalid Razer overall brightness.');
       return [0x0f, 0x04, 3, 1];
+    }
+  }
+  if (query.operation === 'scroll-smart-reel' || query.operation === 'set-scroll-smart-reel') {
+    if (profile.format !== 'openrazer' || query.transaction !== 0x1f)
+      throw new Error('Smart Reel requires the classic family path and transaction 1f.');
+    if (query.operation === 'set-scroll-smart-reel') {
+      if (![0, 1].includes(query.enabled)) throw new Error('Invalid Razer Smart Reel preference.');
+      return [2, 0x17, 2, 1];
     }
   }
   if (query.operation === 'set-rotation') {
@@ -452,6 +463,7 @@ export function encodeRazerWrite(
     if (profile.polling === 'legacy') frame[8] = 1000 / query.value;
     else frame[9] = 8000 / query.value;
   } else if (query.operation === 'set-overall-brightness') frame[10] = query.level;
+  else if (query.operation === 'set-scroll-smart-reel') frame[9] = query.enabled;
   else if (query.operation === 'set-rotation') frame.set([1, query.enabled, query.degrees & 255], 8);
   else if (query.operation === 'set-smart-height') frame.set([0, 4, 1, query.height], 8);
   else if (query.operation === 'set-sleep-timeout')

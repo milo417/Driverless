@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { createAliasedTestServer } from './helpers/vite.mjs';
+import { isNativeState, isWriteResult } from '../shared/native-bridge-protocol.mjs';
 const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { MouseBridgeConnection, BridgeError } = await vite.ssrLoadModule('/lib/native/mouse-bridge.ts');
@@ -625,3 +626,115 @@ for (const [code, status, deviceCode, terminal] of [
     assert.equal(owner.paired, !terminal);
     assert.equal(calls.filter(request => request.route === '/v1/write').length, 1);
   });
+
+const smartReelGroup = {
+  id: 'scrollSmartReel',
+  label: { zh: '智能滚轮', en: 'Smart Reel' },
+  section: 'performance',
+  fields: [
+    { key: 'enabled', label: { zh: '启用', en: 'Enabled' }, kind: 'boolean', current: 1, options: [0, 1] }
+  ]
+};
+const brightnessGroup = {
+  id: 'overallBrightness',
+  label: { zh: '亮度', en: 'Brightness' },
+  section: 'lighting',
+  fields: [
+    {
+      key: 'level',
+      label: { zh: '亮度', en: 'Brightness' },
+      kind: 'number',
+      current: 127,
+      min: 0,
+      max: 255,
+      step: 1
+    }
+  ]
+};
+
+test('Bridge accepts exactly two unique known Razer groups and the exact Smart Reel intent', () => {
+  for (const groups of [
+    [smartReelGroup],
+    [brightnessGroup, smartReelGroup],
+    [smartReelGroup, brightnessGroup]
+  ])
+    assert.equal(isNativeState({ ...state, settingGroups: groups }), true);
+  for (const groups of [
+    [smartReelGroup, smartReelGroup],
+    [brightnessGroup, brightnessGroup],
+    [brightnessGroup, smartReelGroup, brightnessGroup]
+  ])
+    assert.equal(isNativeState({ ...state, settingGroups: groups }), false);
+  for (const mutate of [
+    group => (group.id = 'other'),
+    group => (group.section = 'lighting'),
+    group => (group.fields[0].current = 2),
+    group => (group.fields[0].current = true),
+    group => (group.fields[0].options = [1]),
+    group => (group.fields[0].options = [1, 0]),
+    group => (group.fields[0].options = [0, 1, 1]),
+    group => (group.fields[0].key = 'level'),
+    group => (group.fields[0].kind = 'number'),
+    group => (group.fields[0].min = 0),
+    group => group.fields.push(group.fields[0]),
+    group => (group.extra = 1)
+  ]) {
+    const malformed = structuredClone(smartReelGroup);
+    mutate(malformed);
+    assert.equal(isNativeState({ ...state, settingGroups: [malformed] }), false);
+  }
+  const receipt = {
+    state,
+    transition: {
+      before: state,
+      fromTarget: 'old',
+      toTarget: 'new',
+      intent: { kind: 'settingGroup', groupId: 'scrollSmartReel', values: { enabled: 1 } }
+    }
+  };
+  assert.equal(isWriteResult(receipt), true);
+  for (const values of [{ enabled: 2 }, { enabled: true }, { enabled: 1, other: 0 }, {}])
+    assert.equal(
+      isWriteResult({
+        ...receipt,
+        transition: { ...receipt.transition, intent: { ...receipt.transition.intent, values } }
+      }),
+      false
+    );
+});
+
+test('Bridge Smart Reel values reject before fetch and exact writes preserve the known group receipt', async t => {
+  const { ready, calls, handlers } = fixture(t),
+    { session } = await ready();
+  const before = calls.length;
+  for (const values of [
+    null,
+    [],
+    {},
+    { enabled: 2 },
+    { enabled: true },
+    { enabled: '1' },
+    { enabled: undefined },
+    { enabled: 0.5 },
+    { enabled: 1, other: 0 }
+  ])
+    await assert.rejects(
+      session.setSettingGroup('scrollSmartReel', values, { confirm: true }),
+      error => error.code === 'invalid-value'
+    );
+  await assert.rejects(
+    session.setSettingGroup('scrollSmartReel', { enabled: 1 }),
+    error => error.code === 'consent-required'
+  );
+  assert.equal(calls.length, before);
+  handlers.push(request => {
+    assert.equal(request.body.method, 'setSettingGroup');
+    assert.deepEqual(request.body.args, { id: 'scrollSmartReel', values: { enabled: 1 } });
+    const terminal = result(request.body);
+    terminal.result = { state: { ...state, settingGroups: [brightnessGroup, smartReelGroup] } };
+    return stream(JSON.stringify(terminal) + '\n');
+  });
+  const accepted = await session.setSettingGroup('scrollSmartReel', { enabled: 1 }, { confirm: true });
+  assert.deepEqual(accepted.state.settingGroups, [brightnessGroup, smartReelGroup]);
+  assert.equal(accepted.transition, undefined);
+});

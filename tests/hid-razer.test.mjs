@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+import { writeFile } from 'node:fs/promises';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 
-const vite = await createDefaultWebSocketTestServer(import.meta.url);
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/razer-codec.ts');
 const { matchRazerAdapter, createRazerSession } = await vite.ssrLoadModule('/lib/protocols/razer-session.ts');
@@ -731,6 +732,7 @@ test('battery and charging fluctuations do not make configuration stale', async 
 
 class FamilyMouse extends Mouse {
   overallBrightness = 127;
+  smartReel = 0;
   constructor(candidate) {
     super();
     this.candidate = candidate;
@@ -761,6 +763,17 @@ class FamilyMouse extends Mouse {
         return reply(q, [0, 0, 0]); // ACK does not echo desired level or selectors.
       }
       return reply(q, [0xab, 0xcd, this.overallBrightness]); // No selector echo guarantee.
+    }
+    if (key === '2:151' || key === '2:23') {
+      assert.equal(this.candidate.scrollSmartReel, true, 'non-target must not query Smart Reel');
+      assert.equal(q[1], 0x1f);
+      assert.equal(q[5], 2);
+      assert.equal(q[8], 1);
+      if (key === '2:23') {
+        this.smartReel = q[9];
+        return reply(q, [0xab, 0xcd]); // ACK is not a preference readback.
+      }
+      return reply(q, [0xab, this.smartReel]); // Argument zero has no echo contract.
     }
     if (key === '4:133') {
       const offset = 3 + (this.table[1] - 1) * 7;
@@ -2310,6 +2323,316 @@ test('a razer value this build cannot read costs the writes, not the device', as
 const brightnessGroup = state => state.settingGroups?.find(group => group.id === 'overallBrightness');
 const brightnessSets = mouse => mouse.sends.filter(q => q[6] === 15 && q[7] === 4);
 const brightnessGet = q => q[6] === 15 && q[7] === 132;
+const smartReelGet = q => q[6] === 2 && q[7] === 0x97;
+const smartReelSets = mouse => mouse.sends.filter(q => q[6] === 2 && q[7] === 0x17);
+const smartReelGroup = state => state.settingGroups?.find(group => group.id === 'scrollSmartReel');
+
+test('Smart Reel exact source vectors require classic format, transaction 1f and numeric 0/1', () => {
+  const profile = getRazerCandidate(0x1532, 0x99).profile,
+    query = { operation: 'scroll-smart-reel', transaction: 0x1f },
+    get = codec.encodeRazerRead(query, profile);
+  assert.equal(Buffer.from(get).toString('hex'), '001f0000000202970100'.padEnd(176, '0') + '9600');
+  for (const enabled of [0, 1]) {
+    const write = { operation: 'set-scroll-smart-reel', transaction: 0x1f, enabled },
+      packet = codec.encodeRazerWrite(write, profile);
+    assert.equal(
+      Buffer.from(packet).toString('hex'),
+      ('001f00000002021701' + (enabled ? '01' : '00')).padEnd(176, '0') + (enabled ? '17' : '16') + '00'
+    );
+    assert.equal(codec.decodeRazerReply(reply(packet, [0xab, 0xcd]), write, profile).status, 'ready');
+    assert.throws(() => codec.decodeRazerReply(reply(packet, [], 5), write, profile));
+  }
+  for (const enabled of [-1, 2, 255, 0.5, NaN, Infinity, true, '1', undefined])
+    assert.throws(() =>
+      codec.encodeRazerWrite({ operation: 'set-scroll-smart-reel', transaction: 31, enabled }, profile)
+    );
+  assert.throws(() => codec.encodeRazerRead(query));
+  assert.throws(() => codec.encodeRazerRead({ ...query, transaction: 0xff }, profile));
+  assert.deepEqual([...codec.decodeRazerReply(reply(get, [0xab, 1]), query, profile).payload], [0xab, 1]);
+  assert.throws(
+    () => codec.decodeRazerReply(unsupportedOptionalReply(get), query, profile),
+    codec.RazerUnsupportedRead
+  );
+  assert.throws(() => codec.decodeRazerReply(new DataView(new ArrayBuffer(89)), query, profile));
+  for (const [offset, value] of [
+    [0, 3],
+    [0, 4],
+    [0, 6],
+    [1, 0xff],
+    [2, 1],
+    [3, 1],
+    [4, 1],
+    [5, 1],
+    [6, 3],
+    [7, 0x17],
+    [89, 1]
+  ]) {
+    const malformed = reply(get, [0xab, 1]);
+    malformed.setUint8(offset, value);
+    recalculate(malformed);
+    assert.throws(() => codec.decodeRazerReply(malformed, query, profile));
+  }
+  const corrupt = reply(get, [0xab, 1]);
+  corrupt.setUint8(88, corrupt.getUint8(88) ^ 1);
+  assert.throws(() => codec.decodeRazerReply(corrupt, query, profile));
+  assert.deepEqual(
+    RAZER_CANDIDATES.filter(candidate => candidate.scrollSmartReel).map(candidate => candidate.productId),
+    [0x99, 0xcb]
+  );
+});
+
+for (const pid of [0x99, 0xcb]) {
+  test(`Smart Reel ${pid.toString(16)} reads after brightness and toggles with one SET plus independent GET`, async t => {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, pid)),
+      s = session(mouse);
+    t.after(() => s.disconnect());
+    const connected = await s.connect();
+    assert.deepEqual(
+      connected.settingGroups.map(group => group.id),
+      ['overallBrightness', 'scrollSmartReel']
+    );
+    assert.deepEqual(smartReelGroup(connected).fields[0], {
+      key: 'enabled',
+      label: { zh: '启用', en: 'Enabled' },
+      kind: 'boolean',
+      current: 0,
+      options: [0, 1]
+    });
+    assert.deepEqual(
+      mouse.sends.map(q => `${q[6]}:${q[7]}`),
+      ['4:133', '0:133', '4:134', '15:132', '2:151', '4:133', '0:133', '4:134', '15:132', '2:151']
+    );
+    const table = mouse.table.slice(),
+      rate = mouse.rate,
+      brightness = mouse.overallBrightness;
+    for (const enabled of [1, 0]) {
+      mouse.sends = [];
+      const result = await s.setSettingGroup('scrollSmartReel', { enabled }, { confirm: true });
+      assert.equal(smartReelGroup(result.state).fields[0].current, enabled);
+      assert.equal(result.transition, undefined);
+      assert.equal(smartReelSets(mouse).length, 1);
+      assert.deepEqual([...smartReelSets(mouse)[0].slice(1, 10)], [31, 0, 0, 0, 2, 2, 0x17, 1, enabled]);
+      const at = mouse.sends.findIndex(q => q[6] === 2 && q[7] === 0x17);
+      assert.equal(mouse.sends.slice(at + 1).filter(smartReelGet).length, 2);
+      assert.equal(mouse.sends.filter(q => !(q[7] & 128)).length, 1);
+      assert.deepEqual(mouse.table, table);
+      assert.equal(mouse.rate, rate);
+      assert.equal(mouse.overallBrightness, brightness);
+    }
+  });
+  test(`Smart Reel ${pid.toString(16)} unsupported reads stay independent of brightness`, async t => {
+    for (const unavailable of ['smart', 'brightness', 'both']) {
+      const mouse = new FamilyMouse(getRazerCandidate(0x1532, pid)),
+        s = session(mouse);
+      t.after(() => s.disconnect());
+      mouse.onRead = q =>
+        (unavailable !== 'brightness' && smartReelGet(q)) || (unavailable !== 'smart' && brightnessGet(q))
+          ? unsupportedOptionalReply(q)
+          : mouse.respond(q);
+      const state = await s.connect();
+      assert.equal(!!smartReelGroup(state), unavailable === 'brightness');
+      assert.equal(!!brightnessGroup(state), unavailable === 'smart');
+      if (unavailable === 'both') assert.equal(state.settingGroups, undefined);
+      assert.equal(state.writeMode, 'experimental-device');
+      assert.ok(state.dpi);
+      if (unavailable !== 'brightness') {
+        const before = mouse.sends.length;
+        await assert.rejects(s.setSettingGroup('scrollSmartReel', { enabled: 1 }, { confirm: true }));
+        assert.equal(mouse.sends.length, before);
+      }
+    }
+  });
+  test(`Smart Reel ${pid.toString(16)} unknown raw values keep all settings read-only and recover on refresh`, async t => {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, pid)),
+      s = session(mouse);
+    t.after(() => s.disconnect());
+    for (const raw of [2, 255]) {
+      mouse.smartReel = raw;
+      const state = raw === 2 ? await s.connect() : await s.read();
+      assert.equal(smartReelGroup(state), undefined);
+      assert.equal(state.writeMode, 'read-only');
+      assert.match(
+        state.featureIssues.find(issue => issue.feature === 'buttons').message,
+        new RegExp(`raw preference ${raw}`)
+      );
+      assert.ok(state.dpi && state.pollingRate && brightnessGroup(state));
+      const before = mouse.sends.length;
+      await assert.rejects(s.setDpi(2400, { confirm: true }), error => error.code === 'read-only');
+      await assert.rejects(
+        s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: true }),
+        error => error.code === 'read-only'
+      );
+      assert.equal(mouse.sends.length, before);
+    }
+    mouse.smartReel = 1;
+    const recovered = await s.read();
+    assert.equal(smartReelGroup(recovered).fields[0].current, 1);
+    assert.equal(recovered.writeMode, 'experimental-device');
+    assert.equal(recovered.featureIssues, undefined);
+  });
+}
+
+test('Smart Reel shape/consent validation is before I/O, drafts are captured and same values send no SET', async t => {
+  const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x99)),
+    s = session(mouse),
+    phases = [];
+  t.after(() => s.disconnect());
+  await s.connect();
+  const before = mouse.sends.length;
+  await assert.rejects(s.setSettingGroup('scrollSmartReel', { enabled: 1 }));
+  for (const values of [
+    null,
+    {},
+    [],
+    { enabled: undefined },
+    { enabled: true },
+    { enabled: '1' },
+    { enabled: 2 },
+    { enabled: 0.5 },
+    { enabled: NaN },
+    { enabled: 1, other: 0 }
+  ])
+    await assert.rejects(s.setSettingGroup('scrollSmartReel', values, { confirm: true }));
+  assert.equal(mouse.sends.length, before);
+  s.addEventListener('writephasechange', event => phases.push(event.detail));
+  await s.setSettingGroup('scrollSmartReel', { enabled: 0 }, { confirm: true });
+  assert.deepEqual(phases, ['checking']);
+  assert.equal(smartReelSets(mouse).length, 0);
+  const values = { enabled: 1 },
+    pending = s.setSettingGroup('scrollSmartReel', values, { confirm: true });
+  values.enabled = 0;
+  assert.equal(smartReelGroup((await pending).state).fields[0].current, 1);
+  assert.equal(smartReelSets(mouse).length, 1);
+});
+
+for (const drift of ['raw', 'unsupported', 'unknown', 'queued'])
+  test(`Smart Reel ${drift} fresh preflight rejects without an extra SET`, async t => {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0xcb)),
+      s = session(mouse);
+    t.after(() => s.disconnect());
+    await s.connect();
+    if (drift === 'queued') {
+      const first = s.setSettingGroup('scrollSmartReel', { enabled: 1 }, { confirm: true });
+      const second = s.setSettingGroup('scrollSmartReel', { enabled: 0 }, { confirm: true });
+      const rejection = assert.rejects(second, error => error.code === 'stale');
+      await first;
+      await rejection;
+      assert.equal(smartReelSets(mouse).length, 1);
+    } else {
+      if (drift === 'unsupported')
+        mouse.onRead = q => (smartReelGet(q) ? unsupportedOptionalReply(q) : mouse.respond(q));
+      else mouse.smartReel = drift === 'unknown' ? 2 : 1;
+      await assert.rejects(s.setSettingGroup('scrollSmartReel', { enabled: 1 }, { confirm: true }), error =>
+        ['stale', 'read-only'].includes(error.code)
+      );
+      assert.equal(smartReelSets(mouse).length, 0);
+    }
+  });
+
+for (const fault of ['unchanged', 'brightness', 'table', 'set-unsupported', 'get-unsupported'])
+  test(`Smart Reel ${fault} after ACK never publishes success or retries SET`, async t => {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x99)),
+      s = session(mouse);
+    t.after(() => s.disconnect());
+    await s.connect();
+    let publications = 0,
+      written = false;
+    s.addEventListener('statechange', () => publications++);
+    mouse.onRead = q => {
+      if (q[6] === 2 && q[7] === 0x17) {
+        written = true;
+        if (fault === 'unchanged') return reply(q, [0xab, 0xcd]);
+        if (fault === 'set-unsupported') return reply(q, [0, 0], 5);
+        const ack = mouse.respond(q);
+        if (fault === 'brightness') mouse.overallBrightness++;
+        if (fault === 'table') mouse.table[4]++;
+        return ack;
+      }
+      if (written && smartReelGet(q) && fault === 'get-unsupported') return unsupportedOptionalReply(q);
+      return mouse.respond(q);
+    };
+    await assert.rejects(
+      s.setSettingGroup('scrollSmartReel', { enabled: 1 }, { confirm: true }),
+      error => error.mayHaveChanged === true
+    );
+    assert.equal(publications, 0);
+    assert.equal(smartReelSets(mouse).length, 1);
+  });
+
+for (const fault of ['unknown-drift', 'availability', 'checksum', 'transaction', 'size', 'status'])
+  test(`Smart Reel ${fault} GET cannot silently become a false preference`, async t => {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0xcb)),
+      s = session(mouse);
+    t.after(() => s.disconnect());
+    let reads = 0;
+    mouse.onRead = q => {
+      if (!smartReelGet(q)) return mouse.respond(q);
+      if (fault === 'unknown-drift') return reply(q, [0xab, 2 + reads++]);
+      if (fault === 'availability') return reads++ ? unsupportedOptionalReply(q) : mouse.respond(q);
+      const malformed = mouse.respond(q);
+      if (fault === 'checksum') malformed.setUint8(88, malformed.getUint8(88) ^ 1);
+      if (fault === 'transaction') malformed.setUint8(1, 0xff);
+      if (fault === 'size') malformed.setUint8(5, 1);
+      if (fault === 'status') malformed.setUint8(0, 6);
+      return fault === 'checksum' ? malformed : recalculate(malformed);
+    };
+    await assert.rejects(s.connect());
+    assert.equal(smartReelSets(mouse).length, 0);
+  });
+
+test('all other family writes check and preserve the raw Smart Reel preference', async t => {
+  const operations = [
+    s => s.setDpi(2400, { confirm: true }),
+    s => s.setDpiStage(1, 1200, { confirm: true }),
+    s => s.setActiveDpiStage(1, { confirm: true }),
+    s => s.setPollingRate(500, { confirm: true }),
+    s => s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: true })
+  ];
+  for (const operation of operations)
+    for (const afterSet of [false, true]) {
+      const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x99)),
+        s = session(mouse);
+      t.after(() => s.disconnect());
+      await s.connect();
+      let publications = 0;
+      s.addEventListener('statechange', () => publications++);
+      if (afterSet)
+        mouse.onRead = q => {
+          const response = mouse.respond(q);
+          if (!(q[7] & 128)) mouse.smartReel = 1;
+          return response;
+        };
+      else mouse.smartReel = 1;
+      await assert.rejects(operation(s), error =>
+        afterSet ? error.code === 'readback-mismatch' && error.mayHaveChanged : error.code === 'stale'
+      );
+      assert.equal(publications, 0);
+      assert.equal(mouse.sends.filter(q => !(q[7] & 128)).length, afterSet ? 1 : 0);
+      assert.equal(smartReelSets(mouse).length, 0);
+    }
+});
+
+test('Smart Reel busy replies poll once-sent SET and cancellation keeps uncertain outcome', async t => {
+  for (const cancel of [false, true]) {
+    const mouse = new FamilyMouse(getRazerCandidate(0x1532, 0x99)),
+      s = session(mouse);
+    t.after(() => s.disconnect());
+    await s.connect();
+    let polls = 0;
+    mouse.onRead = q => {
+      if (q[6] !== 2 || q[7] !== 0x17) return mouse.respond(q);
+      if (cancel) {
+        s.cancel();
+        return mouse.respond(q);
+      }
+      return polls++ < 2 ? reply(q, [0, 0], 1) : mouse.respond(q);
+    };
+    const pending = s.setSettingGroup('scrollSmartReel', { enabled: 1 }, { confirm: true });
+    if (cancel) await assert.rejects(pending, error => error.mayHaveChanged === true);
+    else assert.equal(smartReelGroup((await pending).state).fields[0].current, 1);
+    assert.equal(smartReelSets(mouse).length, 1);
+  }
+});
 
 test('overall brightness source vectors and response association preserve only the proven byte contract', () => {
   const profile = getRazerCandidate(0x1532, 0x99).profile;
@@ -2571,20 +2894,38 @@ test('brightness busy replies poll the same GET and SET without resending', asyn
 });
 
 test('all non-target candidates retain their connect/read/DPI/polling traces and reject brightness without I/O', async () => {
+  const traces = [];
   await Promise.all(
     RAZER_CANDIDATES.filter(candidate => !candidate.overallBrightness).map(async candidate => {
       const mouse = new FamilyMouse(candidate),
         s = session(mouse);
+      const exchanges = [],
+        send = mouse.sendFeatureReport.bind(mouse),
+        receive = mouse.receiveFeatureReport.bind(mouse);
+      mouse.sendFeatureReport = async (id, bytes) => {
+        exchanges.push({ direction: 'send', reportId: id, hex: Buffer.from(bytes).toString('hex') });
+        return send(id, bytes);
+      };
+      mouse.receiveFeatureReport = async id => {
+        const view = await receive(id);
+        exchanges.push({
+          direction: 'receive',
+          reportId: id,
+          hex: Buffer.from(view.buffer, view.byteOffset, view.byteLength).toString('hex')
+        });
+        return view;
+      };
       await s.connect();
       await s.read();
       await s.setDpi(2400, { confirm: true });
       await s.setPollingRate(500, { confirm: true });
       assert.equal(
-        mouse.sends.some(q => q[6] === 15),
+        mouse.sends.some(q => q[6] === 15 || q[6] === 2),
         false
       );
       const before = mouse.sends.length;
       await assert.rejects(s.setSettingGroup('overallBrightness', { level: 128 }, { confirm: true }));
+      await assert.rejects(s.setSettingGroup('scrollSmartReel', { enabled: 1 }, { confirm: true }));
       assert.equal(mouse.sends.length, before);
       if (candidate.profile.format === 'captured-v4') {
         assert.deepEqual(
@@ -2604,9 +2945,19 @@ test('all non-target candidates retain their connect/read/DPI/polling traces and
           snapshot
         );
       }
+      traces.push({ productId: candidate.productId, exchanges });
       await s.disconnect();
     })
   );
+  if (process.env.RAZER_SMART_REEL_TRACE_PATH)
+    await writeFile(
+      process.env.RAZER_SMART_REEL_TRACE_PATH,
+      JSON.stringify(
+        traces.sort((a, b) => a.productId - b.productId),
+        null,
+        2
+      ) + '\n'
+    );
 });
 
 for (const fault of ['availability', 'persistent-busy', 'late-cancel'])

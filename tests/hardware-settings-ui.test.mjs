@@ -652,3 +652,23 @@ test('per-button macro slots and explicit physical labels constrain the assignme
   assert.equal(slots.length, 1);
   assert.doesNotMatch(slots[0], /disabled=""/);
 });
+
+test('Smart Reel renders in Performance using the existing immediate boolean switch', () => {
+  const group = {
+    id: 'scrollSmartReel',
+    label: { zh: '智能滚轮', en: 'Smart Reel' },
+    section: 'performance',
+    description: {
+      zh: '自动切换有段落感和自由滚动模式。',
+      en: 'Automatically switch between tactile and free-spin scrolling.'
+    },
+    fields: [
+      { key: 'enabled', label: { zh: '启用', en: 'Enabled' }, kind: 'boolean', current: 1, options: [0, 1] }
+    ]
+  };
+  const html = render({ ...fixture, settingGroups: [group] }, { initialTab: 'performance' });
+  assert.match(html, /智能滚轮/);
+  assert.match(html, /自动切换有段落感和自由滚动模式/);
+  assert.ok(inputs(html).some(input => input.includes('type="checkbox"') && input.includes('checked=""')));
+  assert.match(html, /type="checkbox" role="switch" aria-label="启用" checked=""/);
+});

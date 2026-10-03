@@ -31,7 +31,7 @@ This establishes a real captured `0099` descriptor regression, not macOS HIDAPI 
 
 ## Native admission
 
-`RazerCandidate.nativeAccess` owns the explicit native model/transport facts. The build derives the C allowlist from that owner. Browser-access classification and optional brightness availability do not infer native eligibility.
+`RazerCandidate.nativeAccess` owns the explicit native model/transport facts. The build derives the C allowlist from that owner. Browser-access classification and optional brightness or Smart Reel availability do not infer native eligibility.
 
 The selected native record must have the allowed vendor/product, USB bus and interface 3. Inventory IDs map to exact native paths inside the worker. Inspection and retained opening re-enumerate and compare metadata before opening that path, then compare the opened handle's metadata. Duplicate or changed paths fail; there is no grouping by serial or fallback to another same-model interface.
 
@@ -41,7 +41,7 @@ Inspection closes its handle. The existing Razer factory receives that genuine m
 
 ## Semantic settings boundary
 
-The browser sends explicit settings operations to the companion. Raw HID buffers never form an HTTP API. The companion invokes existing Razer methods for DPI, stages/table, active stage, polling rate and the reviewed overall-brightness group. Current Razer states use the existing legacy setters; the Bridge adds no unused DPI operation registry.
+The browser sends explicit settings operations to the companion. Raw HID buffers never form an HTTP API. The companion invokes existing Razer methods for DPI, stages/table, active stage, polling rate and the reviewed overall-brightness and [Smart Reel preference](razer-smart-reel.md) groups. Current Razer states use the existing legacy setters; the Bridge adds no unused DPI operation registry.
 
 An authenticated owner has one admitted selection, opened generation and accepted observation revision. Writes require that revision, explicit confirmation and a unique operation ID. Consumed write IDs remain consumed for the opened generation; bounded ledger exhaustion refuses further operations. State changes inside the protocol do not advance the external revision until a complete operation's readback is accepted.
 
@@ -51,7 +51,7 @@ Revocation invalidates ownership and pending native work synchronously, then sto
 
 ## Physical evidence still missing
 
-For each exact mouse model, qualification requires actual macOS enumeration and interface metadata, the complete raw descriptor, exact native return counts, required GET replies with OS/library/device-version context, and an explicitly consented changed-value SET followed by distinct GETs. Visible brightness behavior, disconnect during operations, reconnect and another application's interference also need physical observation. Persistence needs its own test before being promised. A descriptor refusal is evidence to inspect, not authorization to bypass admission.
+For each exact mouse model, qualification requires actual macOS enumeration and interface metadata, the complete raw descriptor, exact native return counts, required GET replies with OS/library/device-version context, and an explicitly consented changed-value SET followed by distinct GETs. Visible brightness and Smart Reel wheel behavior, disconnect during operations, reconnect and another application's interference also need physical observation. Persistence needs its own test before being promised. A descriptor refusal is evidence to inspect, not authorization to bypass admission.
 
 The narrower raw-descriptor policy may refuse an otherwise usable retail device. No accepted descriptor exception is assumed in advance. Windows and Linux native settings support require separate backend and descriptor review. Hosted HTTPS-to-loopback browser permissions remain a separate unverified integration boundary.
 
