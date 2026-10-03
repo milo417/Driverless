@@ -611,7 +611,7 @@ test('snapshot UI labels comparison provenance, full matrix counts and independe
     'Editor model',
     '1 of 4 matrix positions differ across 2 layers.',
     'No differences on layer 0; 1 on other layers.',
-    'Layer 1 · 1 differences',
+    'Layer 1 · 1 difference',
     'same keyboard or firmware',
     'External changes appear after you use Refresh.',
     'Comparison layer',

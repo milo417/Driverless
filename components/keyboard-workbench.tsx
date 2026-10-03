@@ -836,7 +836,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
           <div className="kw-actions">
             <input
               ref={fileInput}
-              className="sr-only"
+              hidden
               type="file"
               accept="application/json,.json"
               aria-label={l('导入 VIA 定义', 'Import VIA definition')}
