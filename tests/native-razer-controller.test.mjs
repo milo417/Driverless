@@ -136,6 +136,12 @@ class TranscriptMouse extends EventTarget {
         this.brightness = q[10];
         payload = [0, 0, 0];
         break;
+      case '0:129':
+        payload = [1, 12];
+        break;
+      case '2:151':
+        payload = [0xab, 0];
+        break;
       default:
         assert.fail(`Unexpected actual session query ${key}`);
     }

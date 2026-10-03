@@ -731,6 +731,7 @@ test('battery and charging fluctuations do not make configuration stale', async 
 });
 
 class FamilyMouse extends Mouse {
+  firmware = [1, 12];
   overallBrightness = 127;
   smartReel = 0;
   constructor(candidate) {
@@ -755,6 +756,10 @@ class FamilyMouse extends Mouse {
     )
       return super.respond(q);
     const key = `${q[6]}:${q[7]}`;
+    if (key === '0:129') {
+      assert.equal(this.candidate.firmware, true);
+      return reply(q, this.firmware);
+    }
     if (key === '15:132' || key === '15:4') {
       assert.equal(this.candidate.overallBrightness, true, 'non-target must not query brightness');
       assert.equal(q[1], 0x1f);
@@ -2400,7 +2405,7 @@ for (const pid of [0x99, 0xcb]) {
     });
     assert.deepEqual(
       mouse.sends.map(q => `${q[6]}:${q[7]}`),
-      ['4:133', '0:133', '4:134', '15:132', '2:151', '4:133', '0:133', '4:134', '15:132', '2:151']
+      ['4:133', '0:133', '4:134', '15:132', '2:151', '4:133', '0:133', '4:134', '15:132', '2:151', '0:129']
     );
     const table = mouse.table.slice(),
       rate = mouse.rate,
@@ -3004,3 +3009,176 @@ for (const fault of ['availability', 'persistent-busy', 'late-cancel'])
     assert.equal(publications, 0);
     await assert.rejects(s.read());
   });
+
+test('standard firmware uses the independent literal 00:81 oracle and the complete u8 domain', () => {
+  const query = { operation: 'standard-firmware', transaction: 0x1f },
+    profile = getRazerCandidate(0x1532, 0x99).profile;
+  const request = '001f000000020081' + '00'.repeat(80) + '8300';
+  const response = '021f000000020081010c' + '00'.repeat(78) + '8e00';
+  assert.equal(Buffer.from(codec.encodeRazerRead(query, profile)).toString('hex'), request);
+  const bytes = Uint8Array.from(Buffer.from(response, 'hex'));
+  assert.equal(
+    codec.decodeRazerStandardFirmware(
+      codec.decodeRazerReply(new DataView(bytes.buffer), query, profile).payload
+    ),
+    '1.12'
+  );
+  for (const pair of [
+    [0, 0],
+    [255, 255],
+    [0, 255],
+    [255, 0]
+  ])
+    assert.equal(codec.decodeRazerStandardFirmware(Uint8Array.from(pair)), pair.join('.'));
+  assert.throws(() => codec.encodeRazerRead(query));
+  assert.throws(() => codec.encodeRazerRead(query, codec.RAZER_V4_PROFILE));
+  assert.throws(() => codec.encodeRazerRead({ ...query, transaction: 0xff }, profile));
+  for (const c of RAZER_CANDIDATES) assert.equal(c.firmware, [0x99, 0xcb].includes(c.productId));
+});
+
+test('Basilisk firmware is fresh at every publication, unsupported is optional and recovery replaces omission', async t => {
+  for (const pid of [0x99, 0xcb]) {
+    const m = new FamilyMouse(getRazerCandidate(0x1532, pid)),
+      s = session(m),
+      published = [];
+    t.after(() => s.disconnect());
+    s.addEventListener('statechange', e => published.push(e.detail));
+    assert.equal((await s.connect()).telemetry.firmware, '1.12');
+    m.firmware = [255, 255];
+    assert.equal((await s.read()).telemetry.firmware, '255.255');
+    m.onRead = q => {
+      if (q[6] !== 0 || q[7] !== 129) return m.respond(q);
+      const r = reply(q, [], 5);
+      r.setUint8(5, 0);
+      return recalculate(r);
+    };
+    const absent = await s.read();
+    assert.equal(Object.hasOwn(absent.telemetry, 'firmware'), false);
+    assert.equal(absent.writeMode, 'experimental-device');
+    assert.ok(absent.dpi && absent.pollingRate);
+    assert.deepEqual(
+      absent.settingGroups.map(g => g.id),
+      ['overallBrightness', 'scrollSmartReel']
+    );
+    assert.deepEqual(
+      absent.featureIssues.map(({ kind, feature }) => ({ kind, feature })),
+      [{ kind: 'read', feature: 'sensor' }]
+    );
+    m.onRead = undefined;
+    m.firmware = [0, 0];
+    assert.equal((await s.read()).telemetry.firmware, '0.0');
+    m.firmware = [2, 19];
+    assert.equal((await s.setDpi(2400, { confirm: true })).state.telemetry.firmware, '2.19');
+    assert.equal(
+      (await s.setSettingGroup('scrollSmartReel', { enabled: 0 }, { confirm: true })).state.telemetry
+        .firmware,
+      '2.19'
+    );
+    assert.equal(m.sends.filter(q => q[6] === 0 && q[7] === 129).length, 6);
+    assert.deepEqual(
+      published.map(x => x.telemetry.firmware),
+      ['1.12', '255.255', undefined, '0.0', '2.19', '2.19']
+    );
+  }
+});
+
+test('firmware framing failures stay fatal, including corrupt unsupported frames and eight busy replies', async t => {
+  const faults = [
+    'length',
+    'crc',
+    'transaction',
+    'class',
+    'command',
+    'remaining',
+    'protocol',
+    'trailing',
+    'size',
+    'status',
+    'unsupported-crc',
+    'unsupported-header',
+    'busy'
+  ];
+  for (const pid of [0x99, 0xcb])
+    for (const fault of faults) {
+      const m = new FamilyMouse(getRazerCandidate(0x1532, pid)),
+        s = session(m);
+      t.after(() => s.disconnect());
+      let receives = 0,
+        publications = 0;
+      s.addEventListener('statechange', () => publications++);
+      m.onRead = q => {
+        if (q[6] !== 0 || q[7] !== 129) return m.respond(q);
+        receives++;
+        if (fault === 'length') return new DataView(new ArrayBuffer(89));
+        const r = reply(
+          q,
+          [1, 12],
+          fault.startsWith('unsupported') ? 5 : fault === 'busy' ? 1 : fault === 'status' ? 9 : 2
+        );
+        const offset = {
+          transaction: 1,
+          remaining: 2,
+          protocol: 4,
+          class: 6,
+          command: 7,
+          trailing: 89,
+          size: 5,
+          'unsupported-header': 1
+        }[fault];
+        if (offset !== undefined) r.setUint8(offset, r.getUint8(offset) ^ 1);
+        recalculate(r);
+        if (fault === 'crc' || fault === 'unsupported-crc') r.setUint8(88, r.getUint8(88) ^ 1);
+        return r;
+      };
+      await assert.rejects(s.connect());
+      assert.equal(publications, 0);
+      assert.equal(receives, fault === 'busy' ? 8 : 1);
+      assert.equal(m.sends.filter(q => q[6] === 0 && q[7] === 129).length, 1);
+    }
+});
+
+test('firmware failure after SET preserves uncertainty and never returns success or resends SET', async t => {
+  for (const pid of [0x99, 0xcb]) {
+    const m = new FamilyMouse(getRazerCandidate(0x1532, pid)),
+      s = session(m);
+    t.after(() => s.disconnect());
+    await s.connect();
+    let publications = 0;
+    s.addEventListener('statechange', () => publications++);
+    m.onRead = q => {
+      if (q[6] !== 0 || q[7] !== 129) return m.respond(q);
+      const r = reply(q, [1, 12]);
+      r.setUint8(88, r.getUint8(88) ^ 1);
+      return r;
+    };
+    await assert.rejects(s.setDpi(2400, { confirm: true }), e => e.mayHaveChanged === true);
+    assert.equal(publications, 0);
+    assert.equal(m.sends.filter(q => q[6] === 4 && q[7] === 5).length, 1);
+  }
+});
+
+test('cancelled firmware receive never publishes its late version', async t => {
+  for (const pid of [0x99, 0xcb]) {
+    const m = new FamilyMouse(getRazerCandidate(0x1532, pid)),
+      s = session(m);
+    t.after(() => s.disconnect());
+    let release, entered;
+    const ready = new Promise(resolve => (entered = resolve));
+    m.onRead = q => {
+      if (q[6] !== 0 || q[7] !== 129) return m.respond(q);
+      entered();
+      return new Promise(resolve => (release = () => resolve(reply(q, [9, 9]))));
+    };
+    let publications = 0;
+    s.addEventListener('statechange', () => publications++);
+    const pending = s.connect();
+    const rejected = assert.rejects(pending);
+    await ready;
+    const closing = s.disconnect();
+    release();
+    await rejected;
+    await closing;
+    await tick();
+    assert.equal(publications, 0);
+  }
+});

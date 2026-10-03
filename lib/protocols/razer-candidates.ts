@@ -17,6 +17,10 @@ const SMART_REEL_EVIDENCE = Object.freeze([
   'https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razermouse_driver.c#L6670',
   'https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razerchromacommon.c#L1609'
 ]);
+const FIRMWARE_EVIDENCE = Object.freeze([
+  'https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razermouse_driver.c#L775',
+  'https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razerchromacommon.c#L64'
+]);
 export interface RazerCandidate {
   readonly vendorId: 0x1532;
   readonly productId: number;
@@ -40,7 +44,7 @@ export interface RazerCandidate {
   }> | null;
   readonly battery: boolean;
   readonly charging: boolean;
-  readonly firmware: false;
+  readonly firmware: boolean;
   readonly browserAccess:
     'source-confirmed-consumer' | 'source-confirmed-mouse-feature' | 'descriptor-dependent';
   readonly delayMs: number;
@@ -63,6 +67,7 @@ function device(
 ): RazerCandidate {
   const overallBrightness = productId === 0x0099 || productId === 0x00cb;
   const scrollSmartReel = productId === 0x0099 || productId === 0x00cb;
+  const firmware = productId === 0x0099 || productId === 0x00cb;
   return Object.freeze({
     vendorId: 0x1532,
     productId,
@@ -90,7 +95,7 @@ function device(
         : null,
     battery: batteryTransaction !== null,
     charging: chargingTransaction !== null,
-    firmware: false,
+    firmware,
     browserAccess: [0x00be, 0x00bf, 0x00c1].includes(productId)
       ? 'source-confirmed-mouse-feature'
       : 'descriptor-dependent',
@@ -98,7 +103,8 @@ function device(
     evidence: Object.freeze([
       ...RAZER_FAMILY_EVIDENCE,
       ...(overallBrightness ? BRIGHTNESS_EVIDENCE : []),
-      ...(scrollSmartReel ? SMART_REEL_EVIDENCE : [])
+      ...(scrollSmartReel ? SMART_REEL_EVIDENCE : []),
+      ...(firmware ? FIRMWARE_EVIDENCE : [])
     ])
   });
 }

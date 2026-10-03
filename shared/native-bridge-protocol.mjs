@@ -222,12 +222,21 @@ function isTelemetry(value) {
         'batteryPercent',
         'charging',
         'chargingStatus',
-        'chargingStatusName'
+        'chargingStatusName',
+        'firmware'
       ]
     ) &&
     ['dpiX', 'dpiY', 'activeStage', 'pollingRateHz', 'batteryPercent', 'chargingStatus'].every(
       key => value[key] === undefined || integer(value[key])
     ) &&
+    (value.firmware === undefined ||
+      (typeof value.firmware === 'string' &&
+        value.firmware.length <= 7 &&
+        value.firmware.split('.').length === 2 &&
+        value.firmware.split('.').every(part => {
+          const byte = Number(part);
+          return integer(byte) && byte <= 255 && String(byte) === part;
+        }))) &&
     (value.charging === undefined || typeof value.charging === 'boolean') &&
     (value.chargingStatusName === undefined || text(value.chargingStatusName)) &&
     (value.dpiStages === undefined ||
