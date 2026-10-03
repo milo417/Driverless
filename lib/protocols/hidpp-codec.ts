@@ -102,3 +102,27 @@ export function decodePollingRate(milliseconds: number, options: readonly number
   if (!options.includes(rate)) throw new Error('Polling readback is outside the reported options.');
   return rate;
 }
+
+// Logitech x0003_device_information_v4, Fn0/Fn1 (payload-relative offsets).
+// Sixteen is our workload cap, not a vendor limit or an observed C092 count.
+export function decodeFirmwareCount(parameters: Uint8Array): number | undefined {
+  const count = parameters[0];
+  return count >= 1 && count <= 16 ? count : undefined;
+}
+
+export function decodeFirmwareVersion(entities: readonly Uint8Array[]): string | undefined {
+  if (!entities.length || entities.length > 16) return undefined;
+  // All entities participate in uniqueness. Reserved active flags and unknown
+  // types cannot establish a complete supported observation. Inactive hardware
+  // and Softdevice payloads need not contain main-application ASCII/BCD.
+  if (entities.some(entity => entity.length !== 16 || entity[0] > 9 || entity[8] > 1)) return undefined;
+  const active = entities.filter(entity => entity[8] === 1);
+  if (active.length !== 1) return undefined;
+  const main = active[0];
+  if (main[0] !== 0 || main[9] !== 0xc0 || main[10] !== 0x92) return undefined;
+  const prefix = String.fromCharCode(...main.slice(1, 4));
+  if (!/^[A-Za-z]{3}$/.test(prefix)) return undefined;
+  const digits = [...main.slice(4, 8)].flatMap(byte => [byte >> 4, byte & 15]);
+  if (digits.some(digit => digit > 9)) return undefined;
+  return `${prefix} ${digits.slice(0, 2).join('')}.${digits.slice(2, 4).join('')}.B${digits.slice(4).join('')}`;
+}
