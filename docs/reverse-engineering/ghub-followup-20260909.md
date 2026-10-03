@@ -240,7 +240,7 @@ Fn6 native ACK 只检查 sensor，不能当作整组确认。拟接入时应先 
 
 ### 第四轮生产接入
 
-静态合约交付后，任务授权转为在现有 HID++ session 中接入 2202。实现见 [runtime.ts](../../lib/protocols/runtime.ts)、[hidpp-extended-codec.ts](../../lib/protocols/hidpp-extended-codec.ts)，当前范围与限制已更新到 [hidpp-extended-dpi.md](hidpp-extended-dpi.md)。仅支持 runtime 明确选择的 version 0 基础格式；优先 2202，未支持版本可退到独立协商成功的 2201，8060 保持原路径。
+静态合约交付后，任务授权转为在现有 HID++ session 中接入 2202。接入初期仅选择 version 0，并保留独立协商的 2201/8060 路径；下列测试计数记录的是当时的验收。当前实现已移至 [hidpp-session.ts](../../lib/protocols/hidpp-session.ts)，按实际能力与回复合约判断 2202，不再使用 version 0 白名单。现行范围与限制见 [hidpp-extended-dpi.md](hidpp-extended-dpi.md) 和 [hidpp-extended-codec.ts](../../lib/protocols/hidpp-extended-codec.ts)。
 
 新增能力包括 sensor 0 的独立 X/Y 设置组、标量 X 写入时保留 Y、Fn4 实际支持的 1/2/3 LOD 标签、完整 setter 与独立 Fn5 整组回读。启用原始字段为零时连接和原始 telemetry 保留，整组写控件与方法拒绝未确认的状态。新代码不增加模式/profile/receiver 操作，不将 FF 当物理运输证据。
 
