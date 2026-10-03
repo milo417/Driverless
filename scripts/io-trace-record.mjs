@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Record an I/O trace of every test file that loads a registered mouse session.
+// Record the real I/O fixtures for registered mouse sessions and VIA/Vial keyboards.
 //
 //   node scripts/io-trace-record.mjs <out-dir> [--root <checkout>] [--family <name>] [--list]
 //
@@ -9,6 +9,7 @@
 // --family only the test files that load that family's session module. HID++
 //          has none of its own: its tests create it through lib/hid.ts, so for
 //          hidpp these are the files that load lib/hid.ts or the registry.
+//          VIA and Vial share via-session.ts and the `via` trace family.
 // --list   print the selected test files and exit.
 //
 // The out directory must not exist yet, or be empty: stale trace files from an
@@ -25,8 +26,8 @@ import { fileURLToPath } from 'node:url';
 import {
   MANIFEST_NAME,
   familyOfModule,
-  registeredFamilies,
-  registeredSessionModules
+  traceableFamilies,
+  traceableSessionModules
 } from './io-trace-diff.mjs';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -67,9 +68,9 @@ function familyNeedles(module) {
   return [`/lib/protocols/${module}.ts`];
 }
 
-/** A test is selected when it loads a registered session module, the registry or lib/hid.ts. */
+/** Select direct session fixtures, plus the mouse registry entry points. */
 export function selectTests(root, family) {
-  const modules = registeredSessionModules(
+  const modules = traceableSessionModules(
     readFileSync(join(root, 'lib/protocols/registry.ts'), 'utf8')
   ).filter(module => !family || familyOfModule(module) === family);
   const needles = modules.flatMap(familyNeedles);
@@ -94,9 +95,9 @@ export function writeManifest(out, family, files) {
 function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.family) {
-    const families = registeredFamilies(readFileSync(join(repoRoot, 'lib/protocols/registry.ts'), 'utf8'));
+    const families = traceableFamilies(readFileSync(join(repoRoot, 'lib/protocols/registry.ts'), 'utf8'));
     if (!families.includes(options.family)) {
-      usage(`unknown family ${options.family}; registered: ${families.join(', ')}`);
+      usage(`unknown family ${options.family}; traceable: ${families.join(', ')}`);
     }
   }
   const files = selectTests(options.root, options.family);

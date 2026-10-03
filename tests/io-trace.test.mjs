@@ -1,16 +1,22 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import {
   compareTest,
   diffTraces,
   readAllowList,
   readManifest,
+  registeredFamilies,
   registeredSessionModules,
   renumberedDevices,
-  splitEvents
+  splitEvents,
+  traceableFamilies,
+  traceableSessionModules,
+  passes
 } from '../scripts/io-trace-diff.mjs';
 import { selectTests, writeManifest } from '../scripts/io-trace-record.mjs';
 
@@ -393,5 +399,109 @@ test('a family selects the tests that load its module; HID++ selects the ones th
     ]);
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('keyboard trace coverage extends the mouse registry without changing its contract', () => {
+  const registry = readFileSync(new URL('../lib/protocols/registry.ts', import.meta.url), 'utf8');
+  const mouseModules = registeredSessionModules(registry);
+  const mouseFamilies = registeredFamilies(registry);
+  assert.equal(mouseModules.includes('via-session'), false);
+  assert.equal(mouseFamilies.includes('via'), false);
+  assert.deepEqual(traceableSessionModules(registry), [...mouseModules, 'via-session']);
+  assert.deepEqual(traceableFamilies(registry), [...mouseFamilies, 'via']);
+
+  // An explicit keyboard list must not bypass the registry's driver/import parity check.
+  assert.throws(
+    () => traceableSessionModules("import { createIncottSession } from './incott-session';"),
+    /0 drivers but 1 session imports/
+  );
+});
+
+test('VIA and Vial select one shared module and the default union deduplicates test files', () => {
+  const root = mkdtempSync(join(tmpdir(), 'io-trace-keyboard-select-'));
+  try {
+    mkdirSync(join(root, 'lib/protocols'), { recursive: true });
+    mkdirSync(join(root, 'tests'));
+    writeFileSync(
+      join(root, 'lib/protocols/registry.ts'),
+      "import { createIncottSession } from './incott-session';\n  driver('incott', createIncottSession)"
+    );
+    const load = path => `await vite.ssrLoadModule('${path}');\n`;
+    // Keep the synthetic fixture path out of this file's own recording selection.
+    const keyboardPath = '/lib/protocols/' + 'via-session.ts';
+    writeFileSync(join(root, 'tests/a-mouse.test.mjs'), load('/lib/protocols/incott-session.ts'));
+    writeFileSync(join(root, 'tests/b-via.test.mjs'), load(keyboardPath));
+    writeFileSync(join(root, 'tests/c-vial.test.mjs'), load(keyboardPath));
+    writeFileSync(
+      join(root, 'tests/d-both.test.mjs'),
+      load('/lib/protocols/incott-session.ts') + load(keyboardPath)
+    );
+    writeFileSync(join(root, 'tests/e-codec.test.mjs'), load('/lib/protocols/vial-codec.ts'));
+    const keyboard = ['tests/b-via.test.mjs', 'tests/c-vial.test.mjs', 'tests/d-both.test.mjs'];
+    assert.deepEqual(selectTests(root, 'via'), keyboard);
+    assert.deepEqual(selectTests(root, 'incott'), ['tests/a-mouse.test.mjs', 'tests/d-both.test.mjs']);
+    assert.deepEqual(selectTests(root), ['tests/a-mouse.test.mjs', ...keyboard]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+const VIA_FILE = 'tests/hid-via.test.mjs';
+const VIAL_FILE = 'tests/hid-vial.test.mjs';
+const keyboardEntry = (events, file = VIA_FILE) =>
+  entry(
+    events.map(event => (event.k === 'timer' ? { ...event, src: 'via-session.ts' } : { ...event, f: 'via' })),
+    'reads keyboard',
+    file
+  );
+
+test('default coverage requires keyboard calls while registered mouse coverage stays unchanged', () => {
+  const mouse = traces([entry(BASE)]);
+  assert.equal(passes(diffTraces({ base: mouse, head: mouse, families: ['incott'], allow: [] })), true);
+  const report = diffTraces({ base: mouse, head: mouse, families: ['incott', 'via'], allow: [] });
+  assert.deepEqual(report.coverage, [
+    { family: 'incott', base: 3, head: 3 },
+    { family: 'via', base: 0, head: 0 }
+  ]);
+  assert.deepEqual(kindsAndTests(report), [['no-coverage', 'family via']]);
+  assert.equal(report.differences[0].fatal, true);
+  assert.equal(passes(report), false);
+});
+
+test('keyboard selection cannot hide a missing fixture file or a test that lost its I/O', () => {
+  const base = traces([keyboardEntry(BASE), keyboardEntry(BASE, VIAL_FILE)]);
+  const headManifest = { family: 'via', files: [VIA_FILE, VIAL_FILE] };
+  for (const head of [
+    traces([keyboardEntry(BASE)]),
+    traces([keyboardEntry(BASE), keyboardEntry([create], VIAL_FILE)])
+  ]) {
+    const report = diffTraces({ base, head, headManifest, family: 'via', families: ['via'], allow: [] });
+    assert.equal(report.notRecorded, 0);
+    assert.deepEqual(kindsAndTests(report), [['lost-io', 'reads keyboard']]);
+    assert.equal(report.differences[0].file, VIAL_FILE);
+    assert.equal(report.differences[0].fatal, true);
+    assert.equal(passes(report), false);
+  }
+  const empty = traces([keyboardEntry([])]);
+  const report = diffTraces({ base: empty, head: empty, family: 'via', families: ['via'], allow: [] });
+  assert.deepEqual(kindsAndTests(report), [['no-coverage', 'family via']]);
+  assert.equal(passes(report), false);
+});
+
+test('the recorder selects the real VIA/Vial fixtures and both CLIs reject unknown families', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  assert.deepEqual(selectTests(root, 'via'), [VIA_FILE, VIAL_FILE]);
+  for (const family of ['vial', 'unknown']) {
+    for (const [script, args] of [
+      ['io-trace-record.mjs', ['--list']],
+      ['io-trace-diff.mjs', ['/nonexistent/base', '/nonexistent/head']]
+    ]) {
+      const run = spawnSync(process.execPath, [join(root, 'scripts', script), ...args, '--family', family], {
+        encoding: 'utf8'
+      });
+      assert.equal(run.status, 2);
+      assert.match(run.stderr, new RegExp(`unknown family ${family}; traceable: .*via`));
+    }
   }
 });
