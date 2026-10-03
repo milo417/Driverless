@@ -3,7 +3,7 @@ import { ChildProcess, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { request } from 'node:http';
+import { request, Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, test } from 'node:test';
@@ -237,6 +237,56 @@ test('preflight requires exact origin, loopback host, POST, and allowed headers'
     { 'Access-Control-Request-Headers': 'content-type, x-mode' }
   ])
     assert.notEqual((await rawHttp(controller, { ...headers, ...changes }, 'OPTIONS')).status, 204);
+  assert.equal(existsSync(controller.log), false);
+});
+
+test('advertised HTTP port 80 accepts canonical Host and keeps strict host rejection without starting a worker', async t => {
+  const address = Server.prototype.address;
+  let socketPort;
+  const addressMock = t.mock.method(Server.prototype, 'address', function () {
+    const actualAddress = address.call(this);
+    socketPort = actualAddress.port;
+    return { ...actualAddress, port: 80 };
+  });
+  let controller;
+  try {
+    controller = await fakeController(t);
+  } finally {
+    addressMock.mock.restore();
+  }
+  assert.equal(controller.url, 'http://127.0.0.1:80');
+  const transport = { ...controller, url: `http://127.0.0.1:${socketPort}` };
+  const headers = {
+    Host: new URL(controller.url).host,
+    Origin: origin,
+    'Content-Type': 'application/json'
+  };
+  assert.equal(headers.Host, '127.0.0.1');
+  const preflight = await rawHttp(
+    transport,
+    { ...headers, 'Access-Control-Request-Method': 'POST' },
+    'OPTIONS'
+  );
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers['access-control-allow-origin'], origin);
+  for (const host of ['localhost', '127.0.0.1:81', '127.0.0.2']) {
+    const rejected = await rawHttp(transport, { ...headers, Host: host });
+    assert.equal(rejected.status, 403);
+    assert.equal(rejected.body.error, 'invalid_host');
+  }
+  const duplicate = await rawHttp(transport, ['Host', headers.Host, 'Host', headers.Host, 'Origin', origin]);
+  assert.equal(duplicate.status, 403);
+  assert.equal(duplicate.body.error, 'invalid_host');
+  const paired = await rawHttp(
+    transport,
+    headers,
+    'POST',
+    '/v1/pair',
+    JSON.stringify({ code: controller.pairingCode })
+  );
+  assert.equal(paired.status, 200);
+  assert.equal(paired.body.protocol, 3);
+  assert.match(paired.body.sessionId, /^[a-f0-9]{64}$/);
   assert.equal(existsSync(controller.log), false);
 });
 
