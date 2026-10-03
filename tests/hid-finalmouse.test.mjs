@@ -67,6 +67,7 @@ class Device extends EventTarget {
   rate = 4000;
   lod = 1;
   motion = 0;
+  battery = 255;
   firmware = '8.0.3';
   bhop = 0;
   passthrough = 500;
@@ -96,6 +97,10 @@ class Device extends EventTarget {
   }
   respond(data) {
     const command = data[1] & 0x7f;
+    if (command === 38) {
+      this.emit(this.productId === 0x0100 ? 5 : 2, bytePayloadFrame(38, [this.battery, 0, 0]));
+      return;
+    }
     if (command === 12) {
       this.emit(this.productId === 0x0100 ? 5 : 2, firmwareFrame(this.firmware));
       return;
@@ -272,7 +277,7 @@ test('SLX publishes real readback only and refreshes without inventing firmware 
   assert.equal((await s.read()).telemetry.dpiX, 800);
   assert.equal(changes, 2);
   assert.deepEqual(
-    d.sends.map(s => [s.reportId, s.data[1]]),
+    d.sends.filter(s => s.data[1] !== 0xa6).map(s => [s.reportId, s.data[1]]),
     [...snapshotCommands(), ...snapshotCommands()].map(command => [1, command])
   );
   await s.disconnect();
@@ -286,7 +291,7 @@ test('ULX uses only control channel 4/5 and legacy read command numbers', async 
   const s = sessionFor(d);
   assert.equal((await s.connect()).telemetry.pollingRateHz, 4000);
   assert.deepEqual(
-    d.sends.map(s => [s.reportId, s.data[1]]),
+    d.sends.filter(s => s.data[1] !== 0xa6).map(s => [s.reportId, s.data[1]]),
     snapshotCommands('ulx').map(command => [4, command])
   );
   await s.disconnect();
@@ -314,7 +319,7 @@ test('queued refreshes keep complete DPI/poll pairs serialized', async () => {
   await s.connect();
   await Promise.all([s.read(), s.read(), s.read()]);
   assert.deepEqual(
-    d.sends.map(s => s.data[1]),
+    d.sends.filter(s => s.data[1] !== 0xa6).map(s => s.data[1]),
     Array(4).fill(snapshotCommands()).flat()
   );
   await s.disconnect();
@@ -423,7 +428,7 @@ test('ULX and SLX writes wait for transport and fresh GET before publishing', as
         [2, family === 'ulx' ? 0x83 : 0x90, 0, 0, 0]
       ]
     );
-    assert.equal(d.sends.length, 4 * count + 4);
+    assert.equal(d.sends.length, 4 * count + 6);
     await s.disconnect();
   }
 });
@@ -515,7 +520,7 @@ test('ULX and SLX delayed writes retry only target GETs before verifying the com
       assert.equal(d.sends.filter(send => send.data[2]).length, 1);
       const snapshot = snapshotCommands(family).map(command => command & 0x7f);
       assert.deepEqual(
-        d.sends.map(send => send.data[1] & 0x7f),
+        d.sends.filter(send => send.data[1] !== 0xa6).map(send => send.data[1] & 0x7f),
         [...snapshot, setCommand, ...Array(3).fill(getCommand), ...snapshot]
       );
       await s.disconnect();
@@ -696,7 +701,7 @@ test('all five exact endpoints expose and verify independent advanced controls',
       command => command & 0x7f
     );
     assert.deepEqual(
-      d.sends.map(x => x.data[1] & 0x7f),
+      d.sends.filter(x => x.data[1] !== 0xa6).map(x => x.data[1] & 0x7f),
       [...reads, 21, 21, ...reads]
     );
     const motion = (await s.setMotionSync(true, { confirm: true })).state;
@@ -838,7 +843,7 @@ test('advanced no-op verifies the displayed full snapshot without SET', async ()
   await s.connect();
   d.sends = [];
   assert.equal((await s.setLiftOffDistance(1, { confirm: true })).state.liftOffDistance.current, 1);
-  assert.equal(d.sends.length, snapshotCommands().length);
+  assert.equal(d.sends.length, snapshotCommands().length + 1);
   assert.equal(d.sends.filter(x => x.data[2]).length, 0);
   await s.disconnect();
 });
@@ -1014,7 +1019,7 @@ test('five exact endpoints expose separate Bhop groups and shared commands verif
     );
     const reads = snapshotCommands(pid === 0x0100 ? 'ulx' : 'slx', pid < 0x0310);
     assert.deepEqual(
-      d.sends.map(x => x.data[1]),
+      d.sends.filter(x => x.data[1] !== 0xa6).map(x => x.data[1]),
       [...reads, 0x97, 0x97, ...reads]
     );
     const window = (await s.setSettingGroup('bhopPassthrough', { passthroughMs: 1500 }, { confirm: true }))
@@ -1228,7 +1233,7 @@ test('receiver indicator capability follows exact receiver and family gates', as
       assert.equal(mode, undefined);
       assert.equal(color, undefined);
     }
-    const commands = d.sends.map(send => send.data[1] & 0x7f);
+    const commands = d.sends.filter(send => send.data[1] !== 0xa6).map(send => send.data[1] & 0x7f);
     assert.equal(commands.includes(20), pid < 0x0310);
     assert.equal(commands.includes(54), pid === 0x0300 || pid === 0x0301);
     await s.disconnect();
@@ -1262,7 +1267,7 @@ test('receiver indicator mode and RGB use complete preflight, independent target
     [[3, 0x94, 1, 4, 0, 0]]
   );
   assert.deepEqual(
-    d.sends.map(send => send.data[1] & 0x7f),
+    d.sends.filter(send => send.data[1] !== 0xa6).map(send => send.data[1] & 0x7f),
     [...snapshotCommands().map(x => x & 0x7f), 20, 20, ...snapshotCommands().map(x => x & 0x7f)]
   );
   await s.setSettingGroup('receiverLedMode', { mode: 2 }, { confirm: true });
@@ -1277,7 +1282,7 @@ test('receiver indicator mode and RGB use complete preflight, independent target
     [[5, 0xb6, 3, 4, 5, 6, 0]]
   );
   assert.deepEqual(
-    d.sends.map(send => send.data[1] & 0x7f),
+    d.sends.filter(send => send.data[1] !== 0xa6).map(send => send.data[1] & 0x7f),
     [...snapshotCommands().map(x => x & 0x7f), 54, 54, ...snapshotCommands().map(x => x & 0x7f)]
   );
   await s.disconnect();
@@ -1402,7 +1407,7 @@ test('TMR click-mode changes write both sides and reveal only calibrated analog 
     [[4, 0x9f, 2, 1, 0, 0]]
   );
   assert.deepEqual(
-    d.sends.map(send => send.data[1] & 0x7f),
+    d.sends.filter(send => send.data[1] !== 0xa6).map(send => send.data[1] & 0x7f),
     [...snapshotCommands().map(x => x & 0x7f), 31, 31, ...snapshotCommands().map(x => x & 0x7f)]
   );
   await s.disconnect();
@@ -1523,6 +1528,311 @@ test('TMR independent readback rejects ignored writes and unrelated calibration 
       }
     );
     await assert.rejects(s.read());
+    await s.disconnect();
+  }
+});
+
+test('battery codec preserves SOC boundaries, ignores voltage and accepts coherent extended payloads', () => {
+  for (const family of ['ulx', 'slx']) {
+    assert.deepEqual(
+      [...codec.encodeFinalmouseRead(family, 'battery-status')],
+      [2, 0xa6, 0, ...Array(60).fill(0)]
+    );
+    for (const soc of [0, 73, 100, 101, 255])
+      for (const length of [3, 9, 60]) {
+        const payload = [soc, 0, 255, ...Array(length - 3).fill(211)];
+        const raw = new Uint8Array(77);
+        raw.set(new Uint8Array(bytePayloadFrame(38, payload).buffer), 7);
+        assert.equal(
+          codec.decodeFinalmouseBattery(new DataView(raw.buffer, 7, 63), family),
+          soc <= 100 ? soc : undefined
+        );
+      }
+    for (const length of [0, 1, 2, 61, 255]) {
+      const reply = bytePayloadFrame(38, [73, 0, 0]);
+      reply.setUint8(2, length);
+      reply.setUint8(0, (length + 2) & 255);
+      assert.throws(() => codec.decodeFinalmouseBattery(reply, family));
+    }
+    for (const [offset, value] of [
+      [0, 4],
+      [1, 0xa7]
+    ]) {
+      const reply = bytePayloadFrame(38, [73, 0, 0]);
+      reply.setUint8(offset, value);
+      assert.throws(() => codec.decodeFinalmouseBattery(reply, family));
+    }
+    for (const length of [0, 62, 64])
+      assert.throws(() => codec.decodeFinalmouseBattery(new DataView(new ArrayBuffer(length)), family));
+  }
+  assert.throws(() => codec.encodeFinalmouseWrite('battery-status', 73));
+});
+
+test('all five battery publications append one exact GET after settings, including no-op and successful writes', async () => {
+  for (const pid of [0x0100, 0x0300, 0x0301, 0x0310, 0x0311]) {
+    const d = new Device();
+    d.productId = pid;
+    d.collections = [channel(pid === 0x0100 ? 'ulx' : 'slx')];
+    d.battery = 73;
+    const s = sessionFor(d);
+    try {
+      const commands = snapshotCommands(pid === 0x0100 ? 'ulx' : 'slx', pid < 0x0310);
+      const reportId = pid === 0x0100 ? 4 : 1;
+      assert.equal((await s.connect()).telemetry.batteryPercent, 73);
+      const expectedRead = command => ({ reportId, data: [2, command, 0, ...Array(60).fill(0)] });
+      assert.deepEqual(d.sends, [...commands, 0xa6].map(expectedRead));
+      d.sends = [];
+      d.battery = 0;
+      assert.equal((await s.read()).telemetry.batteryPercent, 0);
+      assert.deepEqual(d.sends, [...commands, 0xa6].map(expectedRead));
+      d.sends = [];
+      d.battery = 100;
+      assert.equal((await s.setDpi(1600, { confirm: true })).state.telemetry.batteryPercent, 100);
+      assert.deepEqual(d.sends, [...commands, 0xa6].map(expectedRead));
+      d.sends = [];
+      d.battery = 42;
+      const state = (await s.setDpi(1200, { confirm: true })).state;
+      assert.equal(state.dpi.current, 1200);
+      assert.equal(state.pollingRate.current, 4000);
+      assert.equal(state.telemetry.batteryPercent, 42);
+      assert.equal(state.hardwareVerified, false);
+      assert.equal(state.identityVerified, false);
+      assert.deepEqual(d.sends, [
+        ...commands.map(expectedRead),
+        { reportId, data: [4, 0x90, 2, 0xb0, 4, ...Array(58).fill(0)] },
+        expectedRead(pid === 0x0100 ? 0x83 : 0x90),
+        ...commands.map(expectedRead),
+        expectedRead(0xa6)
+      ]);
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('battery stays optional after success, clears stale telemetry and retries on later publication', async () => {
+  for (const unavailable of [
+    'missing',
+    'malformed',
+    'unknown101',
+    'unknown255',
+    'echo',
+    'wrong-report',
+    'wrong-command',
+    'wrong-device'
+  ]) {
+    const d = new Device();
+    d.battery = 73;
+    const s = sessionFor(d, { timeoutMs: 60 });
+    try {
+      assert.equal((await s.connect()).telemetry.batteryPercent, 73);
+      d.onSend = (reportId, data) => {
+        if (data[1] !== 0xa6) return d.respond(data);
+        if (unavailable === 'malformed') d.emit(2, bytePayloadFrame(38, [73]));
+        else if (unavailable.startsWith('unknown'))
+          d.emit(2, bytePayloadFrame(38, [Number(unavailable.slice(7)), 0, 0]));
+        else if (unavailable === 'echo') d.emit(2, new DataView(Uint8Array.from(data).buffer));
+        else if (unavailable === 'wrong-report') d.emit(5, bytePayloadFrame(38, [73, 0, 0]));
+        else if (unavailable === 'wrong-command') d.emit(2, bytePayloadFrame(39, [73, 0, 0]));
+        else if (unavailable === 'wrong-device') d.emit(2, bytePayloadFrame(38, [73, 0, 0]), new Device());
+      };
+      const absent = (await s.setDpi(1200, { confirm: true })).state;
+      assert.equal(absent.dpi.current, 1200);
+      assert.equal(Object.hasOwn(absent.telemetry, 'batteryPercent'), false);
+      assert.equal(d.sends.filter(send => send.data[2]).length, 1);
+      d.onSend = undefined;
+      d.battery = 0;
+      assert.equal((await s.read()).telemetry.batteryPercent, 0);
+      assert.equal(d.sends.filter(send => send.data[1] === 0xa6).length, 3);
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('first missing or malformed battery can recover, and malformed followed by valid settles the current sample', async () => {
+  for (const first of ['missing', 'malformed', 'malformed-then-valid']) {
+    const d = new Device();
+    d.onSend = (_, data) => {
+      if (data[1] !== 0xa6) return d.respond(data);
+      if (first !== 'missing') d.emit(2, bytePayloadFrame(38, [73, 0]));
+      if (first === 'malformed-then-valid') d.emit(2, bytePayloadFrame(38, [73, 255, 255, 13]));
+    };
+    const s = sessionFor(d, { timeoutMs: 60 });
+    try {
+      const initial = await s.connect();
+      assert.equal(initial.telemetry.batteryPercent, first === 'malformed-then-valid' ? 73 : undefined);
+      d.onSend = undefined;
+      d.battery = 100;
+      assert.equal((await s.read()).telemetry.batteryPercent, 100);
+      assert.equal(d.sends.filter(send => send.data[1] === 0xa6).length, 2);
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('failed settings reads, stale preflight and failed verification never query battery', async () => {
+  for (const phase of ['connect', 'preflight', 'verification']) {
+    const d = new Device();
+    const s = sessionFor(d, { timeoutMs: 60 });
+    try {
+      if (phase !== 'connect') await s.connect();
+      d.sends = [];
+      if (phase === 'preflight') d.dpi = 800;
+      else
+        d.onSend = (_, data) => {
+          if (phase === 'connect' || (data[2] === 0 && d.sends.some(send => send.data[2]))) return;
+          d.respond(data);
+        };
+      await assert.rejects(phase === 'connect' ? s.connect() : s.setDpi(1200, { confirm: true }));
+      assert.equal(
+        d.sends.some(send => send.data[1] === 0xa6),
+        false
+      );
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('battery rejection and hanging send remain terminal despite early valid or unknown reply', async () => {
+  for (const phase of ['connect', 'postwrite'])
+    for (const fault of ['reject', 'hang'])
+      for (const soc of [73, 255]) {
+        const d = new Device();
+        const s = sessionFor(d, { timeoutMs: 60 });
+        if (phase === 'postwrite') await s.connect();
+        let changes = 0;
+        s.addEventListener('statechange', () => changes++);
+        d.onSend = (_, data) => {
+          if (data[1] !== 0xa6) return d.respond(data);
+          d.emit(2, bytePayloadFrame(38, [soc, 0, 0]));
+          return fault === 'reject'
+            ? Promise.reject(Error('battery transport rejected'))
+            : new Promise(() => {});
+        };
+        const work = phase === 'connect' ? s.connect() : s.setDpi(1200, { confirm: true });
+        const queued = s.read();
+        try {
+          const results = await Promise.allSettled([work, queued]);
+          assert.equal(results[0].status, 'rejected');
+          assert.equal(results[1].status, 'rejected');
+          assert.match(results[0].reason.message, /rejected|timed out/);
+          assert.equal(results[0].reason.mayHaveChanged === true, phase === 'postwrite');
+          assert.equal(changes, 0);
+          assert.equal(d.sends.filter(send => send.data[1] === 0xa6).length, phase === 'postwrite' ? 2 : 1);
+          const count = d.sends.length;
+          d.emit(2, bytePayloadFrame(38, [42, 0, 0]));
+          await assert.rejects(s.read());
+          assert.equal(d.sends.length, count);
+          assert.equal(changes, 0);
+        } finally {
+          await s.disconnect();
+        }
+      }
+});
+
+test('battery cancellation, disconnect and identity loss retire queued publications and late replies', async () => {
+  for (const phase of ['connect', 'postwrite'])
+    for (const fault of ['cancel', 'unplug', 'disconnect', 'identity']) {
+      const d = new Device();
+      const hidApi = new EventTarget();
+      hidApi.getDevices = async () => [d];
+      const s = sessionFor(d, { timeoutMs: 100, hidApi });
+      if (phase === 'postwrite') await s.connect();
+      let sampled;
+      const waiting = new Promise(resolve => {
+        sampled = resolve;
+      });
+      d.onSend = (_, data) => {
+        if (data[1] !== 0xa6) return d.respond(data);
+        sampled();
+      };
+      let changes = 0;
+      s.addEventListener('statechange', () => changes++);
+      const work = phase === 'connect' ? s.connect() : s.setDpi(1200, { confirm: true });
+      const queued = s.read();
+      const resultsPromise = Promise.allSettled([work, queued]);
+      await waiting;
+      if (fault === 'cancel') s.cancel();
+      else if (fault === 'unplug')
+        hidApi.dispatchEvent(Object.assign(new Event('disconnect'), { device: d }));
+      else if (fault === 'disconnect') await s.disconnect();
+      else {
+        d.productId = 0x0310;
+        d.emit(2, bytePayloadFrame(38, [73, 0, 0]));
+      }
+      try {
+        const results = await resultsPromise;
+        assert.ok(results.every(result => result.status === 'rejected'));
+        assert.equal(results[0].reason.mayHaveChanged === true, phase === 'postwrite');
+        assert.equal(changes, 0);
+        const count = d.sends.length;
+        d.emit(2, bytePayloadFrame(38, [42, 0, 0]));
+        await assert.rejects(s.read());
+        assert.equal(d.sends.length, count);
+        assert.equal(d.sends.filter(send => send.data[1] === 0xa6).length, phase === 'postwrite' ? 2 : 1);
+      } finally {
+        await s.disconnect();
+      }
+    }
+});
+
+test('coherent unknown battery resolves before the optional timeout', async () => {
+  for (const soc of [101, 255]) {
+    const d = new Device();
+    const s = sessionFor(d, { timeoutMs: 200 });
+    let watchdog;
+    d.onSend = (_, data) => {
+      if (data[1] !== 0xa6) return d.respond(data);
+      watchdog = setTimeout(() => s.cancel(), 50);
+      d.emit(2, bytePayloadFrame(38, [soc, 255, 0]));
+    };
+    try {
+      const state = await s.connect();
+      assert.equal(Object.hasOwn(state.telemetry, 'batteryPercent'), false);
+    } finally {
+      clearTimeout(watchdog);
+      await s.disconnect();
+    }
+  }
+});
+
+test('an early battery value waits for send completion and rechecks identity before publication', async () => {
+  const d = new Device();
+  const s = sessionFor(d);
+  let release;
+  let sampled;
+  const waiting = new Promise(resolve => {
+    sampled = resolve;
+  });
+  d.onSend = (_, data) => {
+    if (data[1] !== 0xa6) return d.respond(data);
+    d.emit(2, bytePayloadFrame(38, [73, 0, 0]));
+    sampled();
+    return new Promise(resolve => {
+      release = resolve;
+    });
+  };
+  let changes = 0;
+  s.addEventListener('statechange', () => changes++);
+  const work = s.connect();
+  const queued = s.read();
+  const resultsPromise = Promise.allSettled([work, queued]);
+  await waiting;
+  await tick();
+  assert.equal(changes, 0);
+  const count = d.sends.length;
+  d.productId = 0x0310;
+  release();
+  try {
+    const results = await resultsPromise;
+    assert.ok(results.every(result => result.status === 'rejected'));
+    assert.equal(results[0].reason.code, 'identity-changed');
+    assert.equal(d.sends.length, count);
+    assert.equal(changes, 0);
+  } finally {
     await s.disconnect();
   }
 });

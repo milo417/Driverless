@@ -8,7 +8,8 @@ export type FinalmouseSetting =
   | 'bhop-passthrough'
   | 'indicator-mode';
 export type FinalmouseTmrRead = 'click-mode' | 'tmr-actuation' | 'tmr-msp';
-export type FinalmouseRead = FinalmouseSetting | FinalmouseTmrRead | 'indicator-color' | 'mouse-firmware';
+export type FinalmouseRead =
+  FinalmouseSetting | FinalmouseTmrRead | 'indicator-color' | 'mouse-firmware' | 'battery-status';
 export interface FinalmouseColor {
   r: number;
   g: number;
@@ -50,6 +51,7 @@ export function finalmouseCommand(family: FinalmouseFamily, operation: Finalmous
   if (operation === 'tmr-actuation') return 0x35;
   if (operation === 'tmr-msp') return 0x37;
   if (operation === 'mouse-firmware') return 0x0c;
+  if (operation === 'battery-status') return 0x26;
   throw new Error('Unsupported Finalmouse read command.');
 }
 
@@ -83,6 +85,13 @@ export function decodeFinalmouseValue(
   const value = scalar ? view.getUint8(3) : view.getUint16(3, true);
   if (!scalar && value === 0) throw new Error('Finalmouse returned an invalid zero value.');
   return operation === 'bhop-passthrough' ? value * 100 : value;
+}
+
+export function decodeFinalmouseBattery(view: DataView, family: FinalmouseFamily): number | undefined {
+  const data = responseBytes(view, family, 'battery-status');
+  if (data[2] < 3 || data[2] > 60 || data[0] !== data[2] + 2)
+    throw new Error('Finalmouse battery response length is invalid.');
+  return data[3] <= 100 ? data[3] : undefined;
 }
 
 export function decodeFinalmouseColor(view: DataView, family: FinalmouseFamily): FinalmouseColor {

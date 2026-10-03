@@ -1,6 +1,18 @@
 # Finalmouse XPanel static protocol review
 
-Historical introduction scope is recorded below. Current experimental writes are documented in the [DPI/polling review](finalmouse-razer-write-support.md) and [LOD/MotionSync review](finalmouse-advanced-controls.md).
+Historical introduction scope is recorded below. Optional battery percentage readback added on 2026-10-03 is documented in the next section. Current experimental writes are documented in the [DPI/polling review](finalmouse-razer-write-support.md) and [LOD/MotionSync review](finalmouse-advanced-controls.md).
+
+## Optional battery percentage (2026-10-03)
+
+The existing five candidates now issue one payload-free battery-status GET (`0x26`, `02 A6 00` plus zero padding) when publishing a fresh connection, explicit refresh, no-op edit or verified successful edit. It uses the existing ULX 4/5 and SLX 1/2 control channels. Settings preflight and verification do not query battery or compare SOC. The command is read-only and cannot enter a setting encoder.
+
+Current official [control source](https://xpanel.finalmouse.com/_app/immutable/chunks/idjvmUDg.js), [family constants](https://xpanel.finalmouse.com/_app/immutable/chunks/YNk7IF1T.js), [connection manager](https://xpanel.finalmouse.com/_app/immutable/chunks/ByjTDMi_.js) and [battery display source](https://xpanel.finalmouse.com/_app/immutable/chunks/DQiw7AMr.js) establish the shared family route and SOC behavior. Source hashes and limits are recorded in `research/protocol-extraction/finalmouse/battery-source-review.json`. The retired `Do-R1UTi.js` URL returned HTML during this review and was excluded from battery evidence. No vendor script was executed.
+
+A usable reply must match the existing input report and command, contain exactly 63 bytes, declare 3–60 payload bytes and have a coherent first length byte. SOC 0–100 is published as `telemetry.batteryPercent`, including zero; 101–255 is unknown and resolves without a percentage. Voltage and extra bytes do not affect SOC. Missing, malformed, wrong-channel or echoed GET replies are ignored until the existing bounded query expires after a successful send; fresh state then omits battery and a later publication probes again. No prior percentage is reused. An unsupported firmware can add the existing default 1800 ms timeout to each publication.
+
+Battery remains optional after a prior valid sample. Transport rejection, an unsettled send at deadline, cancellation, disconnect or identity/ownership loss retains the existing terminal behavior and publishes no new state. A terminal battery failure after a SET rejects that write with its existing `mayHaveChanged` flag. Established firmware/settings checks remain strict. Battery is excluded from settings snapshots, preservation and equality; no voltage estimate, charging flag, periodic poll, new identity or Bridge admission is added.
+
+All validation is synthetic: codec boundaries and malformed frames, all five channel mappings, exact requests and existing settings sequences, unavailable/recovery publication, changing SOC during edits, send rejection/hang with early valid/unknown replies, retirement and late input. Run the three existing Finalmouse test files with the non-listening `ws: false` Vite SSR helper. These checks establish no physical firmware compatibility, hardware readback, browser rendering or Bridge support. Without a transaction ID, a delayed prior same-command notification can remain ambiguous.
 
 Reviewed on 2026-09-07. The official [XPanel application](https://xpanel.finalmouse.com/) and its referenced same-origin JavaScript modules were downloaded as inert files. No downloaded script, installer or firmware was executed. There was no account login or physical mouse attached.
 

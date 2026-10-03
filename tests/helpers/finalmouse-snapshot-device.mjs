@@ -72,6 +72,7 @@ export class FinalmouseSnapshotDevice extends EventTarget {
       else throw Error('Unmodeled fixture SET');
     }
     const values = {
+      38: [255, 0, 0],
       3: u16(this.dpi),
       4: u16(this.rate),
       16: u16(this.dpi),
