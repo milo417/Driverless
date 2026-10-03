@@ -129,6 +129,15 @@ export function SettingGroupControl({
   const selectedPreset =
     presets?.find(preset => group.fields.every(field => preset.values[field.key] === values[field.key]))
       ?.id ?? '';
+  const unavailableDraftFields = draft.retained
+    ? group.fields.filter(
+        field =>
+          field.kind === 'number' &&
+          field.options &&
+          Number.isFinite(values[field.key]) &&
+          !field.options.includes(values[field.key])
+      )
+    : [];
   async function apply() {
     if (!editable || !valid || draft.conflict || !hasHardwareCommandChange(state, command)) return;
     const next = await onApply(command);
@@ -324,6 +333,27 @@ export function SettingGroupControl({
             );
           })}
       </div>
+      {!!unavailableDraftFields.length && (
+        <div className="hc-setting-draft-review">
+          {unavailableDraftFields.map(field => {
+            const label = l(field.label.zh, field.label.en);
+            const value = `${values[field.key]}${field.unit ? ` ${field.unit}` : ''}`;
+            return (
+              <p key={field.key} role="status">
+                {field.options?.length
+                  ? l(
+                      `${label}：草稿值 ${value} 已保留，但不在当前选项中。请选择当前选项或取消修改。`,
+                      `${label}: draft value ${value} is retained but is not among the current options. Choose an available option or discard changes.`
+                    )
+                  : l(
+                      `${label}：草稿值 ${value} 已保留，当前没有可用选项。可取消修改。`,
+                      `${label}: draft value ${value} is retained. No options are currently available. You can discard changes.`
+                    )}
+              </p>
+            );
+          })}
+        </div>
+      )}
       <SettingDraftReview draft={draft} state={state} enabled={editable} />
       <div className="hc-settings-actions">
         <button
