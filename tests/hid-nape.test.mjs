@@ -39,7 +39,7 @@ class Device extends EventTarget {
   usbMask = 0x78;
   rfMask = 0x7f;
   layerCount = 2;
-  layer = 0;
+  layer = 1;
   angle = 0;
   layerAngles = [0, 2];
   firmware = '1.3.0';
@@ -96,12 +96,12 @@ class Device extends EventTarget {
     else if (p[0] === 0xa3) b[1] = this.layer;
     else if (p[0] === 0x12) {
       b.set(p.slice(1, 4), 1);
-      this.keymaps[((p[1] << 8) | p[2]) / 14].forEach((value, index) =>
+      this.keymaps[((p[1] << 8) | p[2]) / 14 - 1].forEach((value, index) =>
         b.set([value >> 8, value & 255], 4 + index * 2)
       );
     } else if (p[0] === 0x14) {
       b.set(p.slice(1, 4), 1);
-      const value = this.encoders[p[1]][p[3]];
+      const value = this.encoders[p[1] - 1][p[3]];
       b[4] = value >> 8;
       b[5] = value & 255;
     } else if (p[0] === 0xb2)
@@ -114,7 +114,7 @@ class Device extends EventTarget {
           b[2] = this.angle;
           break;
         case 0x38:
-          b[2] = this.layerAngles[p[2]];
+          b[2] = this.layerAngles[p[2] - 1];
           break;
         case 0x3c:
           b[2] = this.stages.length;
@@ -135,17 +135,9 @@ class Device extends EventTarget {
         case 0x2a:
           this.gestures.forEach((value, index) => b.set([value & 255, value >> 8], 2 + index * 2));
           break;
-        case 0x34:
-          if (!this.ignoreWrite) {
-            this.angle = p[2];
-            this.layerAngles[0] = p[2];
-          }
-          this.afterWrite?.();
-          if (!this.ack) return;
-          break;
         case 0x39:
           if (!this.ignoreWrite) {
-            this.layerAngles[p[2]] = p[3];
+            this.layerAngles[p[2] - 1] = p[3];
             if (this.layer === p[2]) this.angle = p[3];
           }
           this.afterWrite?.();
@@ -154,7 +146,7 @@ class Device extends EventTarget {
         case 0x2d:
           if (!this.ignoreWrite) {
             this.layer = p[2];
-            this.angle = this.layerAngles[p[2]];
+            this.angle = this.layerAngles[p[2] - 1];
           }
           this.afterWrite?.();
           if (!this.layerAck) return;
@@ -186,7 +178,7 @@ class Device extends EventTarget {
 }
 const session = (device, options = {}) => createNapeSession(device, { timeoutMs: 200, ...options });
 const mutations = device =>
-  device.sent.filter(p => p[0] === 0xa7 && [0x22, 0x23, 0x0e, 0x2d, 0x34, 0x39].includes(p[1]));
+  device.sent.filter(p => p[0] === 0xa7 && [0x22, 0x23, 0x0e, 0x2d, 0x39].includes(p[1]));
 
 test('Nape exact descriptor excludes M6, protected parents and ambiguous report 0 channels', () => {
   for (const receiver of [false, true])
@@ -212,14 +204,14 @@ test('Nape codec validates offset views, ranges, receiver uniqueness and transpo
   assert.deepEqual([...codec.encodeNapeDpiStageValue(2, 1600).slice(0, 5)], [0xa7, 0x23, 2, 0x40, 6]);
   assert.deepEqual([...codec.encodeNapeActiveDpiStage(2).slice(0, 4)], [0xa7, 0x22, 2, 0]);
   assert.deepEqual([...codec.encodeNapeLayer(2).slice(0, 4)], [0xa7, 0x2d, 2, 0]);
-  for (const layer of [-1, 8, 1.5, NaN]) assert.throws(() => codec.encodeNapeLayer(layer));
-  assert.deepEqual([...codec.encodeNapeOrientation(0, 315).slice(0, 4)], [0xa7, 0x34, 7, 0]);
+  for (const layer of [-1, 0, 9, 1.5, NaN]) assert.throws(() => codec.encodeNapeLayer(layer));
+  assert.deepEqual([...codec.encodeNapeOrientation(1, 315).slice(0, 4)], [0xa7, 0x39, 1, 7]);
   assert.deepEqual([...codec.encodeNapeOrientation(2, 135).slice(0, 5)], [0xa7, 0x39, 2, 3, 0]);
   for (const args of [
     [-1, 0],
-    [8, 0],
-    [0, 44],
-    [0, 360],
+    [9, 0],
+    [1, 44],
+    [1, 360],
     [1, NaN]
   ])
     assert.throws(() => codec.encodeNapeOrientation(...args));
@@ -232,6 +224,53 @@ test('Nape codec validates offset views, ranges, receiver uniqueness and transpo
   assert.equal(codec.decodeNapeReceiver(new DataView(bytes.buffer)).productId, 0x0440);
   bytes.set([0x34, 0x34, 0x40, 4, 1], 7);
   assert.throws(() => codec.decodeNapeReceiver(new DataView(bytes.buffer)), /exactly one/);
+});
+
+test('Nape raw layer endpoints remain 1–8 and invalid raw layers/counts are rejected', async () => {
+  const reply = (command, value) => {
+    const data = new Uint8Array(32);
+    data.set([command, value]);
+    return new DataView(data.buffer);
+  };
+  for (const layer of [1, 8]) {
+    assert.equal(codec.decodeNapeCurrentLayer(reply(0xa3, layer)), layer);
+    assert.deepEqual([...codec.encodeNapeLayer(layer).slice(0, 3)], [0xa7, 0x2d, layer]);
+    assert.deepEqual([...codec.encodeNapeOrientation(layer, 315).slice(0, 4)], [0xa7, 0x39, layer, 7]);
+  }
+  for (const layer of [0, 9, 255]) {
+    assert.throws(() => codec.decodeNapeCurrentLayer(reply(0xa3, layer)));
+    assert.throws(() => codec.encodeNapeOrientation(layer, 0));
+    const d = new Device();
+    d.layer = layer;
+    await assert.rejects(session(d).connect(), /Unsupported Nape current layer/);
+    assert.equal(mutations(d).length, 0);
+  }
+  for (const count of [0, 9]) assert.throws(() => codec.decodeNapeLayerCount(reply(0x11, count)));
+});
+
+test('Nape addressed orientation ACK cannot replace independent current and stored GETs', async () => {
+  for (const mode of ['ignored', 'stored-only']) {
+    const d = new Device();
+    d.ack = true;
+    const s = session(d);
+    await s.connect();
+    if (mode === 'ignored') d.ignoreWrite = true;
+    else
+      d.afterWrite = () => {
+        d.angle = 0;
+      };
+    const start = d.sent.length;
+    await assert.rejects(
+      s.setSettingGroup('trackballOrientation', { degrees: 315 }, { confirm: true }),
+      /readback mismatch|post-write snapshot failed/
+    );
+    assert.equal(mutations(d).length, 1);
+    assert.deepEqual([...mutations(d)[0].slice(0, 4)], [0xa7, 0x39, 1, 7]);
+    const reads = d.sent.slice(start + 1);
+    assert.ok(reads.some(p => p[0] === 0xa7 && p[1] === 0x20));
+    assert.ok(reads.some(p => p[0] === 0xa7 && p[1] === 0x38 && p[2] === 1));
+    await s.disconnect();
+  }
 });
 
 test('Nape connect reads actual firmware, orientation, stages and rates without settings writes', async () => {
@@ -269,12 +308,12 @@ test('Nape switches the active layer with A7/2D and preserves every stored layer
     const before = await s.connect();
     const orientations = structuredClone(before.orientation.layers);
     const state = (await s.setSettingGroup('activeLayer', { layer: 2 }, { confirm: true })).state;
-    assert.equal(d.layer, 1);
+    assert.equal(d.layer, 2);
     assert.equal(d.angle, 2);
     assert.equal(state.settingGroups.find(group => group.id === 'activeLayer').fields[0].current, 2);
     assert.equal(state.orientation.current, 90);
     assert.deepEqual(state.orientation.layers, orientations);
-    assert.deepEqual([...mutations(d).at(-1).slice(0, 4)], [0xa7, 0x2d, 1, 0]);
+    assert.deepEqual([...mutations(d).at(-1).slice(0, 4)], [0xa7, 0x2d, 2, 0]);
     assert.deepEqual(d.stages, [400, 800, 1600]);
     assert.equal(d.usb, 3);
     assert.equal(d.rf, 2);
@@ -303,7 +342,7 @@ test('Nape layer switching rejects unknown layers, drift, wrong ACK and failed r
   assert.equal(mutations(invalid).length, 0);
   await s.disconnect();
   const unknown = new Device();
-  unknown.layer = 2;
+  unknown.layer = 3;
   await assert.rejects(session(unknown).connect(), /exceeds/);
   assert.equal(mutations(unknown).length, 0);
   for (const fault of ['wrong-ack', 'ignored', 'other-layer']) {
@@ -328,7 +367,7 @@ test('Nape layer switching rejects unknown layers, drift, wrong ACK and failed r
     await x.disconnect();
   }
 });
-test('Nape orientation uses the official global setter for layer zero and preserves full readback', async () => {
+test('Nape orientation uses the addressed setter for the first layer and preserves full readback', async () => {
   for (const receiver of [false, true]) {
     const d = new Device(receiver),
       s = session(d);
@@ -342,16 +381,16 @@ test('Nape orientation uses the official global setter for layer zero and preser
     assert.equal(state.orientation.current, 315);
     assert.equal(state.orientation.layers[0].degrees, 315);
     assert.equal(state.settingGroups[0].fields[0].current, 315);
-    assert.deepEqual([...mutations(d).at(-1).slice(0, 4)], [0xa7, 0x34, 7, 0]);
+    assert.deepEqual([...mutations(d).at(-1).slice(0, 4)], [0xa7, 0x39, 1, 7]);
     assert.deepEqual(d.stages, [400, 800, 1600]);
     assert.equal(d.usb, 3);
     assert.equal(d.rf, 2);
     await s.disconnect();
   }
 });
-test('Nape orientation uses the official per-layer setter for active layers above zero', async () => {
+test('Nape orientation uses the addressed setter for the second layer', async () => {
   const d = new Device();
-  d.layer = 1;
+  d.layer = 2;
   d.angle = 2;
   const s = session(d);
   const before = await s.connect();
@@ -360,7 +399,7 @@ test('Nape orientation uses the official per-layer setter for active layers abov
   assert.equal(d.angle, 5);
   assert.deepEqual(d.layerAngles, [0, 5]);
   assert.equal(state.orientation.current, 225);
-  assert.deepEqual([...mutations(d).at(-1).slice(0, 5)], [0xa7, 0x39, 1, 5, 0]);
+  assert.deepEqual([...mutations(d).at(-1).slice(0, 5)], [0xa7, 0x39, 2, 5, 0]);
   await s.disconnect();
 });
 test('Nape orientation rejects invalid groups and inconsistent current-layer orientation without SET', async () => {

@@ -17,7 +17,7 @@ function code(value: number): void {
   index(value, 0xffff, 'keycode');
 }
 function layer(value: number): void {
-  index(value, 7, 'layer');
+  if (!Number.isInteger(value) || value < 1 || value > 8) throw new Error('Invalid Nape layer.');
 }
 
 export function encodeNapeKeysRead(targetLayer: number): Uint8Array<ArrayBuffer> {
