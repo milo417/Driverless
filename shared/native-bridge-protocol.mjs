@@ -238,24 +238,37 @@ function isTelemetry(value) {
       ))
   );
 }
-function isBrightnessGroup(value) {
+function isRazerGroup(value) {
+  if (
+    !exactKeys(value, ['id', 'label', 'section', 'fields'], ['description']) ||
+    !label(value.label) ||
+    (value.description !== undefined && !label(value.description)) ||
+    !Array.isArray(value.fields) ||
+    value.fields.length !== 1
+  )
+    return false;
+  const field = value.fields[0];
+  if (value.id === 'overallBrightness')
+    return (
+      value.section === 'lighting' &&
+      exactKeys(field, ['key', 'label', 'kind', 'current', 'min', 'max', 'step']) &&
+      field.key === 'level' &&
+      label(field.label) &&
+      field.kind === 'number' &&
+      ['current', 'min', 'max', 'step'].every(key => integer(field[key]))
+    );
   return (
-    exactKeys(value, ['id', 'label', 'section', 'fields'], ['description']) &&
-    value.id === 'overallBrightness' &&
-    label(value.label) &&
-    value.section === 'lighting' &&
-    (value.description === undefined || label(value.description)) &&
-    list(
-      value.fields,
-      field =>
-        exactKeys(field, ['key', 'label', 'kind', 'current', 'min', 'max', 'step']) &&
-        field.key === 'level' &&
-        label(field.label) &&
-        field.kind === 'number' &&
-        ['current', 'min', 'max', 'step'].every(key => integer(field[key])),
-      1
-    ) &&
-    value.fields.length === 1
+    value.id === 'scrollSmartReel' &&
+    value.section === 'performance' &&
+    exactKeys(field, ['key', 'label', 'kind', 'current', 'options']) &&
+    field.key === 'enabled' &&
+    label(field.label) &&
+    field.kind === 'boolean' &&
+    [0, 1].includes(field.current) &&
+    Array.isArray(field.options) &&
+    field.options.length === 2 &&
+    field.options[0] === 0 &&
+    field.options[1] === 1
   );
 }
 function isFeatureIssue(value) {
@@ -330,7 +343,12 @@ function isRazerState(value) {
       !['independent', 'linked'].includes(value.dpiTable.axes))
   )
     return false;
-  if (value.settingGroups !== undefined && !list(value.settingGroups, isBrightnessGroup, 1)) return false;
+  if (
+    value.settingGroups !== undefined &&
+    (!list(value.settingGroups, isRazerGroup, 2) ||
+      new Set(value.settingGroups.map(group => group.id)).size !== value.settingGroups.length)
+  )
+    return false;
   if (value.featureIssues !== undefined && !list(value.featureIssues, isFeatureIssue)) return false;
   return true;
 }
@@ -489,6 +507,9 @@ function isIntent(value) {
       ((value.groupId === 'overallBrightness' &&
         exactKeys(value.values, ['level']) &&
         integer(value.values.level)) ||
+        (value.groupId === 'scrollSmartReel' &&
+          exactKeys(value.values, ['enabled']) &&
+          [0, 1].includes(value.values.enabled)) ||
         (value.groupId === 'hidpp-2202-dpi' &&
           exactKeys(value.values, ['x', 'y']) &&
           integer(value.values.x) &&

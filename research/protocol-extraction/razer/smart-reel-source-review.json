@@ -1,0 +1,173 @@
+{
+  "feature": "Smart Reel preference",
+  "scope": {
+    "vendorId": "1532",
+    "productIds": [
+      "0099",
+      "00cb"
+    ],
+    "transport": "existing admitted wired family path"
+  },
+  "upstreamSources": [
+    {
+      "repository": "openrazer/openrazer",
+      "commit": "a84cd0aefe37079a92637dc8469b5fd5bcb56d5f",
+      "path": "driver/razerchromacommon.c",
+      "url": "https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razerchromacommon.c",
+      "rawUrl": "https://raw.githubusercontent.com/openrazer/openrazer/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razerchromacommon.c",
+      "downloadedSourceSha256": "23bc58cf7a1d8c91a6f397087b55ff897340c68d76be48e01f2e2b9274d8c9bf",
+      "byteLength": 54401,
+      "spans": [
+        {
+          "start": 1609,
+          "end": 1637,
+          "text": "/**\n * Set scroll wheel \"smart reel\" on/off on the device.\n * Smart reel automatically changes scroll wheel mode from tactile to free spin and back depending on scroll speed.\n *\n * Status Trans Packet Proto DataSize Class CMD Args\n * 00     1f    0000   00    02       02    17  0101    | SET SCROLL WHEEL SMART REEL (VARSTR, ON)\n * 00     1f    0000   00    02       02    17  0100    | SET SCROLL WHEEL SMART REEL (VARSTR, OFF)\n */\nstruct razer_report razer_chroma_misc_set_scroll_smart_reel(bool smart_reel)\n{\n    struct razer_report report = get_razer_report(0x02, 0x17, 0x02);\n\n    report.arguments[0] = VARSTORE;\n    report.arguments[1] = smart_reel;\n\n    return report;\n}\n\n/**\n * Get scroll wheel \"smart reel\" state from the device\n */\nstruct razer_report razer_chroma_misc_get_scroll_smart_reel(void)\n{\n    struct razer_report report = get_razer_report(0x02, 0x97, 0x02);\n\n    report.arguments[0] = VARSTORE;\n\n    return report;\n}"
+        }
+      ],
+      "note": "Downloaded in memory; exact relevant source spans retained here. Not executed."
+    },
+    {
+      "repository": "openrazer/openrazer",
+      "commit": "a84cd0aefe37079a92637dc8469b5fd5bcb56d5f",
+      "path": "driver/razermouse_driver.c",
+      "url": "https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razermouse_driver.c",
+      "rawUrl": "https://raw.githubusercontent.com/openrazer/openrazer/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razermouse_driver.c",
+      "downloadedSourceSha256": "afa11d357f0e6b466e7827d26ba63def2c6f2634c5c92194faa5f7601e3b32ea",
+      "byteLength": 406458,
+      "spans": [
+        {
+          "start": 2971,
+          "end": 3017,
+          "text": "/**\n * Write device file \"scroll_smart_reel\"\n *\n * Sets the scroll wheel \"smart reel\" mode of the mouse.\n */\nstatic ssize_t razer_attr_write_scroll_smart_reel(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)\n{\n    struct razer_mouse_device *device = dev_get_drvdata(dev);\n    struct razer_report request = {0};\n    struct razer_report response = {0};\n    bool smart_reel;\n    int err;\n\n    if (kstrtobool(buf, &smart_reel) < 0)\n        return -EINVAL;\n\n    request = razer_chroma_misc_set_scroll_smart_reel(smart_reel);\n    request.transaction_id.id = 0x1f;\n\n    err = razer_send_payload(device, &request, &response);\n    if (err)\n        return err;\n\n    return count;\n}\n\n/**\n * Read device file \"scroll_smart_reel\"\n *\n * Gets the scroll wheel \"smart reel\" state from the mouse.\n */\nstatic ssize_t razer_attr_read_scroll_smart_reel(struct device *dev, struct device_attribute *attr, char *buf)\n{\n    struct razer_mouse_device *device = dev_get_drvdata(dev);\n    struct razer_report request = {0};\n    struct razer_report response = {0};\n    int err;\n\n    request = razer_chroma_misc_get_scroll_smart_reel();\n    request.transaction_id.id = 0x1f;\n\n    err = razer_send_payload(device, &request, &response);\n    if (err)\n        return err;\n\n    return sysfs_emit(buf, \"%d\\n\", response.arguments[1]);\n}"
+        },
+        {
+          "start": 6670,
+          "end": 6684,
+          "text": "        case USB_DEVICE_ID_RAZER_BASILISK_V3_35K:\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_logo_matrix_effect_none);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_scroll_matrix_effect_none);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_matrix_effect_none);\n            fallthrough;\n        case USB_DEVICE_ID_RAZER_BASILISK_V3:\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_poll_rate);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_dpi);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_dpi_stages);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_scroll_mode);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_scroll_acceleration);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_scroll_smart_reel);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_tilt_hwheel);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_tilt_repeat_delay);\n            CREATE_DEVICE_FILE(&hdev->dev, &dev_attr_tilt_repeat);"
+        }
+      ],
+      "note": "Downloaded in memory; exact relevant source spans retained here. Not executed."
+    },
+    {
+      "repository": "openrazer/openrazer",
+      "commit": "a84cd0aefe37079a92637dc8469b5fd5bcb56d5f",
+      "path": "driver/razermouse_driver.h",
+      "url": "https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razermouse_driver.h",
+      "rawUrl": "https://raw.githubusercontent.com/openrazer/openrazer/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razermouse_driver.h",
+      "downloadedSourceSha256": "5f4bf4cccea0a5955133aa67d7a2e157a585f79dd1aeb3ccba759da794419b3a",
+      "byteLength": 8199,
+      "spans": [
+        {
+          "start": 81,
+          "end": 81,
+          "text": "#define USB_DEVICE_ID_RAZER_BASILISK_V3 0x0099"
+        },
+        {
+          "start": 113,
+          "end": 113,
+          "text": "#define USB_DEVICE_ID_RAZER_BASILISK_V3_35K 0x00CB"
+        },
+        {
+          "start": 125,
+          "end": 126,
+          "text": "/* Each keyboard report has 90 bytes*/\n#define RAZER_REPORT_LEN 0x5A"
+        }
+      ],
+      "note": "Downloaded in memory; exact relevant source spans retained here. Not executed."
+    },
+    {
+      "repository": "openrazer/openrazer",
+      "commit": "a84cd0aefe37079a92637dc8469b5fd5bcb56d5f",
+      "path": "driver/razercommon.h",
+      "url": "https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razercommon.h",
+      "rawUrl": "https://raw.githubusercontent.com/openrazer/openrazer/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/driver/razercommon.h",
+      "downloadedSourceSha256": "8145e8670a5230fac3a54392b63b901b2ea4c38cf8b82ee016e415d9e3d6de65",
+      "byteLength": 4779,
+      "spans": [
+        {
+          "start": 26,
+          "end": 34,
+          "text": "#define USB_VENDOR_ID_RAZER 0x1532\n\n// LED STATE\n#define OFF 0x00\n#define ON  0x01\n\n// LED STORAGE Options\n#define NOSTORE          0x00\n#define VARSTORE         0x01"
+        }
+      ],
+      "note": "Downloaded in memory; exact relevant source spans retained here. Not executed."
+    },
+    {
+      "repository": "openrazer/openrazer",
+      "commit": "a84cd0aefe37079a92637dc8469b5fd5bcb56d5f",
+      "path": "daemon/openrazer_daemon/hardware/mouse.py",
+      "url": "https://github.com/openrazer/openrazer/blob/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/daemon/openrazer_daemon/hardware/mouse.py",
+      "rawUrl": "https://raw.githubusercontent.com/openrazer/openrazer/a84cd0aefe37079a92637dc8469b5fd5bcb56d5f/daemon/openrazer_daemon/hardware/mouse.py",
+      "downloadedSourceSha256": "59bd142971c11d0b2535fbc195ed31c86751eee55803cc9f93523f6d567914b1",
+      "byteLength": 89449,
+      "spans": [
+        {
+          "start": 1192,
+          "end": 1211,
+          "text": "class RazerBasiliskV3(__RazerDevice):\n    \"\"\"\n    Class for the Razer Basilisk V3\n    \"\"\"\n    EVENT_FILE_REGEX = re.compile(r'.*Razer_Basilisk_V3-if0(1|2)-event-kbd')\n\n    USB_VID = 0x1532\n    USB_PID = 0x0099\n    HAS_MATRIX = True\n    MATRIX_DIMS = [1, 11]\n    METHODS = ['get_device_type_mouse',\n               'max_dpi', 'get_dpi_xy', 'set_dpi_xy', 'get_dpi_stages', 'set_dpi_stages',\n               'get_poll_rate', 'set_poll_rate',\n               'get_brightness', 'set_brightness',\n               'get_logo_brightness', 'set_logo_brightness',\n               'get_scroll_brightness', 'set_scroll_brightness',\n               # Scroll wheel controls\n               'get_scroll_mode', 'set_scroll_mode',\n               'get_scroll_acceleration', 'set_scroll_acceleration',\n               'get_scroll_smart_reel', 'set_scroll_smart_reel',"
+        },
+        {
+          "start": 1821,
+          "end": 1841,
+          "text": "class RazerBasiliskV3_35K(__RazerDevice):\n    \"\"\"\n    Class for the Razer Basilisk V3 35K\n    \"\"\"\n\n    EVENT_FILE_REGEX = re.compile(r'.*Razer_Basilisk_V3_35K-if0(1|2)-event-kbd')\n\n    USB_VID = 0x1532\n    USB_PID = 0x00CB\n    HAS_MATRIX = True\n    MATRIX_DIMS = [1, 13]\n    METHODS = ['get_device_type_mouse',\n               'max_dpi', 'get_dpi_xy', 'set_dpi_xy', 'get_dpi_stages', 'set_dpi_stages',\n               'get_poll_rate', 'set_poll_rate',\n               'get_brightness', 'set_brightness',\n               'get_logo_brightness', 'set_logo_brightness',\n               'get_scroll_brightness', 'set_scroll_brightness',\n               # Scroll wheel controls\n               'get_scroll_mode', 'set_scroll_mode',\n               'get_scroll_acceleration', 'set_scroll_acceleration',\n               'get_scroll_smart_reel', 'set_scroll_smart_reel',"
+        }
+      ],
+      "note": "Downloaded in memory; exact relevant source spans retained here. Not executed."
+    }
+  ],
+  "verification": {
+    "method": "SHA-256 and exact line-span comparison against independently refetched immutable source files recorded by root",
+    "sourcesVerified": 6,
+    "spansVerified": 11,
+    "upstreamCodeExecuted": false
+  },
+  "fieldFacts": {
+    "get": {
+      "class": "02",
+      "command": "97",
+      "dataSize": 2,
+      "transaction": "1f",
+      "requestArguments": [
+        1,
+        0
+      ]
+    },
+    "set": {
+      "class": "02",
+      "command": "17",
+      "dataSize": 2,
+      "transaction": "1f",
+      "requestArguments": [
+        "VARSTORE=1",
+        "enabled=0|1"
+      ]
+    },
+    "replyValue": "arguments[1]",
+    "replyArgument0EchoRequired": false,
+    "reportBodyBytes": 90,
+    "publishedValues": [
+      0,
+      1
+    ],
+    "unknownValues": "Retain raw byte 2..255; omit group and publish buttons limitation. Existing global read-only gate applies.",
+    "optionalUnsupported": "Only correlated GET status 5; independent of optional brightness."
+  },
+  "implementationPolicy": {
+    "groupId": "scrollSmartReel",
+    "values": {
+      "enabled": "integer 0 or 1"
+    },
+    "snapshot": "Read after brightness in both passes and include raw byte in freshness/full readback key.",
+    "write": "Existing synchronous consent/shape/availability validation, fresh preflight, no-op suppression, one SET and independent GET; all other snapshot fields preserved."
+  },
+  "limits": [
+    "Source review and synthetic regression coverage do not qualify physical macOS operation, visible wheel behavior or persistence.",
+    "No new PID, receiver/Pro variant, native descriptor exception, transport, raw HTTP command, manual wheel mode, acceleration or lighting effects.",
+    "Historical descriptor/capture evidence retains its original scope; no Smart Reel wire claim is inferred from it."
+  ],
+  "supportingContext": {
+    "url": "https://github.com/OpenMouse-Project/mouse-protocol/blob/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/src/drivers/razer/hid.ts",
+    "sha256": "22fdf5d087ca62f53822785191a9fe63f339a74fc8ca4ce72b29af93ddd3f047",
+    "role": "Existing extended brightness context only; no Smart Reel authority."
+  }
+}

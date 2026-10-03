@@ -73,6 +73,7 @@ interface RazerConfiguration {
 /** dpi and the stage entries are absent when a field was read but not decoded. */
 interface FamilyConfiguration {
   overallBrightness?: number;
+  rawSmartReel?: number;
   dpi?: { x: number; y: number; payload: number[] };
   rate?: number;
   table?: { stages: (RazerDpiStage | null)[]; activeStage: number };
@@ -95,7 +96,8 @@ const familyKey = (state: FamilyConfiguration): string =>
     y: state.dpi?.y,
     rate: state.rate,
     table: state.table,
-    overallBrightness: state.overallBrightness
+    overallBrightness: state.overallBrightness,
+    rawSmartReel: state.rawSmartReel
   });
 const smartHeightEditable = (
   state: SmartTrackingState | undefined
@@ -248,7 +250,12 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
 
   private transactionFor(operation: RazerQuery['operation']): number {
     const candidate = this.match.candidate;
-    if (operation === 'overall-brightness' || operation === 'set-overall-brightness') return 0x1f;
+    if (
+      ['overall-brightness', 'set-overall-brightness', 'scroll-smart-reel', 'set-scroll-smart-reel'].includes(
+        operation
+      )
+    )
+      return 0x1f;
     const transaction =
       operation === 'dpi-stages' || operation === 'set-dpi-stages'
         ? candidate.dpiTransaction
@@ -267,7 +274,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
   private async optionalRead<T>(
     operation: RazerRead,
     decode: (payload: Uint8Array) => T,
-    feature: 'sensor' | 'power' | 'polling-rate' | 'lighting' = 'power'
+    feature: 'sensor' | 'power' | 'polling-rate' | 'lighting' | 'buttons' = 'power'
   ): Promise<T | undefined> {
     try {
       const value = decode(await this.query(operation));
@@ -375,6 +382,17 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     }
   }
 
+  private async readSmartReel(): Promise<number | undefined> {
+    const raw = await this.optionalRead('scroll-smart-reel', payload => payload[1], 'buttons');
+    if (raw !== undefined && raw > 1)
+      this.optionalIssues.set('scroll-smart-reel', {
+        feature: 'buttons',
+        kind: 'limitation',
+        label: { zh: '智能滚轮状态暂不可读', en: 'Smart Reel preference unreadable' },
+        message: `Razer Smart Reel: unsupported raw preference ${raw}.`
+      });
+    return raw;
+  }
   private async readFamilyConfiguration(): Promise<FamilyConfiguration> {
     this.requireOpen();
     const dpi = await this.readCurrentDpi();
@@ -383,12 +401,14 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     const overallBrightness = this.match.candidate.overallBrightness
       ? await this.optionalRead('overall-brightness', decodeRazerOverallBrightness, 'lighting')
       : undefined;
+    const rawSmartReel = this.match.candidate.scrollSmartReel ? await this.readSmartReel() : undefined;
     const after = await this.readCurrentDpi();
     const rateAfter = await this.readPolling();
     const tableAfter = table ? await this.readFamilyTable() : undefined;
     const brightnessAfter = this.match.candidate.overallBrightness
       ? await this.optionalRead('overall-brightness', decodeRazerOverallBrightness, 'lighting')
       : undefined;
+    const smartReelAfter = this.match.candidate.scrollSmartReel ? await this.readSmartReel() : undefined;
     // Compared through the key so an unread DPI on both passes is stable rather than
     // an error, while a value that actually moved is still caught.
     if (
@@ -396,6 +416,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       dpi?.y !== after?.y ||
       rate !== rateAfter ||
       overallBrightness !== brightnessAfter ||
+      rawSmartReel !== smartReelAfter ||
       JSON.stringify(table) !== JSON.stringify(tableAfter)
     )
       throw this.fail('changed-during-read', 'Razer settings changed during the read. Read settings again.');
@@ -403,7 +424,8 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       ...(after ? { dpi: after } : {}),
       rate,
       ...(tableAfter ? { table: tableAfter } : {}),
-      overallBrightness: brightnessAfter
+      overallBrightness: brightnessAfter,
+      rawSmartReel: smartReelAfter
     };
   }
 
@@ -436,6 +458,44 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
     )
       throw this.fail('readback-mismatch', 'Razer setting readback mismatch.');
     const table = current.table;
+    const settingGroups: NonNullable<RazerDeviceState['settingGroups']> = [];
+    if (current.overallBrightness !== undefined)
+      settingGroups.push({
+        id: 'overallBrightness',
+        label: { zh: '整体亮度', en: 'Overall brightness' },
+        section: 'lighting',
+        description: { zh: '0 为最低，255 为最高。', en: '0 is the minimum; 255 is the maximum.' },
+        fields: [
+          {
+            key: 'level',
+            label: { zh: '亮度（0–255）', en: 'Brightness (0–255)' },
+            kind: 'number',
+            current: current.overallBrightness,
+            min: 0,
+            max: 255,
+            step: 1
+          }
+        ]
+      });
+    if (current.rawSmartReel === 0 || current.rawSmartReel === 1)
+      settingGroups.push({
+        id: 'scrollSmartReel',
+        label: { zh: '智能滚轮', en: 'Smart Reel' },
+        section: 'performance',
+        description: {
+          zh: '自动切换有段落感和自由滚动模式。',
+          en: 'Automatically switch between tactile and free-spin scrolling.'
+        },
+        fields: [
+          {
+            key: 'enabled',
+            label: { zh: '启用', en: 'Enabled' },
+            kind: 'boolean',
+            current: current.rawSmartReel,
+            options: [0, 1]
+          }
+        ]
+      });
     const state: RazerDeviceState = {
       adapterId: this.match.adapterId,
       model: this.match.model,
@@ -470,29 +530,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       ...(current.rate === undefined
         ? {}
         : { pollingRate: { current: current.rate, options: [...candidate.profile.pollingRates] } }),
-      ...(current.overallBrightness === undefined
-        ? {}
-        : {
-            settingGroups: [
-              {
-                id: 'overallBrightness',
-                label: { zh: '整体亮度', en: 'Overall brightness' },
-                section: 'lighting',
-                description: { zh: '0 为最低，255 为最高。', en: '0 is the minimum; 255 is the maximum.' },
-                fields: [
-                  {
-                    key: 'level',
-                    label: { zh: '亮度（0–255）', en: 'Brightness (0–255)' },
-                    kind: 'number',
-                    current: current.overallBrightness,
-                    min: 0,
-                    max: 255,
-                    step: 1
-                  }
-                ]
-              }
-            ]
-          }),
+      ...(settingGroups.length ? { settingGroups } : {}),
       ...(this.optionalIssues.size ? { featureIssues: [...this.optionalIssues.values()] } : {}),
       telemetry: {
         ...(current.dpi ? { dpiX: current.dpi.x, dpiY: current.dpi.y } : {}),
@@ -1209,8 +1247,10 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
   ): Promise<WriteResult<RazerDeviceState>> {
     return this.writeSetting({ setting: 'settingGroup', item: id }, consent, () => {
       const group = this.state?.settingGroups?.find(group => group.id === id);
-      const brightness = id === 'overallBrightness' && this.match.candidate.overallBrightness;
-      if (!group || (!brightness && !this.smartTrackingEndpoint()))
+      const familyGroup =
+        (id === 'overallBrightness' && this.match.candidate.overallBrightness) ||
+        (id === 'scrollSmartReel' && this.match.candidate.scrollSmartReel);
+      if (!group || (!familyGroup && !this.smartTrackingEndpoint()))
         throw this.fail(
           'unavailable',
           'Razer setting group or smart height is unavailable for the current device state.',
@@ -1225,6 +1265,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
           field =>
             !Object.hasOwn(values, field.key) ||
             !Number.isInteger(values[field.key]) ||
+            (field.kind === 'boolean' && ![0, 1].includes(values[field.key])) ||
             (field.options
               ? !field.options.includes(values[field.key])
               : values[field.key] < field.min! ||
@@ -1236,23 +1277,38 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
           setting: 'settingGroup'
         });
       const draft = Object.fromEntries(group.fields.map(field => [field.key, values[field.key]]));
-      if (brightness) {
-        const level = draft.level;
+      if (familyGroup) {
+        const desired = id === 'overallBrightness' ? draft.level : draft.enabled;
         const displayed = this.shown ? familyKey(this.shown) : undefined;
         return async () => {
           const current = await this.familyPreflight(displayed);
-          if (current.overallBrightness === undefined)
-            throw this.fail('stale', 'Razer overall brightness is unavailable. Read settings again.', {
+          const observed = id === 'overallBrightness' ? current.overallBrightness : current.rawSmartReel;
+          if (observed === undefined)
+            throw this.fail('stale', 'Razer setting group is unavailable. Read settings again.', {
               keepSession: true,
               refresh: true
             });
-          if (current.overallBrightness === level) return this.readFamilyState(current);
-          await this.write({
-            operation: 'set-overall-brightness',
-            transaction: this.transactionFor('set-overall-brightness'),
-            level
-          });
-          return this.verifying(() => this.readFamilyState({ ...current, overallBrightness: level }));
+          if (observed === desired) return this.readFamilyState(current);
+          await this.write(
+            id === 'overallBrightness'
+              ? {
+                  operation: 'set-overall-brightness',
+                  transaction: this.transactionFor('set-overall-brightness'),
+                  level: desired
+                }
+              : {
+                  operation: 'set-scroll-smart-reel',
+                  transaction: this.transactionFor('set-scroll-smart-reel'),
+                  enabled: desired
+                }
+          );
+          return this.verifying(() =>
+            this.readFamilyState(
+              id === 'overallBrightness'
+                ? { ...current, overallBrightness: desired }
+                : { ...current, rawSmartReel: desired }
+            )
+          );
         };
       }
       const displayed = this.state ? configurationKey(this.state) : undefined;
