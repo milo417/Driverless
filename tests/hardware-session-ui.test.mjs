@@ -1034,7 +1034,7 @@ test('a current-DPI-only capability shows all stored slots and one editable curr
   const html = renderControls(fixture);
   const dpiFields = inputs(html).filter(input => input.includes('type="number"') && input.includes('DPI'));
   assert.equal(dpiFields.length, 1);
-  assert.match(dpiFields[0], /aria-label="档位 3 DPI"/);
+  assert.match(dpiFields[0], /aria-label="当前 DPI"/);
   assert.match(dpiFields[0], /value="1600"/);
   assert.doesNotMatch(dpiFields[0], /disabled=""/);
   const stages = stageButtons(html);
@@ -1106,8 +1106,9 @@ test('linked-axis DPI actions disclose both axes while independent-Y Pulsar keep
       dpi: { ...fixture.dpi, axes: 'xy' },
       telemetry: { ...fixture.telemetry, dpiY: 850, dpiStages: [{ x: 1600, y: 850 }], activeStage: 1 }
     });
-    assert.match(dpiSection(html), />X \/ Y 轴<\/label>/);
-    assert.match(dpiSection(html), />Y 850<\/span>/);
+    assert.match(dpiSection(html), />当前 DPI · 双轴<\/label>/);
+    assert.match(dpiSection(html), /读取值: X 1,600 · Y 850<\/span>/);
+    assert.match(dpiSection(html), /保存将 X、Y 轴同时设为输入值/);
   }
   for (const state of [
     { ...fixture, adapterId: 'pulsar-vmouse-config' },
@@ -1115,6 +1116,101 @@ test('linked-axis DPI actions disclose both axes while independent-Y Pulsar keep
   ]) {
     assert.doesNotMatch(renderControls(state), /X、Y 灵敏度同时设为输入值/);
   }
+});
+
+test('scalar DPI observations follow the current source even when a stored row is selected', () => {
+  const scalar = {
+    ...fixture,
+    dpi: { ...fixture.dpi, current: 800, axes: 'xy' },
+    telemetry: { dpiX: 800, dpiY: 1600 }
+  };
+  for (const telemetry of [
+    scalar.telemetry,
+    { ...scalar.telemetry, activeStage: 1, dpiStages: [{ x: 400, y: 500 }] }
+  ]) {
+    const html = dpiSection(renderControls({ ...scalar, telemetry }));
+    assert.match(html, /aria-label="当前 DPI"[^>]*value="800"/);
+    assert.match(html, /读取值: X 800 · Y 1,600<\/span>/);
+    assert.doesNotMatch(html, /读取值: X 400|Y 500/);
+    assert.doesNotMatch(dpiSave(html), /disabled=""/);
+    assert.equal(inputs(html).length, 1);
+  }
+  const xOnly = dpiSection(renderControls({ ...scalar, dpi: { ...scalar.dpi, axes: 'x' } }));
+  assert.match(xOnly, />当前 DPI · X 轴<\/label>/);
+  assert.match(xOnly, /读取值: X 800 · Y 1,600<\/span>/);
+  assert.doesNotMatch(xOnly, /保存将 X、Y/);
+  assert.match(dpiSave(xOnly), /disabled=""/);
+  const xOnlyEqual = dpiSection(
+    renderControls({ ...scalar, dpi: { ...scalar.dpi, axes: 'x' }, telemetry: { dpiX: 800, dpiY: 800 } })
+  );
+  assert.match(xOnlyEqual, /读取值: X 800 · Y 800<\/span>/);
+  for (const telemetry of [{ dpiX: 800, dpiY: 800 }, { dpiX: 800 }]) {
+    const html = dpiSection(renderControls({ ...scalar, telemetry }));
+    assert.doesNotMatch(html, /读取值:|undefined|NaN/);
+    assert.match(dpiSave(html), /disabled=""/);
+  }
+});
+
+test('stored-stage editing keeps independent current DPI visible without borrowing its Y', () => {
+  const staged = {
+    ...fixture,
+    dpi: { ...fixture.dpi, current: 1800, axes: 'xy', editableStages: [1, 2] },
+    activeDpiStage: { current: 2, options: [1, 2] },
+    telemetry: {
+      dpiX: 1800,
+      dpiY: 2400,
+      activeStage: 2,
+      dpiStages: [
+        { x: 400, y: 400 },
+        { x: 800, y: 900 }
+      ]
+    }
+  };
+  const html = dpiSection(renderControls(staged));
+  assert.match(html, />档位 2 DPI · 双轴<\/label>/);
+  assert.match(html, /aria-label="档位 2 DPI"[^>]*value="800"/);
+  assert.match(html, /读取值: X 800 · Y 900<\/span>/);
+  assert.match(html, /当前 DPI: X 1,800 · Y 2,400/);
+  assert.equal(inputs(html).length, 1);
+  assert.doesNotMatch(dpiSave(html), /disabled=""/);
+  const sameX = dpiSection(
+    renderControls({
+      ...staged,
+      dpi: { ...staged.dpi, current: 800 },
+      telemetry: { ...staged.telemetry, dpiX: 800 }
+    })
+  );
+  assert.match(sameX, /当前 DPI: X 800 · Y 2,400/);
+  const equal = dpiSection(renderControls(atStage(staged, 2)));
+  assert.doesNotMatch(equal, /当前 DPI:/);
+  const noStageY = dpiSection(
+    renderControls({ ...staged, telemetry: { ...staged.telemetry, dpiStages: [{ x: 400 }, { x: 800 }] } })
+  );
+  assert.doesNotMatch(noStageY, /读取值:|Y 900/);
+  assert.match(noStageY, /当前 DPI: X 1,800 · Y 2,400/);
+  const sameXNoStageY = dpiSection(
+    renderControls({
+      ...staged,
+      dpi: { ...staged.dpi, current: 800 },
+      telemetry: { ...staged.telemetry, dpiX: 800, dpiStages: [{ x: 400 }, { x: 800 }] }
+    })
+  );
+  assert.doesNotMatch(sameXNoStageY, /读取值:/);
+  assert.match(sameXNoStageY, /当前 DPI: X 800 · Y 2,400/);
+  const explicitStageValue = dpiSection(
+    renderControls({
+      ...staged,
+      dpiStageControls: {
+        min: 100,
+        max: 26000,
+        step: 100,
+        axes: 'xy',
+        stages: [{ stage: 2, value: 1000 }]
+      }
+    })
+  );
+  assert.match(explicitStageValue, /aria-label="档位 2 DPI"[^>]*value="1000"/);
+  assert.match(explicitStageValue, /读取值: X 1,000 · Y 900/);
 });
 
 test('read-only sessions show only reported values while retaining unavailable editable controls', () => {
@@ -1535,8 +1631,9 @@ test('native DPI UI uses registered offers even when legacy write capabilities c
   assert.equal(stageButtons(html).length, 2);
   assert.match(stageButtons(html)[1], /档位 2，653 DPI/);
   assert.doesNotMatch(html, /type="radio"|>当前<\/span>/);
-  assert.match(dpiSection(html), />X 轴<\/label>/);
-  assert.match(dpiSection(html), />Y 850<\/span>/);
+  assert.match(dpiSection(html), />档位 1 DPI · X 轴<\/label>/);
+  assert.match(dpiSection(html), /读取值: X 800 · Y 850<\/span>/);
+  assert.doesNotMatch(dpiSection(html), /当前 DPI:/);
   assert.match(html, /档位切换暂不可用/);
   assert.equal(canApplyHardwareValue(native, 'activeDpiStage', 2), false);
   assert.equal(canApplyHardwareValue(native, 'dpiStage', 800, 2), false);
@@ -1647,12 +1744,12 @@ test('mixed stage axis bindings show the target behavior and do not offer an unb
     }
   };
   const linked = renderControls(atStage(state, 3));
-  assert.match(dpiSection(linked), />X \/ Y 轴<\/label>/);
-  assert.match(dpiSection(linked), />Y 1,500<\/span>/);
+  assert.match(dpiSection(linked), />档位 3 DPI · 双轴<\/label>/);
+  assert.match(dpiSection(linked), /读取值: X 1,600 · Y 1,500<\/span>/);
   assert.doesNotMatch(dpiSave(linked), /disabled=""/);
   const xOnly = renderControls(atStage(state, 2));
-  assert.match(dpiSection(xOnly), />X 轴<\/label>/);
-  assert.match(dpiSection(xOnly), />Y 850<\/span>/);
+  assert.match(dpiSection(xOnly), />档位 2 DPI · X 轴<\/label>/);
+  assert.match(dpiSection(xOnly), /读取值: X 800 · Y 850<\/span>/);
   assert.equal(inputs(dpiSection(xOnly)).length, 1, 'An X-only operation must not invent a Y editor');
   assert.match(dpiSave(xOnly), /disabled=""/);
 });
@@ -1845,7 +1942,7 @@ const storedStageFixture = {
 test('stored DPI stages remain editable without inventing a current stage or scalar DPI', () => {
   const html = renderControls(storedStageFixture);
   assert.match(html, /档位切换暂不可用/);
-  assert.match(dpiSection(html), />X \/ Y 轴<\/label>/);
+  assert.match(dpiSection(html), />档位 1 DPI · 双轴<\/label>/);
   assert.doesNotMatch(html, /type="radio"|>当前<\/span>/);
   const stages = stageButtons(html);
   assert.equal(stages.length, 4);
@@ -1921,7 +2018,7 @@ test('stored editable stages retain explicitly reported stage switching when the
   assert.doesNotMatch(html, /档位切换暂不可用/);
   assert.ok(stages.every(button => !button.includes('disabled=""')));
   assert.match(
-    inputs(html).find(input => input.includes('aria-label="档位 2 DPI"')),
+    inputs(html).find(input => input.includes('aria-label="当前 DPI"')),
     /disabled=""[^>]*value="653"/
   );
   for (const stage of [1, 3]) assert.equal(canApplyHardwareValue(state, 'dpiStage', 850, stage), true);

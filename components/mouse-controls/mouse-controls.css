@@ -888,6 +888,10 @@
   flex-basis: 100%;
   order: 3;
 }
+.mc-dpi-editor > .mc-control-note {
+  flex-basis: 100%;
+  margin: 0;
+}
 .mc-dpi-editor-actions {
   display: flex;
   justify-content: flex-end;

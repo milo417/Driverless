@@ -104,7 +104,19 @@ export function DpiControls({
   const changed = native
     ? !!offer && dpiSlotHasChange(native, offer, value)
     : hasHardwareValueChange(state, kind, value, stage);
-  const label = axes === 'xy' ? l('X / Y 轴', 'X / Y axes') : l('X 轴', 'X axis');
+  const editingCurrent = source === scalar;
+  const observedX = source?.value;
+  const observedY = editingCurrent ? state.telemetry?.dpiY : row?.y;
+  const currentX = scalar?.value;
+  const currentY = state.telemetry?.dpiY;
+  const showCurrent =
+    !editingCurrent &&
+    currentX !== undefined &&
+    (currentX !== observedX || (currentY !== undefined && currentY !== observedY));
+  const targetLabel = editingCurrent
+    ? l('当前 DPI', 'Current DPI')
+    : l(`档位 ${selected} DPI`, `Stage ${selected} DPI`);
+  const label = `${targetLabel} · ${axes === 'xy' ? l('双轴', 'Both axes') : l('X 轴', 'X axis')}`;
 
   async function apply(source: DpiDraftSource) {
     if (!canEdit || !valid || !changed || draft?.conflict) return;
@@ -143,9 +155,7 @@ export function DpiControls({
                 <div className="mc-number-wrap">
                   <input
                     id={`${prefix}-value`}
-                    aria-label={
-                      row ? l(`档位 ${selected} DPI`, `Stage ${selected} DPI`) : l('当前 DPI', 'Current DPI')
-                    }
+                    aria-label={targetLabel}
                     type="number"
                     inputMode="numeric"
                     min={range?.min}
@@ -160,8 +170,11 @@ export function DpiControls({
                   <span>DPI</span>
                 </div>
               </div>
-              {row?.y !== undefined && (axes === 'x' || row.y !== row.x) && (
-                <span className="mc-muted">Y {row.y.toLocaleString()}</span>
+              {observedY !== undefined && (axes === 'x' || observedY !== observedX) && (
+                <span className="mc-muted">
+                  {l('读取值', 'Observed')}: {observedX !== undefined && `X ${observedX.toLocaleString()} · `}
+                  Y {observedY.toLocaleString()}
+                </span>
               )}
               <div className="mc-dpi-editor-actions">
                 {draft.dirty && (
@@ -183,6 +196,19 @@ export function DpiControls({
                   {l('保存', 'Save')}
                 </button>
               </div>
+              {axes === 'xy' && (
+                <p className="mc-control-note">
+                  {l('保存将 X、Y 轴同时设为输入值。', 'Save sets both X and Y to this value.')}
+                </p>
+              )}
+              {showCurrent && (
+                <p className="mc-control-note">
+                  {l('当前 DPI', 'Current DPI')}:{' '}
+                  {currentY !== undefined && currentY !== currentX
+                    ? `X ${currentX.toLocaleString()} · Y ${currentY.toLocaleString()}`
+                    : currentX.toLocaleString()}
+                </p>
+              )}
               {draft.conflict && <DpiDraftConflict store={store} source={source} enabled={canEdit} />}
             </>
           ) : (
