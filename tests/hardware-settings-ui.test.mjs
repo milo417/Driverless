@@ -672,3 +672,18 @@ test('Smart Reel renders in Performance using the existing immediate boolean swi
   assert.ok(inputs(html).some(input => input.includes('type="checkbox"') && input.includes('checked=""')));
   assert.match(html, /type="checkbox" role="switch" aria-label="启用" checked=""/);
 });
+
+test('Incott Motion Sync uses the existing boolean switch with readback and availability', () => {
+  for (const current of [false, true]) {
+    const state = { ...fixture, motionSync: { current } };
+    const toggle = inputs(render(state)).find(input => input.includes('aria-label="启用 Motion Sync"'));
+    assert.ok(toggle);
+    assert.match(toggle, /type="checkbox" role="switch"/);
+    assert.equal(toggle.includes('checked=""'), current);
+    const locked = inputs(render(state, { busy: true })).find(input =>
+      input.includes('aria-label="启用 Motion Sync"')
+    );
+    assert.match(locked, /disabled=""/);
+  }
+  assert.doesNotMatch(render({ ...fixture, motionSync: undefined }), /aria-label="启用 Motion Sync"/);
+});

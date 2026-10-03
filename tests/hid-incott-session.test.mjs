@@ -43,6 +43,7 @@ class Device extends EventTarget {
   count = 6;
   active = 0;
   online = true;
+  motion = Uint8Array.of(0x84, 4, 0, 0, 0, 0, 0, 0);
   stageOpaque = [0xa1, 0xa2, 0xa3, 0xa4, 0xa5];
   data = Array.from({ length: 6 }, (_, i) => ({
     x: Uint8Array.of(0x82, i, 7 * (i + 1), 0, 17 + i, 31 + i, 47 + i, 1),
@@ -90,6 +91,10 @@ class Device extends EventTarget {
       assert.ok(b[2] < this.count);
       assert.ok(b.slice(3).every(value => value === 0));
       this.active = b[2];
+    } else if (b[0] === 4) {
+      assert.deepEqual([...b], [4, 4, b[2], 0, 0, 0, 0, 0]);
+      assert.ok([0, 1].includes(b[2]));
+      this.motion[2] = b[2];
     } else assert.fail(`Unverified write ${hex(b)}`);
     this.afterWrite?.(b);
   }
@@ -114,7 +119,10 @@ class Device extends EventTarget {
       assert.equal(b[1], 9);
       bytes = Uint8Array.of(0x86, 9, this.profile, 0, 0, 0, 0, 0);
     } else if (b[0] === 0x81) bytes = Uint8Array.of(0x81, this.rate, 0, 0, 0, 0, 0, 0);
-    else if (b[0] === 0x83) bytes = Uint8Array.of(0x83, this.count, this.active, ...this.stageOpaque);
+    else if (b[0] === 0x84) {
+      assert.equal(b[1], 4);
+      bytes = this.motion.slice();
+    } else if (b[0] === 0x83) bytes = Uint8Array.of(0x83, this.count, this.active, ...this.stageOpaque);
     else if (b[0] === 0x82) {
       assert.ok([1, 2].includes(b[2]));
       assert.ok(b[1] < 6);
@@ -559,4 +567,399 @@ test('wired and non-8K receiver paths reject rates above their admitted 1K ceili
     assert.equal(d.sends.length, before);
     await s.disconnect();
   }
+});
+
+// Complete fake frames below are software regression fixtures, not padded hardware captures.
+const motionDevice = (value = 0) => {
+  const d = new Device();
+  d.productId = 0x522c;
+  d.identity = Uint8Array.of(0x8f, 1, 0x0e, 2, 0xf0, 0xf1, 0, 0xff);
+  d.motion[2] = value;
+  return d;
+};
+const motionQueries = d => d.sends.filter(b => b[0] === 0x84);
+const missingMotion = (reply, b) => (b[0] === 0x84 ? Uint8Array.of(0x84, 0, 0, 0, 0, 0, 0, 0) : reply);
+const edits = {
+  motion: s => s.setMotionSync(true, yes),
+  rate: s => s.setPollingRate(500, yes),
+  dpi: s => s.setDpi(800, yes),
+  active: s => s.setActiveDpiStage(2, yes),
+  table: (s, state) => {
+    const values = structuredClone(state.telemetry.dpiStages);
+    values[0] = { x: 1000, y: 1500 };
+    values[1] = { x: 2000, y: 2500 };
+    return s.setDpiTable(values, yes);
+  }
+};
+for (const value of [0, 1, 2, 255])
+  test(`Motion Sync stable raw ${value} is independently sampled and isolated`, async () => {
+    const d = motionDevice(value);
+    d.prefix = value % 2 === 1;
+    d.motion.set([0xa1, 0xb2, 0xc3, 0xd4, 0xe5], 3);
+    const { s, state } = await connected(d);
+    try {
+      assert.equal(state.motionSync?.current, value <= 1 ? value === 1 : undefined);
+      assert.equal(state.hardwareVerified, false);
+      assert.equal(state.dpi.max, 45000);
+      assert.equal(state.pollingRate.current, 1000);
+      assert.equal(motionQueries(d).length, 2);
+      assert.equal(d.events.filter(event => event === 'receive:drain').length, d.sends.length);
+      assert.equal(
+        state.featureIssues.some(issue => issue.feature === 'sensor'),
+        value > 1
+      );
+      const before = d.motion.slice();
+      assert.equal((await s.setPollingRate(500, yes)).state.pollingRate.current, 500);
+      assert.deepEqual(d.motion, before);
+      assert.equal(motionQueries(d).length, 6, 'both preflight and post-write remain fully sampled');
+      if (value > 1) {
+        const sends = d.sends.length;
+        await assert.rejects(() => s.setMotionSync(false, yes), { code: 'unavailable' });
+        assert.equal(d.sends.length, sends);
+      }
+    } finally {
+      await s.disconnect();
+    }
+  });
+for (const [name, mutate] of [
+  ['wired', d => (d.productId = 0x622c)],
+  ['model', d => (d.identity[2] = 8)],
+  ['flag', d => (d.identity[3] = 1)],
+  ['slot4', d => (d.identity[4] = 0xf1)],
+  ['slot5', d => (d.identity[5] = 0xf0)]
+])
+  test(`Motion Sync ${name} outside captured coverage sends no added GET`, async () => {
+    const d = motionDevice();
+    mutate(d);
+    const { s, state } = await connected(d);
+    try {
+      assert.equal(state.motionSync, undefined);
+      assert.equal(motionQueries(d).length, 0);
+      const before = d.sends.length;
+      await assert.rejects(() => s.setMotionSync(true, yes), { code: 'unavailable' });
+      assert.equal(d.sends.length, before);
+    } finally {
+      await s.disconnect();
+    }
+  });
+test('Motion Sync missing reads do not latch sampling and recovery does not need explicit refresh', async () => {
+  const d = motionDevice();
+  d.transform = missingMotion;
+  const { s, state } = await connected(d);
+  try {
+    assert.equal(state.motionSync, undefined);
+    assert.ok(state.featureIssues.some(issue => issue.feature === 'sensor'));
+    assert.ok(state.dpi && state.pollingRate);
+    assert.equal(motionQueries(d).length, 2);
+    await s.setPollingRate(500, yes);
+    assert.equal(motionQueries(d).length, 6);
+    d.transform = undefined;
+    await assert.rejects(() => s.setPollingRate(250, yes), { code: 'stale' });
+    assert.equal(d.writes().length, 1, 'appearing raw state requires refresh before writing');
+    const recovered = await s.read();
+    assert.equal(recovered.motionSync.current, false);
+    assert.equal(recovered.featureIssues.length, 0);
+  } finally {
+    await s.disconnect();
+  }
+});
+for (const fault of ['value', 'tail', 'presence'])
+  test(`Motion Sync ${fault} instability hides only the toggle and refuses unrelated writes`, async () => {
+    const d = motionDevice();
+    let reads = 0;
+    d.transform = (reply, b) => {
+      if (b[0] === 0x84 && ++reads % 2 === 1) {
+        if (fault === 'value') reply[2] = 1;
+        if (fault === 'tail') reply[7]++;
+        if (fault === 'presence') return missingMotion(reply, b);
+      }
+      return reply;
+    };
+    const { s, state } = await connected(d);
+    try {
+      assert.equal(state.motionSync, undefined);
+      assert.ok(state.dpi && state.pollingRate);
+      assert.ok(state.featureIssues.some(issue => issue.feature === 'sensor'));
+      await assert.rejects(() => s.setPollingRate(500, yes), { code: 'stale' });
+      assert.equal(d.writes().length, 0, 'coincident last bytes never make unstable state equal');
+    } finally {
+      await s.disconnect();
+    }
+  });
+test('Motion Sync selector mismatch and SET echo poll for a valid GET without retransmission', async () => {
+  for (const command of [0x84, 4]) {
+    const d = motionDevice();
+    let injected = false;
+    d.onReceive = b => {
+      if (b[0] !== 0x84 || injected) return;
+      injected = true;
+      d.pollReplies.push(d.motion.slice());
+      return d.view(Uint8Array.of(command, command === 4 ? 4 : 0, 1, 0, 0, 0, 0, 0));
+    };
+    const { s, state } = await connected(d);
+    assert.equal(state.motionSync.current, false);
+    assert.equal(motionQueries(d).length, 2);
+    const sent = d.events.indexOf('send:84');
+    assert.deepEqual(d.events.slice(sent + 1, sent + 3), ['receive:reply', 'receive:drain']);
+    await s.disconnect();
+  }
+});
+test('Motion Sync off/on/off and semantic no-op use exact SETs and complete fresh readback', async () => {
+  const d = motionDevice();
+  d.motion.set([1, 2, 3, 4, 5], 3);
+  const { s } = await connected(d);
+  try {
+    const before = structuredClone({ data: d.data, identity: d.identity, tail: d.motion.slice(3) });
+    const queries = motionQueries(d).length;
+    assert.equal((await s.setMotionSync(false, yes)).state.motionSync.current, false);
+    assert.equal(motionQueries(d).length, queries + 2, 'no-op still preflights both samples');
+    assert.equal(d.writes().length, 0);
+    assert.equal((await s.setMotionSync(true, yes)).state.motionSync.current, true);
+    assert.equal((await s.setMotionSync(false, yes)).state.motionSync.current, false);
+    assert.deepEqual(
+      d.writes().map(b => [...b]),
+      [
+        [4, 4, 1, 0, 0, 0, 0, 0],
+        [4, 4, 0, 0, 0, 0, 0, 0]
+      ]
+    );
+    assert.deepEqual(d.motion.slice(3), before.tail);
+    assert.deepEqual(d.data, before.data);
+    assert.deepEqual(d.identity, before.identity);
+    assert.equal(d.rate, 0);
+  } finally {
+    await s.disconnect();
+  }
+});
+test('Motion Sync consent and Boolean validation precede I/O; queued requests retain captured display', async () => {
+  const d = motionDevice();
+  const { s } = await connected(d);
+  try {
+    const count = d.sends.length;
+    for (const [value, consent] of [
+      [true, undefined],
+      [true, { confirm: false }],
+      [true, { confirm: 1 }],
+      [0, yes],
+      [1, yes],
+      ['true', yes],
+      [null, yes]
+    ])
+      await assert.rejects(() => s.setMotionSync(value, consent));
+    assert.equal(d.sends.length, count);
+    const consent = { confirm: true };
+    const first = s.setMotionSync(true, consent),
+      stale = s.setMotionSync(true, yes);
+    consent.confirm = false;
+    await first;
+    await assert.rejects(() => stale, { code: 'stale' });
+    assert.equal(d.writes().length, 1);
+  } finally {
+    await s.disconnect();
+  }
+});
+for (const [owner, edit] of Object.entries(edits))
+  for (const fault of ['missing', 'value', 'tail', 'unstable'])
+    test(`Motion Sync ${fault} preflight blocks ${owner} before SET`, async () => {
+      const d = motionDevice();
+      const { s, state } = await connected(d);
+      try {
+        let reads = 0;
+        d.transform = (reply, b) => {
+          if (b[0] === 0x84) {
+            if (fault === 'missing') return missingMotion(reply, b);
+            if (fault === 'value') reply[2] = 255;
+            if (fault === 'tail') reply[7]++;
+            if (fault === 'unstable' && ++reads % 2 === 1) reply[2] = 1;
+          }
+          return reply;
+        };
+        await assert.rejects(() => edit(s, state), { code: 'stale' });
+        assert.equal(d.writes().length, 0);
+        assert.equal(motionQueries(d).length, 4);
+      } finally {
+        await s.disconnect();
+      }
+    });
+for (const fault of [
+  'ignored',
+  'wrong-target',
+  'missing',
+  'tail',
+  'unstable',
+  'rate',
+  'dpi',
+  'stage',
+  'identity',
+  'profile',
+  'rate-missing',
+  'dpi-missing',
+  'stages-missing'
+])
+  test(`Motion Sync ${fault} after SET is uncertain without publication or retry`, async () => {
+    const d = motionDevice();
+    const { s } = await connected(d);
+    try {
+      let publications = 0;
+      s.addEventListener('statechange', () => publications++);
+      if (fault === 'ignored') d.ignoreWrite = true;
+      if (fault === 'wrong-target')
+        d.onSend = b => {
+          if (b[0] === 4) {
+            d.rate = 1;
+            return false;
+          }
+        };
+      d.afterWrite = () => {
+        if (fault === 'missing') d.transform = missingMotion;
+        if (fault === 'tail') d.motion[7]++;
+        if (fault === 'unstable') {
+          let reads = 0;
+          d.transform = (reply, b) => {
+            if (b[0] === 0x84 && ++reads === 1) reply[2] = 0;
+            return reply;
+          };
+        }
+        if (fault === 'rate') d.rate = 1;
+        if (fault === 'dpi') d.data[5].x[2]++;
+        if (fault === 'stage') d.stageOpaque[0]++;
+        if (fault === 'identity') d.identity[7]++;
+        if (fault === 'profile') d.profile = 1;
+        const missingCommands = { 'rate-missing': 0x81, 'dpi-missing': 0x82, 'stages-missing': 0x83 };
+        if (missingCommands[fault])
+          d.transform = (reply, b) => (b[0] === missingCommands[fault] ? reply.slice(0, 2) : reply);
+      };
+      await assert.rejects(() => s.setMotionSync(true, yes), /readback|target|profile changed/);
+      assert.equal(d.writes().length, 1);
+      assert.equal(publications, 0);
+      await assert.rejects(() => s.setMotionSync(false, yes), /Refresh/);
+      assert.equal(d.writes().length, 1);
+    } finally {
+      await s.disconnect();
+    }
+  });
+for (const [owner, edit] of Object.entries(edits).filter(([owner]) => owner !== 'motion'))
+  test(`Motion Sync unknown bytes survive every ${owner} write boundary`, async () => {
+    const d = motionDevice(255);
+    d.motion.set([9, 8, 7, 6, 5], 3);
+    const { s, state } = await connected(d);
+    try {
+      const before = d.motion.slice();
+      await edit(s, state);
+      assert.deepEqual(d.motion, before);
+      assert.equal(motionQueries(d).length, 4 + 2 * d.writes().length);
+    } finally {
+      await s.disconnect();
+    }
+  });
+for (const fault of ['send', 'receive', 'drain-timeout', 'reply-timeout', 'cancel'])
+  test(`Motion Sync ${fault} remains a terminal transport/lifecycle failure`, async () => {
+    const d = motionDevice();
+    const s = session(d, { timeoutMs: 45 });
+    let disconnects = 0;
+    s.addEventListener('disconnect', () => disconnects++);
+    d.onSend = b => {
+      if (b[0] === 0x84 && fault === 'send') throw new Error('Motion GET send failed');
+    };
+    d.onReceive = b => {
+      if (b[0] !== 0x84) return;
+      if (fault === 'receive') throw new Error('Motion GET receive failed');
+      if (fault === 'reply-timeout') return new Promise(() => {});
+      if (fault === 'cancel') {
+        void s.disconnect();
+        return new Promise(() => {});
+      }
+    };
+    if (fault === 'drain-timeout') {
+      const receive = d.receiveFeatureReport.bind(d);
+      d.receiveFeatureReport = id => {
+        // Motion is immediately after the starting receiver online query.
+        if (!d.awaiting && d.pending?.[0] === 0x8e) return new Promise(() => {});
+        return receive(id);
+      };
+    }
+    await assert.rejects(() => s.connect(), /failed|timed out|cancel|closed|disconnect/i);
+    await s.disconnect();
+    assert.equal(d.opened, false);
+    assert.equal(d.closes, 1);
+    assert.ok(disconnects <= 1);
+    assert.equal(d.writes().length, 0);
+    assert.equal(motionQueries(d).length, fault === 'drain-timeout' ? 0 : 1);
+  });
+
+test('Motion Sync remains independently writable when DPI readback is unavailable', async () => {
+  const d = motionDevice();
+  d.transform = (reply, b) => (b[0] === 0x82 ? reply.slice(0, 2) : reply);
+  const { s, state } = await connected(d);
+  try {
+    assert.equal(state.dpi, undefined);
+    assert.equal(state.motionSync.current, false);
+    const result = await s.setMotionSync(true, yes);
+    assert.equal(result.state.motionSync.current, true);
+    assert.equal(result.state.dpi, undefined);
+    assert.equal(d.writes().length, 1);
+  } finally {
+    await s.disconnect();
+  }
+});
+for (const boundary of ['preflight', 'post-write'])
+  test(`Motion Sync stable unknown-to-unknown drift fails ${boundary}`, async () => {
+    const d = motionDevice(2);
+    const { s } = await connected(d);
+    try {
+      if (boundary === 'preflight') d.motion[2] = 255;
+      else d.afterWrite = () => (d.motion[2] = 255);
+      await assert.rejects(() => s.setPollingRate(500, yes), {
+        code: boundary === 'preflight' ? 'stale' : 'readback-mismatch'
+      });
+      assert.equal(d.writes().length, boundary === 'preflight' ? 0 : 1);
+    } finally {
+      await s.disconnect();
+    }
+  });
+
+for (const [owner, edit] of Object.entries(edits).filter(([owner]) => owner !== 'motion'))
+  for (const fault of ['missing', 'tail', 'unstable'])
+    test(`Motion Sync ${fault} post-readback rejects ${owner} without subsequent SET`, async () => {
+      const d = motionDevice();
+      const { s, state } = await connected(d);
+      try {
+        let publications = 0;
+        s.addEventListener('statechange', () => publications++);
+        d.afterWrite = () => {
+          if (fault === 'missing') d.transform = missingMotion;
+          if (fault === 'tail') d.motion[7]++;
+          if (fault === 'unstable') {
+            let reads = 0;
+            d.transform = (reply, b) => {
+              if (b[0] === 0x84 && ++reads === 1) reply[2] = 1;
+              return reply;
+            };
+          }
+        };
+        await assert.rejects(() => edit(s, state), { code: 'readback-mismatch' });
+        assert.equal(d.writes().length, 1);
+        assert.equal(publications, 0);
+        assert.equal(motionQueries(d).length, 6);
+      } finally {
+        await s.disconnect();
+      }
+    });
+
+test('Motion Sync rejected SET is terminal, single-send and followed by no GET', async () => {
+  const d = motionDevice();
+  const { s } = await connected(d);
+  let attemptedAt;
+  d.onSend = b => {
+    if (b[0] === 4) {
+      attemptedAt = d.sends.length;
+      throw new Error('Motion SET failed');
+    }
+  };
+  await assert.rejects(() => s.setMotionSync(true, yes), /Motion SET failed/);
+  assert.equal(d.sends.length, attemptedAt);
+  assert.equal(d.writes().length, 1);
+  assert.equal(d.opened, false);
+  await s.disconnect();
+  assert.equal(d.closes, 1);
 });

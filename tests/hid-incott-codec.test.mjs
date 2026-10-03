@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 
-const vite = await createDefaultWebSocketTestServer(import.meta.url);
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/incott-codec.ts');
 
@@ -243,4 +243,35 @@ test('Incott rate, online and profile decoding preserve the official index seman
     [0x86, 9, 3, 1, 0, 0, 0, 0]
   ])
     assert.throws(() => codec.decodeIncottProfile(Uint8Array.from(raw)));
+});
+
+// Complete synthetic software frames: external Motion captures contain abbreviated prefixes only.
+test('Incott Motion Sync literal GET/SET vectors accept exact off and preserve unknown raw bytes', () => {
+  const request = codec.incottStateReadRequest('motion');
+  assert.deepEqual([...request], [0x84, 4, 0, 0, 0, 0, 0, 0]);
+  for (const value of [false, true])
+    assert.deepEqual([...codec.incottMotionSyncWriteRequest(value)], [4, 4, Number(value), 0, 0, 0, 0, 0]);
+  for (const invalid of [0, 1, 'true', null, undefined, {}, NaN])
+    assert.throws(() => codec.incottMotionSyncWriteRequest(invalid), /Boolean/);
+  for (let value = 0; value <= 255; value++) {
+    const raw = Uint8Array.of(0x84, 4, value, 0xa1, 0xb2, 0xc3, 0xd4, 0xe5);
+    for (const frame of [raw, Uint8Array.of(9, ...raw)])
+      assert.deepEqual(codec.incottFeatureReply(viewOf(frame), request), raw);
+    const reading = codec.decodeIncottMotionSync(raw);
+    assert.equal(reading.current, value <= 1 ? value === 1 : undefined);
+    assert.deepEqual(reading.raw, raw);
+    raw.fill(0);
+    assert.equal(reading.raw[7], 0xe5, 'decoder retains its own full raw body');
+  }
+  assert.deepEqual(codec.incottFeatureReply(viewOf(request), request), request, 'all-zero off is valid GET');
+  for (const invalid of [
+    [0x84, 0, 1, 0, 0, 0, 0, 0],
+    [4, 4, 1, 0, 0, 0, 0, 0],
+    [0x84, 4],
+    [8, ...request],
+    [...request, 0],
+    [9, ...request, 0]
+  ])
+    assert.equal(codec.incottFeatureReply(viewOf(Uint8Array.from(invalid)), request), null);
+  assert.throws(() => codec.decodeIncottMotionSync(Uint8Array.of(0x84, 0, 1, 0, 0, 0, 0, 0)), /selector/);
 });

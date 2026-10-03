@@ -11,7 +11,7 @@ export const INCOTT_STAGE_COUNT = 6;
 export type IncottSensor = 0x3395 | 0x3950;
 export type IncottAxis = 0 | 1 | 2; // Both, X, Y respectively; never inferred from a reply.
 export type IncottLink = 'wired' | 'receiver';
-export type IncottReadKind = 'identity' | 'stages' | 'rate' | 'online' | 'profile';
+export type IncottReadKind = 'identity' | 'stages' | 'rate' | 'online' | 'profile' | 'motion';
 
 export const INCOTT_MODEL_NAMES: Readonly<Record<number, string>> = Object.freeze({
   1: 'Ghero',
@@ -79,6 +79,8 @@ export function incottDpiReadRequest(stage: number, axis: IncottAxis): Uint8Arra
 
 export function incottStateReadRequest(kind: IncottReadKind): Uint8Array<ArrayBuffer> {
   switch (kind) {
+    case 'motion':
+      return Uint8Array.of(0x84, 4, 0, 0, 0, 0, 0, 0);
     case 'identity':
       return Uint8Array.of(0x8f, 0, 0, 0, 0, 0, 0, 0);
     case 'stages':
@@ -99,7 +101,7 @@ export function incottStateReadRequest(kind: IncottReadKind): Uint8Array<ArrayBu
  * Accept an exact body or exact ID-9-prefixed frame, never arbitrary padding.
  * A command match is not proof of stage/axis/request identity. GET82 hardware
  * replies echo the requested stage in body byte 1 and axis in body byte 7.
- * The two selector-bearing state queries echo their selector in body byte 1.
+ * The selector-bearing state queries echo their selector in body byte 1.
  */
 export function incottFeatureReply(view: DataView, request: Uint8Array): Uint8Array<ArrayBuffer> | null {
   if (
@@ -112,7 +114,8 @@ export function incottFeatureReply(view: DataView, request: Uint8Array): Uint8Ar
   if (view.byteLength !== INCOTT_PAYLOAD_BYTES + offset || view.getUint8(offset) !== request[0]) return null;
   const body = new Uint8Array(view.buffer, view.byteOffset + offset, INCOTT_PAYLOAD_BYTES);
   if (request[0] === 0x82 && (body[1] !== request[1] || body[7] !== request[2])) return null;
-  if ((request[0] === 0x8e || request[0] === 0x86) && body[1] !== request[1]) return null;
+  if ((request[0] === 0x8e || request[0] === 0x86 || request[0] === 0x84) && body[1] !== request[1])
+    return null;
   return Uint8Array.from(body);
 }
 
@@ -199,4 +202,20 @@ export function decodeIncottProfile(body: Uint8Array): number {
   const profile = new DataView(raw.buffer).getUint32(2, true);
   if (raw[1] !== 9 || profile > 3) throw new Error('Invalid Incott profile index reply.'); // value: the profile bound is a value, mixed here with the command echo
   return profile;
+}
+
+/** GET84/04 preserves unknown values and opaque bytes; only 0/1 have Boolean meaning. */
+export function decodeIncottMotionSync(body: Uint8Array): {
+  raw: Uint8Array<ArrayBuffer>;
+  current?: boolean;
+} {
+  const raw = payload(body, 0x84);
+  if (raw[1] !== 4) throw new Error('Invalid Incott Motion Sync selector.');
+  return { raw, current: raw[2] <= 1 ? raw[2] === 1 : undefined };
+}
+
+/** Official setMt constructs this complete body, with only byte 2 selected by the Boolean. */
+export function incottMotionSyncWriteRequest(value: boolean): Uint8Array<ArrayBuffer> {
+  if (typeof value !== 'boolean') throw new Error('Incott Motion Sync requires a Boolean.');
+  return Uint8Array.of(4, 4, Number(value), 0, 0, 0, 0, 0);
 }
