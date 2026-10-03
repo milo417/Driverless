@@ -13,8 +13,8 @@ export const DOC_CHAPTERS = [
     slug: '',
     title: { zh: '开始使用', en: 'Getting started' },
     intro: {
-      zh: '查询设备支持、连接鼠标，或使用 VIA 键盘工作台。',
-      en: 'Check device support, connect a mouse or use the VIA keyboard workspace.'
+      zh: '查询设备支持、连接鼠标，或使用 VIA / Vial 键盘工作台。',
+      en: 'Check device support, connect a mouse or use the VIA / Vial keyboard workspace.'
     }
   },
   {
@@ -43,10 +43,10 @@ export const DOC_CHAPTERS = [
   },
   {
     slug: 'keyboard',
-    title: { zh: 'VIA 键盘', en: 'VIA keyboards' },
+    title: { zh: 'VIA / Vial 键盘', en: 'VIA / Vial keyboards' },
     intro: {
-      zh: '导入定义、读取键位层，并确认单键修改。',
-      en: 'Import a definition, read keymap layers and confirm a single-key edit.'
+      zh: '连接 Vial，或导入 VIA 定义；读取键位层并确认单键修改。',
+      en: 'Connect Vial or import a VIA definition, then read layers and confirm a single-key edit.'
     }
   },
   {
