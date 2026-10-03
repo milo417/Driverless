@@ -19,6 +19,7 @@ import {
   readRazerDpiStages,
   readRazerPolling,
   decodeRazerMouseFirmware,
+  decodeRazerStandardFirmware,
   razerRotationFirmwareSupported,
   decodeRazerRotation,
   decodeRazerSleepTimeout,
@@ -151,6 +152,7 @@ export interface RazerDeviceState {
   featureIssues?: DeviceRuntimeState['featureIssues'];
   /** A null stage, or an absent dpiX/dpiY, was read but not decoded. */
   telemetry: {
+    firmware?: string;
     smartTracking?: SmartTrackingState;
     v4Settings?: V4Settings;
     sleepTimeoutSeconds?: number;
@@ -251,9 +253,13 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
   private transactionFor(operation: RazerQuery['operation']): number {
     const candidate = this.match.candidate;
     if (
-      ['overall-brightness', 'set-overall-brightness', 'scroll-smart-reel', 'set-scroll-smart-reel'].includes(
-        operation
-      )
+      [
+        'standard-firmware',
+        'overall-brightness',
+        'set-overall-brightness',
+        'scroll-smart-reel',
+        'set-scroll-smart-reel'
+      ].includes(operation)
     )
       return 0x1f;
     const transaction =
@@ -457,6 +463,9 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       (!alternateTable || familyKey(current) !== familyKey({ ...expected, table: alternateTable }))
     )
       throw this.fail('readback-mismatch', 'Razer setting readback mismatch.');
+    const firmware = candidate.firmware
+      ? await this.optionalRead('standard-firmware', decodeRazerStandardFirmware, 'sensor')
+      : undefined;
     const table = current.table;
     const settingGroups: NonNullable<RazerDeviceState['settingGroups']> = [];
     if (current.overallBrightness !== undefined)
@@ -533,6 +542,7 @@ class Session extends HidSession<RazerDeviceState, FamilyConfiguration> implemen
       ...(settingGroups.length ? { settingGroups } : {}),
       ...(this.optionalIssues.size ? { featureIssues: [...this.optionalIssues.values()] } : {}),
       telemetry: {
+        ...(firmware === undefined ? {} : { firmware }),
         ...(current.dpi ? { dpiX: current.dpi.x, dpiY: current.dpi.y } : {}),
         ...(current.rate === undefined ? {} : { pollingRateHz: current.rate }),
         ...(chargingReading && chargingReading.status !== undefined

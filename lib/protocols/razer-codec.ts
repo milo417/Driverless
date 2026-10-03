@@ -1,4 +1,5 @@
 export type RazerRead =
+  | 'standard-firmware'
   | 'overall-brightness'
   | 'scroll-smart-reel'
   | 'dpi-stages'
@@ -50,6 +51,7 @@ export interface RazerDpiStage {
 }
 
 const READS: Record<RazerRead, readonly [number, number, number, number]> = {
+  'standard-firmware': [0, 0x81, 2, 0],
   'overall-brightness': [0x0f, 0x84, 3, 1],
   'scroll-smart-reel': [2, 0x97, 2, 1],
   'dpi-stages': [4, 0x86, 80, 1],
@@ -92,6 +94,11 @@ function specification(
     profile.format !== 'captured-v4'
   )
     throw new Error('These power and indicator commands are only reviewed for Viper V4.');
+  if (
+    query.operation === 'standard-firmware' &&
+    (profile.format !== 'openrazer' || query.transaction !== 0x1f)
+  )
+    throw new Error('Standard firmware requires the classic family path and transaction 1f.');
   if (query.operation === 'overall-brightness' || query.operation === 'set-overall-brightness') {
     if (profile.format !== 'openrazer')
       throw new Error('Overall brightness is only reviewed for the classic family path.');
@@ -549,4 +556,9 @@ export function decodeRazerRotation(payload: Uint8Array): { state: number; rawAn
   if (!(payload instanceof Uint8Array) || payload.length !== 3 || payload[0] !== 1)
     throw new Error('Invalid Razer rotation profile reply.');
   return { state: payload[1], rawAngle: payload[2] };
+}
+
+// The packet boundary has already established the two-byte payload.
+export function decodeRazerStandardFirmware(payload: Uint8Array): string {
+  return `${payload[0]}.${payload[1]}`;
 }

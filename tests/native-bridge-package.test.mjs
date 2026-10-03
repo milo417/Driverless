@@ -328,6 +328,12 @@ async function connectTranscript() {
         case '15:132':
           payload = [0xab, 0xcd, 127];
           break;
+        case '0:129':
+          payload = [1, 12];
+          break;
+        case '2:151':
+          payload = [0xab, 0];
+          break;
         default:
           assert.fail(`Unexpected non-GET protocol command ${q[6]}:${q[7]}`);
       }

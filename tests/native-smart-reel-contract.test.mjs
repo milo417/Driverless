@@ -74,7 +74,8 @@ class Device extends EventTarget {
     r[0] = 2;
     r.fill(0, 8, 88);
     const key = `${q[6]}:${q[7]}`;
-    if (key === '4:133') r.set([1, 6, 64, 6, 64, 0, 0], 8);
+    if (key === '0:129') r.set([1, 12], 8);
+    else if (key === '4:133') r.set([1, 6, 64, 6, 64, 0, 0], 8);
     else if (key === '0:133') r[8] = 1;
     else if (key === '4:134') r.set([1, 2, 2, 1, 1, 144, 3, 32, 0, 0, 2, 6, 64, 6, 64, 0, 0], 8);
     else if (key === '15:132') r.set([0xab, 0xcd, this.brightness], 8);
@@ -200,7 +201,8 @@ test('pure Smart Reel contract joins client, actual controller functions, sessio
       await owner.list();
       const admitted = await owner.inspect(candidate),
         client = owner.createSession(admitted.selection);
-      await client.connect();
+      const connected = await client.connect();
+      assert.equal(connected.telemetry.firmware, '1.12');
       const before = requests.length;
       for (const values of [{ enabled: true }, { enabled: 2 }, { enabled: 1, other: 0 }]) {
         await assert.rejects(client.setSettingGroup('scrollSmartReel', values, { confirm: true }));
@@ -226,6 +228,7 @@ test('pure Smart Reel contract joins client, actual controller functions, sessio
           result.state.settingGroups.find(group => group.id === 'scrollSmartReel').fields[0].current,
           1
         );
+        assert.equal(result.state.telemetry.firmware, '1.12');
         assert.equal(result.transition, undefined);
       }
       const sets = device.sends.filter(q => !(q[7] & 128));

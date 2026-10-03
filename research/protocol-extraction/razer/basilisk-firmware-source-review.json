@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "qualification": "source-reviewed-synthetic-tested",
+  "physicalHardwareVerified": false,
+  "scope": {
+    "vendorId": 5426,
+    "productIds": [
+      153,
+      203
+    ],
+    "connection": "wired",
+    "newAdmission": false
+  },
+  "sources": [
+    {
+      "project": "OpenRazer",
+      "revision": "a84cd0aefe37079a92637dc8469b5fd5bcb56d5f",
+      "paths": [
+        "driver/razermouse_driver.c",
+        "driver/razerchromacommon.c",
+        "driver/razercommon.c",
+        "driver/razercommon.h",
+        "driver/razermouse_driver.h"
+      ]
+    },
+    {
+      "project": "OpenMouse",
+      "revision": "ed8f64c66cac4b7666727db4fd20f8f4c981dbab",
+      "paths": [
+        "src/razer/codec.ts",
+        "src/drivers/razer/hid.ts",
+        "src/razer/devices.ts"
+      ]
+    }
+  ],
+  "read": {
+    "operation": "standard-firmware",
+    "reportId": 0,
+    "bodyBytes": 90,
+    "transaction": 31,
+    "class": 0,
+    "command": 129,
+    "declaredSize": 2,
+    "zeroArguments": true,
+    "format": "canonical decimal u8.u8",
+    "freshPerPublication": true,
+    "optionalFeature": "sensor",
+    "unsupportedKind": "read",
+    "writeGate": false,
+    "settingsComparison": false,
+    "cache": false
+  },
+  "oracle": {
+    "requestHex": "001f00000002008100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008300",
+    "inventedResponseHex": "021f000000020081010c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008e00",
+    "inventedResponseDecoded": "1.12",
+    "physicalCapture": false
+  },
+  "unchanged": [
+    "V4 00:87 firmware/rotation gate",
+    "HID++ telemetry",
+    "R49 adapter/VID guards",
+    "descriptor admission",
+    "consent",
+    "independent settings readback"
+  ],
+  "executionLimits": [
+    "pure synthetic JS",
+    "existing in-memory validRequestBody/dispatchWrite contract",
+    "SSR"
+  ],
+  "unverified": [
+    "physical hardware",
+    "browser",
+    "native build/controller/runtime/server/C/package launcher suites"
+  ],
+  "excluded": "Scroll acceleration writes remain NO-GO; source does not establish complete affected-state post-SET comparison"
+}
