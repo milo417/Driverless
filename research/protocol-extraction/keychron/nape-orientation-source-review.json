@@ -11,13 +11,12 @@
   "wireFacts": {
     "orientationGet": "A7/20; reply byte 2 multiplied by 45 degrees",
     "layerOrientationGet": "A7/38/layer; reply byte 2 multiplied by 45 degrees",
-    "layerZeroSet": "A7/34/orientationIndex",
-    "higherLayerSet": "A7/39/layer/orientationIndex",
-    "dispatch": "The trackball switchAngle path calls wrapper.set(angle,currentLayer); the wrapper uses global SET for falsy layer zero and per-layer SET for layers above zero.",
+    "dispatch": "The eight-row UI sends index+1 unchanged through switchLayer; currentLayer is a raw 1–8 wire ID. The historic wrapper global SET branch for falsy zero is outside the supported user-layer domain.",
     "layerCountGet": "Command 0x11; reply byte 1 is the count.",
-    "currentLayerGet": "Command 0xA3; reply byte 1 is the zero-based active layer.",
+    "currentLayerGet": "Command 0xA3; reply byte 1 is the literal active wire layer 1–8; raw 0 and >8 are rejected.",
     "layerSet": "A7/2D/layer; the official setter waits for a matching A7/2D reply.",
-    "layerReadback": "After selection, A3 must equal the target, A7/38 values for every layer remain unchanged, and A7/20 must equal the stored orientation of the new active layer."
+    "layerReadback": "After selection, A3 must equal the target, A7/38 values for every layer remain unchanged, and A7/20 must equal the stored orientation of the new active layer.",
+    "layerOrientationSet": "A7/39/layer/orientationIndex for each supported raw layer 1–8; one addressed mutation."
   },
   "preservation": "Every snapshot requires current orientation to equal the stored orientation for the reported active layer. Orientation and layer writes use two matching preflight snapshots and two matching post-write snapshots. Layer selection changes only currentLayer and currentOrientation in the expected snapshot and preserves the entire per-layer orientation table.",
   "sources": [
@@ -62,12 +61,13 @@
     "files": [
       "lib/protocols/nape-codec.ts",
       "lib/protocols/nape-session.ts",
-      "tests/hid-nape.test.mjs"
+      "lib/protocols/nape-bindings-codec.ts",
+      "lib/protocols/nape-binding-settings.ts",
+      "tests/hid-nape.test.mjs",
+      "tests/hid-nape-bindings.test.mjs",
+      "tests/helpers/nape-bindings-device.mjs",
+      "tests/fixtures/nape-bindings-official-vectors.json"
     ],
-    "syntheticTests": {
-      "passed": 20,
-      "failed": 0
-    },
     "hardwareVerified": false,
     "identityVerified": false
   },
@@ -75,6 +75,269 @@
     "No physical Nape Pro was accessed.",
     "Persistence and device settling time are unknown.",
     "A7/38 does not echo the requested layer; serialized full snapshots mitigate but cannot remove that wire ambiguity.",
-    "Only the complete per-layer orientation table is currently decoded; key bindings and gesture records are outside this control and are not claimed as preserved layer state."
-  ]
+    "Complete optional button/encoder/gesture mappings are independently read and preserved when available; missing post-write mapping readback remains unconfirmed.",
+    "Launcher uses addressed A7/39; upstream additionally sends A7/34. Immediate physical effect of A7/39 alone is unsettled. A7/20 and A7/38 must independently agree after the single SET; failure remains uncertain or mismatched, with no extra SET."
+  ],
+  "layerAddressReviewedAt": "2026-10-03",
+  "layerAddressEvidence": {
+    "path": "currentLauncher.spans (embedded below)",
+    "spans": [
+      "runtime-chunk-431",
+      "ui-click-one-based",
+      "ui-eight-rows",
+      "ui-switch-unchanged",
+      "current-layer-raw-get",
+      "layer-set-raw-byte",
+      "state-layer-unchanged",
+      "state-get-raw",
+      "orientation-get-address",
+      "orientation-set-address",
+      "keys-offset",
+      "key-set-address",
+      "encoder-get-address",
+      "encoder-set-address",
+      "bindings-current-layer-owner",
+      "openmouse-raw-layer-contract",
+      "trackball-route-chunk-431",
+      "ui-click-emits-raw"
+    ],
+    "selection": "Current Launcher: literal raw layer IDs 1–8 retained in snapshots; dense table access uses layer-1. No spare-slot count admission or fallback."
+  },
+  "currentLauncher": {
+    "coordinateContract": "Exact UTF-8 bytes, zero-based half-open [startByte,endByte); one-based inclusive lines. Subspans from frozen R57 evidence; historical September sources remain separately recorded in sources.",
+    "sources": [
+      {
+        "file": "remote/nape-main.js",
+        "url": "https://launcher.keychron.com/main.be11320b2a72b61b.js",
+        "finalUrl": "https://launcher.keychron.com/main.be11320b2a72b61b.js",
+        "fetchedAt": "2026-10-03T21:38:35.872232+00:00",
+        "length": 5756261,
+        "sha256": "ac0f9994b76f8df341410aa3e67d14c982cd922d44dc233ca7a144f20c36dd33"
+      },
+      {
+        "file": "remote/openmouse-src__keychron__index.ts",
+        "url": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/src/keychron/index.ts",
+        "finalUrl": "https://raw.githubusercontent.com/OpenMouse-Project/mouse-protocol/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/src/keychron/index.ts",
+        "fetchedAt": "2026-10-03T21:39:29.916100+00:00",
+        "length": 32971,
+        "sha256": "384c6819c0ee956a4f744d82deb5ad7435e2c7a76d4a64f54de7a36fd8fe8aeb"
+      },
+      {
+        "file": "remote/nape-runtime.js",
+        "url": "https://launcher.keychron.com/runtime.770be9f6478a6a03.js",
+        "finalUrl": "https://launcher.keychron.com/runtime.770be9f6478a6a03.js",
+        "fetchedAt": "2026-10-03T21:40:43.848466+00:00",
+        "length": 3666,
+        "sha256": "4350dd20764024435685021ffef06bb8e6dc92b46f05560f64c3d8f76a37ce7f"
+      },
+      {
+        "file": "remote/nape-431.9f049618158cc1d0.js",
+        "url": "https://launcher.keychron.com/431.9f049618158cc1d0.js",
+        "finalUrl": "https://launcher.keychron.com/431.9f049618158cc1d0.js",
+        "fetchedAt": "2026-10-03T21:41:45.131500+00:00",
+        "length": 36589,
+        "sha256": "49f4fcca7ddfb02f4eefb7e56b2ee09880316256b569d7fc9cb8d02025ecec5a"
+      }
+    ],
+    "spans": [
+      {
+        "id": "runtime-chunk-431",
+        "upstreamSpanId": "V03-runtime-431",
+        "file": "remote/nape-runtime.js",
+        "startByte": 1198,
+        "endByte": 1220,
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "64d26bc4c81aa730b6c3bcccaa9898bf61da5e5f5910300c835945ddbd848afa",
+        "literal": "431:\"9f049618158cc1d0\""
+      },
+      {
+        "id": "ui-click-one-based",
+        "upstreamSpanId": "V04-ui-layer-click",
+        "file": "remote/nape-431.9f049618158cc1d0.js",
+        "startByte": 16299,
+        "endByte": 16363,
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "43a3b80eb9debff62527f3d31dfb55fdf68873a5564ddbf1d5c9c46d605aac69",
+        "literal": "const a=e.eBV(t).index,o=e.XpG();return e.Njj(o.clickLayer(a+1))"
+      },
+      {
+        "id": "ui-eight-rows",
+        "upstreamSpanId": "V05-eight-row-layer",
+        "file": "remote/nape-431.9f049618158cc1d0.js",
+        "startByte": 17649,
+        "endByte": 17685,
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "c7730bc7ee768f8b3bfe4002267e6ab4b40b50776b809e0edf89d4b5406414fb",
+        "literal": "this.layerArr=Array.from({length:8})"
+      },
+      {
+        "id": "ui-switch-unchanged",
+        "upstreamSpanId": "V06-ui-switch-caller",
+        "file": "remote/nape-431.9f049618158cc1d0.js",
+        "startByte": 29570,
+        "endByte": 29888,
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "5278b831681e4527811fb6532da92d08978b6246a9eccfc16081cef8aa1c33bb",
+        "literal": "currentLayerChange(t){this.syncFlag?t!==this.currentLayer&&(this.currentLayer=t,this.currentHidDevice?.switchLayer(t).subscribe(()=>{this.msg.success(this.i18n.instant(\"notify.success\"))})):this.currentHidDevice?.switchLayer(t,!1).subscribe(()=>{this.currentHidDevice.getAngle(t).subscribe(n=>{this.currentAngle=n})})}"
+      },
+      {
+        "id": "current-layer-raw-get",
+        "upstreamSpanId": "V07-layer-protocol",
+        "file": "remote/nape-main.js",
+        "startByte": 1896244,
+        "endByte": 1896528,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "eca9be878c9b3197b0f0c4c60fdff790f03890eff2f4bbafda490f21ee2afcc5",
+        "literal": "getCurrentLayer(){return new C.c(mt=>{this.action.report$.pipe((0,l.p)(Xt=>Xt[0]===c.WL.KC_GET_CURRENT_LAYER),(0,M.s)(1)).subscribe({next:Xt=>{mt.next(Xt[1])},error:Xt=>{mt.error(Xt)}});const Jt=new Uint8Array(32);Jt[0]=c.WL.KC_GET_CURRENT_LAYER,this.action.write(0,Jt).subscribe()})}"
+      },
+      {
+        "id": "layer-set-raw-byte",
+        "upstreamSpanId": "V07-layer-protocol",
+        "file": "remote/nape-main.js",
+        "startByte": 1896726,
+        "endByte": 1896846,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "42e51c41fe106a5ae6c6265185b4a6536272b22a8df70b94afc3441365f12f71",
+        "literal": "const Xt=new Uint8Array(32);Xt[0]=167,Xt[1]=c.D_.KC_USER_CMD_NAPE_SET_LAYER,Xt[2]=mt,this.action.write(0,Xt).subscribe()"
+      },
+      {
+        "id": "state-layer-unchanged",
+        "upstreamSpanId": "V10-state-layer-owner",
+        "file": "remote/nape-main.js",
+        "startByte": 1925677,
+        "endByte": 1925869,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "2df0f8f4defdb7a7a77e91fb100421be02ab25bde211c21b1051af745f5b334d",
+        "literal": "switchLayer(mt,Jt=!0){return this.currentLayer=mt,Jt?new Y(this.action).switchLayer(mt):(0,e.of)(null)}switchAngle(mt){return this.currentAngle=mt,new Z(this.action).set(mt,this.currentLayer)}"
+      },
+      {
+        "id": "state-get-raw",
+        "upstreamSpanId": "V11-read-layer-owner",
+        "file": "remote/nape-main.js",
+        "startByte": 1926888,
+        "endByte": 1927018,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "62e6e694c174799136151e18dee115e482efddc72ac5c3d34814ed9a02777fde",
+        "literal": "getCurrentLayer(){return new Y(this.action).getCurrentLayer().pipe((0,m.M)(mt=>{this.currentLayer=mt||0,this.activeLayer=mt||0}))}"
+      },
+      {
+        "id": "orientation-get-address",
+        "upstreamSpanId": "V08-orientation-protocol",
+        "file": "remote/nape-main.js",
+        "startByte": 1902360,
+        "endByte": 1902484,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "093d86caddbf16799901b94cbfb777c776f9eb46e88249de0b2517906cd66305",
+        "literal": "const Xt=new Uint8Array(32);Xt[0]=167,Xt[1]=c.D_.KC_USER_CMD_NAPE_GET_LAYER_ORI,Xt[2]=mt,this.action.write(0,Xt).subscribe()"
+      },
+      {
+        "id": "orientation-set-address",
+        "upstreamSpanId": "V08-orientation-protocol",
+        "file": "remote/nape-main.js",
+        "startByte": 1902699,
+        "endByte": 1902835,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "39c612eadc1b72fdd50abafe0cb77aae0344e0079fb68ba9b9ce34fb491245c7",
+        "literal": "const Fn=new Uint8Array(32);Fn[0]=167,Fn[1]=c.D_.KC_USER_CMD_NAPE_SET_LAYER_ORI,Fn[2]=Jt,Fn[3]=mt/45,this.action.write(0,Fn).subscribe()"
+      },
+      {
+        "id": "keys-offset",
+        "upstreamSpanId": "V09-binding-protocol",
+        "file": "remote/nape-main.js",
+        "startByte": 1903643,
+        "endByte": 1903786,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "8cf4a8acbac4b2ed78c37fc8c589afbcdd5a7e434ecbbf333320511e775b896e",
+        "literal": "const Fn=new Uint8Array(32),Kn=14*mt;Fn[0]=c.WL.DYNAMIC_KEYMAP_GET_BUFFER,Fn[1]=Kn>>8,Fn[2]=255&Kn,Fn[3]=14,this.action.write(0,Fn).subscribe()"
+      },
+      {
+        "id": "key-set-address",
+        "upstreamSpanId": "V09-binding-protocol",
+        "file": "remote/nape-main.js",
+        "startByte": 1904044,
+        "endByte": 1904215,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "914b137218e039de365f95536685a203fcad6fbcb3bbbb088dba361c703bb220",
+        "literal": "kr=new Uint8Array(32);kr[0]=c.WL.DYNAMIC_KEYMAP_SET_KEYCODE,kr[1]=mt.layer,kr[2]=mt.row,kr[3]=mt.col,kr[4]=mt.code>>8,kr[5]=255&mt.code,this.action.write(0,kr).subscribe()"
+      },
+      {
+        "id": "encoder-get-address",
+        "upstreamSpanId": "V09-binding-protocol",
+        "file": "remote/nape-main.js",
+        "startByte": 1904637,
+        "endByte": 1904759,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "474ba73bedd8482cae78a70c8112aa017aa38b6866e7c9bef73c49244c6631b0",
+        "literal": "Kn=new Uint8Array(32);Kn[0]=c.WL.DYNAMIC_KEYMAP_GET_ENCODER,Kn[1]=Xt,Kn[2]=mt,Kn[3]=Jt,this.action.write(0,Kn).subscribe()"
+      },
+      {
+        "id": "encoder-set-address",
+        "upstreamSpanId": "V09-binding-protocol",
+        "file": "remote/nape-main.js",
+        "startByte": 1904990,
+        "endByte": 1905129,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "9ed965126b6001e90ec86484a124e2c0059e2f5933f9ca8ff554c2da6c58ab1f",
+        "literal": "rn[0]=c.WL.DYNAMIC_KEYMAP_SET_ENCODER,rn[1]=void 0!==Fn?Fn:0,rn[2]=mt,rn[3]=Jt,rn[4]=Xt>>8,rn[5]=255&Xt,this.action.write(0,rn).subscribe()"
+      },
+      {
+        "id": "bindings-current-layer-owner",
+        "upstreamSpanId": "V09-binding-protocol",
+        "file": "remote/nape-main.js",
+        "startByte": 1905439,
+        "endByte": 1905614,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "c699f3cfa67aacf5abbe36d94ec9463cee5b6630d0a544629409603dac53362f",
+        "literal": "get(){const{currentLayer:mt}=this.trackball,Jt=new y(this.trackball);return Jt.get(mt).pipe((0,T.H)(Xt=>(0,t.H)([c.h4.Right,c.h4.Left]).pipe((0,T.H)(Fn=>Jt.getKnobVal(0,Fn,mt)"
+      },
+      {
+        "id": "openmouse-raw-layer-contract",
+        "upstreamSpanId": "O01-wire-layer",
+        "file": "remote/openmouse-src__keychron__index.ts",
+        "startByte": 21177,
+        "endByte": 21584,
+        "startLine": 199,
+        "endLine": 207,
+        "sha256": "a1737044014e57b0b703b0ef83ae7f427435ef9edf790d1b66640195e06f03df",
+        "literal": "export const KEYCHRON_NAPE_ORIENTATION_STEP_DEGREES = 45;\n/**\n * Nape Pro exposes eight user layers (1–8). VIA may report a spare slot at\n * index 0; GET_CURRENT_LAYER and keymap/encoder commands use the same 1–8\n * index. Keychron Launcher writes GET_BUFFER offset 14 * 3 when the mouse\n * reports current layer 3.\n */\nexport const KEYCHRON_NAPE_LAYER_COUNT = 8;\nexport const KEYCHRON_MISC_COMMAND = {\n"
+      },
+      {
+        "id": "trackball-route-chunk-431",
+        "upstreamSpanId": "V02-route-key",
+        "file": "remote/nape-main.js",
+        "startByte": 3689859,
+        "endByte": 3690016,
+        "startLine": 7,
+        "endLine": 7,
+        "sha256": "0eb47e51443b74977d7ea98031578a432f7cfc5c2c9c1400ecea72c641c9bc28",
+        "literal": "{path:\"trackball/key\",loadChildren:()=>Promise.all([a.e(212),a.e(431),a.e(659),a.e(808)]).then(a.bind(a,91808)).then(tt=>tt.IndexModule),canActivate:[Br.q]},"
+      },
+      {
+        "id": "ui-click-emits-raw",
+        "upstreamSpanId": "V05-eight-row-layer",
+        "file": "remote/nape-431.9f049618158cc1d0.js",
+        "startByte": 17769,
+        "endByte": 17856,
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "872ef6ebe583e3e44547c25dc584391b61d4fee6c3de0baebcd36bd92a13fdc7",
+        "literal": "clickLayer(t){this.angleVisable=!0,this.currentLayer=t,this.currentLayerChange.emit(t)}"
+      }
+    ]
+  }
 }

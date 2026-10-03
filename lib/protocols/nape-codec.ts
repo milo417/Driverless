@@ -12,7 +12,6 @@ export const NAPE_COMMAND = {
   pollingGet: 0x0d,
   pollingSet: 0x0e,
   orientationGet: 0x20,
-  orientationSet: 0x34,
   dpiStageGet: 0x21,
   dpiStageSet: 0x22,
   dpiValueSet: 0x23,
@@ -50,6 +49,7 @@ export interface NapeSnapshot {
   connection: NapeConnection;
   firmware: string;
   layerCount: number;
+  /** Literal wire layer ID (1–8); layer tables use dense rows at currentLayer - 1. */
   currentLayer: number;
   currentOrientation: number;
   layerOrientations: number[];
@@ -131,7 +131,7 @@ export function decodeNapeLayerCount(view: DataView): number {
 
 export function decodeNapeCurrentLayer(view: DataView): number {
   const layer = decodeNapeReply(view, NAPE_COMMAND.currentLayer)[1];
-  if (layer > 7) throw new Error('Unsupported Nape current layer.');
+  if (layer < 1 || layer > 8) throw new Error('Unsupported Nape current layer.');
   return layer;
 }
 
@@ -223,7 +223,7 @@ export function encodeNapeActiveDpiStage(stage: number): Uint8Array<ArrayBuffer>
 }
 
 export function encodeNapeLayer(layer: number): Uint8Array<ArrayBuffer> {
-  if (!Number.isInteger(layer) || layer < 0 || layer > 7) throw new Error('Unsupported Nape layer.');
+  if (!Number.isInteger(layer) || layer < 1 || layer > 8) throw new Error('Unsupported Nape layer.');
   return encodeNapeCommand(NAPE_COMMAND.user, NAPE_COMMAND.layerSet, [layer]);
 }
 
@@ -236,8 +236,8 @@ export function encodeNapePolling(usbExponent: number, receiverExponent: number)
 export function encodeNapeOrientation(layer: number, degrees: number): Uint8Array<ArrayBuffer> {
   if (
     !Number.isInteger(layer) ||
-    layer < 0 ||
-    layer > 7 ||
+    layer < 1 ||
+    layer > 8 ||
     !Number.isInteger(degrees) ||
     degrees < 0 ||
     degrees > 315 ||
@@ -246,9 +246,7 @@ export function encodeNapeOrientation(layer: number, degrees: number): Uint8Arra
     throw new Error('Unsupported Nape layer or orientation.');
   }
   const index = degrees / 45;
-  return layer === 0
-    ? encodeNapeCommand(NAPE_COMMAND.user, NAPE_COMMAND.orientationSet, [index])
-    : encodeNapeCommand(NAPE_COMMAND.user, NAPE_COMMAND.layerOrientationSet, [layer, index]);
+  return encodeNapeCommand(NAPE_COMMAND.user, NAPE_COMMAND.layerOrientationSet, [layer, index]);
 }
 
 export function napeSnapshotKey(snapshot: NapeSnapshot): string {

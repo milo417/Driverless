@@ -7,6 +7,7 @@ const channel = () => ({
   outputReports: [{ reportId: 0, items: [{ reportSize: 8, reportCount: 32 }] }]
 });
 
+// Wire layer IDs are 1–8; only this fake's dense memory rows subtract one.
 // Device memory is independent of the production codec and returned UI state.
 export class NapeBindingsDevice extends EventTarget {
   vendorId = 0x3434;
@@ -18,7 +19,7 @@ export class NapeBindingsDevice extends EventTarget {
   sent = [];
   mutations = [];
   firmware = '1.3.0';
-  layer = 0;
+  layer = 1;
   layerCount = 3;
   stages = [400, 800, 1600];
   active = 1;
@@ -80,6 +81,19 @@ export class NapeBindingsDevice extends EventTarget {
     const b = new Uint8Array(32);
     b[0] = p[0];
     b[1] = p[1];
+    const addressedLayer =
+      p[0] === 0x12
+        ? ((p[1] << 8) | p[2]) / 14
+        : [0x05, 0x14, 0x15].includes(p[0])
+          ? p[1]
+          : p[0] === 0xa7 && [0x2d, 0x38, 0x39].includes(p[1])
+            ? p[2]
+            : undefined;
+    if (
+      addressedLayer !== undefined &&
+      (!Number.isInteger(addressedLayer) || addressedLayer < 1 || addressedLayer > this.layerCount)
+    )
+      throw new Error('Invalid wire layer address');
     let domain = 'core',
       write = false,
       ack = true;
@@ -93,31 +107,32 @@ export class NapeBindingsDevice extends EventTarget {
     else if (p[0] === 0x12) {
       domain = 'buttons';
       const offset = (p[1] << 8) | p[2];
-      if (offset % 14 || p[3] !== 14 || !this.keymaps[offset / 14]) throw new Error('Invalid keymap address');
+      if (offset % 14 || p[3] !== 14 || !this.keymaps[offset / 14 - 1])
+        throw new Error('Invalid keymap address');
       b.set(p.slice(1, 4), 1);
-      this.keymaps[offset / 14].forEach((v, i) => b.set([v >> 8, v & 255], 4 + i * 2));
+      this.keymaps[offset / 14 - 1].forEach((v, i) => b.set([v >> 8, v & 255], 4 + i * 2));
     } else if (p[0] === 0x14) {
       domain = 'encoder';
       b.set(p.slice(1, 4), 1);
-      const value = this.encoders[p[1]][p[3]];
+      const value = this.encoders[p[1] - 1][p[3]];
       b.set([value >> 8, value & 255], 4);
     } else if (p[0] === 0x05) {
       write = true;
       b.set(p.slice(1), 1);
       if (p[2] !== 0 || p[3] > 5) throw new Error('Invalid physical button address');
-      if (!this.ignoreWrites) this.keymaps[p[1]][p[3]] = (p[4] << 8) | p[5];
+      if (!this.ignoreWrites) this.keymaps[p[1] - 1][p[3]] = (p[4] << 8) | p[5];
     } else if (p[0] === 0x15) {
       write = true;
       b.set(p.slice(1), 1);
       if (p[2] !== 0 || p[3] > 1) throw new Error('Invalid encoder address');
-      if (!this.ignoreWrites) this.encoders[p[1]][p[3]] = (p[4] << 8) | p[5];
+      if (!this.ignoreWrites) this.encoders[p[1] - 1][p[3]] = (p[4] << 8) | p[5];
     } else if (p[0] === 0xa7) {
       switch (p[1]) {
         case 0x20:
-          b[2] = this.layerAngles[this.layer];
+          b[2] = this.layerAngles[this.layer - 1];
           break;
         case 0x38:
-          b[2] = this.layerAngles[p[2]];
+          b[2] = this.layerAngles[p[2] - 1];
           break;
         case 0x3c:
           b[2] = this.stages.length;
@@ -148,15 +163,10 @@ export class NapeBindingsDevice extends EventTarget {
           write = true;
           if (!this.ignoreWrites) this.layer = p[2];
           break;
-        case 0x34:
-          write = true;
-          ack = false;
-          if (!this.ignoreWrites) this.layerAngles[0] = p[2];
-          break;
         case 0x39:
           write = true;
           ack = false;
-          if (!this.ignoreWrites) this.layerAngles[p[2]] = p[3];
+          if (!this.ignoreWrites) this.layerAngles[p[2] - 1] = p[3];
           break;
         case 0x22:
           write = true;

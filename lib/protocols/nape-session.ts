@@ -281,21 +281,21 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     const firmware = decodeNapeFirmware(await this.query(NAPE_COMMAND.firmware));
     const layerCount = decodeNapeLayerCount(await this.query(NAPE_COMMAND.layerCount));
     const currentLayer = decodeNapeCurrentLayer(await this.query(NAPE_COMMAND.currentLayer));
-    if (currentLayer >= layerCount)
+    if (currentLayer > layerCount)
       throw this.fail('protocol', 'Nape current layer exceeds the reported layer count.');
     const currentOrientation = decodeNapeOrientation(
       await this.query(NAPE_COMMAND.user, NAPE_COMMAND.orientationGet),
       NAPE_COMMAND.orientationGet
     );
     const layerOrientations: number[] = [];
-    for (let layer = 0; layer < layerCount; layer++)
+    for (let layer = 1; layer <= layerCount; layer++)
       layerOrientations.push(
         decodeNapeOrientation(
           await this.query(NAPE_COMMAND.user, NAPE_COMMAND.layerOrientationGet, [layer]),
           NAPE_COMMAND.layerOrientationGet
         )
       );
-    if (currentOrientation !== layerOrientations[currentLayer])
+    if (currentOrientation !== layerOrientations[currentLayer - 1])
       throw this.fail('protocol', 'Nape current orientation does not match the active layer.');
     const dpiGearCount = decodeNapeDpiGearCount(
       await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiGearCountGet)
@@ -313,7 +313,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     const polling = decodeNapePolling(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.pollingGet));
     const buttonKeymaps = await this.optionalBinding('buttonKeymaps', async () => {
       const rows: number[][] = [];
-      for (let layer = 0; layer < layerCount; layer++)
+      for (let layer = 1; layer <= layerCount; layer++)
         rows.push(
           decodeNapeKeys(
             await this.exchange(
@@ -330,7 +330,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
     });
     const encoderKeymaps = await this.optionalBinding('encoderKeymaps', async () => {
       const rows: number[][] = [];
-      for (let layer = 0; layer < layerCount; layer++) {
+      for (let layer = 1; layer <= layerCount; layer++) {
         const row: number[] = [];
         for (let direction = 0; direction < 2; direction++)
           row.push(
@@ -432,8 +432,8 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
         {
           id: 'trackballOrientation',
           label: {
-            zh: `轨迹球方向（第 ${snapshot.currentLayer + 1} 层）`,
-            en: `Trackball orientation (layer ${snapshot.currentLayer + 1})`
+            zh: `轨迹球方向（第 ${snapshot.currentLayer} 层）`,
+            en: `Trackball orientation (layer ${snapshot.currentLayer})`
           },
           section: 'performance',
           fields: [
@@ -462,7 +462,7 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
               key: 'layer',
               label: { zh: '层', en: 'Layer' },
               kind: 'number',
-              current: snapshot.currentLayer + 1,
+              current: snapshot.currentLayer,
               options: snapshot.layerOrientations.map((_degrees, index) => index + 1)
             }
           ]
@@ -708,22 +708,21 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
           setting: 'settingGroup'
         });
       if (id === 'activeLayer') {
-        const requested = values.layer;
-        if (!Number.isInteger(requested) || requested < 1 || requested > this.shown.layerCount)
+        const target = values.layer;
+        if (!Number.isInteger(target) || target < 1 || target > this.shown.layerCount)
           throw this.fail('invalid-value', 'Unsupported Nape active layer.', {
             setting: 'settingGroup'
           });
-        const target = requested - 1,
-          shown = napeSnapshotKey(this.shown);
+        const shown = napeSnapshotKey(this.shown);
         return () =>
           this.write(
             shown,
             snapshot => {
-              if (target >= snapshot.layerCount || snapshot.layerOrientations.length !== snapshot.layerCount)
+              if (target > snapshot.layerCount || snapshot.layerOrientations.length !== snapshot.layerCount)
                 throw this.fail('stale', 'Nape layer table changed. Refresh settings.', CHANGED);
               const expected = structuredClone(snapshot);
               expected.currentLayer = target;
-              expected.currentOrientation = expected.layerOrientations[target];
+              expected.currentOrientation = expected.layerOrientations[target - 1];
               return { packet: encodeNapeLayer(target), expected };
             },
             { command: NAPE_COMMAND.user, subcommand: NAPE_COMMAND.layerSet }
@@ -737,13 +736,13 @@ class Session extends HidSession<NapeDeviceState, NapeSnapshot> implements NapeS
         this.write(shown, snapshot => {
           if (
             snapshot.currentLayer !== layer ||
-            snapshot.currentOrientation !== snapshot.layerOrientations[layer]
+            snapshot.currentOrientation !== snapshot.layerOrientations[layer - 1]
           ) {
             throw this.fail('stale', 'Nape active layer or orientation changed. Refresh settings.', CHANGED);
           }
           const expected = structuredClone(snapshot);
           expected.currentOrientation = degrees;
-          expected.layerOrientations[layer] = degrees;
+          expected.layerOrientations[layer - 1] = degrees;
           return { packet: encodeNapeOrientation(layer, degrees), expected };
         });
     });
