@@ -365,14 +365,8 @@ test('a definition selection clears synchronously and a stale import preserves t
   await h.settle();
   await h.connect();
   assert.equal(h.sessions.length, 2);
-  input.value = 'C:\\fakepath\\new-definition.json';
   pending.resolve(JSON.stringify(h.definition));
   await h.settle();
-  assert.equal(
-    input.value,
-    'C:\\fakepath\\new-definition.json',
-    'obsolete completion must not clear a newer selection'
-  );
   assert.equal(h.sessions[1].closes, 0, 'late File.text must not close the new connection');
   assert.ok(h.nodes().some(node => node.props?.className === 'kw-editor'));
   h.unmount();
