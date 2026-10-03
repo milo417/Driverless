@@ -573,3 +573,111 @@ test('review stages one retained key without HID, preserves another edit and cle
     dom.window.close();
   }
 });
+
+const { KeyboardSnapshotComparison } = await vite.ssrLoadModule(
+  '/components/keyboard-snapshot-comparison.tsx'
+);
+const { parseKeyboardSnapshot } = await vite.ssrLoadModule('/lib/keyboard-snapshot.ts');
+const snapshotMarkup = (changes = {}) => {
+  const snapshot = parseKeyboardSnapshot({
+    schemaVersion: 1,
+    kind: 'via-keymap-readback',
+    definition: { name: '<Saved name>', matrix: { rows: 1, cols: 2 }, layouts: { keymap: [['0,0']] } },
+    layerCount: 2,
+    keymap: [[[0, 4]], [[1, 65535]]]
+  });
+  return renderToStaticMarkup(
+    React.createElement(KeyboardSnapshotComparison, {
+      snapshot,
+      filename: '<file>.json',
+      model: 'Editor model',
+      readback: { ...snapshot, keymap: [[[0, 4]], [[1, 0xabcd]]] },
+      layer: 0,
+      onLayer() {},
+      onRemove() {},
+      updating: false,
+      en: true,
+      ...changes
+    })
+  );
+};
+
+test('snapshot UI labels comparison provenance, full matrix counts and independent empty selected layer', () => {
+  const html = snapshotMarkup();
+  for (const text of [
+    'Saved file',
+    'Readback shown in editor',
+    'File type: VIA readback',
+    'Editor model',
+    '1 of 4 matrix positions differ across 2 layers.',
+    'No differences on layer 0; 1 on other layers.',
+    'Layer 1 · 1 difference',
+    'same keyboard or firmware',
+    'External changes appear after you use Refresh.',
+    'Comparison layer',
+    'Remove comparison'
+  ])
+    assert.ok(html.includes(text), text);
+  assert.ok(html.includes('&lt;file&gt;.json'));
+  assert.ok(html.includes('&lt;Saved name&gt;'));
+  assert.ok(!html.includes('Restore'));
+  assert.ok(!html.includes('Apply'));
+});
+
+test('snapshot UI shows hex for named and unknown values and prominently marks simulated demo files', () => {
+  const saved = parseKeyboardSnapshot({
+    schemaVersion: 1,
+    kind: 'local-keyboard-demo',
+    definition: { name: 'Demo', matrix: { rows: 1, cols: 2 } },
+    layerCount: 1,
+    keymap: [[[4, 65535]]]
+  });
+  const html = snapshotMarkup({ snapshot: saved, readback: { ...saved, keymap: [[[5, 0xabcd]]] }, layer: 0 });
+  for (const text of [
+    'Demo file — simulated values',
+    '0x0004',
+    '0x0005',
+    '0xFFFF',
+    '0xABCD',
+    '2 of 2 matrix positions differ'
+  ])
+    assert.ok(html.includes(text), text);
+  assert.equal((html.match(/<tr>/g) ?? []).length, 3);
+  const vial = snapshotMarkup({ snapshot: { ...saved, kind: 'vial-keymap-readback' } });
+  assert.ok(vial.includes('File type: Vial readback'));
+});
+
+test('snapshot UI never shows stale counts during operations and explains strict shape mismatch', () => {
+  const pending = snapshotMarkup({ updating: true });
+  assert.ok(pending.includes('Updating editor readback…'));
+  assert.ok(!pending.includes('matrix positions differ'));
+  assert.ok(!pending.includes('<table'));
+  const mismatch = snapshotMarkup({
+    readback: { matrix: { rows: 1, cols: 1 }, layerCount: 1, keymap: [[[4]]] }
+  });
+  assert.ok(mismatch.includes('These matrix sizes cannot be compared.'));
+  assert.ok(mismatch.includes('2 × 1 × 2'));
+  assert.ok(mismatch.includes('1 × 1 × 1'));
+  assert.ok(!mismatch.includes('<table'));
+});
+
+test('snapshot UI renders all 256 selected-layer differences and full all-layer summary', () => {
+  const keymap = Array.from({ length: 16 }, () => Array.from({ length: 8 }, () => Array(32).fill(4)));
+  const snapshot = parseKeyboardSnapshot({
+    schemaVersion: 1,
+    kind: 'via-keymap-readback',
+    definition: { name: 'Maximum', matrix: { rows: 8, cols: 32 } },
+    layerCount: 16,
+    keymap
+  });
+  const html = snapshotMarkup({
+    snapshot,
+    readback: { ...snapshot, keymap: keymap.map(layer => layer.map(row => row.map(() => 5))) },
+    layer: 15
+  });
+  assert.ok(html.includes('4096 of 4096 matrix positions differ across 16 layers.'));
+  assert.equal((html.match(/<tr>/g) ?? []).length, 257);
+  assert.ok(html.includes('<td>15</td><td>7</td><td>31</td>'));
+  const equal = snapshotMarkup({ snapshot, readback: snapshot });
+  assert.ok(equal.includes('No numerical differences in these 4096 matrix positions.'));
+});

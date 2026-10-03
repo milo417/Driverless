@@ -16,6 +16,12 @@ import {
 } from 'lucide-react';
 import { SiteHeader } from '@/components/site/site-header';
 import { Button } from '@/components/ui/button';
+import { KeyboardSnapshotComparison } from '@/components/keyboard-snapshot-comparison';
+import {
+  KEYBOARD_SNAPSHOT_MAX_BYTES,
+  parseKeyboardSnapshot,
+  type KeyboardSnapshot
+} from '@/lib/keyboard-snapshot';
 import { I18nProvider, useI18n } from '@/lib/i18n';
 import { downloadJson, getHid } from '@/lib/hid';
 import {
@@ -259,6 +265,16 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
   const [draft, setDraft] = useState<number | null>(null);
   const [operation, setOperation] = useState<Operation>(null);
   const [error, setError] = useState('');
+  const [comparison, setComparison] = useState<{
+    snapshot: KeyboardSnapshot;
+    filename: string;
+    sessionId: number;
+  } | null>(null);
+  const [comparisonError, setComparisonError] = useState('');
+  const [comparisonReading, setComparisonReading] = useState(false);
+  const [comparisonLayer, setComparisonLayer] = useState(0);
+  const comparisonImport = useRef(0);
+  const comparisonInput = useRef<HTMLInputElement>(null);
   const [failedDrafts, setFailedDrafts] = useState<KeyboardDraft[]>([]);
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState<(typeof groups)[number]>('all');
@@ -319,8 +335,56 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     latestDraft.current = null;
   }
   function clearReadback() {
+    removeComparison();
     setState(null);
     setDraft(null);
+  }
+  function removeComparison() {
+    comparisonImport.current++;
+    setComparison(null);
+    setComparisonError('');
+    setComparisonReading(false);
+  }
+  async function importComparison(file?: File) {
+    // The import has no session operation: it only owns a local projection.
+    if (!file || !state || demo || lock.current || pendingClose || !session.current) return;
+    const token = ++comparisonImport.current;
+    const deviceGeneration = generation.current;
+    const owner = session.current;
+    const ownerId = sessionId.current;
+    const current = () =>
+      alive.current &&
+      token === comparisonImport.current &&
+      deviceGeneration === generation.current &&
+      owner === session.current &&
+      ownerId === sessionId.current;
+    setComparisonReading(true);
+    setComparisonError('');
+    try {
+      if (file.size > KEYBOARD_SNAPSHOT_MAX_BYTES)
+        throw new Error(l('比较文件不能超过 4 MiB。', 'Comparison files must be 4 MiB or smaller.'));
+      const text = await file.text();
+      if (!current()) return;
+      let raw: unknown;
+      try {
+        raw = JSON.parse(text);
+      } catch {
+        throw new Error(l('比较文件必须是有效的 JSON。', 'Comparison file must contain valid JSON.'));
+      }
+      const snapshot = parseKeyboardSnapshot(raw);
+      setComparison({ snapshot, filename: file.name, sessionId: ownerId });
+      setComparisonLayer(layer);
+    } catch (cause) {
+      if (current())
+        setComparisonError(
+          cause instanceof Error
+            ? cause.message
+            : l('无法读取比较文件。', 'Could not read the comparison file.')
+        );
+    } finally {
+      // A device operation can obsolete this read without replacing/removing the panel.
+      if (alive.current && token === comparisonImport.current) setComparisonReading(false);
+    }
   }
   async function release() {
     const current = session.current;
@@ -772,7 +836,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
           <div className="kw-actions">
             <input
               ref={fileInput}
-              className="sr-only"
+              hidden
               type="file"
               accept="application/json,.json"
               aria-label={l('导入 VIA 定义', 'Import VIA definition')}
@@ -904,8 +968,38 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                       {l('导出键位', 'Export')}
                     </Button>
                   )}
+                  {state && !demo && !busy && !pendingClose && (
+                    <>
+                      <input
+                        ref={comparisonInput}
+                        hidden
+                        type="file"
+                        accept="application/json,.json"
+                        aria-label={l('比较已保存文件', 'Compare saved file')}
+                        onChange={event => {
+                          const file = event.target.files?.[0];
+                          event.target.value = '';
+                          void importComparison(file);
+                        }}
+                      />
+                      <Button variant="ghost" onClick={() => comparisonInput.current?.click()}>
+                        <FileJson />
+                        {l('比较已保存文件', 'Compare saved file')}
+                      </Button>
+                    </>
+                  )}
                 </div>
               </div>
+              {comparisonReading && (
+                <p className="kw-notice" role="status">
+                  {l('正在读取比较文件…', 'Reading comparison file…')}
+                </p>
+              )}
+              {comparisonError && (
+                <p className="kw-error" role="alert">
+                  {comparisonError}
+                </p>
+              )}
               <div className="kw-layer-row">
                 <span>
                   <Layers size={15} />
@@ -956,6 +1050,19 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                 </p>
               )}
             </section>
+            {state && !demo && comparison && comparison.sessionId === visibleSessionId && (
+              <KeyboardSnapshotComparison
+                snapshot={comparison.snapshot}
+                filename={comparison.filename}
+                readback={state}
+                model={state.model}
+                layer={comparisonLayer}
+                onLayer={setComparisonLayer}
+                onRemove={removeComparison}
+                updating={busy || pendingClose}
+                en={en}
+              />
+            )}
             {keymap && (
               <section
                 ref={editor}
