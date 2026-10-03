@@ -306,6 +306,7 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
     const reading = readDarmosharkSettings(snapshot, this.candidate);
     this.readIssues = reading.issues;
     const power = decodeDarmosharkPower(snapshot.power, this.candidate);
+    const charging = power.charge === 1 || (power.variant === 'dms' && power.charge === 3);
     // A value this build cannot interpret keeps the device, read-only, with the field
     // named. Everything the unread value would have positioned is withheld whole rather
     // than shortened; the battery record is independent and still reads.
@@ -329,7 +330,7 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
           label: { zh: '部分设置暂不可读', en: 'Some settings unreadable' },
           message: `Darmoshark ${issue.field}${issue.offset === undefined ? '' : ` at byte ${issue.offset}`}: ${issue.reason}`
         })),
-        telemetry: { batteryPercent: power.battery, charging: power.charge === 1 }
+        telemetry: { batteryPercent: power.battery, charging }
       };
       return this.showState(degraded, snapshot);
     }
@@ -474,6 +475,7 @@ class Session extends HidSession<DeviceRuntimeState, DarmosharkSnapshot> impleme
         dpiStages: stages,
         pollingRateHz: config.pollingRate,
         batteryPercent: power.battery,
+        charging,
         sleepTimeoutSeconds: config.sleepSeconds
       }
     };
