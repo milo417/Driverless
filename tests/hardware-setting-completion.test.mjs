@@ -10,6 +10,11 @@ const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
+const { dpiScalarSource, dpiDraftKey } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
+const { rememberSettingDraft, settingDraftScope, settingGroupDraftBaseline } = await vite.ssrLoadModule(
+  '/lib/protocols/setting-drafts.ts'
+);
+
 const group = {
   id: 'profile-mode',
   draftScope: 'device',
@@ -161,11 +166,6 @@ for (const outcome of ['mismatched', 'newer-edit'])
       assert.equal(button('保存').disabled, true);
     });
   });
-
-const { dpiScalarSource, dpiDraftKey } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
-const { rememberSettingDraft, settingDraftScope, settingGroupDraftBaseline } = await vite.ssrLoadModule(
-  '/lib/protocols/setting-drafts.ts'
-);
 
 // Exercise the actual controls and keyed publication boundary with retained
 // submitted stores. The protocol issuer is represented by its public result.
@@ -346,3 +346,130 @@ for (const shape of ['scalar', 'group'])
     test(`actual ${shape} controls: ${outcome} completion uses the shared receipt and exact submission`, async () => {
       await withTransitionControls(shape, outcome);
     });
+
+for (const outcome of ['success', 'failed', 'newer-edit', 'reconnect'])
+  test(`overall brightness raw number group: ${outcome} uses actual lighting controls and draft ownership`, async () => {
+    const dom = new JSDOM('<main></main>');
+    const globals = { window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true };
+    const previous = new Map(
+      Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)])
+    );
+    let root;
+    try {
+      for (const [key, value] of Object.entries(globals))
+        Object.defineProperty(globalThis, key, { configurable: true, writable: true, value });
+      root = createRoot(document.querySelector('main'));
+      const controls = hardwareControlsProps();
+      const brightness = {
+        id: 'overallBrightness',
+        label: { zh: '整体亮度', en: 'Overall brightness' },
+        section: 'lighting',
+        fields: [
+          {
+            key: 'level',
+            label: { zh: '亮度（0–255）', en: 'Brightness (0–255)' },
+            kind: 'number',
+            current: 127,
+            min: 0,
+            max: 255,
+            step: 1
+          }
+        ]
+      };
+      let state = {
+          adapterId: 'razer-mouse-config',
+          model: 'Razer Basilisk V3',
+          connection: 'wired',
+          writeMode: 'experimental-device',
+          hardwareVerified: false,
+          settingGroups: [brightness],
+          telemetry: {}
+        },
+        accept,
+        finish;
+      const cache = controls.settingDraftCache;
+      const key = 'group:overallBrightness';
+      const render = () =>
+        root.render(
+          React.createElement(HardwareControls, {
+            ...controls,
+            state,
+            connected: true,
+            initialTab: 'lighting',
+            onApplyCommand(command, onAccepted) {
+              assert.deepEqual(command, {
+                kind: 'settingGroup',
+                groupId: brightness.id,
+                values: { level: 128 }
+              });
+              accept = onAccepted;
+              return new Promise(resolve => {
+                finish = resolve;
+              });
+            }
+          })
+        );
+      const save = () => [...document.querySelectorAll('button')].find(node => node.textContent === '保存');
+      const edit = value =>
+        rememberSettingDraft(
+          cache,
+          key,
+          settingDraftScope(state, controls.dpiSessionId),
+          settingGroupDraftBaseline(brightness),
+          { fields: { level: value }, color: '' }
+        );
+      await act(async () => render());
+      const input = document.querySelector('input[type="number"]');
+      assert.equal(input.value, '127');
+      assert.deepEqual([input.min, input.max, input.step], ['0', '255', '1']);
+      assert.equal(save().disabled, true);
+      await act(async () => {
+        edit(256);
+        render();
+      });
+      assert.equal(save().disabled, true, 'out-of-range raw draft cannot apply');
+      await act(async () => {
+        edit(128);
+        render();
+      });
+      assert.equal(save().disabled, false);
+      await act(async () => save().click());
+      assert.equal(typeof accept, 'function');
+      if (outcome === 'newer-edit')
+        await act(async () => {
+          edit(129);
+          render();
+        });
+      const retained = cache.get(key);
+      if (outcome === 'reconnect') {
+        // A new session on the same device cannot consume the old session's draft.
+        controls.dpiSessionId = 'reconnected-same-hid-object';
+      }
+      const next = {
+        ...state,
+        settingGroups: [{ ...brightness, fields: [{ ...brightness.fields[0], current: 128 }] }]
+      };
+      await act(async () => {
+        if (outcome !== 'failed' && outcome !== 'reconnect') accept({ state: next });
+        if (outcome !== 'failed') state = next;
+        flushSync(render);
+        finish(outcome === 'failed' || outcome === 'reconnect' ? undefined : { state: next });
+      });
+      if (outcome === 'success') {
+        assert.equal(cache.get(key), undefined);
+        assert.equal(document.querySelector('input[type="number"]').value, '128');
+        assert.equal(save().disabled, true);
+      } else {
+        assert.equal(cache.get(key), retained);
+        if (outcome === 'failed') assert.equal(save().disabled, false);
+        else assert.ok(document.body.textContent.includes('配置已改变，草稿已保留'));
+      }
+    } finally {
+      if (root) await act(async () => root.unmount());
+      for (const [key, descriptor] of previous) {
+        if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+        else delete globalThis[key];
+      }
+      dom.window.close();
+    }
+  });

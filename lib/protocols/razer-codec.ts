@@ -1,4 +1,5 @@
 export type RazerRead =
+  | 'overall-brightness'
   | 'dpi-stages'
   | 'polling-rate'
   | 'battery'
@@ -12,6 +13,7 @@ export type RazerRead =
   | 'mouse-firmware'
   | 'rotation';
 export type RazerWrite =
+  | { operation: 'set-overall-brightness'; transaction: number; level: number }
   | { operation: 'set-rotation'; transaction: number; enabled: number; degrees: number }
   | { operation: 'set-dpi-stages'; transaction: number; stages: RazerDpiStage[]; activeStage: number }
   | { operation: 'set-polling-rate'; transaction: number; value: number; selector?: 0 | 1 }
@@ -46,6 +48,7 @@ export interface RazerDpiStage {
 }
 
 const READS: Record<RazerRead, readonly [number, number, number, number]> = {
+  'overall-brightness': [0x0f, 0x84, 3, 1],
   'dpi-stages': [4, 0x86, 80, 1],
   'polling-rate': [0, 0xc0, 2, 1],
   battery: [7, 0x80, 2, 0],
@@ -86,6 +89,15 @@ function specification(
     profile.format !== 'captured-v4'
   )
     throw new Error('These power and indicator commands are only reviewed for Viper V4.');
+  if (query.operation === 'overall-brightness' || query.operation === 'set-overall-brightness') {
+    if (profile.format !== 'openrazer')
+      throw new Error('Overall brightness is only reviewed for the classic family path.');
+    if (query.operation === 'set-overall-brightness') {
+      if (!Number.isInteger(query.level) || query.level < 0 || query.level > 255)
+        throw new Error('Invalid Razer overall brightness.');
+      return [0x0f, 0x04, 3, 1];
+    }
+  }
   if (query.operation === 'set-rotation') {
     if (
       ![0, 1].includes(query.enabled) ||
@@ -439,7 +451,8 @@ export function encodeRazerWrite(
   if (query.operation === 'set-polling-rate') {
     if (profile.polling === 'legacy') frame[8] = 1000 / query.value;
     else frame[9] = 8000 / query.value;
-  } else if (query.operation === 'set-rotation') frame.set([1, query.enabled, query.degrees & 255], 8);
+  } else if (query.operation === 'set-overall-brightness') frame[10] = query.level;
+  else if (query.operation === 'set-rotation') frame.set([1, query.enabled, query.degrees & 255], 8);
   else if (query.operation === 'set-smart-height') frame.set([0, 4, 1, query.height], 8);
   else if (query.operation === 'set-sleep-timeout')
     new DataView(frame.buffer).setUint16(8, query.minutes * 60);
@@ -459,6 +472,13 @@ export function encodeRazerWrite(
   }
   frame[88] = razerChecksum(frame);
   return frame;
+}
+
+// OpenRazer consumes argument 2; storage/LED response echoes are not established.
+export function decodeRazerOverallBrightness(payload: Uint8Array): number {
+  if (!(payload instanceof Uint8Array) || payload.length !== 3)
+    throw new Error('Invalid Razer overall brightness reply.');
+  return payload[2];
 }
 
 // Preserve raw values even when the current firmware returns an uneditable setting.

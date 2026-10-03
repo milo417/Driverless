@@ -308,6 +308,11 @@ function featurePolicy(
       readOnlyFeatures: [...(source.readOnlyFeatures ?? []), 'battery']
     };
   }
+  if (
+    adapterId === 'razer-mouse-config' &&
+    RAZER_BROWSER_CANDIDATES.some(row => row.productId === productId && row.overallBrightness)
+  )
+    source = { ...source, conditionalFeatures: [...(source.conditionalFeatures ?? []), 'lighting'] };
   let features = [...(source.features ?? [])],
     conditionalFeatures = [...(source.conditionalFeatures ?? [])];
   const readOnlyFeatures = [...(source.readOnlyFeatures ?? [])];
@@ -699,6 +704,15 @@ export function adapterFunctions(adapter: AdapterCandidate, en: boolean) {
     return en
       ? 'Read battery and firmware, then edit up to seven independent X/Y DPI stages, stage count, active stage, polling, LOD, Motion Sync, angle snapping, angle, sleep, four-part debounce, SPDT, competitive mode, lift/wheel debounce, DPI colors/effects and named button actions in settings bank 1; receiver transactions verify the attached mouse and every write requires independent readback'
       : '读取电量和固件，并在设置组 1 读取和修改最多七档独立 X/Y DPI、档数、当前档位、回报率、LOD、Motion Sync、直线修正、角度、休眠、四段去抖、SPDT、竞技模式、抬起/滚轮消抖、DPI 颜色灯效和已接入的按键动作；接收器操作核验所连接的鼠标，每次写入独立回读';
+  if (
+    adapter.adapterId === 'razer-mouse-config' &&
+    RAZER_BROWSER_CANDIDATES.some(
+      row => row.vendorId === adapter.vendorId && row.productId === adapter.productId && row.overallBrightness
+    )
+  )
+    return en
+      ? 'Read and change current DPI and polling; valid replies also enable stage editing and overall brightness (0–255), with independent readback. No hardware verification; macOS may require Input Monitoring permission for the browser'
+      : '读取和调节当前 DPI、回报率；有效回复还提供档位编辑和整体亮度（0–255），每次修改独立回读。未实机验证；macOS 可能需要浏览器的输入监控权限';
   if (adapter.adapterId === 'keychron-m6-config' && adapter.connection === 'receiver')
     return en
       ? 'M6 FFC1 interface on the shared Link-KM receiver: require exactly one active 3434:D060 from B5/03; read DPI stages, polling and battery; edit individual DPI stages, active stage, polling, LOD and sleep with independent identity/settings readback; other paired models are not established'
