@@ -45,8 +45,9 @@ import {
 import { useSettingDraft, SettingDraftReview } from './setting-draft-ui';
 import { settingGroupDraftState, type SettingDraftCache } from '@/lib/protocols/setting-drafts';
 import './hardware-settings.css';
+import type { HardwareControlsProps } from './hardware-controls';
 
-type ApplyCommand = (command: HardwareCommand) => void | Promise<DeviceRuntimeState | undefined>;
+type ApplyCommand = HardwareControlsProps['onApplyCommand'];
 
 function groupColorKeys(group: DeviceSettingGroup): string[] | null {
   if (!group.color) return null;
@@ -129,14 +130,14 @@ export function SettingGroupControl({
   const selectedPreset =
     presets?.find(preset => group.fields.every(field => preset.values[field.key] === values[field.key]))
       ?.id ?? '';
-  async function apply() {
+  function apply() {
     if (!editable || !valid || draft.conflict || !hasHardwareCommandChange(state, command)) return;
-    const next = await onApply(command);
-    if (next)
+    return onApply(command, next =>
       draft.confirm(
         settingGroupDraftState(next, group),
         canApplyHardwareCommand(next, command) && !hasHardwareCommandChange(next, command)
-      );
+      )
+    );
   }
   const immediateField =
     group.fields.length === 1 && group.fields[0].kind === 'boolean' && !colorKeys && !group.presets?.length

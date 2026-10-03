@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HardwareControls } from '../../components/mouse-controls/hardware-controls';
+import {
+  HardwareControls,
+  type HardwareControlsProps
+} from '../../components/mouse-controls/hardware-controls';
 import { I18nProvider } from '../../lib/i18n';
 import { createNapeSession } from '../../lib/protocols/nape-session';
-import { performHardwareCommand, type HardwareCommand } from '../../lib/protocols/hardware-commands';
+import { performHardwareCommand } from '../../lib/protocols/hardware-commands';
 import type { DeviceRuntimeState } from '../../lib/protocols/runtime';
 import { NapeBindingsDevice } from './nape-bindings-device.mjs';
 import { hardwareControlsProps } from './hardware-controls-props';
@@ -34,25 +37,27 @@ function App() {
     state = value;
     setCurrent(value);
   };
-  async function apply(command: HardwareCommand) {
+  const apply: HardwareControlsProps['onApplyCommand'] = async (command, onAccepted) => {
     setBusy(true);
     setError('');
     events.push({ type: 'submit', command });
     try {
       const result = await performHardwareCommand(session, command);
+      onAccepted?.(result);
       update(result);
       events.push({ type: 'confirmed', command });
       return result;
     } catch (failure) {
       const message = failure instanceof Error ? failure.message : String(failure);
       errors.push(message);
+      update(state);
       setError(message);
       events.push({ type: 'failed', command, message });
       return undefined;
     } finally {
       setBusy(false);
     }
-  }
+  };
   return (
     <I18nProvider>
       <p role="alert">{error}</p>
@@ -87,7 +92,10 @@ async function reset(options: { receiver?: boolean; drop?: string } = {}) {
     hidApi: Object.assign(new EventTarget(), { requestDevice: async () => [], getDevices: async () => [] })
   });
   state = await session.connect();
-  session.addEventListener('statechange', event => update?.((event as CustomEvent).detail));
+  session.addEventListener('statechange', event => {
+    // Keep failure snapshots; apply owns rendering after acceptance or rejection.
+    state = (event as CustomEvent<DeviceRuntimeState>).detail;
+  });
   root = createRoot(document.getElementById('root')!);
   root.render(<App />);
 }

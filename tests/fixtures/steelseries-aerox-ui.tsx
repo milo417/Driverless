@@ -43,20 +43,23 @@ function App() {
   const [controls] = useState(hardwareControlsProps);
   Object.assign(record, { state, busy: busy || forcedBusy, stale: stale || forcedStale, error });
   useEffect(() => {
-    const receive = (event: Event) => setState((event as CustomEvent<DeviceRuntimeState>).detail);
-    session.addEventListener('statechange', receive);
     session
       .connect()
-      .then(() => {
+      .then(next => {
+        setState(next);
         record.ready = true;
       })
       .catch(error => setError(String(error)));
     return () => {
-      session.removeEventListener('statechange', receive);
       void session.disconnect();
     };
   }, []);
-  async function execute(operation: () => Promise<DeviceRuntimeState>, command: unknown, recovery = false) {
+  async function execute(
+    operation: () => Promise<DeviceRuntimeState>,
+    command: unknown,
+    recovery = false,
+    onAccepted?: (next: DeviceRuntimeState) => void
+  ) {
     if (record.busy || (record.stale && !recovery)) return;
     setBusy(true);
     setError('');
@@ -64,6 +67,7 @@ function App() {
     try {
       const next = await operation();
       record.successes++;
+      onAccepted?.(next);
       setState(next);
       setStale(false);
       return next;
@@ -109,7 +113,9 @@ function App() {
         onApply={(kind, value, stage) =>
           execute(() => performHardwareWrite(session, kind, value, stage), { kind, value, stage })
         }
-        onApplyCommand={command => execute(() => performHardwareCommand(session, command), command)}
+        onApplyCommand={(command, onAccepted) =>
+          execute(() => performHardwareCommand(session, command), command, false, onAccepted)
+        }
       />
     </main>
   );

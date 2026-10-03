@@ -27,7 +27,7 @@ import {
   type MouseSession,
   type RuntimeAdapterMatch
 } from '@/lib/hid';
-import { HardwareControls } from '@/components/mouse-controls/hardware-controls';
+import { HardwareControls, type HardwareControlsProps } from '@/components/mouse-controls/hardware-controls';
 import { MacroDraftDownloads } from '@/components/mouse-controls/hardware-macros';
 import {
   canDispatchDpiOperation,
@@ -40,11 +40,7 @@ import { DpiOperationConflict, type DpiOperationRequest } from '@/lib/protocols/
 import { retainedDpiDraftsFor } from '@/lib/protocols/dpi-drafts';
 import { retainedButtonDraftsFor } from '@/lib/protocols/button-drafts';
 import { retainedSettingDraftsFor } from '@/lib/protocols/setting-drafts';
-import {
-  canDispatchHardwareCommand,
-  performHardwareCommand,
-  type HardwareCommand
-} from '@/lib/protocols/hardware-commands';
+import { canDispatchHardwareCommand, performHardwareCommand } from '@/lib/protocols/hardware-commands';
 import { confirmMacroDraftWrite, retainedMacroDraftsFor } from '@/lib/protocols/macro-drafts';
 import { closeRetainedMouseSessions, retainedMouseSessionsFor } from '@/lib/protocols/session-cleanup';
 import { deviceErrorData, type DeviceError } from '@/lib/protocols/core/device-error';
@@ -611,7 +607,7 @@ export function HardwareSession({
     void run(reconnect ? 'connect' : 'read', current => (reconnect ? current.connect() : current.read()));
   }
 
-  function applyCommand(command: HardwareCommand) {
+  const applyCommand: HardwareControlsProps['onApplyCommand'] = (command, onAccepted) => {
     if (
       busy ||
       !available ||
@@ -625,9 +621,12 @@ export function HardwareSession({
     return run(
       'write',
       current => performHardwareCommand(current, captured),
-      next => confirmMacroDraftWrite(macroDraftCache, captured, next, dpiSessionId)
+      next => {
+        confirmMacroDraftWrite(macroDraftCache, captured, next, dpiSessionId);
+        onAccepted?.(next);
+      }
     );
-  }
+  };
 
   async function findCandidates() {
     if (activeOperation.current === 'unmounted' || !lookupConsent || lookupLock.current) return;
