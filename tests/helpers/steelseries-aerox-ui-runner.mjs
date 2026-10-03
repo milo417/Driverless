@@ -18,8 +18,17 @@ const steps = [],
 let server, browser, socket, browserDone;
 const start = new Date().toISOString();
 const inputPaths = [
+  'package-lock.json',
+  'components/mouse-controls/hardware-controls.tsx',
+  'components/mouse-controls/hardware-settings.tsx',
+  'components/mouse-controls/setting-draft-ui.tsx',
+  'lib/protocols/hardware-commands.ts',
+  'lib/protocols/control-actions.ts',
+  'lib/protocols/setting-drafts.ts',
   'lib/protocols/steelseries-aerox-codec.ts',
   'lib/protocols/steelseries-aerox-session.ts',
+  'lib/protocols/steelseries-aerox-reactive.ts',
+  'tests/helpers/hardware-controls-props.ts',
   'tests/helpers/steelseries-aerox-device.mjs',
   'tests/helpers/steelseries-aerox-ui-runner.mjs',
   'tests/fixtures/steelseries-aerox-ui.html',
@@ -74,12 +83,31 @@ async function evaluate(expression) {
   return result.result.value;
 }
 const snapshot = () => evaluate('window.steelseriesUI.snapshot()');
+const mutatingFrames = state =>
+  state.sent.filter(frame => [0x2d, 0x2b, 0x23, 0x2a, 0x26, 0x11].includes(frame[0]));
+function assertMutationDelta(previous, next, commands) {
+  assert.deepEqual(
+    mutatingFrames(next)
+      .slice(mutatingFrames(previous).length)
+      .map(frame => frame[0]),
+    commands
+  );
+}
+const brightnessSection = `document.querySelector('input[aria-label="亮度（%）"]').closest('section')`;
+const brightnessUI = () =>
+  evaluate(`(()=>{const section=${brightnessSection};const buttons=[...section.querySelectorAll('button')];return{
+    value:section.querySelector('input[aria-label="亮度（%）"]').value,
+    disabled:section.querySelector('input[aria-label="亮度（%）"]').disabled,
+    saveDisabled:buttons.find(button=>button.textContent.trim()==='保存').disabled,
+    retained:buttons.some(button=>button.textContent.trim()==='取消修改'),
+    conflict:section.textContent.includes('配置已改变，草稿已保留')
+  };})()`);
 const visibleButtons = () =>
   evaluate(
     `[...document.querySelectorAll('button')].filter(e=>e.getClientRects().length).map(e=>({text:e.textContent.trim(),label:e.getAttribute('aria-label'),disabled:e.disabled}))`
   );
-async function button(label) {
-  const expression = `[...document.querySelectorAll('button')].find(e=>e.getClientRects().length&&(e.textContent.trim()===${JSON.stringify(label)}||e.getAttribute('aria-label')===${JSON.stringify(label)}))`;
+async function button(label, scope = 'document') {
+  const expression = `[...(${scope}).querySelectorAll('button')].find(e=>e.getClientRects().length&&(e.textContent.trim()===${JSON.stringify(label)}||e.getAttribute('aria-label')===${JSON.stringify(label)}))`;
   return expression;
 }
 async function click(expression) {
@@ -89,8 +117,8 @@ async function click(expression) {
   await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...point });
   await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...point });
 }
-async function clickButton(label) {
-  await click(await button(label));
+async function clickButton(label, scope = 'document') {
+  await click(await button(label, scope));
 }
 async function fill(label, value) {
   const expression = `document.querySelector('input[aria-label=${JSON.stringify(label)}]')`;
@@ -152,6 +180,8 @@ const record = {
   command: [process.execPath, ...process.argv.slice(1)],
   start,
   inputs,
+  input_scope:
+    'Explicit fixture, exercised UI/command sources and dependency lock; not a complete transitive source manifest.',
   browser: { executable: chrome, args: browserArgs },
   scope:
     'Real Chrome DOM and shared UI interactions with a synthetic Aerox transport. No physical HID or globally registered adapter.',
@@ -160,6 +190,7 @@ const record = {
   exit_code: null
 };
 try {
+  mkdirSync(out, { recursive: true });
   mkdirSync(profile);
   server = await createServer({
     root,
@@ -182,7 +213,7 @@ try {
         'lucide-react'
       ]
     },
-    server: { host: '127.0.0.1', port: 0, hmr: false, ws: false, watch: null }
+    server: { host: '127.0.0.1', port: 0, hmr: false, watch: null }
   });
   await server.listen();
   const address = server.httpServer.address();
@@ -238,6 +269,7 @@ try {
   let state = await snapshot();
   assert.equal(state.state.dpi.current, 800);
   assert.equal(state.saveCalls, 0);
+  assert.deepEqual(mutatingFrames(state), []);
   log('initial actual shared controls rendered without writes', { state });
   await fill('档位 2 X', 850);
   await until(
@@ -245,6 +277,7 @@ try {
     'invalid DPI locks Save all'
   );
   assert.equal((await snapshot()).saveCalls, 0);
+  assert.deepEqual(mutatingFrames(await snapshot()), []);
   log('invalid DPI draft disables Save all with zero writes');
   await fill('档位 2 X', 1600);
   await until(
@@ -252,25 +285,27 @@ try {
     'valid DPI enables Save all'
   );
   await clickButton('保存全部');
+  let previous = state;
   state = await actionDone(state.successes);
   assert.equal(state.state.dpi.current, 1600);
   assert.deepEqual(state.raw.table.codes, [8, 36, 36, 245, 0]);
-  assert.deepEqual(
-    state.sent.filter(row => [0x2d, 0x11].includes(row[0])).map(row => row[0]),
-    [0x2d, 0x11]
-  );
+  assertMutationDelta(previous, state, [0x2d, 0x11]);
   log('actual DPI edit click invokes 2D, independent reads and SAVE 11', { state });
   await clickButton('添加档位');
   await fill('档位 4 X', 3200);
   await clickButton('保存全部');
+  previous = state;
   state = await actionDone(state.successes);
+  assertMutationDelta(previous, state, [0x2d, 0x11]);
   assert.equal(state.raw.table.count, 4);
   assert.equal(state.raw.table.active, 1);
   log('actual Add stage and Save all preserve active selector', { state });
   const removed = state.raw.table.codes[3];
   await clickButton('删除档位 4');
   await clickButton('保存全部');
+  previous = state;
   state = await actionDone(state.successes);
+  assertMutationDelta(previous, state, [0x2d, 0x11]);
   assert.equal(state.raw.table.count, 3);
   assert.equal(state.raw.table.codes[3], removed);
   log('actual Remove stage preserves dormant encoded value', { state });
@@ -279,19 +314,95 @@ try {
   const pollButton = record.performanceButtons.find(row => row.text === '500 Hz' || row.text === '500');
   assert.ok(pollButton, '500 Hz polling button is present');
   await clickButton(pollButton.text);
+  previous = state;
   state = await actionDone(state.successes);
+  assertMutationDelta(previous, state, [0x2b, 0x11]);
   assert.equal(state.state.pollingRate.current, 500);
   assert.equal(state.raw.pollingCode, 2);
   log('actual polling selection uses shared scalar dispatch and 2B', { state });
   await clickButton('灯光');
   await fill('亮度（%）', 25);
-  await clickButton('保存');
+  assert.deepEqual(mutatingFrames(await snapshot()), mutatingFrames(state));
+  await clickButton('保存', brightnessSection);
+  previous = state;
   state = await actionDone(state.successes);
+  assertMutationDelta(previous, state, [0x23, 0x11]);
   assert.equal(state.raw.brightness, 25);
   assert.equal(state.state.dpi.current, 1600);
   assert.equal(state.raw.pollingCode, 2);
+  assert.deepEqual(
+    await brightnessUI(),
+    {
+      value: '25',
+      disabled: false,
+      saveDisabled: true,
+      retained: false,
+      conflict: false
+    },
+    'accepted brightness completion immediately clears the rendered draft'
+  );
   log('actual brightness group Save uses 23 and preserves DPI and polling', { state });
   await screenshot(`AEROX_UI_LIGHTING_RUN${run}.png`);
+  await fill('亮度（%）', 50);
+  assert.deepEqual(
+    await brightnessUI(),
+    {
+      value: '50',
+      disabled: false,
+      saveDisabled: false,
+      retained: true,
+      conflict: false
+    },
+    'the next grouped edit remains writable'
+  );
+  assert.deepEqual(mutatingFrames(await snapshot()), mutatingFrames(state));
+  await evaluate('window.steelseriesUI.ignoreNextSettings([0x23])');
+  await clickButton('保存', brightnessSection);
+  await until(async () => {
+    const next = await snapshot();
+    return next.stale && !next.busy && !!next.error;
+  }, 'ignored brightness SET rejects after independent readback');
+  previous = state;
+  state = await snapshot();
+  assertMutationDelta(previous, state, [0x23]);
+  assert.equal(state.successes, previous.successes);
+  assert.equal(state.saveCalls, previous.saveCalls);
+  assert.equal(state.raw.brightness, 25);
+  assert.equal(
+    state.state.settingGroups.find(group => group.fields.some(field => field.key === 'brightness')).fields[0]
+      .current,
+    25
+  );
+  assert.deepEqual(await brightnessUI(), {
+    value: '50',
+    disabled: true,
+    saveDisabled: true,
+    retained: true,
+    conflict: false
+  });
+  log('ignored brightness SET cannot complete or SAVE; submitted draft stays locked', { state });
+  await evaluate('window.steelseriesUI.ignoreNextSettings([]);window.steelseriesUI.read()');
+  previous = state;
+  state = await actionDone(state.successes);
+  assertMutationDelta(previous, state, []);
+  assert.equal(state.saveCalls, previous.saveCalls);
+  assert.deepEqual(await brightnessUI(), {
+    value: '50',
+    disabled: false,
+    saveDisabled: false,
+    retained: true,
+    conflict: false
+  });
+  await clickButton('取消修改', brightnessSection);
+  assert.deepEqual(await brightnessUI(), {
+    value: '25',
+    disabled: false,
+    saveDisabled: true,
+    retained: false,
+    conflict: false
+  });
+  assert.deepEqual(mutatingFrames(await snapshot()), mutatingFrames(state));
+  log('explicit read recovers without replay or draft loss; discard sends no write', { state });
   const writes = state.saveCalls;
   await evaluate('window.steelseriesUI.setBusy(true)');
   await until(
@@ -304,12 +415,23 @@ try {
     'stale control locking'
   );
   assert.equal((await snapshot()).saveCalls, writes);
+  assert.deepEqual(mutatingFrames(await snapshot()), mutatingFrames(state));
   await evaluate('window.steelseriesUI.setStale(false)');
   log('actual busy and stale controls lock without additional writes');
   await evaluate('window.steelseriesUI.setOptionalValues(9,101);window.steelseriesUI.read()');
-  state = await snapshot();
+  previous = state;
+  state = await actionDone(state.successes);
+  assertMutationDelta(previous, state, []);
   assert.equal(state.state.pollingRate, undefined);
-  assert.equal(state.state.settingGroups.length, 0);
+  assert.deepEqual(
+    state.state.settingGroups.map(group => group.id),
+    ['steelseries-aerox3-reactive']
+  );
+  assert.equal(
+    state.state.settingGroups.some(group => group.fields.some(field => field.key === 'brightness')),
+    false
+  );
+  assert.deepEqual(state.raw.reactive, previous.raw.reactive);
   assert.deepEqual(
     state.state.featureIssues.map(issue => issue.feature),
     ['polling-rate', 'lighting']
@@ -319,13 +441,24 @@ try {
     () => evaluate(`!document.querySelector('input[aria-label="亮度（%）"]')`),
     'unavailable brightness hidden'
   );
+  assert.equal(await evaluate(`!!document.querySelector('input[aria-label="原生颜色分量 1"]')`), true);
   log('local optional-domain failures remove only affected controls', { state });
   await evaluate('window.steelseriesUI.setOptionalValues(2,25);window.steelseriesUI.read()');
+  previous = state;
+  state = await actionDone(state.successes);
+  assertMutationDelta(previous, state, []);
   await until(
     () => evaluate(`!!document.querySelector('input[aria-label="亮度（%）"]')`),
     'brightness recovered'
   );
-  state = await snapshot();
+  assert.equal(state.state.pollingRate.current, 500);
+  assert.deepEqual(await brightnessUI(), {
+    value: '25',
+    disabled: false,
+    saveDisabled: true,
+    retained: false,
+    conflict: false
+  });
   assert.equal(state.state.featureIssues.length, 0);
   assert.equal(events.filter(event => event.method === 'Runtime.exceptionThrown').length, 0);
   log('fresh read restores optional controls without page or session replacement', { state });
