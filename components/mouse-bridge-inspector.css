@@ -1,0 +1,195 @@
+.mouse-bridge {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  color: var(--foreground);
+}
+.mouse-bridge h1 {
+  font-size: 28px;
+  line-height: 1.3;
+  margin: 16px 0 12px;
+}
+.mouse-bridge h2 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+.mouse-bridge h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+.mouse-bridge p {
+  margin: 12px 0;
+  color: var(--secondary-foreground);
+}
+.mouse-bridge > section {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mouse-bridge > section:last-child {
+  border-bottom: 0;
+}
+.mouse-bridge a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mouse-bridge code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.mouse-bridge pre {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mouse-bridge summary {
+  cursor: pointer;
+}
+.mouse-bridge__fields {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.mouse-bridge__fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 500;
+}
+.mouse-bridge__fields label span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.mouse-bridge__fields input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  background: var(--background);
+  font: inherit;
+}
+.mouse-bridge button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  transition: background-color 150ms ease;
+}
+.mouse-bridge button:hover:enabled {
+  background: var(--muted);
+}
+.mouse-bridge button[type='submit'] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.mouse-bridge button[type='submit']:hover:enabled {
+  background: var(--secondary-foreground);
+}
+.mouse-bridge button:disabled,
+.mouse-bridge input:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.mouse-bridge :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.mouse-bridge__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mouse-bridge p.mouse-bridge__status {
+  font-weight: 500;
+  color: var(--foreground);
+}
+.mouse-bridge p.mouse-bridge__error {
+  color: var(--destructive);
+  border-left: 2px solid var(--destructive);
+  padding-left: 12px;
+}
+.mouse-bridge__candidates {
+  border: 0;
+  padding: 0;
+  margin: 16px 0 0;
+  min-width: 0;
+}
+.mouse-bridge__candidates legend {
+  padding: 0 0 8px;
+  font-weight: 500;
+}
+.mouse-bridge__candidates > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+}
+.mouse-bridge__candidates input {
+  accent-color: var(--primary);
+  margin-top: 5px;
+}
+.mouse-bridge__candidates label > span > span {
+  display: block;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.mouse-bridge__evidence {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.mouse-bridge__evidence dl {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 16px 0;
+}
+.mouse-bridge__evidence dt {
+  color: var(--muted-foreground);
+}
+.mouse-bridge__evidence dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mouse-bridge__hex {
+  max-height: 240px;
+  overflow-y: auto;
+  word-break: break-all;
+}
+@media (max-width: 600px) {
+  .mouse-bridge {
+    padding: 24px 16px 32px;
+  }
+  .mouse-bridge h1 {
+    font-size: 24px;
+  }
+  .mouse-bridge__fields {
+    grid-template-columns: 1fr;
+  }
+  .mouse-bridge__evidence dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .mouse-bridge__evidence dd {
+    margin-bottom: 8px;
+  }
+}
