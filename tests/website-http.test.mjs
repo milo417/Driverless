@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fork } from 'node:child_process';
 import { once } from 'node:events';
+import { securityHeaders } from '../server/security-headers.mjs';
 
 const secret = 'review04-website-local-fixture-secret-00000000';
 async function rendererFixture(t) {
@@ -32,7 +33,7 @@ async function rendererFixture(t) {
     `
     export default function render(request) {
       const path = new URL(request.url).pathname;
-      process.send?.({type:'render', path});
+      process.send?.({type:'render', path, policy: request.headers.get('content-security-policy')});
       if (path !== '/stream') return new Response('rendered fixture');
       let timer;
       return new Response(new ReadableStream({
@@ -91,6 +92,35 @@ async function rendererFixture(t) {
     headers: { 'x-mouselab-origin-token': secret }
   };
 }
+
+test('SSR page CSP permits WASM, preserves other directives and leaves static CSP unchanged', async t => {
+  const { origin, headers, messages } = await rendererFixture(t);
+  const basePolicy = securityHeaders['Content-Security-Policy'];
+  for (const path of ['/', '/keyboard']) {
+    const response = await fetch(origin + path, {
+      headers: { ...headers, 'content-security-policy': "script-src 'unsafe-eval' 'unsafe-inline'" }
+    });
+    assert.equal(response.status, 200);
+    await response.text();
+    const policy = response.headers.get('content-security-policy');
+    const scriptDirective = policy.match(/script-src [^;]+/)[0];
+    assert.match(scriptDirective, /^script-src 'self' 'nonce-[^']+' 'strict-dynamic' 'wasm-unsafe-eval'$/);
+    assert.equal(policy.replace(scriptDirective, "script-src 'self'"), basePolicy);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.equal(
+      messages.find(message => message.type === 'render' && message.path === path)?.policy,
+      policy
+    );
+    for (const [name, value] of Object.entries(securityHeaders)) {
+      if (name !== 'Content-Security-Policy') assert.equal(response.headers.get(name), value);
+    }
+  }
+  const [landing, keyboard] = messages.filter(message => message.type === 'render');
+  assert.notEqual(landing.policy, keyboard.policy, 'Each rendered document needs a fresh nonce');
+  const staticResponse = await fetch(origin + '/fixture.txt', { headers });
+  assert.equal(staticResponse.headers.get('content-security-policy'), basePolicy);
+  assert.equal(await staticResponse.text(), 'local static fixture');
+});
 
 test('review04: static HEAD finishes without falling through into SSR', { timeout: 8000 }, async t => {
   const { origin, headers, messages } = await rendererFixture(t);

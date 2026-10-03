@@ -5,7 +5,7 @@ import { once } from 'node:events';
 import { proxyWebsitePage, validateWebsiteOrigin } from '../server/website-proxy.mjs';
 
 const secret = 'website-proxy-test-secret-0000000000000000';
-const pagePolicy = "default-src 'self'; script-src 'nonce-renderer-test' 'strict-dynamic'";
+const pagePolicy = "default-src 'self'; script-src 'nonce-renderer-test' 'strict-dynamic' 'wasm-unsafe-eval'";
 const start = async handler => {
   const server = createServer(handler);
   server.listen(0, '127.0.0.1');
