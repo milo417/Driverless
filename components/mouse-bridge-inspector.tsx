@@ -318,8 +318,8 @@ function Inspector() {
         <h1 id="bridge-title">{l('原生鼠标 Bridge', 'Native mouse Bridge')}</h1>
         <p>
           {l(
-            '实验功能。检查原生描述符；通过准入的有线 Basilisk V3 / V3 35K 可打开现有设置控件。来源已审查，实体硬件未经验证。雷柏仅支持描述符检查。',
-            'Experimental. Inspect native descriptors, then open existing settings controls for admitted wired Basilisk V3 / V3 35K interfaces. Source reviewed; physical hardware unverified. Rapoo remains descriptor inspection only.'
+            '实验功能。检查原生描述符；通过准入的有线 Basilisk V3 / V3 35K 与 Logitech G102/G203 LIGHTSYNC (046D:C092) 可打开现有设置控件。来源已审查，实体硬件未经验证。雷柏仅支持描述符检查。',
+            'Experimental. Inspect native descriptors, then open existing settings controls for admitted wired Basilisk V3 / V3 35K and Logitech G102/G203 LIGHTSYNC (046D:C092) interfaces. Source reviewed; physical hardware unverified. Rapoo remains descriptor inspection only.'
           )}
         </p>
         <p>
@@ -429,8 +429,8 @@ function Inspector() {
           </h2>
           <p>
             {l(
-              '列出雷柏检查候选接口及 Razer 1532:0099 / 00CB 的 USB 接口 3。每次列出都会清除旧选择与结果。',
-              'Lists Rapoo inspection candidates and Razer 1532:0099 / 00CB USB interface 3. Each listing clears the previous selection and result.'
+              '列出雷柏检查候选接口及 Razer 1532:0099 / 00CB 的 USB 接口 3、Logitech 046D:C092 的 USB 接口 1。每次列出都会清除旧选择与结果。',
+              'Lists Rapoo inspection candidates and Razer 1532:0099 / 00CB USB interface 3, and Logitech 046D:C092 USB interface 1. Each listing clears the previous selection and result.'
             )}
           </p>
           <button

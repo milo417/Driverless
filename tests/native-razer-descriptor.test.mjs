@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { buildSync } from 'esbuild';
-import { nativeRazerHeader } from '../native/build.mjs';
+import { nativeCandidatesHeader } from '../native/build.mjs';
 
 const { outputFiles } = buildSync({
   entryPoints: ['native/razer-descriptor.ts'],
@@ -108,8 +108,8 @@ test('unchanged production admission accepts captured Basilisk V3 interface 3 an
 });
 
 test('allowlist generated deterministically from canonical native facts', () => {
-  const header = nativeRazerHeader();
-  assert.equal(header, nativeRazerHeader());
+  const header = nativeCandidatesHeader();
+  assert.equal(header, nativeCandidatesHeader());
   assert.deepEqual(
     [...header.matchAll(/\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\}/g)].map(m => m.slice(1).map(Number)),
     [

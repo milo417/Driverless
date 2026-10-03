@@ -101,7 +101,7 @@ async function pair(controller) {
   const result = await post(controller, '/v1/pair', { code: controller.pairingCode });
   assert.equal(result.status, 200, JSON.stringify(result.body));
   assert.deepEqual(Object.keys(result.body), ['protocol', 'source', 'sessionId', 'expiresAt']);
-  assert.equal(result.body.protocol, 2);
+  assert.equal(result.body.protocol, 3);
   assert.match(result.body.sessionId, /^[a-f0-9]{64}$/);
   return result.body.sessionId;
 }

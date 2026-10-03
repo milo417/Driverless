@@ -512,7 +512,7 @@ export class MouseBridgeConnection extends EventTarget {
   }
 }
 
-/** Semantic RPC only; the companion's existing Razer session owns protocol and readback. */
+/** Semantic RPC only; the companion's existing family session owns protocol and readback. */
 class NativeMouseSession extends EventTarget implements MouseSession {
   generation: string | null = null;
   revision: string | null = null;
@@ -557,13 +557,16 @@ class NativeMouseSession extends EventTarget implements MouseSession {
     return this.owner.write(this, 'setActiveDpiStage', { stage }, consent);
   }
   setSettingGroup(id: string, values: Record<string, number>, consent: { confirm: true }) {
-    if (id !== 'overallBrightness')
+    if (!['overallBrightness', 'hidpp-2202-dpi'].includes(id))
       return Promise.reject(
-        new DeviceError('unsupported', 'Only overall brightness is supported by this native Bridge.', {
+        new DeviceError('unsupported', 'This setting group is outside the admitted native Bridge scope.', {
           keepSession: true
         })
       );
     return this.owner.write(this, 'setSettingGroup', { id, values }, consent);
+  }
+  setLiftOffDistance(value: number, consent: { confirm: true }) {
+    return this.owner.write(this, 'setLiftOffDistance', { value }, consent);
   }
   cancel() {
     this.owner.cancel();

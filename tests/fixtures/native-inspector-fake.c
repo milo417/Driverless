@@ -24,6 +24,10 @@ static unsigned int open_calls;
 static unsigned char pending_response[90];
 static bool response_pending;
 static FILE *transcript;
+static unsigned char input_response[21];
+static size_t input_length;
+static bool defer_input;
+static unsigned int protected_inputs;
 
 static bool scenario(const char *name) {
     const char *value = getenv("INSPECTOR_FAKE_SCENARIO");
@@ -32,6 +36,10 @@ static bool scenario(const char *name) {
 static bool razer_scenario(void) {
     const char *value = getenv("INSPECTOR_FAKE_SCENARIO");
     return value && !strncmp(value, "razer", 5U);
+}
+static bool hidpp_scenario(void) {
+    const char *value = getenv("INSPECTOR_FAKE_SCENARIO");
+    return value && !strncmp(value, "hidpp", 5U);
 }
 static void record(const char *event) {
     const char *path = getenv("INSPECTOR_FAKE_LOG");
@@ -95,20 +103,42 @@ static struct hid_device_info *make_info(unsigned short pid, unsigned int index)
         info->usage_page = 1;
         info->usage = 2;
     }
+    if (pid == 0xc092) {
+        info->vendor_id = 0x046d; info->interface_number = 1;
+        info->usage_page = 0xff00; info->usage = index == 1U ? 2U : 1U;
+        info->release_number = 0x5200;
+    }
     info->bus_type = HID_API_BUS_USB;
     info->manufacturer_string = wcsdup(L"PRIVATE Manufacturer");
     info->product_string = wcsdup(L"PRIVATE Product");
     require(info->manufacturer_string && info->product_string);
     return info;
 }
+static struct hid_device_info *hidpp_chain(void) {
+    struct hid_device_info *head = make_info(0xc092, 0);
+    head->next = make_info(0xc092, 1);
+    free(head->next->path); head->next->path = strdup(head->path);
+    require(head->next->path != NULL);
+    if (scenario("hidpp_duplicate_usage")) head->usage = 2;
+    if (scenario("hidpp_conflict")) head->release_number++;
+    if (scenario("hidpp_unknown_interface")) head->interface_number = -1;
+    if (scenario("hidpp_wrong_path")) {
+        free(head->next->path); head->next->path = strdup("other-private-path");
+        require(head->next->path != NULL);
+    }
+    return head;
+}
 struct hid_device_info *hid_enumerate(unsigned short vendor_id, unsigned short product_id) {
     require(initialized && nonexclusive && !is_open);
     require((vendor_id == 0x24ae && (product_id == 0x1205 || product_id == 0x4405)) ||
-            (vendor_id == 0x1532 && (product_id == 0x0099 || product_id == 0x00cb)));
+            (vendor_id == 0x1532 && (product_id == 0x0099 || product_id == 0x00cb)) ||
+            (vendor_id == 0x046d && product_id == 0xc092));
     char event[40];
     (void)snprintf(event, sizeof(event), "enumerate:%04x", (unsigned int)product_id);
     record(event);
     enumerations++;
+    if (vendor_id == 0x046d) return hidpp_scenario() ? hidpp_chain() : NULL;
+    if (hidpp_scenario()) return NULL;
     if (scenario("empty") || (vendor_id == 0x1532 && !razer_scenario()) ||
         (vendor_id == 0x24ae && razer_scenario()))
         return NULL;
@@ -191,7 +221,7 @@ hid_device *hid_open_path(const char *path) {
     require(sscanf(path, "private-device-%x-%u%n", &pid, &index, &consumed) == 2 &&
             path[consumed] == '\0');
     require((pid == 0x1205U && index < 2U) || (pid == 0x4405U && index == 0) ||
-            (pid == 0x0099U && index < 2U) || (pid == 0x00cbU && index == 0));
+            (pid == 0x0099U && index < 2U) || (pid == 0x00cbU && index == 0) || (pid == 0xc092U && index == 0));
     char event[40];
     (void)snprintf(event, sizeof(event), "open:%04x:%u", pid, index);
     record(event);
@@ -200,7 +230,7 @@ hid_device *hid_open_path(const char *path) {
     if (++open_calls > 1U) stall("razer_retained_open_stall");
     if (scenario("open_fail") || scenario("razer_open_fail"))
         return NULL;
-    struct hid_device_info *info = make_info((unsigned short)pid, index);
+    struct hid_device_info *info = pid == 0xc092U ? hidpp_chain() : make_info((unsigned short)pid, index);
     opened.info = *info;
     free(info);
     if (scenario("serial") && index == 0U)
@@ -234,6 +264,34 @@ int hid_get_report_descriptor(hid_device *device, unsigned char *buffer, size_t 
             buffer[i] = (unsigned char)(i & 255U);
         return (int)length;
     }
+    if (hidpp_scenario()) {
+        const char *provided = getenv("INSPECTOR_FAKE_DESCRIPTOR");
+        if (provided) {
+            size_t size = strlen(provided) / 2U;
+            require(size < length && strlen(provided) % 2U == 0);
+            for (size_t i = 0; i < size; ++i) {
+                unsigned int byte = 0; require(sscanf(provided + i * 2U, "%2x", &byte) == 1);
+                buffer[i] = (unsigned char)byte;
+            }
+            return (int)size;
+        }
+        static const unsigned char long_descriptor[] = {
+            0x06, 0x00, 0xff, 0x09, 0x02, 0xa1, 0x01, 0x85, 0x11,
+            0x75, 0x08, 0x95, 0x13, 0x81, 0x02, 0x91, 0x02, 0xc0
+        };
+        static const unsigned char short_descriptor[] = {
+            0x06, 0x00, 0xff, 0x09, 0x01, 0xa1, 0x01, 0x85, 0x10,
+            0x75, 0x08, 0x95, 0x06, 0x91, 0x02, 0xc0
+        };
+        memcpy(buffer, long_descriptor, sizeof(long_descriptor));
+        if (scenario("hidpp_short_output")) {
+            memcpy(buffer + sizeof(long_descriptor), short_descriptor, sizeof(short_descriptor));
+            return (int)(sizeof(long_descriptor) + sizeof(short_descriptor));
+        }
+        if (scenario("hidpp_descriptor_drift") && descriptor_calls > 1U) buffer[5] = 3;
+        if (scenario("hidpp_descriptor_stall") && descriptor_calls > 1U) for (;;) (void)sleep(60);
+        return (int)sizeof(long_descriptor);
+    }
     if (razer_scenario()) {
         static const unsigned char razer_descriptor[] = {
             0x05, 0x01, 0x09, 0x02, 0xa1, 0x01, 0x75, 0x08, 0x95, 0x5a, 0xb1, 0x02, 0xc0
@@ -253,6 +311,7 @@ void hid_close(hid_device *device) {
     stall("close_stall");
     stall("razer_close_stall");
     if (open_calls > 1U) stall("razer_retained_close_stall");
+    if (opened.info.next) hid_free_enumeration(opened.info.next);
     free(opened.info.path);
     free(opened.info.serial_number);
     free(opened.info.manufacturer_string);
@@ -260,6 +319,7 @@ void hid_close(hid_device *device) {
     memset(&opened, 0, sizeof(opened));
     is_open = false;
     response_pending = false;
+    input_length = 0;
 }
 
 static unsigned char hex_byte(const char *text) {
@@ -323,4 +383,53 @@ int hid_get_feature_report(hid_device *device, unsigned char *buffer, size_t len
     }
     if (scenario("razer_receive_id")) buffer[0] = 1;
     return feature_result("receive");
+}
+
+
+/* ID-prefixed immutable transcript pairs, shared with the unchanged session oracle. */
+int hid_write(hid_device *device, const unsigned char *buffer, size_t length) {
+    require(device == &opened && is_open && opened.info.vendor_id == 0x046d &&
+        ((buffer[0] == 0x10 && length == 7U) || (buffer[0] == 0x11 && length == 20U)));
+    char event[48] = "output:";
+    for (size_t i = 0; i < length; ++i) (void)snprintf(event + 7U + i * 2U, 3U, "%02x", (unsigned int)buffer[i]);
+    record(event);
+    stall("hidpp_output_stall");
+    if (scenario("hidpp_output_short")) return (int)length - 1;
+    if (scenario("hidpp_output_negative")) return -1;
+    const char *path = getenv("INSPECTOR_FAKE_TRANSCRIPT");
+    if (path) {
+        require(!input_length);
+        if (!transcript) transcript = fopen(path, "r");
+        require(transcript != NULL);
+        char line[84]; require(fgets(line, (int)sizeof(line), transcript) != NULL);
+        char *space = strchr(line, ' '); require(space && (size_t)(space - line) == length * 2U);
+        for (size_t i = 0; i < length; ++i) require(buffer[i] == hex_byte(line + i * 2U));
+        char *newline = strchr(space + 1, '\n'); require(newline != NULL);
+        input_length = (size_t)(newline - space - 1) / 2U;
+        require(input_length == 7U || input_length == 20U);
+        for (size_t i = 0; i < input_length; ++i) input_response[i] = hex_byte(space + 1 + i * 2U);
+    } else {
+        memcpy(input_response, buffer, length); input_length = length;
+    }
+    defer_input = scenario("hidpp_after_ack");
+    protected_inputs = (scenario("hidpp_protected_input") || scenario("hidpp_protected_flood")) ? 80U : 0U;
+    return (int)length;
+}
+int hid_read_timeout(hid_device *device, unsigned char *buffer, size_t length, int milliseconds) {
+    require(device == &opened && is_open && opened.info.vendor_id == 0x046d && length == 21U && milliseconds == 0);
+    if (scenario("hidpp_read_negative")) return -1;
+    if (defer_input) { defer_input = false; return 0; }
+    if (protected_inputs) { protected_inputs--; memset(buffer, 0x77, 20U); buffer[0] = 1; record("protected-input"); return 20; }
+    if (!input_length) {
+        if (scenario("hidpp_protected_flood")) { memset(buffer, 0x77, 20U); buffer[0] = 1; return 20; }
+        return 0;
+    }
+    memcpy(buffer, input_response, input_length);
+    char event[47] = "input:";
+    for (size_t i = 0; i < input_length; ++i) (void)snprintf(event + 6U + i * 2U, 3U, "%02x", (unsigned int)buffer[i]);
+    record(event);
+    int result = (int)input_length; input_length = 0;
+    if (scenario("hidpp_input_short")) return result - 1;
+    if (scenario("hidpp_input_overlong")) { buffer[20] = 0; return 21; }
+    return result;
 }

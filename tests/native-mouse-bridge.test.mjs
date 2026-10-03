@@ -71,7 +71,7 @@ const json = (value, status = 200) =>
   new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } });
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const frame = (body, type, values = {}) => ({
-  protocol: 2,
+  protocol: 3,
   source: 'mock',
   generation: body.generation,
   operationId: body.operationId,
@@ -98,13 +98,13 @@ function fixture(t) {
     const handler = handlers.shift();
     if (handler) return handler(request);
     if (route === '/v1/pair')
-      return json({ protocol: 2, source: 'mock', sessionId: 'b'.repeat(64), expiresAt: expiry() });
+      return json({ protocol: 3, source: 'mock', sessionId: 'b'.repeat(64), expiresAt: expiry() });
     if (route === '/v1/candidates')
       return json({ source: 'mock', candidates: [candidate], expiresAt: expiry() });
     if (route === '/v1/inspect') return json({ source: 'mock', inspection, selection, expiresAt: expiry() });
     if (route === '/v1/connect' || route === '/v1/read')
       return json({
-        protocol: 2,
+        protocol: 3,
         source: 'mock',
         generation: '3'.repeat(32),
         operationId: body.operationId,
@@ -321,7 +321,7 @@ test('lease expiry ends usability locally; pending bounded intentional read can 
   const { session } = await ready();
   handlers.push(request =>
     json({
-      protocol: 2,
+      protocol: 3,
       source: 'mock',
       generation: request.body.generation,
       operationId: request.body.operationId,
@@ -337,7 +337,7 @@ test('lease expiry ends usability locally; pending bounded intentional read can 
   const next = await f.ready();
   f.handlers.push(request =>
     json({
-      protocol: 2,
+      protocol: 3,
       source: 'mock',
       generation: request.body.generation,
       operationId: request.body.operationId,
@@ -350,7 +350,7 @@ test('lease expiry ends usability locally; pending bounded intentional read can 
   f.handlers.push(async request => {
     await delay(45);
     return json({
-      protocol: 2,
+      protocol: 3,
       source: 'mock',
       generation: request.body.generation,
       operationId: request.body.operationId,
@@ -402,7 +402,7 @@ test('known HTTP write refusals prove this request sent no setting and require e
 test('already expired replies cannot reestablish paired usability or publish a settings observation', async t => {
   const { owner, handlers, calls } = fixture(t);
   handlers.push(() =>
-    json({ protocol: 2, source: 'mock', sessionId: 'b'.repeat(64), expiresAt: expiry(-100) })
+    json({ protocol: 3, source: 'mock', sessionId: 'b'.repeat(64), expiresAt: expiry(-100) })
   );
   await assert.rejects(owner.pair('c'.repeat(64)), cause => cause.code === 'invalid_session');
   assert.equal(owner.paired, false);
@@ -411,7 +411,7 @@ test('already expired replies cannot reestablish paired usability or publish a s
   const { session } = await f.ready();
   f.handlers.push(request =>
     json({
-      protocol: 2,
+      protocol: 3,
       source: 'mock',
       generation: request.body.generation,
       operationId: request.body.operationId,
