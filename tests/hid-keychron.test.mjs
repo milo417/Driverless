@@ -7,8 +7,7 @@ const vite = await createServer({
   root: fileURLToPath(new URL('..', import.meta.url)),
   configFile: false,
   appType: 'custom',
-  cacheDir:
-    'output/reviews/pro-library-handoff-20260911/config-change-pro/parallel-pro/keychron/vite-cache/m6-regression',
+  cacheDir: 'output/reviews/keychron-active-stage/vite-cache',
   optimizeDeps: { noDiscovery: true, include: [] },
   server: { middlewareMode: true, hmr: false, ws: false }
 });
@@ -33,7 +32,8 @@ const initial = () => {
   const b = new Uint8Array(63);
   b[0] = 6;
   b[1] = 0;
-  b[2] = 0x13;
+  b[2] = 0x10;
+  b[16] = 5;
   b[15] = 0x55;
   b[18] = 10;
   b[19] = 75;
@@ -121,8 +121,11 @@ class Mouse extends EventTarget {
       return;
     }
     if (b[0] === 0x40) {
-      this.status[1] = b[1];
+      // Official normal SET40 writes three stage selectors and count, not profile.
+      for (let index = 1; index <= 3; index++)
+        this.status[index + 1] = (this.status[index + 1] & 0xf0) | b[index];
       this.status.set(b.slice(4, 14), 5);
+      this.status[16] = b[14];
     } else if (b[0] === 0x41) {
       this.status[2] = (b[1] << 4) | (this.status[2] & 15);
       this.status.set(b.slice(3, 9), 43);
@@ -139,7 +142,8 @@ class Mouse extends EventTarget {
     this.emit(0xb6, ack);
   }
 }
-const session = (m, options = {}) => createKeychronSession(m, { timeoutMs: 200, ...options });
+const session = (m, options = {}) =>
+  createKeychronSession(m, { timeoutMs: 200, hidApi: new EventTarget(), ...options });
 const settings = m => m.sends.filter(row => row.id === 0xb5 && [0x40, 0x41].includes(row.bytes[0]));
 
 for (const [index, vector] of official.vectors.entries())
@@ -163,7 +167,7 @@ for (const [index, vector] of official.vectors.entries())
       const raw = target.slice();
       raw[15] ^= mask;
       const { packet, expected } = codec.encodeKeychronWrite(
-        codec.decodeKeychronStatus(new DataView(raw.buffer)),
+        codec.decodeKeychronStatus(new DataView(raw.buffer), 'wired'),
         operation,
         value
       );
@@ -409,7 +413,7 @@ test('settings lengths are descriptor-derived and protected parents or cross-col
   assert.equal(matchKeychronAdapter(duplicate), null);
 });
 test('wire vectors encode fixed table frames independently of status telemetry', () => {
-  const status = codec.decodeKeychronStatus(new DataView(initial().buffer));
+  const status = codec.decodeKeychronStatus(new DataView(initial().buffer), 'wired');
   assert.equal(Buffer.from(codec.encodeKeychronStatus()).toString('hex'), '06'.padEnd(126, '0'));
   assert.equal(
     Buffer.from(codec.encodeKeychronWrite(status, 'dpi', 1200).packet).toString('hex'),
@@ -437,15 +441,60 @@ test('wire vectors encode fixed table frames independently of status telemetry',
   assert.deepEqual([...lod.slice(0, 10)], [0x42, 2, 1, 2, 1, 0, 2, 0, 2, 0]);
   assert.ok(lod.slice(10).every(byte => byte === 0));
 });
+test('M6 stage decoding uses the endpoint low nibble independently of profile and DataView offset', () => {
+  for (const connection of ['wired', 'receiver'])
+    for (const stage of [0, 4]) {
+      const raw = initial();
+      raw.set([2, 0x13, 0x21, 0x34], 1);
+      raw[connection === 'wired' ? 2 : 3] = (connection === 'wired' ? 0x10 : 0x20) | stage;
+      const storage = new Uint8Array(70);
+      storage.set(raw, 3);
+      const status = codec.decodeKeychronStatus(new DataView(storage.buffer, 3, 63), connection);
+      assert.equal(status.connection, connection);
+      assert.equal(status.activeStage, stage);
+      assert.deepEqual(status.stages, [400, 800, 1600, 3200, 5000]);
+      assert.deepEqual(status.raw, raw);
+      assert.equal(status.pollingIndex, 1);
+    }
+});
+test('M6 SET40 preserves profile and polling highs while reflecting every transmitted selector and value', () => {
+  for (const connection of ['wired', 'receiver'])
+    for (const operation of ['dpi', 'dpi-stage', 'active-stage']) {
+      const raw = initial();
+      raw.set([2, 0x13, 0x21, 0x34], 1);
+      const active = connection === 'wired' ? 3 : 1,
+        status = codec.decodeKeychronStatus(new DataView(raw.buffer), connection),
+        value = operation === 'active-stage' ? 4 : 1200,
+        result = codec.encodeKeychronWrite(status, operation, value, 0),
+        selected = operation === 'active-stage' ? 4 : active,
+        values = [400, 800, 1600, 3200, 5000],
+        packet = new Uint8Array(20),
+        expected = raw.slice();
+      if (operation !== 'active-stage') values[operation === 'dpi-stage' ? 0 : active] = 1200;
+      packet.set([0x40, selected, selected, selected]);
+      packet[14] = 5;
+      expected.set([0x10 | selected, 0x20 | selected, 0x30 | selected], 2);
+      expected[16] = 5;
+      values.forEach((dpi, index) => {
+        new DataView(packet.buffer).setUint16(4 + 2 * index, dpi, true);
+        new DataView(expected.buffer).setUint16(5 + 2 * index, dpi, true);
+      });
+      assert.deepEqual(result.packet, packet);
+      assert.deepEqual(result.expected.raw, expected);
+      assert.equal(result.expected.connection, connection);
+      assert.equal(result.expected.activeStage, selected);
+      assert.deepEqual(status.raw, raw);
+    }
+});
 test('invalid framing fails closed while field failures have no invented defaults', () => {
   const wrong = initial();
   wrong[0] = 7;
-  assert.throws(() => codec.decodeKeychronStatus(new DataView(wrong.buffer)));
-  assert.throws(() => codec.decodeKeychronStatus(new DataView(new ArrayBuffer(62))));
-  for (const mutate of [b => (b[1] = 5), b => (b[5] = 0), b => (b[6] = 0xff)]) {
+  assert.throws(() => codec.decodeKeychronStatus(new DataView(wrong.buffer), 'wired'));
+  assert.throws(() => codec.decodeKeychronStatus(new DataView(new ArrayBuffer(62)), 'wired'));
+  for (const mutate of [b => (b[2] = 0x15), b => (b[5] = 0), b => (b[6] = 0xff)]) {
     const b = initial();
     mutate(b);
-    const status = codec.decodeKeychronStatus(new DataView(b.buffer));
+    const status = codec.decodeKeychronStatus(new DataView(b.buffer), 'wired');
     assert.deepEqual(status.stages, []);
     assert.equal(status.rate, 500);
     assert.throws(() => codec.encodeKeychronWrite(status, 'dpi', 800));
@@ -453,7 +502,7 @@ test('invalid framing fails closed while field failures have no invented default
   for (const mutate of [b => (b[49] = 0), b => (b[49] = 7), b => (b[2] = 0x60), b => (b[43] = 3)]) {
     const b = initial();
     mutate(b);
-    const status = codec.decodeKeychronStatus(new DataView(b.buffer));
+    const status = codec.decodeKeychronStatus(new DataView(b.buffer), 'wired');
     assert.equal(status.rate, undefined);
     assert.deepEqual(status.pollingCodes, []);
     assert.equal(status.stages.length, 5);
@@ -461,14 +510,14 @@ test('invalid framing fails closed while field failures have no invented default
   }
   const b = initial();
   b[19] = 127;
-  assert.equal(codec.decodeKeychronStatus(new DataView(b.buffer)).batteryPercent, undefined);
+  assert.equal(codec.decodeKeychronStatus(new DataView(b.buffer), 'wired').batteryPercent, undefined);
 });
 for (const fault of ['dpi', 'polling'])
   test(`M6 53344 isolates ${fault} fields through independent writes and refresh`, async t => {
     const m = new Mouse();
     m.productId = 0xd060;
     const original = m.status.slice();
-    if (fault !== 'polling') m.status[1] = 7;
+    if (fault !== 'polling') m.status[2] = 0x17;
     if (fault !== 'dpi') m.status[43] = 9;
     const s = session(m);
     t.after(() => s.disconnect());
@@ -611,6 +660,137 @@ test('both M6 endpoints edit an inactive stage and select it with one full-table
     await s.disconnect();
   }
 });
+for (const [pid, connection, stage] of [
+  [0xd060, 'wired', 3],
+  [0xd029, 'receiver', 1]
+]) {
+  test(`M6 ${connection}: refresh follows its stage selector independently of profile`, async t => {
+    const m = new Mouse();
+    m.productId = pid;
+    m.status.set([2, 0x13, 0x21, 0x34], 1);
+    const s = session(m);
+    t.after(() => s.disconnect());
+    const connected = await s.connect();
+    assert.equal(connected.activeDpiStage.current, stage + 1);
+    assert.equal(connected.dpi.current, stage === 3 ? 3200 : 800);
+    m.status[connection === 'wired' ? 2 : 3] = (connection === 'wired' ? 0x10 : 0x20) | 4;
+    assert.equal((await s.read()).dpi.current, 5000);
+    m.status[1] = 1;
+    const refreshed = await s.read();
+    assert.equal(refreshed.activeDpiStage.current, 5);
+    assert.equal(refreshed.telemetry.activeStage, 5);
+    assert.equal(refreshed.dpi.current, 5000);
+    assert.equal(m.opens, 1);
+    assert.equal(settings(m).length, 0);
+  });
+  test(`M6 ${connection}: scalar, inactive and selection writes synchronize lows with exact readback`, async t => {
+    const m = new Mouse();
+    m.productId = pid;
+    m.status.set([2, 0x13, 0x21, 0x34], 1);
+    const s = session(m),
+      expected = m.status.slice(),
+      values = [400, 800, 1600, 3200, 5000];
+    t.after(() => s.disconnect());
+    await s.connect();
+    const actions = [
+      () => s.setDpi(1200, { confirm: true }),
+      () => s.setDpiStage(1, 900, { confirm: true }),
+      () => s.setActiveDpiStage(5, { confirm: true })
+    ];
+    for (const [index, action] of actions.entries()) {
+      const selected = index === 2 ? 4 : stage,
+        packet = new Uint8Array(20);
+      if (index === 0) values[stage] = 1200;
+      if (index === 1) values[0] = 900;
+      expected.set([0x10 | selected, 0x20 | selected, 0x30 | selected], 2);
+      packet.set([0x40, selected, selected, selected]);
+      packet[14] = 5;
+      values.forEach((dpi, i) => {
+        new DataView(packet.buffer).setUint16(4 + 2 * i, dpi, true);
+        new DataView(expected.buffer).setUint16(5 + 2 * i, dpi, true);
+      });
+      m.sends = [];
+      const state = (await action()).state;
+      assert.equal(state.dpi.current, values[selected]);
+      assert.equal(state.activeDpiStage.current, selected + 1);
+      assert.deepEqual(settings(m), [{ id: 0xb5, bytes: packet }]);
+      assert.deepEqual(m.status, expected);
+      assert.equal(m.sends.filter(row => row.id === 0xb3 && row.bytes[0] === 6).length, 4);
+    }
+  });
+  test(`M6 ${connection}: same-value DPI actions preserve differing selectors after fresh preflight`, async t => {
+    const m = new Mouse();
+    m.productId = pid;
+    m.status.set([2, 0x13, 0x21, 0x34], 1);
+    const s = session(m),
+      raw = m.status.slice();
+    t.after(() => s.disconnect());
+    await s.connect();
+    for (const action of [
+      () => s.setDpi(stage === 3 ? 3200 : 800, { confirm: true }),
+      () => s.setDpiStage(1, 400, { confirm: true }),
+      () => s.setActiveDpiStage(stage + 1, { confirm: true })
+    ]) {
+      m.sends = [];
+      await action();
+      assert.equal(settings(m).length, 0);
+      assert.equal(m.sends.filter(row => row.id === 0xb3 && row.bytes[0] === 6).length, 2);
+      assert.deepEqual(m.status, raw);
+    }
+    m.status[connection === 'wired' ? 3 : 2] ^= 1;
+    m.sends = [];
+    await assert.rejects(s.setActiveDpiStage(stage + 1, { confirm: true }), /changed since display/);
+    assert.equal(settings(m).length, 0);
+  });
+  test(`M6 ${connection}: invalid selector or non-five count omits DPI and refuses writes without I/O`, async () => {
+    for (const [offset, value] of [
+      [connection === 'wired' ? 2 : 3, 0x1f],
+      ...[0, 1, 4, 6, 255].map(count => [16, count])
+    ]) {
+      const m = new Mouse();
+      m.productId = pid;
+      m.status[offset] = value;
+      const s = session(m);
+      try {
+        const state = await s.connect();
+        assert.equal(state.dpi, undefined);
+        assert.equal(state.activeDpiStage, undefined);
+        assert.equal(state.telemetry.dpiStages, undefined);
+        assert.equal(state.pollingRate.current, 500);
+        assert.equal(state.sleepTimeout.current, 10);
+        assert.equal(state.liftOffDistance.current, 1);
+        assert.equal(state.telemetry.batteryPercent, 75);
+        m.sends = [];
+        await assert.rejects(s.setDpi(800, { confirm: true }), { code: 'unavailable' });
+        await assert.rejects(s.setDpiStage(1, 800, { confirm: true }), { code: 'unavailable' });
+        await assert.rejects(s.setActiveDpiStage(1, { confirm: true }), { code: 'unavailable' });
+        assert.equal(m.sends.length, 0);
+        const refreshed = await s.read();
+        assert.equal(refreshed.dpi, undefined);
+        assert.equal(refreshed.telemetry.batteryPercent, 75);
+      } finally {
+        await s.disconnect();
+      }
+    }
+  });
+  test(`M6 ${connection}: count drift blocks a same-value request before SET and remains unavailable after refresh`, async t => {
+    const m = new Mouse();
+    m.productId = pid;
+    const s = session(m);
+    t.after(() => s.disconnect());
+    await s.connect();
+    m.status[16] = 4;
+    m.sends = [];
+    await assert.rejects(s.setDpi(400, { confirm: true }), /changed since display/);
+    assert.equal(settings(m).length, 0);
+    const state = await s.read();
+    assert.equal(state.dpi, undefined);
+    assert.equal(state.telemetry.batteryPercent, 75);
+    m.sends = [];
+    await assert.rejects(s.setDpi(400, { confirm: true }), { code: 'unavailable' });
+    assert.equal(m.sends.length, 0);
+  });
+}
 test('M6 stage actions validate consent and displayed stage bounds before I/O', async () => {
   const m = new Mouse(),
     s = session(m);
@@ -763,9 +943,15 @@ test('each mutation is one SET bracketed by fresh status and sleep GET pairs; B6
   );
   await s.disconnect();
 });
-test('stale active stage, inactive value, polling and unknown settings block SET until explicit refresh', async () => {
+test('stale profile, active stage, inactive value, polling and unknown settings block SET until explicit refresh', async () => {
   for (const op of ['setDpi', 'setPollingRate'])
-    for (const mutate of [b => (b[1] = 1), b => (b[7] = 0x84), b => (b[2] = 0x23), b => b[35]++]) {
+    for (const mutate of [
+      b => (b[1] = 1),
+      b => (b[2] = 0x11),
+      b => (b[7] = 0x84),
+      b => (b[2] = 0x20),
+      b => b[35]++
+    ]) {
       const m = new Mouse(),
         s = session(m);
       await s.connect();
@@ -812,31 +998,48 @@ test('battery fluctuations are excluded from stale and write confirmation compar
   await s.disconnect();
 });
 test('SET acknowledgement cannot substitute for target or preserved-setting GET verification', async () => {
-  for (const fault of ['nochange', 'inactive', 'rate', 'unknown']) {
-    const m = new Mouse(),
-      s = session(m);
-    await s.connect();
-    let events = 0;
-    s.addEventListener('statechange', () => events++);
-    m.onSend = (id, b) => {
-      if (id !== 0xb5 || (b[0] === 0x0a && b[1] === 2)) return m.respond(id, b);
-      if (fault === 'nochange') {
-        const ack = new Uint8Array(20);
-        ack[0] = 0xe4;
-        m.emit(0xb6, ack);
-        return;
-      }
-      m.respond(id, b);
-      if (fault === 'inactive') m.status[7] = 0x84;
-      if (fault === 'rate') m.status[2] = 0x23;
-      if (fault === 'unknown') m.status[35]++;
-    };
-    await assert.rejects(s.setDpi(1200, { confirm: true }), /readback mismatch/);
-    assert.equal(events, 0);
-    assert.equal(settings(m).length, 1);
-    await assert.rejects(s.read());
-    await s.disconnect();
-  }
+  for (const pid of [0xd060, 0xd029])
+    for (const fault of [
+      'nochange',
+      'inactive',
+      'profile',
+      'usb-rate',
+      'rf-rate',
+      'bt-rate',
+      'inactive-selector',
+      'count',
+      'unknown'
+    ]) {
+      const m = new Mouse();
+      m.productId = pid;
+      const s = session(m);
+      await s.connect();
+      let events = 0;
+      s.addEventListener('statechange', () => events++);
+      m.onSend = (id, b) => {
+        if (id !== 0xb5 || b[0] !== 0x40) return m.respond(id, b);
+        if (fault === 'nochange') {
+          const ack = new Uint8Array(20);
+          ack[0] = 0xe4;
+          m.emit(0xb6, ack);
+          return;
+        }
+        m.respond(id, b);
+        if (fault === 'inactive') m.status[7] = 0x84;
+        if (fault === 'profile') m.status[1]++;
+        if (fault === 'usb-rate') m.status[2] ^= 0x10;
+        if (fault === 'rf-rate') m.status[3] ^= 0x10;
+        if (fault === 'bt-rate') m.status[4] ^= 0x10;
+        if (fault === 'inactive-selector') m.status[pid === 0xd060 ? 3 : 2] ^= 1;
+        if (fault === 'count') m.status[16] = 4;
+        if (fault === 'unknown') m.status[35]++;
+      };
+      await assert.rejects(s.setDpi(1200, { confirm: true }), /readback mismatch/);
+      assert.equal(events, 0);
+      assert.equal(settings(m).length, 1);
+      await assert.rejects(s.read());
+      await s.disconnect();
+    }
 });
 test('consent, range and unsupported rate rejection perform no I/O', async () => {
   const m = new Mouse(),

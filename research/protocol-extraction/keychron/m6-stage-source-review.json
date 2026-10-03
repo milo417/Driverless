@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-03T16:56:38.525590+00:00",
+  "scope": "Keychron M6 active DPI stage interpretation and normal SET40 expected readback; official source text inspected, no vendor code execution or hardware operation.",
+  "identity": {
+    "vendorId": "3434",
+    "wiredProductId": "d060",
+    "receiverProductId": "d029",
+    "requiredReceiverActiveChild": "3434:d060",
+    "controlUsage": "FFC1:0001",
+    "admission": "Existing descriptor and paired-device checks are unchanged. No Bluetooth or additional product/firmware admission."
+  },
+  "offsetConvention": "Zero-based payload bytes excluding report ID; source spans are zero-based UTF-8 byte offsets with exclusive end.",
+  "sources": [
+    {
+      "url": "https://launcher.keychron.com/main.be11320b2a72b61b.js",
+      "byteLength": 5756261,
+      "sha256": "ac0f9994b76f8df341410aa3e67d14c982cd922d44dc233ca7a144f20c36dd33",
+      "spans": [
+        {
+          "anchor": "const Yt={current:Je[1],levelNum:Je[50]}",
+          "startByte": 1782983,
+          "endByteExclusive": 1786583,
+          "sha256": "20cc81ec5ca2618f2c560066d90b231c5abc4eb4b02f0bbb2a193e8204fd2950"
+        },
+        {
+          "anchor": "level:this.baseInfo.dpi.level[this.workMode||0]",
+          "startByte": 1771443,
+          "endByteExclusive": 1772443,
+          "sha256": "4fa0b7b04705c96fdf532a3f3258c000200a4f9a0e8ce250a64bf9af0bd0c76f"
+        },
+        {
+          "anchor": "he=[{id:_e(97,65376)",
+          "startByte": 3528684,
+          "endByteExclusive": 3529684,
+          "sha256": "b1d96f67152ad02585a8a7ac528758e42a7541b4194f73d7fb3e966d9bb62bfa"
+        },
+        {
+          "anchor": "let G;if(this.colls.mouse)",
+          "startByte": 3531574,
+          "endByteExclusive": 3532574,
+          "sha256": "33eb7d131ed16cbcdaa6f649498493f15955298572fdd744a4d8e09bab355281"
+        },
+        {
+          "anchor": "class pt{constructor(Ee)",
+          "startByte": 1833672,
+          "endByteExclusive": 1834402,
+          "sha256": "2ade1281ecd4bb28ac4195b5df1eb80a9544059f0c61104f6e12772c90e3483a"
+        },
+        {
+          "anchor": "class Zn{constructor(Ee,De)",
+          "startByte": 1836931,
+          "endByteExclusive": 1838431,
+          "sha256": "0d0317df19d5e5964c9a589991961acbce2136cf663f108c1d435d45e3712be6"
+        },
+        {
+          "anchor": "class kt{constructor(Ee)",
+          "startByte": 1839530,
+          "endByteExclusive": 1840250,
+          "sha256": "a8442b73a2762e389b702d105d6cdde165b86efee1927cf3ffdc6655ffb1a991"
+        },
+        {
+          "anchor": "class _n{constructor(Ee,De)",
+          "startByte": 1841952,
+          "endByteExclusive": 1842852,
+          "sha256": "1c90b2887cda524655e3561b9fb8e4fcd6f8b0a8977c18fc220d13502f6a5a01"
+        }
+      ]
+    },
+    {
+      "url": "https://launcher.keychron.com/main.66f2309431d82464.js",
+      "byteLength": 5654315,
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+      "spans": [
+        {
+          "anchor": "const Jt={current:qe[1],levelNum:qe[50]}",
+          "startByte": 1781040,
+          "endByteExclusive": 1784640,
+          "sha256": "89c086358fe66a2f39ae3f366a5a1ba0428b35307c8f8f38ed800357bdecde8c"
+        }
+      ]
+    },
+    {
+      "url": "https://launcher.keychron.com/static/device/875876448/json/v3.json",
+      "byteLength": 2450,
+      "sha256": "73239614f3c3c8429f889440f1e4d0924dd69104a069daa1e680bc4702d330f0"
+    },
+    {
+      "url": "https://launcher.keychron.com/vapi/v2/product/875876448",
+      "byteLength": 1413,
+      "sha256": "6ab5554f698553654078f8560a99cac183708d7936aa80eee1945c006420bf91"
+    }
+  ],
+  "fieldFacts": {
+    "status": "B3 63-byte command 06 -> B4 63-byte reply. Byte 1 is profile. Low nibbles of bytes 2/3/4 are USB/RF/BT stage selectors. Values are five little-endian words at 5\u201314; observed stage count is byte 16. Polling uses the high nibbles of bytes 2/3/4.",
+    "activeSelection": "The official application consumes dpi.level[workMode || 0]. Existing admitted wired d060 selects USB byte 2; admitted d029 with separately verified active M6 selects RF byte 3. Bluetooth byte 4 is retained and compared, not admitted.",
+    "normalSet40": "B5 report 181 sends 20 bytes. Command 0x40; requested active stage repeated in bytes 1/2/3; table bytes at 4\u201313; count at 14. Official dispatch selects this writer for normal 8k, separately from XY/version branches. No profile byte is transmitted by SET40.",
+    "expectedSet40": "Inferred by pairing official writer and reader: preserve profile byte 1 and polling high nibbles, reflect packet selectors in status low nibbles 2/3/4, table 4\u201313 in status 5\u201314 and packet count 14 in status 16. This is source-derived, not captured hardware behavior.",
+    "fixedFivePolicy": "The exact official M6 definition lists 400/800/1600/3200/5000. This adapter supports only a valid five-value table, selected nibble 0\u20134 and observed count 5. Other counts omit DPI controls and refuse DPI writes; no count normalization or variable-count support is introduced.",
+    "semanticNoop": "Existing write owner validates the displayed and fresh full snapshots before retaining scalar/stage/selection same-value requests without SET40, even if the inactive connection selectors differ. Real SET40 retains its transmitted all-selector effect.",
+    "comparison": "Every status byte except identified battery/charging byte 19 remains part of read consistency, freshness and post-write verification; complete receiver identity is compared as well."
+  },
+  "limitations": [
+    "No physical M6 or receiver was accessed; hardwareVerified and identityVerified remain false.",
+    "No persistence, settling-time or firmware-wide support claim is established by this review.",
+    "Scalar/inactive-stage outgoing target selectors may intentionally differ from the prior profile-indexed behavior; this is not a zero-I/O-difference refactor.",
+    "Polling remains unchanged: receiver display still consumes USB high nibble byte 2 and SET41 expectation still changes only that byte. Official SET41 sends two gear bytes; a device reflecting RF byte 3 can cause strict readback mismatch. RF and Bluetooth effects require separate qualification; upstream synthetic all-three-high-nibble effects are not copied.",
+    "The prior M6 historical evidence and isolated SET42 official-system fixture are retained unchanged; their observations are not retroactively reassigned to the new stage interpretation."
+  ]
+}

@@ -1,6 +1,7 @@
 // Independently encoded wire facts from the M6 public protocol review.
 export const KEYCHRON_M6_DPI = { min: 100, max: 26000, step: 50 } as const;
 export const KEYCHRON_M6_RATES = [125, 500, 1000] as const;
+export type KeychronM6Connection = 'wired' | 'receiver';
 export type KeychronM6Operation =
   | 'dpi'
   | 'dpi-stage'
@@ -18,6 +19,7 @@ export interface KeychronReceiverIdentity {
 }
 export interface KeychronM6Status {
   raw: Uint8Array<ArrayBuffer>;
+  connection: KeychronM6Connection;
   activeStage: number;
   stages: number[];
   pollingIndex: number;
@@ -82,22 +84,23 @@ export function decodeKeychronReceiver(view: DataView): KeychronReceiverIdentity
     throw new Error('Receiver must identify exactly one active Keychron M6 (3434:D060).');
   return { raw, activeSlot: active[0].slot, slots };
 }
-export function decodeKeychronStatus(view: DataView): KeychronM6Status {
+export function decodeKeychronStatus(view: DataView, connection: KeychronM6Connection): KeychronM6Status {
   if (!(view instanceof DataView) || view.byteLength !== 63 || view.getUint8(0) !== 6)
     throw new Error('Invalid Keychron M6 status report.');
   const raw = Uint8Array.from(new Uint8Array(view.buffer, view.byteOffset, view.byteLength));
-  const activeStage = raw[1],
+  const activeStage = raw[connection === 'receiver' ? 3 : 2] & 15,
     pollingIndex = raw[2] >>> 4,
     count = raw[49],
     sleepMinutes = raw[18];
   const values = Array.from({ length: 5 }, (_, i) => view.getUint16(5 + i * 2, true));
-  const stages = activeStage <= 4 && values.every(validKeychronDpi) ? values : [];
+  const stages = raw[16] === 5 && activeStage <= 4 && values.every(validKeychronDpi) ? values : [];
   const codes = count >= 1 && count <= 6 && pollingIndex < count ? [...raw.slice(43, 43 + count)] : [];
   const pollingCodes = codes.every(code => code <= 2) ? codes : [];
   const battery = raw[19] & 127;
   const lod = raw[15] & 3;
   return {
     raw,
+    connection,
     activeStage,
     stages,
     pollingIndex,
@@ -125,7 +128,8 @@ export function encodeKeychronWrite(
   stage?: number
 ): { packet: Uint8Array<ArrayBuffer>; expected: KeychronM6Status } {
   const baseline = decodeKeychronStatus(
-    new DataView(status.raw.buffer, status.raw.byteOffset, status.raw.byteLength)
+    new DataView(status.raw.buffer, status.raw.byteOffset, status.raw.byteLength),
+    status.connection
   );
   if (status.receiver)
     baseline.receiver = decodeKeychronReceiver(
@@ -156,9 +160,10 @@ export function encodeKeychronWrite(
     const values = [...baseline.stages];
     if (operation !== 'active-stage') values[target!] = value;
     values.forEach((dpi, i) => new DataView(packet.buffer).setUint16(4 + 2 * i, dpi, true));
-    expectedRaw[1] = active;
-    if (operation !== 'active-stage')
-      new DataView(expectedRaw.buffer).setUint16(5 + 2 * target!, value, true);
+    for (let index = 1; index <= 3; index++)
+      expectedRaw[index + 1] = (expectedRaw[index + 1] & 0xf0) | packet[index];
+    expectedRaw.set(packet.slice(4, 14), 5);
+    expectedRaw[16] = packet[14];
   } else if (operation === 'polling-rate') {
     if (!KEYCHRON_M6_RATES.some(rate => rate === value) || baseline.rate === undefined)
       throw new Error('Polling rate is not present in the Keychron M6 device table.');
@@ -195,7 +200,7 @@ export function encodeKeychronWrite(
     packet[6] = ((baseline.raw[15] >> 6) & 1) + 1;
     packet[8] = (baseline.raw[52] & 1) + 1;
   } else throw new Error('Unsupported Keychron M6 operation.');
-  const expected = decodeKeychronStatus(new DataView(expectedRaw.buffer));
+  const expected = decodeKeychronStatus(new DataView(expectedRaw.buffer), baseline.connection);
   if (baseline.receiver) expected.receiver = baseline.receiver;
   return { packet, expected };
 }
