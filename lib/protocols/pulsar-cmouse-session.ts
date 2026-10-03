@@ -13,6 +13,7 @@ import {
   PULSAR_C_SOURCE
 } from './pulsar-cmouse-candidates';
 import {
+  decodePulsarCBattery,
   decodePulsarCColor,
   decodePulsarCDpi,
   decodePulsarCIdentity,
@@ -291,19 +292,49 @@ class Session extends HidSession<PulsarCState, Snapshot> implements MouseSession
       }
     };
   }
-  private publish(snapshot: Snapshot): PulsarCState {
+  private publish(snapshot: Snapshot, battery?: number | null): PulsarCState {
     this.check();
-    return this.showState(this.toState(snapshot), snapshot);
+    const state = this.toState(snapshot);
+    if (battery === null)
+      state.featureIssues = [
+        ...(state.featureIssues ?? []),
+        {
+          feature: 'power',
+          kind: 'limitation',
+          label: { zh: '电量暂不可读', en: 'Battery percentage unavailable' },
+          message: 'Pulsar battery percentage was not available from this read.'
+        }
+      ];
+    else if (battery !== undefined) state.telemetry.batteryPercent = battery;
+    return this.showState(state, snapshot);
+  }
+  private async readState(): Promise<PulsarCState> {
+    const { snapshot, battery } = await this.controlled(async address => {
+      const snapshot = await this.stable(address);
+      let battery: number | null | undefined;
+      if (
+        this.match.vendorId === 0x3710 &&
+        this.match.productId === 0x3414 &&
+        snapshot.identity.cid === 87 &&
+        snapshot.identity.mid === 1
+      ) {
+        const request = encodePulsarCQuery('battery');
+        battery = decodePulsarCBattery(await this.exchange(request, true), request);
+        if (!same(snapshot.identity, await this.identity()))
+          throw this.fail('changed-during-read', 'Pulsar identity changed during the battery read.');
+      }
+      return { snapshot, battery };
+    });
+    return this.publish(snapshot, battery);
   }
   connect(): Promise<PulsarCState> {
     return this.enqueue(async () => {
       if (!this.owned) await this.open();
-      const snapshot = await this.controlled(address => this.stable(address));
-      return this.publish(snapshot);
+      return this.readState();
     });
   }
   read(): Promise<PulsarCState> {
-    return this.enqueue(async () => this.publish(await this.controlled(address => this.stable(address))));
+    return this.enqueue(() => this.readState());
   }
   private edit(
     edited: WriteTarget,

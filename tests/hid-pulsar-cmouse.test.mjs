@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+import { createProtocolTestServer } from './helpers/vite.mjs';
 
-const vite = await createDefaultWebSocketTestServer(import.meta.url);
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-codec.ts');
 const candidates = await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-candidates.ts');
@@ -93,6 +93,8 @@ class Mouse extends EventTarget {
         return reply(q, [0, 0, 0, 0, this.cid, this.mid, this.type, 0]);
       case 3:
         return reply(q, [this.online, ...this.rfid, this.busy]);
+      case 4:
+        return reply(q, [this.battery ?? 63, 0, 0, 0]);
       case 14:
         return reply(q, [this.profile], this.fixedProfile ? 1 : 0);
       case 8:
@@ -690,4 +692,392 @@ test('unsupported optional controls do not convert missing responses into suppor
   await assert.rejects(s.connect(), /timed out/i);
   assert.equal(d.writes().length, 0);
   await s.disconnect();
+});
+
+test('battery GET and raw decoder preserve endpoints without voltage, count or charging gates', () => {
+  const q = codec.encodePulsarCQuery('battery');
+  assert.deepEqual([...q], [4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x49]);
+  assert.equal(codec.decodePulsarCBattery(q.slice(), q), null);
+  assert.equal(codec.decodePulsarCBattery(null, q), null);
+  for (const soc of [0, 63, 100, 101, 255]) {
+    const r = reply(q, [soc, 0, 0, 0, 1]);
+    // Distinguish zero from the complete request without requiring any marker.
+    r[4] = 255;
+    finish(r);
+    const backing = new Uint8Array(31);
+    backing.set(r, 7);
+    const validated = codec.decodePulsarCReply(new DataView(backing.buffer, 7, 16), q, true);
+    assert.equal(codec.decodePulsarCBattery(validated, q), soc <= 100 ? soc : null);
+  }
+  const unsupported = reply(q, [], 1);
+  unsupported[2] = 11;
+  unsupported[3] = 12;
+  unsupported[4] = 255;
+  finish(unsupported);
+  assert.equal(codec.decodePulsarCReply(new DataView(unsupported.buffer), q, true), null);
+});
+
+test('exact target reads battery once inside control then full identity and release, with all existing transport types', async () => {
+  for (const type of [0, 1, 2, 3, 4, 5]) {
+    const d = new Mouse();
+    d.productId = 0x3414;
+    d.type = type;
+    const s = sessionFor(d);
+    try {
+      const state = await s.connect();
+      assert.equal(state.telemetry.batteryPercent, 63);
+      assert.equal(state.writeMode, 'experimental-device');
+      assert.equal(state.hardwareVerified, false);
+      assert.equal(state.identityVerified, false);
+      assert.equal(state.telemetry.charging, undefined);
+      assert.equal(state.telemetry.batteryVoltage, undefined);
+      assert.equal(d.sent.filter(q => q[0] === 4).length, 1);
+      assert.deepEqual(
+        d.sent.slice(-3).map(q => q[0]),
+        [4, 1, 3]
+      );
+      assert.equal(d.sent.at(-1)[5], 0);
+      const batteryIndex = d.sent.findIndex(q => q[0] === 4);
+      assert.equal(d.sent[batteryIndex - 1][0], 3);
+      assert.equal(d.sent[batteryIndex - 1][5], 1);
+      d.battery = 48;
+      assert.equal((await s.read()).telemetry.batteryPercent, 48);
+      assert.equal(d.sent.filter(q => q[0] === 4).length, 2);
+      assert.deepEqual(
+        d.sent.filter(q => q[0] === 4),
+        Array(2).fill([4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x49])
+      );
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('battery valid, unavailable and valid refreshes replace telemetry and power issues without revoking writes', async () => {
+  for (const absent of ['unknown101', 'unknown255', 'unsupported', 'echo']) {
+    const d = new Mouse();
+    d.productId = 0x3414;
+    const s = sessionFor(d);
+    try {
+      assert.equal((await s.connect()).telemetry.batteryPercent, 63);
+      d.transform = (r, q) =>
+        q[0] !== 4
+          ? r
+          : absent === 'echo'
+            ? q.slice()
+            : reply(q, [Number(absent.slice(7)) || 0], absent === 'unsupported' ? 1 : 0);
+      const state = await s.read();
+      assert.equal(Object.hasOwn(state.telemetry, 'batteryPercent'), false);
+      assert.equal(state.writeMode, 'experimental-device');
+      assert.equal(state.featureIssues.filter(issue => issue.feature === 'power').length, 1);
+      assert.equal(state.pollingRate.current, 1000);
+      assert.equal(state.dpi.current, 800);
+      d.sent = [];
+      const written = (await s.setDpi(1200, yes)).state;
+      assert.equal(written.dpi.current, 1200);
+      assert.equal(written.telemetry.batteryPercent, undefined);
+      assert.equal(written.featureIssues?.some(issue => issue.feature === 'power') ?? false, false);
+      assert.equal(
+        d.sent.some(q => q[0] === 4),
+        false
+      );
+      assert.equal(d.writes().length, 1);
+      d.transform = undefined;
+      d.battery = 42;
+      const recovered = await s.read();
+      assert.equal(recovered.telemetry.batteryPercent, 42);
+      assert.equal(recovered.featureIssues?.some(issue => issue.feature === 'power') ?? false, false);
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('target no-op and verified writes clear unsampled battery and preserve exact write/readback behavior', async () => {
+  const d = new Mouse();
+  d.productId = 0x3414;
+  const s = sessionFor(d);
+  try {
+    assert.equal((await s.connect()).telemetry.batteryPercent, 63);
+    d.battery = 48;
+    d.sent = [];
+    const noop = (await s.setDpi(800, yes)).state;
+    assert.equal(Object.hasOwn(noop.telemetry, 'batteryPercent'), false);
+    assert.equal(
+      d.sent.some(q => q[0] === 4),
+      false
+    );
+    assert.equal(d.writes().length, 0);
+    assert.equal((await s.read()).telemetry.batteryPercent, 48);
+    const before = d.memory.slice();
+    d.battery = 101;
+    d.sent = [];
+    const written = (await s.setDpi(1200, yes)).state;
+    assert.equal(written.dpi.current, 1200);
+    assert.equal(written.telemetry.dpiY, 1600);
+    assert.equal(Object.hasOwn(written.telemetry, 'batteryPercent'), false);
+    assert.equal(
+      d.sent.some(q => q[0] === 4),
+      false
+    );
+    assert.equal(d.writes().length, 1);
+    assert.deepEqual(d.writes()[0].slice(0, 5), [7, 0, 0, 16, 4]);
+    before.set(d.writes()[0].slice(5, 9), 16);
+    assert.deepEqual(d.memory, before);
+    assert.ok(d.sent.slice(d.sent.findIndex(q => q[0] === 7) + 1).some(q => q[0] === 8));
+  } finally {
+    await s.disconnect();
+  }
+});
+
+test('out-of-scope existing endpoint and handshake identities have no battery query or limitation', async () => {
+  for (const [pid, sensor] of [
+    [0x3506, 'pulsar x1'],
+    [0x3414, '3950'],
+    [0x3414, '3955']
+  ]) {
+    const d = new Mouse(sensor);
+    d.productId = pid;
+    const s = sessionFor(d);
+    try {
+      for (const state of [await s.connect(), await s.read()]) {
+        assert.equal(Object.hasOwn(state.telemetry, 'batteryPercent'), false);
+        assert.equal(state.featureIssues?.some(issue => issue.feature === 'power') ?? false, false);
+      }
+      assert.equal(
+        d.sent.some(q => q[0] === 4),
+        false
+      );
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('distinct zero and 100 battery replies remain valid with zero voltage and charging', async () => {
+  for (const soc of [0, 100]) {
+    const d = new Mouse();
+    d.productId = 0x3414;
+    d.transform = (r, q) => (q[0] === 4 ? reply(q, [soc, 0, 0, 0, 1]) : r);
+    const s = sessionFor(d);
+    try {
+      assert.equal((await s.connect()).telemetry.batteryPercent, soc);
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('wrong battery report and command can be ignored in favor of the later valid reply', async () => {
+  const d = new Mouse();
+  d.productId = 0x3414;
+  d.onSend = q => {
+    if (q[0] !== 4) return;
+    d.emit(reply(q, [31]), 9);
+    d.emit(reply(Uint8Array.of(14, ...Array(15).fill(0)), [22]));
+  };
+  const s = sessionFor(d);
+  try {
+    assert.equal((await s.connect()).telemetry.batteryPercent, 63);
+  } finally {
+    await s.disconnect();
+  }
+});
+
+for (const fault of ['missing', 'wrong-report', 'wrong-command', 'checksum', 'length', 'status', 'address'])
+  test(`battery ${fault} remains terminal with no publication or queued advance`, async () => {
+    const d = new Mouse();
+    d.productId = 0x3414;
+    d.onSend = q => {
+      if (q[0] !== 4) return;
+      const r = reply(q, [63]);
+      if (fault === 'missing') return false;
+      if (fault === 'wrong-report') d.emit(r, 9);
+      else if (fault === 'wrong-command') {
+        r[0] = 14;
+        d.emit(finish(r));
+      } else if (fault === 'checksum') {
+        r[15] ^= 1;
+        d.emit(r);
+      } else if (fault === 'length') d.emit(r.slice(0, 15));
+      else if (fault === 'status') {
+        r[1] = 2;
+        d.emit(finish(r));
+      } else {
+        r[2] = 1;
+        d.emit(finish(r));
+      }
+      return false;
+    };
+    const s = sessionFor(d, { timeoutMs: 60 });
+    let changes = 0;
+    s.addEventListener('statechange', () => changes++);
+    const results = await Promise.allSettled([s.connect(), s.read()]);
+    try {
+      assert.ok(results.every(result => result.status === 'rejected'));
+      assert.equal(changes, 0);
+      assert.equal(d.sent.filter(q => q[0] === 4).length, 1);
+      assert.equal(d.sent.at(-1)[0], 4);
+      const count = d.sent.length;
+      d.emit(reply(Uint8Array.of(4, ...Array(15).fill(0)), [42]));
+      await assert.rejects(s.read());
+      assert.equal(d.sent.length, count);
+    } finally {
+      await s.disconnect();
+    }
+  });
+
+test('early battery replies do not excuse rejecting or hanging sends', async () => {
+  for (const fault of ['reject', 'hang'])
+    for (const response of ['value', 'echo', 'unsupported']) {
+      const d = new Mouse();
+      d.productId = 0x3414;
+      d.onSend = q => {
+        if (q[0] !== 4) return;
+        d.emit(response === 'echo' ? q : reply(q, [63], response === 'unsupported' ? 1 : 0));
+        return fault === 'reject' ? Promise.reject(Error('battery send rejected')) : new Promise(() => {});
+      };
+      const s = sessionFor(d, { timeoutMs: 60 });
+      let changes = 0;
+      s.addEventListener('statechange', () => changes++);
+      try {
+        const results = await Promise.allSettled([s.connect(), s.read()]);
+        assert.ok(results.every(result => result.status === 'rejected'));
+        assert.match(results[0].reason.message, /rejected|timed out/i);
+        assert.equal(changes, 0);
+        assert.equal(d.sent.at(-1)[0], 4);
+        assert.equal(d.sent.filter(q => q[0] === 4).length, 1);
+      } finally {
+        await s.disconnect();
+      }
+    }
+});
+
+test('accepted battery reply waits for completed send before identity, release and publication', async () => {
+  const d = new Mouse();
+  d.productId = 0x3414;
+  let release;
+  let sampled;
+  const waiting = new Promise(resolve => {
+    sampled = resolve;
+  });
+  d.onSend = q => {
+    if (q[0] !== 4) return;
+    d.emit(reply(q, [63]));
+    sampled();
+    return new Promise(resolve => {
+      release = () => resolve(false);
+    });
+  };
+  const s = sessionFor(d);
+  let changes = 0;
+  s.addEventListener('statechange', () => changes++);
+  const connect = s.connect();
+  await waiting;
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(changes, 0);
+  assert.equal(d.sent.at(-1)[0], 4);
+  release();
+  try {
+    assert.equal((await connect).telemetry.batteryPercent, 63);
+    assert.deepEqual(
+      d.sent.slice(-3).map(q => q[0]),
+      [4, 1, 3]
+    );
+    assert.equal(changes, 1);
+  } finally {
+    await s.disconnect();
+  }
+});
+
+test('battery cancellation, disconnect and USB identity loss prevent publication and late sample reuse', async () => {
+  for (const fault of ['cancel', 'disconnect', 'unplug', 'identity']) {
+    const d = new Mouse();
+    d.productId = 0x3414;
+    const hidApi = new EventTarget();
+    hidApi.getDevices = async () => [d];
+    let sampled;
+    const waiting = new Promise(resolve => {
+      sampled = resolve;
+    });
+    d.onSend = q => {
+      if (q[0] === 4) {
+        sampled();
+        return false;
+      }
+    };
+    const s = sessionFor(d, { hidApi });
+    let changes = 0;
+    s.addEventListener('statechange', () => changes++);
+    const resultsPromise = Promise.allSettled([s.connect(), s.read()]);
+    await waiting;
+    if (fault === 'cancel') s.cancel();
+    else if (fault === 'disconnect') await s.disconnect();
+    else if (fault === 'unplug') hidApi.dispatchEvent(Object.assign(new Event('disconnect'), { device: d }));
+    else {
+      d.productId = 0x3506;
+      d.emit(reply(Uint8Array.of(4, ...Array(15).fill(0)), [63]));
+    }
+    try {
+      assert.ok((await resultsPromise).every(result => result.status === 'rejected'));
+      assert.equal(changes, 0);
+      const count = d.sent.length;
+      d.emit(reply(Uint8Array.of(4, ...Array(15).fill(0)), [42]));
+      await assert.rejects(s.read());
+      assert.equal(d.sent.length, count);
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('complete post-battery handshake and release address checks reject identity drift', async () => {
+  for (const field of ['cid', 'mid', 'type', 'dongle-type', 'release-address']) {
+    const d = new Mouse();
+    d.productId = 0x3414;
+    let sampled = false;
+    d.transform = (r, q) => {
+      if (q[0] === 4) sampled = true;
+      else if (sampled && q[0] === 1) {
+        const offset = { cid: 9, mid: 10, type: 11, 'dongle-type': 12 }[field];
+        if (offset !== undefined) r[offset] = field === 'type' ? 2 : field === 'cid' ? 1 : 2;
+      } else if (sampled && q[0] === 3 && q[5] === 0 && field === 'release-address') r[6]++;
+      return finish(r);
+    };
+    const s = sessionFor(d);
+    let changes = 0;
+    s.addEventListener('statechange', () => changes++);
+    try {
+      await assert.rejects(s.connect(), /identity|receiver|unknown/i);
+      assert.equal(sampled, true);
+      assert.equal(changes, 0);
+      assert.equal(d.writes().length, 0);
+      const count = d.sent.length;
+      await assert.rejects(s.read());
+      assert.equal(d.sent.length, count);
+    } finally {
+      await s.disconnect();
+    }
+  }
+});
+
+test('optional battery limitation cannot weaken an existing configuration read-only state', async () => {
+  const d = new Mouse();
+  d.productId = 0x3414;
+  d.battery = 101;
+  d.memory.set([0x18, (0x55 - 0x18) & 255], 0);
+  const s = sessionFor(d);
+  try {
+    const state = await s.connect();
+    assert.equal(state.writeMode, 'read-only');
+    assert.deepEqual(
+      state.featureIssues.map(issue => issue.feature),
+      ['polling-rate', 'power']
+    );
+    const count = d.sent.length;
+    await assert.rejects(s.setDpi(1200, yes), /read-only/i);
+    assert.equal(d.sent.length, count);
+  } finally {
+    await s.disconnect();
+  }
 });
