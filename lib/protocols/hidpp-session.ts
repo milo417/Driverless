@@ -548,6 +548,7 @@ class HidppSession extends HidSession implements MouseSession {
             id: 'hidpp-profile-mode',
             label: { zh: '配置来源', en: 'Configuration source' },
             section: 'performance',
+            draftScope: 'device',
             description:
               this.target !== 0xff
                 ? {
