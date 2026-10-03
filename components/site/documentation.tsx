@@ -1162,8 +1162,8 @@ function About({ l }: { l: Localize }) {
         </p>
         <p>
           {l(
-            'Driverless 是浏览器里的鼠标与 VIA 键盘工作台，提供设备资料、多品牌驱动和设置控件。适配范围以当前代码、设备身份和验证记录为准。',
-            'Driverless is a browser workspace for mice and VIA keyboards, with sourced device records, drivers for multiple brands and setting controls. Scope is tied to the current code, device identities and validation records.'
+            'Driverless 是浏览器里的鼠标与 VIA / Vial 键盘工作台，提供设备资料、多品牌驱动和设置控件。适配范围以当前代码、设备身份和验证记录为准。',
+            'Driverless is a browser workspace for mice and VIA / Vial keyboards, with sourced device records, drivers for multiple brands and setting controls. Scope is tied to the current code, device identities and validation records.'
           )}
         </p>
         <p>
