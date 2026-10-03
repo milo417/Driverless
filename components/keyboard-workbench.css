@@ -933,6 +933,58 @@
   border-top: 1px solid var(--border);
   font-size: 13px;
 }
+.kw-assignment-search {
+  margin: 0 0 20px;
+  font-size: 13px;
+}
+.kw-assignment-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-weight: 500;
+}
+.kw-assignment-heading .kw-search {
+  flex: 0 1 280px;
+}
+.kw-assignment-note,
+.kw-assignment-count {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  line-height: 1.65;
+}
+.kw-assignment-results {
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.kw-assignment-results li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.kw-assignment-results li > span {
+  overflow-wrap: anywhere;
+}
+.kw-assignment-results strong {
+  font-weight: 500;
+}
+.kw-assignment-results .kw-assignment-note {
+  margin: 0;
+}
+.kw-assignment-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted-foreground);
+}
 .kw-comparison h2 {
   font-size: 16px;
   font-weight: 600;
