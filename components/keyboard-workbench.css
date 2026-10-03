@@ -790,6 +790,12 @@
   font-size: 13px;
   font-weight: 500;
 }
+.kw-layer-action-note {
+  margin: -12px 0 20px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
 .kw-palette {
   padding: 0;
 }
