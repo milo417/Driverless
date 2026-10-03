@@ -1,0 +1,398 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { JSDOM, VirtualConsole } from 'jsdom';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const { outputFiles } = await build({
+  stdin: {
+    contents: `import React from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { MouseBridgeInspector } from './components/mouse-bridge-inspector';
+      const root = createRoot(document.getElementById('root'));
+      root.render(React.createElement(MouseBridgeInspector));
+      window.unmountInspector = () => root.unmount();`,
+    loader: 'tsx',
+    resolveDir: root
+  },
+  alias: { '@': root },
+  bundle: true,
+  write: false,
+  format: 'iife',
+  platform: 'browser',
+  jsx: 'automatic',
+  loader: { '.css': 'empty' },
+  define: { 'process.env.NODE_ENV': '"development"' },
+  plugins: [
+    {
+      name: 'no-webhid-inspector-dependency',
+      setup(builder) {
+        builder.onLoad({ filter: /\/lib\/(hid|protocols\/.*)\.ts$/ }, () => {
+          throw Error('The native inspector must run independently of the WebHID stack.');
+        });
+      }
+    }
+  ]
+});
+const bundle = outputFiles[0].text;
+const code = 'c'.repeat(64);
+const token = 'd'.repeat(64);
+const metadata = {
+  vendorId: 0x24ae,
+  productId: 0x1205,
+  usagePage: 0xff00,
+  usage: 14,
+  interfaceNumber: 2,
+  releaseNumber: 256,
+  busType: 1
+};
+const candidates = [1, 2].map(number => ({ ...metadata, id: String(number).repeat(32) }));
+const evidence = (source = 'mock', overrides = {}) => ({
+  schemaVersion: 1,
+  kind: 'driverless-native-descriptor',
+  source,
+  capturedAt: '2026-10-03T10:20:30.000Z',
+  qualification: 'unverified',
+  candidate: { ...metadata },
+  descriptor: { hex: '05010902', byteLength: 4, sha256: 'e'.repeat(64), possiblyTruncated: false },
+  ...overrides
+});
+const response = (body, status = 200) => ({ ok: status >= 200 && status < 300, json: async () => body });
+const deferred = () => {
+  let resolve;
+  const promise = new Promise(done => {
+    resolve = done;
+  });
+  return { promise, resolve };
+};
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function until(check, message = 'Expected DOM state') {
+  for (let n = 0; n < 200; n++) {
+    if (check()) return;
+    await delay(5);
+  }
+  assert.fail(message);
+}
+async function page(t, source = 'mock') {
+  const console = new VirtualConsole();
+  const messages = [];
+  console.on('jsdomError', value => messages.push(value.message));
+  const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
+    url: 'https://driverless.test/mouse/bridge',
+    runScripts: 'outside-only',
+    pretendToBeVisual: true,
+    virtualConsole: console
+  });
+  const { window } = dom;
+  const requests = [];
+  const handlers = [];
+  const downloads = [];
+  let blob;
+  window.Blob = Blob;
+  window.URL.createObjectURL = value => {
+    blob = value;
+    return 'blob:inspector-test';
+  };
+  window.URL.revokeObjectURL = () => {};
+  window.HTMLAnchorElement.prototype.click = function () {
+    downloads.push({ href: this.href, filename: this.download, blob });
+  };
+  window.fetch = async (url, options) => {
+    requests.push({ url, ...options, body: JSON.parse(options.body) });
+    const next = handlers.shift();
+    if (next) return next(requests.at(-1));
+    const route = new URL(url).pathname;
+    if (route === '/v1/pair') return response({ protocol: 1, source, sessionId: token });
+    if (route === '/v1/candidates') return response({ source, candidates });
+    if (route === '/v1/inspect') return response({ source, inspection: evidence(source) });
+    if (route === '/v1/disconnect') return response({ closed: true });
+    throw Error('Unexpected request');
+  };
+  window.eval(bundle);
+  await until(() => window.document.querySelector('#bridge-code'));
+  const text = () => window.document.body.textContent;
+  const button = label =>
+    [...window.document.querySelectorAll('button')].find(item => item.textContent === label);
+  const set = (id, value) => {
+    const input = window.document.getElementById(id);
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, value);
+    input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  };
+  const pair = async () => {
+    set('bridge-code', code);
+    await delay(0);
+    button('Pair').click();
+    await until(() => !button('List interfaces').disabled);
+  };
+  const list = async () => {
+    button('List interfaces').click();
+    await until(() => window.document.querySelectorAll('input[type="radio"]').length === 2);
+  };
+  const select = async (index = 0) => {
+    window.document.querySelectorAll('input[type="radio"]')[index].click();
+    await until(() => !button('Inspect selected interface').disabled);
+  };
+  const inspect = async () => {
+    button('Inspect selected interface').click();
+    await until(() => !button('Export JSON').disabled);
+  };
+  t.after(async () => {
+    window.unmountInspector();
+    await delay(0);
+    dom.window.close();
+    assert.deepEqual(messages, [], 'No DOM runtime errors');
+  });
+  return { window, text, button, set, pair, list, select, inspect, requests, handlers, downloads };
+}
+
+test('actual React controls require explicit actions and export the exact mock observation', async t => {
+  const p = await page(t);
+  await delay(20);
+  assert.equal(p.requests.length, 0, 'Mount does not contact loopback or WebHID');
+  assert.equal(p.button('List interfaces').disabled, true);
+  assert.equal(p.button('Inspect selected interface').disabled, true);
+  assert.equal(p.button('Export JSON').disabled, true);
+  assert.match(p.text(), /Configuration reading and writing are unavailable/);
+  assert.match(p.text(), /--native --origin https:\/\/driverless.test/);
+  await p.pair();
+  assert.equal(p.requests.length, 1, 'Pair does not enumerate');
+  assert.equal(p.requests[0].url, 'http://127.0.0.1:17847/v1/pair');
+  assert.deepEqual(p.requests[0].body, { code });
+  assert.equal(p.window.document.getElementById('bridge-code').value, '', 'Code cleared after pairing');
+  assert.match(p.text(), /Source: mock · Test evidence; no physical device inspected/);
+  await p.list();
+  assert.deepEqual(p.requests[1].body, {});
+  assert.equal(p.requests[1].headers.Authorization, `Bearer ${token}`);
+  assert.equal(p.requests.length, 2, 'List does not automatically select or inspect');
+  assert.match(p.text(), /Candidate interface 1/);
+  assert.match(p.text(), /Candidate interface 2/);
+  assert.equal(p.window.document.querySelectorAll('input[type="radio"]:checked').length, 0);
+  await p.select(1);
+  assert.equal(p.requests.length, 2, 'Selecting does not open a device');
+  await p.inspect();
+  assert.deepEqual(p.requests[2].body, { candidateId: candidates[1].id });
+  assert.match(p.text(), /Unverified descriptor evidence/);
+  p.button('Export JSON').click();
+  assert.equal(p.downloads.length, 1);
+  assert.match(p.downloads[0].filename, /descriptor-mock-/);
+  assert.deepEqual(JSON.parse(await p.downloads[0].blob.text()), evidence());
+  const exported = await p.downloads[0].blob.text();
+  for (const privateValue of [code, token, candidates[1].id, 'sessionId', 'serialNumber', 'path'])
+    assert.ok(!exported.includes(privateValue));
+  assert.equal(p.window.location.search, '');
+  assert.equal(p.window.localStorage.length, 0, 'Authentication and port were not persisted');
+  await p.select(0);
+  assert.equal(p.button('Export JSON').disabled, true, 'Changing selection clears prior evidence');
+  assert.doesNotMatch(p.text(), /Unverified descriptor evidence/);
+});
+
+test('failed refresh and failed inspection cannot leave old evidence ready', async t => {
+  const p = await page(t);
+  await p.pair();
+  await p.list();
+  await p.select();
+  await p.inspect();
+  p.handlers.push(() => response({ error: 'inventory_failed', message: 'safe' }, 502));
+  p.button('List interfaces').click();
+  await until(() => p.text().includes('Native inventory failed.'));
+  assert.equal(p.button('Export JSON').disabled, true);
+  assert.equal(p.window.document.querySelectorAll('input[type="radio"]').length, 0);
+  assert.doesNotMatch(p.text(), /Unverified descriptor evidence/);
+  assert.equal(p.button('List interfaces').disabled, false, 'Fixed native failure keeps owner');
+  await p.list();
+  await p.select();
+  await p.inspect();
+  p.handlers.push(() => response({ error: 'descriptor_failed', message: 'safe' }, 502));
+  p.button('Inspect selected interface').click();
+  await until(() => p.text().includes('No descriptor of a valid length was retrieved.'));
+  assert.equal(p.button('Export JSON').disabled, true);
+  assert.doesNotMatch(p.text(), /Unverified descriptor evidence/);
+});
+
+test('disconnect cancels inspection even when busy and suppresses its late result after another pairing', async t => {
+  const p = await page(t);
+  await p.pair();
+  await p.list();
+  await p.select();
+  const pending = deferred();
+  p.handlers.push(() => pending.promise);
+  p.button('Inspect selected interface').click();
+  await until(() => p.button('Inspecting…'));
+  const request = p.requests.at(-1);
+  assert.equal(p.button('Disconnect / cancel').disabled, false);
+  p.handlers.push(() => response({ error: 'invalid_session', message: 'safe' }, 401));
+  p.button('Disconnect / cancel').click();
+  await until(() => p.text().includes('Disconnected'));
+  assert.equal(request.signal.aborted, true);
+  assert.equal(p.requests.at(-1).url, 'http://127.0.0.1:17847/v1/disconnect');
+  await p.pair();
+  await p.list();
+  await p.select(1);
+  pending.resolve(response({ source: 'mock', inspection: evidence() }));
+  await delay(20);
+  assert.equal(p.button('Export JSON').disabled, true);
+  assert.doesNotMatch(p.text(), /Unverified descriptor evidence/);
+  assert.equal(p.window.document.querySelector('input[type="radio"]:checked').value, candidates[1].id);
+  await p.inspect();
+});
+
+test('second owner denial, unreachable companion and timeout give safe recovery without automatic retries', async t => {
+  const p = await page(t);
+  p.set('bridge-code', code);
+  p.handlers.push(() =>
+    response({ error: 'owner_active', message: '/private/path should not be shown' }, 409)
+  );
+  await delay(0);
+  p.button('Pair').click();
+  await until(() => p.text().includes('Another page owns this companion'));
+  assert.equal(p.requests.length, 1);
+  assert.equal(p.button('List interfaces').disabled, true);
+  assert.ok(!p.text().includes('/private/path'));
+  p.handlers.push(() => {
+    throw Error('private network detail');
+  });
+  p.button('Pair').click();
+  await until(() => p.text().includes('The companion could not be reached.'));
+  assert.equal(p.requests.length, 2);
+  assert.match(p.text(), /local network or loopback access/);
+  assert.ok(!p.text().includes('private network detail'));
+  await p.pair();
+  await p.list();
+  await p.select();
+  await p.inspect();
+  p.handlers.push(() => response({ error: 'operation_timeout', message: 'safe' }, 504));
+  p.button('Inspect selected interface').click();
+  await until(() => p.text().includes('The operation timed out and the session ended.'));
+  assert.equal(p.button('List interfaces').disabled, true);
+  assert.equal(p.button('Export JSON').disabled, true);
+  assert.equal(p.button('Pair').disabled, false);
+  assert.equal(p.window.document.querySelectorAll('input[type="radio"]').length, 0);
+});
+
+test('malformed evidence, unexpected private fields and changed source fail closed', async t => {
+  const p = await page(t);
+  await p.pair();
+  await p.list();
+  await p.select();
+  p.handlers.push(() =>
+    response({ source: 'mock', inspection: evidence('mock', { path: '/private/device' }) })
+  );
+  p.button('Inspect selected interface').click();
+  await until(() => p.text().includes('The companion returned incompatible data.'));
+  assert.equal(p.button('Export JSON').disabled, true);
+  assert.ok(!p.text().includes('/private/device'));
+  assert.equal(
+    p.requests.at(-1).url,
+    'http://127.0.0.1:17847/v1/disconnect',
+    'Unreadable result releases the known owner'
+  );
+  await p.pair();
+  await p.list();
+  await p.select();
+  p.handlers.push(() => response({ source: 'native', inspection: evidence('native') }));
+  p.button('Inspect selected interface').click();
+  await until(() => p.text().includes('The companion returned incompatible data.'));
+  assert.equal(p.button('Export JSON').disabled, true);
+});
+
+test('empty inventory is qualified and a lost connection releases its known owner without retrying', async t => {
+  const p = await page(t);
+  await p.pair();
+  p.handlers.push(() => response({ source: 'mock', candidates: [] }));
+  p.button('List interfaces').click();
+  await until(() => p.text().includes('No candidate interfaces were returned.'));
+  assert.match(p.text(), /does not establish that a device is absent or unsupported/);
+  assert.equal(p.button('Inspect selected interface').disabled, true);
+  assert.equal(p.requests.length, 2);
+  await p.list();
+  await p.select();
+  await p.inspect();
+  const before = p.requests.length;
+  p.handlers.push(() => {
+    throw Error('unreachable');
+  });
+  p.button('List interfaces').click();
+  await until(() => p.text().includes('The companion could not be reached.'));
+  assert.equal(p.requests.length, before + 2, 'One failed list and one best-effort cleanup; no retry');
+  assert.equal(p.requests.at(-1).url, 'http://127.0.0.1:17847/v1/disconnect');
+  assert.equal(p.requests.at(-1).headers.Authorization, `Bearer ${token}`);
+  assert.equal(p.button('Export JSON').disabled, true);
+  assert.equal(p.button('List interfaces').disabled, true);
+});
+
+test('native provenance stays unverified, capacity evidence is qualified, and Chinese covers the same flow', async t => {
+  const p = await page(t, 'native');
+  await p.pair();
+  await p.list();
+  await p.select();
+  const record = evidence('native', {
+    descriptor: { hex: '00'.repeat(4096), byteLength: 4096, sha256: 'a'.repeat(64), possiblyTruncated: true }
+  });
+  p.handlers.push(() => response({ source: 'native', inspection: record }));
+  await p.inspect();
+  assert.match(p.text(), /Source: native · Descriptor evidence is unverified/);
+  assert.match(p.text(), /Possibly truncated/);
+  p.button('中文').click();
+  await until(() => p.text().includes('未经验证的描述符证据'));
+  assert.match(p.text(), /原生接口检查/);
+  assert.match(p.text(), /来源：native/);
+  assert.match(p.text(), /可能被截断/);
+  assert.equal(p.window.document.documentElement.lang, 'zh-CN');
+  p.button('导出 JSON').click();
+  assert.deepEqual(JSON.parse(await p.downloads[0].blob.text()), record);
+  p.button('断开 / 取消').click();
+  await until(() => p.text().includes('已断开'));
+  assert.equal(p.button('导出 JSON').disabled, true);
+});
+
+test('invalid port never requests another host and unmount aborts and releases an active owner', async t => {
+  const p = await page(t);
+  p.set('bridge-code', code);
+  p.set('bridge-port', '0');
+  await delay(0);
+  p.window.document
+    .querySelector('form')
+    .dispatchEvent(new p.window.Event('submit', { bubbles: true, cancelable: true }));
+  await until(() => p.text().includes('Enter a numeric port'));
+  assert.equal(p.requests.length, 0);
+  p.set('bridge-port', '17848');
+  await p.pair();
+  await p.list();
+  await p.select();
+  assert.equal(p.requests[0].url, 'http://127.0.0.1:17848/v1/pair');
+  const pending = deferred();
+  p.handlers.push(() => pending.promise);
+  p.button('Inspect selected interface').click();
+  await until(() => p.button('Inspecting…'));
+  const request = p.requests.at(-1);
+  p.window.unmountInspector();
+  assert.equal(request.signal.aborted, true);
+  assert.equal(p.requests.at(-1).url, 'http://127.0.0.1:17848/v1/disconnect');
+  assert.equal(p.requests.at(-1).keepalive, true);
+  pending.resolve(response({ source: 'mock', inspection: evidence() }));
+  await delay(10);
+  assert.equal(p.window.document.querySelector('.mouse-bridge'), null);
+});
+
+test('unknown and inherited error codes render a safe fallback without unmounting', async t => {
+  const p = await page(t);
+  for (const error of ['unknown_failure', 'toString', '__proto__', 'constructor']) {
+    p.set('bridge-code', code);
+    p.handlers.push(() => response({ error, message: '/private/device' }, 502));
+    await delay(0);
+    p.button('Pair').click();
+    await delay(0);
+    await until(
+      () => p.text().includes('Local inspection failed.') && p.button('Pair') && !p.button('Pair').disabled
+    );
+    assert.ok(p.window.document.querySelector('.mouse-bridge'));
+    assert.equal(p.button('Pair').disabled, false);
+    assert.equal(p.button('List interfaces').disabled, true);
+    assert.ok(!p.text().includes('/private/device'));
+    p.button('中文').click();
+    await until(() => p.text().includes('本地检查失败。'));
+    p.button('EN').click();
+    await until(() => p.button('Pair'));
+  }
+});
