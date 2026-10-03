@@ -647,7 +647,7 @@ test('a future unsupported session read shape retires the generation after real 
   const actualRuntime = pathToFileURL(join(directory, 'runtime.mjs')).href;
   await writeFile(
     join(fixture, 'runtime.mjs'),
-    `export * from ${JSON.stringify(actualRuntime)}; import {createNativeRazerSession as real} from ${JSON.stringify(actualRuntime)}; export function createNativeRazerSession(...args) { const value = real(...args); const read = value.session.read.bind(value.session); value.session.read = async () => ({ ...await read(), dpiControl: {} }); return value; }`
+    `export * from ${JSON.stringify(actualRuntime)}; import {createNativeMouseSession as real} from ${JSON.stringify(actualRuntime)}; export function createNativeMouseSession(...args) { const value = real(...args); const read = value.session.read.bind(value.session); value.session.read = async () => ({ ...await read(), dpiControl: {} }); return value; }`
   );
   const trace = await transcript(0x0099, s => s.read());
   const server = await controller(t, 'razer', trace.text, { workerPath: worker });
@@ -664,6 +664,11 @@ test('a future unsupported session read shape retires the generation after real 
   assert.equal(result.body.deviceError.terminal, true);
   assert.equal((await call(server, 'candidates', {}, token)).status, 401);
   assert.equal((await settingSends(server)).length, 0);
+  assert.equal(
+    (await sends(server)).length,
+    trace.mouse.rows.length,
+    'future-shape refusal follows every actual connect/read GET'
+  );
   assert.deepEqual((await call(server, 'disconnect', {}, token)).body, { closed: true });
 });
 
@@ -732,4 +737,21 @@ test('native semantic DPI/stage/active-stage/polling methods reuse their actual 
   assert.equal(unavailable.terminal.error.code, 'unavailable');
   assert.equal((await sends(server)).length, count);
   assert.equal((await settingSends(server)).length, 4);
+});
+
+test('missing Razer LOD setter returns nonterminal unavailable without any extra Feature I/O', async t => {
+  const trace = await transcript(0x0099);
+  const server = await controller(t, 'razer', trace.text);
+  const token = await pair(server);
+  const observed = await select(server, token);
+  const state = await connect(server, token, observed.selection);
+  const before = await sends(server);
+  const result = await write(server, token, state, 'setLiftOffDistance', { value: 1 });
+  assert.equal(result.terminal.type, 'error');
+  assert.equal(result.terminal.error.code, 'unavailable');
+  assert.equal(result.terminal.error.terminal, false);
+  assert.equal(result.terminal.error.mayHaveChanged, false);
+  assert.equal(result.frames.length, 1);
+  assert.deepEqual(await sends(server), before);
+  assert.equal(result.terminal.observedRevision, state.observedRevision);
 });

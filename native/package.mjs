@@ -237,7 +237,7 @@ export function buildBridgePackage({
         ? { hidapiIncludeDir: include, hidapiLibraryPath: join(nativeOut, 'libhidapi.0.dylib') }
         : {})
     });
-    rmSync(join(nativeOut, 'razer-candidates.generated.h'));
+    rmSync(join(nativeOut, 'native-candidates.generated.h'));
     inventory.push(`output/native-inspector/${basename(worker)}`, 'output/native-inspector/runtime.mjs');
     const workerFacts = inspectMachO(worker);
     validateLoads(workerFacts, !mock);
@@ -280,6 +280,9 @@ export function buildBridgePackage({
       '-C',
       root,
       'ls-files',
+      '--cached',
+      '--others',
+      '--exclude-standard',
       'native',
       'lib',
       'shared',

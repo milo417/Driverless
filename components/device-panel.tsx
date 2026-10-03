@@ -456,7 +456,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
             {noticeView}
             <p>
               <a href="/mouse/bridge">
-                {l('原生接口检查（实验功能）', 'Native interface inspection (experimental)')}
+                {l('原生鼠标 Bridge（实验功能）', 'Native mouse Bridge (experimental)')}
               </a>
             </p>
             <button className="device-text-action device-demo" onClick={explore}>

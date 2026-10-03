@@ -70,6 +70,8 @@ const enumerationCalls = [
   'enumerate:0099',
   'free',
   'enumerate:00cb',
+  'free',
+  'enumerate:c092',
   'free'
 ];
 const candidateKeys = [
@@ -294,6 +296,8 @@ test('strict fake binary has no real hidapi linkage or unrelated report operatio
     'hid_get_report_descriptor',
     'hid_send_feature_report',
     'hid_get_feature_report',
+    'hid_write',
+    'hid_read_timeout',
     'hid_close',
     'hid_darwin_set_open_exclusive'
   ]);
