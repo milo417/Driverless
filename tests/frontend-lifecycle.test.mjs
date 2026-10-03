@@ -342,18 +342,25 @@ async function keyboard() {
       await h.settle();
     },
     import(file) {
-      h.find(node => node.props?.type === 'file').props.onChange({ target: { files: [file] } });
+      const input = { files: [file], value: 'C:\\fakepath\\definition.json' };
+      h.find(node => node.props?.type === 'file').props.onChange({ target: input, currentTarget: input });
       h.flush();
+      return input;
     }
   });
 }
 
-test('a stale definition import never releases a replacement keyboard session', async () => {
+test('a definition selection clears synchronously and a stale import preserves the replacement session', async () => {
   const h = await keyboard();
   await h.connect();
   assert.equal(h.sessions.length, 1);
   const pending = deferred();
-  h.import({ size: 100, text: () => pending.promise });
+  const input = h.import({ size: 100, text: () => pending.promise });
+  assert.equal(
+    input.value,
+    '',
+    'clear the native selection before File.text completes to allow same-file retry'
+  );
   h.sessions[0].dispatchEvent(new CustomEvent('disconnect', { detail: new Error('unplugged') }));
   await h.settle();
   await h.connect();

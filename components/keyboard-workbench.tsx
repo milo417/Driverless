@@ -340,7 +340,6 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       if (alive.current && token === generation.current) {
         lock.current = false;
         setOperation(null);
-        if (fileInput.current) fileInput.current.value = '';
       }
     }
   }
@@ -690,7 +689,11 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
               accept="application/json,.json"
               aria-label={l('导入 VIA 定义', 'Import VIA definition')}
               disabled={busy}
-              onChange={event => void importDefinition(event.target.files?.[0])}
+              onChange={event => {
+                const file = event.currentTarget.files?.[0];
+                event.currentTarget.value = '';
+                void importDefinition(file);
+              }}
             />
             <Button variant="outline" onClick={() => fileInput.current?.click()} disabled={busy}>
               <FileJson />
