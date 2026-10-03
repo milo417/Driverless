@@ -50,6 +50,7 @@ function App() {
     } catch (failure) {
       const message = failure instanceof Error ? failure.message : String(failure);
       errors.push(message);
+      update(state);
       setError(message);
       events.push({ type: 'failed', command, message });
       return undefined;
@@ -91,6 +92,10 @@ async function reset(options: { receiver?: boolean; drop?: string } = {}) {
     hidApi: Object.assign(new EventTarget(), { requestDevice: async () => [], getDevices: async () => [] })
   });
   state = await session.connect();
+  session.addEventListener('statechange', event => {
+    // Keep failure snapshots; apply owns rendering after acceptance or rejection.
+    state = (event as CustomEvent<DeviceRuntimeState>).detail;
+  });
   root = createRoot(document.getElementById('root')!);
   root.render(<App />);
 }
