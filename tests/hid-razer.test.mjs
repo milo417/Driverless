@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test, { after } from 'node:test';
 import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
 
 const vite = await createDefaultWebSocketTestServer(import.meta.url);
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/razer-codec.ts');
+const capturedBasiliskWire = JSON.parse(
+  await readFile(new URL('./fixtures/razer-basilisk-v3-captured-wire.json', import.meta.url), 'utf8')
+);
 const { matchRazerAdapter, createRazerSession } = await vite.ssrLoadModule('/lib/protocols/razer-session.ts');
 const { RAZER_CANDIDATES, getRazerCandidate } = await vite.ssrLoadModule(
   '/lib/protocols/razer-candidates.ts'
@@ -891,6 +895,65 @@ test('V3 public trace DPI SET vector matches independently encoded frame', () =>
     ) + '2000';
   assert.equal(Buffer.from(actual).toString('hex'), expected);
 });
+
+for (const { id, write, read, getCommand } of [
+  {
+    id: 'asymmetric-dpi-stage-table',
+    write: {
+      operation: 'set-dpi-stages',
+      transaction: 0x1f,
+      activeStage: 1,
+      stages: [
+        { x: 350, y: 1000 },
+        { x: 800, y: 800 },
+        { x: 1600, y: 1600 },
+        { x: 3200, y: 3200 },
+        { x: 6400, y: 6400 }
+      ]
+    },
+    read: { operation: 'dpi-stages', transaction: 0x1f },
+    getCommand: [0x04, 0x86]
+  },
+  {
+    id: 'legacy-polling-500hz',
+    write: { operation: 'set-polling-rate', transaction: 0x1f, value: 500 },
+    read: { operation: 'polling-rate', transaction: 0x1f },
+    getCommand: [0x00, 0x85]
+  },
+  {
+    id: 'overall-brightness-raw160',
+    write: { operation: 'set-overall-brightness', transaction: 0x1f, level: 160 },
+    read: { operation: 'overall-brightness', transaction: 0x1f },
+    getCommand: [0x0f, 0x84]
+  }
+]) {
+  test(`captured Basilisk V3 ${id} matches SET bytes and ACK, without providing GET readback`, () => {
+    const capture = capturedBasiliskWire.transactions.find(transaction => transaction.id === id);
+    const candidate = getRazerCandidate(0x1532, 0x0099);
+    assert.ok(capture);
+    assert.match(capture.requestHex, /^[0-9a-f]{180}$/);
+    assert.match(capture.acknowledgementHex, /^[0-9a-f]{180}$/);
+    const request = codec.encodeRazerWrite(write, candidate.profile);
+    assert.equal(Buffer.from(request).toString('hex'), capture.requestHex);
+    const acknowledgement = Uint8Array.from(Buffer.from(capture.acknowledgementHex, 'hex'));
+    const view = new DataView(acknowledgement.buffer);
+    assert.deepEqual(codec.decodeRazerReply(view, write, candidate.profile), {
+      status: 'ready',
+      payload: request.slice(8, 8 + request[5])
+    });
+    assert.equal(acknowledgement[1], read.transaction);
+    assert.deepEqual([...codec.encodeRazerRead(read, candidate.profile).slice(6, 8)], getCommand);
+    assert.throws(
+      () => codec.decodeRazerReply(view, read, candidate.profile),
+      /transaction or command mismatch/
+    );
+    if (id === 'asymmetric-dpi-stage-table') {
+      // The Windows capture uses 1f; the source-reviewed session candidate still uses ff for DPI.
+      assert.equal(acknowledgement[1], 0x1f);
+      assert.equal(candidate.dpiTransaction, 0xff);
+    }
+  });
+}
 
 test('every declared Razer endpoint runs real session reads, DPI writes, rate writes and independent readback over synthetic transport', async () => {
   await Promise.all(
