@@ -360,9 +360,12 @@ function MacroSlotEditor({
               {dirty
                 ? l(
                     `替换会影响 ${slot.references} 处按键绑定。`,
-                    `Replacement affects ${slot.references} button bindings.`
+                    `Replacement affects ${slot.references} button binding${slot.references === 1 ? '' : 's'}.`
                   )
-                : l(`已绑定 ${slot.references} 处按键。`, `Assigned to ${slot.references} buttons.`)}
+                : l(
+                    `已绑定 ${slot.references} 处按键。`,
+                    `Assigned to ${slot.references} button${slot.references === 1 ? '' : 's'}.`
+                  )}
               {slot.deletable === false &&
                 l('当前无法删除已绑定宏。', ' Referenced macros cannot currently be deleted.')}
             </p>
