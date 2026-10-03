@@ -1,9 +1,39 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { buildSync } from 'esbuild';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+/** Build the C boundary from the same facts used by native admission. */
+export function nativeRazerHeader() {
+  const { outputFiles } = buildSync({
+    entryPoints: [join(root, 'lib/protocols/razer-candidates.ts')],
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'cjs',
+    logLevel: 'silent'
+  });
+  const bundled = { exports: {} };
+  runInNewContext(outputFiles[0].text, { module: bundled, exports: bundled.exports }, { timeout: 1000 });
+  const candidates = bundled.exports.RAZER_CANDIDATES.filter(candidate => candidate.nativeAccess);
+  const rows = candidates.map(
+    ({ vendorId, productId, nativeAccess: access }) =>
+      `    {${vendorId}, ${productId}, ${access.busType}, ${access.interfaceNumber}, ${access.reportId}, ${access.reportBytes}}`
+  );
+  return `/* Generated from RazerCandidate.nativeAccess by native/build.mjs. */
+static const struct NativeRazerFact {
+    unsigned short vendor, pid;
+    int bus, interface_number;
+    unsigned int report_id, report_bytes;
+} native_razer_facts[] = {
+${rows.join(',\n')}
+};
+`;
+}
 
 export function buildInspector({ mock = false, outputDir = join(root, 'output/native-inspector') } = {}) {
   if (typeof mock !== 'boolean') throw new TypeError('mock must be a boolean');
@@ -21,6 +51,7 @@ export function buildInspector({ mock = false, outputDir = join(root, 'output/na
     throw new Error('Installed hidapi development headers are required; no dependencies were installed.');
   const directory = resolve(outputDir);
   mkdirSync(directory, { recursive: true });
+  writeFileSync(join(directory, 'razer-candidates.generated.h'), nativeRazerHeader());
   const binary = join(directory, mock ? 'inspector-mock' : 'inspector');
   const args = [
     '-std=c11',
@@ -31,6 +62,8 @@ export function buildInspector({ mock = false, outputDir = join(root, 'output/na
     '-Wconversion',
     '-Wshadow',
     '-O2',
+    '-I',
+    directory,
     '-I',
     mock ? join(root, 'vendor/hidapi') : join(prefix, 'include/hidapi'),
     join(root, 'native/inspector.c')
@@ -47,6 +80,15 @@ export function buildInspector({ mock = false, outputDir = join(root, 'output/na
       `Inspector compilation failed. Install/configure clang and hidapi locally.\n${result.error?.message ?? result.stderr}`
     );
   }
+  buildSync({
+    entryPoints: [join(root, 'native/runtime.ts')],
+    outfile: join(directory, 'runtime.mjs'),
+    bundle: true,
+    platform: 'node',
+    format: 'esm',
+    target: 'node22',
+    logLevel: 'silent'
+  });
   return binary;
 }
 

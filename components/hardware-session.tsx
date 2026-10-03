@@ -19,11 +19,9 @@ import { useI18n } from '@/lib/i18n';
 import { hardwareSessionPhaseLabel, type HardwareSessionPhase } from '@/lib/connect-flow';
 import {
   api,
-  createMouseSession,
   downloadJson,
   type DeviceRuntimeState,
   type DeviceSnapshot,
-  type HidDevice,
   type MouseSession,
   type RuntimeAdapterMatch
 } from '@/lib/hid';
@@ -94,9 +92,27 @@ export function observeHardwareWriteProgress(
 }
 
 /** A device error with a code shows its catalog sentence; any other error shows its own message. */
-export function hardwareSessionErrorMessage(cause: unknown, locale: 'zh' | 'en'): string {
+export function hardwareSessionErrorMessage(
+  cause: unknown,
+  locale: 'zh' | 'en',
+  nativeAccess = false
+): string {
   const en = locale === 'en';
   const data = deviceErrorData(cause);
+  if (data && nativeAccess) {
+    if (data.code === 'access-denied')
+      return en
+        ? 'The local companion could not open the selected native interface. Check its macOS permissions and other configuration apps, then pair again.'
+        : '本地程序无法打开所选原生接口。请检查本地程序的 macOS 权限及其他配置程序，然后重新配对。';
+    if (data.code === 'disconnected' || data.code === 'cancelled' || data.code === 'not-connected')
+      return en
+        ? 'The local Bridge session stopped. Pair and inspect an interface again to read current values.'
+        : '本地 Bridge 会话已停止。请重新配对并检查接口以读取当前值。';
+    if (data.code === 'timeout' || data.code === 'transport')
+      return en
+        ? 'The local companion connection did not finish. Current values are unconfirmed; pair again to read them.'
+        : '本地程序连接未完成。当前设备值未经确认，请重新配对并读取。';
+  }
   if (data) return formatDeviceError(data, locale);
   const message = cause instanceof Error ? cause.message : typeof cause === 'string' ? cause : '';
   return message || (en ? 'The operation did not finish. Please retry.' : '操作未完成，请重试。');
@@ -244,7 +260,7 @@ const WRITE_CUT_OFF: unique symbol = Symbol('write cut off');
 type SessionNotice = string | typeof WRITE_CUT_OFF;
 type SessionProblem = { message: string; detail: string };
 type SessionView = {
-  owner: HidDevice;
+  owner: object;
   generation: number;
   readback: DeviceRuntimeState | null;
   diagnostic: { readAt: string | null; outcome: SessionDiagnosticOutcome | null };
@@ -257,7 +273,7 @@ type SessionView = {
   | { kind: 'closed'; problem: SessionProblem | null; notice: SessionNotice }
 );
 type SessionViewAction =
-  | { type: 'started'; operation: 'connect' | 'read' | 'write'; owner: HidDevice; generation: number }
+  | { type: 'started'; operation: 'connect' | 'read' | 'write'; owner: object; generation: number }
   | { type: 'write-progress'; phase: DeviceWritePhase }
   | { type: 'readback-accepted'; readback: DeviceRuntimeState; readAt: string }
   | { type: 'conflict'; problem: SessionProblem; notice: string; outcome: SessionDiagnosticOutcome }
@@ -274,7 +290,7 @@ type SessionViewAction =
   | { type: 'close-finished' }
   | { type: 'close-failed'; problem: SessionProblem; notice: string; outcome: SessionDiagnosticOutcome };
 
-function initialSessionView(owner: HidDevice): SessionView {
+function initialSessionView(owner: object): SessionView {
   return { kind: 'idle', owner, generation: 0, readback: null, diagnostic: { readAt: null, outcome: null } };
 }
 
@@ -387,8 +403,15 @@ function sessionViewReducer(view: SessionView, action: SessionViewAction): Sessi
   }
 }
 
+export interface HardwareSelection {
+  owner: object;
+  createSession: () => MouseSession;
+  access: 'webhid' | 'native';
+  source?: 'native' | 'mock';
+}
+
 export function HardwareSession({
-  device,
+  selection,
   adapter,
   snapshot,
   connected,
@@ -397,11 +420,11 @@ export function HardwareSession({
   onReconnect,
   deviceTools
 }: {
-  device: HidDevice;
-  /** The driver that recognized `device`. */
+  selection: HardwareSelection;
+  /** The driver that admitted the selected interface. */
   adapter: RuntimeAdapterMatch;
   snapshot: DeviceSnapshot;
-  /** False once the device is unplugged. The session stays mounted so its disconnect notice survives. */
+  /** False when selection access is lost. Keep mounted to retain readback and drafts. */
   connected: boolean;
   reportedSupport: SupportMatch | null;
   onStatusChange: (phase: HardwareSessionPhase) => void;
@@ -412,22 +435,28 @@ export function HardwareSession({
   const { locale, t } = useI18n();
   const l = useCallback((zh: string, en: string) => (locale === 'en' ? en : zh), [locale]);
   const id = useId();
+  const owner = selection.owner;
+  const factory = useRef(selection.createSession);
+  useEffect(() => {
+    factory.current = selection.createSession;
+  }, [selection.createSession]);
+  const nativeAccess = selection.access === 'native';
   const session = useRef<MouseSession | null>(null);
-  const macroDraftCache = useMemo(() => retainedMacroDraftsFor(device), [device]);
-  const dpiDraftStore = useMemo(() => retainedDpiDraftsFor(device), [device]);
-  const buttonDraftCache = useMemo(() => retainedButtonDraftsFor(device), [device]);
-  const settingDraftCache = useMemo(() => retainedSettingDraftsFor(device), [device]);
+  const macroDraftCache = useMemo(() => retainedMacroDraftsFor(owner), [owner]);
+  const dpiDraftStore = useMemo(() => retainedDpiDraftsFor(owner), [owner]);
+  const buttonDraftCache = useMemo(() => retainedButtonDraftsFor(owner), [owner]);
+  const settingDraftCache = useMemo(() => retainedSettingDraftsFor(owner), [owner]);
   const sessionIdentity = useRef('unread');
   const [dpiSessionId, setDpiSessionId] = useState('unread');
-  const closingSessions = useMemo(() => retainedMouseSessionsFor(device), [device]);
+  const closingSessions = useMemo(() => retainedMouseSessionsFor(owner), [owner]);
   const generation = useRef(0);
   // React dispatch is asynchronous; this ref admits one operation and blocks stale UI callbacks after unmount.
   const activeOperation = useRef<Operation | 'unmounted'>(null);
   const writeProgressCleanup = useRef<(() => void) | null>(null);
   const initialRead = useRef(false);
-  const [storedView, dispatch] = useReducer(sessionViewReducer, device, initialSessionView);
-  // The parent keys device selections. This also hides old evidence if a caller replaces the prop in place.
-  const view = storedView.owner === device ? storedView : initialSessionView(device);
+  const [storedView, dispatch] = useReducer(sessionViewReducer, owner, initialSessionView);
+  // A different owner immediately hides evidence from the previous selection.
+  const view = storedView.owner === owner ? storedView : initialSessionView(owner);
   const [lookupConsent, setLookupConsent] = useState(false);
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupError, setLookupError] = useState('');
@@ -454,8 +483,8 @@ export function HardwareSession({
   const busy = operation !== null;
   const readbackStale = !!state && (!available || !!error || operation === 'connect');
   const exportScope = useMemo(
-    () => ({ device, snapshot, adapter, connected, view }),
-    [device, snapshot, adapter, connected, view]
+    () => ({ owner, selection, snapshot, adapter, connected, view }),
+    [owner, selection, snapshot, adapter, connected, view]
   );
   const activeExportScope = useRef<typeof exportScope | null>(null);
 
@@ -488,7 +517,7 @@ export function HardwareSession({
       previous?.cancel();
       void closeRetainedMouseSessions(closingSessions).catch(() => undefined);
     };
-  }, [device, closingSessions]);
+  }, [owner, closingSessions]);
 
   const handleDisconnect = useCallback(
     (current: MouseSession, event: Event) => {
@@ -507,7 +536,7 @@ export function HardwareSession({
       dispatch({
         type: 'disconnected',
         problem: {
-          message: hardwareSessionErrorMessage(cause, locale),
+          message: hardwareSessionErrorMessage(cause, locale, nativeAccess),
           detail: hardwareSessionErrorDetail(cause)
         },
         interruptedWrite,
@@ -525,7 +554,7 @@ export function HardwareSession({
       });
       onStatusChange('failed');
     },
-    [l, locale, closingSessions, onStatusChange]
+    [l, locale, nativeAccess, closingSessions, onStatusChange]
   );
 
   const run = useCallback(
@@ -538,14 +567,14 @@ export function HardwareSession({
       activeOperation.current = kind;
       const token = ++generation.current;
       let stopObserving: (() => void) | undefined;
-      dispatch({ type: 'started', operation: kind, owner: device, generation: token });
+      dispatch({ type: 'started', operation: kind, owner, generation: token });
       onStatusChange(kind === 'write' ? 'applying' : 'reading');
       try {
         if (!session.current) {
           if (kind !== 'connect') throw new Error(l('请重新读取设备。', 'Read the device again.'));
           await closeRetainedMouseSessions(closingSessions);
           if (token !== generation.current) return;
-          const current = createMouseSession(device);
+          const current = factory.current();
           current.addEventListener('disconnect', event => handleDisconnect(current, event), { once: true });
           session.current = current;
           sessionIdentity.current = crypto.randomUUID();
@@ -579,7 +608,7 @@ export function HardwareSession({
         stopObserving?.();
         if (token !== generation.current) return;
         const problem = {
-          message: hardwareSessionErrorMessage(cause, locale),
+          message: hardwareSessionErrorMessage(cause, locale, nativeAccess),
           detail: hardwareSessionErrorDetail(cause)
         };
         if (cause instanceof DpiOperationConflict) {
@@ -623,12 +652,22 @@ export function HardwareSession({
         if (token === generation.current) activeOperation.current = null;
       }
     },
-    [connected, device, handleDisconnect, l, locale, sessionClosed, closingSessions, onStatusChange]
+    [
+      connected,
+      owner,
+      handleDisconnect,
+      l,
+      locale,
+      nativeAccess,
+      sessionClosed,
+      closingSessions,
+      onStatusChange
+    ]
   );
 
   useEffect(() => {
-    // The parent only mounts this after Connect / Restore chose an authorized
-    // interface. Never enumerate or probe other devices to populate the UI.
+    // The parent mounts after an explicit admitted selection. The injected
+    // session connects only that selected interface.
     if (initialRead.current || !connected) return;
     const timer = setTimeout(() => {
       initialRead.current = true;
@@ -817,26 +856,36 @@ export function HardwareSession({
     )
       return;
     downloadJson(
-      sessionDiagnosticExport({
-        snapshot,
-        adapter,
-        phase: view.kind,
-        connected,
-        readback: state,
-        readAt: view.diagnostic.readAt,
-        outcome: view.diagnostic.outcome,
-        exportedAt: new Date().toISOString()
-      }),
+      {
+        ...sessionDiagnosticExport({
+          snapshot,
+          adapter,
+          phase: view.kind,
+          connected,
+          readback: state,
+          readAt: view.diagnostic.readAt,
+          outcome: view.diagnostic.outcome,
+          exportedAt: new Date().toISOString()
+        }),
+        ...(nativeAccess
+          ? {
+              transport: 'native-bridge',
+              source: selection.source,
+              identityVerified: false,
+              hardwareVerified: false
+            }
+          : {})
+      },
       'driverless-session-diagnostic.json'
     );
   }
 
-  // Once unplugged, the disconnect says it all; a write it interrupted adds its notice.
+  // Access loss keeps the stale observation; a write it interrupted adds its notice.
   const unplugged = !connected;
   const shownNotice =
     notice !== WRITE_CUT_OFF
       ? notice
-      : unplugged
+      : unplugged && !nativeAccess
         ? l(
             '断开时正在保存修改，这项修改可能已经写入鼠标。请重新连接并再次读取设置，确认鼠标当前的值。',
             'A change was being saved when the mouse disconnected, so it may already be on the mouse. Reconnect it and read the settings again to see what it holds.'
@@ -847,7 +896,12 @@ export function HardwareSession({
           );
   const statusText = unplugged ? (
     <>
-      {l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.')}
+      {nativeAccess
+        ? l(
+            '本地 Bridge 会话已停止，当前设备值未经确认。',
+            'The local Bridge session stopped. Current device values are unconfirmed.'
+          )
+        : l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.')}
       {shownNotice && (
         <>
           {' '}
@@ -973,7 +1027,7 @@ export function HardwareSession({
           </button>
         </div>
       )}
-      {readbackStale && !unplugged && (
+      {readbackStale && (!unplugged || nativeAccess) && (
         <p className="hs-stale-readback" role="status">
           {l(
             '以下保留上次成功读取的设置，尚未确认设备当前值。重新读取后可继续修改。',
@@ -981,7 +1035,7 @@ export function HardwareSession({
           )}
         </p>
       )}
-      {!unplugged && (
+      {(!unplugged || nativeAccess) && (
         <HardwareControls
           state={state}
           connected={available}
@@ -1071,6 +1125,14 @@ export function HardwareSession({
                             {
                               schemaVersion: 1,
                               evidenceKind: 'user-readback-unreviewed',
+                              ...(nativeAccess
+                                ? {
+                                    transport: 'native-bridge',
+                                    source: selection.source,
+                                    identityVerified: false,
+                                    hardwareVerified: false
+                                  }
+                                : {}),
                               observedAt: new Date().toISOString(),
                               device: {
                                 vendorId: snapshot.vendorId,
@@ -1114,8 +1176,12 @@ export function HardwareSession({
                     <summary>{l('接收器对码与连接帮助', 'Receiver pairing and connection help')}</summary>
                     <p>
                       {l(
-                        '浏览器授权只允许网站访问 HID 接口，不会把鼠标与接收器配对。本版本没有经过实机验证的对码适配器，因此对码命令保持关闭。',
-                        'Browser permission grants access to a HID interface. It does not pair a mouse with its receiver. This version has no hardware-verified pairing adapter, so pairing commands remain disabled.'
+                        nativeAccess
+                          ? '本地 Bridge 配对允许当前页面访问本地程序，不会将鼠标与接收器对码，也不代表写入同意。'
+                          : '浏览器授权只允许网站访问 HID 接口，不会把鼠标与接收器配对。本版本没有经过实机验证的对码适配器，因此对码命令保持关闭。',
+                        nativeAccess
+                          ? 'Local Bridge pairing lets this page access the companion. It does not pair a mouse with a receiver or grant write consent.'
+                          : 'Browser permission grants access to a HID interface. It does not pair a mouse with its receiver. This version has no hardware-verified pairing adapter, so pairing commands remain disabled.'
                       )}
                     </p>
                     <ol>

@@ -5,48 +5,17 @@ import { I18nProvider, useI18n } from '@/lib/i18n';
 import { SiteFooter, SiteHeader } from '@/components/site/site-header';
 import './mouse-bridge-inspector.css';
 
-type Source = 'native' | 'mock';
-type Metadata = {
-  vendorId: number;
-  productId: number;
-  usagePage: number;
-  usage: number;
-  interfaceNumber: number;
-  releaseNumber: number;
-  busType: number;
-};
-type Candidate = Metadata & { id: string };
-type Inspection = {
-  schemaVersion: 1;
-  kind: 'driverless-native-descriptor';
-  source: Source;
-  capturedAt: string;
-  qualification: 'unverified';
-  candidate: Metadata;
-  descriptor: { hex: string; byteLength: number; sha256: string; possiblyTruncated: boolean };
-};
-type Session = { endpoint: string; token: string; source: Source };
-type Operation = { epoch: number; abort: AbortController };
+import {
+  MouseBridgeConnection,
+  BridgeError,
+  type Source,
+  type Candidate,
+  type Inspection,
+  type NativeSelection
+} from '@/lib/native/mouse-bridge';
+import { HardwareSession, type HardwareSelection } from '@/components/hardware-session';
+
 type Busy = 'pair' | 'list' | 'inspect' | 'disconnect' | null;
-const metadataKeys = [
-  'vendorId',
-  'productId',
-  'usagePage',
-  'usage',
-  'interfaceNumber',
-  'releaseNumber',
-  'busType'
-];
-const retiredErrors = new Set([
-  'invalid_session',
-  'worker_unavailable',
-  'worker_failed',
-  'worker_protocol_error',
-  'operation_timeout',
-  'controller_unavailable',
-  'invalid_response',
-  'network_error'
-]);
 const errors: Record<string, [string, string]> = {
   invalid_pairing_code: [
     '配对码不正确，请使用本次启动显示的配对码。',
@@ -126,88 +95,9 @@ const errors: Record<string, [string, string]> = {
   ]
 };
 
-class InspectorError extends Error {
-  constructor(readonly code: string) {
-    super(code);
-  }
-}
-function object(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === 'object' && !Array.isArray(value);
-}
-function keys(value: Record<string, unknown>, expected: string[]) {
-  return Object.keys(value).length === expected.length && expected.every(key => Object.hasOwn(value, key));
-}
-function validMetadata(value: unknown): value is Metadata {
-  if (!object(value) || !keys(value, metadataKeys)) return false;
-  return (
-    metadataKeys.every(key => Number.isInteger(value[key])) &&
-    ['vendorId', 'productId', 'usagePage', 'usage', 'releaseNumber'].every(
-      key => (value[key] as number) >= 0 && (value[key] as number) <= 65535
-    ) &&
-    (value.interfaceNumber as number) >= -1 &&
-    (value.interfaceNumber as number) <= 255 &&
-    (value.busType as number) >= 0 &&
-    (value.busType as number) <= 255
-  );
-}
-function validCandidate(value: unknown): value is Candidate {
-  if (!object(value) || !keys(value, [...metadataKeys, 'id'])) return false;
-  const { id, ...metadata } = value;
-  return typeof id === 'string' && /^[a-f0-9]{32}$/.test(id) && validMetadata(metadata);
-}
-function validInspection(value: unknown, selected: Candidate, source: Source): value is Inspection {
-  if (
-    !object(value) ||
-    !keys(value, [
-      'schemaVersion',
-      'kind',
-      'source',
-      'capturedAt',
-      'qualification',
-      'candidate',
-      'descriptor'
-    ]) ||
-    value.schemaVersion !== 1 ||
-    value.kind !== 'driverless-native-descriptor' ||
-    value.source !== source ||
-    value.qualification !== 'unverified' ||
-    typeof value.capturedAt !== 'string' ||
-    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value.capturedAt) ||
-    !Number.isFinite(Date.parse(value.capturedAt)) ||
-    !validMetadata(value.candidate) ||
-    !object(value.descriptor) ||
-    !keys(value.descriptor, ['hex', 'byteLength', 'sha256', 'possiblyTruncated'])
-  )
-    return false;
-  const descriptor = value.descriptor;
-  const metadata = value.candidate;
-  return (
-    metadataKeys.every(key => metadata[key as keyof Metadata] === selected[key as keyof Metadata]) &&
-    Number.isInteger(descriptor.byteLength) &&
-    (descriptor.byteLength as number) >= 1 &&
-    (descriptor.byteLength as number) <= 4096 &&
-    typeof descriptor.hex === 'string' &&
-    /^[a-f0-9]+$/.test(descriptor.hex) &&
-    descriptor.hex.length === (descriptor.byteLength as number) * 2 &&
-    typeof descriptor.sha256 === 'string' &&
-    /^[a-f0-9]{64}$/.test(descriptor.sha256) &&
-    descriptor.possiblyTruncated === (descriptor.byteLength === 4096)
-  );
-}
 const subscribeOrigin = () => () => {};
 const readOrigin = () => window.location.origin;
 const hex = (value: number) => value.toString(16).padStart(4, '0').toUpperCase();
-function releaseOwner(owner: Session) {
-  // Navigation or an unreadable response can leave the local owner active.
-  // Its idle expiry is the fallback if this one cleanup request cannot arrive.
-  void fetch(`${owner.endpoint}/v1/disconnect`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${owner.token}` },
-    body: '{}',
-    keepalive: true
-  }).catch(() => {});
-}
-
 export function MouseBridgeInspector() {
   return (
     <I18nProvider>
@@ -225,6 +115,7 @@ function Inspector() {
   const [code, setCode] = useState('');
   const [source, setSource] = useState<Source | null>(null);
   const [paired, setPaired] = useState(false);
+  const [cleanupRequired, setCleanupRequired] = useState(false);
   const [busy, setBusy] = useState<Busy>(null);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [listed, setListed] = useState(false);
@@ -232,103 +123,63 @@ function Inspector() {
   const [inspection, setInspection] = useState<Inspection | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [disconnected, setDisconnected] = useState(false);
-  const session = useRef<Session | null>(null);
+  const connection = useRef<MouseBridgeConnection | null>(null);
   const selected = useRef<Candidate | null>(null);
-  const epoch = useRef(0);
-  const operation = useRef<Operation | null>(null);
-  const mounted = useRef(false);
-  const current = (request: Operation) =>
-    mounted.current && epoch.current === request.epoch && operation.current === request;
+  const [admitted, setAdmitted] = useState<NativeSelection | null>(null);
+  const [admissionError, setAdmissionError] = useState<string | null>(null);
+  const [settings, setSettings] = useState<{
+    selection: HardwareSelection;
+    admitted: NativeSelection;
+  } | null>(null);
+  const [usable, setUsable] = useState(true);
 
-  // Cleanup is best effort; the companion also expires an abandoned session.
-  // Mounting never pairs, probes, enumerates, or asks for device permission.
+  const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
-      // This is a request counter, not a DOM ref; cleanup invalidates its latest value.
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-      epoch.current++;
-      operation.current?.abort.abort();
-      const owner = session.current;
-      session.current = null;
-      if (owner) releaseOwner(owner);
+      connection.current?.cancel();
     };
   }, []);
 
-  function begin(kind: Busy): Operation | null {
-    if (operation.current) return null;
-    const request = { epoch: ++epoch.current, abort: new AbortController() };
-    operation.current = request;
-    setBusy(kind);
-    setError(null);
-    setDisconnected(false);
-    return request;
-  }
   function clearEvidence() {
     selected.current = null;
     setSelectedId('');
     setCandidates([]);
     setListed(false);
     setInspection(null);
+    setAdmitted(null);
+    setAdmissionError(null);
   }
-  function retire() {
-    session.current = null;
-    setPaired(false);
-    clearEvidence();
-  }
-  async function post(
-    endpoint: string,
-    route: string,
-    body: object,
-    request: Operation,
-    token?: string
-  ): Promise<Record<string, unknown>> {
-    let response: Response;
+  async function perform(kind: Busy, action: () => Promise<void>) {
+    if (busy) return;
+    const previousOwner = connection.current;
+    setBusy(kind);
+    setError(null);
+    setDisconnected(false);
     try {
-      response = await fetch(`${endpoint}/v1/${route}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {})
-        },
-        body: JSON.stringify(body),
-        signal: request.abort.signal
-      });
+      await action();
     } catch (cause) {
-      if (request.abort.signal.aborted) throw cause;
-      throw new InspectorError('network_error');
+      if (!mounted.current || (kind !== 'pair' && connection.current !== previousOwner)) return;
+      if (
+        cause instanceof BridgeError &&
+        cause.code === 'invalid_session' &&
+        previousOwner?.lastError === null
+      )
+        return;
+      if (connection.current?.lastError || cause instanceof BridgeError)
+        setError(cause instanceof BridgeError ? cause.code : connection.current!.lastError);
+      else setError('network_error');
+      setInspection(null);
+      setAdmitted(null);
+      setAdmissionError(null);
+    } finally {
+      if (mounted.current) setBusy(current => (current === kind ? null : current));
     }
-    let value: unknown;
-    try {
-      value = await response.json();
-    } catch {
-      throw new InspectorError('invalid_response');
-    }
-    if (!object(value)) throw new InspectorError('invalid_response');
-    if (!response.ok)
-      throw new InspectorError(typeof value.error === 'string' ? value.error : 'invalid_response');
-    return value;
-  }
-  function failed(cause: unknown, request: Operation) {
-    if (!current(request)) return;
-    const reason = cause instanceof InspectorError ? cause.code : 'network_error';
-    setInspection(null);
-    setError(reason);
-    if (retiredErrors.has(reason)) {
-      const owner = session.current;
-      retire();
-      if (owner && (reason === 'network_error' || reason === 'invalid_response')) releaseOwner(owner);
-    }
-  }
-  function finish(request: Operation) {
-    if (!current(request)) return;
-    operation.current = null;
-    setBusy(null);
   }
   async function pair(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (session.current || operation.current) return;
+    if (paired || busy) return;
     if (!/^\d{1,5}$/.test(port) || Number(port) < 1 || Number(port) > 65535) {
       setError('invalid_port');
       return;
@@ -337,130 +188,99 @@ function Inspector() {
       setError('invalid_pairing_code');
       return;
     }
-    const request = begin('pair');
-    if (!request) return;
-    clearEvidence();
-    setSource(null);
-    const endpoint = `http://127.0.0.1:${Number(port)}`;
-    try {
-      const value = await post(endpoint, 'pair', { code: code.trim() }, request);
-      if (!current(request)) return;
-      if (
-        !keys(value, ['protocol', 'source', 'sessionId']) ||
-        value.protocol !== 1 ||
-        (value.source !== 'native' && value.source !== 'mock') ||
-        typeof value.sessionId !== 'string' ||
-        !/^[a-f0-9]{64}$/.test(value.sessionId)
-      )
-        throw new InspectorError('invalid_response');
-      session.current = { endpoint, token: value.sessionId, source: value.source };
-      setSource(value.source);
+    await perform('pair', async () => {
+      // Pair releases the previous owner; its stale settings stay until Open settings.
+      await connection.current?.disconnect();
+      clearEvidence();
+      const owner = new MouseBridgeConnection(`http://127.0.0.1:${Number(port)}`);
+      connection.current = owner;
+      owner.addEventListener('ownerloss', () => {
+        if (!mounted.current || connection.current !== owner) return;
+        setPaired(false);
+        setCleanupRequired(owner.needsRelease);
+        setUsable(false);
+        setError(owner.lastError);
+        // Preserve the mounted settings, stale readback, diagnostics and drafts.
+      });
+      owner.addEventListener('released', () => {
+        if (mounted.current && connection.current === owner) setCleanupRequired(false);
+      });
+      const mode = await owner.pair(code.trim());
+      if (!mounted.current || connection.current !== owner) return;
+      setSource(mode);
       setPaired(true);
+      setCleanupRequired(false);
       setCode('');
-    } catch (cause) {
-      failed(cause, request);
-    } finally {
-      finish(request);
-    }
+    });
   }
   async function list() {
-    const owner = session.current;
-    if (!owner) return;
-    const request = begin('list');
-    if (!request) return;
+    if (!paired || (settings && usable)) return;
     clearEvidence();
-    try {
-      const value = await post(owner.endpoint, 'candidates', {}, request, owner.token);
-      if (!current(request) || session.current !== owner) return;
-      if (
-        !keys(value, ['source', 'candidates']) ||
-        value.source !== owner.source ||
-        !Array.isArray(value.candidates) ||
-        value.candidates.length > 64 ||
-        !value.candidates.every(validCandidate) ||
-        new Set(value.candidates.map(item => item.id)).size !== value.candidates.length
-      )
-        throw new InspectorError('invalid_response');
-      setCandidates(value.candidates);
+    await perform('list', async () => {
+      const owner = connection.current!;
+      const values = await owner.list();
+      if (!mounted.current || connection.current !== owner) return;
+      setCandidates(values);
       setListed(true);
-    } catch (cause) {
-      failed(cause, request);
-    } finally {
-      finish(request);
-    }
+    });
   }
   function select(candidate: Candidate) {
-    // The radios are unavailable during an operation. Keep the event boundary
-    // guarded as well, so a stale selection can never relabel an observation.
-    if (operation.current || !session.current) return;
-    epoch.current++;
+    if (busy || !paired || (settings && usable)) return;
     selected.current = candidate;
     setSelectedId(candidate.id);
     setInspection(null);
+    setAdmitted(null);
+    setAdmissionError(null);
     setError(null);
   }
   async function inspect() {
-    const owner = session.current;
     const candidate = selected.current;
-    if (!owner || !candidate) return;
-    const request = begin('inspect');
-    if (!request) return;
+    if (!paired || !candidate || (settings && usable)) return;
     setInspection(null);
-    try {
-      const value = await post(
-        owner.endpoint,
-        'inspect',
-        { candidateId: candidate.id },
-        request,
-        owner.token
-      );
-      if (!current(request) || session.current !== owner || selected.current !== candidate) return;
-      if (
-        !keys(value, ['source', 'inspection']) ||
-        value.source !== owner.source ||
-        !validInspection(value.inspection, candidate, owner.source)
-      )
-        throw new InspectorError('invalid_response');
+    setAdmitted(null);
+    setAdmissionError(null);
+    await perform('inspect', async () => {
+      const owner = connection.current!;
+      const value = await owner.inspect(candidate);
+      if (!mounted.current || connection.current !== owner) return;
       setInspection(value.inspection);
-    } catch (cause) {
-      failed(cause, request);
-    } finally {
-      finish(request);
-    }
+      setAdmitted(value.selection);
+      setAdmissionError(value.admissionError?.message ?? null);
+    });
+  }
+  function openSettings() {
+    if (!admitted || !paired || busy || (settings && usable)) return;
+    const owner = connection.current!;
+    const selection: HardwareSelection = {
+      owner: {},
+      access: 'native',
+      source: owner.source!,
+      createSession: () => owner.createSession(admitted)
+    };
+    setUsable(true);
+    setSettings({ selection, admitted });
   }
   async function disconnect() {
     if (busy === 'disconnect') return;
-    const owner = session.current;
-    epoch.current++;
-    operation.current?.abort.abort();
-    operation.current = null;
-    retire();
+    setBusy('disconnect');
+    setPaired(false);
+    setUsable(false);
     setCode('');
     setError(null);
-    if (!owner) {
-      setBusy(null);
-      setSource(null);
-      setDisconnected(true);
-      return;
-    }
-    const request = begin('disconnect');
-    if (!request) return;
     try {
-      const value = await post(owner.endpoint, 'disconnect', {}, request, owner.token);
-      if (!keys(value, ['closed']) || value.closed !== true) throw new InspectorError('invalid_response');
-      if (current(request)) setDisconnected(true);
+      await connection.current?.disconnect();
+      setDisconnected(true);
+      setCleanupRequired(false);
+      if (!settings) clearEvidence();
     } catch (cause) {
-      if (current(request)) {
-        if (cause instanceof InspectorError && cause.code === 'invalid_session') setDisconnected(true);
-        else setError(cause instanceof InspectorError ? cause.code : 'network_error');
-      }
+      setCleanupRequired(true);
+      setError(cause instanceof BridgeError ? cause.code : 'network_error');
     } finally {
-      if (current(request)) setSource(null);
-      finish(request);
+      if (mounted.current) setBusy(null);
     }
   }
   function exportEvidence() {
-    if (!inspection || operation.current || !session.current) return;
+    if (!inspection || busy) return;
     const blob = new Blob([JSON.stringify(inspection, null, 2) + '\n'], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
@@ -495,11 +315,11 @@ function Inspector() {
       <SiteHeader active="app" />
       <main className="mouse-bridge" aria-labelledby="bridge-title">
         <a href="/mouse">{l('返回鼠标工作台', 'Back to mouse workspace')}</a>
-        <h1 id="bridge-title">{l('原生接口检查', 'Native interface inspection')}</h1>
+        <h1 id="bridge-title">{l('原生鼠标 Bridge', 'Native mouse Bridge')}</h1>
         <p>
           {l(
-            '实验功能，仅检查雷柏 VT9 Pro 一代候选接口的原生资料与原始描述符。配置读取与写入不可用。',
-            'Experimental. Inspect native metadata and raw descriptors for Rapoo VT9 Pro first-generation candidate interfaces. Configuration reading and writing are unavailable.'
+            '实验功能。检查原生描述符；通过准入的有线 Basilisk V3 / V3 35K 可打开现有设置控件。来源已审查，实体硬件未经验证。雷柏仅支持描述符检查。',
+            'Experimental. Inspect native descriptors, then open existing settings controls for admitted wired Basilisk V3 / V3 35K interfaces. Source reviewed; physical hardware unverified. Rapoo remains descriptor inspection only.'
           )}
         </p>
         <p>
@@ -578,7 +398,7 @@ function Inspector() {
               <button
                 type="button"
                 onClick={() => void disconnect()}
-                disabled={(!paired && !busy) || busy === 'disconnect'}
+                disabled={(!paired && !busy && !cleanupRequired) || busy === 'disconnect'}
               >
                 {busy === 'disconnect'
                   ? l('正在断开…', 'Disconnecting…')
@@ -609,11 +429,15 @@ function Inspector() {
           </h2>
           <p>
             {l(
-              '仅列出 USB 24AE:1205 / 4405、用法 FF00:000E 的候选接口。每次列出都会清除旧选择与结果。',
-              'Lists only USB 24AE:1205 / 4405 candidates with usage FF00:000E. Each listing clears the previous selection and result.'
+              '列出雷柏检查候选接口及 Razer 1532:0099 / 00CB 的 USB 接口 3。每次列出都会清除旧选择与结果。',
+              'Lists Rapoo inspection candidates and Razer 1532:0099 / 00CB USB interface 3. Each listing clears the previous selection and result.'
             )}
           </p>
-          <button type="button" onClick={() => void list()} disabled={!paired || !!busy}>
+          <button
+            type="button"
+            onClick={() => void list()}
+            disabled={!paired || !!busy || (!!settings && usable)}
+          >
             {busy === 'list' ? l('正在列出…', 'Listing…') : l('列出接口', 'List interfaces')}
           </button>
           {listed && candidates.length === 0 && (
@@ -625,7 +449,10 @@ function Inspector() {
             </p>
           )}
           {candidates.length > 0 && (
-            <fieldset disabled={!!busy} className="mouse-bridge__candidates">
+            <fieldset
+              disabled={!paired || !!busy || (!!settings && usable)}
+              className="mouse-bridge__candidates"
+            >
               <legend>{l('选择一个接口（不会自动打开）', 'Select one interface (does not open it)')}</legend>
               {candidates.map((candidate, index) => (
                 <label key={candidate.id}>
@@ -671,7 +498,11 @@ function Inspector() {
             )}
           </p>
           <div className="mouse-bridge__actions">
-            <button type="button" onClick={() => void inspect()} disabled={!paired || !selectedId || !!busy}>
+            <button
+              type="button"
+              onClick={() => void inspect()}
+              disabled={!paired || !selectedId || !!busy || (!!settings && usable)}
+            >
               {busy === 'inspect'
                 ? l('正在检查…', 'Inspecting…')
                 : l('检查所选接口', 'Inspect selected interface')}
@@ -680,6 +511,39 @@ function Inspector() {
               {l('导出 JSON', 'Export JSON')}
             </button>
           </div>
+          {admitted && (!settings || !usable) && (
+            <p role="status">
+              {l(
+                '描述符符合实验准入要求。打开设置将重新验证并读取当前值。',
+                'Descriptor admitted for this experiment. Opening settings revalidates it and reads current values.'
+              )}{' '}
+              {settings && (
+                <span>
+                  {l(
+                    '打开新会话将替换旧视图；请先复制要保留的草稿值，修改不会自动转移。',
+                    'Opening a new session replaces the old view. Copy draft values you want to keep; edits do not transfer automatically.'
+                  )}{' '}
+                </span>
+              )}
+              <button type="button" disabled={!paired || !!busy} onClick={openSettings}>
+                {l('打开设置', 'Open settings')}
+              </button>
+            </p>
+          )}
+          {admissionError && (
+            <p role="status">
+              {l('原生描述符未通过准入：', 'Native descriptor admission refused: ')}
+              {admissionError}
+            </p>
+          )}
+          {inspection && !admitted && (
+            <p>
+              {l(
+                '仅可检查描述符；此接口未获设置准入。',
+                'Descriptor inspection only; this interface is not admitted for settings.'
+              )}
+            </p>
+          )}
           {inspection && (
             <div className="mouse-bridge__evidence">
               <h3>{l('未经验证的描述符证据', 'Unverified descriptor evidence')}</h3>
@@ -729,6 +593,39 @@ function Inspector() {
             </div>
           )}
         </section>
+        {settings && (
+          <section aria-label={l('原生鼠标设置', 'Native mouse settings')}>
+            {!usable && (
+              <p role="status">
+                {l(
+                  '此会话已停止。保留上次回读与草稿供查看；重新配对、列出并检查接口后打开新会话。',
+                  'This session stopped. Previous readback and drafts remain for review. Pair, list and inspect an interface, then open a new session.'
+                )}
+              </p>
+            )}
+            <p>
+              {settings.selection.source === 'mock'
+                ? l(
+                    '来源：mock · 合成测试，无实体硬件验证',
+                    'Source: mock · Synthetic test; physical hardware unverified'
+                  )
+                : l('来源：native · 实体硬件未经验证', 'Source: native · Physical hardware unverified')}{' '}
+              ·{' '}
+              {l(
+                '来源已审查的实验功能；实体设备与身份未经验证。配对、列出与读取不代表写入同意。',
+                'Source-reviewed experiment; physical hardware and identity unverified. Pairing, listing and reading do not grant write consent.'
+              )}
+            </p>
+            <HardwareSession
+              selection={settings.selection}
+              adapter={settings.admitted.adapter}
+              snapshot={settings.admitted.snapshot}
+              connected={usable && paired && settings.selection.source === source}
+              reportedSupport={null}
+              onStatusChange={() => {}}
+            />
+          </section>
+        )}
       </main>
     </>
   );
