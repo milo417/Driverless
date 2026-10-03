@@ -972,7 +972,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                     <>
                       <input
                         ref={comparisonInput}
-                        className="sr-only"
+                        hidden
                         type="file"
                         accept="application/json,.json"
                         aria-label={l('比较已保存文件', 'Compare saved file')}

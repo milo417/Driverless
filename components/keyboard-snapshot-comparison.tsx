@@ -27,8 +27,11 @@ export function KeyboardSnapshotComparison({
   const selectedLayer = Math.min(layer, snapshot.layerCount - 1);
   const differences = comparison?.differences[selectedLayer] ?? [];
   const shape = (map: KeyboardMatrix) => `${map.layerCount} × ${map.matrix.rows} × ${map.matrix.cols}`;
-  const value = (code: number) =>
-    `${keycodeLabel(code)} · 0x${code.toString(16).toUpperCase().padStart(4, '0')}`;
+  const value = (code: number) => {
+    const label = keycodeLabel(code);
+    const hex = `0x${code.toString(16).toUpperCase().padStart(4, '0')}`;
+    return label === hex ? hex : `${label} · ${hex}`;
+  };
   return (
     <section className="kw-comparison" aria-label={l('已保存文件的比较', 'Saved file comparison')}>
       <div className="kw-section-heading">
@@ -77,7 +80,10 @@ export function KeyboardSnapshotComparison({
             <select value={selectedLayer} onChange={event => onLayer(Number(event.target.value))}>
               {comparison.differences.map((items, index) => (
                 <option key={index} value={index}>
-                  {l(`层 ${index} · ${items.length} 个不同`, `Layer ${index} · ${items.length} differences`)}
+                  {l(
+                    `层 ${index} · ${items.length} 个不同`,
+                    `Layer ${index} · ${items.length} ${items.length === 1 ? 'difference' : 'differences'}`
+                  )}
                 </option>
               ))}
             </select>
