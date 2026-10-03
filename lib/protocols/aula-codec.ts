@@ -82,3 +82,15 @@ export function aulaPollingOptions(pid: number, identity: AulaIdentity): number[
   const maximum = [64310, 64309].includes(pid) && [3, 5].includes(identity.type) ? 8000 : 1000;
   return AULA_RATES.filter(rate => rate <= maximum);
 }
+
+export interface AulaActiveStage {
+  count: number;
+  index: number;
+}
+export function decodeAulaActiveStage(bytes: Uint8Array): AulaActiveStage {
+  const count = decodeEepromScalar(bytes, 2),
+    index = decodeEepromScalar(bytes, 4);
+  if (count < 1 || count > 8 || index >= count)
+    throw new Error('Unrecognized AULA active DPI stage or count.');
+  return { count, index };
+}
