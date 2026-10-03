@@ -15,7 +15,10 @@ const {
   rememberMacroDraft,
   reviewMacroDraft,
   confirmMacroDraftWrite,
-  exportMacroDrafts
+  exportMacroDrafts,
+  parseMacroDrafts,
+  stageImportedMacroDraft,
+  MAX_MACRO_DRAFT_FILE_BYTES
 } = await vite.ssrLoadModule('/lib/protocols/macro-drafts.ts');
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const { hardwareControlsProps } = await vite.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
@@ -327,4 +330,75 @@ test('an opaque or locked source cannot apply a restored draft', () => {
     assert.match(saveButton(locked), /disabled=""/);
   }
   assert.equal(cache.size, 1);
+});
+
+test('own-format import accepts normal and demo exports but imports no scope or write authority', () => {
+  const cache = new Map();
+  rememberMacroDraft(cache, 55, delay(100), delay(200), delay(100), 'old hardware');
+  const exported = exportMacroDrafts(cache);
+  for (const extra of [{}, { demo: true, deviceWrite: false }]) {
+    const parsed = parseMacroDrafts(JSON.stringify({ ...exported, ...extra }));
+    assert.equal(parsed.demo, !!extra.demo);
+    const target = new Map();
+    stageImportedMacroDraft(target, 2, parsed.drafts[0]);
+    assert.deepEqual(target.get(2), {
+      baseline: delay(100),
+      events: delay(200)
+    });
+    assert.equal(target.has(55), false, 'source slot IDs never choose the target');
+    assert.equal(macroDraftHasConflict(target.get(2), delay(100), 'fresh scope'), true);
+    parsed.drafts[0].events[0].milliseconds = 999;
+    assert.deepEqual(target.get(2).events, delay(200));
+    reviewMacroDraft(target, 2, delay(300), 'fresh scope');
+    assert.deepEqual(target.get(2), { baseline: delay(300), events: delay(200), scope: 'fresh scope' });
+  }
+});
+
+test('macro import rejects non-own format, authority fields, duplicate slots, malformed events and bounds', () => {
+  const valid = {
+    schemaVersion: 1,
+    kind: 'driverless-macro-drafts',
+    drafts: [{ slot: 1, baseline: [], events: delay(100) }]
+  };
+  const malformed = [
+    null,
+    [],
+    {},
+    { ...valid, schemaVersion: 2 },
+    { ...valid, kind: 'other' },
+    { ...valid, scope: 'current' },
+    { ...valid, demo: true },
+    { ...valid, demo: true, deviceWrite: true },
+    { ...valid, demo: false, deviceWrite: false },
+    { ...valid, drafts: [] },
+    { ...valid, drafts: [valid.drafts[0], valid.drafts[0]] },
+    ...[0, -1, 1.5, 65536].map(slot => ({ ...valid, drafts: [{ ...valid.drafts[0], slot }] })),
+    ...[
+      { type: 'key', usage: 4, pressed: true, delay: 2 },
+      { type: 'wheel', delta: 2 },
+      { type: 'delay', milliseconds: -1 },
+      { type: 'modifier', mask: 0, pressed: true },
+      { type: 'mouse', buttons: 256 }
+    ].map(event => ({ ...valid, drafts: [{ ...valid.drafts[0], events: [event] }] })),
+    { ...valid, drafts: [{ ...valid.drafts[0], baseline: [{ type: 'unknown' }] }] },
+    { ...valid, drafts: [{ ...valid.drafts[0], events: Array(4097).fill(delay(100)[0]) }] },
+    { ...valid, drafts: Array.from({ length: 257 }, (_, index) => ({ ...valid.drafts[0], slot: index + 1 })) }
+  ];
+  for (const value of malformed) assert.throws(() => parseMacroDrafts(JSON.stringify(value)));
+  assert.throws(() => parseMacroDrafts('{broken'));
+  assert.throws(() => parseMacroDrafts(' '.repeat(MAX_MACRO_DRAFT_FILE_BYTES + 1)));
+});
+
+test('imported historical baseline survives failed/mismatched completion and fresh UI review gates save', () => {
+  const state = macroFixture(),
+    cache = new Map();
+  stageImportedMacroDraft(cache, 1, { slot: 55, baseline: delay(999), events: delay(200) });
+  const html = render(state, cache);
+  assert.match(html, /当前读取的宏内容/);
+  assert.match(html, /导入或恢复的草稿尚未核对/);
+  assert.match(saveButton(html), /disabled=""/);
+  confirmMacroDraftWrite(cache, { kind: 'macro', slot: 1, events: delay(200) }, state, 'session');
+  assert.deepEqual(cache.get(1), { baseline: delay(999), events: delay(200) });
+  reviewMacroDraft(cache, 1, state.macros.slots[0].events, macroDraftScope(state, 'session'));
+  assert.doesNotMatch(saveButton(render(state, cache)), /disabled=""/);
 });
