@@ -51,14 +51,14 @@ function GettingStarted({ l }: { l: Localize }) {
       <Section id="available" title={l('当前可以做什么', 'What is available')}>
         <p>
           {l(
-            'Driverless 可以在网页中设置多品牌鼠标和 VIA 键盘，无需安装客户端。先在设备目录搜索型号，查看支持的连接方式和功能，再打开工作台连接。',
-            'Driverless configures mice from multiple brands and VIA keyboards in your browser, without a desktop client. Find your model in the catalog, check its supported connections and features, then open the workspace to connect.'
+            'Driverless 可以在网页中设置多品牌鼠标和 VIA / Vial 键盘，无需安装客户端。先在设备目录搜索型号，查看支持的连接方式和功能，再打开工作台连接。',
+            'Driverless configures mice from multiple brands and VIA / Vial keyboards in your browser, without a desktop client. Find your model in the catalog, check its supported connections and features, then open the workspace to connect.'
           )}
         </p>
         <p>
           {l(
-            '匹配的鼠标可读取当前设置，并使用适配器已开放的 DPI、回报率、传感器、按键或灯光控件。实际出现的选项取决于设备身份、连接方式、固件与读回结果。VIA 键盘可读取键位层并确认单键修改。',
-            'Matching mice can read current settings and use the DPI, polling, sensor, button or lighting controls exposed by their adapter. Available options depend on the device identity, connection, firmware and readback.  VIA keyboards can read layers and confirm a single-key edit.'
+            '匹配的鼠标可读取当前设置，并使用适配器已开放的 DPI、回报率、传感器、按键或灯光控件。实际出现的选项取决于设备身份、连接方式、固件与读回结果。VIA / Vial 键盘可读取键位层并确认单键修改。',
+            'Matching mice can read current settings and use the DPI, polling, sensor, button or lighting controls exposed by their adapter. Available options depend on the device identity, connection, firmware and readback. VIA / Vial keyboards can read layers and confirm a single-key edit.'
           )}
         </p>
         <p>
@@ -129,15 +129,17 @@ function GettingStarted({ l }: { l: Localize }) {
           )}
         </p>
       </Section>
-      <Section id="keyboard-start" title={l('连接 VIA 键盘', 'Connect a VIA keyboard')}>
+      <Section id="keyboard-start" title={l('连接 VIA / Vial 键盘', 'Connect a VIA / Vial keyboard')}>
         <p>
           {l(
-            '打开键盘工作台，导入与型号、PCB 版本和固件对应的 VIA JSON，再连接并读取键位。选择层和按键后，可以确认保存一个基础键码。JSON 是设备与布局定义，不是固件。',
-            'Open the keyboard workspace, import the VIA JSON matching the model, PCB revision and firmware, then connect and read the keymap. Select a layer and key to confirm saving a basic keycode. The JSON describes the device and layout; it is not firmware.'
+            '打开键盘工作台。Vial 键盘可直接点击「连接 Vial」；VIA 键盘需先导入与型号、PCB 版本和固件对应的 VIA JSON，再连接并读取键位。选择层和按键后，可以确认保存一个基础键码。JSON 是设备与布局定义，不是固件。',
+            'Open the keyboard workspace. For Vial, choose Connect Vial. For VIA, import the JSON matching the model, PCB revision and firmware, then connect and read the keymap. Select a layer and key to confirm saving a basic keycode. The JSON describes the device and layout; it is not firmware.'
           )}
         </p>
         <p>
-          <a href="/docs/keyboard">{l('查看 VIA 操作步骤与范围', 'Read the VIA steps and limits')}</a>
+          <a href="/docs/keyboard">
+            {l('查看 VIA / Vial 操作步骤与范围', 'Read the VIA / Vial steps and limits')}
+          </a>
         </p>
       </Section>
       <Section id="connection-help" title={l('找不到设备', 'If your device is missing')}>
@@ -471,8 +473,8 @@ function Keyboard({ l }: { l: Localize }) {
       <Section id="via-scope" title={l('当前范围', 'Current scope')}>
         <p>
           {l(
-            '键盘工作台支持 VIA 协议 9–13：读取键位层、查看保存的键码，并在确认后修改单个基础键码。设备必须同时匹配定义文件中的 USB 标识和所需的 Raw HID 接口；当前没有实机键盘验证记录。',
-            'The keyboard workspace supports VIA protocols 9–13: read keymap layers, inspect stored keycodes and confirm a single basic-keycode edit. The device must match both the definition’s USB IDs and the required Raw HID interface. Physical keyboard validation is still pending.'
+            '键盘工作台支持 VIA 协议 9–13，以及使用 VIA 协议 9 的 Vial 协议 0–6。VIA 需要导入对应定义；Vial 从固件读取定义。连接后可以读取键位层、查看保存的键码，并确认修改单个基础键码。设备必须通过接口、定义与协议检查；当前没有实机键盘验证记录。',
+            'The keyboard workspace supports VIA protocols 9–13 and Vial protocols 0–6 using VIA protocol 9. VIA requires a matching definition file; Vial reads its definition from firmware. After connecting, you can read layers, inspect stored keycodes and confirm a single basic-keycode edit. The device must pass interface, definition and protocol checks. Physical keyboard validation is still pending.'
           )}
         </p>
         <p>
@@ -491,16 +493,18 @@ function Keyboard({ l }: { l: Localize }) {
             )}
           </li>
           <li>
-            {l(
-              '导入与型号、PCB 版本及固件对应的 VIA JSON。它提供设备标识、矩阵和布局，不会刷写固件。',
-              'Import the VIA JSON matching the model, PCB revision and firmware. It provides identity, matrix and layout information; it does not flash firmware.'
-            )}
-          </li>
-          <li>
-            {l(
-              '点击连接并授权，读取真实层数与键位。复杂布局可能显示为行列矩阵。',
-              'Connect and authorize, then read the actual layers and keymap. Complex layouts may appear as an electrical matrix.'
-            )}
+            <p>
+              {l(
+                'Vial 键盘：点击「连接 Vial」，在浏览器选择器中授权对应键盘，等待固件定义和键位读取完成。',
+                'For Vial, choose Connect Vial, authorize the keyboard in the browser picker and wait for its firmware definition and keymap to load.'
+              )}
+            </p>
+            <p>
+              {l(
+                'VIA 键盘：先导入与型号、PCB 版本和固件对应的 VIA JSON，再点击「连接并读取」并授权。JSON 提供设备标识、矩阵和布局，不会刷写固件。',
+                'For VIA, import the JSON matching the model, PCB revision and firmware, then choose “Connect and read” and authorize the keyboard. The JSON provides identity, matrix and layout information; it does not flash firmware.'
+              )}
+            </p>
           </li>
           <li>
             {l(
@@ -515,6 +519,12 @@ function Keyboard({ l }: { l: Localize }) {
             )}
           </li>
         </ol>
+        <p>
+          {l(
+            '复杂布局可能显示为行列矩阵，请核对位置后再改键。如果提示 Vial 物理解锁正在进行，请在 Vial 中完成解锁，或重新插拔键盘后再连接。Driverless 只读取解锁状态，不执行物理解锁。',
+            'Complex layouts may appear as an electrical matrix; check the position before editing. If Vial physical unlock is in progress, finish it in Vial or replug the keyboard before reconnecting. Driverless reads unlock status; it does not perform physical unlocking.'
+          )}
+        </p>
         <a className="site-text-link docs-action" href="/keyboard">
           {l('打开键盘工作台', 'Open the keyboard workspace')}
           <ArrowRight size={16} />
@@ -523,14 +533,20 @@ function Keyboard({ l }: { l: Localize }) {
       <Section id="via-saving" title={l('保存与导出', 'Saving and exporting')}>
         <p>
           {l(
-            'VIA 单键修改可能写入键盘的非易失存储。关闭网页不能作为撤销方式；回读成功也不等于已经验证断电保存。若结果不确定，重新连接并核对该键，避免连续重复写入。',
-            'A VIA key edit may update the keyboard’s nonvolatile storage. Closing the page does not undo it, and readback is not proof of power-cycle persistence. If the result is uncertain, reconnect and inspect the key before repeating a write.'
+            'VIA / Vial 单键修改可能写入键盘的非易失存储。关闭网页不能作为撤销方式；回读成功也不等于已经验证断电保存。若结果不确定，重新连接并核对该键，避免连续重复写入。',
+            'A VIA / Vial key edit may update the keyboard’s nonvolatile storage. Closing the page does not undo it, and readback is not proof of power-cycle persistence. If the result is uncertain, reconnect and inspect the key before repeating a write.'
           )}
         </p>
         <p>
           {l(
-            '导出的 JSON 是 Driverless 键位回读记录，用于检查或保留当前读取结果。当前没有恢复导入功能，它不是可恢复的通用 VIA 备份。键盘演示只修改本页数据。',
-            'The exported JSON is a Driverless keymap readback record for inspection or keeping the current result. Restore/import is not implemented, so it is not a restorable general-purpose VIA backup. The keyboard demo changes page data only.'
+            '「未完成的修改」只记录待核对的编辑，不表示已经保存，也不会自动重试。清除记录不会撤销键盘上的修改。',
+            'The Unfinished edits list reminds you to review an edit. It does not confirm a save or retry automatically. Dismissing it does not undo a keyboard change.'
+          )}
+        </p>
+        <p>
+          {l(
+            '导出的 JSON 是 Driverless 的 VIA / Vial 键位回读记录，用于检查或保留当前读取结果。当前不支持从记录恢复键位，它不是可恢复的通用 VIA / Vial 备份。键盘演示只修改本页数据。',
+            'The exported JSON is a Driverless VIA / Vial keymap readback record for inspecting or keeping the current result. Restoring a keymap from a record is unavailable, so it is not a restorable general-purpose VIA / Vial backup. The keyboard demo changes page data only.'
           )}
         </p>
         <p>
@@ -805,12 +821,12 @@ function Compatibility({ l }: { l: Localize }) {
           ))}
           <tr>
             <th scope="row">
-              <a href="/docs/keyboard">VIA {l('键盘', 'keyboards')}</a>
+              <a href="/docs/keyboard">VIA / Vial {l('键盘', 'keyboards')}</a>
             </th>
             <td>
               {l(
-                '支持 VIA 9–13：读取键位层，查看和修改单个键位。需要导入对应键盘的定义文件。',
-                'VIA 9–13: read keymap layers and view or change individual keys. Import the definition file for your keyboard.'
+                '支持 VIA 9–13，以及使用 VIA 9 的 Vial 0–6：读取键位层并修改单个基础键码。VIA 需要导入定义；Vial 从固件读取定义。',
+                'VIA 9–13 and Vial 0–6 using VIA 9: read layers and edit a single basic keycode. VIA requires an imported definition; Vial reads its definition from firmware.'
               )}
             </td>
           </tr>
@@ -1146,8 +1162,8 @@ function About({ l }: { l: Localize }) {
         </p>
         <p>
           {l(
-            'Driverless 是浏览器里的鼠标与 VIA 键盘工作台，提供设备资料、多品牌驱动和设置控件。适配范围以当前代码、设备身份和验证记录为准。',
-            'Driverless is a browser workspace for mice and VIA keyboards, with sourced device records, drivers for multiple brands and setting controls. Scope is tied to the current code, device identities and validation records.'
+            'Driverless 是浏览器里的鼠标与 VIA / Vial 键盘工作台，提供设备资料、多品牌驱动和设置控件。适配范围以当前代码、设备身份和验证记录为准。',
+            'Driverless is a browser workspace for mice and VIA / Vial keyboards, with sourced device records, drivers for multiple brands and setting controls. Scope is tied to the current code, device identities and validation records.'
           )}
         </p>
         <p>

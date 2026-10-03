@@ -905,7 +905,10 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                   <p className="kw-save-note">
                     {demo
                       ? l('演示改动在刷新页面后清除。', 'Demo changes reset when you reload.')
-                      : l('保存后断开连接仍会保留。', 'Saved changes remain after disconnecting.')}
+                      : l(
+                          '保存会写入键盘并回读核对；结果不确定时，请重新连接核对。',
+                          'Saving writes to the keyboard and checks readback. If the result is uncertain, reconnect and check.'
+                        )}
                   </p>
                 </div>
                 <div className="kw-palette">
