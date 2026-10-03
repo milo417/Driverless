@@ -1,16 +1,37 @@
 import { spawn } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
-import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
 import { secretMatches } from '../shared/secret-matches.mjs';
+import {
+  BRIDGE_PROTOCOL,
+  NATIVE_CALL_TIMEOUT_MS,
+  SEMANTIC_OPERATION_TIMEOUT_MS,
+  MAX_STREAM_LINE_BYTES,
+  MAX_STREAM_BYTES,
+  MAX_STREAM_FRAMES,
+  MAX_OPERATION_IDS,
+  exactKeys,
+  isCandidate,
+  isNativeState,
+  isWriteResult
+} from '../shared/native-bridge-protocol.mjs';
 
 const DEFAULT_PORT = 17847;
 const MAX_BODY_BYTES = 4096;
 const MAX_WORKER_LINE_BYTES = 16384;
 const ID_PATTERN = /^[a-f0-9]{32}$/;
 const TOKEN_PATTERN = /^[a-f0-9]{64}$/;
-const ROUTES = new Set(['/v1/pair', '/v1/candidates', '/v1/inspect', '/v1/disconnect']);
+const ROUTES = new Set([
+  '/v1/pair',
+  '/v1/candidates',
+  '/v1/inspect',
+  '/v1/disconnect',
+  '/v1/connect',
+  '/v1/read',
+  '/v1/write'
+]);
 const NATIVE_ERRORS = new Set([
   'unsupported_command',
   'invalid_candidate',
@@ -19,7 +40,13 @@ const NATIVE_ERRORS = new Set([
   'open_failed',
   'descriptor_failed',
   'too_many_candidates',
-  'internal_error'
+  'internal_error',
+  'busy',
+  'not_open',
+  'native_ineligible',
+  'feature_send_failed',
+  'feature_receive_failed',
+  'feature_report_id'
 ]);
 const ERROR_MESSAGES = Object.freeze({
   invalid_origin: 'The browser origin does not match the controller launch origin.',
@@ -45,7 +72,20 @@ const ERROR_MESSAGES = Object.freeze({
   open_failed: 'The selected interface could not be opened.',
   descriptor_failed: 'The selected interface descriptor could not be read.',
   too_many_candidates: 'There are too many matching interfaces to inspect safely.',
-  internal_error: 'The native inspector could not complete the operation.'
+  internal_error: 'The native inspector could not complete the operation.',
+  stale_generation: 'This native settings connection is no longer current.',
+  stale_revision: 'The observed settings changed. Read again before writing.',
+  duplicate_operation: 'This operation ID has already been used. The operation was not repeated.',
+  operation_limit: 'The operation ledger is full. Disconnect and pair again.',
+  selection_required: 'Inspect and admit a current native Razer interface before connecting.',
+  settings_active: 'Disconnect the settings session before changing its native selection.',
+  native_admission_failed: 'The actual native descriptor does not admit this Razer settings interface.',
+  busy: 'The native worker already has an open handle.',
+  not_open: 'The native handle is not open.',
+  native_ineligible: 'The selected native interface is outside the reviewed settings scope.',
+  feature_send_failed: 'The native Feature send failed.',
+  feature_receive_failed: 'The native Feature receive failed.',
+  feature_report_id: 'The native Feature reply used an unsupported report ID.'
 });
 
 class InspectorError extends Error {
@@ -54,16 +94,6 @@ class InspectorError extends Error {
     this.code = code;
     this.status = status;
   }
-}
-
-function hasExactKeys(value, keys) {
-  return (
-    value !== null &&
-    typeof value === 'object' &&
-    !Array.isArray(value) &&
-    Object.keys(value).length === keys.length &&
-    keys.every(key => Object.hasOwn(value, key))
-  );
 }
 
 function isIntegerBetween(value, low, high) {
@@ -81,25 +111,13 @@ const CANDIDATE_KEYS = [
   'busType'
 ];
 
-function isCandidate(value) {
-  return (
-    hasExactKeys(value, CANDIDATE_KEYS) &&
-    typeof value.id === 'string' &&
-    ID_PATTERN.test(value.id) &&
-    ['vendorId', 'productId', 'usagePage', 'usage', 'releaseNumber', 'busType'].every(key =>
-      isIntegerBetween(value[key], 0, 65535)
-    ) &&
-    isIntegerBetween(value.interfaceNumber, -1, 255)
-  );
-}
-
 function sameCandidate(left, right) {
   return CANDIDATE_KEYS.every(key => left[key] === right[key]);
 }
 
 function validateWorkerResponse(value, command, source, expectedCandidate) {
   if (
-    hasExactKeys(value, ['ok', 'source', 'error']) &&
+    exactKeys(value, ['ok', 'source', 'error']) &&
     value.ok === false &&
     value.source === source &&
     NATIVE_ERRORS.has(value.error)
@@ -107,7 +125,7 @@ function validateWorkerResponse(value, command, source, expectedCandidate) {
     return value;
   if (command === 'list') {
     if (
-      !hasExactKeys(value, ['ok', 'source', 'candidates']) ||
+      !exactKeys(value, ['ok', 'source', 'candidates']) ||
       value.ok !== true ||
       value.source !== source ||
       !Array.isArray(value.candidates) ||
@@ -117,16 +135,9 @@ function validateWorkerResponse(value, command, source, expectedCandidate) {
     ) {
       throw new InspectorError('worker_protocol_error');
     }
-  } else {
+  } else if (command === 'inspect' || command === 'open') {
     if (
-      !hasExactKeys(value, [
-        'ok',
-        'source',
-        'candidate',
-        'descriptorHex',
-        'byteLength',
-        'possiblyTruncated'
-      ]) ||
+      !exactKeys(value, ['ok', 'source', 'candidate', 'descriptorHex', 'byteLength', 'possiblyTruncated']) ||
       value.ok !== true ||
       value.source !== source ||
       !isCandidate(value.candidate) ||
@@ -139,6 +150,18 @@ function validateWorkerResponse(value, command, source, expectedCandidate) {
     ) {
       throw new InspectorError('worker_protocol_error');
     }
+  } else if (command === 'receive') {
+    if (
+      !exactKeys(value, ['ok', 'source', 'reportHex']) ||
+      value.ok !== true ||
+      value.source !== source ||
+      typeof value.reportHex !== 'string' ||
+      !/^[a-f0-9]{180}$/.test(value.reportHex)
+    ) {
+      throw new InspectorError('worker_protocol_error');
+    }
+  } else if (!exactKeys(value, ['ok', 'source']) || value.ok !== true || value.source !== source) {
+    throw new InspectorError('worker_protocol_error');
   }
   return value;
 }
@@ -205,7 +228,7 @@ class InspectorWorker {
     }
   }
 
-  run(command, expectedCandidate, timeoutMs) {
+  run(command, expectedCandidate, timeoutMs, argument) {
     if (this.retired || this.exited) return Promise.reject(new InspectorError('worker_failed'));
     if (this.pending) return Promise.reject(new InspectorError('operation_busy', 409));
     return new Promise((resolveResult, reject) => {
@@ -216,7 +239,12 @@ class InspectorWorker {
         reject,
         timer: setTimeout(() => this.fault(new InspectorError('operation_timeout', 504)), timeoutMs)
       };
-      this.child.stdin.write(command === 'list' ? 'list\n' : `inspect ${expectedCandidate.id}\n`);
+      const line = ['inspect', 'open'].includes(command)
+        ? `${command} ${expectedCandidate.id}`
+        : command === 'send'
+          ? `send ${argument}`
+          : command;
+      this.child.stdin.write(`${line}\n`);
     });
   }
 
@@ -291,7 +319,7 @@ function readJsonBody(request, timeoutMs) {
         const bytes = Buffer.concat(chunks);
         // Reject replacement decoding rather than accepting a malformed UTF-8 body.
         const body = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-        finish(null, JSON.parse(body));
+        finish(null, parseUniqueJson(body));
       } catch {
         finish(new InspectorError('invalid_body', 400));
       }
@@ -317,14 +345,188 @@ function sendJson(response, status, body) {
   response.end(JSON.stringify(body));
 }
 
-/** Start only the loopback server. Pairing never starts or enumerates the native worker. */
+function parseUniqueJson(text) {
+  const value = JSON.parse(text);
+  const tokens =
+    text.match(
+      /"(?:\\[\s\S]|[^"\\])*"|[{}\[\],:]|true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/g
+    ) ?? [];
+  let offset = 0;
+  const visit = depth => {
+    if (depth > 32) throw new Error('JSON nesting limit');
+    const token = tokens[offset++];
+    if (token === '{') {
+      const keys = new Set();
+      if (tokens[offset] !== '}')
+        for (;;) {
+          const key = JSON.parse(tokens[offset++]);
+          if (keys.has(key)) throw new Error('Duplicate JSON key');
+          keys.add(key);
+          offset++; // colon: JSON.parse already verified the grammar
+          visit(depth + 1);
+          if (tokens[offset] !== ',') break;
+          offset++;
+        }
+      offset++;
+    } else if (token === '[') {
+      if (tokens[offset] !== ']')
+        for (;;) {
+          visit(depth + 1);
+          if (tokens[offset] !== ',') break;
+          offset++;
+        }
+      offset++;
+    }
+  };
+  visit(0);
+  return value;
+}
+
+function validRequestBody(route, body) {
+  const id = value => typeof value === 'string' && ID_PATTERN.test(value);
+  if (route === '/v1/pair') return exactKeys(body, ['code']) && typeof body.code === 'string';
+  if (route === '/v1/inspect') return exactKeys(body, ['candidateId']) && id(body.candidateId);
+  if (route === '/v1/connect')
+    return exactKeys(body, ['selectionId', 'operationId']) && id(body.selectionId) && id(body.operationId);
+  if (route === '/v1/read')
+    return exactKeys(body, ['generation', 'operationId']) && id(body.generation) && id(body.operationId);
+  if (route !== '/v1/write') return exactKeys(body, []);
+  if (
+    !exactKeys(body, ['generation', 'operationId', 'observedRevision', 'confirm', 'method', 'args']) ||
+    !id(body.generation) ||
+    !id(body.operationId) ||
+    !id(body.observedRevision) ||
+    body.confirm !== true
+  )
+    return false;
+  const number = value => isIntegerBetween(value, 0, 65535);
+  const args = body.args;
+  switch (body.method) {
+    case 'setDpi':
+    case 'setPollingRate':
+      return exactKeys(args, ['value']) && number(args.value);
+    case 'setDpiStage':
+      return exactKeys(args, ['stage', 'value']) && number(args.stage) && number(args.value);
+    case 'setActiveDpiStage':
+      return exactKeys(args, ['stage']) && number(args.stage);
+    case 'setDpiTable':
+      return (
+        exactKeys(args, ['stages']) &&
+        Array.isArray(args.stages) &&
+        args.stages.length <= 16 &&
+        args.stages.every(stage => exactKeys(stage, ['x', 'y']) && number(stage.x) && number(stage.y))
+      );
+    case 'setSettingGroup':
+      return (
+        exactKeys(args, ['id', 'values']) &&
+        args.id === 'overallBrightness' &&
+        exactKeys(args.values, ['level']) &&
+        number(args.values.level)
+      );
+    default:
+      return false;
+  }
+}
+
+function dispatchWrite(session, body) {
+  const consent = { confirm: body.confirm };
+  switch (body.method) {
+    case 'setDpi':
+      return session.setDpi(body.args.value, consent);
+    case 'setDpiStage':
+      return session.setDpiStage(body.args.stage, body.args.value, consent);
+    case 'setDpiTable':
+      return session.setDpiTable(body.args.stages, consent);
+    case 'setActiveDpiStage':
+      return session.setActiveDpiStage(body.args.stage, consent);
+    case 'setPollingRate':
+      return session.setPollingRate(body.args.value, consent);
+    case 'setSettingGroup':
+      return session.setSettingGroup(body.args.id, body.args.values, consent);
+    default:
+      throw new InspectorError('invalid_body', 400);
+  }
+}
+
+function responseFinished(response) {
+  if (response.writableFinished || response.destroyed) return Promise.resolve();
+  return new Promise(resolveFinish => {
+    const finish = () => {
+      response.off('finish', finish);
+      response.off('close', finish);
+      resolveFinish();
+    };
+    response.once('finish', finish);
+    response.once('close', finish);
+  });
+}
+
+/** Bounded ordered NDJSON owner; backpressure remains inside the operation deadline. */
+class WriteStream {
+  constructor(response, onFault) {
+    this.response = response;
+    this.onFault = onFault;
+    this.bytes = 0;
+    this.frames = 0;
+    this.terminal = false;
+    this.tail = Promise.resolve();
+    this.failed = false;
+    response.writeHead(200, {
+      'Content-Type': 'application/x-ndjson; charset=utf-8',
+      'Cache-Control': 'no-store'
+    });
+  }
+  send(frame) {
+    if (this.terminal || this.failed) return;
+    const line = `${JSON.stringify(frame)}\n`;
+    const bytes = Buffer.byteLength(line);
+    this.bytes += bytes;
+    this.frames++;
+    if (bytes > MAX_STREAM_LINE_BYTES || this.bytes > MAX_STREAM_BYTES || this.frames > MAX_STREAM_FRAMES) {
+      this.failed = true;
+      this.onFault();
+      this.response.destroy();
+      return;
+    }
+    if (frame.type !== 'phase') this.terminal = true;
+    this.tail = this.tail
+      .then(async () => {
+        if (this.response.destroyed) return;
+        if (!this.response.write(line))
+          await new Promise(resolveDrain => {
+            const finish = () => {
+              this.response.off('drain', finish);
+              this.response.off('close', finish);
+              resolveDrain();
+            };
+            this.response.once('drain', finish);
+            this.response.once('close', finish);
+          });
+      })
+      .catch(() => {
+        this.failed = true;
+        this.onFault();
+        this.response.destroy();
+      });
+  }
+  async finish() {
+    await this.tail;
+    const finished = responseFinished(this.response);
+    if (!this.response.destroyed) this.response.end();
+    await finished;
+  }
+}
+
+/** The HTTP/lease owner. The runtime reuses the existing Razer protocol session. */
 export async function startInspectorController({
   origin,
   mode,
   port = DEFAULT_PORT,
   workerPath,
   operationTimeoutMs = 10000,
-  idleTimeoutMs = 60000
+  idleTimeoutMs = 60000,
+  nativeCallTimeoutMs = NATIVE_CALL_TIMEOUT_MS,
+  semanticOperationTimeoutMs = SEMANTIC_OPERATION_TIMEOUT_MS
 } = {}) {
   let parsedOrigin;
   try {
@@ -332,88 +534,141 @@ export async function startInspectorController({
   } catch {
     throw new TypeError('origin must be an exact http(s) URL origin');
   }
-  if (!['http:', 'https:'].includes(parsedOrigin.protocol) || origin !== parsedOrigin.origin) {
+  if (!['http:', 'https:'].includes(parsedOrigin.protocol) || origin !== parsedOrigin.origin)
     throw new TypeError('origin must be an exact http(s) URL origin');
-  }
   if (mode !== 'native' && mode !== 'mock') throw new TypeError('mode must be native or mock');
   if (
     !isIntegerBetween(port, 0, 65535) ||
     !isIntegerBetween(operationTimeoutMs, 1, 300000) ||
-    !isIntegerBetween(idleTimeoutMs, 1, 3600000)
+    !isIntegerBetween(idleTimeoutMs, 1, 3600000) ||
+    !isIntegerBetween(nativeCallTimeoutMs, 1, 1800) ||
+    !isIntegerBetween(semanticOperationTimeoutMs, 1, 300000)
   )
     throw new TypeError('invalid controller port or deadline');
-  if (workerPath !== undefined && (typeof workerPath !== 'string' || workerPath.length === 0)) {
+  if (workerPath !== undefined && (typeof workerPath !== 'string' || workerPath.length === 0))
     throw new TypeError('workerPath must be a trusted local executable path');
-  }
   const executable =
     workerPath === undefined
       ? fileURLToPath(
           new URL(`../output/native-inspector/inspector${mode === 'mock' ? '-mock' : ''}`, import.meta.url)
         )
       : resolve(workerPath);
+  let runtimePromise;
+  const loadRuntime = () =>
+    (runtimePromise ??= import(pathToFileURL(join(dirname(executable), 'runtime.mjs')).href));
   const pairingCode = randomBytes(32).toString('hex');
+  const randomId = () => randomBytes(16).toString('hex');
   let session = null;
   let worker = null;
   let operation = null;
   let retiring = null;
+  let retirementReceipt = null;
   let unavailable = false;
   let closed = false;
   let idleTimer;
   let expectedHost;
 
   const retireOwner = (graceful = false) => {
+    const owner = session;
     session = null;
+    if (owner) retirementReceipt = { token: owner.id, reaped: false, pending: null };
     clearTimeout(idleTimer);
+    if (owner) {
+      const opened = owner.opened;
+      owner.opened = null;
+      owner.selection = null;
+      owner.expiresAt = null;
+      if (opened) {
+        opened.revision = null;
+        // Immediate promise settlement precedes core cancel and any process retirement.
+        opened.transport.revoke();
+        opened.session.cancel();
+      }
+    }
     if (retiring) return retiring;
-    if (!worker) return Promise.resolve(true);
+    if (!worker) {
+      if (retirementReceipt) retirementReceipt.reaped = true;
+      return Promise.resolve(true);
+    }
     const retiringWorker = worker;
+    const receipt = retirementReceipt;
     retiring = retiringWorker.retire(graceful).then(reaped => {
       if (reaped && worker === retiringWorker) worker = null;
       if (!reaped) unavailable = true;
+      if (receipt) receipt.reaped = reaped;
       retiring = null;
       return reaped;
     });
+    if (receipt) receipt.pending = retiring;
     return retiring;
   };
-  const touchOwner = () => {
+  const scheduleIdle = owner => {
     clearTimeout(idleTimer);
-    if (operation) return;
-    idleTimer = setTimeout(() => {
-      void retireOwner(!operation);
-    }, idleTimeoutMs);
+    if (session !== owner || operation) return;
+    idleTimer = setTimeout(
+      () => {
+        void retireOwner(true);
+      },
+      Math.max(0, Date.parse(owner.expiresAt) - Date.now())
+    );
     idleTimer.unref();
   };
+  const renewOwner = owner => {
+    owner.expiresAt = new Date(Date.now() + idleTimeoutMs).toISOString();
+    scheduleIdle(owner);
+    return owner.expiresAt;
+  };
   const ensureWorker = () => {
-    if (!worker) {
-      worker = new InspectorWorker(executable, mode, failedWorker => {
-        if (worker === failedWorker) void retireOwner(false);
+    if (!worker)
+      worker = new InspectorWorker(executable, mode, (failedWorker, error) => {
+        if (worker === failedWorker) {
+          if (operation)
+            operation.failure = {
+              code:
+                error.code === 'operation_timeout'
+                  ? 'timeout'
+                  : error.code === 'worker_protocol_error'
+                    ? 'protocol'
+                    : 'transport',
+              message: error.message,
+              terminal: true
+            };
+          void retireOwner(false);
+        }
       });
-    }
     return worker;
+  };
+  const reserveOperationId = (opened, operationId) => {
+    if (opened.ids.has(operationId)) throw new InspectorError('duplicate_operation', 409);
+    if (opened.ids.size >= MAX_OPERATION_IDS) {
+      void retireOwner(false);
+      throw new InspectorError('operation_limit', 409);
+    }
+    opened.ids.add(operationId);
   };
 
   const server = createServer(async (request, response) => {
     let ownedOperation;
-    // A completed response also emits close; only an unfinished owned request cancels work.
     response.once('close', () => {
-      if (!response.writableEnded && ownedOperation && operation === ownedOperation) void retireOwner(false);
+      if (!response.writableFinished && ownedOperation && operation === ownedOperation)
+        void retireOwner(false);
     });
     try {
-      if (request.headersDistinct.host?.length !== 1 || request.headers.host !== expectedHost) {
+      if (request.headersDistinct.host?.length !== 1 || request.headers.host !== expectedHost)
         throw new InspectorError('invalid_host', 403);
-      }
-      if (request.headersDistinct.origin?.length !== 1 || request.headers.origin !== origin) {
+      if (request.headersDistinct.origin?.length !== 1 || request.headers.origin !== origin)
         throw new InspectorError('invalid_origin', 403);
-      }
       response.setHeader('Access-Control-Allow-Origin', origin);
       response.setHeader('Vary', 'Origin');
       if (!ROUTES.has(request.url)) throw new InspectorError('invalid_route', 404);
       if (request.method === 'OPTIONS') {
         const requestedHeaders = request.headers['access-control-request-headers'];
         if (
+          request.headersDistinct['access-control-request-method']?.length !== 1 ||
           request.headers['access-control-request-method'] !== 'POST' ||
           (requestedHeaders !== undefined &&
-            (!requestedHeaders.trim() ||
+            (request.headersDistinct['access-control-request-headers']?.length !== 1 ||
+              !requestedHeaders.trim() ||
               requestedHeaders
                 .split(',')
                 .some(header => !['authorization', 'content-type'].includes(header.trim().toLowerCase()))))
@@ -433,44 +688,64 @@ export async function startInspectorController({
       if (
         request.headersDistinct['content-type']?.length !== 1 ||
         !/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(request.headers['content-type'] ?? '')
-      ) {
+      )
         throw new InspectorError('invalid_headers', 400);
-      }
       const isPair = request.url === '/v1/pair';
       const owner = session;
+      const releaseReceipt =
+        request.url === '/v1/disconnect' &&
+        retirementReceipt &&
+        request.headersDistinct.authorization?.length === 1 &&
+        secretMatches(request.headers.authorization, `Bearer ${retirementReceipt.token}`)
+          ? retirementReceipt
+          : null;
       if (
         !isPair &&
+        !releaseReceipt &&
         (!owner ||
           request.headersDistinct.authorization?.length !== 1 ||
           !secretMatches(request.headers.authorization, `Bearer ${owner.id}`))
-      ) {
+      )
         throw new InspectorError('invalid_session', 401);
-      }
       const body = await readJsonBody(request, operationTimeoutMs);
       if (request.aborted || response.destroyed) return;
-      const validBody =
-        request.url === '/v1/pair'
-          ? hasExactKeys(body, ['code']) && typeof body.code === 'string'
-          : request.url === '/v1/inspect'
-            ? hasExactKeys(body, ['candidateId']) &&
-              typeof body.candidateId === 'string' &&
-              ID_PATTERN.test(body.candidateId)
-            : hasExactKeys(body, []);
-      if (!validBody) throw new InspectorError('invalid_body', 400);
+      // Shutdown or failed retirement can change availability while the body arrives.
+      if (closed || unavailable) throw new InspectorError('controller_unavailable', 503);
+      if (!validRequestBody(request.url, body)) throw new InspectorError('invalid_body', 400);
       if (isPair) {
-        if (!TOKEN_PATTERN.test(body.code) || !secretMatches(body.code, pairingCode)) {
+        if (!TOKEN_PATTERN.test(body.code) || !secretMatches(body.code, pairingCode))
           throw new InspectorError('invalid_pairing_code', 401);
-        }
         if (session) throw new InspectorError('owner_active', 409);
         if (retiring || operation) throw new InspectorError('operation_busy', 409);
-        session = { id: randomBytes(32).toString('hex'), candidates: new Map() };
-        touchOwner();
-        sendJson(response, 200, { protocol: 1, source: mode, sessionId: session.id });
+        session = {
+          id: randomBytes(32).toString('hex'),
+          candidates: new Map(),
+          selection: null,
+          opened: null,
+          expiresAt: null
+        };
+        retirementReceipt = null;
+        sendJson(response, 200, {
+          protocol: BRIDGE_PROTOCOL,
+          source: mode,
+          sessionId: session.id,
+          expiresAt: renewOwner(session)
+        });
         return;
       }
-      // The body may have arrived after expiry, disconnect, or another owner pairing.
+      const currentReceipt =
+        request.url === '/v1/disconnect' &&
+        retirementReceipt &&
+        secretMatches(request.headers.authorization, `Bearer ${retirementReceipt.token}`)
+          ? retirementReceipt
+          : releaseReceipt;
+      if (currentReceipt) {
+        const reaped = currentReceipt.pending ? await currentReceipt.pending : currentReceipt.reaped;
+        if (!reaped) throw new InspectorError('controller_unavailable', 503);
+        sendJson(response, 200, { closed: true });
+        return;
+      }
       if (session !== owner) throw new InspectorError('invalid_session', 401);
-      touchOwner();
       if (request.url === '/v1/disconnect') {
         const reaped = await retireOwner(!operation);
         if (!reaped) throw new InspectorError('controller_unavailable', 503);
@@ -478,37 +753,191 @@ export async function startInspectorController({
         return;
       }
       if (operation || retiring) throw new InspectorError('operation_busy', 409);
+      if (owner.opened && ['/v1/candidates', '/v1/inspect', '/v1/connect'].includes(request.url))
+        throw new InspectorError('settings_active', 409);
       const expectedCandidate =
         request.url === '/v1/inspect' ? owner.candidates.get(body.candidateId) : undefined;
       if (request.url === '/v1/inspect' && !expectedCandidate)
         throw new InspectorError('invalid_candidate', 400);
-      ownedOperation = {};
+      const semantic = ['/v1/connect', '/v1/read', '/v1/write'].includes(request.url);
+      if (request.url === '/v1/connect' && (!owner.selection || owner.selection.id !== body.selectionId))
+        throw new InspectorError('selection_required', 409);
+      const opened = owner.opened;
+      if (['/v1/read', '/v1/write'].includes(request.url)) {
+        if (!opened || opened.generation !== body.generation)
+          throw new InspectorError('stale_generation', 409);
+        if (opened.ids.has(body.operationId)) throw new InspectorError('duplicate_operation', 409);
+        if (request.url === '/v1/write' && opened.revision !== body.observedRevision) {
+          opened.revision = null;
+          throw new InspectorError('stale_revision', 409);
+        }
+        reserveOperationId(opened, body.operationId);
+      }
+      ownedOperation = { sent: false, failure: null };
       operation = ownedOperation;
       clearTimeout(idleTimer);
-      if (request.url === '/v1/candidates') owner.candidates.clear();
+      const timer = semantic
+        ? setTimeout(() => {
+            ownedOperation.failure = {
+              code: 'timeout',
+              message: ERROR_MESSAGES.operation_timeout,
+              terminal: true,
+              mayHaveChanged: ownedOperation.sent
+            };
+            void retireOwner(false);
+            // A nonreading response must not hold an expired stream indefinitely.
+            if (response.writableNeedDrain) response.destroy();
+          }, semanticOperationTimeoutMs)
+        : null;
       try {
-        const activeWorker = ensureWorker();
-        const result = await activeWorker.run(
-          expectedCandidate ? 'inspect' : 'list',
-          expectedCandidate,
-          operationTimeoutMs
-        );
-        if (session !== owner || worker !== activeWorker || activeWorker.retired || response.destroyed) {
-          throw new InspectorError('operation_aborted', 409);
-        }
-        if (!result.ok) throw new InspectorError(result.error);
-        touchOwner();
-        if (!expectedCandidate) {
-          owner.candidates = new Map(result.candidates.map(candidate => [candidate.id, candidate]));
-          sendJson(response, 200, { source: mode, candidates: result.candidates });
-        } else {
-          const candidate = Object.fromEntries(
-            CANDIDATE_KEYS.filter(key => key !== 'id').map(key => [key, result.candidate[key]])
-          );
-          const bytes = Buffer.from(result.descriptorHex, 'hex');
-          sendJson(response, 200, {
+        if (semantic) {
+          const runtime = await loadRuntime();
+          if (session !== owner || response.destroyed) throw new InspectorError('operation_aborted', 409);
+          let settings = opened;
+          if (request.url === '/v1/connect') {
+            const observed = owner.selection.observed;
+            const nativeWorker = ensureWorker();
+            const handle = runtime.createNativeRazerSession(observed, {
+              command: async (command, argument) => {
+                if (session !== owner || nativeWorker.retired)
+                  throw new InspectorError('operation_aborted', 409);
+                const reply = await nativeWorker.run(
+                  command,
+                  observed.candidate,
+                  nativeCallTimeoutMs,
+                  argument
+                );
+                if (!reply.ok) throw new InspectorError(reply.error);
+                return reply;
+              },
+              fault: () => {
+                void retireOwner(false);
+              }
+            });
+            settings = {
+              ...handle,
+              generation: randomId(),
+              revision: null,
+              ids: new Set([body.operationId])
+            };
+            owner.opened = settings;
+            settings.session.addEventListener('disconnect', () => {
+              if (session === owner && owner.opened === settings) void retireOwner(false);
+            });
+          }
+          const envelope = {
+            protocol: BRIDGE_PROTOCOL,
             source: mode,
-            inspection: {
+            generation: settings.generation,
+            operationId: body.operationId
+          };
+          if (request.url === '/v1/write') {
+            const stream = new WriteStream(response, () => {
+              void retireOwner(false);
+            });
+            const onPhase = event => {
+              const phase = event.detail;
+              if (phase === 'sending') ownedOperation.sent = true;
+              if (session === owner && ['checking', 'sending', 'verifying'].includes(phase))
+                stream.send({ ...envelope, type: 'phase', phase });
+            };
+            settings.session.addEventListener('writephasechange', onPhase);
+            try {
+              const result = await dispatchWrite(settings.session, body);
+              if (session !== owner) throw new InspectorError('operation_aborted', 409);
+              if (!isWriteResult(result)) {
+                void retireOwner(false);
+                throw new InspectorError('worker_protocol_error');
+              }
+              settings.revision = randomId();
+              stream.send({
+                ...envelope,
+                type: 'result',
+                result,
+                observedRevision: settings.revision,
+                expiresAt: renewOwner(owner)
+              });
+            } catch (error) {
+              const data = runtime.serializeNativeError(ownedOperation.failure ?? error, ownedOperation.sent);
+              if (data.terminal || session !== owner) {
+                data.terminal = true;
+                void retireOwner(false);
+              }
+              if (data.code === 'stale' || data.mayHaveChanged) settings.revision = null;
+              stream.send({
+                ...envelope,
+                type: 'error',
+                error: data,
+                observedRevision: session === owner ? settings.revision : null,
+                expiresAt: session === owner ? owner.expiresAt : null
+              });
+            } finally {
+              settings.session.removeEventListener('writephasechange', onPhase);
+            }
+            await stream.finish();
+          } else {
+            try {
+              const state = await (request.url === '/v1/connect'
+                ? settings.session.connect()
+                : settings.session.read());
+              if (session !== owner) throw new InspectorError('operation_aborted', 409);
+              if (!isNativeState(state)) {
+                void retireOwner(false);
+                throw new InspectorError('worker_protocol_error');
+              }
+              settings.revision = randomId();
+              const finished = responseFinished(response);
+              sendJson(response, 200, {
+                ...envelope,
+                observedRevision: settings.revision,
+                state,
+                expiresAt: renewOwner(owner)
+              });
+              await finished;
+            } catch (error) {
+              const data = runtime.serializeNativeError(ownedOperation.failure ?? error);
+              if (data.terminal || session !== owner || request.url === '/v1/connect') {
+                data.terminal = true;
+                void retireOwner(false);
+              }
+              const finished = responseFinished(response);
+              sendJson(response, 502, {
+                error: 'session_failed',
+                message: data.message,
+                ...envelope,
+                deviceError: data,
+                expiresAt: session === owner ? owner.expiresAt : null
+              });
+              await finished;
+            }
+          }
+        } else {
+          const nativeWorker = ensureWorker();
+          if (request.url === '/v1/candidates') {
+            owner.candidates.clear();
+            owner.selection = null;
+          }
+          const result = await nativeWorker.run(
+            expectedCandidate ? 'inspect' : 'list',
+            expectedCandidate,
+            operationTimeoutMs
+          );
+          if (session !== owner || nativeWorker.retired || response.destroyed)
+            throw new InspectorError('operation_aborted', 409);
+          if (!result.ok) throw new InspectorError(result.error);
+          if (!expectedCandidate) {
+            owner.candidates = new Map(result.candidates.map(candidate => [candidate.id, candidate]));
+            sendJson(response, 200, {
+              source: mode,
+              candidates: result.candidates,
+              expiresAt: renewOwner(owner)
+            });
+          } else {
+            owner.selection = null;
+            const candidate = Object.fromEntries(
+              CANDIDATE_KEYS.filter(key => key !== 'id').map(key => [key, result.candidate[key]])
+            );
+            const inspection = {
               schemaVersion: 1,
               kind: 'driverless-native-descriptor',
               source: mode,
@@ -518,23 +947,57 @@ export async function startInspectorController({
               descriptor: {
                 hex: result.descriptorHex,
                 byteLength: result.byteLength,
-                sha256: createHash('sha256').update(bytes).digest('hex'),
+                sha256: createHash('sha256').update(Buffer.from(result.descriptorHex, 'hex')).digest('hex'),
                 possiblyTruncated: result.possiblyTruncated
               }
+            };
+            let selection = null;
+            let admissionError;
+            if (candidate.vendorId === 0x1532) {
+              const runtime = await loadRuntime();
+              try {
+                const admitted = runtime.inspectNativeSelection(result);
+                if (admitted) {
+                  const selectionId = randomId();
+                  owner.selection = { id: selectionId, observed: result };
+                  const adapter = Object.fromEntries(
+                    Object.entries(admitted.adapter).filter(([key]) => key !== 'candidate')
+                  );
+                  selection = { selectionId, snapshot: admitted.snapshot, adapter };
+                }
+              } catch (error) {
+                admissionError = {
+                  code: 'native_admission_failed',
+                  message:
+                    error instanceof Error
+                      ? error.message.slice(0, 512)
+                      : ERROR_MESSAGES.native_admission_failed
+                };
+              }
             }
-          });
+            if (session !== owner || response.destroyed) throw new InspectorError('operation_aborted', 409);
+            sendJson(response, 200, {
+              source: mode,
+              inspection,
+              selection,
+              ...(admissionError ? { admissionError } : {}),
+              expiresAt: renewOwner(owner)
+            });
+          }
         }
       } catch (error) {
-        // Fatal child faults revoke ownership synchronously, then wait for confirmed exit.
         if (retiring) await retiring;
         throw error;
       } finally {
+        clearTimeout(timer);
         if (operation === ownedOperation) operation = null;
-        if (session === owner) touchOwner();
+        if (session === owner) scheduleIdle(owner);
       }
     } catch (error) {
       const safeError = error instanceof InspectorError ? error : new InspectorError('internal_error');
-      sendJson(response, safeError.status, { error: safeError.code, message: safeError.message });
+      if (!response.headersSent)
+        sendJson(response, safeError.status, { error: safeError.code, message: safeError.message });
+      else response.destroy();
     }
   });
   server.requestTimeout = operationTimeoutMs;

@@ -1,59 +1,74 @@
-# Native mouse interface inspector
+# Native mouse Bridge
 
-This optional local companion lets the browser list and inspect native HID interfaces that need further investigation. It retrieves a report descriptor and exports a local JSON file. It does not read or change mouse settings.
+This optional local companion connects Driverless to selected macOS HID interfaces. Its experimental Razer settings path reuses the existing mouse controls and Razer session. Its Rapoo path retrieves a descriptor for local inspection only.
 
-The first scope is USB interfaces with VID `24ae`, PID `1205` or `4405`, and usage `ff00:000e`, based on the [pinned Rapoo VT9 Pro first-generation research](https://github.com/OpenMouse-Project/mouse-protocol/blob/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/docs/rapoo-vt9-pro-testing.md). These are candidate interfaces, not a new declaration of supported mice. The existing WebHID Rapoo adapter for `4610/4611/4612` is separate.
+| Candidate                                              | Available path                                                                        | Qualification                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Wired Razer Basilisk V3 `1532:0099`                    | Actual USB interface 3, subject to descriptor admission and successful protocol reads | Source-reviewed; physical operation unverified  |
+| Wired Razer Basilisk V3 35K `1532:00cb`                | Same strict native admission                                                          | Source-reviewed; physical operation unverified  |
+| Rapoo `24ae:1205` / `24ae:4405`, USB usage `ff00:000e` | Selected-interface descriptor inspection and local export                             | Candidate evidence only; no settings operations |
 
-## Run a native inspection
+The existing WebHID Rapoo adapter for `4610/4611/4612` is separate. Receivers, Pro variants, other Razer IDs and other interfaces are outside this native settings scope. A listed interface is a candidate; it does not establish that settings are accessible.
 
-The initial native build targets macOS with Node.js 22.13 or newer, a C compiler, and hidapi 0.15. The build uses an existing installation; it does not install dependencies, request elevated privileges or configure a background service. The repository's browser app must also be running or available at an origin you control.
+## Run the companion
+
+Use macOS, Node.js 22.13 or newer, a C compiler and an existing hidapi 0.15 installation. The build does not install dependencies, request elevated privileges or configure a background service. Run the repository's browser app or use a Driverless page at an origin you control.
 
 ```sh
 npm run bridge:build
 npm run bridge:start -- --native --origin http://127.0.0.1:3000
 ```
 
-Replace the origin with the exact origin of the Driverless page, including its port. Use the origin shown on `/mouse/bridge`. Keep the companion terminal open. It prints its numeric loopback address and a pairing code for this run.
+Replace the origin with the exact origin shown on `/mouse/bridge`, including its port. Keep the companion terminal open. It prints its numeric loopback address and a pairing code for this run. The build produces the native worker and bundles the existing TypeScript Razer session for the companion.
 
-1. Open `/mouse/bridge`, enter the local port and pairing code, and pair.
-2. Click to list candidate interfaces. Pairing alone does not enumerate HID devices.
-3. Select one interface, then inspect it. Identical interfaces remain separate numbered choices.
-4. Export the descriptor observation if needed. The download stays on your computer; this feature does not upload it.
-5. Disconnect when finished, then stop the companion with Ctrl+C.
+1. Open `/mouse/bridge`, enter the local port and pairing code, and pair. Pairing does not enumerate devices or authorize settings writes.
+2. Explicitly list candidate interfaces and select one. Identical interfaces remain separate choices.
+3. Inspect the selected descriptor. This opens only its exact native path, rechecks metadata, reads the descriptor and closes the handle. The observation can be exported to a local JSON file.
+4. For an admitted Razer selection, open its settings. The companion rechecks the same interface and descriptor on a new retained handle before reading settings. The usual Performance and Lighting controls show only capabilities established by those reads.
+5. Edit and explicitly save a setting. A successful write requires the existing protocol acknowledgement and separate GET readback. Close other mouse configuration apps before using this experimental path.
+6. Disconnect when finished and stop the companion with Ctrl+C.
 
-A native inspection opens only the selected system path, checks its metadata, retrieves the descriptor and closes the handle before returning the result. On macOS, it configures hidapi for a nonseizing open after initialization. The application never invokes Output, Feature or Input-report operations. Hidapi may install its own OS input callbacks internally while a handle is open; the inspector does not consume or export them.
+Rapoo inspection ends at step 3. It does not infer setting capabilities or issue Input, Output or Feature reports. Hidapi may install OS input callbacks internally while a handle is open; the inspector does not consume or export input events.
 
-The result is marked `unverified`. It does not infer report capabilities, validate a protocol or establish which physical mouse owns a reused system path. USB device release is metadata, not a verified firmware version. A descriptor that fills the entire 4096-byte buffer is marked possibly truncated.
+## Admission and settings
 
-If no candidate appears, no interface was returned within this narrow scope. Hidapi can return the same empty result for no matches and some backend failures, so an empty list does not prove a device is absent or unsupported. The inspector does not scan other brands or fall back to another device. It does not automatically change OS permissions. The browser may also refuse local-network access; retry only after addressing the displayed error or an explicit browser permission prompt.
+Razer native admission requires USB bus metadata, one of the two exact product IDs, interface number 3 and a complete raw report descriptor from the selected handle. The parser requires exactly 720 aggregate unnumbered Feature bits in an accepted configuration collection. It rejects protected collection overlap, unsupported or malformed structures, numbered report descriptors, and potentially truncated descriptors. It never substitutes a browser probe or fabricates collection metadata. A real device may fail this deliberately narrow gate; export its observation for review rather than trying another interface automatically.
+
+After admission, the companion runs the existing Razer reader and setters for DPI, stored DPI stages/table, active stage, polling rate and the optional overall-brightness group. Available controls come from actual accepted reads. Overall brightness uses raw integer levels 0–255. No lighting effects, per-zone controls, buttons, firmware or persistence behavior are added by the Bridge.
+
+Each settings write includes explicit confirmation, the current opened-session generation, an observation revision and a unique operation ID. The companion rejects stale or repeated requests. It preserves the existing fresh hardware preflight, single settings SET, busy polling without resending, and independent readback. An ACK alone is not success. A lost or invalid write response leaves the outcome uncertain; the old settings view and drafts remain visible for review while access is stale. Re-pair and inspect before choosing a replacement session. Drafts are not automatically transferred between native selections whose physical identity is unverified. No automatic SET retry or rollback occurs.
+
+Native opening is nonseizing on macOS, preserving ordinary mouse input. This is not exclusive configuration ownership: another application or companion process can still race the device. Fixed Razer transaction IDs do not prove freshness of same-command replies. Successful reads do not establish unique physical identity, and physical behavior remains unverified for both models.
+
+## Connection lifetime
+
+The controller binds `127.0.0.1`, checks the exact Host and configured web Origin, and accepts one bearer-authenticated owner per startup pairing code. Protocol version 2 must match between page and companion. Pairing credentials remain in memory. A new inventory invalidates old selections; settings use the one admitted selection retained by the same owner.
+
+Each native settings transport call is bounded by 1.8 seconds; descriptor-only inventory and inspection retain their ten-second operation deadline. A settings operation has a separate fixed five-minute maximum to accommodate the existing bounded busy polling across preflight and readback. Progress does not extend that deadline. Idle ownership expires after one minute by default; the idle lease pauses while an owned operation runs and renews only after an accepted operation. The page clears usability when ownership expires. Idle retention does not prove the device remains attached; the next native operation may be the first observation of an unplug.
+
+Disconnect, expiry, worker failure, cancellation or an unfinished response revokes ownership before terminating and reaping the worker. A blocked native call cannot be cancelled by a Promise timeout alone. The companion does not admit a replacement owner until the old child is confirmed stopped. Failed cleanup requires attention in the local terminal; it does not silently open another process.
+
+If no candidate appears, hidapi returned no interface within this narrow scope. An empty result can also arise from backend failures; it does not prove a mouse is absent or unsupported. Unknown interface metadata and ambiguous duplicate paths are refused. No other-brand scan or fallback interface is attempted. The companion never changes OS permissions automatically.
+
+The dedicated Bridge document permits HTTP connections to numeric loopback ports. Other pages keep their existing connection policy, and navigation to the Bridge loads a full document. A browser may still require local-network permission or refuse HTTPS-to-loopback access. Address a displayed permission request explicitly before retrying; hosted-page browser behavior remains unverified.
 
 ## Test without physical HID
 
-Build the same inspector source against the strict fake HID implementation:
+Build the same native source against its strict fake backend:
 
 ```sh
 npm run bridge:build -- --mock
 npm run bridge:start -- --mock --origin http://127.0.0.1:3000
 ```
 
-Mock mode does not load the native HID library. The page and every export identify its observations as mock evidence. It is selected only by the local launch command; HTTP clients cannot change the backend. There is no simulated mouse-settings screen or alternative controller implementation.
+Mock mode does not load the native HID library. The page and exports identify mock observations. Only the local launch command chooses the backend; HTTP clients cannot change it. The production controller and Razer session run against the same worker boundary in both modes.
 
-```sh
-node --test tests/native-inspector.test.mjs tests/native-inspector-controller.test.mjs tests/native-bridge-csp.test.mjs tests/mouse-bridge-inspector.test.mjs
-```
+Targeted native, controller, descriptor, browser-client and component tests live under `tests/`. Compile the real backend separately without starting it to check the installed library and native symbols. Passing fake-native or component checks does not establish physical compatibility, other operating-system support or browser permission behavior.
 
-The native backend is compiled separately. Passing fake-native tests is not evidence of physical device operation, other operating systems, or HTTPS-to-loopback browser permission behavior.
+## Evidence and responsibilities
 
-## Connection and evidence boundaries
+Descriptor exports include the versioned native/mock observation, public USB/interface metadata, capture time, bytes, length, SHA-256 and truncation status. Native paths, serials, pairing codes and bearer tokens are excluded. Downloads remain local. A descriptor observation is unverified evidence, not a hardware qualification certificate.
 
-The controller binds `127.0.0.1`, checks its exact Host and configured web Origin, and issues one short-lived session from the startup pairing code. Only one client owns the companion at a time. A new inventory invalidates old selections. Disconnect, expiration, native failure requiring retirement or a hard operation deadline invalidates the current work. The controller terminates and reaps a blocked worker before allowing replacement work.
+The C worker owns the selected native handle and exact HIDAPI framing. The Node controller owns authentication, semantic operation lifetime and child retirement. The reused Razer session owns protocol bytes, write consent, queueing, preflight and readback. The browser connection owns RPC correlation and lifecycle; the existing HardwareSession owns drafts and accepted UI readback. There is no raw Feature-report HTTP endpoint or second Razer codec.
 
-Native paths and serials stay in the worker. Pairing codes and session credentials are not included in exports or stored by the webpage. Exports contain only the versioned observation, native/mock source, public USB/interface metadata, capture time, descriptor bytes, length, SHA-256 and truncation status. The descriptor is not parsed into a compatibility verdict.
-
-The dedicated page permits HTTP connections to numeric loopback ports in its content security policy. Other pages retain their previous connection policy. Navigation to the inspector uses a full document load so the correct policy applies. The companion's Origin and pairing checks remain necessary even on loopback.
-
-The process boundary is required because native calls can block: a Promise timeout alone cannot cancel them. The C worker owns HID access, the Node controller owns HTTP and process lifetime, and the webpage owns explicit user operations. Existing WebHID sessions and mouse protocols are unchanged. This companion is not included in the VPS service, installed as a daemon, or started automatically.
-
-## Research and implementation provenance
-
-The implementation is independently written from the public hidapi API and recorded interface facts. It does not copy OpenMouse's grouped-device native bridge or depend on `@openmouse/protocol`. [OpenMouse Bridge at the reviewed revision](https://github.com/OpenMouse-Project/OpenMouse-Bridge/blob/9afb37b9691480e763d2c6fe2b32091c983bdeea/src/hid.rs) groups interfaces by VID/PID/serial, which is unsuitable for this inspector's one-selected-path operation. Native Input GET may enable future configuration reads, but those operations and their decoders are outside this feature.
+This companion is not part of the VPS service, installed as a daemon or started automatically. Implementation is independent of OpenMouse's grouped-device native bridge and does not depend on `@openmouse/protocol`. Source facts and remaining physical evidence are recorded in [native Razer research](../docs/reverse-engineering/native-razer-bridge.md). Rapoo scope remains based on the [pinned first-generation interface research](https://github.com/OpenMouse-Project/mouse-protocol/blob/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/docs/rapoo-vt9-pro-testing.md).

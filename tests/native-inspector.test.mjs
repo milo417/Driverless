@@ -62,7 +62,16 @@ async function worker(scenario, action, { eof = false } = {}) {
 }
 
 const initCalls = process.platform === 'darwin' ? ['init', 'nonexclusive'] : ['init'];
-const enumerationCalls = ['enumerate:1205', 'free', 'enumerate:4405', 'free'];
+const enumerationCalls = [
+  'enumerate:1205',
+  'free',
+  'enumerate:4405',
+  'free',
+  'enumerate:0099',
+  'free',
+  'enumerate:00cb',
+  'free'
+];
 const candidateKeys = [
   'id',
   'vendorId',
@@ -271,7 +280,7 @@ test('EOF cleans up; unterminated commands are never executed', async () => {
   assert.deepEqual(calls, [...initCalls, ...enumerationCalls, 'exit']);
 });
 
-test('strict fake binary has no real hidapi linkage or report operation symbols', () => {
+test('strict fake binary has no real hidapi linkage or unrelated report operation symbols', () => {
   const symbols = spawnSync('nm', ['-g', binary], { encoding: 'utf8' });
   assert.equal(symbols.status, 0, symbols.stderr);
   const names = [...symbols.stdout.matchAll(/\b_?(hid_[a-z_]+)\b/g)].map(match => match[1]);
@@ -283,6 +292,8 @@ test('strict fake binary has no real hidapi linkage or report operation symbols'
     'hid_open_path',
     'hid_get_device_info',
     'hid_get_report_descriptor',
+    'hid_send_feature_report',
+    'hid_get_feature_report',
     'hid_close',
     'hid_darwin_set_open_exclusive'
   ]);
