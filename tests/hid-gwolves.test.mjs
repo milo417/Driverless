@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
-const vite = await createDefaultWebSocketTestServer(import.meta.url);
+import { createProtocolTestServer } from './helpers/vite.mjs';
+const vite = await createProtocolTestServer(import.meta.url);
 after(() => vite.close());
 const c = await vite.ssrLoadModule('/lib/protocols/gwolves-codec.ts');
 const { matchGwolvesAdapter, createGwolvesSession } = await vite.ssrLoadModule(
@@ -303,8 +303,8 @@ test('shared controls can edit inactive stages and retain actual active DPI, sta
   let state = await s.connect();
   assert.deepEqual(state.dpi.editableStages, [1, 2, 3]);
   assert.equal(state.telemetry.activeStage, 1);
-  assert.equal(state.activeDpiStage, undefined);
-  assert.equal(s.setActiveDpiStage, undefined);
+  assert.deepEqual(state.activeDpiStage, { current: 1, options: [1, 2, 3] });
+  assert.equal(typeof s.setActiveDpiStage, 'function');
   // A scalar edit changes X only. Equal X is a no-op even when Y differs.
   for (const [selected, value] of [
     [2, 800],
@@ -653,4 +653,334 @@ test('an unknown polling code leaves DPI readable and reports only the rate as u
   await assert.rejects(s.setPollingRate(1000, { confirm: true }), /read-only|Unsupported|Connect/);
   assert.equal(writes(d).length, 0);
   await s.disconnect();
+});
+
+test('R47 legacy polling transactions cover every reviewed rate with complete readback', async () => {
+  const d = new Device(),
+    s = session(d);
+  await s.connect();
+  for (const rate of [125, 250, 500, 1000, 2000, 4000, 8000]) {
+    const before = d.bytes.slice();
+    const result = await s.setPollingRate(rate, { confirm: true });
+    assert.equal(result.state.pollingRate.current, rate);
+    assert.deepEqual(d.bytes.slice(2), before.slice(2));
+  }
+  assert.equal(writes(d).length, 7);
+  await s.disconnect();
+});
+
+function sevenStageProfile(count = 7, selected = 1) {
+  const bytes = profile();
+  scalar(bytes, 2, count);
+  scalar(bytes, 4, selected - 1);
+  for (let i = 0; i < 7; i++) stage(bytes, i, (i + 1) * 800, (i + 1) * 850);
+  return bytes;
+}
+const selectionPackets = [
+  [7, 0, 0, 4, 2, 0, 85, 0, 0, 0, 0, 0, 0, 0, 0, 235],
+  [7, 0, 0, 4, 2, 1, 84, 0, 0, 0, 0, 0, 0, 0, 0, 235],
+  [7, 0, 0, 4, 2, 2, 83, 0, 0, 0, 0, 0, 0, 0, 0, 235],
+  [7, 0, 0, 4, 2, 3, 82, 0, 0, 0, 0, 0, 0, 0, 0, 235],
+  [7, 0, 0, 4, 2, 4, 81, 0, 0, 0, 0, 0, 0, 0, 0, 235],
+  [7, 0, 0, 4, 2, 5, 80, 0, 0, 0, 0, 0, 0, 0, 0, 235],
+  [7, 0, 0, 4, 2, 6, 79, 0, 0, 0, 0, 0, 0, 0, 0, 235]
+];
+
+test('R47 active codec uses literal EB packets for every enabled stage/count and preserves 42 bytes', () => {
+  for (let count = 1; count <= 7; count++) {
+    const bytes = sevenStageProfile(count);
+    const parsed = c.decodeGWolvesProfile(bytes);
+    for (let selected = 1; selected <= count; selected++) {
+      const { frame, expected } = c.encodeGWolvesActiveStage(parsed, selected);
+      assert.deepEqual([...frame], selectionPackets[selected - 1]);
+      assert.notEqual(expected, bytes);
+      assert.equal(expected[4], selected - 1);
+      assert.equal(expected[5], 86 - selected);
+      for (let i = 0; i < 44; i++) if (i !== 4 && i !== 5) assert.equal(expected[i], bytes[i]);
+      assert.deepEqual(c.decodeGWolvesProfile(expected).stages, parsed.stages);
+    }
+    for (const invalid of [undefined, null, 0, -1, 1.5, NaN, Infinity, count + 1, '1', {}])
+      assert.throws(() => c.encodeGWolvesActiveStage(parsed, invalid), /stage/);
+  }
+  for (const mutate of [p => scalar(p, 0, 3), p => modeBit(p, 1, 1)]) {
+    const bytes = sevenStageProfile();
+    mutate(bytes);
+    assert.throws(() => c.encodeGWolvesActiveStage({ bytes }, 2));
+  }
+});
+
+test('R47 active selection publishes asymmetric observed rows only after full readback with status-only ACK', async () => {
+  for (const [from, to] of [
+    [1, 2],
+    [2, 7],
+    [7, 1]
+  ]) {
+    const d = new Device();
+    const before = sevenStageProfile(7, from),
+      after = sevenStageProfile(7, to);
+    d.bytes = before.slice();
+    const s = session(d),
+      phases = [],
+      publications = [];
+    s.addEventListener('writephasechange', e => phases.push(e.detail));
+    s.addEventListener('statechange', e => publications.push(e.detail));
+    const state = await s.connect();
+    assert.deepEqual(state.activeDpiStage, { current: from, options: [1, 2, 3, 4, 5, 6, 7] });
+    d.onSend = packet => {
+      if (packet[0] === 8) return d.respond(packet);
+      assert.deepEqual([...packet], selectionPackets[to - 1]);
+      assert.equal(publications.length, 1);
+      // Prepared independently; the fake never copies SET data into the read image.
+      d.bytes = after.slice();
+      d.emit(Uint8Array.from([7, 0, 99, 88, 77, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 252]));
+    };
+    const confirmed = (await s.setActiveDpiStage(to, { confirm: true })).state;
+    assert.deepEqual(phases, ['checking', 'sending', 'verifying']);
+    assert.equal(publications.length, 2);
+    assert.equal(confirmed.activeDpiStage.current, to);
+    assert.equal(confirmed.telemetry.activeStage, to);
+    assert.equal(confirmed.dpi.current, to * 800);
+    assert.equal(confirmed.telemetry.dpiY, to * 850);
+    assert.deepEqual(confirmed.telemetry.dpiStages, state.telemetry.dpiStages);
+    assert.equal(confirmed.hardwareVerified, false);
+    assert.equal(confirmed.identityVerified, false);
+    assert.equal(d.sends.length, 31);
+    assert.equal(writes(d).length, 1);
+    for (const p of d.sends.filter(p => p[0] === 8))
+      assert.ok(
+        [
+          [0, 10],
+          [10, 10],
+          [20, 10],
+          [30, 10],
+          [40, 4]
+        ].some(([a, n]) => p[3] === a && p[4] === n)
+      );
+    await s.disconnect();
+  }
+});
+
+test('R47 active invalid/missing values and consent send no I/O; shown capability and request are captured', async () => {
+  const unopened = new Device(),
+    unconnected = session(unopened);
+  await assert.rejects(unconnected.setDpi(NaN, { confirm: true }), { code: 'invalid-value' });
+  await assert.rejects(unconnected.setPollingRate(3000, { confirm: true }), { code: 'invalid-value' });
+  await assert.rejects(unconnected.setDpi(800, { confirm: true }), { code: 'not-connected' });
+  assert.equal(unopened.sends.length, 0);
+  await unconnected.disconnect();
+  const d = new Device(),
+    s = session(d);
+  const shown = await s.connect(),
+    count = d.sends.length;
+  for (const invalid of [undefined, null, 0, -1, 1.5, NaN, Infinity, 4, '2', {}])
+    await assert.rejects(s.setActiveDpiStage(invalid, { confirm: true }), { code: 'unavailable' });
+  await assert.rejects(s.setActiveDpiStage(2), { code: 'consent-required' });
+  assert.equal(d.sends.length, count);
+  assert.equal(d.opened, true);
+  shown.activeDpiStage.current = 3;
+  shown.activeDpiStage.options.push(4);
+  shown.telemetry.dpiStages[1].x = 50;
+  await assert.rejects(s.setActiveDpiStage(4, { confirm: true }), { code: 'unavailable' });
+  let requested = 2;
+  const pending = s.setActiveDpiStage(requested, { confirm: true });
+  requested = 3;
+  shown.activeDpiStage.options.length = 0;
+  const result = (await pending).state;
+  assert.equal(result.activeDpiStage.current, 2);
+  assert.equal(result.dpi.current, 800);
+  await s.disconnect();
+});
+
+test('R47 active degraded profiles omit selection and refuse every write; unreadable active record stays fatal', async () => {
+  for (const mutate of [p => modeBit(p, 1, 1), p => scalar(p, 0, 3)]) {
+    const d = new Device();
+    mutate(d.bytes);
+    const s = session(d),
+      state = await s.connect(),
+      count = d.sends.length;
+    assert.equal(state.activeDpiStage, undefined);
+    assert.equal(state.writeMode, 'read-only');
+    assert.deepEqual(state.dpi.editableStages, []);
+    await assert.rejects(s.setActiveDpiStage(2, { confirm: true }), { code: 'read-only' });
+    assert.equal(d.sends.length, count);
+    await s.disconnect();
+  }
+  const d = new Device();
+  modeBit(d.bytes, 0, 1);
+  const s = session(d);
+  await assert.rejects(s.connect(), /active DPI stage/);
+  assert.equal(d.opened, false);
+});
+
+test('R47 active same-stage no-op still observes ten fresh full-profile GETs and zero SETs', async () => {
+  const d = new Device(),
+    s = session(d);
+  await s.connect();
+  const result = (await s.setActiveDpiStage(1, { confirm: true })).state;
+  assert.equal(result.activeDpiStage.current, 1);
+  assert.equal(d.sends.length, 20);
+  assert.equal(writes(d).length, 0);
+  await s.disconnect();
+});
+
+test('R47 active stale display includes external selection/count/axes/rate/opaque bytes and queued edits', async () => {
+  for (const mutate of [
+    p => scalar(p, 4, 1),
+    p => scalar(p, 2, 2),
+    p => stage(p, 1, 900),
+    p => scalar(p, 0, 2),
+    p => (p[43] ^= 1)
+  ]) {
+    const d = new Device(),
+      s = session(d);
+    await s.connect();
+    mutate(d.bytes);
+    await assert.rejects(s.setActiveDpiStage(2, { confirm: true }), { code: 'stale' });
+    assert.equal(writes(d).length, 0);
+    assert.equal(d.opened, false);
+  }
+  for (const first of ['selection', 'polling']) {
+    const d = new Device(),
+      s = session(d);
+    await s.connect();
+    const results = await Promise.allSettled([
+      first === 'selection'
+        ? s.setActiveDpiStage(2, { confirm: true })
+        : s.setPollingRate(500, { confirm: true }),
+      s.setActiveDpiStage(3, { confirm: true })
+    ]);
+    assert.equal(results[0].status, 'fulfilled');
+    assert.equal(results[1].status, 'rejected');
+    assert.match(results[1].reason.message, /queued/);
+    assert.equal(writes(d).length, 1);
+  }
+});
+
+test('R47 active ignored/wrong-stage/unrelated/unstable/malformed/error replies never publish success', async () => {
+  for (const fault of [
+    'ignored',
+    'wrong-stage',
+    'unrelated',
+    'unstable-pre',
+    'unstable-post',
+    'short',
+    'checksum',
+    'error'
+  ]) {
+    const d = new Device(),
+      s = session(d);
+    let publications = 0,
+      reads = 0,
+      didSet = false;
+    s.addEventListener('statechange', () => publications++);
+    await s.connect();
+    d.onSend = p => {
+      if (p[0] === 8) {
+        reads++;
+        if (
+          (fault === 'unstable-pre' || (fault === 'unstable-post' && didSet)) &&
+          reads === (didSet ? 16 : 6)
+        )
+          d.bytes[43] ^= 1;
+        return d.respond(p);
+      }
+      didSet = true;
+      if (fault === 'wrong-stage') scalar(d.bytes, 4, 2);
+      else if (fault !== 'ignored') scalar(d.bytes, 4, 1);
+      if (fault === 'unrelated') d.bytes[40] ^= 1;
+      const ack = crc(Uint8Array.from([7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+      if (fault === 'short') d.emit(ack.slice(0, 15));
+      else if (fault === 'checksum') {
+        ack[15] ^= 1;
+        d.emit(ack);
+      } else if (fault === 'error') {
+        ack[1] = 1;
+        d.emit(crc(ack));
+      } else d.emit(ack);
+    };
+    await assert.rejects(s.setActiveDpiStage(2, { confirm: true }), e => {
+      assert.equal(!!e.mayHaveChanged, fault !== 'unstable-pre');
+      return /readback|changed|response|checksum|rejected/.test(e.message);
+    });
+    assert.equal(publications, 1);
+    assert.equal(writes(d).length, fault === 'unstable-pre' ? 0 : 1);
+    assert.equal(d.opened, false);
+  }
+});
+
+test('R47 active lifecycle retains bounded hangs, cancellation, transport failure, unplug, descriptor and ownership', async () => {
+  for (const fault of ['reject', 'hang', 'cancel', 'unplug', 'descriptor']) {
+    const d = new Device(),
+      hid = new EventTarget(),
+      s = session(d, { hidApi: hid });
+    await s.connect();
+    const competing = session(d);
+    await assert.rejects(competing.connect(), /already open/);
+    await competing.disconnect();
+    assert.equal(d.opened, true);
+    d.onSend = p => {
+      if (p[0] !== 7) return d.respond(p);
+      if (fault === 'reject') throw new Error('synthetic transport failure');
+      d.respond(p);
+      if (fault === 'hang') return new Promise(() => {});
+      if (fault === 'cancel') s.cancel();
+      if (fault === 'unplug') {
+        const event = new Event('disconnect');
+        Object.assign(event, { device: d });
+        hid.dispatchEvent(event);
+      }
+      if (fault === 'descriptor') d.collections[0].usagePage = 0xff00;
+    };
+    await assert.rejects(s.setActiveDpiStage(2, { confirm: true }), e => e.mayHaveChanged === true);
+    assert.equal(writes(d).length, 1);
+    assert.equal(d.opened, false);
+  }
+});
+
+test('R47 active shared dispatch uses offered observed rows and confirmed selection without changing stored values', async () => {
+  const d = new Device(),
+    s = session(d),
+    state = await s.connect();
+  assert.equal(canDispatchHardwareWrite(state, s, 'activeDpiStage', 1), false);
+  assert.equal(canDispatchHardwareWrite(state, s, 'activeDpiStage', 2), true);
+  assert.equal(canDispatchHardwareWrite(state, s, 'activeDpiStage', 4), false);
+  assert.equal(canDispatchHardwareWrite({ ...state, telemetry: {} }, s, 'activeDpiStage', 2), false);
+  const result = await performHardwareWrite(s, 'activeDpiStage', 2);
+  assert.equal(result.state.activeDpiStage.current, 2);
+  assert.deepEqual(result.state.telemetry.dpiStages, state.telemetry.dpiStages);
+  await s.disconnect();
+});
+
+test('R47 active G-Wolves SSR renders the confirmed stage and scalar X editor from observed session state', async () => {
+  const { createAliasedTestServer } = await import('./helpers/vite.mjs');
+  const ui = await createAliasedTestServer(import.meta.url);
+  const { default: React } = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const d = new Device(),
+    s = session(d);
+  try {
+    const { HardwareControls } = await ui.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+    const { hardwareControlsProps } = await ui.ssrLoadModule('/tests/helpers/hardware-controls-props.ts');
+    const render = state =>
+      renderToStaticMarkup(
+        React.createElement(HardwareControls, {
+          ...hardwareControlsProps(),
+          state,
+          connected: true
+        })
+      );
+    const before = await s.connect();
+    const html = render(before);
+    assert.match(html, /aria-label="档位 1，1600 DPI"[^>]*aria-pressed="true"/);
+    assert.match(html, /aria-label="档位 1 DPI"[^>]*value="1600"/);
+    assert.doesNotMatch(html, /aria-label="档位 1 Y"/);
+    const after = (await s.setActiveDpiStage(2, { confirm: true })).state;
+    const confirmed = render(after);
+    assert.match(confirmed, /aria-label="档位 2，800 DPI"[^>]*aria-pressed="true"/);
+    assert.match(confirmed, /aria-label="档位 2 DPI"[^>]*value="800"/);
+    assert.match(confirmed, /Y 850/);
+  } finally {
+    await s.disconnect();
+    await ui.close();
+  }
 });
