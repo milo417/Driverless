@@ -70,6 +70,15 @@ const expiry = (ms = 60_000) => new Date(Date.now() + ms).toISOString();
 const json = (value, status = 200) =>
   new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } });
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+function captureDeadline(t) {
+  const deadlines = [];
+  const schedule = globalThis.setTimeout;
+  t.mock.method(globalThis, 'setTimeout', (callback, ms, ...args) => {
+    if (ms === 305_000) deadlines.push(callback);
+    return schedule(callback, ms, ...args);
+  });
+  return deadlines;
+}
 const frame = (body, type, values = {}) => ({
   protocol: 3,
   source: 'mock',
@@ -315,6 +324,127 @@ test('cancel synchronously invalidates and aborts pending frames; release failur
   await session.disconnect();
   assert.equal(owner.needsRelease, false);
 });
+
+test('local deadline retains its request reason after the aborted fetch rejects', async t => {
+  const { owner, handlers, calls } = fixture(t);
+  await owner.pair('c'.repeat(64));
+  const deadlines = captureDeadline(t);
+  let reject;
+  handlers.push(() => new Promise((_, fail) => (reject = fail)));
+  const pending = owner.list();
+  let losses = 0;
+  owner.addEventListener('ownerloss', () => losses++);
+  assert.equal(deadlines.length, 1);
+  deadlines[0]();
+  assert.equal(owner.paired, false);
+  assert.equal(owner.lastError, 'operation_timeout');
+  assert.equal(calls.find(request => request.route === '/v1/candidates').signal.aborted, true);
+  reject(new DOMException('Aborted', 'AbortError'));
+  await assert.rejects(pending, cause => cause.code === 'operation_timeout');
+  assert.equal(owner.lastError, 'operation_timeout');
+  assert.equal(losses, 1);
+  await owner.disconnect();
+  assert.equal(calls.filter(request => request.route === '/v1/disconnect').length, 1);
+});
+
+test('manual cancel stays reasonless after the same owner receives a late inspection reply', async t => {
+  const { owner, handlers, calls } = fixture(t);
+  await owner.pair('c'.repeat(64));
+  let resolve;
+  handlers.push(() => new Promise(done => (resolve = done)));
+  const pending = owner.inspect(candidate);
+  let losses = 0;
+  owner.addEventListener('ownerloss', () => losses++);
+  owner.cancel();
+  assert.equal(calls.find(request => request.route === '/v1/inspect').signal.aborted, true);
+  assert.equal(owner.lastError, null);
+  resolve(json({ source: 'mock', inspection, selection, expiresAt: expiry() }));
+  await assert.rejects(pending, cause => cause.code === 'invalid_session');
+  assert.equal(owner.lastError, null);
+  assert.equal(owner.paired, false);
+  assert.equal(losses, 1);
+  assert.throws(
+    () => owner.createSession(selection),
+    cause => cause.code === 'invalid_session'
+  );
+  await owner.disconnect();
+  assert.equal(calls.filter(request => request.route === '/v1/disconnect').length, 1);
+});
+
+test('obsolete fetch rejection cannot retry a failed release; explicit disconnect can', async t => {
+  const { owner, handlers, calls } = fixture(t);
+  await owner.pair('c'.repeat(64));
+  let reject;
+  handlers.push(() => new Promise((_, fail) => (reject = fail)));
+  const pending = owner.list();
+  handlers.push(() => json({ error: 'controller_unavailable', message: 'safe' }, 503));
+  await assert.rejects(owner.disconnect(), cause => cause.code === 'controller_unavailable');
+  assert.equal(owner.needsRelease, true);
+  assert.equal(owner.lastError, null);
+  reject(new DOMException('Aborted', 'AbortError'));
+  await assert.rejects(pending, cause => cause.code === 'invalid_session');
+  assert.equal(owner.lastError, null);
+  assert.equal(owner.needsRelease, true);
+  assert.equal(calls.filter(request => request.route === '/v1/disconnect').length, 1);
+  await owner.disconnect();
+  assert.equal(owner.needsRelease, false);
+  assert.equal(calls.filter(request => request.route === '/v1/disconnect').length, 2);
+});
+
+for (const retirement of ['cancel', 'deadline'])
+  test(`${retirement} keeps a write uncertain and rejects late phases and observed success`, async t => {
+    const { owner, handlers, calls, ready } = fixture(t);
+    const { session } = await ready();
+    const deadlines = captureDeadline(t);
+    let control;
+    let body;
+    handlers.push(request => {
+      body = request.body;
+      return stream(
+        new ReadableStream({
+          start(value) {
+            control = value;
+          }
+        })
+      );
+    });
+    const phases = [];
+    session.addEventListener('writephasechange', event => phases.push(event.detail));
+    let interrupted;
+    session.addEventListener('disconnect', event => (interrupted = event.detail));
+    const pending = session.setDpi(2000, { confirm: true });
+    await delay(0);
+    const signal = calls.find(request => request.route === '/v1/write').signal;
+    if (retirement === 'cancel') owner.cancel();
+    else deadlines[0]();
+    const reason = retirement === 'cancel' ? null : 'operation_timeout';
+    assert.equal(owner.lastError, reason);
+    assert.equal(signal.aborted, true);
+    assert.equal(session.generation, null);
+    assert.equal(session.revision, null);
+    if (retirement === 'deadline') {
+      assert.equal(interrupted.mayHaveChanged, true);
+      assert.equal(interrupted.terminal, true);
+    }
+    control.enqueue(
+      new TextEncoder().encode(
+        JSON.stringify(frame(body, 'phase', { phase: 'sending' })) +
+          '\n' +
+          JSON.stringify(result(body)) +
+          '\n'
+      )
+    );
+    control.close();
+    await assert.rejects(pending, cause => cause.mayHaveChanged === true && cause.terminal === true);
+    assert.deepEqual(phases, []);
+    assert.equal(owner.paired, false);
+    assert.equal(owner.lastError, reason);
+    assert.equal(session.generation, null);
+    assert.equal(session.revision, null);
+    assert.equal(calls.filter(request => request.route === '/v1/write').length, 1);
+    await owner.disconnect();
+    assert.equal(calls.filter(request => request.route === '/v1/disconnect').length, 1);
+  });
 
 test('lease expiry ends usability locally; pending bounded intentional read can finish after old lease', async t => {
   const { owner, handlers, ready } = fixture(t);
