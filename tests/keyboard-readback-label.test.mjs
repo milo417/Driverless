@@ -191,6 +191,7 @@ async function readbackWorkbench(en = true, changes = {}, initialDemo = false) {
       'lucide-react': new Proxy({}, { get: () => icon })
     }
   );
+  assert.deepEqual(h.stubbedComponentImports, []);
   const dom = () => new JSDOM(renderToStaticMarkup(h.flush())).window.document;
   const button = text =>
     h.find(node => Array.isArray(node.props?.children) && node.props.children.includes(text));
