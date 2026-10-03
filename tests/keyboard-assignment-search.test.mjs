@@ -70,6 +70,39 @@ test('assignment search preserves duplicates, hidden matrix coordinates and raw 
   ]);
 });
 
+test('assignment search recognizes all seven stored media values by ordinary and canonical names', () => {
+  const mediaMap = [[[0x00a8, 0x00a9, 0x00aa, 0x00ab, 0x00ac, 0x00ad, 0x00ae, 0x0048, 0x00af]]];
+  const layout = parseKeyboardLayout({}, { rows: 1, cols: 9 });
+  for (const [query, values] of [
+    ['mute', [0x00a8]],
+    ['volume', [0x00a9, 0x00aa]],
+    ['next track', [0x00ab]],
+    ['previous track', [0x00ac]],
+    ['media stop', [0x00ad]],
+    ['play', [0x00ae]],
+    ['pause', [0x00ae, 0x0048]],
+    ['KC_AUDIO_MUTE', [0x00a8]],
+    ['KC_AUDIO_VOL_UP', [0x00a9]],
+    ['KC_AUDIO_VOL_DOWN', [0x00aa]],
+    ['KC_MEDIA_NEXT_TRACK', [0x00ab]],
+    ['KC_MEDIA_PREV_TRACK', [0x00ac]],
+    ['KC_MEDIA_STOP', [0x00ad]],
+    ['KC_MEDIA_PLAY_PAUSE', [0x00ae]],
+    ['0x00ae', [0x00ae]],
+    ['0x00af', [0x00af]]
+  ]) {
+    const result = findKeyboardAssignments(mediaMap, layout, query);
+    assert.deepEqual(
+      result.matches.map(match => match.value),
+      values,
+      query
+    );
+    assert.ok(result.matches.every(match => match.displayed));
+  }
+  assert.equal(findKeyboardAssignments(mediaMap, layout, '0x00af').matches[0].label, '0x00AF');
+  assert.deepEqual(mediaMap, [[[168, 169, 170, 171, 172, 173, 174, 72, 175]]]);
+});
+
 test('empty and malformed hexadecimal queries never fall through to name matching; broad searches preserve all results', () => {
   for (const query of ['', '   '])
     assert.equal(findKeyboardAssignments(map, sparseLayout, query).status, 'empty');

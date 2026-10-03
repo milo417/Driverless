@@ -144,7 +144,7 @@ test('an Owlab Vento80 coordinate fragment retains the documented backslash matr
   assert.equal(layout.keys[13].w, 1.5);
 });
 
-test('key palette includes only stable basic keycodes and preserves unknown values for display', () => {
+test('key palette includes stable keycodes and preserves unknown values for display', () => {
   assert.equal(new Set(KEYCODE_OPTIONS.map(key => key.value)).size, KEYCODE_OPTIONS.length);
   assert.equal(new Set(KEYCODE_OPTIONS.map(key => key.name)).size, KEYCODE_OPTIONS.length);
   assert.ok(KEYCODE_OPTIONS.every(key => key.value <= 231 && key.value >= 0));
@@ -212,6 +212,55 @@ test('key palette exposes documented keypad, extended function and navigation co
     assert.notEqual(option(main).value, option(keypad).value);
     assert.notEqual(option(main).label, option(keypad).label);
   }
+});
+
+test('media palette uses the seven documented consumer assignments and keeps keyboard Pause distinct', () => {
+  // Independent facts cross-checked across eight pinned QMK/Vial tables in round 18 research.
+  const expected = [
+    [0x00a8, 'KC_AUDIO_MUTE', 'Mute'],
+    [0x00a9, 'KC_AUDIO_VOL_UP', 'Volume +'],
+    [0x00aa, 'KC_AUDIO_VOL_DOWN', 'Volume −'],
+    [0x00ab, 'KC_MEDIA_NEXT_TRACK', 'Next track'],
+    [0x00ac, 'KC_MEDIA_PREV_TRACK', 'Previous track'],
+    [0x00ad, 'KC_MEDIA_STOP', 'Media stop'],
+    [0x00ae, 'KC_MEDIA_PLAY_PAUSE', 'Play / Pause']
+  ];
+  assert.equal(KEYCODE_OPTIONS.filter(option => option.group === 'media').length, 7);
+  for (const [value, name, label] of expected) {
+    assert.deepEqual(
+      KEYCODE_OPTIONS.find(option => option.value === value),
+      {
+        value,
+        name,
+        label,
+        group: 'media'
+      }
+    );
+    assert.equal(keycodeLabel(value), label);
+  }
+  assert.equal(keycodeLabel(0x0048), 'Pause');
+  assert.equal(keycodeLabel(0x00af), '0x00AF');
+  const layout = parseKeyboardLayout({}, { rows: 1, cols: 8 });
+  const html = renderToStaticMarkup(
+    React.createElement(KeyboardCanvas, {
+      layout,
+      keymap: [[...expected.map(([value]) => value), 0x00af]],
+      selected: { row: 0, col: 0 },
+      onSelect() {},
+      en: true
+    })
+  );
+  for (const [col, [, , label]] of expected.entries())
+    assert.ok(html.includes(`aria-label="Row 0, column ${col}, ${label}"`));
+  assert.match(html, /aria-label="Row 0, column 7, 0x00AF"/);
+  const recovery = renderToStaticMarkup(
+    React.createElement(KeyboardDraftRecovery, {
+      draft: { model: 'Keypad', layer: 0, row: 0, col: 0, target: 0x00ae },
+      en: true,
+      onDismiss() {}
+    })
+  );
+  assert.match(recovery, /→ <strong>Play \/ Pause<\/strong>/);
 });
 
 test('canvas uses matrix coordinates for selection and exposes button accessibility state', () => {
@@ -443,7 +492,7 @@ test('sequential pending keys retain every target and other saves cannot erase t
   assert.deepEqual(pending, [first, second], 'previous retained entries remain immutable');
 });
 
-test('review stages one retained key without HID, preserves another edit and clears only a verified save', async () => {
+test('media choices and review stage retained keys without HID, preserve another edit and clear only a verified save', async () => {
   const dom = new JSDOM('<!doctype html><html><body><main></main></body></html>', {
     url: 'https://driverless.test/keyboard'
   });
@@ -486,22 +535,71 @@ test('review stages one retained key without HID, preserves another edit and cle
     });
     await act(async () => file.dispatchEvent(new dom.window.Event('change', { bubbles: true })));
     await click(button('Connect and read'));
-    await click(code('KC_C'));
+    const beforeChoices = device.sent.length;
+    assert.equal(document.querySelector('.kw-layer-action-note'), null);
+    await click(button('Media'));
+    assert.equal(button('Media').getAttribute('aria-pressed'), 'true');
+    assert.equal(document.querySelectorAll('.kw-options button').length, 7);
+    assert.match(document.querySelector('.kw-layer-action-note').textContent, /require firmware support/);
+    assert.match(
+      document.querySelector('.kw-layer-action-note').textContent,
+      /stored assignment, not playback or volume/
+    );
+    for (const name of [
+      'KC_AUDIO_MUTE',
+      'KC_AUDIO_VOL_UP',
+      'KC_AUDIO_VOL_DOWN',
+      'KC_MEDIA_NEXT_TRACK',
+      'KC_MEDIA_PREV_TRACK',
+      'KC_MEDIA_STOP',
+      'KC_MEDIA_PLAY_PAUSE'
+    ]) {
+      await click(code(name));
+      assert.equal(code(name).getAttribute('aria-pressed'), 'true');
+    }
+    const field = document.querySelector('input[aria-label="Search key functions"]');
+    const search = async value =>
+      act(async () =>
+        field[Object.keys(field).find(name => name.startsWith('__reactProps$'))].onChange({
+          target: { value }
+        })
+      );
+    await search('volume');
+    assert.equal(document.querySelectorAll('.kw-options button').length, 2);
+    await search('KC_MEDIA_PLAY_PAUSE');
+    assert.equal(document.querySelectorAll('.kw-options button').length, 1);
+    await search('no such key');
+    assert.match(document.querySelector('.kw-no-results').textContent, /No matching keys/);
+    await search('');
+    const language = async value =>
+      act(async () => {
+        localStorage.setItem('driverless-language', value);
+        window.dispatchEvent(new dom.window.Event('storage'));
+      });
+    await language('zh');
+    assert.equal(button('媒体').getAttribute('aria-pressed'), 'true');
+    assert.match(document.querySelector('.kw-layer-action-note').textContent, /媒体功能需要固件支持/);
+    assert.match(document.querySelector('.kw-layer-action-note').textContent, /仅确认已保存的按键分配/);
+    await language('en');
+    await click(button('All'));
+    assert.match(document.querySelector('.kw-layer-action-note').textContent, /require firmware support/);
+    assert.equal(device.sent.length, beforeChoices, 'Media filtering, search and choices add no HID reports');
+    await click(code('KC_AUDIO_MUTE'));
     await click(key(0, 1));
     await click(code('KC_D'));
     assert.equal(recovery().length, 1);
     const initialReports = device.sent.length;
     await click(review(recovery()[0]));
     assert.equal(device.sent.length, initialReports, 'Review must not send any HID operation');
-    assert.match(document.querySelector('.kw-change-preview').textContent, /CurrentAChange toC/);
+    assert.match(document.querySelector('.kw-change-preview').textContent, /CurrentAChange toMute/);
     assert.equal(document.activeElement, document.querySelector('.kw-editor'));
     assert.equal(recovery().length, 2, 'The active second key is preserved before staging the first');
     assert.equal(review(recovery()[0]), undefined, 'The active key cannot overwrite itself');
     // A new palette choice must not silently clear the reviewed entry.
-    await click(code('KC_E'));
+    await click(code('KC_MEDIA_PLAY_PAUSE'));
     assert.equal(recovery().length, 2);
     await click(key(1, 0));
-    const first = recovery().find(item => item.textContent.includes('column 0 → E'));
+    const first = recovery().find(item => item.textContent.includes('column 0 → Play / Pause'));
     assert.ok(first, 'Navigating replaces the same-coordinate entry with the newer draft');
     await click(review(first));
     device.holdNext = true;
@@ -518,12 +616,22 @@ test('review stages one retained key without HID, preserves another edit and cle
       device.sent.slice(beforeSave).map(report => report.slice(0, 6)),
       [
         [4, 0, 0, 0, 0, 0],
-        [5, 0, 0, 0, 0, 8],
+        [5, 0, 0, 0, 0, 0xae],
         [4, 0, 0, 0, 0, 0]
       ],
       'Save uses the unchanged independent baseline GET, single SET and readback GET'
     );
-    assert.equal(device.keymap[0][0][0], 8);
+    assert.equal(device.keymap[0][0][0], 0x00ae);
+    assert.match(document.querySelector('.kw-layer-action-note').textContent, /stored assignment/);
+    const assigned = document.querySelector('input[aria-label="Find assigned key"]');
+    await act(async () =>
+      assigned[Object.keys(assigned).find(name => name.startsWith('__reactProps$'))].onChange({
+        target: { value: 'play' }
+      })
+    );
+    assert.match(document.querySelector('.kw-assignment-results').textContent, /Play \/ Pause · 0x00AE/);
+    assert.match(document.querySelector('.kw-assignment-count').textContent, /1 match; showing 1–1/);
+    assert.equal(device.sent.length, beforeSave + 3, 'Accepted media readback search adds no HID reports');
     assert.equal(recovery().length, 1);
     assert.match(recovery()[0].textContent, /column 1 → D/);
     assert.ok(review(recovery()[0]));
@@ -551,11 +659,12 @@ test('review stages one retained key without HID, preserves another edit and cle
     await click(button('Connect and read'));
     assert.match(recovery()[0].textContent, /Earlier connection/);
     assert.equal(review(recovery()[0]), undefined, 'The same model on a new connection remains a reference');
-    await click(code('KC_F'));
+    await click(code('KC_MEDIA_STOP'));
     device.rejectWrite = true;
     await click(button('Save to keyboard'));
     assert.match(document.querySelector('[role="alert"]').textContent, /could not be verified/);
     assert.equal(recovery().length, 2);
+    assert.ok(recovery().some(item => item.textContent.includes('→ Media stop')));
     device.rejectWrite = false;
     await click(button('Connect and read'));
     assert.ok(recovery().every(item => item.textContent.includes('Earlier connection')));
@@ -645,6 +754,23 @@ test('snapshot UI shows hex for named and unknown values and prominently marks s
   assert.equal((html.match(/<tr>/g) ?? []).length, 3);
   const vial = snapshotMarkup({ snapshot: { ...saved, kind: 'vial-keymap-readback' } });
   assert.ok(vial.includes('File type: Vial readback'));
+});
+
+test('snapshot UI names media assignments while preserving their numeric comparison', () => {
+  const saved = parseKeyboardSnapshot({
+    schemaVersion: 1,
+    kind: 'via-keymap-readback',
+    definition: { name: 'Media', matrix: { rows: 1, cols: 2 } },
+    layerCount: 1,
+    keymap: [[[0x00a8, 0x0048]]]
+  });
+  const readback = { ...saved, keymap: [[[0x00ae, 0x00af]]] };
+  const html = snapshotMarkup({ snapshot: saved, readback, layer: 0 });
+  for (const text of ['Mute · 0x00A8', 'Play / Pause · 0x00AE', 'Pause · 0x0048', '0x00AF'])
+    assert.ok(html.includes(text), text);
+  assert.deepEqual(saved.keymap, [[[168, 72]]]);
+  assert.deepEqual(readback.keymap, [[[174, 175]]]);
+  assert.doesNotMatch(html, /Save to keyboard|Apply|Restore/);
 });
 
 test('snapshot UI never shows stale counts during operations and explains strict shape mismatch', () => {
