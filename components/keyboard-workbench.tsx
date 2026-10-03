@@ -65,7 +65,7 @@ type KeyboardDraft = {
 };
 type Operation = 'connect' | 'read' | 'write' | 'close' | null;
 const emptySelection = { row: 0, col: 0 };
-const groups = ['all', 'letters', 'numbers', 'navigation', 'modifiers', 'functions'] as const;
+const groups = ['all', 'letters', 'numbers', 'navigation', 'modifiers', 'functions', 'media'] as const;
 function invalidateGeneration(counter: { current: number }) {
   counter.current += 1;
 }
@@ -304,6 +304,9 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
   const currentCode = keymap?.[layer]?.[selected.row]?.[selected.col];
   const readbackContext = demo ? null : state;
   const currentLayerAction = vial6LayerAction(currentCode, readbackContext);
+  const mediaContext =
+    group === 'media' ||
+    KEYCODE_OPTIONS.some(option => option.group === 'media' && option.value === (draft ?? currentCode));
   const busy = operation !== null;
   const reviewContext = {
     state,
@@ -816,7 +819,8 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       numbers: l('数字与符号', 'Numbers'),
       navigation: l('编辑与导航', 'Navigation'),
       modifiers: l('修饰键', 'Modifiers'),
-      functions: l('功能键', 'Functions')
+      functions: l('功能键', 'Functions'),
+      media: l('媒体', 'Media')
     })[value];
 
   const status =
@@ -1156,6 +1160,14 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                       {l(
                         `Vial 6 编码解读：${currentLayerAction.action === 'momentary' ? '按住时启用' : '切换'}层 ${currentLayerAction.layer}。`,
                         `Vial 6 interpretation: ${currentLayerAction.action === 'momentary' ? 'while held, enables' : 'toggles'} layer ${currentLayerAction.layer}.`
+                      )}
+                    </p>
+                  )}
+                  {mediaContext && (
+                    <p className="kw-layer-action-note">
+                      {l(
+                        '媒体功能需要固件支持，实际效果取决于电脑上的应用。读取结果仅确认已保存的按键分配，不验证播放或音量效果。',
+                        'Media keys require firmware support; behavior depends on the host application. Readback confirms the stored assignment, not playback or volume changes.'
                       )}
                     </p>
                   )}

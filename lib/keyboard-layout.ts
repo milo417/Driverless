@@ -19,7 +19,7 @@ export interface KeycodeOption {
   value: number;
   label: string;
   name: string;
-  group: 'letters' | 'numbers' | 'navigation' | 'modifiers' | 'functions';
+  group: 'letters' | 'numbers' | 'navigation' | 'modifiers' | 'functions' | 'media';
 }
 
 export const KEYCODE_OPTIONS: KeycodeOption[] = [
@@ -123,6 +123,20 @@ export const KEYCODE_OPTIONS: KeycodeOption[] = [
     label: `F${i + 13}`,
     name: `KC_F${i + 13}`,
     group: 'functions' as const
+  })),
+  ...[
+    [0x00a8, 'Mute', 'AUDIO_MUTE'],
+    [0x00a9, 'Volume +', 'AUDIO_VOL_UP'],
+    [0x00aa, 'Volume −', 'AUDIO_VOL_DOWN'],
+    [0x00ab, 'Next track', 'MEDIA_NEXT_TRACK'],
+    [0x00ac, 'Previous track', 'MEDIA_PREV_TRACK'],
+    [0x00ad, 'Media stop', 'MEDIA_STOP'],
+    [0x00ae, 'Play / Pause', 'MEDIA_PLAY_PAUSE']
+  ].map(([value, label, name]) => ({
+    value: Number(value),
+    label: String(label),
+    name: `KC_${name}`,
+    group: 'media' as const
   })),
   { value: 0, label: 'None', name: 'KC_NO', group: 'functions' },
   { value: 1, label: '▽', name: 'KC_TRNS', group: 'functions' }
