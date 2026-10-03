@@ -839,6 +839,10 @@
   font-weight: 500;
 }
 .kw-options button span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: center;
   color: #67725b;
   font: 13px var(--font-mono);
 }
