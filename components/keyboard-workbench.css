@@ -919,3 +919,70 @@
     padding: 0;
   }
 }
+
+.kw-comparison {
+  min-width: 0;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.kw-comparison h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.kw-comparison p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.kw-comparison-note {
+  max-width: 850px;
+  color: var(--muted-foreground);
+}
+.kw-comparison-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+.kw-comparison select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 13px;
+}
+.kw-comparison-table {
+  overflow-x: auto;
+  max-height: 420px;
+}
+.kw-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.kw-comparison th,
+.kw-comparison td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.kw-comparison th {
+  font-weight: 500;
+}
+.kw-comparison td {
+  font-family: var(--font-mono);
+}
+@media (max-width: 700px) {
+  .kw-comparison select,
+  .kw-comparison .kw-text-button {
+    min-height: 40px;
+  }
+  .kw-layout-panel > .kw-section-heading {
+    flex-wrap: wrap;
+  }
+}
