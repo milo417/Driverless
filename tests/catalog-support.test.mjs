@@ -393,6 +393,7 @@ test('catalog rows show scoped feature coverage and keep USB identifiers in the 
     }
   );
   try {
+    assert.deepEqual(h.stubbedComponentImports, []);
     const collapsedHtml = renderToStaticMarkup(h.flush());
     assert.doesNotMatch(collapsedHtml, /<tr class="compatibility-record"/);
     h.find(node => node.type === 'details' && node.key === 'fixture').props.onToggle({
@@ -709,6 +710,7 @@ test('the Device support tab renders the shared public catalog', async () => {
     }
   );
   try {
+    assert.deepEqual(h.stubbedComponentImports, []);
     await h.settle();
     assert.equal(loads, 1);
     assert.match(

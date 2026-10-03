@@ -80,6 +80,7 @@ async function expandedCatalog(data) {
         'lucide-react': await import('lucide-react')
       }
     );
+    assert.deepEqual(h.stubbedComponentImports, []);
     collapsedCatalog(renderToStaticMarkup(h.flush()));
     h.find(node => node.type === 'details' && node.key === 'fixture').props.onToggle({
       currentTarget: { open: true }

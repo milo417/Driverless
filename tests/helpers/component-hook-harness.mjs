@@ -88,6 +88,7 @@ export async function mount(path, exportName, props, mocks = {}) {
   );
   const compiled = { exports: {} };
   const ui = new Proxy({}, { get: (_target, name) => String(name) });
+  const stubbedComponentImports = new Set();
   vm.runInNewContext(
     code,
     {
@@ -110,7 +111,11 @@ export async function mount(path, exportName, props, mocks = {}) {
         if (id === '@/lib/i18n')
           return { useI18n: () => ({ locale: 'en', t: value => value }), I18nProvider: 'I18nProvider' };
         if (id.endsWith('.css')) return {};
-        if (id === 'lucide-react' || id.startsWith('@/components/')) return ui;
+        if (id === 'lucide-react') return ui;
+        if (id.startsWith('@/components/')) {
+          stubbedComponentImports.add(id);
+          return ui;
+        }
         throw new Error(`Unmocked boundary: ${id}`);
       }
     },
@@ -140,6 +145,7 @@ export async function mount(path, exportName, props, mocks = {}) {
       dirty = true;
       return flush();
     },
+    stubbedComponentImports: [...stubbedComponentImports],
     updatesAfterUnmount: () => [...updatesAfterUnmount],
     nodes: () => nodes(tree),
     find(predicate) {
