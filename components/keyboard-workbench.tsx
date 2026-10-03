@@ -17,6 +17,8 @@ import {
 import { SiteHeader } from '@/components/site/site-header';
 import { Button } from '@/components/ui/button';
 import { KeyboardSnapshotComparison } from '@/components/keyboard-snapshot-comparison';
+import { KeyboardAssignmentSearch } from '@/components/keyboard-assignment-search';
+import type { KeyboardAssignment } from '@/lib/keyboard-assignment-search';
 import {
   KEYBOARD_SNAPSHOT_MAX_BYTES,
   parseKeyboardSnapshot,
@@ -263,6 +265,8 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     initialDemo ? parseKeyboardLayout(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix) : null
   );
   const [demoMap, setDemoMap] = useState(createDemoKeymap);
+  // Fence obsolete result handlers synchronously, including a refresh of the same session.
+  const acceptedKeymap = useRef<number[][][] | null>(initialDemo ? demoMap : null);
   const [state, setState] = useState<ViaState | null>(null);
   const [selected, setSelected] = useState(emptySelection);
   const [layer, setLayer] = useState(0);
@@ -342,6 +346,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
   }
   function clearReadback() {
     removeComparison();
+    acceptedKeymap.current = null;
     setState(null);
     setDraft(null);
   }
@@ -497,7 +502,9 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       setDemo(true);
       setDefinition(parseViaDefinition(DEMO_KEYBOARD_DEFINITION));
       setLayout(parseKeyboardLayout(DEMO_KEYBOARD_DEFINITION, DEMO_KEYBOARD_DEFINITION.matrix));
-      setDemoMap(createDemoKeymap());
+      const next = createDemoKeymap();
+      acceptedKeymap.current = next;
+      setDemoMap(next);
       setLayer(0);
       setSelected(emptySelection);
       setError('');
@@ -640,6 +647,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
         (connect || !geometry.keys.some(key => key.row === selected.row && key.col === selected.col))
       )
         setSelected(geometry.keys[0]);
+      acceptedKeymap.current = next.keymap;
       setState(next);
       setLayer(previous => (connect ? 0 : Math.min(previous, next.layerCount - 1)));
     } catch (cause) {
@@ -669,6 +677,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     if (demo) {
       const next = structuredClone(demoMap);
       next[layer][selected.row][selected.col] = draft;
+      acceptedKeymap.current = next;
       setDemoMap(next);
       setDraft(null);
       return;
@@ -699,6 +708,7 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
       if (!alive.current || token !== generation.current) return;
       latestDraft.current = null;
       setFailedDrafts(previous => removeKeyboardDraft(previous, submitted));
+      acceptedKeymap.current = next.keymap;
       setState(next);
       setDraft(null);
     } catch (cause) {
@@ -737,6 +747,27 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
     if (next === layer) return;
     rememberDraft();
     setLayer(next);
+    setDraft(null);
+  }
+  function showAssignment(assignment: KeyboardAssignment) {
+    if (
+      !alive.current ||
+      busy ||
+      lock.current ||
+      pendingClose ||
+      closingSessions.size > 0 ||
+      !keymap ||
+      acceptedKeymap.current !== keymap ||
+      (!demo && (!session.current || visibleSessionId !== sessionId.current)) ||
+      !layout?.keys.some(key => key.row === assignment.row && key.col === assignment.col) ||
+      keymap[assignment.layer]?.[assignment.row]?.[assignment.col] !== assignment.value
+    )
+      return;
+    if (assignment.layer === layer && assignment.row === selected.row && assignment.col === selected.col)
+      return;
+    rememberDraft();
+    setLayer(assignment.layer);
+    setSelected({ row: assignment.row, col: assignment.col });
     setDraft(null);
   }
   function chooseCode(value: number) {
@@ -1030,6 +1061,16 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                   {l(`${layout.keys.length} 个位置`, `${layout.keys.length} positions`)}
                 </span>
               </div>
+              {keymap && (
+                <KeyboardAssignmentSearch
+                  keymap={keymap}
+                  layout={layout}
+                  demo={demo}
+                  blocked={busy || pendingClose}
+                  en={en}
+                  onShow={showAssignment}
+                />
+              )}
               {layout.kind === 'matrix' && (
                 <p className="kw-layout-warning">
                   {l(
