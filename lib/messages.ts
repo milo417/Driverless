@@ -95,8 +95,8 @@ export const english: Record<string, string> = {
   '演示，不会上报': 'Demo, submission disabled',
   确认上报: 'Submit report',
   使用说明: 'Getting started',
-  '在「鼠标」页点击「连接鼠标」，在浏览器弹窗中选择鼠标或无线接收器。列表只显示 Driverless 能设置的设备；找不到时可以点击「显示全部 HID 设备」。':
-    'On the Mouse page, choose Connect mouse and pick your mouse or wireless receiver in the browser window. The list shows only devices Driverless can configure; if yours is missing, choose Show all HID devices.',
+  '在「鼠标」页点击「连接鼠标」，在浏览器弹窗中选择鼠标或无线接收器。列表经过筛选；设备出现在列表中不代表一定能连接或修改设置。连接并读取后才能确认可用设置，部分设备仅支持读取。找不到时可以点击「显示全部 HID 设备」。':
+    'On the Mouse page, choose Connect mouse and pick your mouse or wireless receiver in the browser window. The list is filtered; appearing in it does not guarantee a successful connection or editable settings. Available settings are checked after Driverless connects and reads the device; some devices are read-only. If yours is missing, choose Show all HID devices.',
   识别设备: 'Recognize device',
   'Driverless 先识别设备并读取当前设置，这一步不会写入。暂时无法设置的设备会显示一张结果卡，说明设备目录中的已知信息。':
     'Driverless recognizes the device and reads its current settings; nothing is written in this step. A device it cannot configure yet gets a result card with what the device catalog knows about it.',
@@ -107,8 +107,8 @@ export const english: Record<string, string> = {
     'For a device that is not supported yet, choose Share device details on its result card, preview the report and confirm it. Matching structures are grouped together; follow progress in the device library.',
   '连接、识别、调整。暂不支持的设备可以贡献资料，不需要注册账号。':
     'Connect, recognize, adjust. A device that is not supported yet can share its details. No account needed.',
-  '「连接鼠标」只列出 Driverless 能设置的设备，其他设备可以通过「显示全部 HID 设备」查看。浏览器也不能访问普通鼠标与键盘的受保护输入集合，设备需要额外提供可访问的 HID 接口。可以尝试 USB 数据线或无线接收器；如果仍未出现，这款设备可能无法通过 WebHID 连接。接收器可能对应多个设备，名称不一定是鼠标型号。':
-    'Connect mouse lists only devices Driverless can configure; choose Show all HID devices to see the others. Browsers also cannot access protected mouse and keyboard input collections, so your device needs a separate, accessible HID interface. Try a USB cable or wireless receiver. If it still does not appear, it may not support WebHID access. A receiver may represent multiple devices and show a different name from your mouse.',
+  '「连接鼠标」的列表经过筛选，列出的设备也可能仅支持读取或无法连接。「显示全部 HID 设备」可以查看其他设备，但不会增加设备支持。浏览器无法访问受保护的鼠标和键盘输入报告；连接需要设备提供浏览器可访问的配置报告。可以尝试 USB 数据线或无线接收器；如果仍未出现，这款设备可能无法通过 WebHID 连接。接收器可能对应多个设备，名称不一定是鼠标型号。':
+    'Connect mouse uses a filtered list. Listed devices may be read-only or fail to connect. Show all HID devices lets you see other devices, but does not add support for them. Browsers cannot access protected mouse and keyboard input reports. The device must provide configuration reports that the browser can access. Try a USB cable or wireless receiver. If it still does not appear, it may not support WebHID access. A receiver may represent multiple devices and show a different name from your mouse.',
   '修改什么时候写入鼠标？': 'When are changes written to my mouse?',
   '只有你操作设置时才会写入，规则看控件本身：没有自带「保存」或「应用」按钮的开关和选项按钮，点击即写入；带「保存」或「应用」按钮的，只有点这个按钮才写入，只改选项或输入框不会发送任何内容。写入后页面显示的是从鼠标读回的值，结果不一致时会提示。如果写入时鼠标断开，修改可能已经生效，请重新连接并读取设置确认。':
     'Only when you change a setting, and the control tells you when. A switch or option button without its own Save or Apply button is written as soon as you click it. Where a control has its own Save or Apply button, only that button writes; changing its options or fields alone sends nothing. After a write the page shows the value read back from the mouse, and tells you if it differs. If the mouse disconnects during a write, the change may already have taken effect: reconnect and read the settings to check.',

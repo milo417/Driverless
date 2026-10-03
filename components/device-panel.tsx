@@ -409,10 +409,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
                 details={{
                   choose: busy
                     ? l('请在浏览器窗口中选择你的鼠标', 'Pick your mouse in the browser window')
-                    : l(
-                        '浏览器只列出 Driverless 能设置的设备',
-                        'The browser lists only devices Driverless can configure'
-                      ),
+                    : l('连接后确认可用设置', 'Available settings are checked after connection'),
                   recognize: l(
                     '只读取设备资料，不写入任何内容',
                     'Driverless reads its details and writes nothing'
