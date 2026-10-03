@@ -26,7 +26,7 @@
 //   (the trace hook stopped attaching, so the comparison proves nothing);
 // - a base test with device calls comes from a test file that left no trace
 //   at all on the head (the file crashed, or every call in it was lost);
-// - a registered family recorded no device calls on either side.
+// - a traceable family recorded no device calls on either side.
 //
 // Any other difference must match an entry in the --allow file, a JSON
 // {"allow": [...]} written for this one comparison and kept with its evidence,
@@ -119,6 +119,18 @@ export function registeredSessionModules(registrySource) {
 /** The registered families, named as the trace names them. */
 export function registeredFamilies(registrySource) {
   return registeredSessionModules(registrySource).map(familyOfModule);
+}
+
+/** Keyboard sessions bypass the mouse registry; VIA and Vial share this module and trace family. */
+export const KEYBOARD_SESSION_MODULES = Object.freeze(['via-session']);
+
+/** All product session modules the recorder and coverage check must include. */
+export function traceableSessionModules(registrySource) {
+  return [...new Set([...registeredSessionModules(registrySource), ...KEYBOARD_SESSION_MODULES])];
+}
+
+export function traceableFamilies(registrySource) {
+  return [...new Set(traceableSessionModules(registrySource).map(familyOfModule))];
 }
 
 // ----- reading a trace -----
@@ -503,9 +515,9 @@ export function formatReport(report, options) {
 
 function main() {
   const options = parseArgs(process.argv.slice(2));
-  const families = registeredFamilies(readFileSync(join(repoRoot, 'lib/protocols/registry.ts'), 'utf8'));
+  const families = traceableFamilies(readFileSync(join(repoRoot, 'lib/protocols/registry.ts'), 'utf8'));
   if (options.family && !families.includes(options.family)) {
-    usage(`unknown family ${options.family}; registered: ${families.join(', ')}`);
+    usage(`unknown family ${options.family}; traceable: ${families.join(', ')}`);
   }
   const report = diffTraces({
     base: readTrace(options.base),

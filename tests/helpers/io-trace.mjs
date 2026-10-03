@@ -7,7 +7,7 @@
 // compared by scripts/io-trace-diff.mjs. An empty diff means the refactor sent
 // the same bytes, in the same order, with the same delays.
 //
-// Record (scripts/io-trace-record.mjs runs this for every registered family):
+// Record (scripts/io-trace-record.mjs runs this for every mouse and keyboard family):
 //   IO_TRACE_DIR=/tmp/trace/head node --import ./tests/helpers/io-trace.mjs --test tests/hid-incott-session.test.mjs
 // Compare:
 //   node scripts/io-trace-diff.mjs /tmp/trace/base /tmp/trace/head
