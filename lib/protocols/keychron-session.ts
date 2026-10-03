@@ -19,6 +19,7 @@ import {
   validKeychronDpi,
   KEYCHRON_M6_DPI,
   KEYCHRON_M6_RATES,
+  type KeychronM6Connection,
   type KeychronM6Status,
   type KeychronM6Operation
 } from './keychron-codec';
@@ -30,7 +31,7 @@ export interface KeychronM6Match {
   vendorId: number;
   productId: number;
   model: string;
-  connection: 'wired' | 'receiver';
+  connection: KeychronM6Connection;
   writeMode: 'experimental-device';
   hardwareVerified: false;
   evidence: string[];
@@ -252,7 +253,10 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
   }
   private async status(): Promise<KeychronM6Status> {
     const receiver = this.match.connection === 'receiver' ? await this.receiverIdentity() : undefined;
-    const status = decodeKeychronStatus(await this.exchange(0xb3, 0xb4, 63, [6], encodeKeychronStatus()));
+    const status = decodeKeychronStatus(
+      await this.exchange(0xb3, 0xb4, 63, [6], encodeKeychronStatus()),
+      this.match.connection
+    );
     if (!this.sleepReadIssue) {
       try {
         if (status.raw[18] !== (await this.sleepTimeout()))
@@ -446,7 +450,13 @@ class Session extends HidSession<DeviceRuntimeState, KeychronM6Status> implement
             CHANGED
           );
         const { packet, expected } = encodeKeychronWrite(before, operation, encodedValue, encodedStage);
-        if (keychronConfigurationKey(expected) === keychronConfigurationKey(before))
+        const unchangedDpi =
+          operation === 'dpi'
+            ? before.stages[before.activeStage] === encodedValue
+            : operation === 'dpi-stage'
+              ? before.stages[encodedStage!] === encodedValue
+              : operation === 'active-stage' && before.activeStage === encodedValue;
+        if (unchangedDpi || keychronConfigurationKey(expected) === keychronConfigurationKey(before))
           return this.publish(before);
         // B6 is only an opaque notification; it cannot satisfy a B4 status query.
         const ackMatcher =

@@ -281,12 +281,12 @@ test('K-snake complete button table cannot silently erase an absent slot', () =>
 test('Keychron unknown polling plus undefined input cannot create an empty table SET', () => {
   const raw = new Uint8Array(63);
   raw[0] = 6;
-  const status = c.keychron.decodeKeychronStatus(viewOf(raw));
+  const status = c.keychron.decodeKeychronStatus(viewOf(raw), 'wired');
   assert.equal(status.rate, undefined);
   assert.throws(() => c.keychron.encodeKeychronWrite(status, 'polling-rate', undefined));
   raw[49] = 3;
   raw.set([0, 1, 2], 43);
-  const valid = c.keychron.decodeKeychronStatus(viewOf(raw));
+  const valid = c.keychron.decodeKeychronStatus(viewOf(raw), 'wired');
   assert.deepEqual(
     [...c.keychron.encodeKeychronWrite(valid, 'polling-rate', 500).packet.slice(0, 10)],
     [65, 1, 1, 0, 1, 2, 0, 0, 0, 3]
