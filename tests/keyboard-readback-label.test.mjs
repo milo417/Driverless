@@ -17,6 +17,7 @@ const { KeyboardCanvas, KeyboardDraftRecovery } = await vite.ssrLoadModule(
 const { KeyboardSnapshotComparison } = await vite.ssrLoadModule(
   '/components/keyboard-snapshot-comparison.tsx'
 );
+const { KeyboardAssignmentSearch } = await vite.ssrLoadModule('/components/keyboard-assignment-search.tsx');
 const context = { adapterId: 'vial-keyboard', vial: { protocolVersion: 6 }, layerCount: 32 };
 const raw = code => layoutLib.keycodeLabel(code);
 const display = (code, state) => labels.vial6LayerAction(code, state)?.label ?? raw(code);
@@ -186,6 +187,7 @@ async function readbackWorkbench(en = true, changes = {}, initialDemo = false) {
         Button: ({ children, ...props }) => React.createElement('button', props, children)
       },
       '@/components/keyboard-snapshot-comparison': { KeyboardSnapshotComparison },
+      '@/components/keyboard-assignment-search': { KeyboardAssignmentSearch },
       'lucide-react': new Proxy({}, { get: () => icon })
     }
   );
