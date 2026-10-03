@@ -1056,3 +1056,89 @@ test('Razer canonical firmware survives state, correlated reply, write result an
     false
   );
 });
+
+test('HID++ firmware has a bounded local grammar and unique polling/sensor read issues through native boundaries', async t => {
+  const { isStateReply, isWriteFrame } = await import('../shared/native-bridge-protocol.mjs');
+  for (const firmware of ['ABC 12.34.B5678', 'aBc 34.56.B0000', 'XYZ 00.00.B0000']) {
+    const observed = { ...hidppState, telemetry: { dpiX: 800, dpiY: 1200, firmware } };
+    assert.equal(isNativeState(observed, hidppSelection), true);
+    assert.equal(isNativeState(observed, selection), false);
+    assert.equal(isNativeState({ ...state, telemetry: { firmware } }), false, 'Razer grammar unchanged');
+    assert.equal(isWriteResult({ state: observed }), true);
+    const generation = '3'.repeat(32),
+      operationId = '9'.repeat(32);
+    assert.equal(
+      isStateReply(
+        {
+          protocol: 3,
+          source: 'mock',
+          generation,
+          operationId,
+          state: observed,
+          observedRevision: '5'.repeat(32),
+          expiresAt: expiry()
+        },
+        'mock',
+        operationId,
+        generation
+      ),
+      true
+    );
+    assert.equal(
+      isWriteFrame(
+        {
+          protocol: 3,
+          source: 'mock',
+          generation,
+          operationId,
+          type: 'result',
+          result: { state: observed },
+          observedRevision: '5'.repeat(32),
+          expiresAt: expiry()
+        },
+        'mock',
+        generation,
+        operationId
+      ),
+      true
+    );
+    const { ready } = fixture(t, { ...hidppFixture, runtimeState: observed });
+    assert.equal((await (await ready()).session.read()).telemetry.firmware, firmware);
+  }
+  for (const firmware of [
+    '',
+    '1.12',
+    'ABC 1.34.B5678',
+    'ABC 12.3.B5678',
+    'ABC 12.34.B567',
+    'ABC 12.34.B56789',
+    'ABC 12.34.b5678',
+    'ABC 12.34.B56AF',
+    'AB1 12.34.B5678',
+    'ABC 12.34.B5678\n',
+    'ABC 12.34.B5678\u0000',
+    123,
+    null
+  ])
+    assert.equal(isNativeState({ ...hidppState, telemetry: { firmware } }), false, JSON.stringify(firmware));
+  for (const telemetry of [
+    { firmware: 'ABC 12.34.B5678', extra: 0 },
+    { firmware: 'ABC 12.34.B5678', dpiX: 1.5 },
+    { serial: 'private' }
+  ])
+    assert.equal(isNativeState({ ...hidppState, telemetry }), false);
+  const sensor = { feature: 'sensor', kind: 'read', message: 'Firmware unavailable.' },
+    polling = { feature: 'polling-rate', message: 'Rate unavailable.' };
+  for (const featureIssues of [[sensor], [polling, sensor], [sensor, polling]])
+    assert.equal(isNativeState({ ...hidppState, featureIssues }), true);
+  for (const featureIssues of [
+    [sensor, sensor],
+    [polling, polling],
+    [sensor, polling, sensor],
+    [{ ...sensor, kind: undefined }],
+    [{ ...sensor, kind: 'limitation', label: { zh: '固件', en: 'Firmware' } }],
+    [{ ...sensor, extra: 1 }],
+    [{ ...sensor, feature: 'power' }]
+  ])
+    assert.equal(isNativeState({ ...hidppState, featureIssues }), false);
+});
