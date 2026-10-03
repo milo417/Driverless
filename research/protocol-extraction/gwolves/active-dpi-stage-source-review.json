@@ -1,0 +1,222 @@
+{
+  "setting": "activeDpiStage",
+  "adapterId": "gwolves-htx-config",
+  "identity": {
+    "vendorId": "33e4",
+    "productId": "5618",
+    "connection": "wired",
+    "XVI": 0,
+    "MID": "05",
+    "UIFolder": "JM_056_3950"
+  },
+  "evidenceLevel": "source-reviewed-synthetic-tested",
+  "hardwareVerified": false,
+  "identityVerified": false,
+  "sourceDocuments": [
+    {
+      "url": "https://www.mouse.fit/static/js/index-m6PAx2t5.js",
+      "bytes": 1831896,
+      "sha256": "795d65e17d0bf49036e04eb6d27dfe7a6c911d52e7af5c16089f2e2786a5a4d4"
+    },
+    {
+      "url": "https://www.mouse.fit/Config/env-models.json",
+      "bytes": 66930,
+      "sha256": "cbe7ced1eb3b6d9981b831914a9c113b1af6d36ff881c23a15397ee8376b6425"
+    }
+  ],
+  "literalSpans": [
+    {
+      "name": "address-map",
+      "source": "source/gwolves-sdk.js",
+      "startByte": 1372752,
+      "endByteExclusive": 1373310,
+      "bytes": 558,
+      "sha256": "972b15c03042c66416f035fc3f082117f0d3f0820543d6d7759f1b7a6f5b01dd",
+      "literalUTF8": "Ge={ReportRate:0,maxDpiStage:2,CurrentDPI:4,KeyOperation:8,LOD:10,DPIValue:12,DPIColor:44,DPIEffectMode:76,DPIEffectState:82,DebounceTime:169,MotionSync:171,SleepTime:173,Angle:175,Ripple:177,PerformanceState:181,Performance:183,AngleTune:189,AngleTuneState:191,SensorFPS20K:225,WheelDebounceTime:227,DebounceReleaseTime:229,LeftTrigger:239,LeftFastTrigger:241,LeftTactileFeedback:243,RightTrigger:245,RightFastTrigger:247,RightTactileFeedback:249,KeyFunction:96,ShortcutKey:256,Macro:768,Sensor3955DPI:6912,SensorVirtualPosEnable:6984,SensorVirtualPos:6986}"
+    },
+    {
+      "name": "scalar-read-write",
+      "source": "source/gwolves-sdk.js",
+      "startByte": 1432355,
+      "endByteExclusive": 1432903,
+      "bytes": 548,
+      "sha256": "18a34011b125b40607c991b8122421635316184fa1e29bb210ca867bf6c99cd4",
+      "literalUTF8": "J(this,\"Get_Device_Eeprom_Buffer\",(t,r,n)=>re(this,null,function*(){var o=this;let a=new Uint8Array(16);a[0]=8,a[1]=0,a[2]=r>>8,a[3]=r&255,a[4]=n;let i=!1;if(i=yield o.retrySetGetWithDelayCompx(a,1,50,1),i)for(let l=0;l<n;l++)o.flashData[r+l]=o.receivedData[l+5]}));J(this,\"Set_Device_Eeprom_Value\",(t,r,n)=>re(this,null,function*(){var o=this;let a=new Uint8Array(16);a[0]=7,a[1]=0,a[2]=t>>8,a[3]=t&255,a[4]=n,a[5]=r,a[6]=85-r;let i=!1;if(i=yield o.retrySetGetWithDelayCompx(a,1,50,1),i)for(let l=0;l<n;l++)o.flashData[t+l]=o.receivedData[l+5]}));"
+    },
+    {
+      "name": "active-selection-get-set",
+      "source": "source/gwolves-sdk.js",
+      "startByte": 1446216,
+      "endByteExclusive": 1446489,
+      "bytes": 273,
+      "sha256": "138e2eadc3225dbdb71cafd3fad8a29fd2d8fc748711c58dd2b3e41558fe6cb9",
+      "literalUTF8": "J(this,\"getActiveDPI\",t=>re(this,null,function*(){var r=this;return yield r.Get_Device_Eeprom_Buffer(t,Ge.CurrentDPI,2),r.flashData[Ge.CurrentDPI]+1}));J(this,\"setActiveDPI\",(t,r)=>re(this,null,function*(){var n=this;yield n.Set_Device_Eeprom_Value(Ge.CurrentDPI,r-1,2)}));"
+    },
+    {
+      "name": "wire-checksum-and-send",
+      "source": "source/gwolves-sdk.js",
+      "startByte": 1426986,
+      "endByteExclusive": 1427318,
+      "bytes": 332,
+      "sha256": "6cb4c7ec20b370df976f019cb9d575d8a5e21ecde503316557c2afa3629857c2",
+      "literalUTF8": "J(this,\"get_Crc\",t=>{for(var r=0,n=0;n<t.length-1;n++)r+=t[n];return r=r&255,r=85-r,r});J(this,\"writeFile\",t=>re(this,null,function*(){var r=this;r.setReportDevice.opened||(yield r.setReportDevice.open(),yield r.mySleep(r.commonDelay));try{let n=r.get_Crc(t);t[15]=n-r.reportID,yield r.setReportDevice.sendReport(8,t)}catch(n){}}));"
+    },
+    {
+      "name": "waiter",
+      "source": "source/gwolves-sdk.js",
+      "startByte": 1428611,
+      "endByteExclusive": 1428961,
+      "bytes": 350,
+      "sha256": "40334a92abf2712ff89c47b6b949c77d44e5265edbe0584212e13291e75a92aa",
+      "literalUTF8": "J(this,\"retrySetGetWithDelayCompx\",(t,r,n,o)=>re(this,null,function*(){var a=this;let i=!1;yield a.setDataCallback2();for(let l=0;l<r;l++){try{yield a.writeFile(t),yield a.mySleep(n);for(let s=0;s<o;s++){if(a.receivedData!=null&&a.receivedData.length==16&&a.receivedData[0]==t[0]){i=!0;break}yield a.mySleep(n)}}catch(s){break}if(i)break}return i}));"
+    },
+    {
+      "name": "exact-model-dialect-selection",
+      "source": "source/gwolves-sdk.js",
+      "startByte": 1646441,
+      "endByteExclusive": 1648309,
+      "bytes": 1868,
+      "sha256": "a7dce91e93e08a0e2a3c9d00e999f34bf29ea92f97c99bccb94dec2cfd0fad21",
+      "literalUTF8": "c=(x,b)=>re(void 0,null,function*(){for(let m=1;m<n.length;m++){let h=n[m],C=parseInt(h.XVI,10),y=parseInt(h.ButtonType,10),w=parseInt(h.VIDWired,16),S=parseInt(h.VIDWireless,16),D=parseInt(h.PIDWired,16),_=parseInt(h.PIDWireless,16),k=parseInt(h.VIDWireless4K8K,16),P=parseInt(h.PIDWireless4K8K,16),M=parseInt(h.VIDWireless4K8K,16),E=parseInt(h._8KDongleIDVD,16),F=parseInt(h._4KDongle,16),j=!0,H=!1;H=h.LightEnablePID.toLocaleLowerCase().includes(b.toString(16));let Y=\"4,5\",N=1;Y=h.LightEffects,N=Number(h.LightDeviceID);let q=h.UIFolder,pe=h.IsSensorModelCmd!=\"0\",ve=h.DPIMax,V=h.ButtonDebounceTimeMax,W=h.WheelDebounceTimeMax,B=h.LOD,X=h.HyperModeEnable!=\"0\",Q=h.CombineKeyEnable!=\"0\",de=h.DPIXYEnable!=\"0\",ue=h.SensorSwitchEnable!=\"0\",he=h.SPDTStateEnable!=\"0\",Z=h.LongDistanceModeEnable!=\"0\",Se=h.SensorPosEnable==\"1\",Re=h.SensorAngleEnable!=\"0\",Ie=h.LiftOffDebounce!=\"0\",T=h.CompetitiveEnable!=\"0\",A=h.ButtonDebounceAllDiy!=\"0\",K=h.ButtonDebounceLevel,ce=h.SleepTimeEnable!=\"0\",te=h.DPIIndicatorEnable!=\"0\",ee=h.KeyBindingSeq,fe=h.ReceiverKeyBindingSeq,oe=h.ReceiverKeyBindingDeviceID,ie=h.SleepTimeGrade,se=h.DPIMaxStageNum,U=h.BtnMaxNum,O=h.PollingInfoLevel,ae=h.DeviceLightingOnOff,me=h.WiredDeviceID,ye=h.MacroEnable,Me=Number(h.commonDelay),Ne=h.DefaultDPIColors;if(w===x&&D==b)j=!0;else if(S===x&&_==b)j=!1;else if(k===x&&P==b)j=!1;else if(M===x&&E==b)j=!1;else if(S===x&&F==b)j=!1;else continue;let Ee=\"\",Ue=\"\";j?(Ee=h.UIFolder+\"/Device.png\",Ue=h.UIFolder+\"/Wired.png\"):(Ee=h.UIFolder+\"/Receiver.png\",Ue=h.UIFolder+\"/Wireless.png\");let Ze=\"\",Ke=0,it=!1,mt=\"\",ne=\"\",Ce=\"\",$e=h.PollingRateWireless;try{if(C==0?Fr=new Die:Fr=new cm,Fr.wiredMouseDeviceID=me,Fr.commonDelay=Me,Fr.isWired=j,yield Fr.openExistDevice(x,b),Fr.setReportDevice!==void 0){if(Ze=yield Fr.getFirmwareVersion(),j)mt=h.ModelCN,ne=h.ModelEN,$e=h.PollingRateWireless,Ce=\"Mouse\";else{if(K"
+    },
+    {
+      "name": "compx-class-boundary",
+      "source": "source/gwolves-sdk.js",
+      "startByte": 1424072,
+      "endByteExclusive": 1424252,
+      "bytes": 180,
+      "sha256": "6e3f318c2518e0d7f6e656424dac396e733b56a8f621b9a681d542f6e3507df6",
+      "literalUTF8": "class Die{constructor(){J(this,\"sensorType\");J(this,\"dpiStep\");J(this,\"hid\");J(this,\"filterVid\");J(this,\"setReportDevice\");J(this,\"readFileDevice\");J(this,\"commonDelay\");J(this,\"hi"
+    },
+    {
+      "name": "input-callback",
+      "source": "source/gwolves-sdk.js",
+      "startByte": 1430640,
+      "endByteExclusive": 1431019,
+      "bytes": 379,
+      "sha256": "4a73a39eeed6e01837a27ddcf9966d268a03d334611677bd7cf47a5c6958858c",
+      "literalUTF8": "J(this,\"setDataCallback2\",()=>re(this,null,function*(){var t=this;t.setReportDevice.opened||(yield t.setReportDevice.open()),t.setReportDevice.oninputreport=r=>{let n=new Uint8Array(r.data.buffer),o=\"\";for(const a of n)o+=(Array(2).join(\"0\")+a.toString(16).toUpperCase()).slice(-2)+\" \";t.receivedData=new Uint8Array(r.data.buffer),t.callbackFn!=null&&t.callbackFn(\"08 \"+o,r)}}));"
+    },
+    {
+      "name": "exact-5618-catalog",
+      "source": "source/gwolves-models.json",
+      "startByte": 48233,
+      "endByteExclusive": 50290,
+      "bytes": 2057,
+      "sha256": "6fb05aae07393027852f0bdb67592ade35ffc3838852cc67e930e8cc536c4570",
+      "literalUTF8": "  {\r\n    \"ModelEN\": \"HTXU\",\r\n    \"ModelCN\": \"HTXU\",\r\n    \"XVI\": \"0\",\r\n    \"MID\": \"05\",\r\n    \"ButtonType\": \"0\",\r\n    \"PollingRateWired\": \"125;250;500;1000;2000;4000;8000\",\r\n    \"PollingRateWireless\": \"125;250;500;1000;2000;4000;8000\",\r\n    \"WebSiteUrlCN\": \"\",\r\n    \"WebSiteUrlEN\": \"\",\r\n    \"UIFolder\": \"JM_056_3950\",\r\n    \"GoldenDongleNames\": \"\",\r\n    \"GoldenDonglePIDs\": \"\",\r\n    \"DefaultDPIColors\": \"ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff;ffffff00\",\r\n    \"DefaultSleepTime\": \"1\",\r\n    \"VIDWired\": \"33E4\",\r\n    \"PIDWired\": \"5618\",\r\n    \"VIDWireless\": \"33E4\",\r\n    \"PIDWireless\": \"3854\",\r\n    \"VIDWireless4K8K\": \"33E4\",\r\n    \"PIDWireless4K8K\": \"3854\",\r\n    \"LightEnablePID\": \"\",\r\n    \"LightDeviceID\": \"2\",\r\n    \"LightEffects\": \"1,2,4,5\",\r\n    \"CoreVersion\": \"1.0.0.0\",\r\n    \"IsNewProtocol\": \"1\",\r\n    \"IsSensorModelCmd\": \"0\",\r\n    \"DPIMax\": \"32000\",\r\n    \"LOD\": \"0.7;1;2\",\r\n    \"HyperModeEnable\": \"0\",\r\n    \"CombineKeyEnable\": \"0\",\r\n    \"DPIXYEnable\": \"1\",\r\n    \"SleepTimeEnable\": \"1\",\r\n    \"SleepTimeGrade\": \"\",\r\n\r\n    \"ButtonDebounceTimeMax\": \"80\",\r\n    \"WheelDebounceTimeMax\": \"245\",\r\n    \"SensorSwitchEnable\":\"0\",\r\n    \"SPDTStateEnable\": \"1\",\r\n    \"LongDistanceModeEnable\": \"1\",\r\n    \"SensorPosEnable\": \"0\",\r\n    \"SensorAngleEnable\": \"1\",\r\n    \"LiftOffDebounce\": \"0\",\r\n\r\n    \"CompetitiveEnable\": \"1\",\r\n    \"ButtonDebounceAllDiy\": \"1\",\r\n    \"ButtonDebounceLevel\": \"2,5,20,20, 3,10,20,20, 3,15,20,20, 4,20,20,20, 4,25,20,20, 5,30,20,20\",\r\n\r\n    \"DPIIndicatorEnable\": \"0\",\r\n    \"KeyBindingSeq\": \"01;02;03;04;05\",\r\n    \"ReceiverKeyBindingSeq\": \"\",\r\n    \"ReceiverKeyBindingDeviceID\": \"01\",\r\n    \"DPIMaxStageNum\": \"7\",\r\n    \"BtnMaxNum\": \"5\",\r\n    \"PollingInfoLevel\": \"\",\r\n    \"DeviceLightingOnOff\": \"0\",\r\n    \"WiredDeviceID\": \"2\",\r\n    \"MacroEnable\": \"1\",\r\n    \"_1KDongle\": \"\",\r\n    \"_4KDongle\": \"\",\r\n    \"_8KDongle\": \"\",\r\n    \"_8KDongleIDVD\": \"\",\r\n    \"_1KDonglePollingRate\": \"125;250;500;1000\",\r\n    \"_4KDonglePollingRate\": \"125;500;1000;2000;4000\",\r\n    \"_8KDonglePollingRate\": \"125;250;500;1000;2000;4000;8000\",\r\n    \"commonDelay\": \"20\"\r\n  }"
+    }
+  ],
+  "reviewReceipts": [
+    {
+      "path": "ROOT-DESIGN-DECISION.json",
+      "sha256": "ddf42808700352bfa292b42ec4c2cb4c33cd9d2ed68f7053a89b844cdece77c5"
+    },
+    {
+      "path": "DESIGN-REVIEW.md",
+      "sha256": "fb1032e9491f6ec3c241ff2d47ce5ebcdf799365d36e26a845ed176898ef2513"
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "bb0b516a9d1f6ba3fac39ee816fa3d9ade76584796f5e35651ea10a72c9ad3a9"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "sha256": "de223b1bd04d6b4e6a9d287b546b8b1084e87b42cd1880ced331b40849af07d0"
+    },
+    {
+      "path": "LITERAL-SPANS.json",
+      "sha256": "968e229d9d3ef15154c30690300a1d737906851fa39381b8446373a80bfc46c8"
+    },
+    {
+      "path": "ROOT-VECTOR-CORRECTION.json",
+      "sha256": "450261cf42f7d64153db0e3910fec5a4ecfcdd4e5fd656035a4352899abc00ed"
+    }
+  ],
+  "wire": {
+    "reportId": 8,
+    "payloadBytes": 16,
+    "setOpcode": 7,
+    "address": 4,
+    "length": 2,
+    "oneBasedStage": "s",
+    "data": [
+      "s - 1",
+      "86 - s"
+    ],
+    "checksum": "EB",
+    "stage2Packet": [
+      7,
+      0,
+      0,
+      4,
+      2,
+      1,
+      84,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      235
+    ],
+    "directGetPacket": [
+      8,
+      0,
+      0,
+      4,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      63
+    ]
+  },
+  "readback": {
+    "bytes": 44,
+    "preflightImages": 2,
+    "postflightImages": 2,
+    "chunkAddresses": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ],
+    "chunkLengths": [
+      10,
+      10,
+      10,
+      10,
+      4
+    ],
+    "onlyExpectedChanges": [
+      4,
+      5
+    ],
+    "ackIsStatusOnly": true
+  },
+  "limits": [
+    "No manufacturer JavaScript executed during implementation",
+    "No hardware, persistence or native transport verification",
+    "No receiver or other PID admission",
+    "EEPROM address 44 onward is outside readback oracle",
+    "No nonce; identical stale replies cannot be distinguished",
+    "Repeated chunk reads are not atomic hardware snapshots"
+  ],
+  "structure": {
+    "delete": "Replace two-way encoder fallback and false whole-table-write comments",
+    "refactor": "File-local Change inside existing setValue transaction",
+    "retain": "Strict interpreted-field eligibility, whole44 pre/post comparison, identity/consent/ownership/runtime/UI boundaries"
+  }
+}

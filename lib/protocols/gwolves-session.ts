@@ -15,6 +15,7 @@ import {
   decodeGWolvesReply,
   readGWolvesProfile,
   encodeGWolvesDpi,
+  encodeGWolvesActiveStage,
   encodeGWolvesPolling,
   encodeGWolvesRead,
   sameGWolvesProfile,
@@ -40,10 +41,12 @@ export interface GwolvesDeviceState {
   connection: 'wired';
   hardwareVerified: false;
   identityVerified: false;
-  /** Read-only whenever any stored field failed to decode; writes would rewrite bytes we did not read. */
+  /** Every write requires all interpreted fields readable and checks the complete 44-byte image. */
   writeMode: 'experimental-device' | 'read-only';
   evidenceLevel: 'source-reviewed-synthetic-tested';
   dpi: { current: number; min: number; max: number; step: number; axes: 'x'; editableStages: number[] };
+  /** Offered only when every interpreted profile field is readable. */
+  activeDpiStage?: { current: number; options: number[] };
   /** Absent when the stored polling code is outside the reviewed table. */
   pollingRate?: { current: number; options: number[] };
   /** Omitted entirely when any stage failed to decode: a shortened table would make
@@ -77,6 +80,7 @@ export interface GwolvesSession extends EventTarget {
     consent: { confirm: true }
   ): Promise<WriteResult<GwolvesDeviceState>>;
   setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<GwolvesDeviceState>>;
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<GwolvesDeviceState>>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -132,6 +136,11 @@ export function matchGwolvesAdapter(device: HidDevice): GwolvesAdapterMatch | nu
     evidence: [GWOLVES_SOURCE, 'https://github.com/OpenMouse-Project/mouse-protocol/pull/31']
   };
 }
+type Change =
+  | { kind: 'dpi'; value: GWolvesDpiValue; stage?: number }
+  | { kind: 'polling'; value: number }
+  | { kind: 'active-stage'; stage: number };
+
 class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements GwolvesSession {
   constructor(
     device: HidTransport,
@@ -201,8 +210,8 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
       identityVerified: false,
       writeMode: degraded ? 'read-only' : 'experimental-device',
       evidenceLevel: 'source-reviewed-synthetic-tested',
-      // A partially decoded record is never editable: every write rewrites the whole
-      // stage table, which would have to carry back bytes this decoder did not read.
+      // Every write requires all interpreted fields readable. The complete expected
+      // image must preserve unrelated and opaque bytes, including unused records.
       dpi: {
         current: active.x,
         ...GWOLVES_DPI_LIMITS,
@@ -211,6 +220,11 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
       },
       telemetry: { dpiX: active.x, dpiY: active.y, activeStage: profile.activeStage + 1 }
     };
+    if (!degraded)
+      state.activeDpiStage = {
+        current: profile.activeStage + 1,
+        options: profile.stages.map((_, index) => index + 1)
+      };
     if (profile.stages.every(stage => stage))
       state.telemetry.dpiStages = profile.stages.map(stage => ({ ...stage! }));
     if (profile.pollingRateHz !== null) {
@@ -249,23 +263,49 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
   }
   private setValue(
     target: WriteTarget,
-    operation: 'dpi' | 'polling',
-    value: GWolvesDpiValue,
-    consent: { confirm: true },
-    stage?: number
+    change: Change,
+    consent: { confirm: true }
   ): Promise<WriteResult<GwolvesDeviceState>> {
     return this.writeSetting(target, consent, () => {
-      if (operation === 'dpi' ? !validGWolvesDpiValue(value) : !GWOLVES_RATES.some(rate => rate === value))
-        throw this.fail('invalid-value', 'Unsupported G-Wolves setting value.', {
-          setting: target.setting
-        });
-      if (!this.state) throw this.fail('not-connected', 'Connect the G-Wolves device first.');
-      if (stage !== undefined && (!Number.isInteger(stage) || !this.state.dpi.editableStages.includes(stage)))
-        throw this.fail('unavailable', 'G-Wolves DPI stage is not enabled.', {
-          setting: 'dpiStage'
-        });
-      // Capture explicit axes before queuing so caller mutation cannot change a SET.
-      const captured = typeof value === 'number' ? value : { x: value.x, y: value.y };
+      let captured: Change;
+      switch (change.kind) {
+        case 'dpi': {
+          if (!validGWolvesDpiValue(change.value))
+            throw this.fail('invalid-value', 'Unsupported G-Wolves setting value.', {
+              setting: target.setting
+            });
+          if (!this.state) throw this.fail('not-connected', 'Connect the G-Wolves device first.');
+          if (
+            change.stage !== undefined &&
+            (!Number.isInteger(change.stage) || !this.state.dpi.editableStages.includes(change.stage))
+          )
+            throw this.fail('unavailable', 'G-Wolves DPI stage is not enabled.', { setting: 'dpiStage' });
+          // Capture axes and stage before queuing; caller mutation cannot change a SET.
+          const value = change.value;
+          captured = {
+            kind: 'dpi',
+            stage: change.stage,
+            value: typeof value === 'number' ? value : { x: value.x, y: value.y }
+          };
+          break;
+        }
+        case 'polling':
+          if (!GWOLVES_RATES.some(rate => rate === change.value))
+            throw this.fail('invalid-value', 'Unsupported G-Wolves setting value.', {
+              setting: target.setting
+            });
+          if (!this.state) throw this.fail('not-connected', 'Connect the G-Wolves device first.');
+          captured = { kind: 'polling', value: change.value };
+          break;
+        case 'active-stage':
+          if (!this.state) throw this.fail('not-connected', 'Connect the G-Wolves device first.');
+          if (!Number.isInteger(change.stage) || !this.state.activeDpiStage?.options.includes(change.stage))
+            throw this.fail('unavailable', 'G-Wolves DPI stage is not enabled.', {
+              setting: 'activeDpiStage'
+            });
+          captured = { kind: 'active-stage', stage: change.stage };
+          break;
+      }
       const shown = this.shown ? Uint8Array.from(this.shown) : undefined;
       return async () => {
         if (!shown || !this.shown || !sameGWolvesProfile(shown, this.shown))
@@ -280,12 +320,21 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
             'G-Wolves configuration changed since it was displayed. Reconnect to refresh before editing.'
           );
         // Strict decode at the write boundary, not at display time: the record has to be
-        // fully readable right now, or this edit would rewrite bytes nobody decoded.
+        // fully readable right now; unrelated and opaque bytes must remain unchanged.
         const before = decodeGWolvesProfile(reading.bytes);
-        const { frame, expected } =
-          operation === 'polling' && typeof captured === 'number'
-            ? encodeGWolvesPolling(before, captured)
-            : encodeGWolvesDpi(before, captured, stage);
+        let encoded: { frame: Uint8Array<ArrayBuffer>; expected: Uint8Array };
+        switch (captured.kind) {
+          case 'dpi':
+            encoded = encodeGWolvesDpi(before, captured.value, captured.stage);
+            break;
+          case 'polling':
+            encoded = encodeGWolvesPolling(before, captured.value);
+            break;
+          case 'active-stage':
+            encoded = encodeGWolvesActiveStage(before, captured.stage);
+            break;
+        }
+        const { frame, expected } = encoded;
         if (sameGWolvesProfile(before.bytes, expected)) return this.publish(reading);
         await this.sending(() => this.exchange(frame));
         const after = await this.verifying(() => this.stableProfile());
@@ -299,7 +348,7 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
     });
   }
   setDpi(value: GWolvesDpiValue, consent: { confirm: true }): Promise<WriteResult<GwolvesDeviceState>> {
-    return this.setValue({ setting: 'dpi' }, 'dpi', value, consent);
+    return this.setValue({ setting: 'dpi' }, { kind: 'dpi', value }, consent);
   }
   setDpiStage(
     stage: number,
@@ -313,10 +362,17 @@ class Session extends HidSession<GwolvesDeviceState, Uint8Array> implements Gwol
           setting: 'dpiStage'
         })
       );
-    return this.setValue({ setting: 'dpiStage', item: stage }, 'dpi', value, consent, stage);
+    return this.setValue({ setting: 'dpiStage', item: stage }, { kind: 'dpi', value, stage }, consent);
   }
   setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<GwolvesDeviceState>> {
-    return this.setValue({ setting: 'pollingRate' }, 'polling', value, consent);
+    return this.setValue({ setting: 'pollingRate' }, { kind: 'polling', value }, consent);
+  }
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<GwolvesDeviceState>> {
+    return this.setValue(
+      { setting: 'activeDpiStage', item: stage },
+      { kind: 'active-stage', stage },
+      consent
+    );
   }
 }
 export function createGwolvesSession(device: HidDevice, options: GwolvesSessionOptions = {}): GwolvesSession {
