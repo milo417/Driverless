@@ -249,6 +249,104 @@ test('disconnect cancels inspection even when busy and suppresses its late resul
   await p.inspect();
 });
 
+for (const action of ['cancel', 'unmount']) {
+  test(`replacement Pair stops after ${action} while the previous release is pending`, async t => {
+    const p = await page(t);
+    await p.pair();
+    const release = deferred();
+    p.handlers.push(
+      () => response({ error: 'operation_timeout', message: 'ended' }, 504),
+      () => release.promise
+    );
+    p.button('List interfaces').click();
+    await until(
+      () => p.button('Pair') && !p.button('Pair').disabled && p.requests.at(-1).url.endsWith('/disconnect')
+    );
+    p.set('bridge-code', code);
+    await delay(0);
+    p.button('Pair').click();
+    await until(() => p.button('Pairing…'));
+    const routes = p.requests.map(request => new URL(request.url).pathname);
+    assert.deepEqual(routes, ['/v1/pair', '/v1/candidates', '/v1/disconnect']);
+    if (action === 'cancel') {
+      assert.equal(p.button('Disconnect / cancel').disabled, false);
+      p.button('Disconnect / cancel').click();
+      await until(() => p.button('Disconnecting…'));
+    } else p.window.unmountInspector();
+    release.resolve(response({ closed: true }));
+    if (action === 'cancel') await until(() => p.text().includes('Disconnected'));
+    await delay(20);
+    assert.deepEqual(
+      p.requests.map(request => new URL(request.url).pathname),
+      routes,
+      'Cancelled replacement sends no Pair, list, connect or write request'
+    );
+    if (action === 'cancel') {
+      assert.equal(p.button('List interfaces').disabled, true);
+      assert.doesNotMatch(p.text(), /Paired; click to list interfaces/);
+      await p.pair();
+      assert.equal(p.requests.length, routes.length + 1, 'A fresh explicit Pair can recover');
+      assert.equal(p.requests.at(-1).url, 'http://127.0.0.1:17847/v1/pair');
+    } else assert.equal(p.window.document.querySelector('.mouse-bridge'), null);
+  });
+}
+
+test('replacement Pair waits for a confirmed previous release and sends exactly one new Pair', async t => {
+  const p = await page(t);
+  await p.pair();
+  const release = deferred();
+  p.handlers.push(
+    () => response({ error: 'operation_timeout', message: 'ended' }, 504),
+    () => release.promise
+  );
+  p.button('List interfaces').click();
+  await until(
+    () => p.button('Pair') && !p.button('Pair').disabled && p.requests.at(-1).url.endsWith('/disconnect')
+  );
+  p.set('bridge-code', code);
+  await delay(0);
+  p.button('Pair').click();
+  await until(() => p.button('Pairing…'));
+  assert.equal(p.requests.filter(request => request.url.endsWith('/pair')).length, 1);
+  await delay(20);
+  assert.equal(p.requests.length, 3, 'Replacement waits without enumerating or opening a device');
+  release.resolve(response({ closed: true }));
+  await until(() => !p.button('List interfaces').disabled);
+  assert.deepEqual(
+    p.requests.map(request => new URL(request.url).pathname),
+    ['/v1/pair', '/v1/candidates', '/v1/disconnect', '/v1/pair']
+  );
+  assert.deepEqual(p.requests.at(-1).body, { code });
+  assert.match(p.text(), /Paired; click to list interfaces/);
+});
+
+test('cancelled Pair cannot publish its late error or clear a newer Pair attempt', async t => {
+  const p = await page(t);
+  const cancelled = deferred();
+  p.handlers.push(() => cancelled.promise);
+  p.set('bridge-code', code);
+  await delay(0);
+  p.button('Pair').click();
+  await until(() => p.requests.length === 1);
+  p.button('Disconnect / cancel').click();
+  await until(() => p.text().includes('Disconnected'));
+  const replacement = deferred();
+  p.handlers.push(() => replacement.promise);
+  p.set('bridge-code', code);
+  await delay(0);
+  p.button('Pair').click();
+  await until(() => p.requests.length === 2);
+  cancelled.resolve(response({ error: 'invalid_pairing_code', message: 'cancelled' }, 401));
+  await delay(20);
+  assert.ok(p.button('Pairing…'), 'Old finally cannot clear the newer busy Pair');
+  assert.equal(p.window.document.querySelector('[role="alert"]'), null);
+  assert.equal(p.button('List interfaces').disabled, true);
+  replacement.resolve(response({ protocol: 3, source: 'mock', sessionId: token, expiresAt: expiry() }));
+  await until(() => !p.button('List interfaces').disabled);
+  assert.match(p.text(), /Paired; click to list interfaces/);
+  assert.equal(p.requests.length, 2);
+});
+
 test('second owner denial, unreachable companion and timeout give safe recovery without automatic retries', async t => {
   const p = await page(t);
   p.set('bridge-code', code);
