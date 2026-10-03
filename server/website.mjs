@@ -88,7 +88,7 @@ const server = createServer({ requestTimeout: 20_000, headersTimeout: 10_000 }, 
     }
     // Vinext reads this request policy and stamps its SSR/bootstrap scripts with
     // the same nonce. Always replace any policy supplied by the caller.
-    const pageHeaders = createPageSecurityHeaders();
+    const pageHeaders = createPageSecurityHeaders(url.pathname);
     headers.set('content-security-policy', pageHeaders['Content-Security-Policy']);
     const abort = new AbortController();
     req.once('aborted', () => abort.abort());
