@@ -9,11 +9,31 @@
 // the production code.
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { createDefaultWebSocketTestServer } from './helpers/vite.mjs';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createAliasedTestServer } from './helpers/vite.mjs';
 
-const vite = await createDefaultWebSocketTestServer(import.meta.url);
+const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const { createRazerSession } = await vite.ssrLoadModule('/lib/protocols/razer-session.ts');
+const { DpiControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-dpi.tsx');
+const { createDpiDraftStore } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
+const renderDpi = state =>
+  renderToStaticMarkup(
+    React.createElement(DpiControls, {
+      state,
+      enabled: true,
+      fresh: true,
+      sessionId: 'razer-fixture',
+      store: createDpiDraftStore(),
+      onApply() {
+        throw Error('SSR must not write');
+      },
+      onApplyDpi() {
+        throw Error('SSR must not write');
+      }
+    })
+  );
 
 /** XOR of bytes 2 to 87, as the Razer report defines it. */
 const checksum = frame => frame.subarray(2, 88).reduce((a, b) => a ^ b, 0);
@@ -126,6 +146,47 @@ class OpenrazerMouse {
 }
 
 const currentDpiSets = mouse => mouse.sends.filter(q => q[6] === 4 && q[7] === 5).map(hex);
+
+test('actual Razer observations disclose unequal scalar axes and current DPI independent of saved stages', async () => {
+  const scalarMouse = new OpenrazerMouse(0x00c1);
+  scalarMouse.current = { x: 800, y: 1600 };
+  const scalarSession = createRazerSession(scalarMouse, { timeoutMs: 1000 });
+  try {
+    const scalar = await scalarSession.connect();
+    assert.equal(scalar.telemetry.dpiStages, undefined);
+    const html = renderDpi(scalar);
+    assert.match(html, />当前 DPI · 双轴<\/label>/);
+    assert.match(html, /aria-label="当前 DPI"[^>]*value="800"/);
+    assert.match(html, /读取值: X 800 · Y 1,600<\/span>/);
+    assert.match(html, /保存将 X、Y 轴同时设为输入值/);
+    assert.match(html, /<button type="button" class="mc-button mc-button-primary">保存<\/button>/);
+    assert.deepEqual(currentDpiSets(scalarMouse), []);
+  } finally {
+    await scalarSession.disconnect();
+  }
+  const stagedMouse = new OpenrazerMouse(0x00c1);
+  stagedMouse.table = {
+    active: 2,
+    stages: [
+      { x: 400, y: 400, reserved: [0, 0] },
+      { x: 800, y: 800, reserved: [0, 0] }
+    ]
+  };
+  const stagedSession = createRazerSession(stagedMouse, { timeoutMs: 1000 });
+  try {
+    await stagedSession.connect();
+    const independent = await stagedSession.setDpi(1800, { confirm: true });
+    assert.equal(independent.dpi.current, 1800);
+    assert.equal(independent.telemetry.dpiStages[1].x, 800);
+    const html = renderDpi(independent);
+    assert.match(html, />档位 2 DPI · 双轴<\/label>/);
+    assert.match(html, /aria-label="档位 2 DPI"[^>]*value="800"/);
+    assert.match(html, /当前 DPI: 1,800/);
+    assert.equal((html.match(/<input\b/g) || []).length, 1);
+  } finally {
+    await stagedSession.disconnect();
+  }
+});
 
 test('openrazer setDpi sends one current-DPI SET with storage 1 and its checksum', async () => {
   const cases = [
