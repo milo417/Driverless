@@ -1945,6 +1945,52 @@ const inSoftwareMode = (mouse, packet, feature, command) =>
 const profileModeOf = state =>
   state.settingGroups.find(group => group.id === 'hidpp-profile-mode').fields[0].current;
 
+test('confirmed configuration-source changes consume their draft across profile targets', async () => {
+  const drafts = await vite.ssrLoadModule('/lib/protocols/setting-drafts.ts');
+  const { canApplyHardwareCommand, hasHardwareCommandChange } = await vite.ssrLoadModule(
+    '/lib/protocols/hardware-commands.ts'
+  );
+  const mouse = new ReceiverMouseMock();
+  const session = sessionFor(mouse);
+  const cache = new Map();
+  const key = 'group:hidpp-profile-mode';
+  try {
+    let state = await session.connect();
+    for (const mode of [2, 1]) {
+      const group = state.settingGroups.find(group => group.id === 'hidpp-profile-mode');
+      const scope = drafts.settingDraftScope(drafts.settingGroupDraftState(state, group), 'one');
+      const baseline = { fields: { mode: profileModeOf(state) }, color: '' };
+      drafts.rememberSettingDraft(cache, key, scope, baseline, { fields: { mode }, color: '' });
+      const submitted = cache.get(key);
+      const command = { kind: 'settingGroup', groupId: group.id, values: { mode } };
+      assert.equal(canApplyHardwareCommand(state, command), true);
+      assert.equal(hasHardwareCommandChange(state, command), true);
+      const next = await session.setSettingGroup(group.id, command.values, { confirm: true });
+      assert.notEqual(next.settingsTarget, state.settingsTarget);
+      assert.equal(profileModeOf(next), mode);
+      assert.equal(
+        drafts.confirmSettingDraft(
+          cache,
+          key,
+          submitted,
+          drafts.settingGroupDraftState(next, group),
+          'one',
+          canApplyHardwareCommand(next, command) && !hasHardwareCommandChange(next, command)
+        ),
+        true
+      );
+      assert.equal(cache.size, 0);
+      state = next;
+    }
+    assert.deepEqual(
+      modeSwitches(mouse).map(packet => packet[3]),
+      [2, 1]
+    );
+  } finally {
+    await session.disconnect();
+  }
+});
+
 test('onboard-mode polling edits switch to software control before the rate write', async () => {
   const mouse = new ReceiverMouseMock();
   const session = sessionFor(mouse);
