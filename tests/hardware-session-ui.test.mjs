@@ -12,6 +12,7 @@ const { HardwareSession, ReadOnlyTelemetry, observeHardwareWriteProgress } = awa
   '/components/hardware-session.tsx'
 );
 const { HardwareControls } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
+const sessionDiagnostic = await vite.ssrLoadModule('/lib/session-diagnostic.ts');
 const { canApplyHardwareValue, performHardwareWrite } = await vite.ssrLoadModule(
   '/lib/protocols/control-actions.ts'
 );
@@ -210,6 +211,7 @@ test('a session that ends with a device error shows its sentence and keeps the d
     async disconnect() {}
   }
   mocks['@/lib/connect-flow'] = await vite.ssrLoadModule('/lib/connect-flow.ts');
+  mocks['@/lib/session-diagnostic'] = sessionDiagnostic;
   mocks['@/lib/hid'] = {
     api() {
       throw new Error('No network expected');
@@ -307,7 +309,7 @@ function sessionTool(h, label) {
   assert.ok(node, `expected session tool ${label}`);
   return node;
 }
-async function mountedSession(readback = fixture) {
+async function mountedSession(readback = fixture, options = {}) {
   const names = [
     'control-actions',
     'dpi-operations',
@@ -331,7 +333,9 @@ async function mountedSession(readback = fixture) {
   );
   const calls = [],
     sessions = [],
-    phases = [];
+    phases = [],
+    downloads = [],
+    networkCalls = [];
   const behavior = {
     connect: async () => readback,
     read: async () => readback,
@@ -339,7 +343,8 @@ async function mountedSession(readback = fixture) {
     close: async () => {},
     lookup: async () => {
       throw new Error('No network expected');
-    }
+    },
+    ...options.behavior
   };
   class Session extends EventTarget {
     connect() {
@@ -365,9 +370,15 @@ async function mountedSession(readback = fixture) {
     }
   }
   mocks['@/lib/connect-flow'] = await vite.ssrLoadModule('/lib/connect-flow.ts');
+  mocks['@/lib/session-diagnostic'] = sessionDiagnostic;
   mocks['@/lib/hid'] = {
-    api: (...args) => behavior.lookup(...args),
-    downloadJson() {},
+    api: (...args) => {
+      networkCalls.push(args);
+      return behavior.lookup(...args);
+    },
+    downloadJson(data, name) {
+      downloads.push({ data: JSON.parse(JSON.stringify(data)), name });
+    },
     createMouseSession() {
       const current = new Session();
       sessions.push(current);
@@ -379,19 +390,227 @@ async function mountedSession(readback = fixture) {
     'HardwareSession',
     {
       device: {},
-      adapter: { adapterId: readback.adapterId, writeMode: readback.writeMode, evidence: [] },
+      adapter: {
+        adapterId: readback.adapterId,
+        connection: readback.connection ?? 'receiver',
+        writeMode: readback.writeMode,
+        evidence: []
+      },
       snapshot: { vendorId: 1, productId: 2, collections: [] },
       connected: true,
       reportedSupport: null,
-      onStatusChange: phase => phases.push(phase)
+      onStatusChange: phase => phases.push(phase),
+      ...options.props
     },
     mocks
   );
   await new Promise(resolve => setTimeout(resolve, 0));
   await h.settle();
-  assert.equal(phases.at(-1), 'ready');
-  return { h, behavior, calls, sessions, phases };
+  assert.equal(phases.at(-1), options.initialPhase ?? 'ready');
+  return { h, behavior, calls, sessions, phases, downloads, networkCalls };
 }
+
+const diagnosticButton = h =>
+  h.find(node => node.type === 'Button' && sessionText(node) === 'Download session details');
+
+test('session details exclude private settings and arbitrary error data while preserving known values', () => {
+  const privateValue = 'PRIVATE-CONTENT-DO-NOT-EXPORT';
+  const state = {
+    ...fixture,
+    model: privateValue,
+    settingsTarget: privateValue,
+    macros: { slots: [{ events: [{ kind: 'key', value: privateValue }] }] },
+    buttonActions: { buttons: [{ keyboard: { usage: privateValue } }] },
+    featureIssues: [{ feature: 'macros', message: privateValue }],
+    telemetry: {
+      ...fixture.telemetry,
+      firmware: privateValue,
+      batteryPercent: null,
+      sleepTimeoutSeconds: null,
+      buttonAssignments: [{ id: 1, type: 2, data: [privateValue] }],
+      dpiStages: fixture.telemetry.dpiStages.map(stage => ({ ...stage, bytes: privateValue }))
+    },
+    rawReport: privateValue
+  };
+  const outcome = sessionDiagnostic.sessionDiagnosticOutcome('write', 'failed', {
+    code: 'write-unconfirmed',
+    category: 'internal',
+    setting: 'dpi',
+    terminal: true,
+    message: privateValue,
+    params: { content: privateValue },
+    expected: privateValue,
+    observed: privateValue,
+    stack: privateValue,
+    cause: privateValue
+  });
+  const result = sessionDiagnostic.sessionDiagnosticExport({
+    snapshot: { vendorId: 1, productId: 2, productName: privateValue, serial: privateValue },
+    adapter: { adapterId: 'koone-r11', connection: 'receiver', model: privateValue },
+    phase: 'closed',
+    connected: false,
+    readback: state,
+    readAt: '2026-10-02T10:00:00.000Z',
+    outcome,
+    exportedAt: '2026-10-02T10:01:00.000Z'
+  });
+  const json = JSON.stringify(result);
+  assert.doesNotMatch(json, /PRIVATE-CONTENT|macros|keyboard|rawReport|params|stack|firmware/);
+  assert.equal(result.lastSuccessfulReadback.acceptedAt, '2026-10-02T10:00:00.000Z');
+  assert.equal(result.exportedAt, '2026-10-02T10:01:00.000Z');
+  assert.equal(result.lastSuccessfulReadback.values.dpi, 1600);
+  assert.equal(result.lastSuccessfulReadback.values.batteryPercent, null);
+  assert.equal(result.lastSuccessfulReadback.values.sleepTimeoutSeconds, null);
+  assert.deepEqual(result.lastSuccessfulReadback.values.dpiStages, fixture.telemetry.dpiStages);
+  assert.deepEqual(result.outcome.failure, {
+    code: 'write-unconfirmed',
+    category: 'write',
+    setting: 'dpi',
+    terminal: true
+  });
+  assert.equal(result.outcome.mayHaveChanged, true);
+  assert.equal(result.session.currentValuesConfirmed, false);
+  assert.equal(
+    sessionDiagnostic.sessionDiagnosticOutcome('write', 'failed', new Error(privateValue)).mayHaveChanged,
+    true
+  );
+  assert.equal(
+    sessionDiagnostic.sessionDiagnosticOutcome('write', 'conflict', undefined, false).mayHaveChanged,
+    false
+  );
+});
+
+test('an initial connect failure downloads an absent readback without HID or network activity', async () => {
+  const { DeviceError } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
+  const { h, calls, networkCalls, downloads } = await mountedSession(fixture, {
+    behavior: {
+      connect: async () => {
+        throw new DeviceError('access-denied', 'Private operating system details');
+      }
+    },
+    initialPhase: 'failed'
+  });
+  const before = [...calls];
+  const button = diagnosticButton(h);
+  assert.ok(!button.props.disabled);
+  button.props.onClick();
+  assert.deepEqual(calls, before);
+  assert.deepEqual(networkCalls, []);
+  assert.equal(downloads.length, 1);
+  const { data, name } = downloads[0];
+  assert.equal(name, 'driverless-session-diagnostic.json');
+  assert.equal(data.lastSuccessfulReadback, null);
+  assert.equal(data.outcome.operation, 'connect');
+  assert.equal(data.outcome.failure.code, 'access-denied');
+  assert.equal(data.outcome.mayHaveChanged, false);
+  assert.deepEqual(data.device, {
+    vendorId: 1,
+    productId: 2,
+    adapterId: 'koone-r11',
+    connection: 'receiver'
+  });
+  assert.doesNotMatch(JSON.stringify(data), /Private operating system details/);
+  assert.match(
+    sessionText(h.find(node => node.props?.className === 'hs-diagnostic')),
+    /No retained settings/
+  );
+  h.unmount();
+  button.props.onClick();
+  assert.equal(downloads.length, 1, 'An unmounted callback cannot download');
+});
+
+test('unplugging keeps a local diagnostic download while replacing a device invalidates old callbacks', async () => {
+  const { h, calls, behavior, sessions, downloads, networkCalls } = await mountedSession();
+  sessions[0].dispatchEvent(new CustomEvent('disconnect', { detail: new Error('Lost link') }));
+  h.flush();
+  const beforeUnplug = diagnosticButton(h).props.onClick;
+  h.rerender({ connected: false });
+  const before = [...calls];
+  beforeUnplug();
+  assert.equal(downloads.length, 0, 'A callback with old connection state is invalid');
+  assert.ok(!h.nodes().some(node => node.type === 'HardwareControls'));
+  diagnosticButton(h).props.onClick();
+  assert.deepEqual(calls, before);
+  assert.deepEqual(networkCalls, []);
+  assert.equal(downloads[0].data.session.connected, false);
+  assert.equal(downloads[0].data.lastSuccessfulReadback.values.dpi, 1600);
+  assert.equal(downloads[0].data.session.currentValuesConfirmed, false);
+  const oldDownload = diagnosticButton(h).props.onClick;
+  const pending = deferredSessionResult();
+  behavior.connect = () => pending.promise;
+  h.rerender({
+    device: {},
+    snapshot: { vendorId: 7, productId: 8, collections: [] },
+    connected: true
+  });
+  oldDownload();
+  assert.equal(downloads.length, 1);
+  assert.equal(sessionControls(h).state, null, 'Old readback is hidden immediately on replacement');
+  await new Promise(resolve => setTimeout(resolve, 0));
+  await h.settle();
+  assert.ok(!h.nodes().some(node => sessionText(node) === 'Download session details'));
+  pending.reject(new Error('Replacement failed before reading'));
+  await h.settle();
+  diagnosticButton(h).props.onClick();
+  assert.equal(downloads[1].data.device.vendorId, 7);
+  assert.equal(downloads[1].data.lastSuccessfulReadback, null);
+  oldDownload();
+  assert.equal(downloads.length, 2);
+  h.unmount();
+});
+
+test('failed reconnect and failed close keep write uncertainty until a successful readback', async () => {
+  const { DeviceError } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
+  const { h, behavior, downloads } = await mountedSession();
+  behavior.write = async () => {
+    throw new DeviceError('write-unconfirmed', 'Private write details');
+  };
+  await sessionControls(h).onApply('dpi', 1800);
+  await h.settle();
+  diagnosticButton(h).props.onClick();
+  const readAt = downloads[0].data.lastSuccessfulReadback.acceptedAt;
+  const staleDownload = diagnosticButton(h).props.onClick;
+  const pending = deferredSessionResult();
+  behavior.connect = () => pending.promise;
+  h.find(node => node.type === 'button' && sessionText(node) === 'Read again').props.onClick();
+  staleDownload();
+  assert.equal(downloads.length, 1);
+  pending.reject(new DeviceError('transport', 'Private reconnect details'));
+  await h.settle();
+  staleDownload();
+  assert.equal(downloads.length, 1);
+  diagnosticButton(h).props.onClick();
+  assert.equal(downloads[1].data.outcome.operation, 'connect');
+  assert.equal(downloads[1].data.outcome.mayHaveChanged, true);
+  assert.equal(downloads[1].data.lastSuccessfulReadback.acceptedAt, readAt);
+  assert.equal(downloads[1].data.lastSuccessfulReadback.values.dpi, 1600);
+  behavior.close = async () => {
+    throw new DeviceError('close-failed', 'Private cleanup details');
+  };
+  sessionTool(h, 'Close session').props.onClick();
+  h.flush();
+  assert.equal(sessionControls(h).state, null);
+  assert.ok(!h.nodes().some(node => sessionText(node) === 'Download session details'));
+  await h.settle();
+  diagnosticButton(h).props.onClick();
+  assert.equal(downloads[2].data.lastSuccessfulReadback, null);
+  assert.equal(downloads[2].data.outcome.failure.code, 'close-failed');
+  assert.equal(downloads[2].data.outcome.mayHaveChanged, true);
+  behavior.close = async () => {};
+  behavior.connect = async () => ({ ...fixture, dpi: { ...fixture.dpi, current: 1800 } });
+  h.find(node => node.type === 'button' && sessionText(node) === 'Read again').props.onClick();
+  await h.settle();
+  assert.equal(sessionControls(h).state.dpi.current, 1800);
+  behavior.read = async () => {
+    throw new DeviceError('transport', 'Later read failure');
+  };
+  sessionTool(h, 'Read settings again').props.onClick();
+  await h.settle();
+  diagnosticButton(h).props.onClick();
+  assert.equal(downloads[3].data.outcome.mayHaveChanged, false);
+  assert.equal(downloads[3].data.lastSuccessfulReadback.values.dpi, 1800);
+  h.unmount();
+});
 
 test('the synchronous operation lock blocks a second write and read before React rerenders', async () => {
   const { h, behavior, calls, sessions, phases } = await mountedSession();
@@ -433,7 +652,7 @@ test('the synchronous operation lock blocks a second write and read before React
 });
 
 test('a failed close retains ownership until read again retries it and a completed close can reconnect', async () => {
-  const { h, behavior, calls, sessions, phases } = await mountedSession();
+  const { h, behavior, calls, sessions, phases, downloads, networkCalls } = await mountedSession();
   behavior.close = async () => {
     throw new Error('Close refused');
   };
@@ -444,6 +663,14 @@ test('a failed close retains ownership until read again retries it and a complet
   assert.equal(sessionControls(h).busy, false);
   assert.match(sessionText(h.find(node => node.props?.role === 'alert')), /Close refused.*retry closing/);
   assert.equal(phases.at(-1), 'failed');
+  const callsAfterFailedClose = [...calls];
+  diagnosticButton(h).props.onClick();
+  assert.deepEqual(calls, callsAfterFailedClose);
+  assert.deepEqual(networkCalls, []);
+  assert.equal(downloads[0].data.lastSuccessfulReadback, null);
+  assert.equal(downloads[0].data.outcome.operation, 'close');
+  assert.equal(downloads[0].data.outcome.result, 'failed');
+  assert.equal(downloads[0].data.outcome.mayHaveChanged, false);
   behavior.close = async () => {};
   h.find(node => node.type === 'button' && sessionText(node) === 'Read again').props.onClick();
   await h.settle();
@@ -455,6 +682,9 @@ test('a failed close retains ownership until read again retries it and a complet
   assert.equal(phases.at(-1), 'closed');
   assert.equal(sessionControls(h).busy, false);
   assert.equal(sessionControls(h).state, null);
+  diagnosticButton(h).props.onClick();
+  assert.equal(downloads[1].data.lastSuccessfulReadback, null);
+  assert.equal(downloads[1].data.outcome.result, 'closed');
   sessionTool(h, 'Read settings again').props.onClick();
   await h.settle();
   assert.equal(sessions.length, 3);
@@ -477,7 +707,7 @@ test('a failed close retains ownership until read again retries it and a complet
 
 for (const interruption of ['disconnect', 'close'])
   test(`${interruption} suppresses old write progress and completion without unlocking a new read`, async () => {
-    const { h, behavior, sessions, phases } = await mountedSession();
+    const { h, behavior, sessions, phases, downloads } = await mountedSession();
     const pendingWrite = deferredSessionResult();
     behavior.write = () => pendingWrite.promise;
     const write = sessionControls(h).onApply('dpi', 1800);
@@ -494,6 +724,12 @@ for (const interruption of ['disconnect', 'close'])
       stoppedText,
       interruption === 'disconnect' ? /may already be on the mouse/ : /write may have taken effect/
     );
+    const stoppedDownload = diagnosticButton(h).props.onClick;
+    stoppedDownload();
+    assert.equal(downloads[0].data.outcome.mayHaveChanged, true);
+    assert.equal(downloads[0].data.session.currentValuesConfirmed, false);
+    if (interruption === 'close') assert.equal(downloads[0].data.lastSuccessfulReadback, null);
+    else assert.equal(downloads[0].data.lastSuccessfulReadback.values.dpi, 1600);
     sessions[0].dispatchEvent(new CustomEvent('writephasechange', { detail: 'verifying' }));
     assert.equal(phases.at(-1), stoppedPhase);
     const pendingRead = deferredSessionResult();
@@ -504,6 +740,8 @@ for (const interruption of ['disconnect', 'close'])
     await h.settle();
     assert.equal(sessions.length, 2);
     assert.equal(sessionControls(h).busy, true);
+    stoppedDownload();
+    assert.equal(downloads.length, 1, 'An earlier outcome cannot download while reconnecting');
     pendingWrite.resolve({ ...fixture, dpi: { ...fixture.dpi, current: 1800 } });
     await write;
     await h.settle();
@@ -517,6 +755,8 @@ for (const interruption of ['disconnect', 'close'])
     assert.equal(sessionControls(h).state, next);
     assert.equal(sessionControls(h).busy, false);
     assert.equal(phases.at(-1), 'ready');
+    stoppedDownload();
+    assert.equal(downloads.length, 1, 'An old callback cannot export its outcome after fresh readback');
     sessions[0].dispatchEvent(new CustomEvent('writephasechange', { detail: 'checking' }));
     assert.equal(phases.at(-1), 'ready');
     h.unmount();
@@ -585,7 +825,7 @@ test('native DPI conflict and stale offers preserve the current session until a 
 for (const operation of ['read', 'write'])
   test(`${operation} transport failure preserves readback and diagnostics before detaching and cancelling`, async () => {
     const { DeviceError } = await vite.ssrLoadModule('/lib/protocols/core/device-error.ts');
-    const { h, behavior, calls, phases } = await mountedSession();
+    const { h, behavior, calls, phases, downloads, networkCalls } = await mountedSession();
     const cause = new DeviceError('transport', 'Synthetic transport failure');
     cause.mayHaveChanged = operation === 'write';
     behavior[operation] = async () => {
@@ -609,6 +849,24 @@ for (const operation of ['read', 'write'])
     );
     assert.equal(sessionText(diagnostic), 'Technical detailsSynthetic transport failure');
     assert.equal(calls.at(-1), 'cancel');
+    const beforeDownload = [...calls];
+    diagnosticButton(h).props.onClick();
+    assert.deepEqual(calls, beforeDownload);
+    assert.deepEqual(networkCalls, []);
+    const first = downloads[0].data;
+    assert.equal(first.lastSuccessfulReadback.values.dpi, 1600);
+    assert.ok(Date.parse(first.lastSuccessfulReadback.acceptedAt) <= Date.parse(first.exportedAt));
+    assert.equal(first.outcome.operation, operation);
+    assert.equal(first.outcome.failure.code, 'transport');
+    assert.equal(first.outcome.mayHaveChanged, operation === 'write');
+    assert.doesNotMatch(JSON.stringify(first), /Synthetic transport failure|Cleanup cancellation/);
+    await new Promise(resolve => setTimeout(resolve, 2));
+    diagnosticButton(h).props.onClick();
+    assert.equal(
+      downloads[1].data.lastSuccessfulReadback.acceptedAt,
+      first.lastSuccessfulReadback.acceptedAt
+    );
+    assert.notEqual(downloads[1].data.exportedAt, first.exportedAt);
     h.unmount();
   });
 
