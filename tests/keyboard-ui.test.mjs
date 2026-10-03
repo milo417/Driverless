@@ -1,15 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test, { after } from 'node:test';
-import React from 'react';
+import React, { act } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { createRoot } from 'react-dom/client';
+import { JSDOM } from 'jsdom';
 import { createAliasedTestServer } from './helpers/vite.mjs';
+import { ReviewKeyboard, keyboardDefinition } from './helpers/keyboard-draft-review-fixture.mjs';
 
 const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const {
   KeyboardCanvas,
   KeyboardDraftRecovery,
+  KeyboardWorkbench,
+  keyboardDraftReviewStatus,
   keyboardDraftMatchesReadback,
   retainKeyboardDraft,
   removeKeyboardDraft
@@ -215,7 +220,7 @@ test('blank legends are harmless but encoder and variant labels are never expose
   assert.equal(parse([['0,0\n\n\n\n\n\n\n\n1,0']]).kind, 'matrix');
 });
 
-test('an unfinished edit keeps its exact target as reference with no replay action', () => {
+test('an unfinished edit offers review only when the live review gate permits it', () => {
   const draft = { model: 'Vial keypad', layer: 2, row: 3, col: 4, target: 58 };
   const html = renderToStaticMarkup(
     React.createElement(KeyboardDraftRecovery, {
@@ -240,6 +245,98 @@ test('an unfinished edit keeps its exact target as reference with no replay acti
   );
   assert.match(sameDevice, /Unfinished edit: Layer 2 · row 3 · column 4/);
   assert.doesNotMatch(sameDevice, /Vial keypad/);
+  const review = renderToStaticMarkup(
+    React.createElement(KeyboardDraftRecovery, {
+      draft,
+      en: true,
+      reviewStatus: 'ready',
+      onReview() {},
+      onDismiss() {}
+    })
+  );
+  assert.match(review, />Review key<\/button>/);
+  assert.match(review, />Dismiss<\/button>/);
+  for (const status of [
+    'earlier-connection',
+    'mapping-changed',
+    'already-matches',
+    'unavailable',
+    'editing'
+  ]) {
+    const reference = renderToStaticMarkup(
+      React.createElement(KeyboardDraftRecovery, {
+        draft,
+        en: true,
+        currentSessionId: 3,
+        reviewStatus: status,
+        onReview() {},
+        onDismiss() {}
+      })
+    );
+    assert.doesNotMatch(reference, />Review key<\/button>/);
+    if (status === 'mapping-changed') assert.match(reference, /Current mapping changed/);
+    if (status === 'already-matches') assert.match(reference, /Current mapping already matches/);
+  }
+});
+
+test('review requires the same live connection, unchanged baseline and a selectable matrix position', () => {
+  const draft = { model: 'Keypad', sessionId: 1, layer: 0, row: 0, col: 0, before: 4, target: 6 };
+  const context = {
+    state: { model: 'Keypad', matrix: { rows: 2, cols: 2 }, layerCount: 2, keymap: [[[4, 5]], [[1, 1]]] },
+    layout: {
+      keys: [
+        { row: 0, col: 0 },
+        { row: 0, col: 1 }
+      ]
+    },
+    sessionId: 1,
+    live: true,
+    blocked: false,
+    activePosition: null
+  };
+  assert.equal(keyboardDraftReviewStatus(draft, context), 'ready');
+  assert.equal(keyboardDraftReviewStatus(draft, { ...context, sessionId: 2 }), 'earlier-connection');
+  for (const changed of [
+    { live: false },
+    { blocked: true },
+    { state: null },
+    { layout: null },
+    { state: { ...context.state, model: 'Other keypad' } }
+  ])
+    assert.equal(keyboardDraftReviewStatus(draft, { ...context, ...changed }), 'unavailable');
+  for (const coordinates of [
+    { layer: -1 },
+    { layer: 2 },
+    { layer: 0.5 },
+    { row: -1 },
+    { row: 2 },
+    { row: 0.5 },
+    { col: -1 },
+    { col: 2 },
+    { col: 0.5 },
+    { row: 1 }
+  ])
+    assert.equal(keyboardDraftReviewStatus({ ...draft, ...coordinates }, context), 'unavailable');
+  for (const [code, status] of [
+    [7, 'mapping-changed'],
+    [6, 'already-matches']
+  ]) {
+    assert.equal(
+      keyboardDraftReviewStatus(draft, {
+        ...context,
+        state: { ...context.state, keymap: [[[code, 5]], [[1, 1]]] }
+      }),
+      status
+    );
+  }
+  assert.equal(
+    keyboardDraftReviewStatus(draft, { ...context, activePosition: { ...draft, target: 8 } }),
+    'editing'
+  );
+  assert.equal(
+    keyboardDraftReviewStatus(draft, { ...context, activePosition: { ...draft, col: 1 } }),
+    'ready'
+  );
 });
 
 test('refresh retains a pending key only while its model, layer, matrix target and original value survive', () => {
@@ -283,4 +380,135 @@ test('sequential pending keys retain every target and other saves cannot erase t
   const replacement = { ...first, target: 9 };
   assert.deepEqual(retainKeyboardDraft(pending, replacement), [second, replacement]);
   assert.deepEqual(pending, [first, second], 'previous retained entries remain immutable');
+});
+
+test('review stages one retained key without HID, preserves another edit and clears only a verified save', async () => {
+  const dom = new JSDOM('<!doctype html><html><body><main></main></body></html>', {
+    url: 'https://driverless.test/keyboard'
+  });
+  const device = new ReviewKeyboard();
+  const hid = Object.assign(new EventTarget(), { requestDevice: async () => [device] });
+  Object.defineProperty(dom.window.navigator, 'hid', { value: hid });
+  Object.defineProperty(dom.window, 'isSecureContext', { value: true });
+  dom.window.localStorage.setItem('driverless-language', 'en');
+  const globals = {
+    window: dom.window,
+    document: dom.window.document,
+    navigator: dom.window.navigator,
+    localStorage: dom.window.localStorage,
+    IS_REACT_ACT_ENVIRONMENT: true
+  };
+  const previous = new Map(
+    Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)])
+  );
+  let mounted;
+  const click = async element => {
+    assert.ok(element, 'Expected an available control');
+    await act(async () => element.click());
+  };
+  const button = label => [...document.querySelectorAll('button')].find(item => item.textContent === label);
+  const key = (row, col) => document.querySelector(`.kw-key[aria-label^="Row ${row}, column ${col},"]`);
+  const code = name => document.querySelector(`.kw-options button[title="${name}"]`);
+  const recovery = () => [...document.querySelectorAll('.kw-recovery')];
+  const review = item =>
+    [...item.querySelectorAll('button')].find(element => element.textContent === 'Review key');
+  try {
+    for (const [name, value] of Object.entries(globals))
+      Object.defineProperty(globalThis, name, { configurable: true, writable: true, value });
+    await act(async () => {
+      mounted = createRoot(document.querySelector('main'));
+      mounted.render(React.createElement(KeyboardWorkbench));
+    });
+    const file = document.querySelector('input[type="file"]');
+    Object.defineProperty(file, 'files', {
+      value: [{ size: 200, text: async () => JSON.stringify(keyboardDefinition) }]
+    });
+    await act(async () => file.dispatchEvent(new dom.window.Event('change', { bubbles: true })));
+    await click(button('Connect and read'));
+    await click(code('KC_C'));
+    await click(key(0, 1));
+    await click(code('KC_D'));
+    assert.equal(recovery().length, 1);
+    const initialReports = device.sent.length;
+    await click(review(recovery()[0]));
+    assert.equal(device.sent.length, initialReports, 'Review must not send any HID operation');
+    assert.match(document.querySelector('.kw-change-preview').textContent, /CurrentAChange toC/);
+    assert.equal(document.activeElement, document.querySelector('.kw-editor'));
+    assert.equal(recovery().length, 2, 'The active second key is preserved before staging the first');
+    assert.equal(review(recovery()[0]), undefined, 'The active key cannot overwrite itself');
+    // A new palette choice must not silently clear the reviewed entry.
+    await click(code('KC_E'));
+    assert.equal(recovery().length, 2);
+    await click(key(1, 0));
+    const first = recovery().find(item => item.textContent.includes('column 0 → E'));
+    assert.ok(first, 'Navigating replaces the same-coordinate entry with the newer draft');
+    await click(review(first));
+    device.holdNext = true;
+    const beforeSave = device.sent.length;
+    await click(button('Save to keyboard'));
+    assert.equal(recovery().length, 2, 'An unfinished verification cannot clear the retained edit');
+    assert.equal(
+      document.querySelectorAll('.kw-recovery button').length,
+      2,
+      'Review is unavailable during a write'
+    );
+    await act(async () => device.reply());
+    assert.deepEqual(
+      device.sent.slice(beforeSave).map(report => report.slice(0, 6)),
+      [
+        [4, 0, 0, 0, 0, 0],
+        [5, 0, 0, 0, 0, 8],
+        [4, 0, 0, 0, 0, 0]
+      ],
+      'Save uses the unchanged independent baseline GET, single SET and readback GET'
+    );
+    assert.equal(device.keymap[0][0][0], 8);
+    assert.equal(recovery().length, 1);
+    assert.match(recovery()[0].textContent, /column 1 → D/);
+    assert.ok(review(recovery()[0]));
+
+    // A refresh removes the affordance while its read is in progress.
+    device.holdNext = true;
+    await click(button('Refresh'));
+    assert.equal(review(recovery()[0]), undefined);
+    await act(async () => device.reply());
+    assert.ok(review(recovery()[0]));
+
+    // The old click handler still checks refs after disconnect starts, before React renders.
+    const oldReview = review(recovery()[0]);
+    const beforeClose = device.sent.length;
+    device.closeFailure = true;
+    await act(async () => {
+      document.querySelector('[aria-label="Disconnect keyboard"]').click();
+      oldReview.click();
+    });
+    assert.equal(device.sent.length, beforeClose);
+    assert.equal(review(recovery()[0]), undefined, 'Pending close cannot stage a review');
+    device.closeFailure = false;
+    await click(document.querySelector('[aria-label="Retry disconnect"]'));
+    await act(async () => file.dispatchEvent(new dom.window.Event('change', { bubbles: true })));
+    await click(button('Connect and read'));
+    assert.match(recovery()[0].textContent, /Earlier connection/);
+    assert.equal(review(recovery()[0]), undefined, 'The same model on a new connection remains a reference');
+    await click(code('KC_F'));
+    device.rejectWrite = true;
+    await click(button('Save to keyboard'));
+    assert.match(document.querySelector('[role="alert"]').textContent, /could not be verified/);
+    assert.equal(recovery().length, 2);
+    device.rejectWrite = false;
+    await click(button('Connect and read'));
+    assert.ok(recovery().every(item => item.textContent.includes('Earlier connection')));
+    assert.ok(
+      recovery().every(item => !review(item)),
+      'Failed writes never become replayable after reconnect'
+    );
+  } finally {
+    device.closeFailure = false;
+    if (mounted) await act(async () => mounted.unmount());
+    for (const [name, descriptor] of previous) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+    dom.window.close();
+  }
 });

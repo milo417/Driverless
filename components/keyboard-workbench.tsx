@@ -88,6 +88,51 @@ export function removeKeyboardDraft(previous: KeyboardDraft[], resolved: Keyboar
   return previous.filter(item => !sameDraftTarget(item, resolved));
 }
 
+export function keyboardDraftReviewStatus(
+  draft: KeyboardDraft,
+  {
+    state,
+    layout,
+    sessionId,
+    live,
+    blocked,
+    activePosition
+  }: {
+    state: ViaState | null;
+    layout: KeyboardLayout | null;
+    sessionId: number;
+    live: boolean;
+    blocked: boolean;
+    activePosition: { layer: number; row: number; col: number } | null;
+  }
+) {
+  if (draft.sessionId !== sessionId) return 'earlier-connection';
+  if (!live || blocked || !state || draft.model !== state.model) return 'unavailable';
+  if (
+    !Number.isInteger(draft.layer) ||
+    !Number.isInteger(draft.row) ||
+    !Number.isInteger(draft.col) ||
+    draft.layer < 0 ||
+    draft.layer >= state.layerCount ||
+    draft.row < 0 ||
+    draft.row >= state.matrix.rows ||
+    draft.col < 0 ||
+    draft.col >= state.matrix.cols ||
+    !layout?.keys.some(key => key.row === draft.row && key.col === draft.col)
+  )
+    return 'unavailable';
+  const current = state.keymap[draft.layer]?.[draft.row]?.[draft.col];
+  if (current === draft.target) return 'already-matches';
+  if (!keyboardDraftMatchesReadback(draft, state, layout)) return 'mapping-changed';
+  if (
+    activePosition?.layer === draft.layer &&
+    activePosition.row === draft.row &&
+    activePosition.col === draft.col
+  )
+    return 'editing';
+  return 'ready';
+}
+
 export function KeyboardCanvas({
   layout,
   keymap,
@@ -154,6 +199,8 @@ export function KeyboardDraftRecovery({
   currentSessionId,
   compact = false,
   en,
+  reviewStatus,
+  onReview,
   onDismiss
 }: {
   draft: KeyboardDraft;
@@ -161,6 +208,8 @@ export function KeyboardDraftRecovery({
   currentSessionId?: number;
   compact?: boolean;
   en: boolean;
+  reviewStatus?: ReturnType<typeof keyboardDraftReviewStatus>;
+  onReview?: () => void;
   onDismiss: () => void;
 }) {
   return (
@@ -173,10 +222,21 @@ export function KeyboardDraftRecovery({
           (en ? 'Earlier connection · ' : '旧连接 · ')}
         {en ? 'Layer' : '层'} {draft.layer} · {en ? 'row' : '行'} {draft.row} · {en ? 'column' : '列'}{' '}
         {draft.col} → <strong>{keycodeLabel(draft.target)}</strong>
+        {reviewStatus === 'mapping-changed' &&
+          (en ? ' · Current mapping changed; check this key' : ' · 当前映射已改变，请核对该按键')}
+        {reviewStatus === 'already-matches' &&
+          (en ? ' · Current mapping already matches' : ' · 当前映射已匹配')}
       </span>
-      <button type="button" onClick={onDismiss}>
-        {en ? 'Dismiss' : '清除'}
-      </button>
+      <div className="kw-recovery-actions">
+        {reviewStatus === 'ready' && onReview && (
+          <button type="button" onClick={onReview}>
+            {en ? 'Review key' : '查看修改'}
+          </button>
+        )}
+        <button type="button" onClick={onDismiss}>
+          {en ? 'Dismiss' : '清除'}
+        </button>
+      </div>
     </div>
   );
 }
@@ -214,10 +274,19 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
   const writing = useRef(false);
   const latestDraft = useRef<KeyboardDraft | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const editor = useRef<HTMLElement>(null);
   const keymap = demo ? demoMap : state?.keymap;
   const layerCount = demo ? demoMap.length : (state?.layerCount ?? 0);
   const currentCode = keymap?.[layer]?.[selected.row]?.[selected.col];
   const busy = operation !== null;
+  const reviewContext = {
+    state,
+    layout,
+    sessionId: visibleSessionId,
+    live: !demo && state !== null,
+    blocked: busy || pendingClose,
+    activePosition: draft !== null && draft !== currentCode ? { layer, ...selected } : null
+  };
   const options = useMemo(
     () =>
       KEYCODE_OPTIONS.filter(
@@ -615,7 +684,25 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
         : null;
     latestDraft.current = pending;
     setDraft(value);
-    if (pending) setFailedDrafts(previous => removeKeyboardDraft(previous, pending));
+  }
+  function reviewStatus(pending: KeyboardDraft) {
+    return keyboardDraftReviewStatus(pending, {
+      ...reviewContext,
+      sessionId: sessionId.current,
+      live: alive.current && !demo && session.current !== null,
+      blocked: busy || lock.current || pendingClose || closingSessions.size > 0,
+      activePosition: latestDraft.current
+    });
+  }
+  function reviewKey(pending: KeyboardDraft) {
+    if (reviewStatus(pending) !== 'ready') return;
+    rememberDraft();
+    latestDraft.current = pending;
+    setLayer(pending.layer);
+    setSelected({ row: pending.row, col: pending.col });
+    setDraft(pending.target);
+    editor.current?.focus();
+    editor.current?.scrollIntoView?.({ block: 'nearest' });
   }
   const title = demo
     ? l('60% 键盘', '60% keyboard')
@@ -769,6 +856,8 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
                   currentSessionId={visibleSessionId}
                   compact
                   en={en}
+                  reviewStatus={keyboardDraftReviewStatus(item, reviewContext)}
+                  onReview={() => reviewKey(item)}
                   onDismiss={() => setFailedDrafts(previous => removeKeyboardDraft(previous, item))}
                 />
               ))}
@@ -868,7 +957,12 @@ function KeyboardContent({ initialDemo = false }: { initialDemo?: boolean }) {
               )}
             </section>
             {keymap && (
-              <section className="kw-editor" aria-label={l('修改按键', 'Remap key')}>
+              <section
+                ref={editor}
+                tabIndex={-1}
+                className="kw-editor"
+                aria-label={l('修改按键', 'Remap key')}
+              >
                 <div className="kw-selected">
                   <h2>{l('修改按键', 'Remap key')}</h2>
                   <div className="kw-coordinates">
