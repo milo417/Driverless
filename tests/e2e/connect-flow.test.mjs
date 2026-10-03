@@ -92,7 +92,7 @@ async function showUnknownDevice(t, options = {}) {
 }
 
 test(
-  'Connect mouse asks the browser only for devices Driverless can configure',
+  'Connect mouse asks the browser for all Driverless mouse discovery filters',
   { timeout: 15000 },
   async t => {
     const page = await connectScyrox(t, setup);
