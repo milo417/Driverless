@@ -1,0 +1,119 @@
+{
+  "source": {
+    "commit": "ed8f64c66cac4b7666727db4fd20f8f4c981dbab",
+    "transcriptUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/captures/razer-deathadder-v3-pro/wired-write-roundtrip-2026-09-15.hex",
+    "transcriptSha256": "996014784eacb079d4cf2acb2b8d2e308a41e52e9ef250457e83a970e4a44c8d",
+    "readmeUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/captures/razer-deathadder-v3-pro/README.md",
+    "readmeSha256": "71796a66d8fad1401ee8a925fc171bc48686ff018644972da7ebda04a7997d49",
+    "resultsUrl": "https://github.com/OpenMouse-Project/mouse-protocol/blob/ed8f64c66cac4b7666727db4fd20f8f4c981dbab/captures/razer-deathadder-v3-pro/wired-write-results-2026-09-15.json",
+    "resultsSha256": "409b00fe1e8d373194e8cd62be88946ec111c8c3bf11e22ba6a6b276c706721b"
+  },
+  "reportedIdentity": {
+    "vendorId": "1532",
+    "productId": "00b6",
+    "model": "Razer DeathAdder V3 Pro",
+    "connection": "wired",
+    "firmware": "Mouse 2.1",
+    "usbInterface": "MI_00",
+    "os": "Windows 11",
+    "identityBasis": "README and trace header assertions, not USB identity packets"
+  },
+  "framing": {
+    "evidence": "application-level Feature report-body transcript",
+    "reportId": 0,
+    "bodyBytes": 90,
+    "reportIdPrefixIncluded": false
+  },
+  "limits": "Identity and MI_00 are upstream README/header assertions. No USB setup/URB, timestamps, handles, reconnect markers or raw descriptor. These are two report-body sequences, not a full session replay or native qualification.",
+  "sequences": [
+    {
+      "id": "dpi-800",
+      "requestedValue": 800,
+      "observed": {
+        "x": 800,
+        "y": 800,
+        "storage": 1
+      },
+      "resultsJsonPointer": "/results/0",
+      "baselineLines": [32, 33],
+      "records": [
+        {
+          "role": "set-request",
+          "line": 36,
+          "recordOneBased": 33,
+          "direction": "set",
+          "bodyHex": "001f00000007040501032003200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700",
+          "bodySha256": "641fc4615506b8cec87d9a46f8ce7d138711028e8d5e1e46f9460d90342455eb"
+        },
+        {
+          "role": "set-ack",
+          "line": 37,
+          "recordOneBased": 34,
+          "direction": "get",
+          "bodyHex": "021f00000007040501032003200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700",
+          "bodySha256": "7dced9711d14abe50f6d8e48a89d930dce69298c2bd781953b4242d99a91dbc7"
+        },
+        {
+          "role": "semantic-get-request",
+          "line": 38,
+          "recordOneBased": 35,
+          "direction": "set",
+          "bodyHex": "001f00000007048501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008700",
+          "bodySha256": "2768f0394d1330975afd7e78a8cfe54d8acf1f6e175f01bed0326a0051b1943a"
+        },
+        {
+          "role": "semantic-get-reply",
+          "line": 39,
+          "recordOneBased": 36,
+          "direction": "get",
+          "bodyHex": "021f00000007048501032003200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008700",
+          "bodySha256": "d1876b999531dc81a310098d1807c864145bea63c7f8abb2e4afc17faeac0d71"
+        }
+      ]
+    },
+    {
+      "id": "polling-125",
+      "requestedValue": 125,
+      "observed": {
+        "rateHz": 125,
+        "rawCode": 8
+      },
+      "resultsJsonPointer": "/results/3",
+      "baselineLines": [142, 143],
+      "records": [
+        {
+          "role": "set-request",
+          "line": 144,
+          "recordOneBased": 141,
+          "direction": "set",
+          "bodyHex": "001f00000001000508000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00",
+          "bodySha256": "798f27208a04c7f5b08e42123c9fa71dd61cef6749c4edc4b2c847a577b042d3"
+        },
+        {
+          "role": "set-ack",
+          "line": 145,
+          "recordOneBased": 142,
+          "direction": "get",
+          "bodyHex": "021f00000001000508000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00",
+          "bodySha256": "197f8429e3d5b530d1d38a0e6441613f9c44ae80373f2703f85300aae84dc244"
+        },
+        {
+          "role": "semantic-get-request",
+          "line": 146,
+          "recordOneBased": 143,
+          "direction": "set",
+          "bodyHex": "001f00000001008500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008400",
+          "bodySha256": "abc8d7ecb3e9979b01a3d741861b8ef3cd496b9478ea8dcaa29fd5f9b0088234"
+        },
+        {
+          "role": "semantic-get-reply",
+          "line": 147,
+          "recordOneBased": 144,
+          "direction": "get",
+          "bodyHex": "021f00000001008508000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008c00",
+          "bodySha256": "947ecee373de0e61b46d477d47919cfefc91111a11d26f55d4ab84dc5369e92c"
+        }
+      ]
+    }
+  ]
+}
