@@ -190,7 +190,7 @@ for (const defaultLighting of [0, 1])
     try {
       const initial = await s.connect();
       assert.equal(canApplyHardwareCommand(initial, command(edit())), true);
-      const state = await performHardwareCommand(s, command(edit()));
+      const state = (await performHardwareCommand(s, command(edit()))).state;
       assert.deepEqual(
         group(state).fields.map(field => field.current),
         vector.expectedSetPrefix.slice(1)
@@ -357,7 +357,7 @@ test('unsupported polling and brightness do not disable reactive writes', async 
   const s = session(d);
   try {
     await s.connect();
-    const state = await s.setSettingGroup(groupId, edit(), consent);
+    const state = (await s.setSettingGroup(groupId, edit(), consent)).state;
     assert.ok(group(state));
     assert.equal(state.pollingRate, undefined);
     assert.equal(d.poll, 9);

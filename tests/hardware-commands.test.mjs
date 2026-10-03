@@ -210,7 +210,7 @@ test('parameter dispatch calls its dedicated session method', async () => {
   const session = {
     async setButtonParameters(...args) {
       calls.push(args);
-      return parameterState;
+      return { state: parameterState };
     }
   };
   const command = { kind: 'buttonParameters', button: 4, actionId: 'dpi.lock', values: { dpi: 800 } };
@@ -220,7 +220,7 @@ test('parameter dispatch calls its dedicated session method', async () => {
     canDispatchHardwareCommand({ ...parameterState, writeMode: 'read-only' }, session, command),
     false
   );
-  assert.equal(await performHardwareCommand(session, command), parameterState);
+  assert.equal((await performHardwareCommand(session, command)).state, parameterState);
   assert.deepEqual(calls, [[4, 'dpi.lock', { dpi: 800 }, { confirm: true }]]);
   await assert.rejects(
     performHardwareCommand(
@@ -386,14 +386,18 @@ test('unchanged, disconnected, read-only and unsupported operations cannot dispa
     assert.equal(canApplyHardwareCommand(state, { kind }), false);
 });
 
-test('dispatch calls exactly one consented setter', async () => {
+test('dispatch calls exactly one consented setter and forwards its result intact', async () => {
   const calls = [];
+  const result = {
+    state,
+    transition: { intent: group, before: state, fromTarget: 'onboard:1', toTarget: 'software' }
+  };
   const session = Object.fromEntries(
     ['setSettingGroup', 'setDpiTable', 'setDpiColor'].map(method => [
       method,
       async (...args) => {
         calls.push([method, ...args]);
-        return state;
+        return result;
       }
     ])
   );
@@ -402,7 +406,7 @@ test('dispatch calls exactly one consented setter', async () => {
     performHardwareCommand(session, table),
     performHardwareCommand(session, color)
   ];
-  assert.deepEqual(await Promise.all(pending), [state, state, state]);
+  for (const accepted of await Promise.all(pending)) assert.equal(accepted, result);
   assert.deepEqual(calls, [
     ['setSettingGroup', 'debounce', group.values, { confirm: true }],
     ['setDpiTable', table.stages, { confirm: true }],
@@ -462,12 +466,12 @@ test('semantic button actions require an exact button, known action and per-butt
   const session = {
     async setButtonAction(...args) {
       calls.push(args);
-      return mapped;
+      return { state: mapped };
     }
   };
   assert.equal(canDispatchHardwareCommand(mapped, session, command), true);
   assert.equal(canDispatchHardwareCommand(mapped, session, { ...command, actionId: 'dpi.cycle' }), false);
-  assert.equal(await performHardwareCommand(session, command), mapped);
+  assert.equal((await performHardwareCommand(session, command)).state, mapped);
   assert.deepEqual(calls, [[4, 'mouse.disabled', { confirm: true }]]);
   await assert.rejects(
     performHardwareCommand(
@@ -486,7 +490,7 @@ test('opaque current button records can be explicitly replaced without authorizi
   const session = {
     async setButtonAction(...args) {
       calls.push(args);
-      return state;
+      return { state };
     }
   };
   for (const current of ['custom-09020d00', 'custom-060355', 'unknown.6.0.251.84']) {
@@ -589,7 +593,7 @@ test('keyboard bindings validate the advertised key set, modifier mask and per-b
   const command = { kind: 'keyboardBinding', button: 4, binding: { usage: 6, modifiers: 3 } };
   const session = {
     async setKeyboardBinding() {
-      return mapped;
+      return { state: mapped };
     }
   };
   assert.equal(canDispatchHardwareCommand(mapped, session, command), true);
@@ -692,15 +696,17 @@ test('keyboard bindings validate the advertised key set, modifier mask and per-b
   assert.equal(canDispatchHardwareCommand({ ...mapped, writeMode: 'read-only' }, session, command), false);
   const calls = [];
   assert.equal(
-    await performHardwareCommand(
-      {
-        async setKeyboardBinding(...args) {
-          calls.push(args);
-          return mapped;
-        }
-      },
-      command
-    ),
+    (
+      await performHardwareCommand(
+        {
+          async setKeyboardBinding(...args) {
+            calls.push(args);
+            return { state: mapped };
+          }
+        },
+        command
+      )
+    ).state,
     mapped
   );
   assert.deepEqual(calls, [[4, { usage: 6, modifiers: 3 }, { confirm: true }]]);

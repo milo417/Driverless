@@ -75,26 +75,28 @@ for (const [model, connection, pid] of [
           );
           assert.ok(state.featureIssues.some(x => x.feature === 'power' && x.kind === 'limitation'));
         }
-        assert.equal((await s.setPollingRate(8000, yes)).pollingRate.current, 8000);
-        assert.equal((await s.setLiftOffDistance(0.7, yes)).liftOffDistance.current, 0.7);
-        assert.equal((await s.setMotionSync(false, yes)).motionSync.current, false);
-        assert.equal((await s.setAngleSnapping(true, yes)).angleSnapping.current, true);
-        const ripple = await s.setSettingGroup('pwnage-ripple', { enabled: 1 }, yes);
+        assert.equal((await s.setPollingRate(8000, yes)).state.pollingRate.current, 8000);
+        assert.equal((await s.setLiftOffDistance(0.7, yes)).state.liftOffDistance.current, 0.7);
+        assert.equal((await s.setMotionSync(false, yes)).state.motionSync.current, false);
+        assert.equal((await s.setAngleSnapping(true, yes)).state.angleSnapping.current, true);
+        const ripple = (await s.setSettingGroup('pwnage-ripple', { enabled: 1 }, yes)).state;
         assert.equal(ripple.settingGroups.find(g => g.id === 'pwnage-ripple').fields[0].current, 1);
-        const dpi = await s.setDpiTable(
-          [
-            { x: 1200, y: 1600 },
-            { x: 800, y: 900 }
-          ],
-          yes
-        );
+        const dpi = (
+          await s.setDpiTable(
+            [
+              { x: 1200, y: 1600 },
+              { x: 800, y: 900 }
+            ],
+            yes
+          )
+        ).state;
         assert.deepEqual(dpi.telemetry.dpiStages, [
           { x: 1200, y: 1600 },
           { x: 800, y: 900 }
         ]);
-        const color = await s.setDpiColor(1, { r: 12, g: 34, b: 56 }, yes);
+        const color = (await s.setDpiColor(1, { r: 12, g: 34, b: 56 }, yes)).state;
         assert.deepEqual(color.dpiColors.colors[0], { r: 12, g: 34, b: 56 });
-        const buttons = await s.setKeyboardBinding(4, { usage: 4, modifiers: 1 }, yes);
+        const buttons = (await s.setKeyboardBinding(4, { usage: 4, modifiers: 1 }, yes)).state;
         assert.deepEqual(buttons.buttonActions.buttons.find(b => b.id === 4).keyboard, {
           usage: 4,
           modifiers: 1
@@ -121,7 +123,7 @@ for (const command of [0x84, 0x8a])
       assert.ok(state.dpi);
       assert.ok(state.pollingRate);
       assert.ok(state.featureIssues.some(x => x.feature === 'sensor'));
-      assert.equal((await s.setPollingRate(500, yes)).pollingRate.current, 500);
+      assert.equal((await s.setPollingRate(500, yes)).state.pollingRate.current, 500);
       d.unsupported.clear();
       const recovered = await s.read();
       assert.ok(recovered.angleSnapping);

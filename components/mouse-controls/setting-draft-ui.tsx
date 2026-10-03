@@ -38,8 +38,12 @@ export function useSettingDraft<T>(
       store.delete(key);
       refresh();
     },
-    confirm(next: DeviceRuntimeState, matches: boolean) {
-      if (confirmSettingDraft(store, key, retained, next, sessionId, matches)) refresh();
+    confirm(
+      next: DeviceRuntimeState,
+      matches: boolean,
+      transition?: Parameters<typeof confirmSettingDraft>[6]
+    ) {
+      if (confirmSettingDraft(store, key, retained, next, sessionId, matches, transition)) refresh();
     }
   };
 }

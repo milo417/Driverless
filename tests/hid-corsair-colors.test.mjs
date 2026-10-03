@@ -164,7 +164,7 @@ test('NIGHTSWORD color write preserves independent DPI axes, Sniper and every ot
       gets = d.gets.length;
     assert.equal(canApplyHardwareCommand(initial, cmd), true);
     assert.equal(canDispatchHardwareCommand(initial, s, cmd), true);
-    const state = await performHardwareCommand(s, cmd);
+    const state = (await performHardwareCommand(s, cmd)).state;
     const expected = structuredClone(before);
     expected[2].rgb = [0, 128, 255];
     assert.deepEqual(d.stages, expected);

@@ -1,3 +1,4 @@
+import type { WriteResult } from '../../lib/protocols/write-result';
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HardwareControls } from '../../components/mouse-controls/hardware-controls';
@@ -54,11 +55,11 @@ function App() {
       void session.disconnect();
     };
   }, []);
-  async function execute(
-    operation: () => Promise<DeviceRuntimeState>,
+  async function execute<T>(
+    operation: () => Promise<T>,
     command: unknown,
-    recovery = false,
-    onAccepted?: (next: DeviceRuntimeState) => void
+    accept: (result: T) => DeviceRuntimeState,
+    recovery = false
   ) {
     if (record.busy || (record.stale && !recovery)) return;
     setBusy(true);
@@ -67,8 +68,7 @@ function App() {
     try {
       const next = await operation();
       record.successes++;
-      onAccepted?.(next);
-      setState(next);
+      setState(accept(next));
       setStale(false);
       return next;
     } catch (error) {
@@ -81,7 +81,13 @@ function App() {
   Object.assign(bridge, {
     setBusy: forceBusy,
     setStale: forceStale,
-    read: () => execute(() => session.read(), { kind: 'read' }, true),
+    read: () =>
+      execute(
+        () => session.read(),
+        { kind: 'read' },
+        next => next,
+        true
+      ),
     setOptionalValues: (pollingCode: number, brightness: number) => {
       device.poll = pollingCode;
       device.brightness = brightness;
@@ -111,10 +117,21 @@ function App() {
         initialTab="performance"
         dpiSessionId="steelseries-aerox-ui-only"
         onApply={(kind, value, stage) =>
-          execute(() => performHardwareWrite(session, kind, value, stage), { kind, value, stage })
+          execute(
+            () => performHardwareWrite(session, kind, value, stage),
+            { kind, value, stage },
+            result => result.state
+          )
         }
         onApplyCommand={(command, onAccepted) =>
-          execute(() => performHardwareCommand(session, command), command, false, onAccepted)
+          execute(
+            () => performHardwareCommand(session, command),
+            command,
+            (result: WriteResult) => {
+              onAccepted?.(result);
+              return result.state;
+            }
+          )
         }
       />
     </main>

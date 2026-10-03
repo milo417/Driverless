@@ -443,7 +443,7 @@ for (const sensor of ['pulsar x1', '3950', '3955'])
     const { d, s } = await connected(sensor);
     const before = d.memory.slice();
     try {
-      const state = await s.setDpi(1200, yes);
+      const state = (await s.setDpi(1200, yes)).state;
       assert.equal(state.dpi.current, 1200);
       assert.equal(state.telemetry.dpiY, 1600);
       assert.equal(state.dpi.axes, 'x');
@@ -463,10 +463,10 @@ for (const sensor of ['pulsar x1', '3950', '3955'])
   test(`${sensor} ordinary stage edits preserve split Y and keep equal axes coupled`, async () => {
     const { d, s } = await connected(sensor);
     try {
-      let state = await s.setDpiStage(2, 1000, yes);
+      let state = (await s.setDpiStage(2, 1000, yes)).state;
       assert.deepEqual(state.telemetry.dpiStages[1], { x: 1000, y: 1600 });
       assert.equal(state.dpi.stageAxes[2], 'x');
-      state = await s.setDpiStage(1, 600, yes);
+      state = (await s.setDpiStage(1, 600, yes)).state;
       assert.deepEqual(state.telemetry.dpiStages[0], { x: 600, y: 600 });
       assert.equal(state.dpi.stageAxes[1], 'xy');
       assert.equal(d.writes().length, 2);
@@ -504,7 +504,7 @@ test('fixed profile and unsupported optional controls preserve core configuratio
     assert.equal(state.telemetry.activeProfile, undefined);
     assert.equal(state.debounce, undefined);
     assert.equal(state.motionSync, undefined);
-    assert.equal((await s.setDpi(901, yes)).dpi.current, 901);
+    assert.equal((await s.setDpi(901, yes)).state.dpi.current, 901);
   } finally {
     await s.disconnect();
   }
@@ -520,7 +520,7 @@ test('generic status-1 optional flash replies need no address/count echo and lea
     const state = await s.connect();
     assert.equal(state.debounce, undefined);
     assert.equal(state.angleSnapping, undefined);
-    assert.equal((await s.setDpi(1200, yes)).dpi.current, 1200);
+    assert.equal((await s.setDpi(1200, yes)).state.dpi.current, 1200);
     assert.equal(d.writes().length, 1);
   } finally {
     await s.disconnect();

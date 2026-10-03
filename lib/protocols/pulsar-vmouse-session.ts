@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import { hasValidCollectionUsage } from './core/descriptor';
 import type { DeviceSettingGroup } from './settings-types';
 import type { DeviceRuntimeState } from './runtime';
@@ -102,24 +103,28 @@ export interface PulsarVSessionOptions {
 export interface PulsarVReadSession extends EventTarget {
   connect(): Promise<PulsarVDeviceState>;
   read(): Promise<PulsarVDeviceState>;
-  setDpi(value: number, consent: { confirm: true }): Promise<PulsarVDeviceState>;
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<PulsarVDeviceState>;
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<PulsarVDeviceState>;
-  setPollingRate(value: number, consent: { confirm: true }): Promise<PulsarVDeviceState>;
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<PulsarVDeviceState>;
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<PulsarVDeviceState>;
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>>;
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<PulsarVDeviceState>>;
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>>;
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>>;
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>>;
   setDpiColor(
     stage: number,
     color: { r: number; g: number; b: number },
     consent: { confirm: true }
-  ): Promise<PulsarVDeviceState>;
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<PulsarVDeviceState>;
-  setAngleTuning(value: number, consent: { confirm: true }): Promise<PulsarVDeviceState>;
+  ): Promise<WriteResult<PulsarVDeviceState>>;
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>>;
+  setAngleTuning(value: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>>;
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<PulsarVDeviceState>;
+  ): Promise<WriteResult<PulsarVDeviceState>>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -594,7 +599,7 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
     value: number,
     consent: { confirm: true },
     requestedStage?: number
-  ): Promise<PulsarVDeviceState> {
+  ): Promise<WriteResult<PulsarVDeviceState>> {
     return this.writeSetting(target, consent, () => {
       const valid =
         kind === 'lod'
@@ -749,23 +754,27 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
       };
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<PulsarVDeviceState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>> {
     return this.change({ setting: 'dpi' }, 'dpi', value, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<PulsarVDeviceState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<PulsarVDeviceState>> {
     return this.change({ setting: 'dpiStage', item: stage }, 'dpi-stage', value, consent, stage);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<PulsarVDeviceState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>> {
     return this.change({ setting: 'activeDpiStage', item: stage }, 'active-stage', stage, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<PulsarVDeviceState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>> {
     return this.change({ setting: 'pollingRate' }, 'rate', value, consent);
   }
 
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<PulsarVDeviceState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>> {
     return this.change({ setting: 'liftOffDistance' }, 'lod', value, consent);
   }
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<PulsarVDeviceState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>> {
     if (typeof value !== 'boolean')
       return Promise.reject(
         this.fail('invalid-value', 'Pulsar MotionSync requires a boolean.', {
@@ -776,7 +785,7 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
     return this.change({ setting: 'motionSync' }, 'motion-sync', Number(value), consent);
   }
 
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<PulsarVDeviceState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>> {
     if (typeof value !== 'boolean')
       return Promise.reject(
         this.fail('invalid-value', 'Pulsar angle snapping requires a boolean.', {
@@ -786,14 +795,14 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
       );
     return this.change({ setting: 'angleSnapping' }, 'angle-snap', Number(value), consent);
   }
-  setAngleTuning(value: number, consent: { confirm: true }): Promise<PulsarVDeviceState> {
+  setAngleTuning(value: number, consent: { confirm: true }): Promise<WriteResult<PulsarVDeviceState>> {
     return this.change({ setting: 'angleTuning' }, 'angle-tune', value, consent);
   }
   private changeLighting(
     id: 'mouseLed' | 'dongleLed',
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<PulsarVDeviceState> {
+  ): Promise<WriteResult<PulsarVDeviceState>> {
     return this.writeSetting({ setting: 'settingGroup', item: id }, consent, () => {
       const keys = id === 'mouseLed' ? ['enabled', 'brightness'] : ['enabled'];
       if (
@@ -860,7 +869,7 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<PulsarVDeviceState> {
+  ): Promise<WriteResult<PulsarVDeviceState>> {
     if (id === 'mouseLed' || id === 'dongleLed') return this.changeLighting(id, values, consent);
     if (id === 'sensorMode') {
       if (
@@ -890,7 +899,7 @@ class Session extends HidSession<PulsarVDeviceState> implements PulsarVReadSessi
     stage: number,
     values: { r: number; g: number; b: number },
     consent: { confirm: true }
-  ): Promise<PulsarVDeviceState> {
+  ): Promise<WriteResult<PulsarVDeviceState>> {
     return this.writeSetting({ setting: 'dpiColor', item: stage }, consent, () => {
       if (
         !values ||

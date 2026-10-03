@@ -98,7 +98,7 @@ test('connect publishes physical layout identifiers, conservative actions and la
   assert.ok(!opaque.options.includes(0x6a02));
   assert.match(opaque.optionLabels[0x6a01].en, /Keep saved/);
   assert.equal(d.mutations.length, 0);
-  const next = await set(s, 'activeLayer', { layer: 2 });
+  const next = (await set(s, 'activeLayer', { layer: 2 })).state;
   assert.equal(next.settingsTarget, 'nape-layer:1');
   assert.notEqual(settingDraftScope(state, 'session'), settingDraftScope(next, 'session'));
   const global = state.settingGroups.find(g => g.id === 'nape-gestures');
@@ -111,7 +111,7 @@ for (const receiver of [false, true])
   test(`button SET and independent GET preserve all layers on ${receiver ? 'receiver' : 'wired'}`, async t => {
     const { d, s } = await connected(t, { receiver });
     const before = d.memory();
-    let next = await set(s, 'nape-button-03', { code: 213 });
+    let next = (await set(s, 'nape-button-03', { code: 213 })).state;
     const expected = structuredClone(before);
     expected.keymaps[0][0] = 213;
     assert.deepEqual(d.memory(), expected);
@@ -121,9 +121,9 @@ for (const receiver of [false, true])
     const count = d.mutations.length;
     await set(s, 'nape-button-03', { code: 213 });
     assert.equal(d.mutations.length, count);
-    next = await set(s, 'nape-button-03', { code: 0 });
+    next = (await set(s, 'nape-button-03', { code: 0 })).state;
     assert.equal(fields(next, 'nape-button-03').code, 0);
-    next = await set(s, 'nape-button-03', { code: 211 });
+    next = (await set(s, 'nape-button-03', { code: 211 })).state;
     assert.equal(fields(next, 'nape-button-03').code, 211);
   });
 test('invalid groups, arbitrary raw codes and last-left replacement reject before any I/O', async t => {
@@ -163,13 +163,13 @@ test('gesture updates preserve opaque saved actions and support clear and restor
   const values = { ...fields(state, 'nape-gestures'), right: 220 };
   const command = { kind: 'settingGroup', groupId: 'nape-gestures', values };
   assert.ok(canApplyHardwareCommand(state, command));
-  let next = await performHardwareCommand(s, command);
+  let next = (await performHardwareCommand(s, command)).state;
   before.gestures[3] = 220;
   assert.deepEqual(d.memory(), before);
   assert.deepEqual(d.mutations[0], packet([167, 41, 4, 18, 217, 0, 218, 0, 220, 0]));
-  next = await set(s, 'nape-gestures', { up: 0, down: 0, left: 0, right: 0 });
+  next = (await set(s, 'nape-gestures', { up: 0, down: 0, left: 0, right: 0 })).state;
   assert.deepEqual(fields(next, 'nape-gestures'), { up: 0, down: 0, left: 0, right: 0 });
-  next = await set(s, 'nape-gestures', { up: 217, down: 218, left: 219, right: 220 });
+  next = (await set(s, 'nape-gestures', { up: 217, down: 218, left: 219, right: 220 })).state;
   assert.equal(fields(next, 'nape-gestures').up, 217);
   assert.deepEqual(d.tapHold, before.tapHold);
   assert.deepEqual(d.combos, before.combos);

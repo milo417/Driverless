@@ -110,7 +110,7 @@ for (const candidate of ENDGAME_CANDIDATES.slice(0, 1))
       const expected = expectedAxes(d.bytes, 2, 1600, 3200),
         pending = s.setSettingGroup(cmd.groupId, cmd.values, { confirm: true });
       cmd.values.y = 6400;
-      const next = await pending;
+      const next = (await pending).state;
       assert.deepEqual(next.telemetry.dpiStages[1], { x: 1600, y: 3200 });
       assert.deepEqual(d.bytes, expected);
       assert.deepEqual(

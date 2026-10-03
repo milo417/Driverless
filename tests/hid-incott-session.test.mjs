@@ -314,7 +314,7 @@ test('unknown sensor hides DPI only; unknown model retains a read-only endpoint'
       d.sends.some(b => b[0] === 0x82),
       false
     );
-    assert.equal((await s.setPollingRate(500, yes)).pollingRate.current, 500);
+    assert.equal((await s.setPollingRate(500, yes)).state.pollingRate.current, 500);
     await assert.rejects(() => s.setDpi(800, yes), { code: 'unavailable' });
   } finally {
     await s.disconnect();
@@ -417,8 +417,8 @@ for (const [feature, command, fault] of [
       assert.ok(state.featureIssues.some(issue => issue.feature === feature));
       assert.equal(disconnects, 0);
       assert.equal(d.opened, true);
-      if (feature === 'dpi') assert.equal((await s.setPollingRate(500, yes)).pollingRate.current, 500);
-      if (feature === 'polling-rate') assert.equal((await s.setDpi(800, yes)).dpi.current, 800);
+      if (feature === 'dpi') assert.equal((await s.setPollingRate(500, yes)).state.pollingRate.current, 500);
+      if (feature === 'polling-rate') assert.equal((await s.setDpi(800, yes)).state.dpi.current, 800);
       if (feature === 'profile') {
         assert.equal(state.writeMode, 'read-only');
         await assert.rejects(() => s.setPollingRate(500, yes));
@@ -453,7 +453,7 @@ test('bad sensor values, split RGB disagreement and changing snapshots cannot au
     const { s, state } = await connected(d);
     assert.equal(state.dpi, undefined);
     await assert.rejects(() => s.setDpi(800, yes), { code: 'unavailable' });
-    assert.equal((await s.setPollingRate(500, yes)).pollingRate.current, 500);
+    assert.equal((await s.setPollingRate(500, yes)).state.pollingRate.current, 500);
     await s.disconnect();
   }
 });

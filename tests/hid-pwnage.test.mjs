@@ -87,15 +87,17 @@ test('Pwnage 8193 profile 4 writes seconds and Motion Sync independently', async
     assert.equal(state.pollingRate.current, 1000);
     assert.equal(state.liftOffDistance.current, 1);
     const before = structuredClone(d.profiles);
-    const sleep = await performHardwareCommand(s, {
-      kind: 'settingGroup',
-      groupId: 'pwnage-sleep',
-      values: { seconds: 300 }
-    });
+    const sleep = (
+      await performHardwareCommand(s, {
+        kind: 'settingGroup',
+        groupId: 'pwnage-sleep',
+        values: { seconds: 300 }
+      })
+    ).state;
     assert.equal(sleep.telemetry.sleepTimeoutSeconds, 300);
     assert.equal(d.writes().length, 1);
     assert.equal(d.writes()[0][6], profile + 1);
-    const motion = await s.setMotionSync(false, yes);
+    const motion = (await s.setMotionSync(false, yes)).state;
     assert.equal(motion.motionSync.current, false);
     assert.equal(motion.telemetry.sleepTimeoutSeconds, 300);
     assert.equal(d.writes().length, 2);
@@ -123,11 +125,11 @@ for (const [command, absent] of [
           state.settingGroups?.some(g => g.id === 'pwnage-sleep'),
           false
         );
-        assert.equal((await s.setMotionSync(false, yes)).motionSync.current, false);
+        assert.equal((await s.setMotionSync(false, yes)).state.motionSync.current, false);
       } else {
         assert.equal(state.motionSync, undefined);
         assert.equal(
-          (await s.setSettingGroup('pwnage-sleep', { seconds: 90 }, yes)).telemetry.sleepTimeoutSeconds,
+          (await s.setSettingGroup('pwnage-sleep', { seconds: 90 }, yes)).state.telemetry.sleepTimeoutSeconds,
           90
         );
       }

@@ -72,7 +72,7 @@ for (const dialect of ['lamzu', 'wlmouse']) {
       assert.equal(state.macros.slots[0].byteLength, 6);
       assert.equal(state.telemetry.classicMacroStore.bindings.length, 15);
       const upload = Array(33).fill(events).flat();
-      state = await s.setMacro(2, upload, { confirm: true });
+      state = (await s.setMacro(2, upload, { confirm: true })).state;
       assert.deepEqual(state.macros.slots[1].events, upload);
       const writes = d.writes.filter(q => q[4] === 4);
       assert.equal(writes.filter(q => q[5] === 1).length, 1);
@@ -85,7 +85,7 @@ for (const dialect of ['lamzu', 'wlmouse']) {
           next = d.sends.findIndex((p, j) => j > i && p[4] === 4 && p[5] === 3);
         assert.ok(d.sends.slice(i + 1, next === -1 ? undefined : next).some(p => p[4] === 4 && p[5] === 131));
       }
-      state = await s.setMacroBinding(4, { slot: 2, mode: 'hold', repeat: 1 }, { confirm: true });
+      state = (await s.setMacroBinding(4, { slot: 2, mode: 'hold', repeat: 1 }, { confirm: true })).state;
       assert.equal(state.macros.slots[1].editable, true);
       assert.equal(state.macros.slots[1].deletable, false);
       assert.equal(
@@ -96,18 +96,18 @@ for (const dialect of ['lamzu', 'wlmouse']) {
         }),
         true
       );
-      state = await s.setMacroBinding(5, { slot: 2, mode: 'repeat', repeat: 3 }, { confirm: true });
+      state = (await s.setMacroBinding(5, { slot: 2, mode: 'repeat', repeat: 3 }, { confirm: true })).state;
       assert.equal(state.macros.slots[1].references, 2);
-      state = await s.setMacro(2, events, { confirm: true });
+      state = (await s.setMacro(2, events, { confirm: true })).state;
       assert.deepEqual(state.macros.slots[1].events, events);
       assert.equal(state.macros.slots[1].references, 2);
       const count = d.writes.length;
       await assert.rejects(s.deleteMacro(2, { confirm: true }), /Unbind/);
       assert.equal(d.writes.length, count);
       await s.setButtonAction(4, 'mouse.back', { confirm: true });
-      state = await s.setButtonAction(5, 'mouse.forward', { confirm: true });
+      state = (await s.setButtonAction(5, 'mouse.forward', { confirm: true })).state;
       assert.equal(state.macros.slots[1].editable, true);
-      state = await s.deleteMacro(2, { confirm: true });
+      state = (await s.deleteMacro(2, { confirm: true })).state;
       assert.equal(state.macros.slots[1].byteLength, 0);
       assert.deepEqual(state.macros.slots[0].events, events);
       await assert.rejects(s.setMacroBinding(1, { slot: 1, mode: 'hold', repeat: 1 }, { confirm: true }));
@@ -291,7 +291,7 @@ test('classic references to empty, opaque or unread macros remain visible and ca
           }),
           false
         );
-        const after = await s.setButtonAction(4, 'mouse.back', { confirm: true });
+        const after = (await s.setButtonAction(4, 'mouse.back', { confirm: true })).state;
         assert.equal(after.buttonActions.buttons.find(b => b.id === 4).current, 'mouse.back');
         assert.deepEqual(d.macros.get(1), kind === 'empty' ? [] : [255, 1]);
         assert.equal(d.writes.length, 1);

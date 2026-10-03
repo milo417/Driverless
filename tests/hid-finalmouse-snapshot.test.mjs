@@ -51,11 +51,11 @@ for (const pid of [0x0100, 0x0300, 0x0310])
       const initial = await s.connect();
       assert.equal(initial.dpi.current, 1600);
       assert.equal(d.writes().length, 0);
-      let state = await s.setDpi(1200, consent);
+      let state = (await s.setDpi(1200, consent)).state;
       assert.equal(state.dpi.current, 1200);
       assert.equal(state.pollingRate.current, 4000);
       assert.equal(d.writes().length, 1);
-      state = await s.setPollingRate(1000, consent);
+      state = (await s.setPollingRate(1000, consent)).state;
       assert.equal(state.pollingRate.current, 1000);
       assert.equal(state.dpi.current, 1200);
       assert.equal(d.writes().length, 2);

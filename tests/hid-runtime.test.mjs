@@ -223,9 +223,9 @@ test('DPI and rate writes use fresh limits, explicit confirmation and strict rea
   await assert.rejects(session.setDpi(NaN, { confirm: true }), /范围/);
   await assert.rejects(session.setPollingRate(8000, { confirm: true }), /选项/);
   assert.equal(writes(mouse).length, 0);
-  const dpi = await session.setDpi(1600, { confirm: true });
+  const dpi = (await session.setDpi(1600, { confirm: true })).state;
   assert.equal(dpi.dpi.current, 1600);
-  const rate = await session.setPollingRate(500, { confirm: true });
+  const rate = (await session.setPollingRate(500, { confirm: true })).state;
   assert.equal(rate.pollingRate.current, 500);
   assert.equal(writes(mouse).length, 2);
   assert.deepEqual(
@@ -424,8 +424,8 @@ test('multiple reads and writes serialize entire write-plus-readback transaction
     session.read()
   ]);
   assert.equal(maxActive, 1);
-  assert.equal(results[0].dpi.current, 1600);
-  assert.equal(results[1].pollingRate.current, 500);
+  assert.equal(results[0].state.dpi.current, 1600);
+  assert.equal(results[1].state.pollingRate.current, 500);
   await session.disconnect();
 });
 
@@ -491,8 +491,8 @@ test('short requests and independent short/long replies follow the descriptor an
   };
   const session = sessionFor(mouse);
   assert.equal((await session.connect()).dpi.current, 800);
-  assert.equal((await session.setDpi(1600, { confirm: true })).dpi.current, 1600);
-  assert.equal((await session.setPollingRate(500, { confirm: true })).pollingRate.current, 500);
+  assert.equal((await session.setDpi(1600, { confirm: true })).state.dpi.current, 1600);
+  assert.equal((await session.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
   assert.deepEqual(
     writes(mouse).map(p => p.slice(3)),
     [
@@ -669,8 +669,8 @@ test('a descriptor-first uncatalogued candidate gains only negotiated capabiliti
       [0, 5, 0x80, 0x60]
     ]
   );
-  assert.equal((await session.setDpi(1600, { confirm: true })).dpi.current, 1600);
-  assert.equal((await session.setPollingRate(500, { confirm: true })).pollingRate.current, 500);
+  assert.equal((await session.setDpi(1600, { confirm: true })).state.dpi.current, 1600);
+  assert.equal((await session.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
   await session.disconnect();
 });
 
@@ -842,7 +842,7 @@ test('unknown endpoints may expose standard DPI while omitting an unsupported re
   assert.equal(state.pollingRate, undefined);
   await assert.rejects(session.setPollingRate(500, { confirm: true }));
   assert.ok(mouse.sends.every(p => p[1] !== mouse.rateIndex));
-  assert.equal((await session.setDpi(1600, { confirm: true })).dpi.current, 1600);
+  assert.equal((await session.setDpi(1600, { confirm: true })).state.dpi.current, 1600);
   await session.disconnect();
 });
 
@@ -870,7 +870,7 @@ test('the 0x2201 current-zero sentinel uses only a valid reported default DPI', 
   await session.setDpi(800, { confirm: true });
   assert.equal(writes(mouse).length, 0);
   await assert.rejects(session.setDpi(0, { confirm: true }));
-  assert.equal((await session.setDpi(1600, { confirm: true })).dpi.current, 1600);
+  assert.equal((await session.setDpi(1600, { confirm: true })).state.dpi.current, 1600);
   assert.equal(writes(mouse).length, 1);
   await session.disconnect();
 });
@@ -1107,7 +1107,7 @@ test('receiver edits enter software mode, preserve saved profile choice and inde
   const mouse = new ReceiverMouseMock(),
     session = sessionFor(mouse);
   const before = await session.connect();
-  const state = await session.setDpi(1600, { confirm: true });
+  const state = (await session.setDpi(1600, { confirm: true })).state;
   assert.equal(state.dpi.current, 1600);
   assert.notEqual(state.settingsTarget, before.settingsTarget);
   assert.equal(state.settingGroups.find(group => group.id === 'hidpp-profile-mode').fields[0].current, 2);
@@ -1118,10 +1118,11 @@ test('receiver edits enter software mode, preserve saved profile choice and inde
       [2, 10, 0x30, 0]
     ]
   );
-  assert.equal((await session.setPollingRate(8000, { confirm: true })).pollingRate.current, 8000);
+  assert.equal((await session.setPollingRate(8000, { confirm: true })).state.pollingRate.current, 8000);
   assert.equal(mouse.activeProfile, 3);
   assert.equal(receiverWrites(mouse).filter(p => p[1] === 8).length, 1);
-  const restored = await session.setSettingGroup('hidpp-profile-mode', { mode: 1 }, { confirm: true });
+  const restored = (await session.setSettingGroup('hidpp-profile-mode', { mode: 1 }, { confirm: true }))
+    .state;
   assert.equal(restored.telemetry.activeProfile, 3);
   assert.equal(restored.settingGroups.find(group => group.id === 'hidpp-profile-mode').fields[0].current, 1);
   assert.equal(
@@ -1429,14 +1430,14 @@ test('2202 scalar DPI preserves independently read Y/LOD and grouped edits valid
     /范围/
   );
   assert.equal(extendedWrites(mouse).length, 0);
-  const scalar = await session.setDpi(1600, { confirm: true });
+  const scalar = (await session.setDpi(1600, { confirm: true })).state;
   assert.deepEqual(extendedWrites(mouse)[0].slice(3, 9), [0, 6, 0x40, 4, 0xb0, 2]);
   assert.equal(scalar.telemetry.dpiY, 1200);
   assert.equal(scalar.dpi.axes, 'x');
   const draft = { x: 2000, y: 1500 };
   const grouped = session.setSettingGroup('hidpp-2202-dpi', draft, { confirm: true });
   draft.y = 2800;
-  const state = await grouped;
+  const state = (await grouped).state;
   assert.equal(state.telemetry.dpiX, 2000);
   assert.equal(state.telemetry.dpiY, 1500);
   assert.equal(state.liftOffDistance.current, 2);
@@ -1458,7 +1459,7 @@ test('2202 LOD uses official 1/2/3 labels intersected with the actual list and p
     await assert.rejects(session.setLiftOffDistance(value, { confirm: true }));
   await assert.rejects(session.setLiftOffDistance(1, { confirm: false }), { code: 'consent-required' });
   assert.equal(extendedWrites(mouse).length, 0);
-  const after = await session.setLiftOffDistance(1, { confirm: true });
+  const after = (await session.setLiftOffDistance(1, { confirm: true })).state;
   assert.equal(after.liftOffDistance.current, 1);
   assert.deepEqual(extendedWrites(mouse)[0].slice(3, 9), [0, 3, 0x20, 4, 0xb0, 1]);
   await session.disconnect();
@@ -1478,7 +1479,7 @@ test('2202 disabled Y and LOD send native zero placeholders without querying dis
   assert.equal(state.telemetry.dpiY, 0);
   await assert.rejects(session.setLiftOffDistance(1, { confirm: true }), { code: 'unavailable' });
   await assert.rejects(session.setSettingGroup('hidpp-2202-dpi', { x: 1600, y: 1200 }, { confirm: true }));
-  assert.equal((await session.setDpi(1600, { confirm: true })).dpi.current, 1600);
+  assert.equal((await session.setDpi(1600, { confirm: true })).state.dpi.current, 1600);
   assert.deepEqual(extendedWrites(mouse)[0].slice(3, 9), [0, 6, 0x40, 0, 0, 0]);
   assert.ok(mouse.sends.every(p => p[1] !== mouse.extendedIndex || (p[2] & 0xf0) !== 0x40));
   assert.ok(mouse.sends.every(p => p[1] !== mouse.extendedIndex || (p[2] & 0xf0) !== 0x20 || p[4] === 0));
@@ -1496,7 +1497,7 @@ test('2202 ignores changing unsupported raw fields but still verifies each suppo
     };
     const session = sessionFor(mouse);
     await session.connect();
-    const state = await session.setDpi(1600, { confirm: true });
+    const state = (await session.setDpi(1600, { confirm: true })).state;
     assert.equal(state.dpi.current, 1600);
     assert.equal(mouse.defaultY, 600);
     assert.deepEqual(
@@ -1533,7 +1534,7 @@ test('2202 stream parsing joins a word across pages and handles distinct contigu
     [0, 1]
   );
   await assert.rejects(session.setDpi(1000, { confirm: true }));
-  assert.equal((await session.setDpi(2800, { confirm: true })).dpi.current, 2800);
+  assert.equal((await session.setDpi(2800, { confirm: true })).state.dpi.current, 2800);
   await session.disconnect();
   const decoder = new ExtendedDpiRangeDecoder(0);
   const limits = decoder.add(
@@ -1647,7 +1648,7 @@ test('2202 raw zero retains mouse identity and raw telemetry while withholding u
       code: 'unavailable'
     });
     assert.equal(extendedWrites(mouse).length, 0);
-    assert.equal((await session.setPollingRate(500, { confirm: true })).pollingRate.current, 500);
+    assert.equal((await session.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
     await session.disconnect();
   }
 });
@@ -1699,7 +1700,7 @@ test('2202 feature versions use the native capability contract instead of a vers
         assert.equal(state.settingGroups[0].id, 'hidpp-2202-dpi');
         assert.deepEqual(state.liftOffDistance.options, [1, 2, 3]);
         assert.equal(extendedWrites(mouse).length, 0);
-        const after = await session.setDpi(1600, { confirm: true });
+        const after = (await session.setDpi(1600, { confirm: true })).state;
         assert.equal(after.dpi.current, 1600);
         assert.equal(after.telemetry.dpiY, 1200);
         assert.equal(after.liftOffDistance.current, 2);
@@ -1737,8 +1738,8 @@ test('2202 queued X/Y and LOD operations retain the preceding transaction and ca
     session.setLiftOffDistance(3, { confirm: true })
   ]);
   assert.equal(max, 1);
-  assert.equal(results[1].telemetry.dpiY, 1500);
-  assert.equal(results[1].liftOffDistance.current, 3);
+  assert.equal(results[1].state.telemetry.dpiY, 1500);
+  assert.equal(results[1].state.liftOffDistance.current, 3);
   assert.deepEqual(
     extendedWrites(mouse).map(p => p.slice(3, 9)),
     [
@@ -1806,7 +1807,7 @@ test('polling GET rejection leaves independently validated wired and receiver DP
         ['polling-rate']
       );
       assert.match(initial.featureIssues[0].message, /0x09/);
-      const changed = await session.setDpi(1600, { confirm: true });
+      const changed = (await session.setDpi(1600, { confirm: true })).state;
       assert.equal(changed.dpi.current, 1600);
       assert.equal(changed.hardwareVerified, false);
       assert.equal(changed.pollingRate, undefined);
@@ -1965,7 +1966,7 @@ test('confirmed configuration-source changes consume their draft across profile 
       const command = { kind: 'settingGroup', groupId: group.id, values: { mode } };
       assert.equal(canApplyHardwareCommand(state, command), true);
       assert.equal(hasHardwareCommandChange(state, command), true);
-      const next = await session.setSettingGroup(group.id, command.values, { confirm: true });
+      const next = (await session.setSettingGroup(group.id, command.values, { confirm: true })).state;
       assert.notEqual(next.settingsTarget, state.settingsTarget);
       assert.equal(profileModeOf(next), mode);
       assert.equal(
@@ -1996,7 +1997,7 @@ test('onboard-mode polling edits switch to software control before the rate writ
   const session = sessionFor(mouse);
   try {
     const before = await session.connect();
-    const state = await session.setPollingRate(8000, { confirm: true });
+    const state = (await session.setPollingRate(8000, { confirm: true })).state;
     assert.equal(state.pollingRate.current, 8000);
     assert.notEqual(state.settingsTarget, before.settingsTarget);
     assert.equal(profileModeOf(state), 2);
@@ -2021,7 +2022,7 @@ test('onboard-mode polling edits recheck the rate list software control reports'
     await first.connect();
     same.onSend = p =>
       inSoftwareMode(same, p, same.extendedRateIndex, 0x20) ? same.reply(p, [6]) : same.defaultReply(p);
-    assert.equal((await first.setPollingRate(8000, { confirm: true })).pollingRate.current, 8000);
+    assert.equal((await first.setPollingRate(8000, { confirm: true })).state.pollingRate.current, 8000);
     assert.deepEqual(
       receiverWrites(same).map(p => [p[1], p[2] & 0xf0]),
       [[8, 0x10]]
@@ -2059,7 +2060,7 @@ test('onboard-mode DPI edits recheck the DPI range software control reports', as
       inSoftwareMode(same, p, same.dpiIndex, 0x20)
         ? same.reply(p, [0, 6, 0x40, 3, 0x20])
         : same.defaultReply(p);
-    assert.equal((await first.setDpi(1600, { confirm: true })).dpi.current, 1600);
+    assert.equal((await first.setDpi(1600, { confirm: true })).state.dpi.current, 1600);
     assert.equal(writes(same).length, 0);
     assert.equal(modeSwitches(same).length, 1);
   } finally {
@@ -2131,7 +2132,7 @@ test('onboard-mode extended DPI edits switch to software control and write the w
     assert.equal(before.dpi.current, 800);
     assert.equal(before.liftOffDistance.current, 2);
     assert.equal(profileModeOf(before), 1);
-    const state = await session.setDpi(1600, { confirm: true });
+    const state = (await session.setDpi(1600, { confirm: true })).state;
     assert.equal(state.dpi.current, 1600);
     assert.equal(state.telemetry.dpiY, 1200);
     assert.equal(state.liftOffDistance.current, 2);
@@ -2191,7 +2192,9 @@ test('the configuration-source group rejects unknown modes, skips the current mo
     for (const values of [{ mode: 3 }, { mode: 2, extra: 1 }, {}])
       await assert.rejects(session.setSettingGroup('hidpp-profile-mode', values, { confirm: true }), /无效/);
     assert.equal(
-      profileModeOf(await session.setSettingGroup('hidpp-profile-mode', { mode: 1 }, { confirm: true })),
+      profileModeOf(
+        (await session.setSettingGroup('hidpp-profile-mode', { mode: 1 }, { confirm: true })).state
+      ),
       1
     );
     assert.equal(receiverWrites(mouse).length, 0);
@@ -2267,5 +2270,143 @@ test('a rejected report send ends the session with the transport message', async
     assert.equal(writes(mouse).length, 0);
   } finally {
     await session.disconnect();
+  }
+});
+
+// Causal acknowledgement uses exactly the existing reads and writes in each history.
+test('current DPI and independent XY consume only their own verified target transition', async () => {
+  const dpiDrafts = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
+  const groups = await vite.ssrLoadModule('/lib/protocols/setting-drafts.ts');
+  for (const shape of ['basic', 'extended-scalar', 'xy']) {
+    for (const history of ['own', 'mode-only', 'external-noop', 'external-profile', 'late-target']) {
+      const mouse = shape === 'basic' ? new ReceiverMouseMock() : new ReceiverExtendedMouseMock();
+      const session = sessionFor(mouse);
+      try {
+        const before = await session.connect();
+        const store = dpiDrafts.createDpiDraftStore();
+        const source = dpiDrafts.dpiScalarSource(before, 'receipt-session');
+        store.dispatch({ type: 'edit', source, raw: '1600' });
+        const submission = dpiDrafts.captureDpiSubmission(store, source);
+        const group = before.settingGroups.find(group => group.id === 'hidpp-2202-dpi');
+        const cache = new Map();
+        const values = { x: 1600, y: 1500 };
+        if (group)
+          groups.rememberSettingDraft(
+            cache,
+            `group:${group.id}`,
+            groups.settingDraftScope(before, 'receipt-session'),
+            groups.settingGroupDraftBaseline(group),
+            { fields: values, color: '' }
+          );
+        const submittedGroup = group && cache.get(`group:${group.id}`);
+        if (history === 'external-noop') {
+          mouse.profileMode = 2;
+          mouse.currentDpi = 1600;
+          if (shape === 'xy') mouse.y = 1500;
+        } else if (history === 'external-profile') mouse.activeProfile = 4;
+        else if (history === 'mode-only') {
+          mouse.onSend = packet => {
+            if (packet[1] === mouse.profileIndex && (packet[2] & 0xf0) === 0x10) {
+              mouse.currentDpi = 1600;
+              if (shape === 'xy') mouse.y = 1500;
+            }
+            mouse.defaultReply(packet);
+          };
+        } else if (history === 'late-target') {
+          mouse.onSend = packet => {
+            if (
+              (packet[1] === mouse.dpiIndex && (packet[2] & 0xf0) === 0x30) ||
+              (packet[1] === mouse.extendedIndex && (packet[2] & 0xf0) === 0x60)
+            ) {
+              mouse.profileMode = 1;
+              mouse.activeProfile = 4;
+            }
+            mouse.defaultReply(packet);
+          };
+        }
+        const result =
+          shape === 'xy'
+            ? await session.setSettingGroup(group.id, values, { confirm: true })
+            : await session.setDpi(1600, { confirm: true });
+        const ownsTransition = history !== 'external-noop' && history !== 'late-target';
+        assert.equal(!!result.transition, ownsTransition, `${shape}/${history}: receipt`);
+        assert.equal(modeSwitches(mouse).length, history === 'external-noop' ? 0 : 1);
+        assert.equal(
+          shape === 'basic' ? writes(mouse).length : extendedWrites(mouse).length,
+          ['external-noop', 'mode-only'].includes(history) ? 0 : 1
+        );
+        if (result.transition) {
+          assert.equal(
+            result.transition.before.settingsTarget,
+            history === 'external-profile'
+              ? before.settingsTarget.replace(/:3$/, ':4')
+              : before.settingsTarget
+          );
+          assert.equal(result.transition.before.dpi.current, 800);
+          assert.equal(
+            result.transition.before.telemetry.activeProfile,
+            history === 'external-profile' ? 4 : 3
+          );
+          assert.equal(result.transition.toTarget, result.state.settingsTarget);
+        }
+        const shouldConsume = history === 'own' || history === 'mode-only';
+        if (shape === 'xy') {
+          assert.equal(
+            groups.confirmSettingDraft(
+              cache,
+              `group:${group.id}`,
+              submittedGroup,
+              result.state,
+              'receipt-session',
+              true,
+              { result, group, values }
+            ),
+            shouldConsume,
+            `${shape}/${history}: exact group`
+          );
+          store.dispatch({
+            type: 'confirm',
+            submission,
+            source: dpiDrafts.dpiScalarSource(result.state, 'receipt-session'),
+            result,
+            sessionId: 'receipt-session'
+          });
+          assert.equal(
+            Object.keys(store.getSnapshot().cells).length,
+            1,
+            'group cannot consume scalar sibling'
+          );
+        } else {
+          store.dispatch({
+            type: 'confirm',
+            submission,
+            source: dpiDrafts.dpiScalarSource(result.state, 'receipt-session'),
+            result,
+            sessionId: 'receipt-session'
+          });
+          assert.equal(
+            Object.keys(store.getSnapshot().cells).length,
+            shouldConsume ? 0 : 1,
+            `${shape}/${history}: exact scalar`
+          );
+          if (group)
+            assert.equal(
+              groups.confirmSettingDraft(
+                cache,
+                `group:${group.id}`,
+                submittedGroup,
+                result.state,
+                'receipt-session',
+                false,
+                { result, group, values }
+              ),
+              false,
+              'scalar cannot consume XY sibling'
+            );
+        }
+      } finally {
+        await session.disconnect();
+      }
+    }
   }
 });

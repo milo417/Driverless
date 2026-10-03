@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError } from './core/device-error';
@@ -193,7 +194,7 @@ class Session extends HidSession<DeviceRuntimeState, RapooSnapshot> implements M
     target: WriteTarget,
     change: RapooChange,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown) throw this.fail('stale', 'Read Rapoo settings before editing.');
       const shown = structuredClone(this.shown),
@@ -232,19 +233,26 @@ class Session extends HidSession<DeviceRuntimeState, RapooSnapshot> implements M
       };
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'dpi' }, { kind: 'dpi', value }, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'dpiStage', item: stage }, { kind: 'dpi', stage, value }, consent);
   }
-  setDpiTable(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiTable(
+    stages: { x: number; y: number }[],
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'dpiTable' }, { kind: 'table', stages }, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'pollingRate' }, { kind: 'polling', value }, consent);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'activeDpiStage', item: stage }, { kind: 'stage', value: stage }, consent);
   }
 }

@@ -222,7 +222,7 @@ for (const [name, edit] of mchoseEdits) {
       assert.equal((await session.read()).writeMode, 'read-only');
       device.linkStatus = 1;
       await session.read();
-      assert.equal((await edit(session)).writeMode, 'experimental-device');
+      assert.equal((await edit(session)).state.writeMode, 'experimental-device');
       assert.equal(device.writes().length, 1);
     } finally {
       await session.disconnect();

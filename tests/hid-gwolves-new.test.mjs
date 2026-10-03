@@ -249,18 +249,18 @@ test('G-Wolves wired and receiver read truthful settings index and apply reviewe
         assert.equal(initial.sleepTimeout.current, 3);
         assert.equal(initial.settingGroups.length, 6);
         const protectedFields = structuredClone(initial.telemetry.compxSettings);
-        const afterDpi = await s.setDpiStage(7, 30000, { confirm: true });
+        const afterDpi = (await s.setDpiStage(7, 30000, { confirm: true })).state;
         assert.deepEqual(afterDpi.telemetry.dpiStages.slice(0, 6), initial.telemetry.dpiStages.slice(0, 6));
         assert.deepEqual(afterDpi.telemetry.dpiStages[6], { x: 30000, y: 30000 });
         assert.equal(afterDpi.telemetry.activeStage, 7);
         assert.deepEqual(afterDpi.telemetry.compxSettings, protectedFields);
-        assert.equal((await s.setActiveDpiStage(1, { confirm: true })).telemetry.activeStage, 1);
-        assert.equal((await s.setPollingRate(4000, { confirm: true })).pollingRate.current, 4000);
+        assert.equal((await s.setActiveDpiStage(1, { confirm: true })).state.telemetry.activeStage, 1);
+        assert.equal((await s.setPollingRate(4000, { confirm: true })).state.pollingRate.current, 4000);
         assert.equal(d.rate, 64);
-        assert.equal((await s.setLiftOffDistance(2, { confirm: true })).liftOffDistance.current, 2);
+        assert.equal((await s.setLiftOffDistance(2, { confirm: true })).state.liftOffDistance.current, 2);
         assert.equal(d.lod, 2);
-        assert.equal((await s.setMotionSync(true, { confirm: true })).motionSync.current, true);
-        assert.equal((await s.setAngleSnapping(true, { confirm: true })).angleSnapping.current, true);
+        assert.equal((await s.setMotionSync(true, { confirm: true })).state.motionSync.current, true);
+        assert.equal((await s.setAngleSnapping(true, { confirm: true })).state.angleSnapping.current, true);
         assert.deepEqual(d.debounce, [2, 5, 35, 10]);
         assert.equal(d.angle, 226);
         assert.equal(d.sleep, 180);
@@ -326,7 +326,7 @@ test('unknown raw settings hide only affected controls and survive a DPI write',
     // PR20-03: the DPI write is one targeted page command, and the readback proves the
     // unreadable rate byte survived it rather than assuming so. The rate control itself
     // stays withheld and setPollingRate is refused above.
-    const after = await s.setDpiStage(1, 800, { confirm: true });
+    const after = (await s.setDpiStage(1, 800, { confirm: true })).state;
     assert.deepEqual(after.telemetry.compxSettings, state.telemetry.compxSettings);
     assert.equal(after.telemetry.pollingRateCode, 3);
     assert.equal(d.writes.length, 1);
@@ -595,7 +595,7 @@ test('complete DPI table supports independent axes, explicit sync and stage coun
       { x: 800, y: 1600 },
       { x: 30000, y: 50 }
     ];
-    const after = await s.setDpiTable(table, { confirm: true });
+    const after = (await s.setDpiTable(table, { confirm: true })).state;
     assert.deepEqual(after.telemetry.dpiStages, table);
     assert.equal(after.telemetry.activeStage, 1);
     assert.equal(after.telemetry.dpiX, 800);
@@ -613,11 +613,11 @@ test('complete DPI table supports independent axes, explicit sync and stage coun
     const pending = s.setDpiTable(added, { confirm: true });
     added[0].x = 50;
     added.push({ x: 50, y: 50 });
-    const expanded = await pending;
+    const expanded = (await pending).state;
     assert.equal(expanded.telemetry.dpiStages.length, 3);
     assert.equal(expanded.telemetry.dpiX, 800);
     const synced = expanded.telemetry.dpiStages.map(({ x }) => ({ x, y: x }));
-    assert.deepEqual((await s.setDpiTable(synced, { confirm: true })).telemetry.dpiStages, synced);
+    assert.deepEqual((await s.setDpiTable(synced, { confirm: true })).state.telemetry.dpiStages, synced);
     const count = d.writes.length;
     await s.setDpiTable(synced, { confirm: true });
     assert.equal(d.writes.length, count);
@@ -656,28 +656,31 @@ test('structured groups preserve all other fields; signed angle and seconds cove
       ]
     );
     const click = { pressBefore: 0, releaseBefore: 50, pressAfter: 10, releaseAfter: 20 };
-    let state = await s.setSettingGroup('clickDebounce', click, { confirm: true });
+    let state = (await s.setSettingGroup('clickDebounce', click, { confirm: true })).state;
     assert.deepEqual(d.debounce, [0, 50, 10, 20]);
     assert.deepEqual(state.telemetry.dpiStages, initial.telemetry.dpiStages);
     assert.deepEqual(d.switches, [0, 1]);
     const switches = { left: 1, right: 1 },
       pending = s.setSettingGroup('switchMode', switches, { confirm: true });
     switches.right = 0;
-    state = await pending;
+    state = (await pending).state;
     assert.deepEqual(d.switches, [1, 1]);
     assert.deepEqual(state.telemetry.compxSettings.switchMode, [1, 1]);
     assert.equal(
-      (await s.setSettingGroup('competitiveMode', { enabled: 1 }, { confirm: true })).telemetry.compxSettings
-        .competitiveMode,
+      (await s.setSettingGroup('competitiveMode', { enabled: 1 }, { confirm: true })).state.telemetry
+        .compxSettings.competitiveMode,
       1
     );
-    assert.equal((await s.setAngleTuning(30, { confirm: true })).angleTuning.current, 30);
+    assert.equal((await s.setAngleTuning(30, { confirm: true })).state.angleTuning.current, 30);
     assert.equal(d.angle, 30);
-    assert.equal((await s.setAngleTuning(-30, { confirm: true })).angleTuning.current, -30);
+    assert.equal((await s.setAngleTuning(-30, { confirm: true })).state.angleTuning.current, -30);
     assert.equal(d.angle, 226);
-    assert.equal((await s.setSleepTimeout(0.5, { confirm: true })).telemetry.sleepTimeoutSeconds, 30);
-    assert.equal((await s.setSleepTimeout(35 / 60, { confirm: true })).telemetry.sleepTimeoutSeconds, 35);
-    assert.equal((await s.setSleepTimeout(10, { confirm: true })).telemetry.sleepTimeoutSeconds, 600);
+    assert.equal((await s.setSleepTimeout(0.5, { confirm: true })).state.telemetry.sleepTimeoutSeconds, 30);
+    assert.equal(
+      (await s.setSleepTimeout(35 / 60, { confirm: true })).state.telemetry.sleepTimeoutSeconds,
+      35
+    );
+    assert.equal((await s.setSleepTimeout(10, { confirm: true })).state.telemetry.sleepTimeoutSeconds, 600);
     const count = d.writes.length;
     await s.setSettingGroup('clickDebounce', click, { confirm: true });
     await s.setSettingGroup('switchMode', { left: 1, right: 1 }, { confirm: true });
@@ -749,10 +752,12 @@ test('unknown group bytes hide only their group and all new writes preserve them
         const sends = d.sends.length;
         await assert.rejects(s.setSettingGroup(id, {}, { confirm: true }));
         assert.equal(d.sends.length, sends);
-        const after = await s.setDpiTable(
-          d.stages.map(({ x, y }, i) => ({ x: i === 0 ? 800 : x, y })),
-          { confirm: true }
-        );
+        const after = (
+          await s.setDpiTable(
+            d.stages.map(({ x, y }, i) => ({ x: i === 0 ? 800 : x, y })),
+            { confirm: true }
+          )
+        ).state;
         assert.deepEqual(after.telemetry.compxSettings, before.telemetry.compxSettings);
       } finally {
         await s.disconnect();
@@ -881,7 +886,7 @@ test('DPI color edits include inactive slots and preserve the other six colors a
     const color = { r: 0, g: 255, b: 127 },
       pending = s.setDpiColor(7, color, { confirm: true });
     color.r = 255;
-    const after = await pending;
+    const after = (await pending).state;
     assert.deepEqual(after.dpiColors.colors.slice(0, 6), before.dpiColors.colors.slice(0, 6));
     assert.deepEqual(after.dpiColors.colors[6], { r: 0, g: 255, b: 127 });
     assert.deepEqual(after.telemetry.dpiStages, before.telemetry.dpiStages);
@@ -909,9 +914,9 @@ test('five basic button mappings retain a left click, preserve unknown bindings 
     await assert.rejects(s.setButtonMapping(1, 2, { confirm: true }));
     await assert.rejects(s.setButtonMapping(4, 1, { confirm: true }));
     assert.equal(d.sends.length, sends);
-    let after = await s.setButtonMapping(5, 1, { confirm: true });
+    let after = (await s.setButtonMapping(5, 1, { confirm: true })).state;
     assert.deepEqual(after.buttonMappings.buttons.find(row => row.id === 1).options, [1, 2, 3, 4, 5]);
-    after = await s.setButtonMapping(1, 2, { confirm: true });
+    after = (await s.setButtonMapping(1, 2, { confirm: true })).state;
     assert.deepEqual(after.buttonMappings.buttons.find(row => row.id === 5).options, [1]);
     assert.deepEqual(d.bindings[3], { id: 4, type: 17, data: [0, 2] });
     assert.deepEqual(after.telemetry.dpiStages, before.telemetry.dpiStages);
@@ -933,7 +938,7 @@ test('when a device starts without a known left click only restoring a left bind
     const sends = d.sends.length;
     await assert.rejects(s.setButtonMapping(2, 3, { confirm: true }));
     assert.equal(d.sends.length, sends);
-    const after = await s.setButtonMapping(3, 1, { confirm: true });
+    const after = (await s.setButtonMapping(3, 1, { confirm: true })).state;
     assert.deepEqual(after.buttonMappings.buttons.find(row => row.id === 3).options, [1]);
   } finally {
     await s.disconnect();
@@ -949,12 +954,12 @@ test('wheel settings and lift-off debounce write coupled source ranges and prese
       [1, 20]
     );
     assert.deepEqual(
-      (await s.setSettingGroup('wheelSettings', { scanLevel: 3, debounce: 240 }, { confirm: true })).telemetry
-        .compxSettings.wheelSettings,
+      (await s.setSettingGroup('wheelSettings', { scanLevel: 3, debounce: 240 }, { confirm: true })).state
+        .telemetry.compxSettings.wheelSettings,
       [3, 240]
     );
     assert.equal(
-      (await s.setSettingGroup('liftOffDebounce', { milliseconds: 0 }, { confirm: true })).telemetry
+      (await s.setSettingGroup('liftOffDebounce', { milliseconds: 0 }, { confirm: true })).state.telemetry
         .compxSettings.liftOffDebounce,
       0
     );
@@ -1002,7 +1007,7 @@ test('new color/button/wheel invalid values and hidden unknown groups do no I/O'
     );
     await assert.rejects(s.setSettingGroup('liftOffDebounce', { milliseconds: 0 }, { confirm: true }));
     assert.equal(d.sends.length, sends);
-    const after = await s.setDpiColor(1, { r: 1, g: 2, b: 3 }, { confirm: true });
+    const after = (await s.setDpiColor(1, { r: 1, g: 2, b: 3 }, { confirm: true })).state;
     assert.deepEqual(after.telemetry.compxSettings.wheelSettings, [4, 241]);
     assert.equal(after.telemetry.compxSettings.liftOffDebounce, 21);
   } finally {
@@ -1074,7 +1079,7 @@ test('wired and receiver DPI lighting use their declared selectors and apply two
     assert.equal(state.telemetry.compxSettings.lighting.brightnessSelector, 0);
     assert.ok(receiver.sends.some(q => q[4] === 2 && q[5] === 130 && q[7] === 0));
     assert.equal(
-      (await r.setSettingGroup('dpiLighting', { effect: 5 }, { confirm: true })).telemetry.compxSettings
+      (await r.setSettingGroup('dpiLighting', { effect: 5 }, { confirm: true })).state.telemetry.compxSettings
         .lighting.effect,
       5
     );
@@ -1090,7 +1095,7 @@ test('wired and receiver DPI lighting use their declared selectors and apply two
     const group = before.settingGroups.find(group => group.id === 'dpiLighting');
     assert.deepEqual(group.fields[0].options, [0, 4, 5]);
     assert.equal(group.fields[0].optionLabels[5].en, 'Breathing');
-    const after = await s.setSettingGroup('dpiLighting', { effect: 5 }, { confirm: true });
+    const after = (await s.setSettingGroup('dpiLighting', { effect: 5 }, { confirm: true })).state;
     assert.equal(after.telemetry.compxSettings.lighting.effect, 5);
     const expected = structuredClone(before.telemetry.compxSettings);
     expected.lighting.effect = 5;
@@ -1111,7 +1116,7 @@ test('wired and receiver DPI lighting use their declared selectors and apply two
     await s.setSettingGroup('dpiLighting', { effect: 5 }, { confirm: true });
     assert.equal(d.writes.length, count);
     assert.equal(
-      (await s.setSettingGroup('dpiLighting', { effect: 0 }, { confirm: true })).telemetry.compxSettings
+      (await s.setSettingGroup('dpiLighting', { effect: 0 }, { confirm: true })).state.telemetry.compxSettings
         .lighting.effect,
       0
     );
@@ -1136,7 +1141,7 @@ test('unknown wired light effect, mode or selector hides only lighting; scalar w
         const sends = d.sends.length;
         await assert.rejects(s.setSettingGroup('dpiLighting', { effect: 4 }, { confirm: true }));
         assert.equal(d.sends.length, sends);
-        const after = await s.setMotionSync(true, { confirm: true });
+        const after = (await s.setMotionSync(true, { confirm: true })).state;
         assert.deepEqual(after.telemetry.compxSettings.lighting, before.telemetry.compxSettings.lighting);
       } finally {
         await s.disconnect();
@@ -1287,7 +1292,7 @@ test('button action contract preserves the last actual left click and keeps unkn
     await assert.rejects(s.setButtonAction(5, 'mouse.left'));
     assert.equal(d.sends.length, sends);
     await s.setButtonAction(5, 'mouse.left', { confirm: true });
-    const after = await s.setButtonAction(1, 'mouse.disabled', { confirm: true });
+    const after = (await s.setButtonAction(1, 'mouse.disabled', { confirm: true })).state;
     assert.equal(after.buttonActions.buttons.find(row => row.id === 1).current, 'mouse.disabled');
     assert.deepEqual(after.buttonActions.buttons.find(row => row.id === 5).options, ['mouse.left']);
     assert.deepEqual(d.bindings.slice(2, 4), before.telemetry.compxSettings.buttonAssignments.slice(2, 4));
@@ -1441,7 +1446,7 @@ test('GW keyboard bindings round-trip both transports and preserve every other s
           assert.equal(before.buttonActions.keyboard.actionId, 'keyboard.combo');
           assert.equal(before.buttonActions.keyboard.modifierMask, 15);
           assert.equal(before.buttonActions.keyboard.usages.length, 101);
-          const after = await s.setKeyboardBinding(5, binding, { confirm: true }),
+          const after = (await s.setKeyboardBinding(5, binding, { confirm: true })).state,
             row = after.buttonActions.buttons.find(row => row.id === 5);
           assert.equal(row.current, 'keyboard.combo');
           assert.deepEqual(row.keyboard, binding);
@@ -1453,7 +1458,7 @@ test('GW keyboard bindings round-trip both transports and preserve every other s
           const count = d.writes.length;
           await s.setKeyboardBinding(5, binding, { confirm: true });
           assert.equal(d.writes.length, count);
-          const media = await s.setButtonAction(5, 'media.play-pause', { confirm: true });
+          const media = (await s.setButtonAction(5, 'media.play-pause', { confirm: true })).state;
           assert.equal(media.buttonActions.buttons.find(row => row.id === 5).keyboard, undefined);
           assert.equal(media.buttonActions.buttons.find(row => row.id === 5).current, 'media.play-pause');
         } finally {
@@ -1494,7 +1499,7 @@ test('GW keyboard validation and last-left protection reject before any I/O, pre
     await assert.rejects(s.setKeyboardBinding(5, { usage: 4, modifiers: 1 }));
     await assert.rejects(s.setButtonAction(5, 'keyboard.combo', { confirm: true }));
     assert.equal(d.sends.length, sends);
-    const after = await s.setKeyboardBinding(5, { usage: 4, modifiers: 1 }, { confirm: true });
+    const after = (await s.setKeyboardBinding(5, { usage: 4, modifiers: 1 }, { confirm: true })).state;
     assert.deepEqual(
       after.telemetry.compxSettings.buttonAssignments.slice(2, 4),
       before.telemetry.compxSettings.buttonAssignments.slice(2, 4)
@@ -1529,7 +1534,7 @@ test('GW queued keyboard edits capture parameters and reject stale, ignored or c
         binding.usage = 27;
         binding.modifiers = 15;
         if (fault === 'capture') {
-          const after = await pending;
+          const after = (await pending).state;
           assert.deepEqual(after.buttonActions.buttons.find(row => row.id === 5).keyboard, {
             usage: 6,
             modifiers: 1
@@ -1902,7 +1907,7 @@ test('GW firmware-gated macros create, replace, bind and delete with all fourtee
         assert.equal(initial.buttonActions.buttons.find(row => row.id === 4).macro.slot, 1);
         const originalBindings = structuredClone(d.nativeBindings),
           slot2 = [...d.macroSlots.get(2).data];
-        const created = await s.setMacro(3, macroEvents, { confirm: true });
+        const created = (await s.setMacro(3, macroEvents, { confirm: true })).state;
         assert.deepEqual(created.macros.slots[2].events, macroEvents);
         assert.equal(created.macros.capacity.freeBytes, 90112);
         assert.deepEqual(d.nativeBindings, originalBindings);
@@ -1911,7 +1916,7 @@ test('GW firmware-gated macros create, replace, bind and delete with all fourtee
         assert.equal(d.bindings[1].type, 17);
         const beforeReplacement = d.writes.length;
         const replacement = Array.from({ length: 55 }, (_, i) => ({ type: 'delay', milliseconds: i }));
-        const replaced = await s.setMacro(1, replacement, { confirm: true });
+        const replaced = (await s.setMacro(1, replacement, { confirm: true })).state;
         assert.deepEqual(replaced.macros.slots[0].events, replacement);
         assert.equal(replaced.macros.slots[0].references, 2);
         assert.deepEqual(
@@ -1941,7 +1946,7 @@ test('GW firmware-gated macros create, replace, bind and delete with all fourtee
         await s.setKeyboardBinding(2, { usage: 5, modifiers: 3 }, { confirm: true });
         assert.equal(d.bindings[1].type, 4);
         const beforeDelete = d.writes.length,
-          deleted = await s.deleteMacro(1, { confirm: true });
+          deleted = (await s.deleteMacro(1, { confirm: true })).state;
         assert.equal(deleted.macros.slots[0].byteLength, 0);
         assert.deepEqual(deleted.macros.slots[0].events, []);
         assert.equal(deleted.macros.slots[0].references, 0);
@@ -2195,7 +2200,7 @@ test('GW decoded macro references remain replaceable when their slot contents ar
       }),
       false
     );
-    const after = await s.setButtonAction(4, 'mouse.back', { confirm: true });
+    const after = (await s.setButtonAction(4, 'mouse.back', { confirm: true })).state;
     assert.equal(after.buttonActions.buttons.find(row => row.id === 4).current, 'mouse.back');
     assert.equal(d.writes.length, 1);
     assert.deepEqual(

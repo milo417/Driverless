@@ -38,7 +38,7 @@ for (const [pid, name] of DARMOSHARK_BATCH_MODELS.slice(0, 1))
         for (let profile = 1; profile <= 5; profile++) {
           const cmd = { kind: 'settingGroup', groupId: 'darmoshark-profile', values: { profile } };
           assert.equal(canDispatchHardwareCommand(state, s, cmd), true);
-          state = await performHardwareCommand(s, cmd);
+          state = (await performHardwareCommand(s, cmd)).state;
           assert.equal(state.telemetry.activeProfile, profile);
           assert.equal(state.settingsTarget, `${variant}:profile:${profile - 1}`);
           assert.equal(state.dpi.current, 800 + (profile - 1) * 100);
@@ -81,7 +81,7 @@ test('profile validation and absent consent perform no I/O, and a no-op performs
       await assert.rejects(() => s.setSettingGroup('darmoshark-profile', values, yes));
     await assert.rejects(() => s.setSettingGroup('darmoshark-profile', { profile: 1 }), /confirmation/);
     assert.equal(d.sends.length, count);
-    const state = await choose(s, 3);
+    const state = (await choose(s, 3)).state;
     assert.equal(state.telemetry.activeProfile, 3);
     assert.equal(d.switches().length, 0);
     assert.equal(d.saves().length, 0);
@@ -97,7 +97,7 @@ test('profile selection snapshots caller values before queueing', async () => {
     const values = { profile: 1 },
       pending = s.setSettingGroup('darmoshark-profile', values, yes);
     values.profile = 5;
-    assert.equal((await pending).telemetry.activeProfile, 1);
+    assert.equal((await pending).state.telemetry.activeProfile, 1);
   } finally {
     await s.disconnect();
   }
@@ -176,7 +176,7 @@ test('profile changes discard the previous profile optional-macro failure and re
   try {
     const before = await s.connect();
     assert.equal(before.macros, undefined);
-    const after = await choose(s, 1);
+    const after = (await choose(s, 1)).state;
     assert.equal(after.macros.slots[0].events.length, 4);
     assert.equal(after.telemetry.activeProfile, 1);
   } finally {

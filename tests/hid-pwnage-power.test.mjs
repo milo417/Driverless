@@ -66,7 +66,7 @@ for (const model of PWNAGE_MODELS)
           initial.settingGroups.some(g => g.id === 'pwnage-sleep'),
           false
         );
-        const changed = await s.setSettingGroup('pwnage-power', draft, yes);
+        const changed = (await s.setSettingGroup('pwnage-power', draft, yes)).state;
         assert.equal(changed.telemetry.sleepTimeoutSeconds, 3600);
         assert.equal(d.writes().length, 2);
         const native = fixture.vectors.find(
@@ -79,21 +79,25 @@ for (const model of PWNAGE_MODELS)
         assert.deepEqual(d.profiles[0], untouched);
         assert.equal(d.profiles[1].light, 600);
         assert.equal(d.profiles[1].sleep, 3600);
-        const off = await s.setSettingGroup(
-          'pwnage-power',
-          { lightSeconds: 30, deepEnabled: 0, deepSeconds: 1800 },
-          yes
-        );
+        const off = (
+          await s.setSettingGroup(
+            'pwnage-power',
+            { lightSeconds: 30, deepEnabled: 0, deepSeconds: 1800 },
+            yes
+          )
+        ).state;
         assert.equal(off.telemetry.sleepTimeoutSeconds, null);
         assert.equal(d.profiles[1].sleep, 65535);
         assert.equal(d.writes().length, 4);
         assert.equal(group(off).fields.find(f => f.key === 'deepEnabled').current, 0);
         assert.equal(group(off).fields.find(f => f.key === 'deepSeconds').current, 1800);
-        const draftOnly = await s.setSettingGroup(
-          'pwnage-power',
-          { lightSeconds: 30, deepEnabled: 0, deepSeconds: 3600 },
-          yes
-        );
+        const draftOnly = (
+          await s.setSettingGroup(
+            'pwnage-power',
+            { lightSeconds: 30, deepEnabled: 0, deepSeconds: 3600 },
+            yes
+          )
+        ).state;
         assert.equal(d.writes().length, 4);
         assert.equal(group(draftOnly).fields.find(f => f.key === 'deepSeconds').current, 3600);
         assert.equal(draftOnly.telemetry.sleepTimeoutSeconds, null);
@@ -126,7 +130,7 @@ test('confirmed disabled sleep retains the submitted client draft without a fals
   await s.connect();
   await s.setSettingGroup('pwnage-power', draft, yes);
   const disabled = { ...draft, deepEnabled: 0 },
-    state = await s.setSettingGroup('pwnage-power', disabled, yes);
+    state = (await s.setSettingGroup('pwnage-power', disabled, yes)).state;
   assert.deepEqual(Object.fromEntries(group(state).fields.map(f => [f.key, f.current])), disabled);
   assert.equal(state.telemetry.sleepTimeoutSeconds, null);
   assert.equal(d.profiles[0].sleep, 65535);
@@ -183,7 +187,7 @@ for (const pid of [0x2001, 0x2005])
       false
     );
     assert.ok(state.featureIssues.some(x => x.feature === 'power'));
-    assert.equal((await s.setMotionSync(false, yes)).motionSync.current, false);
+    assert.equal((await s.setMotionSync(false, yes)).state.motionSync.current, false);
     await assert.rejects(s.setSettingGroup('pwnage-power', draft, yes));
     d.unsupported.clear();
     assert.ok(group(await s.read()));
@@ -196,7 +200,7 @@ test('deep GET failure preserves independent sensor controls and raw power uncer
   const state = await s.connect();
   assert.equal(group(state), undefined);
   assert.equal(state.telemetry.sleepTimeoutSeconds, undefined);
-  assert.equal((await s.setPollingRate(500, yes)).pollingRate.current, 500);
+  assert.equal((await s.setPollingRate(500, yes)).state.pollingRate.current, 500);
   await s.disconnect();
 });
 test('profile change after first sleep SET prevents the second SET', async () => {
@@ -222,6 +226,6 @@ test('unknown coupled sleep values affect power only', async () => {
     state.settingGroups.some(g => g.id === 'pwnage-sleep'),
     false
   );
-  assert.equal((await s.setPollingRate(2000, yes)).pollingRate.current, 2000);
+  assert.equal((await s.setPollingRate(2000, yes)).state.pollingRate.current, 2000);
   await s.disconnect();
 });

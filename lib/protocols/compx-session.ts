@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import { hasValidCollectionUsage } from './core/descriptor';
 import { buttonActionRow, basicButtonRow } from './button-options';
 import {
@@ -211,43 +212,66 @@ export interface CompxSessionOptions {
 export interface CompxReadSession extends EventTarget {
   connect(): Promise<CompxDeviceState>;
   read(): Promise<CompxDeviceState>;
-  setDpi(value: number, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setPollingRate(value: number, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setDebounce(value: number, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setAngleTuning(value: number, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<CompxDeviceState>;
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>>;
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
+  setDebounce(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
+  setAngleTuning(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
+  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
   setKeyboardBinding(
     button: number,
     binding: DeviceKeyboardBinding,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState>;
-  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<CompxDeviceState>;
+  ): Promise<WriteResult<CompxDeviceState>>;
+  setButtonAction(
+    button: number,
+    actionId: string,
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>>;
   setButtonParameters(
     button: number,
     actionId: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState>;
-  setDpiColor(stage: number, color: CompxRgb, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setButtonMapping(button: number, action: number, consent: { confirm: true }): Promise<CompxDeviceState>;
-  setDpiTable(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<CompxDeviceState>;
+  ): Promise<WriteResult<CompxDeviceState>>;
+  setDpiColor(
+    stage: number,
+    color: CompxRgb,
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>>;
+  setButtonMapping(
+    button: number,
+    action: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>>;
+  setDpiTable(
+    stages: { x: number; y: number }[],
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>>;
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState>;
-  setMacro(slot: number, events: DeviceMacroEvent[], consent: { confirm: true }): Promise<CompxDeviceState>;
-  deleteMacro(slot: number, consent: { confirm: true }): Promise<CompxDeviceState>;
+  ): Promise<WriteResult<CompxDeviceState>>;
+  setMacro(
+    slot: number,
+    events: DeviceMacroEvent[],
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>>;
+  deleteMacro(slot: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>>;
   setMacroBinding(
     button: number,
     binding: DeviceMacroBinding,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState>;
+  ): Promise<WriteResult<CompxDeviceState>>;
   cancel(): void;
   disconnect(): Promise<void>;
 }
@@ -854,7 +878,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     slot: number,
     events: DeviceMacroEvent[] | undefined,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState> {
+  ): Promise<WriteResult<CompxDeviceState>> {
     const unavailable = 'Read the complete macro contents and profile references before editing.';
     return this.writeSetting({ setting: 'macro', item: slot }, consent, () => {
       const shownSlot = this.state?.macros?.slots.find(s => s.id === slot);
@@ -948,7 +972,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     button: number,
     binding: DeviceMacroBinding,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState> {
+  ): Promise<WriteResult<CompxDeviceState>> {
     const dialect = this.match.dialect as ClassicMacroDialect;
     const available = (state: CompxDeviceState, target: DeviceMacroBinding = binding) =>
       state.writeMode === 'experimental-device' &&
@@ -1277,7 +1301,11 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       return this.showState(after);
     };
   }
-  setMacro(slot: number, events: DeviceMacroEvent[], consent: { confirm: true }): Promise<CompxDeviceState> {
+  setMacro(
+    slot: number,
+    events: DeviceMacroEvent[],
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>> {
     if (this.match.dialect === 'lamzu' || this.match.dialect === 'wlmouse') {
       if (!Array.isArray(events))
         return Promise.reject(
@@ -1299,7 +1327,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       return this.macroWriteBody(slot, encodeGwolvesMacroEvents(events));
     });
   }
-  deleteMacro(slot: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  deleteMacro(slot: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     if (this.match.dialect === 'lamzu' || this.match.dialect === 'wlmouse')
       return this.classicMacroChange(slot, undefined, consent);
     return this.writeSetting({ setting: 'macro', item: slot }, consent, () => {
@@ -1317,7 +1345,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     button: number,
     binding: DeviceMacroBinding,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState> {
+  ): Promise<WriteResult<CompxDeviceState>> {
     if (this.match.dialect === 'lamzu' || this.match.dialect === 'wlmouse')
       return this.classicMacroBind(button, binding, consent);
     return this.writeSetting({ setting: 'macroBinding', item: button }, consent, () => {
@@ -1888,7 +1916,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     value: number,
     consent: { confirm: true },
     requestedStage?: number
-  ): Promise<CompxDeviceState> {
+  ): Promise<WriteResult<CompxDeviceState>> {
     // Bad input/absent consent cannot trigger even the pre-write refresh.
     return this.writeSetting(changeTarget(kind, value, requestedStage), consent, () => {
       const config = this.match.configuration;
@@ -2164,7 +2192,10 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       return this.showState(before);
     };
   }
-  setDpiTable(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<CompxDeviceState> {
+  setDpiTable(
+    stages: { x: number; y: number }[],
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>> {
     return this.writeSetting({ setting: 'dpiTable' }, consent, () => {
       const table = this.state?.dpiTable;
       if (!this.match.configuration || !this.state || !table)
@@ -2207,7 +2238,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState> {
+  ): Promise<WriteResult<CompxDeviceState>> {
     return this.writeSetting({ setting: 'settingGroup', item: id }, consent, () => {
       const group = this.state?.settingGroups?.find(group => group.id === id);
       const supportedGroup =
@@ -2374,7 +2405,11 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       });
     });
   }
-  setDpiColor(stage: number, color: CompxRgb, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setDpiColor(
+    stage: number,
+    color: CompxRgb,
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>> {
     return this.writeSetting({ setting: 'dpiColor', item: stage }, consent, () => {
       const config = this.match.configuration;
       if (!config || !this.state?.dpiColors)
@@ -2404,7 +2439,11 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       });
     });
   }
-  setButtonMapping(button: number, action: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setButtonMapping(
+    button: number,
+    action: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>> {
     return this.writeSetting({ setting: 'buttonMapping', item: button }, consent, () => {
       if (
         this.match.dialect !== 'gwolves' ||
@@ -2441,7 +2480,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     button: number,
     binding: DeviceKeyboardBinding,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState> {
+  ): Promise<WriteResult<CompxDeviceState>> {
     return this.writeSetting({ setting: 'keyboardBinding', item: button }, consent, () => {
       if (
         !this.match.configuration ||
@@ -2494,7 +2533,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
     actionId: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<CompxDeviceState> {
+  ): Promise<WriteResult<CompxDeviceState>> {
     return this.writeSetting({ setting: 'buttonParameters', item: button }, consent, () => {
       const cap = this.state?.buttonActions?.parameters?.find(cap => cap.actionId === actionId),
         max = cap?.fields.find(field => field.key === 'dpi')?.max ?? 30000;
@@ -2547,7 +2586,11 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       });
     });
   }
-  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setButtonAction(
+    button: number,
+    actionId: string,
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>> {
     return this.writeSetting({ setting: 'buttonAction', item: button }, consent, () => {
       const action = (
         this.match.dialect === 'gwolves' ? GWOLVES_BUTTON_ACTIONS : COMPX_CLASSIC_BUTTON_ACTIONS
@@ -2582,13 +2625,17 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       });
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     return this.change('dpi', value, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     return this.change('rate', value, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<CompxDeviceState>> {
     if (!Number.isInteger(stage))
       return Promise.reject(
         this.fail('unavailable', 'CompX DPI stage is not enabled.', {
@@ -2598,22 +2645,22 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       );
     return this.change('dpi', value, consent, stage);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     return this.change('stage', stage, consent);
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     return this.change('liftOffDistance', value, consent);
   }
-  setDebounce(value: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setDebounce(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     return this.change('debounce', value, consent);
   }
-  setAngleTuning(value: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setAngleTuning(value: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     return this.change('angleTuning', value, consent);
   }
-  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setSleepTimeout(minutes: number, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     return this.change('sleepTimeout', minutes, consent);
   }
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     if (typeof value !== 'boolean')
       return Promise.reject(
         this.fail('invalid-value', 'Invalid CompX boolean setting.', {
@@ -2623,7 +2670,7 @@ class Session extends HidSession<CompxDeviceState> implements CompxReadSession {
       );
     return this.change('motionSync', Number(value), consent);
   }
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<CompxDeviceState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<CompxDeviceState>> {
     if (typeof value !== 'boolean')
       return Promise.reject(
         this.fail('invalid-value', 'Invalid CompX boolean setting.', {

@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidDevice } from '../hid';
 import { groupSelectedFeatureInterfaces } from './hid-feature-group';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
@@ -169,7 +170,7 @@ class Session extends HidSession<DeviceRuntimeState, GloriousEternalSnapshot> im
     target: WriteTarget,
     change: GloriousEternalResearchChange,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown) throw this.fail('stale', 'Read a Glorious stored profile before editing.');
       const shown = structuredClone(this.shown);
@@ -196,17 +197,21 @@ class Session extends HidSession<DeviceRuntimeState, GloriousEternalSnapshot> im
       };
     });
   }
-  setDpiStage(stage: number, dpi: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    dpi: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'dpiStage', item: stage }, { kind: 'dpi-stage', stage, dpi }, consent);
   }
-  setPollingRate(hz: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(hz: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'pollingRate' }, { kind: 'polling', hz }, consent);
   }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (consent?.confirm !== true)
       return Promise.reject(
         this.fail(
@@ -243,7 +248,7 @@ class Session extends HidSession<DeviceRuntimeState, GloriousEternalSnapshot> im
     } catch (error) {
       return Promise.reject(error);
     }
-    return this.enqueue(async () => this.publish(await this.stableProfile(profile)));
+    return this.enqueue(async () => ({ state: this.publish(await this.stableProfile(profile)) }));
   }
 }
 

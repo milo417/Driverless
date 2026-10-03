@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError } from './core/device-error';
@@ -474,7 +475,11 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       return this.publish(await this.stable());
     });
   }
-  private set(kind: PwnageSetting, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  private set(
+    kind: PwnageSetting,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(SETTING_TARGETS[kind], consent, () => {
       if (!validPwnageValue(kind, value))
         throw this.fail('invalid-value', 'Invalid Pwnage setting.', {
@@ -522,7 +527,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       };
     });
   }
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return typeof value === 'boolean'
       ? this.set('motion-sync', Number(value), consent)
       : Promise.reject(
@@ -536,7 +541,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (id === 'pwnage-power') return this.setPower(values, consent);
     const field = id === 'pwnage-sleep' ? 'seconds' : id === 'pwnage-ripple' ? 'enabled' : undefined;
     if (
@@ -555,7 +560,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       );
     return this.set(id === 'pwnage-sleep' ? 'sleep' : 'ripple-control', values[field], consent);
   }
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return typeof value === 'boolean'
       ? this.set('angle-snapping', Number(value), consent)
       : Promise.reject(
@@ -586,7 +591,10 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     }
     return power;
   }
-  private setPower(values: Record<string, number>, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  private setPower(
+    values: Record<string, number>,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting({ setting: 'settingGroup', item: 'pwnage-power' }, consent, () => {
       const draft = validatePwnagePowerDraft(values);
       if (this.shown?.power?.deep === undefined || this.refreshRequired || this.powerIssue)
@@ -658,7 +666,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     button: number,
     value: { kind: number; data: number[] },
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown?.buttons || this.refreshRequired)
         throw this.fail('stale', 'Read Pwnage button assignments before editing.', {
@@ -712,7 +720,11 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       };
     });
   }
-  setButtonAction(button: number, id: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setButtonAction(
+    button: number,
+    id: string,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     try {
       return this.editButton(
         { setting: 'buttonAction', item: button },
@@ -728,7 +740,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     button: number,
     binding: DeviceKeyboardBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     try {
       return this.editButton(
         { setting: 'keyboardBinding', item: button },
@@ -744,7 +756,7 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
     target: WriteTarget,
     change: PwnageDpiChange,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown?.dpi || this.refreshRequired)
         throw this.fail('stale', 'Read Pwnage DPI before editing.', {
@@ -805,33 +817,40 @@ class Session extends HidSession<DeviceRuntimeState, Snapshot> implements MouseS
       };
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.editDpi(
       { setting: 'dpi' },
       { kind: 'value', stage: (this.shown?.dpi?.active ?? -1) + 1, value },
       consent
     );
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.editDpi({ setting: 'dpiStage', item: stage }, { kind: 'value', stage, value }, consent);
   }
-  setDpiTable(stages: { x: number; y: number }[], consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiTable(
+    stages: { x: number; y: number }[],
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.editDpi({ setting: 'dpiTable' }, { kind: 'table', stages }, consent);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.editDpi({ setting: 'activeDpiStage', item: stage }, { kind: 'active', stage }, consent);
   }
   setDpiColor(
     stage: number,
     color: { r: number; g: number; b: number },
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.editDpi({ setting: 'dpiColor', item: stage }, { kind: 'color', stage, color }, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('polling-rate', value, consent);
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.set('lod', value, consent);
   }
 }

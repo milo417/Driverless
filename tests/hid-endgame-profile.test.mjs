@@ -106,7 +106,7 @@ test('every profile edit uses native save order and independent full readback be
     const before = structuredClone(d.activePages),
       inactive = fingerprint(d.profiles[0]);
     const start = d.sends.length;
-    const after = await s.setDpi(1600, { confirm: true });
+    const after = (await s.setDpi(1600, { confirm: true })).state;
     assert.equal(after.dpi.current, 1600);
     assert.equal(after.telemetry.dpiY, 900);
     assert.equal(states.length, 2);
@@ -132,7 +132,7 @@ test('linked DPI changes preserve hidden stored Y while projecting linked axes',
     s = create(d);
   try {
     await s.connect();
-    const state = await s.setDpiStage(1, 1250, { confirm: true });
+    const state = (await s.setDpiStage(1, 1250, { confirm: true })).state;
     assert.equal(word(d.activePages[3], 4), 400);
     assert.deepEqual(state.telemetry.dpiStages[0], { x: 1250, y: 1250 });
     assert.equal(state.dpiStageControls.stageAxes[1], 'xy');
@@ -150,7 +150,7 @@ test('full X/Y group retains enabled slots and selects independent encoding for 
     assert.equal(canDispatchHardwareCommand(state, s, command), true);
     const pending = s.setSettingGroup(command.groupId, command.values, { confirm: true });
     command.values.x = 2200;
-    const after = await pending;
+    const after = (await pending).state;
     assert.deepEqual(after.telemetry.dpiStages[2], { x: 1800, y: 2000 });
     assert.equal(word(d.activePages[0], 8), 1800);
     assert.equal(word(d.activePages[3], 8), 2001);
@@ -169,11 +169,9 @@ test('stage modes preserve hidden Y, protect active slot and permit source-suppo
     const linked = await s.read();
     assert.equal(linked.dpi.axes, 'xy');
     assert.equal(linked.telemetry.dpiY, 800);
-    const split = await s.setSettingGroup(
-      'endgame-stage-2-mode',
-      { enabled: 1, independent: 1 },
-      { confirm: true }
-    );
+    const split = (
+      await s.setSettingGroup('endgame-stage-2-mode', { enabled: 1, independent: 1 }, { confirm: true })
+    ).state;
     assert.equal(split.telemetry.dpiY, 900);
     const count = d.writes;
     await assert.rejects(
@@ -218,7 +216,7 @@ test('RGB group changes enable bit plus effect bytes without touching DPI stage 
     await s.connect();
     const expected = structuredClone(d.activePages);
     const values = { enabled: 0, mode: 4, r: 27, g: 45, b: 81, brightness: 63, speed: 72 };
-    const after = await s.setSettingGroup('endgame-rgb', values, { confirm: true });
+    const after = (await s.setSettingGroup('endgame-rgb', values, { confirm: true })).state;
     expected[6].set([4, 27, 45, 81, 63, 28], 4);
     new DataView(expected[0].buffer).setUint32(12, 0x40002000, true);
     assert.equal(fingerprint(d.activePages), fingerprint(expected));
@@ -245,7 +243,7 @@ test('keyboard uses page-qualified little-endian words and all eight modifiers, 
       }),
       true
     );
-    const after = await s.setKeyboardBinding(4, { usage: 4, modifiers: 165 }, { confirm: true });
+    const after = (await s.setKeyboardBinding(4, { usage: 4, modifiers: 165 }, { confirm: true })).state;
     assert.equal(word(d.activePages[1], 10), 0x0704);
     assert.equal(d.activePages[1][21], 165);
     assert.equal(d.activePages[0][42], 7);
@@ -317,7 +315,7 @@ test('an unavailable optional firmware response leaves independently read profil
     const state = await s.connect();
     assert.equal(state.telemetry.firmware, undefined);
     assert.match(state.featureIssues[0].message, /Firmware/);
-    assert.equal((await s.setPollingRate(500, { confirm: true })).pollingRate.current, 500);
+    assert.equal((await s.setPollingRate(500, { confirm: true })).state.pollingRate.current, 500);
   } finally {
     await s.disconnect();
   }

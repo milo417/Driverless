@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { DeviceError } from './core/device-error';
@@ -383,7 +384,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     target: WriteTarget,
     change: (expected: Snapshot) => Uint8Array<ArrayBuffer>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       // Every setter funnels through here. A field this build could not read is a field it
       // cannot preserve across a write, so nothing is sent while any issue stands.
@@ -437,7 +438,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     value: number,
     stage: number | undefined,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (
       !validValkyrieDpi(value, this.candidate) ||
       (stage !== undefined && (!Number.isInteger(stage) || stage < 1 || stage > 6))
@@ -476,13 +477,17 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       consent
     );
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.setDpiValue(value, undefined, consent);
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.setDpiValue(value, stage, consent);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     const dpi = this.shown?.dpi;
     if (
       !dpi ||
@@ -508,7 +513,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       consent
     );
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     let packet: Uint8Array<ArrayBuffer>;
     try {
       packet = valkyrieRatePacket(value, this.candidate);
@@ -524,7 +529,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       consent
     );
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     const index = this.candidate.lod.indexOf(value);
     if (index < 0 || this.shown?.lod === undefined)
       return Promise.reject(
@@ -552,7 +557,7 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
     key: 'angle' | 'motion',
     value: boolean,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (typeof value !== 'boolean' || this.shown?.[key] === undefined)
       return Promise.reject(
         this.fail('invalid-value', 'Unsupported Valkyrie sensor setting.', {
@@ -576,17 +581,17 @@ class ValkyrieSession extends HidSession<DeviceRuntimeState, Snapshot> implement
       consent
     );
   }
-  setMotionSync(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setMotionSync(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.booleanSetting('motion', value, consent);
   }
-  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(value: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.booleanSetting('angle', value, consent);
   }
   setSettingGroup(
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     const group = /^valkyrie-(axes|color)-([1-6])$/.exec(id);
     if (group) {
       if (!this.shown)

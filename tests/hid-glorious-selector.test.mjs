@@ -24,7 +24,7 @@ test('Glorious consecutive stored-profile selections consume only the confirmed 
         baseline = value(group.fields[0].current);
       drafts.rememberSettingDraft(cache, key, scope(state, group), baseline, value(profile));
       const submitted = cache.get(key);
-      state = await s.setSettingGroup('gloriousStoredProfile', { profile }, { confirm: true });
+      state = (await s.setSettingGroup('gloriousStoredProfile', { profile }, { confirm: true })).state;
       const nextGroup = state.settingGroups.find(g => g.id === 'gloriousStoredProfile');
       assert.equal(
         drafts.confirmSettingDraft(
@@ -53,7 +53,7 @@ test('Glorious ordinary setting drafts retain their profile identity', async () 
     s = createGloriousSession(d, { timeoutMs: 1000 });
   try {
     const first = await s.connect(),
-      next = await s.setSettingGroup('gloriousStoredProfile', { profile: 2 }, { confirm: true });
+      next = (await s.setSettingGroup('gloriousStoredProfile', { profile: 2 }, { confirm: true })).state;
     const ordinary = {
       id: 'ordinary',
       section: 'performance',

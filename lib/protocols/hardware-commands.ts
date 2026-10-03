@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { DeviceRuntimeState, MouseSession } from './runtime';
 import type {
   DeviceKeyboardBinding,
@@ -367,7 +368,7 @@ export function canDispatchHardwareCommand(
 export function performHardwareCommand(
   session: MouseSession,
   command: HardwareCommand
-): Promise<DeviceRuntimeState> {
+): Promise<WriteResult> {
   const consent = { confirm: true } as const;
   const unsupported = () => Promise.reject(new Error('当前会话尚未提供此设置操作。'));
   switch (command.kind) {

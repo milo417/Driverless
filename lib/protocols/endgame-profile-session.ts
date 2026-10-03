@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { HidDevice, HidReport } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import type { DeviceKeyboardBinding } from './settings-types';
@@ -181,7 +182,7 @@ class Session extends HidSession<DeviceRuntimeState, EndgameProfileSnapshot> imp
     target: WriteTarget,
     change: EndgameProfileChange,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.writeSetting(target, consent, () => {
       if (!this.shown) throw this.fail('stale', 'Read the Endgame profile before writing.');
       const displayed = structuredClone(this.shown),
@@ -215,7 +216,7 @@ class Session extends HidSession<DeviceRuntimeState, EndgameProfileSnapshot> imp
       };
     });
   }
-  setDpi(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpi(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     if (!this.state?.dpi || !this.shown)
       return Promise.reject(
         this.fail('unavailable', 'The active Endgame DPI is not editable.', {
@@ -229,33 +230,41 @@ class Session extends HidSession<DeviceRuntimeState, EndgameProfileSnapshot> imp
       consent
     );
   }
-  setDpiStage(stage: number, value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setDpiStage(
+    stage: number,
+    value: number,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'dpiStage', item: stage }, { kind: 'dpi', stage, value }, consent);
   }
-  setPollingRate(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setPollingRate(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'pollingRate' }, { kind: 'rate', value }, consent);
   }
-  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setLiftOffDistance(value: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'liftOffDistance' }, { kind: 'lod', value }, consent);
   }
-  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setActiveDpiStage(stage: number, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'activeDpiStage', item: stage }, { kind: 'stage', stage }, consent);
   }
-  setAngleSnapping(enabled: boolean, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setAngleSnapping(enabled: boolean, consent: { confirm: true }): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change({ setting: 'angleSnapping' }, { kind: 'flag', mask: 8, enabled }, consent);
   }
   setDpiColor(
     stage: number,
     color: { r: number; g: number; b: number },
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change(
       { setting: 'dpiColor', item: stage },
       { kind: 'color', stage, r: color?.r, g: color?.g, b: color?.b },
       consent
     );
   }
-  setButtonAction(button: number, actionId: string, consent: { confirm: true }): Promise<DeviceRuntimeState> {
+  setButtonAction(
+    button: number,
+    actionId: string,
+    consent: { confirm: true }
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     const action = endgameProfileAction(actionId);
     if (action === undefined || action === 7)
       return Promise.reject(
@@ -274,7 +283,7 @@ class Session extends HidSession<DeviceRuntimeState, EndgameProfileSnapshot> imp
     button: number,
     binding: DeviceKeyboardBinding,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     return this.change(
       { setting: 'keyboardBinding', item: button },
       { kind: 'button', button, action: 7, usage: binding?.usage, modifiers: binding?.modifiers },
@@ -285,7 +294,7 @@ class Session extends HidSession<DeviceRuntimeState, EndgameProfileSnapshot> imp
     id: string,
     values: Record<string, number>,
     consent: { confirm: true }
-  ): Promise<DeviceRuntimeState> {
+  ): Promise<WriteResult<DeviceRuntimeState>> {
     if (!canApplyHardwareCommand(this.state ?? null, { kind: 'settingGroup', groupId: id, values }))
       return Promise.reject(
         this.fail('invalid-value', 'Invalid or unavailable Endgame setting group.', {

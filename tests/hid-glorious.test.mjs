@@ -255,7 +255,7 @@ test('one chooser selection routes split Glorious Feature interfaces and either 
   assert.equal(data.opens, 1);
   assert.equal(query.opens, 1);
   await s.setSettingGroup('gloriousStoredProfile', { profile: 2 }, { confirm: true });
-  const after = await s.setDpiStage(2, 12000, { confirm: true });
+  const after = (await s.setDpiStage(2, 12000, { confirm: true })).state;
   assert.equal(after.dpiStageControls.stages[1].value, 12000);
   assert.ok(query.sends.every(item => item.id === 5));
   assert.ok(data.sends.every(item => item.id === 4));
@@ -450,9 +450,9 @@ test('DPI and polling edits use independent complete readback and preserve opaqu
   const original = structuredClone(d.profiles);
   const s = sessionFor(d);
   await s.connect();
-  const a = await s.setDpiStage(2, 10100, { confirm: true });
+  const a = (await s.setDpiStage(2, 10100, { confirm: true })).state;
   assert.equal(a.dpiStageControls.stages[1].value, 10100);
-  const b = await s.setPollingRate(1000, { confirm: true });
+  const b = (await s.setPollingRate(1000, { confirm: true })).state;
   assert.equal(b.pollingRate.current, 1000);
   assert.equal(a.settingsTarget, 'stored-profile:1');
   assert.equal(b.settingsTarget, a.settingsTarget);
@@ -469,16 +469,16 @@ test('profile selection reads explicit slots 1–3 and copies drafts without act
   const values = { profile: 2 };
   const pending = s.setSettingGroup('gloriousStoredProfile', values, { confirm: true });
   values.profile = 3;
-  const selected = await pending;
+  const selected = (await pending).state;
   assert.equal(selected.settingGroups[0].fields[0].current, 2);
   assert.equal(selected.settingsTarget, 'stored-profile:2');
   assert.equal(mutations(d).length, 0);
   assert.equal(d.sends.at(-1).data[0], 33);
-  const edited = await s.setDpiStage(3, 12000, { confirm: true });
+  const edited = (await s.setDpiStage(3, 12000, { confirm: true })).state;
   assert.equal(edited.settingsTarget, selected.settingsTarget);
   assert.equal(d.profiles[1][14], 219);
   assert.equal(d.profiles[0][14], 15);
-  const next = await s.setSettingGroup('gloriousStoredProfile', { profile: 3 }, { confirm: true });
+  const next = (await s.setSettingGroup('gloriousStoredProfile', { profile: 3 }, { confirm: true })).state;
   assert.equal(next.settingGroups[0].fields[0].current, 3);
   assert.equal(next.settingsTarget, 'stored-profile:3');
   assert.equal(d.sends.at(-1).data[0], 49);
@@ -631,13 +631,13 @@ test('shared UI command contract dispatches selected profile and stored-stage ed
   let state = await s.connect();
   const command = { kind: 'settingGroup', groupId: 'gloriousStoredProfile', values: { profile: 2 } };
   assert.equal(commands.canDispatchHardwareCommand(state, s, command), true);
-  state = await commands.performHardwareCommand(s, command);
+  state = (await commands.performHardwareCommand(s, command)).state;
   for (const [kind, value, target] of [
     ['dpiStage', 10100, 2],
     ['pollingRate', 1000, undefined]
   ]) {
     assert.equal(actions.canDispatchHardwareWrite(state, s, kind, value, target), true);
-    state = await actions.performHardwareWrite(s, kind, value, target);
+    state = (await actions.performHardwareWrite(s, kind, value, target)).state;
   }
   assert.equal(state.settingGroups[0].fields[0].current, 2);
   assert.equal(state.dpiStageControls.stages[1].value, 10100);

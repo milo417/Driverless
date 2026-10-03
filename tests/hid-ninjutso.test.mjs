@@ -465,7 +465,7 @@ test('Ninjutso displays a 50 DPI stage the device reports but does not write bel
     const before = d.sends.length;
     await assert.rejects(s.setDpi(50, { confirm: true }), /outside the supported range/);
     assert.equal(d.sends.length, before);
-    assert.equal((await s.setDpi(100, { confirm: true })).dpi.current, 100);
+    assert.equal((await s.setDpi(100, { confirm: true })).state.dpi.current, 100);
   } finally {
     await s.disconnect();
   }
@@ -494,7 +494,7 @@ test('Ninjutso writes preserve other stages, profile and settings then verify fr
     s = sessionFor(d);
   try {
     const before = await s.connect();
-    const changed = await s.setDpi(1700, { confirm: true });
+    const changed = (await s.setDpi(1700, { confirm: true })).state;
     assert.equal(changed.dpi.current, 1700);
     assert.equal(changed.telemetry.dpiY, 1700);
     assert.deepEqual(
@@ -502,7 +502,7 @@ test('Ninjutso writes preserve other stages, profile and settings then verify fr
       [400, 800, 1700, 3200]
     );
     assert.equal(changed.telemetry.activeProfile, 0);
-    assert.equal((await s.setPollingRate(2000, { confirm: true })).pollingRate.current, 2000);
+    assert.equal((await s.setPollingRate(2000, { confirm: true })).state.pollingRate.current, 2000);
     await s.setDpi(1600, { confirm: true });
     await s.setPollingRate(8000, { confirm: true });
     assert.deepEqual(await s.read(), before);
@@ -523,14 +523,14 @@ test('Ninjutso stored-stage edits and active-stage switches use separate source 
     s = sessionFor(d);
   try {
     await s.connect();
-    const edited = await s.setDpiStage(1, 1200, { confirm: true });
+    const edited = (await s.setDpiStage(1, 1200, { confirm: true })).state;
     assert.equal(edited.dpi.current, 1600);
     assert.equal(edited.activeDpiStage.current, 3);
     assert.deepEqual(
       edited.telemetry.dpiStages.map(row => row.x),
       [1200, 800, 1600, 3200]
     );
-    const active = await s.setActiveDpiStage(1, { confirm: true });
+    const active = (await s.setActiveDpiStage(1, { confirm: true })).state;
     assert.equal(active.dpi.current, 1200);
     assert.equal(active.activeDpiStage.current, 1);
     assert.equal(active.telemetry.activeStage, 1);
@@ -590,7 +590,7 @@ test('Ninjutso battery-only no-op publishes the fresh state without a SET', asyn
     await s.connect();
     d.raw[16] = 84;
     d.raw[17] = 1;
-    const state = await s.setDpi(1600, { confirm: true });
+    const state = (await s.setDpi(1600, { confirm: true })).state;
     assert.equal(state.telemetry.batteryPercent, 84);
     assert.equal(state.telemetry.charging, true);
     assert.deepEqual(published.at(-1), state);
@@ -613,9 +613,9 @@ test('Ninjutso dormant nonzero DPI slots are protected from the source SET clear
     const count = d.sends.length;
     await assert.rejects(s.setDpi(1700, { confirm: true }));
     assert.equal(d.sends.length, count);
-    assert.equal((await s.setActiveDpiStage(2, { confirm: true })).activeDpiStage.current, 2);
+    assert.equal((await s.setActiveDpiStage(2, { confirm: true })).state.activeDpiStage.current, 2);
     assert.deepEqual([...d.raw.slice(27, 29)], [63, 0]);
-    assert.equal((await s.setPollingRate(2000, { confirm: true })).pollingRate.current, 2000);
+    assert.equal((await s.setPollingRate(2000, { confirm: true })).state.pollingRate.current, 2000);
     assert.deepEqual([...d.raw.slice(27, 29)], [63, 0]);
   } finally {
     await s.disconnect();
@@ -792,8 +792,8 @@ test('Ninjutso a queued refresh invalidates edits only when configuration change
       assert.equal(results[1].status, changed ? 'rejected' : 'fulfilled');
       assert.equal(writes(d).length, changed ? 0 : 1);
       if (!changed) {
-        assert.equal(results[1].value.telemetry.batteryPercent, 84);
-        assert.equal(results[1].value.telemetry.charging, true);
+        assert.equal(results[1].value.state.telemetry.batteryPercent, 84);
+        assert.equal(results[1].value.state.telemetry.charging, true);
       }
     } finally {
       await s.disconnect();
@@ -916,7 +916,7 @@ for (const productId of [0xae11, 0xae8a])
       assert.equal(initial.motionSync.current, true);
       const expected = d.raw.slice();
       expected[32] = 0;
-      const changed = await s.setMotionSync(false, { confirm: true });
+      const changed = (await s.setMotionSync(false, { confirm: true })).state;
       assert.equal(changed.motionSync.current, false);
       assert.deepEqual(d.raw, expected);
       assert.deepEqual(
@@ -1032,7 +1032,7 @@ for (const productId of [0xae11, 0xae8a])
           ]) {
         const expected = d.raw.slice();
         expected[31] = raw;
-        const next = await s.setLiftOffDistance(value, { confirm: true });
+        const next = (await s.setLiftOffDistance(value, { confirm: true })).state;
         assert.equal(next.liftOffDistance.current, value);
         assert.deepEqual(d.raw, expected);
         assert.deepEqual(writes(d).at(-1).data.slice(0, 9), [10, 0, 0, 1, 0, 0, 22, 0, raw]);
@@ -1111,7 +1111,7 @@ test('Ninjutso Slam-Click preserves complete settings and identity', async () =>
     for (const level of [0, 1, 2]) {
       const expected = d.raw.slice();
       expected[34] = level;
-      const next = await s.setSettingGroup('slamClick', { level }, { confirm: true });
+      const next = (await s.setSettingGroup('slamClick', { level }, { confirm: true })).state;
       assert.equal(next.settingGroups[0].fields[0].current, level);
       assert.deepEqual(d.raw, expected);
     }
@@ -1229,7 +1229,7 @@ test('Ninjutso 3950 angle writes both ends and the values around zero, preservin
     assert.deepEqual(state.angleTuning, { current: 0, min: -30, max: 30, step: 1 });
     const original = d.raw.slice();
     for (const degrees of [-30, -1, 0, 1, 30]) {
-      const next = await s.setAngleTuning(degrees, { confirm: true });
+      const next = (await s.setAngleTuning(degrees, { confirm: true })).state;
       assert.equal(next.angleTuning.current, degrees);
       const expected = original.slice();
       expected[35] = degrees & 255;
@@ -1389,7 +1389,7 @@ test('Ninjutso button tables use each sensor offset, format, prefix layout and a
           assert.deepEqual(state.buttonActions.buttons[1].keyboard, { usage: 5, modifiers: 3 });
           assert.equal(state.buttonActions.buttons[2].current, 'media.play-pause');
           assert.equal(state.telemetry.buttonAssignments.length, 7);
-          const next = await s.setButtonAction(7, 'media.calculator', { confirm: true });
+          const next = (await s.setButtonAction(7, 'media.calculator', { confirm: true })).state;
           const expected = original.slice();
           expected.set([4, 146, 1, 0], offset + 24);
           assert.deepEqual(d.raw, expected);
@@ -1417,14 +1417,14 @@ test('Ninjutso fixed actions and keyboard combinations independently read back w
     await s.connect();
     const original = d.raw.slice();
     for (const action of NINJUTSO_BUTTON_ACTIONS) {
-      const state = await s.setButtonAction(4, action.id, { confirm: true });
+      const state = (await s.setButtonAction(4, action.id, { confirm: true })).state;
       assert.equal(state.buttonActions.buttons[3].current, action.id);
       const expected = original.slice();
       expected.set(action.record, 47);
       assert.deepEqual(d.raw, expected);
     }
     for (const modifiers of [0, 1, 2, 3, 4, 7, 8, 15]) {
-      const state = await s.setKeyboardBinding(4, { usage: 88, modifiers }, { confirm: true });
+      const state = (await s.setKeyboardBinding(4, { usage: 88, modifiers }, { confirm: true })).state;
       assert.deepEqual(state.buttonActions.buttons[3].keyboard, { usage: 88, modifiers });
       assert.deepEqual([...d.raw.slice(47, 51)], [2, modifiers, 88, 0]);
     }
@@ -1434,7 +1434,7 @@ test('Ninjutso fixed actions and keyboard combinations independently read back w
     const input = { usage: 29, modifiers: 4 },
       promise = s.setKeyboardBinding(4, input, { confirm: true });
     input.usage = 4;
-    assert.deepEqual((await promise).buttonActions.buttons[3].keyboard, { usage: 29, modifiers: 4 });
+    assert.deepEqual((await promise).state.buttonActions.buttons[3].keyboard, { usage: 29, modifiers: 4 });
   } finally {
     await s.disconnect();
   }
@@ -1478,7 +1478,8 @@ test('Ninjutso last-left protection, repair and argument validation reject befor
     assert.equal(d.sends.length, count);
     await s.setButtonAction(2, 'mouse.left', { confirm: true });
     assert.equal(
-      (await s.setButtonAction(1, 'mouse.disabled', { confirm: true })).buttonActions.buttons[0].current,
+      (await s.setButtonAction(1, 'mouse.disabled', { confirm: true })).state.buttonActions.buttons[0]
+        .current,
       'mouse.disabled'
     );
   } finally {
@@ -1494,7 +1495,8 @@ test('Ninjutso last-left protection, repair and argument validation reject befor
     await assert.rejects(repair.setKeyboardBinding(2, { usage: 4, modifiers: 0 }, { confirm: true }));
     assert.equal(broken.sends.length, count);
     assert.equal(
-      (await repair.setButtonAction(2, 'mouse.left', { confirm: true })).buttonActions.buttons[1].current,
+      (await repair.setButtonAction(2, 'mouse.left', { confirm: true })).state.buttonActions.buttons[1]
+        .current,
       'mouse.left'
     );
   } finally {
@@ -1739,14 +1741,14 @@ test('Ninjutso independently reads all unbound slots, creates/replaces/deletes m
                 d.sends.filter(q => q.data[0] === 16 && q.data[5] === (selector | profile)).length >= 2
             )
           );
-          const next = await s.setMacro(6, ninjaKeys(29, 500), { confirm: true });
+          const next = (await s.setMacro(6, ninjaKeys(29, 500), { confirm: true })).state;
           assert.deepEqual(next.macros.slots[5].events, ninjaKeys(29, 500));
           assert.deepEqual(d.macros.get(40 | profile), ninjaBytes(29, 500));
           assert.deepEqual(d.raw, original);
           const count = writes(d).length;
           await s.setMacro(6, ninjaKeys(29, 500), { confirm: true });
           assert.equal(writes(d).length, count);
-          const deleted = await s.deleteMacro(6, { confirm: true });
+          const deleted = (await s.deleteMacro(6, { confirm: true })).state;
           assert.deepEqual(deleted.macros.slots[5].events, []);
           assert.deepEqual(d.macros.get(40 | profile), [0]);
           assert.ok(writes(d).every(q => q.id === 4 && q.data[0] === 7 && q.data[5] === (40 | profile)));
@@ -1766,7 +1768,7 @@ test('Ninjutso short macros cross native-event and report boundaries through the
     for (const actions of [16, 32, 150]) {
       const events = Array.from({ length: actions / 2 }, () => ninjaKeys()).flat();
       const start = writes(d).length;
-      const state = await s.setMacro(6, events, { confirm: true });
+      const state = (await s.setMacro(6, events, { confirm: true })).state;
       assert.deepEqual(state.macros.slots[5].events, events);
       assert.equal(state.macros.slots[5].byteLength, actions * 4);
       const packets = writes(d).slice(start);
@@ -1788,17 +1790,17 @@ test('Ninjutso 3395 macro bindings update the directory and deletion clears ever
   const s = sessionFor(d);
   try {
     await s.connect();
-    let state = await s.setMacroBinding(2, { slot: 6, mode: 'repeat', repeat: 7 }, { confirm: true });
+    let state = (await s.setMacroBinding(2, { slot: 6, mode: 'repeat', repeat: 7 }, { confirm: true })).state;
     assert.deepEqual(state.buttonActions.buttons[1].macro, { slot: 6, mode: 'repeat', repeat: 7 });
     assert.deepEqual([...d.raw.slice(63, 70)], [1, 5, 0, 0, 0, 0, 0]);
-    state = await s.setMacroBinding(7, { slot: 6, mode: 'toggle', repeat: 1 }, { confirm: true });
+    state = (await s.setMacroBinding(7, { slot: 6, mode: 'toggle', repeat: 1 }, { confirm: true })).state;
     assert.equal(state.macros.slots[5].references, 2);
     assert.equal(state.macros.slots[5].editable, true);
-    state = await s.setMacro(6, ninjaKeys(5), { confirm: true });
+    state = (await s.setMacro(6, ninjaKeys(5), { confirm: true })).state;
     assert.deepEqual(state.macros.slots[5].events, ninjaKeys(5));
     assert.equal(state.macros.slots[5].references, 2);
     const start = writes(d).length;
-    state = await s.deleteMacro(6, { confirm: true });
+    state = (await s.deleteMacro(6, { confirm: true })).state;
     assert.deepEqual(
       writes(d)
         .slice(start)
@@ -1838,7 +1840,7 @@ test('Ninjutso 3950 edits bound macro contents but does not guess its shifted re
       await assert.rejects(s.setMacroBinding(3, { slot: 1, mode: 'repeat', repeat: 1 }, { confirm: true }));
       assert.equal(d.sends.length, count);
       assert.deepEqual(
-        (await s.setMacro(1, ninjaKeys(5), { confirm: true })).macros.slots[0].events,
+        (await s.setMacro(1, ninjaKeys(5), { confirm: true })).state.macros.slots[0].events,
         ninjaKeys(5)
       );
       assert.deepEqual(d.raw, original);
@@ -1943,7 +1945,7 @@ test('Ninjutso macro arguments, missing consent and unbalanced events reject bef
     const input = ninjaKeys(29),
       promise = s.setMacro(1, input, { confirm: true });
     input[1].usage = 4;
-    assert.deepEqual((await promise).macros.slots[0].events, ninjaKeys(29));
+    assert.deepEqual((await promise).state.macros.slots[0].events, ninjaKeys(29));
   } finally {
     await s.disconnect();
   }

@@ -1,3 +1,4 @@
+import type { WriteResult } from './write-result';
 import type { DeviceRuntimeState, MouseSession } from './runtime';
 import {
   dpiRequestMatches,
@@ -40,7 +41,7 @@ interface HardwareActionDefinition {
   method: SessionWriteMethod;
   current: (state: DeviceRuntimeState, target?: number) => number | undefined;
   validate: (state: DeviceRuntimeState, value: number, target?: number) => boolean;
-  write: (session: MouseSession, value: number, target?: number) => Promise<DeviceRuntimeState>;
+  write: (session: MouseSession, value: number, target?: number) => Promise<WriteResult>;
 }
 
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
@@ -331,7 +332,7 @@ export function performHardwareWrite(
   kind: HardwareWriteKind,
   value: number,
   target?: number
-): Promise<DeviceRuntimeState> {
+): Promise<WriteResult> {
   if (!sessionSupportsHardwareWrite(session, kind))
     return Promise.reject(new Error('当前会话尚未提供此设置操作。'));
   return definitions[kind].write(session, value, target);
