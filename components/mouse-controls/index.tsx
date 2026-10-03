@@ -89,9 +89,10 @@ function ScyroxDemo({ onReset }: { onReset: () => void }) {
           onApplyDpi={async () => {
             throw Error('This demo uses stored Scyrox DPI stages.');
           }}
-          onApplyCommand={command => {
+          onApplyCommand={(command, onAccepted) => {
             const next = demo.applyCommand(command);
             confirmMacroDraftWrite(drafts.macros, command, next, dpiSessionId);
+            onAccepted?.(next);
             setState(next);
             setSaved(true);
             return Promise.resolve(next);
