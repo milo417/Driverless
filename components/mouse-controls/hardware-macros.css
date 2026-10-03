@@ -117,6 +117,25 @@
   overflow-y: auto;
   scrollbar-width: thin;
 }
+.hc-macro-observed-bindings {
+  margin-bottom: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.hc-macro-observed-bindings h4 {
+  margin: 0 0 4px;
+  font-size: inherit;
+  font-weight: 600;
+}
+.hc-macro-observed-bindings ul {
+  margin: 0 0 4px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.hc-macro-observed-bindings p {
+  margin: 0;
+}
 .hc-macro-events > li {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr) auto;

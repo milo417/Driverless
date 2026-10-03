@@ -180,6 +180,13 @@ function MacroSlotEditor({
 }) {
   const l = useControlText();
   const store = state.macros!;
+  const buttonActions = state.buttonActions;
+  const macroActionId = buttonActions?.macro?.actionId;
+  const observedBindings = buttonActions?.macro
+    ? buttonActions.buttons.filter(
+        button => button.current === macroActionId && button.macro?.slot === slot.id
+      )
+    : [];
   const capability = macroEditorCapabilities(store);
   const pairedTiming = capability.timing !== undefined;
   const beforeAction = capability.timing === 'before';
@@ -298,6 +305,25 @@ function MacroSlotEditor({
           </span>
         )}
       </div>
+      {observedBindings.length > 0 && (
+        <section className="hc-macro-observed-bindings">
+          <h4>{l('当前读数中的按键绑定', 'Button bindings in shown readback')}</h4>
+          <ul>
+            {observedBindings.map(button => (
+              <li key={button.id}>
+                {l(`按键 ${button.id}`, `Button ${button.id}`)}
+                {button.label && ` · ${l(button.label.zh, button.label.en)}`}
+              </li>
+            ))}
+          </ul>
+          <p className="mc-muted">
+            {l(
+              '仅列出当前读数中可识别的绑定；其他绑定记录可能未显示。',
+              'Only identifiable bindings in the shown readback are listed; other binding records may not be shown.'
+            )}
+          </p>
+        </section>
+      )}
       {slot.events === undefined ? (
         <>
           <p className="mc-muted">
@@ -334,9 +360,12 @@ function MacroSlotEditor({
               {dirty
                 ? l(
                     `替换会影响 ${slot.references} 处按键绑定。`,
-                    `Replacement affects ${slot.references} button bindings.`
+                    `Replacement affects ${slot.references} button binding${slot.references === 1 ? '' : 's'}.`
                   )
-                : l(`已绑定 ${slot.references} 处按键。`, `Assigned to ${slot.references} buttons.`)}
+                : l(
+                    `已绑定 ${slot.references} 处按键。`,
+                    `Assigned to ${slot.references} button${slot.references === 1 ? '' : 's'}.`
+                  )}
               {slot.deletable === false &&
                 l('当前无法删除已绑定宏。', ' Referenced macros cannot currently be deleted.')}
             </p>
