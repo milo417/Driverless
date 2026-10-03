@@ -1,15 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test, { after } from 'node:test';
-import React from 'react';
+import React, { act } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { createRoot } from 'react-dom/client';
+import { JSDOM } from 'jsdom';
 import { createAliasedTestServer } from './helpers/vite.mjs';
+import { ReviewKeyboard, keyboardDefinition } from './helpers/keyboard-draft-review-fixture.mjs';
 
 const vite = await createAliasedTestServer(import.meta.url);
 after(() => vite.close());
 const {
   KeyboardCanvas,
   KeyboardDraftRecovery,
+  KeyboardWorkbench,
+  keyboardDraftReviewStatus,
   keyboardDraftMatchesReadback,
   retainKeyboardDraft,
   removeKeyboardDraft
@@ -141,11 +146,72 @@ test('an Owlab Vento80 coordinate fragment retains the documented backslash matr
 
 test('key palette includes only stable basic keycodes and preserves unknown values for display', () => {
   assert.equal(new Set(KEYCODE_OPTIONS.map(key => key.value)).size, KEYCODE_OPTIONS.length);
+  assert.equal(new Set(KEYCODE_OPTIONS.map(key => key.name)).size, KEYCODE_OPTIONS.length);
   assert.ok(KEYCODE_OPTIONS.every(key => key.value <= 231 && key.value >= 0));
   assert.equal(keycodeLabel(4), 'A');
   assert.equal(keycodeLabel(224), 'Ctrl');
+  assert.equal(keycodeLabel(0x0101), '0x0101');
+  assert.equal(keycodeLabel(0x00a5), '0x00A5');
   assert.equal(keycodeLabel(0x7c00), '0x7C00');
   assert.equal(keycodeLabel(undefined), '?');
+});
+
+test('key palette exposes documented keypad, extended function and navigation codes', () => {
+  // Independent QMK basic-key facts, verified at 7a1bbf37c5c07da4ea0a162bb139083a46ef40a1.
+  const expected = [
+    [0x0053, 'KC_NUM_LOCK', 'Num Lock', 'numbers'],
+    [0x0054, 'KC_KP_SLASH', 'KP /', 'numbers'],
+    [0x0055, 'KC_KP_ASTERISK', 'KP *', 'numbers'],
+    [0x0056, 'KC_KP_MINUS', 'KP -', 'numbers'],
+    [0x0057, 'KC_KP_PLUS', 'KP +', 'numbers'],
+    [0x0058, 'KC_KP_ENTER', 'KP Enter', 'numbers'],
+    [0x0059, 'KC_KP_1', 'KP 1', 'numbers'],
+    [0x005a, 'KC_KP_2', 'KP 2', 'numbers'],
+    [0x005b, 'KC_KP_3', 'KP 3', 'numbers'],
+    [0x005c, 'KC_KP_4', 'KP 4', 'numbers'],
+    [0x005d, 'KC_KP_5', 'KP 5', 'numbers'],
+    [0x005e, 'KC_KP_6', 'KP 6', 'numbers'],
+    [0x005f, 'KC_KP_7', 'KP 7', 'numbers'],
+    [0x0060, 'KC_KP_8', 'KP 8', 'numbers'],
+    [0x0061, 'KC_KP_9', 'KP 9', 'numbers'],
+    [0x0062, 'KC_KP_0', 'KP 0', 'numbers'],
+    [0x0063, 'KC_KP_DOT', 'KP .', 'numbers'],
+    [0x0067, 'KC_KP_EQUAL', 'KP =', 'numbers'],
+    [0x0068, 'KC_F13', 'F13', 'functions'],
+    [0x0069, 'KC_F14', 'F14', 'functions'],
+    [0x006a, 'KC_F15', 'F15', 'functions'],
+    [0x006b, 'KC_F16', 'F16', 'functions'],
+    [0x006c, 'KC_F17', 'F17', 'functions'],
+    [0x006d, 'KC_F18', 'F18', 'functions'],
+    [0x006e, 'KC_F19', 'F19', 'functions'],
+    [0x006f, 'KC_F20', 'F20', 'functions'],
+    [0x0070, 'KC_F21', 'F21', 'functions'],
+    [0x0071, 'KC_F22', 'F22', 'functions'],
+    [0x0072, 'KC_F23', 'F23', 'functions'],
+    [0x0073, 'KC_F24', 'F24', 'functions'],
+    [0x0046, 'KC_PRINT_SCREEN', 'Print Screen', 'navigation'],
+    [0x0047, 'KC_SCROLL_LOCK', 'Scroll Lock', 'navigation'],
+    [0x0048, 'KC_PAUSE', 'Pause', 'navigation']
+  ];
+  for (const [value, name, label, group] of expected) {
+    assert.deepEqual(
+      KEYCODE_OPTIONS.find(key => key.value === value),
+      { value, name, label, group }
+    );
+    assert.equal(keycodeLabel(value), label);
+  }
+  const option = name => KEYCODE_OPTIONS.find(key => key.name === name);
+  for (const [main, keypad] of [
+    ['KC_ENT', 'KC_KP_ENTER'],
+    ['KC_MINS', 'KC_KP_MINUS'],
+    ['KC_EQL', 'KC_KP_EQUAL'],
+    ['KC_DOT', 'KC_KP_DOT'],
+    ['KC_SLSH', 'KC_KP_SLASH'],
+    ...Array.from({ length: 10 }, (_, digit) => [`KC_${digit}`, `KC_KP_${digit}`])
+  ]) {
+    assert.notEqual(option(main).value, option(keypad).value);
+    assert.notEqual(option(main).label, option(keypad).label);
+  }
 });
 
 test('canvas uses matrix coordinates for selection and exposes button accessibility state', () => {
@@ -215,7 +281,7 @@ test('blank legends are harmless but encoder and variant labels are never expose
   assert.equal(parse([['0,0\n\n\n\n\n\n\n\n1,0']]).kind, 'matrix');
 });
 
-test('an unfinished edit keeps its exact target as reference with no replay action', () => {
+test('an unfinished edit offers review only when the live review gate permits it', () => {
   const draft = { model: 'Vial keypad', layer: 2, row: 3, col: 4, target: 58 };
   const html = renderToStaticMarkup(
     React.createElement(KeyboardDraftRecovery, {
@@ -240,6 +306,98 @@ test('an unfinished edit keeps its exact target as reference with no replay acti
   );
   assert.match(sameDevice, /Unfinished edit: Layer 2 · row 3 · column 4/);
   assert.doesNotMatch(sameDevice, /Vial keypad/);
+  const review = renderToStaticMarkup(
+    React.createElement(KeyboardDraftRecovery, {
+      draft,
+      en: true,
+      reviewStatus: 'ready',
+      onReview() {},
+      onDismiss() {}
+    })
+  );
+  assert.match(review, />Review key<\/button>/);
+  assert.match(review, />Dismiss<\/button>/);
+  for (const status of [
+    'earlier-connection',
+    'mapping-changed',
+    'already-matches',
+    'unavailable',
+    'editing'
+  ]) {
+    const reference = renderToStaticMarkup(
+      React.createElement(KeyboardDraftRecovery, {
+        draft,
+        en: true,
+        currentSessionId: 3,
+        reviewStatus: status,
+        onReview() {},
+        onDismiss() {}
+      })
+    );
+    assert.doesNotMatch(reference, />Review key<\/button>/);
+    if (status === 'mapping-changed') assert.match(reference, /Current mapping changed/);
+    if (status === 'already-matches') assert.match(reference, /Current mapping already matches/);
+  }
+});
+
+test('review requires the same live connection, unchanged baseline and a selectable matrix position', () => {
+  const draft = { model: 'Keypad', sessionId: 1, layer: 0, row: 0, col: 0, before: 4, target: 6 };
+  const context = {
+    state: { model: 'Keypad', matrix: { rows: 2, cols: 2 }, layerCount: 2, keymap: [[[4, 5]], [[1, 1]]] },
+    layout: {
+      keys: [
+        { row: 0, col: 0 },
+        { row: 0, col: 1 }
+      ]
+    },
+    sessionId: 1,
+    live: true,
+    blocked: false,
+    activePosition: null
+  };
+  assert.equal(keyboardDraftReviewStatus(draft, context), 'ready');
+  assert.equal(keyboardDraftReviewStatus(draft, { ...context, sessionId: 2 }), 'earlier-connection');
+  for (const changed of [
+    { live: false },
+    { blocked: true },
+    { state: null },
+    { layout: null },
+    { state: { ...context.state, model: 'Other keypad' } }
+  ])
+    assert.equal(keyboardDraftReviewStatus(draft, { ...context, ...changed }), 'unavailable');
+  for (const coordinates of [
+    { layer: -1 },
+    { layer: 2 },
+    { layer: 0.5 },
+    { row: -1 },
+    { row: 2 },
+    { row: 0.5 },
+    { col: -1 },
+    { col: 2 },
+    { col: 0.5 },
+    { row: 1 }
+  ])
+    assert.equal(keyboardDraftReviewStatus({ ...draft, ...coordinates }, context), 'unavailable');
+  for (const [code, status] of [
+    [7, 'mapping-changed'],
+    [6, 'already-matches']
+  ]) {
+    assert.equal(
+      keyboardDraftReviewStatus(draft, {
+        ...context,
+        state: { ...context.state, keymap: [[[code, 5]], [[1, 1]]] }
+      }),
+      status
+    );
+  }
+  assert.equal(
+    keyboardDraftReviewStatus(draft, { ...context, activePosition: { ...draft, target: 8 } }),
+    'editing'
+  );
+  assert.equal(
+    keyboardDraftReviewStatus(draft, { ...context, activePosition: { ...draft, col: 1 } }),
+    'ready'
+  );
 });
 
 test('refresh retains a pending key only while its model, layer, matrix target and original value survive', () => {
@@ -283,4 +441,243 @@ test('sequential pending keys retain every target and other saves cannot erase t
   const replacement = { ...first, target: 9 };
   assert.deepEqual(retainKeyboardDraft(pending, replacement), [second, replacement]);
   assert.deepEqual(pending, [first, second], 'previous retained entries remain immutable');
+});
+
+test('review stages one retained key without HID, preserves another edit and clears only a verified save', async () => {
+  const dom = new JSDOM('<!doctype html><html><body><main></main></body></html>', {
+    url: 'https://driverless.test/keyboard'
+  });
+  const device = new ReviewKeyboard();
+  const hid = Object.assign(new EventTarget(), { requestDevice: async () => [device] });
+  Object.defineProperty(dom.window.navigator, 'hid', { value: hid });
+  Object.defineProperty(dom.window, 'isSecureContext', { value: true });
+  dom.window.localStorage.setItem('driverless-language', 'en');
+  const globals = {
+    window: dom.window,
+    document: dom.window.document,
+    navigator: dom.window.navigator,
+    localStorage: dom.window.localStorage,
+    IS_REACT_ACT_ENVIRONMENT: true
+  };
+  const previous = new Map(
+    Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)])
+  );
+  let mounted;
+  const click = async element => {
+    assert.ok(element, 'Expected an available control');
+    await act(async () => element.click());
+  };
+  const button = label => [...document.querySelectorAll('button')].find(item => item.textContent === label);
+  const key = (row, col) => document.querySelector(`.kw-key[aria-label^="Row ${row}, column ${col},"]`);
+  const code = name => document.querySelector(`.kw-options button[title="${name}"]`);
+  const recovery = () => [...document.querySelectorAll('.kw-recovery')];
+  const review = item =>
+    [...item.querySelectorAll('button')].find(element => element.textContent === 'Review key');
+  try {
+    for (const [name, value] of Object.entries(globals))
+      Object.defineProperty(globalThis, name, { configurable: true, writable: true, value });
+    await act(async () => {
+      mounted = createRoot(document.querySelector('main'));
+      mounted.render(React.createElement(KeyboardWorkbench));
+    });
+    const file = document.querySelector('input[type="file"]');
+    Object.defineProperty(file, 'files', {
+      value: [{ size: 200, text: async () => JSON.stringify(keyboardDefinition) }]
+    });
+    await act(async () => file.dispatchEvent(new dom.window.Event('change', { bubbles: true })));
+    await click(button('Connect and read'));
+    await click(code('KC_C'));
+    await click(key(0, 1));
+    await click(code('KC_D'));
+    assert.equal(recovery().length, 1);
+    const initialReports = device.sent.length;
+    await click(review(recovery()[0]));
+    assert.equal(device.sent.length, initialReports, 'Review must not send any HID operation');
+    assert.match(document.querySelector('.kw-change-preview').textContent, /CurrentAChange toC/);
+    assert.equal(document.activeElement, document.querySelector('.kw-editor'));
+    assert.equal(recovery().length, 2, 'The active second key is preserved before staging the first');
+    assert.equal(review(recovery()[0]), undefined, 'The active key cannot overwrite itself');
+    // A new palette choice must not silently clear the reviewed entry.
+    await click(code('KC_E'));
+    assert.equal(recovery().length, 2);
+    await click(key(1, 0));
+    const first = recovery().find(item => item.textContent.includes('column 0 → E'));
+    assert.ok(first, 'Navigating replaces the same-coordinate entry with the newer draft');
+    await click(review(first));
+    device.holdNext = true;
+    const beforeSave = device.sent.length;
+    await click(button('Save to keyboard'));
+    assert.equal(recovery().length, 2, 'An unfinished verification cannot clear the retained edit');
+    assert.equal(
+      document.querySelectorAll('.kw-recovery button').length,
+      2,
+      'Review is unavailable during a write'
+    );
+    await act(async () => device.reply());
+    assert.deepEqual(
+      device.sent.slice(beforeSave).map(report => report.slice(0, 6)),
+      [
+        [4, 0, 0, 0, 0, 0],
+        [5, 0, 0, 0, 0, 8],
+        [4, 0, 0, 0, 0, 0]
+      ],
+      'Save uses the unchanged independent baseline GET, single SET and readback GET'
+    );
+    assert.equal(device.keymap[0][0][0], 8);
+    assert.equal(recovery().length, 1);
+    assert.match(recovery()[0].textContent, /column 1 → D/);
+    assert.ok(review(recovery()[0]));
+
+    // A refresh removes the affordance while its read is in progress.
+    device.holdNext = true;
+    await click(button('Refresh'));
+    assert.equal(review(recovery()[0]), undefined);
+    await act(async () => device.reply());
+    assert.ok(review(recovery()[0]));
+
+    // The old click handler still checks refs after disconnect starts, before React renders.
+    const oldReview = review(recovery()[0]);
+    const beforeClose = device.sent.length;
+    device.closeFailure = true;
+    await act(async () => {
+      document.querySelector('[aria-label="Disconnect keyboard"]').click();
+      oldReview.click();
+    });
+    assert.equal(device.sent.length, beforeClose);
+    assert.equal(review(recovery()[0]), undefined, 'Pending close cannot stage a review');
+    device.closeFailure = false;
+    await click(document.querySelector('[aria-label="Retry disconnect"]'));
+    await act(async () => file.dispatchEvent(new dom.window.Event('change', { bubbles: true })));
+    await click(button('Connect and read'));
+    assert.match(recovery()[0].textContent, /Earlier connection/);
+    assert.equal(review(recovery()[0]), undefined, 'The same model on a new connection remains a reference');
+    await click(code('KC_F'));
+    device.rejectWrite = true;
+    await click(button('Save to keyboard'));
+    assert.match(document.querySelector('[role="alert"]').textContent, /could not be verified/);
+    assert.equal(recovery().length, 2);
+    device.rejectWrite = false;
+    await click(button('Connect and read'));
+    assert.ok(recovery().every(item => item.textContent.includes('Earlier connection')));
+    assert.ok(
+      recovery().every(item => !review(item)),
+      'Failed writes never become replayable after reconnect'
+    );
+  } finally {
+    device.closeFailure = false;
+    if (mounted) await act(async () => mounted.unmount());
+    for (const [name, descriptor] of previous) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+    dom.window.close();
+  }
+});
+
+const { KeyboardSnapshotComparison } = await vite.ssrLoadModule(
+  '/components/keyboard-snapshot-comparison.tsx'
+);
+const { parseKeyboardSnapshot } = await vite.ssrLoadModule('/lib/keyboard-snapshot.ts');
+const snapshotMarkup = (changes = {}) => {
+  const snapshot = parseKeyboardSnapshot({
+    schemaVersion: 1,
+    kind: 'via-keymap-readback',
+    definition: { name: '<Saved name>', matrix: { rows: 1, cols: 2 }, layouts: { keymap: [['0,0']] } },
+    layerCount: 2,
+    keymap: [[[0, 4]], [[1, 65535]]]
+  });
+  return renderToStaticMarkup(
+    React.createElement(KeyboardSnapshotComparison, {
+      snapshot,
+      filename: '<file>.json',
+      model: 'Editor model',
+      readback: { ...snapshot, keymap: [[[0, 4]], [[1, 0xabcd]]] },
+      layer: 0,
+      onLayer() {},
+      onRemove() {},
+      updating: false,
+      en: true,
+      ...changes
+    })
+  );
+};
+
+test('snapshot UI labels comparison provenance, full matrix counts and independent empty selected layer', () => {
+  const html = snapshotMarkup();
+  for (const text of [
+    'Saved file',
+    'Readback shown in editor',
+    'File type: VIA readback',
+    'Editor model',
+    '1 of 4 matrix positions differ across 2 layers.',
+    'No differences on layer 0; 1 on other layers.',
+    'Layer 1 · 1 difference',
+    'same keyboard or firmware',
+    'External changes appear after you use Refresh.',
+    'Comparison layer',
+    'Remove comparison'
+  ])
+    assert.ok(html.includes(text), text);
+  assert.ok(html.includes('&lt;file&gt;.json'));
+  assert.ok(html.includes('&lt;Saved name&gt;'));
+  assert.ok(!html.includes('Restore'));
+  assert.ok(!html.includes('Apply'));
+});
+
+test('snapshot UI shows hex for named and unknown values and prominently marks simulated demo files', () => {
+  const saved = parseKeyboardSnapshot({
+    schemaVersion: 1,
+    kind: 'local-keyboard-demo',
+    definition: { name: 'Demo', matrix: { rows: 1, cols: 2 } },
+    layerCount: 1,
+    keymap: [[[4, 65535]]]
+  });
+  const html = snapshotMarkup({ snapshot: saved, readback: { ...saved, keymap: [[[5, 0xabcd]]] }, layer: 0 });
+  for (const text of [
+    'Demo file — simulated values',
+    '0x0004',
+    '0x0005',
+    '0xFFFF',
+    '0xABCD',
+    '2 of 2 matrix positions differ'
+  ])
+    assert.ok(html.includes(text), text);
+  assert.equal((html.match(/<tr>/g) ?? []).length, 3);
+  const vial = snapshotMarkup({ snapshot: { ...saved, kind: 'vial-keymap-readback' } });
+  assert.ok(vial.includes('File type: Vial readback'));
+});
+
+test('snapshot UI never shows stale counts during operations and explains strict shape mismatch', () => {
+  const pending = snapshotMarkup({ updating: true });
+  assert.ok(pending.includes('Updating editor readback…'));
+  assert.ok(!pending.includes('matrix positions differ'));
+  assert.ok(!pending.includes('<table'));
+  const mismatch = snapshotMarkup({
+    readback: { matrix: { rows: 1, cols: 1 }, layerCount: 1, keymap: [[[4]]] }
+  });
+  assert.ok(mismatch.includes('These matrix sizes cannot be compared.'));
+  assert.ok(mismatch.includes('2 × 1 × 2'));
+  assert.ok(mismatch.includes('1 × 1 × 1'));
+  assert.ok(!mismatch.includes('<table'));
+});
+
+test('snapshot UI renders all 256 selected-layer differences and full all-layer summary', () => {
+  const keymap = Array.from({ length: 16 }, () => Array.from({ length: 8 }, () => Array(32).fill(4)));
+  const snapshot = parseKeyboardSnapshot({
+    schemaVersion: 1,
+    kind: 'via-keymap-readback',
+    definition: { name: 'Maximum', matrix: { rows: 8, cols: 32 } },
+    layerCount: 16,
+    keymap
+  });
+  const html = snapshotMarkup({
+    snapshot,
+    readback: { ...snapshot, keymap: keymap.map(layer => layer.map(row => row.map(() => 5))) },
+    layer: 15
+  });
+  assert.ok(html.includes('4096 of 4096 matrix positions differ across 16 layers.'));
+  assert.equal((html.match(/<tr>/g) ?? []).length, 257);
+  assert.ok(html.includes('<td>15</td><td>7</td><td>31</td>'));
+  const equal = snapshotMarkup({ snapshot, readback: snapshot });
+  assert.ok(equal.includes('No numerical differences in these 4096 matrix positions.'));
 });

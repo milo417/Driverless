@@ -147,18 +147,18 @@ test('one confirmed key write checks its baseline, sends one edit and reads it b
   const current = session(device);
   await current.connect();
   const before = device.sent.length;
-  await assert.rejects(current.setKeycode(0, 0, 0, 0x29), /Confirm/);
+  await assert.rejects(current.setKeycode(0, 0, 0, 0x58), /Confirm/);
   assert.equal(device.sent.length, before);
-  const state = await current.setKeycode(0, 0, 0, 0x29, { confirm: true, expectedKeycode: 4 });
+  const state = await current.setKeycode(0, 0, 0, 0x58, { confirm: true, expectedKeycode: 4 });
   assert.deepEqual(
     device.sent.slice(before).map(report => report.slice(0, 6)),
     [
       [4, 0, 0, 0, 0, 0],
-      [5, 0, 0, 0, 0, 0x29],
+      [5, 0, 0, 0, 0, 0x58],
       [4, 0, 0, 0, 0, 0]
     ]
   );
-  assert.equal(state.keymap[0][0][0], 0x29);
+  assert.equal(state.keymap[0][0][0], 0x58);
   assert.equal(state.keymap[0][0][1], 5);
   await current.disconnect();
 });

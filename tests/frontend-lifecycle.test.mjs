@@ -305,6 +305,7 @@ async function keyboard() {
     'KeyboardContent',
     {},
     {
+      '@/lib/keyboard-snapshot': {},
       '@/lib/hid': { getHid: () => ({ requestDevice: async () => [{}] }), downloadJson() {} },
       '@/lib/protocols/via-session': {
         parseViaDefinition: raw => raw,
