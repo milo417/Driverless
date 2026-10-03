@@ -33,6 +33,10 @@ The installed `embla-carousel-react` package did not contain a matching license,
 
 This is a direct-dependency notice inventory, not a complete transitive dependency audit. Preserve these notices with source releases. Before distributing a compiled frontend, server image or desktop package, collect the notices for the dependencies actually bundled into that artifact, including transitive packages. This change does not add a notice-copying build step or claim that every deployment artifact has already been inspected.
 
+## Native inspector headers
+
+The optional native interface inspector vendors unmodified HIDAPI 0.15.0 public headers for compilation of its strict test backend. No HIDAPI implementation or binary is bundled. Production compilation uses a separately installed HIDAPI library. The BSD licensing option is selected for these headers; original notices and all upstream license options are retained in [vendor/hidapi](vendor/hidapi/README.md), with release provenance and SHA-256 values.
+
 ## Protocol research and external comparisons
 
 OpenMouse's application at commit `02cfaebae97f42f09c201aa881e74a0965230279` declares `AGPL-3.0-or-later` and includes the GNU AGPL version 3 license. It was downloaded into a separate research workspace for static comparison. Its application source, logo, mascot and UI assets have not been added to Driverless by this work. The [code-origin audit](research/notes/audit/code-origin.md) documents the comparison and its limits; it is not a claim that an automated scan can prove originality.
