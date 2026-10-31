@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {offlineFixturePath} from './helpers/offline-capture-fixtures.mjs';
 import * as codec from '../lib/protocols/arbiterstudio-r01-codec.ts';
 import { AKITSU_MODELS, declaredAkitsuCandidate } from '../lib/protocols/arbiterstudio-r01-models.ts';
 import { SMALL, LAYOUT, reply, dpiReply, buttonBaseline, expectedPacket } from './helpers/arbiterstudio-r01-fixtures.mjs';
 
 const root = new URL('../', import.meta.url);
-const read = path => fs.readFileSync(new URL(path, root));
+const read = path => fs.readFileSync(new URL(offlineFixturePath(path), root));
 const json = path => JSON.parse(read(path));
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const directory = 'output/reviews/brand-parallel-20260912/pro/arbiterstudio-r01/';

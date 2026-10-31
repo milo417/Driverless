@@ -1,0 +1,570 @@
+{
+  "schema": 1,
+  "date": "2026-10-20",
+  "authority": "original-retained-vendor-firmware-static",
+  "hardware_observed": false,
+  "sources": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111693/firmware-prime-mini-1.0.11.bin",
+      "sha256": "e3f1a3e698cbfebc9854391c01ec945d496d2564cda299722279237dcff1eb2b",
+      "size": 41984
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_mini.scm",
+      "sha256": "b13ee6efc89314d1158046b290f1a2e8fd66a2c2a43cb259417b8fccb70cd3cd"
+    }
+  ],
+  "base_address": "0x3800",
+  "device_descriptor": {
+    "address": "0x810c",
+    "hex": "12 01 00 02 00 00 00 40 38 10 4d 18 00 01 01 02 00 01",
+    "vid": "1038",
+    "pid": "184d"
+  },
+  "configuration_descriptors": [
+    {
+      "address": "0x809c",
+      "type": 2,
+      "hex": "09 02 6d 00 04 01 00 a0 c8"
+    },
+    {
+      "address": "0x80a5",
+      "type": 4,
+      "hex": "09 04 00 00 01 03 01 02 00"
+    },
+    {
+      "address": "0x80ae",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 62 00"
+    },
+    {
+      "address": "0x80b7",
+      "type": 5,
+      "hex": "07 05 81 03 0c 00 01"
+    },
+    {
+      "address": "0x80be",
+      "type": 4,
+      "hex": "09 04 01 00 01 03 00 00 00"
+    },
+    {
+      "address": "0x80c7",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 5e 00"
+    },
+    {
+      "address": "0x80d0",
+      "type": 5,
+      "hex": "07 05 82 03 10 00 01"
+    },
+    {
+      "address": "0x80d7",
+      "type": 4,
+      "hex": "09 04 02 00 01 03 00 00 00"
+    },
+    {
+      "address": "0x80e0",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 1e 00"
+    },
+    {
+      "address": "0x80e9",
+      "type": 5,
+      "hex": "07 05 83 03 40 00 01"
+    },
+    {
+      "address": "0x80f0",
+      "type": 4,
+      "hex": "09 04 03 00 01 03 00 00 00"
+    },
+    {
+      "address": "0x80f9",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 25 00"
+    },
+    {
+      "address": "0x8102",
+      "type": 5,
+      "hex": "07 05 84 03 40 00 01"
+    }
+  ],
+  "control_report_descriptor": {
+    "address": "0x8074",
+    "length": 37,
+    "hex": "06 c0 ff 09 01 a1 01 06 c1 ff 15 00 26 ff 00 75 08 09 f0 95 40 81 02 09 f1 95 40 91 02 09 f2 96 02 02 b1 02 c0",
+    "items": [
+      {
+        "offset": 0,
+        "prefix": "0x6",
+        "type": 1,
+        "tag": 0,
+        "value": 65472,
+        "bytes": "06 c0 ff"
+      },
+      {
+        "offset": 3,
+        "prefix": "0x9",
+        "type": 2,
+        "tag": 0,
+        "value": 1,
+        "bytes": "09 01"
+      },
+      {
+        "offset": 5,
+        "prefix": "0xa1",
+        "type": 0,
+        "tag": 10,
+        "value": 1,
+        "bytes": "a1 01"
+      },
+      {
+        "offset": 7,
+        "prefix": "0x6",
+        "type": 1,
+        "tag": 0,
+        "value": 65473,
+        "bytes": "06 c1 ff"
+      },
+      {
+        "offset": 10,
+        "prefix": "0x15",
+        "type": 1,
+        "tag": 1,
+        "value": 0,
+        "bytes": "15 00"
+      },
+      {
+        "offset": 12,
+        "prefix": "0x26",
+        "type": 1,
+        "tag": 2,
+        "value": 255,
+        "bytes": "26 ff 00"
+      },
+      {
+        "offset": 15,
+        "prefix": "0x75",
+        "type": 1,
+        "tag": 7,
+        "value": 8,
+        "bytes": "75 08"
+      },
+      {
+        "offset": 17,
+        "prefix": "0x9",
+        "type": 2,
+        "tag": 0,
+        "value": 240,
+        "bytes": "09 f0"
+      },
+      {
+        "offset": 19,
+        "prefix": "0x95",
+        "type": 1,
+        "tag": 9,
+        "value": 64,
+        "bytes": "95 40"
+      },
+      {
+        "offset": 21,
+        "prefix": "0x81",
+        "type": 0,
+        "tag": 8,
+        "value": 2,
+        "bytes": "81 02"
+      },
+      {
+        "offset": 23,
+        "prefix": "0x9",
+        "type": 2,
+        "tag": 0,
+        "value": 241,
+        "bytes": "09 f1"
+      },
+      {
+        "offset": 25,
+        "prefix": "0x95",
+        "type": 1,
+        "tag": 9,
+        "value": 64,
+        "bytes": "95 40"
+      },
+      {
+        "offset": 27,
+        "prefix": "0x91",
+        "type": 0,
+        "tag": 9,
+        "value": 2,
+        "bytes": "91 02"
+      },
+      {
+        "offset": 29,
+        "prefix": "0x9",
+        "type": 2,
+        "tag": 0,
+        "value": 242,
+        "bytes": "09 f2"
+      },
+      {
+        "offset": 31,
+        "prefix": "0x96",
+        "type": 1,
+        "tag": 9,
+        "value": 514,
+        "bytes": "96 02 02"
+      },
+      {
+        "offset": 34,
+        "prefix": "0xb1",
+        "type": 0,
+        "tag": 11,
+        "value": 2,
+        "bytes": "b1 02"
+      },
+      {
+        "offset": 36,
+        "prefix": "0xc0",
+        "type": 0,
+        "tag": 12,
+        "value": 0,
+        "bytes": "c0"
+      }
+    ],
+    "report_ids": [],
+    "usage_page": "0xffc0",
+    "usage": "0x0001",
+    "input_bytes": 64,
+    "output_bytes": 64,
+    "feature_bytes": 514
+  },
+  "command_table": {
+    "address": "0x817c",
+    "record_bytes": 12,
+    "rows": [
+      {
+        "command": "0x1",
+        "get": "0x5bc8",
+        "set": "0x5fec"
+      },
+      {
+        "command": "0x6",
+        "get": "0x5bc8",
+        "set": "0x5df4"
+      },
+      {
+        "command": "0x7",
+        "get": "0x5fdc",
+        "set": "0x5fc8"
+      },
+      {
+        "command": "0x8",
+        "get": "0x5bc8",
+        "set": "0x5fa8"
+      },
+      {
+        "command": "0x10",
+        "get": "0x5f84",
+        "set": "0x5bc8"
+      },
+      {
+        "command": "0x11",
+        "get": "0x5bc8",
+        "set": "0x5e64"
+      },
+      {
+        "command": "0x13",
+        "get": "0x5bc8",
+        "set": "0x5f64"
+      },
+      {
+        "command": "0x20",
+        "get": "0x5dfc",
+        "set": "0x5f38"
+      },
+      {
+        "command": "0x21",
+        "get": "0x5bc8",
+        "set": "0x5d80"
+      },
+      {
+        "command": "0x22",
+        "get": "0x5bc8",
+        "set": "0x5da4"
+      },
+      {
+        "command": "0x23",
+        "get": "0x5db4",
+        "set": "0x5dc8"
+      },
+      {
+        "command": "0x27",
+        "get": "0x5bc8",
+        "set": "0x5ddc"
+      },
+      {
+        "command": "0x29",
+        "get": "0x5c1c",
+        "set": "0x5c40"
+      },
+      {
+        "command": "0x2a",
+        "get": "0x5c64",
+        "set": "0x5c98"
+      },
+      {
+        "command": "0x2b",
+        "get": "0x5bec",
+        "set": "0x5c00"
+      },
+      {
+        "command": "0x2c",
+        "get": "0x5cc8",
+        "set": "0x5efc"
+      },
+      {
+        "command": "0x2d",
+        "get": "0x5cfc",
+        "set": "0x5ebc"
+      },
+      {
+        "command": "0x2e",
+        "get": "0x5d6c",
+        "set": "0x5e94"
+      },
+      {
+        "command": "0x2f",
+        "get": "0x5e82",
+        "set": "0x5bc8"
+      },
+      {
+        "command": "0x31",
+        "get": "0x5bd0",
+        "set": "0x5e28"
+      }
+    ]
+  },
+  "version": {
+    "string_address": "0x816a",
+    "get_handler": "0x5f84",
+    "bounded_copy": "0x7ec2",
+    "without_hash_response_hex": "90 31 2e 30 2e 31 31 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "with_hash_response_hex": "90 31 2e 30 2e 31 31 20 2b 62 33 30 30 36 31 62 63 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "fresh_disassembly": "prime-mini-original-thumb-disassembly.txt",
+  "excerpts": "contract-thumb-excerpts.txt",
+  "verification": "original binary SHA, exact device and control-report descriptor bytes, full USB configuration walk, all20 command callback rows, literal string and64-byte fixture sizes asserted",
+  "scope": {
+    "device": "SteelSeries Prime Mini wired",
+    "vid": "0x1038",
+    "pid": "0x184d",
+    "firmware": "1.0.11",
+    "production_policy": "experimental-device in coordinating implementation; native research itself read-only",
+    "vendor_code_executed": false,
+    "usb_io_performed": false,
+    "rea_sessions_opened": 0
+  },
+  "transport": {
+    "canonical_payload_bytes": 64,
+    "api_report_id": 0,
+    "api_report_id_is_usb_payload_byte": false,
+    "usage_page": "0xffc0",
+    "usage": 1,
+    "interface_number": 3,
+    "command": "Output report via SET_REPORT bmRequestType0x21 bRequest9 report_type2 wIndex3",
+    "response": "Interrupt IN endpoint0x84,64 bytes",
+    "sync_interface": {
+      "usage_page": "0xff00",
+      "usage": 1,
+      "interface_number": 2,
+      "interrupt_endpoint": "0x83"
+    },
+    "feature_route": {
+      "report_type": 3,
+      "bytes": 514,
+      "different_from_normal_output_input_exchange": true
+    },
+    "native_locations": [
+      "0x5958",
+      "0x5a36",
+      "0x5b30",
+      "0x6018",
+      "0x6040"
+    ]
+  },
+  "packet_fields": {
+    "polling_get": {
+      "request_prefix": [
+        171
+      ],
+      "response_prefix": [
+        "0xab",
+        "selector"
+      ],
+      "selectors": {
+        "1": 1000,
+        "2": 500,
+        "3": 250,
+        "4": 125
+      },
+      "read_handler": "0x5bec"
+    },
+    "presets_get": {
+      "request_prefix": [
+        173
+      ],
+      "response_fields": {
+        "0": "0xad",
+        "1": "count",
+        "2": "active_index",
+        "3..12": "five little-endian uint16 sensor units,50DPI/unit"
+      },
+      "read_handler": "0x5cfc"
+    },
+    "active_get": {
+      "request_prefix": [
+        174
+      ],
+      "response_prefix": [
+        "0xae",
+        "active_index"
+      ],
+      "read_handler": "0x5d6c"
+    },
+    "single_get": {
+      "request_prefix": [
+        "0xac",
+        "index0..4"
+      ],
+      "response_prefix": [
+        "0xac",
+        "enabled_boolean",
+        "u16le_units_low",
+        "u16le_units_high"
+      ],
+      "read_handler": "0x5cc8"
+    },
+    "presets_set": {
+      "prefix": [
+        "0x2d",
+        "count",
+        "active_index",
+        "five u16le sensor units"
+      ],
+      "valid_count": [
+        1,
+        5
+      ],
+      "active_must_be_less_than_count": true,
+      "copies_all_five_slots": true,
+      "native_per_unit_bounds": false,
+      "write_handler": "0x5ebc"
+    },
+    "polling_set": {
+      "prefix": [
+        "0x2b",
+        "selector1..4"
+      ],
+      "write_handler": "0x5c00"
+    },
+    "active_set": {
+      "prefix": [
+        "0x2e",
+        "index"
+      ],
+      "index_must_be_less_than_count": true,
+      "write_handler": "0x5e94"
+    },
+    "save": {
+      "prefix": [
+        "0x11"
+      ],
+      "write_handler": "0x5e64",
+      "writes_profile_records": [
+        0,
+        1,
+        2
+      ]
+    },
+    "generic_write_ack": {
+      "prefix": [
+        "original_low7_command",
+        0
+      ],
+      "proves_value_accepted": false
+    }
+  },
+  "preservation_contract": [
+    "Start from current AD response; do not invent factory presets.",
+    "Preserve count,active index,and all five stored uint16 values unless that specific field is requested to change.",
+    "Preserve inactive zero values; native2D copies all ten bytes.",
+    "Only synthesize requested new CPI within vendor50..18000 in50DPI increments; do not infer arbitrary uint16 values are safe from missing firmware bounds.",
+    "Read AD/AE/AB after the relevant setter and compare requested+preserved fields; generic00 ack alone is insufficient.",
+    "Use explicit save only after successful read-back; save writes flash.",
+    "Abort malformed,wrong-opcode,wrong-size,invalid-count/active/selector snapshots before constructing writes.",
+    "Serialize exchanges; match response opcode; timeout/error invalidates snapshot."
+  ],
+  "limitations": [
+    "Static acceptance and transport construction,not physical-device or browser capture.",
+    "Only exact supplied wired1038:184d firmware1.0.11 independently examined.",
+    "GET operations require Output command transport even though their semantic intent is read-only.",
+    "No measured USB timing,persistence endurance,disconnect behavior or operating-system framing was observed.",
+    "0xa9 configuration getter/setter does not establish unrestricted live debounce support.",
+    "Vendor scm read_polling_rate incoming declaration omits echoed0xab; native dispatcher plus sync translator establish echoed opcode layout."
+  ],
+  "raw_artifacts": {
+    ".mouselab-local/openmouse-strengthen-20261020/native/prime-mini-original-thumb-disassembly.txt": {
+      "sha256": "84bb2ea3df668463cc2e3d0069064a878381888fca7e0fa6eb86dc476fc80e5b",
+      "bytes": 328992
+    },
+    ".mouselab-local/openmouse-strengthen-20261020/native/native-byte-verification.json": {
+      "sha256": "4fec98d498a990694eaed1c04d891eb989843704cf0d51e1bb44bd5f64c7a34e",
+      "bytes": 7835
+    },
+    ".mouselab-local/openmouse-strengthen-20261020/native/contract-thumb-excerpts.txt": {
+      "sha256": "3c09187332af02e7e368c24dd7308dafd4d8e7efc0931a5d0d7ffe878b38c3f4",
+      "bytes": 18060
+    },
+    ".mouselab-local/openmouse-strengthen-20261020/native/verify_native_contract.py": {
+      "sha256": "8a129d7debb313e2b25c68b79d027c49b8651778fa7bead2249547d16f29e3e5",
+      "bytes": 3571
+    }
+  },
+  "fresh_analysis_tool": {
+    "name": "GNU objdump (GNU Binutils)",
+    "version": "2.46.0.20260210",
+    "command": "arm-none-eabi-objdump -D -b binary -m arm --disassembler-options=force-thumb --adjust-vma=0x3800 <original firmware path>",
+    "executes_target": false
+  },
+  "runtime_firmware_refresh_20261021": {
+    "authority": "existing-model-specific-original-firmware-qualification; runtime-boundary-repair",
+    "native_qualification_changed": false,
+    "hardware_observed": false,
+    "original_or_firmware_executed": false,
+    "request_prefix": [
+      144,
+      1
+    ],
+    "request_payload_bytes": 64,
+    "response_bytes": 64,
+    "identity": "existing exact full version/build constant with this model own decoder; not image authentication",
+    "per_configuration_cycle": "full firmware GET -> complete existing settings reads -> full firmware GET; raw frames equal",
+    "stable_snapshot_cycles": 2,
+    "firmware_gets_per_stable_snapshot": 4,
+    "write_windows": [
+      "fresh preSET/stale-display preflight",
+      "independent postSET/preSAVE",
+      "independent postSAVE"
+    ],
+    "raw_preservation": "all previously included model-specific raw fields remain in complete snapshot clones",
+    "new_test": "tests/hid-steelseries-firmware-refresh.test.mjs",
+    "new_test_count_all_families": 123,
+    "negative_control": "PrimePlus already implemented this behavior and remains unchanged",
+    "existing_family_validation": "338 cases:336 initial passes; two exact command-offset assertions updated for expanded cycles and passed targeted rerun",
+    "limits": [
+      "No real firmware change without disconnect demonstrated",
+      "No flash image authentication or atomic identity guarantee",
+      "AfterSAVE identity mismatch cannot undo already-issued SET/SAVE; it rejects completion/publication"
+    ],
+    "local_evidence": ".mouselab-local/strengthen-goal-20261021/steelseries-firmware-refresh/"
+  }
+}

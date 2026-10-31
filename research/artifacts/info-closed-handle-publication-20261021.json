@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-21",
+  "scope": [
+    "wallhack-info",
+    "sony-inzone-info",
+    "glorious-v2pro-info"
+  ],
+  "status": "fixed and independently reviewed",
+  "hardwareVerified": false,
+  "problem": "A closed HID handle observed after the final response or during a synchronous state observer could still return a successful snapshot",
+  "change": "Require opened immediately before statechange dispatch and after dispatch/check, preserving initial open path",
+  "sourcePins": {
+    "lib/protocols/glorious-v2pro-session.ts": "a219da486f47443be934fbda2d4886c75b4abd64b194f323a703c7fdc12df300",
+    "lib/protocols/inzone-info-session.ts": "174fa2e09adae219829b25ccb99f90b2db516b33b0561969f8717189a621394a",
+    "lib/protocols/wallhack-info-session.ts": "157bba0f5d41416f6b0331a86d8d29f6616926c6cd94c5a6fece8c5f2dd5a3af"
+  },
+  "regression": {
+    "file": "tests/hid-info-closed-handle.test.mjs",
+    "sha256": "a95d4fd7a331a354100f5e7681bc7c29b629b38fa3cd5e8357d6b2a99047668e",
+    "baseline": {
+      "pass": 6,
+      "fail": 12
+    },
+    "after": {
+      "pass": 18,
+      "fail": 0
+    },
+    "adjacentCombinedPass": 158,
+    "adjacentCombinedFail": 0
+  },
+  "independentReview": {
+    "baseline": {
+      "pass": 12,
+      "fail": 12
+    },
+    "after": {
+      "pass": 24,
+      "fail": 0
+    },
+    "manifest": ".mouselab-local/strengthen-goal-20261021/info-closed-handle-independent/manifest.json",
+    "manifestSha256": "ad4e0251821a96cdeabd6524ca9ed6265a2428430b37211e346860e44747239d",
+    "reportSha256": "bdd45eb0d2972708923f7d6005844f11190a7e4d836613dbdc7b91f97e88e8bf",
+    "parentPinsVerified": 17,
+    "parentReproduced": true,
+    "literalPeers": true
+  },
+  "integration": {
+    "inventoryCoverageHarnessRuntimeTests": 47,
+    "fail": 0,
+    "lint": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "bounds": [
+    "Only closure observable before publication or method return is covered",
+    "Already-dispatched event cannot be retracted; failure terminates the operation and session",
+    "No claim about asynchronous close completing after method return",
+    "No browser, hardware, vendor or firmware execution",
+    "These changes postdate whole verification wave8"
+  ],
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/closed-handle-followup"
+}

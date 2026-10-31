@@ -43,7 +43,11 @@ class Receiver extends EventTarget {
     assert.equal(id,0);
     const q=this.sends.at(-1),key=`${q[4]}:${q[5]}`;
     let reply;
-    if(this.productId===0x006b&&!this.extendedReads&&!['0:129','0:133','1:129','1:130','1:128','0:131','1:143'].includes(key)&&q[5]>=128){
+    // Explicit source-defined synthetic axis mode, separate from unmodified
+    // captures. Undefined means unsupported; tests must opt into known mode.
+    if(key==='1:141'&&[0,1].includes(this.axisMode)){
+      reply=Array(64).fill(0);reply.splice(0,8,0xa1,0,2,2,1,0x8d,1,this.axisMode);
+    }else if(['1:139','1:141'].includes(key)||this.productId===0x006b&&!this.extendedReads&&!['0:129','0:133','1:129','1:130','1:128','0:131','1:143'].includes(key)&&q[5]>=128){
       reply=Array(64).fill(0);reply.splice(0,6,0xa2,0,2,q[3],q[4],q[5]);
     }else if(q[4]===4){
       reply=Array(64).fill(0);reply.splice(0,6,this.data.macros?0xa1:0xa2,0,2,q[3],4,q[5]);
@@ -173,9 +177,9 @@ test('wired profile 1 replays captured target-2 reads and enables only the verif
     if(record)return new DataView(Uint8Array.from(record.responses.at(-1)).buffer);
     // Synthetic sensor fallback; this request was absent from the hardware capture.
     if(sent[4]===1&&sent[5]===0x8f){const reply=Array(64).fill(0);reply.splice(0,7,0xa1,0,2,1,1,0x8f,0);return new DataView(Uint8Array.from(reply).buffer);}
-    // These three reads were added from SHA-pinned official source after the
+    // These reads were added from SHA-pinned official source after the
     // hardware capture. An unserviced A2 response must hide only the new group.
-    if(['2:129','1:138','1:147','0:153','4:129'].includes(`${sent[4]}:${sent[5]}`)){
+    if(['2:129','1:138','1:147','0:153','4:129','1:139','1:141'].includes(`${sent[4]}:${sent[5]}`)){
       const unsupported=Array(64).fill(0);unsupported.splice(0,7,0xa2,0,2,sent[3],sent[4],sent[5],1);
       return new DataView(Uint8Array.from(unsupported).buffer);
     }
@@ -369,7 +373,7 @@ test('inactive stage writes use captured whole-table frames without switching th
 
 test('receiver exposes all read DPI slots and applies inactive first/last slots with exact independent whole-table vectors',async()=>{
   assert.equal(receiverStages.usb,'373e:006b');assert.equal(receiverStages.physicalHidAccess,false);
-  const d=new Receiver();d.data=structuredClone(receiverStages.baseline);
+  const d=new Receiver();d.data=structuredClone(receiverStages.baseline);d.axisMode=0;
   const original=structuredClone(d.data),s=create(d);
   try{
     const before=await s.connect();
@@ -394,7 +398,7 @@ test('receiver exposes all read DPI slots and applies inactive first/last slots 
 });
 
 test('receiver selects stored DPI slots without changing their values using independent source-defined SET vectors',async()=>{
-  const d=new Receiver();d.data=structuredClone(receiverStages.baseline);
+  const d=new Receiver();d.data=structuredClone(receiverStages.baseline);d.axisMode=0;
   const original=structuredClone(d.data),s=create(d);
   // Official setActiveDPI: 64 bytes, target 2, length 2, page 1, command 2,
   // profile 1, one-based stage at byte 7. These vectors do not call an encoder.
@@ -427,7 +431,7 @@ test('receiver selects stored DPI slots without changing their values using inde
 
 test('receiver stage selection rejects stale stage, profile, table, rate, and firmware before SET',async()=>{
   for(const fault of ['stage','profile','table','rate','model-id']){
-    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
+    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);d.axisMode=0;const s=create(d);
     try{
       await s.connect();
       if(fault==='table')d.data.table[3]=194;
@@ -441,7 +445,7 @@ test('receiver stage selection rejects stale stage, profile, table, rate, and fi
 
 test('receiver stage selection needs exact ACK and full independent readback after a single SET',async()=>{
   for(const fault of ['ignored','table','rate','profile','stage','model-id','ack']){
-    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
+    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);d.axisMode=0;const s=create(d);
     try{
       await s.connect();
       if(fault==='ignored')d.ignoreWrite=true;
@@ -465,7 +469,7 @@ test('receiver stage selection needs exact ACK and full independent readback aft
 
 test('receiver queued stage selection and value editing never overwrite a newer verified state',async()=>{
   for(const second of [s=>s.setActiveDpiStage(1,{confirm:true}),s=>s.setDpiStage(5,6500,{confirm:true})]){
-    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
+    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);d.axisMode=0;const s=create(d);
     try{
       await s.connect();
       const results=await Promise.allSettled([s.setActiveDpiStage(5,{confirm:true}),second(s)]);
@@ -478,7 +482,7 @@ test('receiver queued stage selection and value editing never overwrite a newer 
 
 test('receiver inactive-slot edits reject stale active slot, profile, table, and polling rate before SET',async()=>{
   for(const fault of ['stage','profile','table','rate']){
-    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
+    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);d.axisMode=0;const s=create(d);
     try{
       await s.connect();
       if(fault==='table')d.data.table[3]=194;
@@ -491,7 +495,7 @@ test('receiver inactive-slot edits reject stale active slot, profile, table, and
 
 test('receiver inactive-slot writes require stored readback and preserve unrelated XY and active slot after a single SET',async()=>{
   for(const fault of ['ignored','other-y','active']){
-    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
+    const d=new Receiver();d.data=structuredClone(receiverStages.baseline);d.axisMode=0;const s=create(d);
     try{
       await s.connect();
       if(fault==='ignored')d.ignoreWrite=true;
@@ -507,7 +511,7 @@ test('receiver inactive-slot writes require stored readback and preserve unrelat
 });
 
 test('receiver queued slot edits retain their invocation snapshot and never overwrite the first verified change',async()=>{
-  const d=new Receiver();d.data=structuredClone(receiverStages.baseline);const s=create(d);
+  const d=new Receiver();d.data=structuredClone(receiverStages.baseline);d.axisMode=0;const s=create(d);
   try{
     await s.connect();
     const results=await Promise.allSettled([s.setDpiStage(1,450,{confirm:true}),s.setDpiStage(5,6500,{confirm:true})]);

@@ -1,0 +1,83 @@
+[
+  {
+    "name": "DPI SET with separate axis words and stage RGB",
+    "source": "valkyrie-54f33508.js",
+    "sha256": "75e727d663293b6f86d5dea0b47094e00d0dca2e3e9988dc1874cdb8619e8ca6",
+    "startByte": 8685,
+    "endByteExclusive": 9151,
+    "rangeSha256": "ae1c08eabad19eb16e82a8ed982c91904c359acce32f976ff05318399c4a10f8",
+    "utf8": "setDPI=async(t,e,i)=>{const n=new Uint8Array(64);n[0]=this.Set_设置SENSORDPI参数,n[1]=t>7?0:t,n[2]=e;const s=i.length;n[3]=s;let r=!0;for(let a=0;a<s;a++)if(i[a].rgb!==0){r=!1;break}if(r)return;for(let a=0;a<s;a++){const l=i[a].x;n[8+a*2]=l&255,n[9+a*2]=l>>8;const u=i[a].y;n[24+a*2]=u&255,n[25+a*2]=u>>8;const f=i[a].rgb,y=M.numToRgb(f);n[40+a*3]=y.r,n[41+a*3]=y.g,n[42+a*3]=y.b}const c=await this.sendMsg(n,o.Bit7);return c&&await this.vendorSleep(),c};getDPI="
+  },
+  {
+    "name": "DPI GET eight-stage decoding",
+    "source": "valkyrie-54f33508.js",
+    "sha256": "75e727d663293b6f86d5dea0b47094e00d0dca2e3e9988dc1874cdb8619e8ca6",
+    "startByte": 9144,
+    "endByteExclusive": 9481,
+    "rangeSha256": "79cf0a34548ff29b4e85487b0ce1b3ea47592c84c29c6bbcedca88e314809797",
+    "utf8": "getDPI=async(t=0)=>{const e=await this.commonMsg(new Uint8Array([this.Get_获取SENSORDPI参数,t>7?0:t]),o.Bit7);if(e===void 0)return;const i=e[2],n=8,s=[];for(let r=0;r<n;r++){const c=e[8+r*2]|e[9+r*2]<<8,a=e[24+r*2]|e[25+r*2]<<8,l=e[40+r*3]<<16|e[41+r*3]<<8|e[42+r*3];s.push({x:c,y:a,rgb:l})}return{current:i,dpis:s}};setSilentHeight="
+  },
+  {
+    "name": "sensor availability gate",
+    "source": "valkyrie-app.js",
+    "sha256": "8f7ce688bbc38d767608e44050ffbb25e4498dd3202318714864530b05488d8d",
+    "startByte": 1663773,
+    "endByteExclusive": 1663932,
+    "rangeSha256": "3b5cf45b27e98ad1d5cc73baecd5374ca972cea4b4171e09c3c104ecb3f1fee7",
+    "utf8": "supportIndependentXyDpi=()=>{const t=w.getCurrentDevice().deviceType.sensor;return[\"PAW3395\",\"PAW3399\",\"PAW3950\",\"PAW3955\"].includes(t)};_isInitializingDevice="
+  },
+  {
+    "name": "runtime model 2914",
+    "source": "valkyrie-app.js",
+    "sha256": "8f7ce688bbc38d767608e44050ffbb25e4498dd3202318714864530b05488d8d",
+    "startByte": 579331,
+    "endByteExclusive": 579630,
+    "rangeSha256": "eaa2c67d8d1d31aac533b7caa0f66a58967fb86b880f7f4821b287a9a365474c",
+    "utf8": "{id:2914,vid:14154,pid:41761,name:\"mouse_ry6608_g11_3395_8k_8k\",displayName:\"VK M5\",type:\"mouse\",sensor:\"PAW3395\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:26e3,min:50,delt:50},other:{defaultDPI:[400,800,1200,1600,3200,5200],defaultCurrentDPI:2,lowLatency:809}},{id:"
+  },
+  {
+    "name": "runtime model 3090",
+    "source": "valkyrie-app.js",
+    "sha256": "8f7ce688bbc38d767608e44050ffbb25e4498dd3202318714864530b05488d8d",
+    "startByte": 583549,
+    "endByteExclusive": 583850,
+    "rangeSha256": "32dc1be09a09976ea08ec59e9fdfc10775b3a7529907042a71f37736a8dfa785",
+    "utf8": "{id:3090,vid:14154,pid:41752,name:\"ry6601_g11yjzc683311_1k_1k\",displayName:\"VK M5 Lite\",type:\"mouse\",sensor:\"PAW3311\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:24e3,min:50,delt:50},other:{defaultDPI:[800,1200,2e3,5e3,8e3,12e3],defaultCurrentDPI:2,lowLatency:106}},{id:"
+  },
+  {
+    "name": "runtime model 3395",
+    "source": "valkyrie-app.js",
+    "sha256": "8f7ce688bbc38d767608e44050ffbb25e4498dd3202318714864530b05488d8d",
+    "startByte": 588695,
+    "endByteExclusive": 589028,
+    "rangeSha256": "c4ca94a9c33e91937489a4bfcabde4c2087de0358e87d97f8e19bbd701b1dd1e",
+    "utf8": "{id:3395,vid:14154,pid:41768,name:\"mouse_ry6608_g11yjzc68_3950_8k_8k\",displayName:\"VK M5 PRO\",type:\"mouse\",sensor:\"PAW3950\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:42e3,min:50,delt:50},other:{defaultDPI:[400,800,1200,1600,3200,5200],defaultCurrentDPI:2,dpiDoubleStartValue:3e4,isCountDown:!0}},{id:"
+  },
+  {
+    "name": "runtime model 3572",
+    "source": "valkyrie-app.js",
+    "sha256": "8f7ce688bbc38d767608e44050ffbb25e4498dd3202318714864530b05488d8d",
+    "startByte": 589024,
+    "endByteExclusive": 589381,
+    "rangeSha256": "7dd0fd4c2a259e8879828c5ed52fcaa5f01e873914c9bc0224e81c43f994b6d4",
+    "utf8": "{id:3572,vid:14154,pid:41768,name:\"mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k\",displayName:\"VK M5 PRO\",type:\"mouse\",sensor:\"PAW3950\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:42e3,min:50,delt:50},other:{defaultDPI:[400,800,1200,1600,3200,5200],defaultCurrentDPI:2,dpiDoubleStartValue:3e4,isCountDown:!0,lowLatency:802}},{id:"
+  },
+  {
+    "name": "DPI UI per-record replacement",
+    "source": "valkyrie-66507183.js",
+    "sha256": "4a762fb35fa15e04768428ac86acfeb9643cd7e62400a0063546958cd12124d7",
+    "startByte": 5611,
+    "endByteExclusive": 5781,
+    "rangeSha256": "1435e69963f17ab6a2d421171dae9e28dc508a6863140ca2e7084c66fcfbba27",
+    "utf8": "N=(t,u,o)=>{if(!c){ae.error(g.请开启DPI后设置,L.toastOptions);return}e.dpiList=[...e.dpiList.slice(0,x),{x:t,y:u,rgb:o},...e.dpiList.slice(x+1)],j(e.dpiList[x])},V="
+  },
+  {
+    "name": "DPI UI axis gate",
+    "source": "valkyrie-66507183.js",
+    "sha256": "4a762fb35fa15e04768428ac86acfeb9643cd7e62400a0063546958cd12124d7",
+    "startByte": 7560,
+    "endByteExclusive": 7638,
+    "rangeSha256": "0cf0f39452fd2b3e5bf5c34f0ebd521c1ce0fb366b26b50cd9b73a88ce5d6363",
+    "utf8": "L.supportIndependentXyDpi()&&(Y.getLocalStorage(\"dpi独立设置\")??!1)),[_,X]"
+  }
+]

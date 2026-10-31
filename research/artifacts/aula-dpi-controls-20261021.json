@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "authority": "retained-original-manufacturer-native-host-static",
+  "vendorDistribution": "https://www.aulastar.com/AULA%20HUB.zip",
+  "packageSha256": "f18f4bfa2a6d66f24bed8d2c17b61eff8530ebc9ad0615344f72003f5bf9db08",
+  "packageVersion": "Aula Hub Setup1.1.22",
+  "hardwareObserved": false,
+  "vendorCodeExecuted": false,
+  "firmwareExecuted": false,
+  "sources": [
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/f18f4bfa2a6d66f2/container-04.asar-extracted/dist/assets/index-npIkQlTa.js",
+      "bytes": 2389170,
+      "sha256": "0b97fd16dc42ad77da883c318af8924318aeebd759270c944518c8afe7278090",
+      "spans": [
+        {
+          "name": "b3",
+          "startByte": 1261401,
+          "endByte": 1262842,
+          "sha256": "9d8179a846a7bf9cfbce43cbf7acfa5b7212216acedeb1ce438fc27953db500f"
+        },
+        {
+          "name": "bl",
+          "startByte": 1262848,
+          "endByte": 1263557,
+          "sha256": "17adfb1959d20fe2507db023f1ceeba87cdfb2ec162e34f2559a5643f4006fd5"
+        },
+        {
+          "name": "FH",
+          "startByte": 1263558,
+          "endByte": 1264577,
+          "sha256": "5f3c7e9851f23c389a8fbcfdfd573b01a45979e95dabcf918ac1df3e300318b1"
+        }
+      ]
+    },
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/f18f4bfa2a6d66f2/container-04.asar-extracted/dist/assets/Mouse-Btys7r-O.js",
+      "bytes": 53075,
+      "sha256": "68674b3b52da0c9c1de7b24f1c7918e7bdac1dfa51cb077c408e7926cb1fbce6",
+      "spans": [
+        {
+          "name": "P",
+          "startByte": 12931,
+          "endByte": 13241,
+          "sha256": "a2e70707f4bae65c3f8f69ba260bfae5166a9c8fede9228c9b2de42a9a1823aa"
+        },
+        {
+          "name": "w",
+          "startByte": 13241,
+          "endByte": 13539,
+          "sha256": "a47a2b167e3990aff2cced6894d39a98f3992072992a75843bf93c4e2646b6d6"
+        },
+        {
+          "name": "init",
+          "startByte": 26072,
+          "endByte": 26511,
+          "sha256": "f01e788440ea168940731705dab0ee138a6fa33e0a737a107ddaeab9c9302ec3"
+        },
+        {
+          "name": "Read_Mouse_Flash",
+          "startByte": 28190,
+          "endByte": 29004,
+          "sha256": "2b8fce940c984a6cc29aa05609e47e3555be64aac635cf1cb2b03703c0c4f463"
+        },
+        {
+          "name": "Get_Device_Eeprom_Buffer",
+          "startByte": 30165,
+          "endByte": 30365,
+          "sha256": "ea8bb51da1e352b8ae6a50139fc8857d8031bcc35b18c44329c5be53c20836e5"
+        },
+        {
+          "name": "Get_Device_ProfileIndex",
+          "startByte": 30365,
+          "endByte": 30472,
+          "sha256": "7c6902c2cef2380b41514e6ace0b022c8bc5c42339278fbb0034c0c787f8f161"
+        },
+        {
+          "name": "Update_Mouse_Info",
+          "startByte": 30775,
+          "endByte": 33653,
+          "sha256": "1cf9727a5e69aaaa280e46ce34525d01a6eb3041d9e67b9bbcc01c6b92f49e24"
+        },
+        {
+          "name": "Update_Mouse_Dpi",
+          "startByte": 33653,
+          "endByte": 33904,
+          "sha256": "cf6312e4d2905d7fde900ff33716b4cf83bf5be0085ef7404999a235cd3280b8"
+        },
+        {
+          "name": "Set_Device_Eeprom_Value",
+          "startByte": 34082,
+          "endByte": 34338,
+          "sha256": "d806fd892f21c9d2ed6ecf61f5a153d163f9aeeeab4e8a204a848caaf14b631f"
+        },
+        {
+          "name": "Set_Device_Eeprom_Array",
+          "startByte": 34338,
+          "endByte": 34838,
+          "sha256": "e130de7ea669b554aa1d0eb5fdf7e1984002abcd3deab5e28797c7d2c07911ea"
+        },
+        {
+          "name": "get_Crc",
+          "startByte": 35339,
+          "endByte": 35419,
+          "sha256": "4e31a1d0fa60daa498ce131f67e42af35c6d7bcc50ea67cb8dd19646e663db03"
+        },
+        {
+          "name": "Get_MS_CurrentDPI",
+          "startByte": 38441,
+          "endByte": 38624,
+          "sha256": "984067a115fe27f7aa9126f93d993dbc44873eaef1bd475f98b7c110a0b9ffb8"
+        },
+        {
+          "name": "getDPIArray",
+          "startByte": 38624,
+          "endByte": 38748,
+          "sha256": "5258c464c7730e3d316671ffe2807238e1c1622e49873c18ffaf9cf612110b3c"
+        },
+        {
+          "name": "Set_MS_DPIValue",
+          "startByte": 38868,
+          "endByte": 39157,
+          "sha256": "218fdcc2b11bb0af1c6ae5f0d28127d3c575f2bee446a2851acbd7adf2a0f7e2"
+        },
+        {
+          "name": "Set_MS_CurrentDPI",
+          "startByte": 39350,
+          "endByte": 39466,
+          "sha256": "a1c7da66a73a30cf0906c6c1c29e30e75e74a0f4ae4222479565f98382d7a880"
+        }
+      ]
+    },
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/f18f4bfa2a6d66f2/container-04.asar-extracted/dist/assets/dpi-aqerznqq.js",
+      "bytes": 3164,
+      "sha256": "61cf71c30996cb94cf5c21edd32c000104b3f1a2ed7ffc0897a864a5a7249d46",
+      "spans": [
+        {
+          "name": "constructor",
+          "startByte": 343,
+          "endByte": 1083,
+          "sha256": "9cd6b8c63e547ea64b954c94295b8234fce4149589247bfe07532f93c2f6bc1b"
+        },
+        {
+          "name": "getDpiInfo",
+          "startByte": 1590,
+          "endByte": 2558,
+          "sha256": "5b7635323ef860aa5daf51023157e96999ebc76b4a0dba2bb8e5f3dfbd603ac9"
+        },
+        {
+          "name": "getDpiRank",
+          "startByte": 2558,
+          "endByte": 2696,
+          "sha256": "d2a2a24491202ff69dd585dbea8822dd75bd17dc4b6f174d259fbf06fb16b48b"
+        },
+        {
+          "name": "setDpiRank",
+          "startByte": 2696,
+          "endByte": 2816,
+          "sha256": "e1c5cf4609e9e69b8bde20b1ec66ef8302b3ef2122d818bf122b7e0a68558b94"
+        },
+        {
+          "name": "setDpiInfo",
+          "startByte": 2816,
+          "endByte": 3073,
+          "sha256": "8fa8d4c4457550c5d6b2eebdc9c7fa6556383f4a1d414e51696c20a95b7d1f11"
+        }
+      ]
+    },
+    {
+      "path": "output/reviews/pro-protocol-execution-20260910/native-b/packages/f18f4bfa2a6d66f2/container-04.asar-extracted/dist/assets/info-D6QzriqS.js",
+      "bytes": 9829,
+      "sha256": "54e4a1f5f81278b7cbf27d722bb22f39a2954a6830c774356c2044cbdeb7cec8",
+      "spans": [
+        {
+          "name": "initModule",
+          "startByte": 846,
+          "endByte": 937,
+          "sha256": "79cae33eb45b183cc227b31fe5edd8d1860efe23a54961d872641c0003f660a5"
+        },
+        {
+          "name": "initDevice",
+          "startByte": 937,
+          "endByte": 1284,
+          "sha256": "4b419c4998e15edc923b461e49a7adda15cdafbf657adbe949ec3915a996632b"
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "vid": 13652,
+    "adapterId": "aula-native-eeprom",
+    "lanes": [
+      {
+        "pid": 62737,
+        "mid": [
+          5,
+          8
+        ],
+        "type": 2,
+        "connection": "wired"
+      },
+      {
+        "pid": 62933,
+        "mid": [
+          5,
+          8
+        ],
+        "type": 0,
+        "connection": "receiver"
+      },
+      {
+        "pid": 64310,
+        "mid": [
+          4,
+          7
+        ],
+        "type": 3,
+        "connection": "wired"
+      }
+    ],
+    "cid": 132,
+    "firmwareGate": "No firmware-build gate is established by these host sources. Existing descriptor/PID/actual CID-MID-type/profile and live raw-data checks select this experimental path.",
+    "excluded": [
+      "PID64309 (FB35) sensor branch not explicit",
+      "MID9 V3 SE sensor mapping unresolved",
+      "asymmetric DPI records",
+      "extension-mode DPI records",
+      "incomplete readback",
+      "other PID/MID/type combinations"
+    ]
+  },
+  "transport": {
+    "reportId": 8,
+    "payloadBytes": 16,
+    "usagePage": 65282,
+    "usage": 2,
+    "readOpcode": 8,
+    "writeOpcode": 7,
+    "address": "big endian bytes2/3",
+    "lengthByte": 4,
+    "dataOffset": 5,
+    "transportChecksum": "(reportId8 + all16 payload bytes) mod256 =85",
+    "response": "matching command, status0, request address/length for GET, valid transport checksum"
+  },
+  "layout": {
+    "stageCount": {
+      "address": 2,
+      "length": 2,
+      "checksum": "sum mod256=85"
+    },
+    "active": {
+      "address": 4,
+      "length": 2,
+      "zeroBased": true,
+      "checksum": "sum mod256=85"
+    },
+    "dpi": {
+      "base": 12,
+      "stride": 4,
+      "slots": 8,
+      "baseEncoding": "raw=dpi/50-1; record=[rawLo,rawLo,(rawHi<<2)|(rawHi<<6),85-sum(first3)] mod256",
+      "disabledSlots": "read and preserve raw bytes, never synthesize defaults"
+    },
+    "colors": {
+      "base": 44,
+      "stride": 4,
+      "edited": false
+    }
+  },
+  "implementation": {
+    "min": 100,
+    "max": 26000,
+    "step": 100,
+    "rangeReason": "Conservative intersection of explicit3395 base range50..26000, native3950 base range50..30000, and originalUI grid100; no extension-mode conversion.",
+    "stageCountWritable": false,
+    "colorWritable": false,
+    "activeStageWritable": true,
+    "recordWriteBytes": 4,
+    "activeWriteBytes": 2,
+    "completeReadBytes": 260,
+    "snapshotSamples": 2,
+    "profileAndIdentityBracketing": true,
+    "knownMasksMustMatch": true,
+    "preflight": "fresh whole snapshot matches invocation-time displayed snapshot",
+    "readback": "fresh repeated independent GETs must match target and all260 bytes; transport ACK is insufficient",
+    "uncertainWrite": "no retries or guessed rollback; require explicit refresh after readback conflict, close on transport timeout/rejection/cancellation",
+    "persistenceClaim": false
+  },
+  "vectors": [
+    {
+      "slot": 0,
+      "dpi": 100,
+      "address": 12,
+      "record": [
+        1,
+        1,
+        0,
+        83
+      ],
+      "hex": "0700000c0401010053000000000000e1"
+    },
+    {
+      "slot": 0,
+      "dpi": 400,
+      "address": 12,
+      "record": [
+        7,
+        7,
+        0,
+        71
+      ],
+      "hex": "0700000c0407070047000000000000e1"
+    },
+    {
+      "slot": 0,
+      "dpi": 26000,
+      "address": 12,
+      "record": [
+        7,
+        7,
+        136,
+        191
+      ],
+      "hex": "0700000c04070788bf000000000000e1"
+    },
+    {
+      "slot": 7,
+      "dpi": 800,
+      "address": 40,
+      "record": [
+        15,
+        15,
+        0,
+        55
+      ],
+      "hex": "07000028040f0f0037000000000000c5"
+    }
+  ],
+  "activeVector": {
+    "index": 2,
+    "count": 3,
+    "address": 4,
+    "record": [
+      2,
+      83
+    ],
+    "hex": "070000040202530000000000000000eb"
+  },
+  "caveats": [
+    "Native host source is not firmware dispatch or physical acceptance evidence.",
+    "The original getDPIArray returns cached values; independent Driverless reads use actual GET08.",
+    "The original UI may reset count/default stages and overwrite both axes; Driverless never imports those initialization behaviors.",
+    "Original decoder fallback mappings and higher DPI extension behavior are not enabled."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "physicalIo": false,
+  "logicalGetRequests": 56,
+  "logicalSettingWrites": 0,
+  "snapshotsMatched": 2,
+  "allRecordedFramesConsumed": true,
+  "sourceCaptureSha256": "0e797fdc9c90a38f9c619c81c60a533ef55c81ba4dd615f6dd7108766c714738",
+  "macroA2Preserved": true
+}

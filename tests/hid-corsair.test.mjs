@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test,{after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
-const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}});
+const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 after(()=>vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/corsair-codec.ts');
 const {getHardwareDpiAxes}=await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
@@ -105,4 +105,36 @@ test('disconnect, cancellation, ownership and late open release the HID device w
   const d=new Device(),api=new EventTarget(),s=session(d,{hidApi:api});await s.connect();const other=session(d);await assert.rejects(other.connect(),/already open/);await other.disconnect();assert.equal(d.opened,true);
   const event=new Event('disconnect');event.device=d;api.dispatchEvent(event);await tick();await assert.rejects(s.setDpi(1600,consent));assert.equal(d.writes.length,0);await s.disconnect();assert.equal(d.opened,false);
   const late=new Device();let release;late.onOpen=()=>new Promise(resolve=>{release=()=>{late.opened=true;resolve();};});const pending=session(late,{timeoutMs:30});const connected=pending.connect();while(!release)await tick();pending.cancel();await assert.rejects(connected,/cancelled/);release();await tick();await pending.disconnect();assert.equal(late.opened,false);assert.equal(late.sends.length,0);
+});
+
+// Synchronous publication callbacks may close the session before the method returns.
+for (const [publicationModel, publicationOptions] of [['Corsair', {}]]) for (const operation of ['connect', 'read', 'write', 'no-op']) test(`${publicationModel} publication cancellation wave5 ${operation}`, async () => {
+  const device = new Device(); Object.assign(device, publicationOptions);
+  const metrics = {io:0, closes:0, disconnects:0, published:0, cancelledAt:0};
+  const mutations = () => device.writes.length;
+  const edit = (s, state, changed) => s.setDpi(changed ? 1200 : state.dpi.current, {confirm:true});
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { metrics.io++; return original(...args); };
+  }
+  const close = device.close.bind(device); device.close = (...args) => { metrics.closes++; return close(...args); };
+  const s = session(device);
+  s.addEventListener('disconnect', () => metrics.disconnects++);
+  let state;
+  try {
+    if (operation !== 'connect') state = await s.connect();
+    const writesBefore = mutations();
+    s.addEventListener('statechange', event => { state ??= event.detail; metrics.published++; metrics.cancelledAt = metrics.io; s.cancel(); });
+    const pending = operation === 'connect' ? s.connect() : operation === 'read' ? s.read() : edit(s, state, operation === 'write');
+    await assert.rejects(pending, /cancel/i);
+    assert.equal(metrics.published, 1); assert.equal(metrics.disconnects, 1);
+    assert.equal(metrics.io, metrics.cancelledAt, 'No protocol I/O after publication cancellation');
+    if (operation === 'write') assert.ok(mutations() > writesBefore, 'Changed intent exercises native SET');
+    else assert.equal(mutations(), writesBefore, 'Connect/read/no-op do not issue setting writes');
+    const stoppedAt = metrics.io;
+    await assert.rejects(s.read(), /cancel/i); await assert.rejects(s.connect(), /cancel/i);
+    if (state) await assert.rejects(edit(s, state, true));
+    s.cancel(); await s.disconnect(); await s.disconnect();
+    assert.equal(metrics.io, stoppedAt); assert.equal(metrics.published, 1);
+    assert.equal(metrics.disconnects, 1); assert.equal(metrics.closes, 1); assert.equal(device.opened, false);
+  } finally { await s.disconnect(); }
 });

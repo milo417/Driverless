@@ -1,8 +1,10 @@
+import { type PulsarVAdapterMatch, matchPulsarVAdapter } from './pulsar-vmouse-match';
+export { type PulsarVAdapterMatch, matchPulsarVAdapter } from './pulsar-vmouse-match';
 import type { DeviceSettingGroup } from './settings-types';
 import { createHidCloser } from './hid-close';
 import type { DeviceRuntimeState } from './runtime';
-import { PULSAR_DEVICES } from './adapter-metadata';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
+
+import type { HidApi, HidDevice } from '../hid';
 import {
   encodePulsarVDpiColorWrite, decodePulsarVBattery, decodePulsarVAngleTune, encodePulsarVAngleTuneWrite, encodePulsarVAngleSnapWrite,
   decodePulsarVBoolean,
@@ -16,21 +18,11 @@ import {
   encodePulsarVRead,
   encodePulsarVDpiWrite, encodePulsarVSelectionWrite, encodePulsarVPollingWrite, PULSAR_V_POLLING_RATES,
   encodePulsarVLodWrite, encodePulsarVMotionSyncWrite, PULSAR_V_LOD,
+  encodePulsarVMouseLedWrite, encodePulsarVDongleLedWrite,
+  decodePulsarVDebounce, encodePulsarVDebounceWrite, PULSAR_V_DEBOUNCE,
   type PulsarVDpiStage,
   type PulsarVQuery,
 } from './pulsar-vmouse-codec';
-
-export interface PulsarVAdapterMatch {
-  adapterId: 'pulsar-vmouse-config';
-  model: string;
-  vendorId: number;
-  productId: number;
-  connection: 'wired' | 'receiver';
-  expectedMousePid: number;
-  writeMode: 'experimental-device';
-  hardwareVerified: false;
-  evidence: string[];
-}
 export interface PulsarVDeviceState {
   adapterId: 'pulsar-vmouse-config';
   model: string;
@@ -43,6 +35,7 @@ export interface PulsarVDeviceState {
   activeDpiStage: NonNullable<DeviceRuntimeState['activeDpiStage']>;
   pollingRate: NonNullable<DeviceRuntimeState['pollingRate']>;
   liftOffDistance?:{current:number;options:number[]};
+  debounce?:NonNullable<DeviceRuntimeState['debounce']>;
   motionSync?:{current:boolean};
   angleSnapping?:{current:boolean};
   angleTuning?:{current:number;min:number;max:number;step:number};
@@ -53,8 +46,11 @@ export interface PulsarVDeviceState {
     sensorSettings?:number[];
     angleSnapRaw?:number;
     angleTuneRaw?:number[];
+    mouseLed?:number[];
+    dongleLed?:number;
     dpiStageColors:number[][];
     liftOffDistanceRaw?:number;
+    debounceRaw?:number;
     firmware: string;
     activeProfile: number;
     dpiX: number;
@@ -82,6 +78,7 @@ export interface PulsarVReadSession extends EventTarget {
   setActiveDpiStage(stage: number, consent?: { confirm: true }): Promise<PulsarVDeviceState>;
   setPollingRate(value: number, consent?: { confirm: true }): Promise<PulsarVDeviceState>;
   setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<PulsarVDeviceState>;
+  setDebounce(value:number,consent?:{confirm:true}):Promise<PulsarVDeviceState>;
   setMotionSync(value:boolean,consent?:{confirm:true}):Promise<PulsarVDeviceState>;
   setDpiColor(stage:number,color:{r:number;g:number;b:number},consent?:{confirm:true}):Promise<PulsarVDeviceState>;
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<PulsarVDeviceState>;
@@ -98,74 +95,6 @@ interface FeatureDevice extends HidDevice {
   receiveFeatureReport(id: number): Promise<DataView>;
 }
 const OWNERS = new WeakMap<object, symbol>();
-const SOURCES = [
-  'https://bbb.pulsar.gg/vMouse/assets/index--Ohq-9Y9.js',
-  'https://bbb.pulsar.gg/cfg.json',
-];
-
-function reportBits(report: HidReport): number {
-  if (!Array.isArray(report.items) || !report.items.length || report.items.length > 64) {
-    return -1;
-  }
-  let bits = 0;
-  for (const item of report.items) {
-    if (!item || !Number.isInteger(item.reportCount) || !Number.isInteger(item.reportSize) || item.reportSize < 1 || item.reportSize > 32 || item.reportCount < 1 || item.reportCount > 1024) {
-      return -1;
-    }
-    bits += item.reportCount * item.reportSize;
-  }
-  return bits;
-}
-export function matchPulsarVAdapter(device: HidDevice): PulsarVAdapterMatch | null {
-  if (!device || device.vendorId !== 0x3710 || !Number.isInteger(device.productId) || !Object.prototype.hasOwnProperty.call(PULSAR_DEVICES, device.productId) || !Array.isArray(device.collections) || device.collections.length > 64) {
-    return null;
-  }
-  const pending: {
-    collection: HidCollection;
-    depth: number;
-    protectedParent: boolean;
-  }[] = device.collections.map(collection => ({ collection, depth: 0, protectedParent: false }));
-  let count = 0;
-  let channels = 0;
-  let valid = 0;
-  while (pending.length) {
-    const { collection, depth, protectedParent } = pending.shift()!;
-    if (++count > 64 || depth > 8 || !collection || !Array.isArray(collection.featureReports) || !Array.isArray(collection.children)) {
-      return null;
-    }
-    if (!Number.isInteger(collection.usagePage) || collection.usagePage < 0 || collection.usagePage > 65535 || !Number.isInteger(collection.usage) || collection.usage < 0 || collection.usage > 65535) {
-      return null;
-    }
-    const protectedCollection = protectedParent || collection.usagePage < 0xff00;
-    for (const report of collection.featureReports) {
-      if (!report) {
-        return null;
-      }
-      if (report.reportId !== 14) {
-        continue;
-      }
-      channels++;
-      if (!protectedCollection && collection.usagePage === 0xff05 && collection.usage === 1 && reportBits(report) === 504) {
-        valid++;
-      }
-    }
-    pending.push(...collection.children.map(child => ({ collection: child, depth: depth + 1, protectedParent: protectedCollection })));
-  }
-  if (channels !== 1 || valid !== 1) {
-    return null;
-  }
-  return {
-    adapterId: 'pulsar-vmouse-config',
-    model: 'Pulsar eS Xlite',
-    vendorId: device.vendorId,
-    productId: device.productId,
-    connection: PULSAR_DEVICES[device.productId],
-    expectedMousePid: 0x9604,
-    writeMode: 'experimental-device',
-    hardwareVerified: false,
-    evidence: [...SOURCES],
-  };
-}
 
 class Session extends EventTarget implements PulsarVReadSession {
   private readonly token = Symbol('pulsar-session');
@@ -360,8 +289,12 @@ class Session extends EventTarget implements PulsarVReadSession {
     const rate = decodePulsarVPolling(await this.query('polling-rate'));
     const sensorSettings=await this.query('sensor-settings',undefined,true);
     const lodReply=await this.query('lod',undefined,true);
+    const debounceReply=await this.query('debounce',undefined,true);
     const snapReply=await this.query('angle-snap',undefined,true);
     const tuneReply=await this.query('angle-tune',undefined,true);
+    const mouseLed=await this.query('mouse-led',undefined,true);
+    // The reviewed receiver page gates this getter on a receiver connection.
+    const dongleLed=this.match.connection==='receiver'?await this.query('dongle-led',undefined,true):new Uint8Array();
     const sensorAgain=await this.query('sensor-settings',undefined,true);
     const lodAgain=await this.query('lod',undefined,true);
     const snapAgain=await this.query('angle-snap',undefined,true);
@@ -371,6 +304,12 @@ class Session extends EventTarget implements PulsarVReadSession {
       const repeated=[...await this.query('dpi-color',stage,true)];
       if(JSON.stringify(repeated)!==JSON.stringify(dpiStageColors[stage-1]))throw new Error('Pulsar DPI colors changed during the read.');
     }
+    const mouseLedAgain=await this.query('mouse-led',undefined,true);
+    const dongleLedAgain=this.match.connection==='receiver'?await this.query('dongle-led',undefined,true):new Uint8Array();
+    if(JSON.stringify([...mouseLed])!==JSON.stringify([...mouseLedAgain])||JSON.stringify([...dongleLed])!==JSON.stringify([...dongleLedAgain]))throw new Error('Pulsar lighting changed during the read.');
+    const debounceAgain=await this.query('debounce',undefined,true);
+    if(JSON.stringify([...debounceReply])!==JSON.stringify([...debounceAgain]))throw new Error('Pulsar debounce changed during the read.');
+    const debounce=decodePulsarVDebounce(debounceReply);
     const angle=decodePulsarVAngleTune(tuneReply);
     const sensorKnown=sensorSettings.length===2 && [...sensorSettings].every(byte=>[0,1].includes(byte));
     if(JSON.stringify([...sensorSettings])!==JSON.stringify([...sensorAgain]) || JSON.stringify([...lodReply])!==JSON.stringify([...lodAgain]))throw new Error('Pulsar advanced controls changed during the read.');
@@ -404,6 +343,13 @@ class Session extends EventTarget implements PulsarVReadSession {
       fields:[{key:'mode',label:{zh:'模式',en:'Mode'},kind:'number',current:sensorSettings[0],options:[0,1],
         optionLabels:{0:{zh:'标准',en:'Standard'},1:{zh:'游戏',en:'Gaming'}}}],
     });
+    if(mouseLed.length===2&&[0,1].includes(mouseLed[0])&&mouseLed[1]>=1&&mouseLed[1]<=10)settingGroups.push({id:'mouseLed',label:{zh:'鼠标灯光',en:'Mouse lighting'},section:'lighting',fields:[
+      {key:'enabled',label:{zh:'鼠标灯光开关',en:'Mouse lighting enabled'},kind:'boolean',current:mouseLed[0]},
+      {key:'brightness',label:{zh:'灯光亮度',en:'Lighting brightness'},kind:'number',current:mouseLed[1],min:1,max:10,step:1},
+    ]});
+    if(dongleLed.length===1&&[0,1].includes(dongleLed[0]))settingGroups.push({id:'dongleLed',label:{zh:'接收器指示灯',en:'Receiver indicator'},section:'lighting',fields:[
+      {key:'enabled',label:{zh:'接收器指示灯开关',en:'Receiver indicator enabled'},kind:'boolean',current:dongleLed[0]},
+    ]});
     const colorsKnown=dpiStageColors.every((color,index)=>color.length===4&&color[0]===index+1);
     const state: PulsarVDeviceState = {
       adapterId: 'pulsar-vmouse-config',
@@ -417,6 +363,7 @@ class Session extends EventTarget implements PulsarVReadSession {
       activeDpiStage:{current:selection.active,options:stages.map((_stage,index)=>index+1)},
       pollingRate:{current:rate,options:[...PULSAR_V_POLLING_RATES]},
       ...(lod===undefined?{}:{liftOffDistance:{current:lod,options:PULSAR_V_LOD.map(([mm])=>mm)}}),
+      ...(debounce===undefined?{}:{debounce:{current:debounce,min:0,max:4,step:2,values:PULSAR_V_DEBOUNCE.map(([ms])=>ms)}}),
       ...(sensorKnown?{motionSync:{current:sensorSettings[1]===1}}:{}),
       ...(settingGroups.length?{settingGroups}:{}),
       ...(colorsKnown?{dpiColors:{colors:dpiStageColors.map(([,r,g,b])=>({r,g,b}))}}:{}),
@@ -425,10 +372,13 @@ class Session extends EventTarget implements PulsarVReadSession {
       evidenceLevel: 'source-reviewed-synthetic-tested',
       telemetry: {
         dpiStageColors,
+        ...(mouseLed.length===2?{mouseLed:[...mouseLed]}:{}),
+        ...(dongleLed.length===1?{dongleLed:dongleLed[0]}:{}),
         ...(snapReply.length===1?{angleSnapRaw:snapReply[0]}:{}),
         ...(tuneReply.length===2?{angleTuneRaw:[...tuneReply]}:{}),
         ...(sensorSettings.length===2?{sensorSettings:[...sensorSettings]}:{}),
         ...(lodReply.length===1?{liftOffDistanceRaw:lodReply[0]}:{}),
+        ...(debounceReply.length===1?{debounceRaw:debounceReply[0]}:{}),
         firmware,
         activeProfile: profile,
         dpiX: active.x,
@@ -443,7 +393,7 @@ class Session extends EventTarget implements PulsarVReadSession {
     };
     if(publish){
       this.state=structuredClone(state);
-      this.dispatchEvent(new CustomEvent('statechange', { detail: structuredClone(state) }));
+      this.dispatchEvent(new CustomEvent('statechange', { detail: structuredClone(state) }));this.check();
     }
     return structuredClone(state);
   }
@@ -459,18 +409,20 @@ class Session extends EventTarget implements PulsarVReadSession {
     await this.pause(this.interval);
   }
   private sameSettings(a:PulsarVDeviceState,b:PulsarVDeviceState):boolean {
-    const pick=(s:PulsarVDeviceState)=>{const t=s.telemetry;return [t.firmware,t.activeProfile,t.mouseProductId,t.wirelessConnected,t.activeStage,t.dpiStages,t.pollingRateHz,t.sensorSettings,t.liftOffDistanceRaw,t.angleSnapRaw,t.angleTuneRaw,t.dpiStageColors];};
+    const pick=(s:PulsarVDeviceState)=>{const t=s.telemetry;return [t.firmware,t.activeProfile,t.mouseProductId,t.wirelessConnected,t.activeStage,t.dpiStages,t.pollingRateHz,t.sensorSettings,t.liftOffDistanceRaw,t.debounceRaw,t.angleSnapRaw,t.angleTuneRaw,t.dpiStageColors,t.mouseLed,t.dongleLed];};
     return JSON.stringify(pick(a))===JSON.stringify(pick(b));
   }
-  private change(kind:'dpi'|'dpi-stage'|'active-stage'|'rate'|'lod'|'motion-sync'|'angle-snap'|'angle-tune'|'sensor-mode',value:number,consent?:{confirm:true},requestedStage?:number):Promise<PulsarVDeviceState> {
+  private change(kind:'dpi'|'dpi-stage'|'active-stage'|'rate'|'lod'|'debounce'|'motion-sync'|'angle-snap'|'angle-tune'|'sensor-mode',value:number,consent?:{confirm:true},requestedStage?:number):Promise<PulsarVDeviceState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Pulsar write.'));
     const valid=kind==='lod'?PULSAR_V_LOD.some(([mm])=>mm===value):Number.isInteger(value)&&(
       kind==='rate'?(PULSAR_V_POLLING_RATES as readonly number[]).includes(value):
+      kind==='debounce'?PULSAR_V_DEBOUNCE.some(([ms])=>ms===value):
       ['motion-sync','angle-snap','sensor-mode'].includes(kind)?[0,1].includes(value):
       kind==='angle-tune'?value>=-30&&value<=30:kind==='active-stage'||value>=50&&value<=42000);
     if(!valid)return Promise.reject(new Error('Invalid Pulsar setting value.'));
     if(!this.state)return Promise.reject(new Error('Read the Pulsar configuration before writing.'));
     if(kind==='lod'&&!this.state.liftOffDistance)return Promise.reject(new Error('Pulsar LOD is unavailable in the displayed configuration.'));
+    if(kind==='debounce'&&!this.state.debounce)return Promise.reject(new Error('Pulsar debounce is unavailable in the displayed configuration.'));
     if(kind==='motion-sync'&&(!this.state.motionSync||![0,1].includes(value)))return Promise.reject(new Error('Pulsar MotionSync is unavailable in the displayed configuration.'));
     if(kind==='angle-snap'&&!this.state.angleSnapping)return Promise.reject(new Error('Pulsar angle snapping is unavailable.'));
     if(kind==='angle-tune'&&!this.state.angleTuning)return Promise.reject(new Error('Pulsar angle tuning is unavailable.'));
@@ -486,12 +438,12 @@ class Session extends EventTarget implements PulsarVReadSession {
       if(!this.sameSettings(displayed,before))throw new Error('Pulsar settings changed. Read again before applying the change.');
       if(kind==='dpi-stage'&&!before.dpi.editableStages?.includes(targetStage!))throw new Error('Pulsar DPI stage is not enabled.');
       if(kind==='active-stage'&&!before.activeDpiStage.options.includes(value))throw new Error('Pulsar DPI stage is not enabled.');
-      const current=kind==='angle-snap'?Number(before.angleSnapping!.current):kind==='angle-tune'?before.angleTuning!.current:kind==='sensor-mode'?before.telemetry.sensorSettings![0]:kind==='lod'?before.liftOffDistance!.current:kind==='motion-sync'?Number(before.motionSync!.current):kind==='rate'?before.pollingRate.current:kind==='active-stage'?before.activeDpiStage.current
+      const current=kind==='debounce'?before.debounce!.current:kind==='angle-snap'?Number(before.angleSnapping!.current):kind==='angle-tune'?before.angleTuning!.current:kind==='sensor-mode'?before.telemetry.sensorSettings![0]:kind==='lod'?before.liftOffDistance!.current:kind==='motion-sync'?Number(before.motionSync!.current):kind==='rate'?before.pollingRate.current:kind==='active-stage'?before.activeDpiStage.current
         :before.telemetry.dpiStages[targetStage!-1].x;
       const targetDpiStage=kind==='dpi'||kind==='dpi-stage'?before.telemetry.dpiStages[targetStage!-1]:undefined;
       if(current===value&&(!targetDpiStage?.bound||targetDpiStage.y===value)){
         this.state=structuredClone(before);
-        this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));
+        this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));this.check();
         return before;
       }
       const expected=structuredClone(before);
@@ -510,6 +462,9 @@ class Session extends EventTarget implements PulsarVReadSession {
       }else if(kind==='lod'){
         expected.telemetry.liftOffDistanceRaw=PULSAR_V_LOD.find(([mm])=>mm===value)![1];
         await this.submit(encodePulsarVLodWrite(value));
+      }else if(kind==='debounce'){
+        expected.telemetry.debounceRaw=PULSAR_V_DEBOUNCE.find(([ms])=>ms===value)![1];
+        await this.submit(encodePulsarVDebounceWrite(value));
       }else if(kind==='motion-sync'){
         expected.telemetry.sensorSettings![1]=value;
         await this.submit(encodePulsarVMotionSyncWrite(before.telemetry.sensorSettings![0],value===1));
@@ -529,7 +484,7 @@ class Session extends EventTarget implements PulsarVReadSession {
       const after=await this.readState(false);
       if(!this.sameSettings(expected,after))throw new Error('Pulsar write readback did not match. Reconnect to inspect the device.');
       this.state=structuredClone(after);
-      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
+      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));this.check();return after;
     });
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<PulsarVDeviceState> {return this.change('dpi',value,consent);}
@@ -538,6 +493,7 @@ class Session extends EventTarget implements PulsarVReadSession {
   setPollingRate(value:number,consent?:{confirm:true}):Promise<PulsarVDeviceState> {return this.change('rate',value,consent);}
 
   setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<PulsarVDeviceState>{return this.change('lod',value,consent);}
+  setDebounce(value:number,consent?:{confirm:true}):Promise<PulsarVDeviceState>{return this.change('debounce',value,consent);}
   setMotionSync(value:boolean,consent?:{confirm:true}):Promise<PulsarVDeviceState>{
     if(typeof value!=='boolean')return Promise.reject(new Error('Pulsar MotionSync requires a boolean.'));
     return this.change('motion-sync',Number(value),consent);
@@ -549,11 +505,39 @@ class Session extends EventTarget implements PulsarVReadSession {
   }
   setAngleTuning(value:number,consent?:{confirm:true}):Promise<PulsarVDeviceState>{return this.change('angle-tune',value,consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<PulsarVDeviceState>{
+    if(id==='mouseLed'||id==='dongleLed')return this.setLighting(id,values,consent);
     if(id==='sensorMode'){
       if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'mode'))return Promise.reject(new Error('Unsupported Pulsar setting group.'));
       return this.change('sensor-mode',values.mode,consent);
     }
     return Promise.reject(new Error('Unsupported Pulsar setting group.'));
+  }
+
+  private setLighting(id:'mouseLed'|'dongleLed',values:Record<string,number>,consent?:{confirm:true}):Promise<PulsarVDeviceState>{
+    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this Pulsar write.'));
+    const keys=id==='mouseLed'?['enabled','brightness']:['enabled'];
+    if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==keys.length
+      ||!keys.every(key=>Object.hasOwn(values,key))||![0,1].includes(values.enabled))return Promise.reject(new Error('Invalid Pulsar lighting group.'));
+    // Copy the complete requested group before enqueueing; caller drafts can change.
+    const enabled=values.enabled,brightness=values.brightness;
+    let frame:Uint8Array<ArrayBuffer>;
+    try{frame=id==='mouseLed'?encodePulsarVMouseLedWrite(enabled===1,brightness):encodePulsarVDongleLedWrite(enabled===1);}catch(error){return Promise.reject(error);}
+    if(!this.state?.settingGroups?.some(group=>group.id===id)||(id==='dongleLed'&&this.match.connection!=='receiver'))return Promise.reject(new Error('Pulsar lighting is unavailable in the displayed configuration.'));
+    const displayed=structuredClone(this.state);
+    return this.enqueue(async()=>{
+      if(!this.state||!this.sameSettings(displayed,this.state))throw new Error('Pulsar settings changed since this lighting edit was requested.');
+      const before=await this.readState(false);
+      if(!this.sameSettings(displayed,before))throw new Error('Pulsar settings changed before the lighting edit.');
+      const expected=structuredClone(before);
+      if(id==='mouseLed')expected.telemetry.mouseLed=[enabled,brightness];else expected.telemetry.dongleLed=enabled;
+      if(!this.sameSettings(expected,before)){
+        await this.submit(frame);
+        const after=await this.readState(false);
+        if(!this.sameSettings(expected,after))throw new Error('Pulsar lighting write readback did not match. Reconnect to inspect the device.');
+        this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));this.check();return after;
+      }
+      this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));this.check();return before;
+    });
   }
 
   setDpiColor(stage:number,values:{r:number;g:number;b:number},consent?:{confirm:true}):Promise<PulsarVDeviceState>{
@@ -566,13 +550,13 @@ class Session extends EventTarget implements PulsarVReadSession {
       const before=await this.readState(false);
       if(!this.sameSettings(displayed,before))throw new Error('Pulsar settings changed before the color edit.');
       if(JSON.stringify(before.telemetry.dpiStageColors[stage-1])===JSON.stringify(color)){
-        this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));return before;
+        this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));this.check();return before;
       }
       const expected=structuredClone(before);expected.telemetry.dpiStageColors[stage-1]=color;
       await this.submit(encodePulsarVDpiColorWrite(stage,color[1],color[2],color[3]));
       const after=await this.readState(false);
       if(!this.sameSettings(expected,after))throw new Error('Pulsar color write readback did not match. Reconnect to inspect the device.');
-      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
+      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));this.check();return after;
     });
   }
 

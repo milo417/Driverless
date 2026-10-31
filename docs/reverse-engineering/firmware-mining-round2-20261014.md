@@ -1,0 +1,25 @@
+# Firmware research, second batch — 2026-10-14
+
+This batch extends direct REA work beyond KOONE, Razer, Chilkey and WLmouse into **Attack Shark, G-Wolves, SteelSeries, MCHOSE and Pulsar**. Four directions reach original firmware instructions; Pulsar reaches the original host updater and container format, with payload instruction decoding still unresolved. Findings are scoped to the exact selected images, not all products from each brand.
+
+## Results
+
+| Exact research target | Established native behavior | Remaining boundary |
+|---|---|---|
+| **Attack Shark R6**, 840/3950 mouse firmware v0.00.03.01 | Tracking Mode reaches a 111-row sensor register program recovered from compressed startup data; MotionSync reaches bank `0x0d`, register `0x48`, values `fc/fd`. Six DPI stages, 0.7-mm LOD encoding, per-axis software scaling above 30,000 and profile persistence are traced. | Static state/register semantics do not establish physical tracking quality or latency. Details: [Attack Shark report](attackshark-firmware-mining-20261014.md). |
+| **G-Wolves GW056 HTX Ultra**, 54L15 mouse v0.00.09.04 | DPI setter clamps the stored count to seven but copies the original count; pair eight overlaps polling, MotionSync, angle-snapping and ripple fields. Independent axis callbacks and delayed 203-byte persistent storage are traced. | Existing host code already bounds this family to seven stages, so no additional runtime fix was required. No device execution. Details: [G-Wolves report](gwolves-firmware-mining-20261014.md). |
+| **SteelSeries Prime Mini**, v1.0.11 | Read/write command dispatch, polling values 1–4, CPI stage count 1–5, sensor register application and profile-save CRC are recovered. Invalid polling values can still receive the generic success response; debounce fields include dynamic runtime overrides. | Successful transport responses alone cannot establish that a setting was applied. No physical timing validation. Details: [SteelSeries report](steelseries-firmware-mining-20261014.md). |
+| **MCHOSE A5 V3 Pro**, mouse main V0004 | Six stages with 50–42,000 validation; sensor values clamp at 26,000 and higher requested values are applied through per-axis motion scaling. Stage cycle reaches the settings-storage request, key `0x1000`, 32 bytes. | Internal HAL IDs are not USB command IDs; concrete storage backend region and hardware retention remain unresolved. Details: [MCHOSE report](mchose-firmware-mining-20261014.md). |
+| **Pulsar**, retained `HIDUsb.dll` and 81 firmware containers | Original DLL defines checksum, fixed `0x2000` payload start, 32-byte packet copying and merged-image offsets. Independent validation passes **81 containers, 86 images, zero failures**. | Selected payloads remain opaque; no claimed AES/key or readable MCU instructions. Details: [Pulsar report](pulsar-firmware-container-20261014.md). |
+
+## Evidence and verification
+
+Original package/configuration associations and source SHA-256 identities are recorded separately from derived analysis wrappers. Correct address maps are supported by vectors and native references; rejected mapping trials are retained and excluded from conclusions. ELF metadata and function seeds are disclosed as analyst inputs, not vendor symbols.
+
+A final integrity pass verified **401 unique referenced files across five machine artifacts, with zero missing files or hash/evidence-ID mismatches in the checked records**. This is an evidence-integrity result, not a count of independently validated device features. MCHOSE's selected binary also matched a fresh direct official HTTPS fetch byte-for-byte. Pulsar's selected DLL and two containers matched independent extraction from the retained original installer. The broader Pulsar set is not claimed to originate entirely from that one installer.
+
+Independent review checked the MCHOSE DPI/scaling/storage chain and the Pulsar parser conclusions. It identified an overstatement in the initial Pulsar note: for header size over `0x2000`, the original checker skips summation and can accept a zero first word. The final report and artifact now distinguish that behavior from the independent parser's strict rejection rule. All 81 retained containers still pass the strict parser.
+
+Machine index: [firmware-mining-round2-20261014.json](../../research/artifacts/firmware-mining-round2-20261014.json). Repeatable local integrity check: `.mouselab-local/firmware-mining-round2-20261014/verify_round2.py`; saved result: `integrity-validation.json` in the same directory. Per-brand artifacts identify original inputs, derived files, REA evidence and remaining uncertainties.
+
+This batch adds research documents and evidence only. No physical HID traffic, firmware/vendor-program execution, flashing, deployment, or newly enabled production capability occurred. Existing worktree changes from earlier tasks were preserved. Application tests were not rerun for this documentation/evidence-only batch; checks targeted source identity, analysis mappings, native evidence and container structure.

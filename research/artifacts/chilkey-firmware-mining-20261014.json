@@ -1,0 +1,1833 @@
+{
+  "date": "2026-10-14",
+  "scope": "static-only local firmware mining; no device access, target execution or flashing",
+  "images": [
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/9054e093a98b6320-WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.hex",
+      "name": "WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.hex",
+      "sourceSha256": "9054e093a98b632085557d6f2299db6a4d2961fd0387283ce232166873225f58",
+      "sourceBytes": 63356,
+      "url": "https://glacierlw.chilkey.com/Config/fwfiles/WJ007/WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.hex",
+      "parentUrl": "https://glacierlw.chilkey.com/Config/env-models.json",
+      "sourceRecord": {
+        "ModelEN": "Glacier LW 8K",
+        "ModelCN": "Glacier LW 8K",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+        "WebSiteUrlCN": "",
+        "WebSiteUrlEN": "",
+        "UIFolder": "WJ007",
+        "GoldenDongleNames": "",
+        "GoldenDonglePIDs": "",
+        "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+        "DefaultSleepTime": "1",
+        "VIDWired": "373E",
+        "PIDWired": "0030",
+        "VIDWireless": "373E",
+        "PIDWireless": "0031",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "0031",
+        "LightEnablePID": "",
+        "LightDeviceID": "1",
+        "LightEffects": "1,2,4,5",
+        "CoreVersion": "1.0.0.0",
+        "IsNewProtocol": "1",
+        "IsSensorModelCmd": "1",
+        "DPIMax": "26000",
+        "LOD": "1;2",
+        "HyperModeEnable": "1",
+        "CombineKeyEnable": "1",
+        "DPIXYEnable": "0",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "DPIIndicatorEnable": "0",
+        "KeyBindingSeq": "01;02;03;04;05",
+        "ReceiverKeyBindingSeq": "",
+        "ReceiverKeyBindingDeviceID": "01",
+        "DPIMaxStageNum": "6",
+        "PollingInfoLevel": "",
+        "DeviceLightingOnOff": "0",
+        "_1KDongle": "",
+        "_4KDongle": "",
+        "_8KDongle": "0031",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_4KDonglePollingRate": "125;500;1000;2000;4000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "filterProductName": "Glacier LW",
+        "FWFolder": "WJ007",
+        "DeviceBLVID": "373E",
+        "DeviceBLPID": "B030",
+        "DeviceFWFile_00": "WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.hex",
+        "DeviceFWFile_01": "WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.hex",
+        "Receiver4K8KBLVID": "373E",
+        "Receiver4K8KBLPID": "B031",
+        "Receiver4K8KFWFile_00": "WJ007_8K_Dongle_AT405_APP_v0.00.05.00_20251023.hex",
+        "Receiver4K8KFWFile_01": "WJ007_8K_Dongle_820_APP_v0.00.05.00_20251023.hex",
+        "Receiver1KBLVID": "",
+        "Receiver1KBLPID": "",
+        "Receiver1KFWFile_00": "",
+        "Receiver1KFWFile_01": ""
+      },
+      "provenanceManifest": ".mouselab-local/mainstream-drivers-20260911/gap-a/seeds-finalpages-fw.json",
+      "hex": {
+        "allRecordChecksumsValid": true,
+        "recordCount": 1442,
+        "recordTypeCounts": {
+          "4": 1,
+          "0": 1439,
+          "5": 1,
+          "1": 1
+        },
+        "eofPresent": true,
+        "overlapConflicts": 0,
+        "ranges": [
+          {
+            "start": "0x8006000",
+            "endExclusive": "0x800b9ec",
+            "bytes": 23020
+          }
+        ],
+        "populatedBytes": 23020,
+        "holeBytes": 0,
+        "startAddressRecords": [
+          {
+            "type": 5,
+            "value": "080061e1"
+          }
+        ]
+      },
+      "vectors": [
+        "0x20003188",
+        "0x80062c1",
+        "0x80066e1",
+        "0x80066d9",
+        "0x80066dd",
+        "0x80065e7",
+        "0x80068bd",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x80067dd",
+        "0x80065eb",
+        "0x0",
+        "0x8006701",
+        "0x80067df"
+      ],
+      "architecture": "ARM Cortex-M little-endian Thumb inferred from RAM stack + odd in-range handler vectors",
+      "payloadSha256": "abd34b488cd40fe18557c77ffee41244468ebb988a331d6d4b905dca62c7cf46",
+      "usbDeviceDescriptors": [],
+      "decodedPath": ".mouselab-local/firmware-mining-20261014/inventory/WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.decoded.bin",
+      "stringsSelected": [
+        {
+          "address": "0x8007d6f",
+          "value": " Chilkey Config"
+        },
+        {
+          "address": "0x8007daf",
+          "value": " Chilkey Interface"
+        },
+        {
+          "address": "0x8007deb",
+          "value": " Chilkey"
+        },
+        {
+          "address": "0x8007e1b",
+          "value": " Glacier LW 8K"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/594d12715c03b62b-WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.hex",
+      "name": "WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.hex",
+      "sourceSha256": "594d12715c03b62be47e1485108c9d2d71895d6c0cd2b387bfaec7cb4427cb6e",
+      "sourceBytes": 426680,
+      "url": "https://glacierlw.chilkey.com/Config/fwfiles/WJ007/WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.hex",
+      "parentUrl": "https://glacierlw.chilkey.com/Config/env-models.json",
+      "sourceRecord": {
+        "ModelEN": "Glacier LW 8K",
+        "ModelCN": "Glacier LW 8K",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+        "WebSiteUrlCN": "",
+        "WebSiteUrlEN": "",
+        "UIFolder": "WJ007",
+        "GoldenDongleNames": "",
+        "GoldenDonglePIDs": "",
+        "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+        "DefaultSleepTime": "1",
+        "VIDWired": "373E",
+        "PIDWired": "0030",
+        "VIDWireless": "373E",
+        "PIDWireless": "0031",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "0031",
+        "LightEnablePID": "",
+        "LightDeviceID": "1",
+        "LightEffects": "1,2,4,5",
+        "CoreVersion": "1.0.0.0",
+        "IsNewProtocol": "1",
+        "IsSensorModelCmd": "1",
+        "DPIMax": "26000",
+        "LOD": "1;2",
+        "HyperModeEnable": "1",
+        "CombineKeyEnable": "1",
+        "DPIXYEnable": "0",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "DPIIndicatorEnable": "0",
+        "KeyBindingSeq": "01;02;03;04;05",
+        "ReceiverKeyBindingSeq": "",
+        "ReceiverKeyBindingDeviceID": "01",
+        "DPIMaxStageNum": "6",
+        "PollingInfoLevel": "",
+        "DeviceLightingOnOff": "0",
+        "_1KDongle": "",
+        "_4KDongle": "",
+        "_8KDongle": "0031",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_4KDonglePollingRate": "125;500;1000;2000;4000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "filterProductName": "Glacier LW",
+        "FWFolder": "WJ007",
+        "DeviceBLVID": "373E",
+        "DeviceBLPID": "B030",
+        "DeviceFWFile_00": "WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.hex",
+        "DeviceFWFile_01": "WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.hex",
+        "Receiver4K8KBLVID": "373E",
+        "Receiver4K8KBLPID": "B031",
+        "Receiver4K8KFWFile_00": "WJ007_8K_Dongle_AT405_APP_v0.00.05.00_20251023.hex",
+        "Receiver4K8KFWFile_01": "WJ007_8K_Dongle_820_APP_v0.00.05.00_20251023.hex",
+        "Receiver1KBLVID": "",
+        "Receiver1KBLPID": "",
+        "Receiver1KFWFile_00": "",
+        "Receiver1KFWFile_01": ""
+      },
+      "provenanceManifest": ".mouselab-local/mainstream-drivers-20260911/gap-a/seeds-finalpages-fw.json",
+      "hex": {
+        "allRecordChecksumsValid": true,
+        "recordCount": 9701,
+        "recordTypeCounts": {
+          "4": 3,
+          "0": 9696,
+          "5": 1,
+          "1": 1
+        },
+        "eofPresent": true,
+        "overlapConflicts": 0,
+        "ranges": [
+          {
+            "start": "0x27000",
+            "endExclusive": "0x4cdf4",
+            "bytes": 155124
+          }
+        ],
+        "populatedBytes": 155124,
+        "holeBytes": 0,
+        "startAddressRecords": [
+          {
+            "type": 5,
+            "value": "00027201"
+          }
+        ]
+      },
+      "vectors": [
+        "0x2000eb68",
+        "0x274a5",
+        "0x274ad",
+        "0x274af",
+        "0x274b1",
+        "0x274b3",
+        "0x274b5",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x274b7",
+        "0x274b9",
+        "0x0",
+        "0x274bb",
+        "0x274bd"
+      ],
+      "architecture": "ARM Cortex-M little-endian Thumb inferred from RAM stack + odd in-range handler vectors",
+      "payloadSha256": "6a1dc00f2942e4928675265bcf289a934f3d1a4e61260b311dee58f70861eb27",
+      "usbDeviceDescriptors": [
+        {
+          "address": "0x4b648",
+          "hex": "12010002000000403e373000600201020301",
+          "vid": "0x373e",
+          "pid": "0x30",
+          "bcdUSB": "0x200",
+          "bcdDevice": "0x260",
+          "manufacturerIndex": 1,
+          "productIndex": 2,
+          "serialIndex": 3
+        }
+      ],
+      "decodedPath": ".mouselab-local/firmware-mining-20261014/inventory/WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.decoded.bin",
+      "stringsSelected": [
+        {
+          "address": "0x307f8",
+          "value": "Chilkey"
+        },
+        {
+          "address": "0x323f4",
+          "value": "Glacier LW 8K BT"
+        },
+        {
+          "address": "0x4b6a0",
+          "value": "Chilkey"
+        },
+        {
+          "address": "0x4b6a8",
+          "value": "Glacier LW 8K"
+        },
+        {
+          "address": "0x4baa0",
+          "value": "PM_EVT_CONN_SEC_SUCCEEDED"
+        },
+        {
+          "address": "0x4babc",
+          "value": "PM_EVT_PEER_DATA_UPDATE_SUCCEEDED"
+        },
+        {
+          "address": "0x4bae0",
+          "value": "PM_EVT_PEER_DELETE_SUCCEEDED"
+        },
+        {
+          "address": "0x4bb00",
+          "value": "PM_EVT_PEERS_DELETE_SUCCEEDED"
+        },
+        {
+          "address": "0x4bb20",
+          "value": "PM_EVT_LOCAL_DB_CACHE_APPLIED"
+        },
+        {
+          "address": "0x4bb40",
+          "value": "PM_EVT_CONN_SEC_FAILED"
+        },
+        {
+          "address": "0x4bb58",
+          "value": "PM_EVT_PEER_DATA_UPDATE_FAILED"
+        },
+        {
+          "address": "0x4bb78",
+          "value": "PM_EVT_PEER_DELETE_FAILED"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/8e3077843bd759f1-WJ007_8K_Dongle_AT405_APP_v0.00.05.00_20251023.hex",
+      "name": "WJ007_8K_Dongle_AT405_APP_v0.00.05.00_20251023.hex",
+      "sourceSha256": "8e3077843bd759f1edc396b23024080fcc6170deb085254ca1c6fab3c60c75ed",
+      "sourceBytes": 72164,
+      "url": "https://glacierlw.chilkey.com/Config/fwfiles/WJ007/WJ007_8K_Dongle_AT405_APP_v0.00.05.00_20251023.hex",
+      "parentUrl": "https://glacierlw.chilkey.com/Config/env-models.json",
+      "sourceRecord": {
+        "ModelEN": "Glacier LW 8K",
+        "ModelCN": "Glacier LW 8K",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+        "WebSiteUrlCN": "",
+        "WebSiteUrlEN": "",
+        "UIFolder": "WJ007",
+        "GoldenDongleNames": "",
+        "GoldenDonglePIDs": "",
+        "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+        "DefaultSleepTime": "1",
+        "VIDWired": "373E",
+        "PIDWired": "0030",
+        "VIDWireless": "373E",
+        "PIDWireless": "0031",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "0031",
+        "LightEnablePID": "",
+        "LightDeviceID": "1",
+        "LightEffects": "1,2,4,5",
+        "CoreVersion": "1.0.0.0",
+        "IsNewProtocol": "1",
+        "IsSensorModelCmd": "1",
+        "DPIMax": "26000",
+        "LOD": "1;2",
+        "HyperModeEnable": "1",
+        "CombineKeyEnable": "1",
+        "DPIXYEnable": "0",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "DPIIndicatorEnable": "0",
+        "KeyBindingSeq": "01;02;03;04;05",
+        "ReceiverKeyBindingSeq": "",
+        "ReceiverKeyBindingDeviceID": "01",
+        "DPIMaxStageNum": "6",
+        "PollingInfoLevel": "",
+        "DeviceLightingOnOff": "0",
+        "_1KDongle": "",
+        "_4KDongle": "",
+        "_8KDongle": "0031",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_4KDonglePollingRate": "125;500;1000;2000;4000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "filterProductName": "Glacier LW",
+        "FWFolder": "WJ007",
+        "DeviceBLVID": "373E",
+        "DeviceBLPID": "B030",
+        "DeviceFWFile_00": "WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.hex",
+        "DeviceFWFile_01": "WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.hex",
+        "Receiver4K8KBLVID": "373E",
+        "Receiver4K8KBLPID": "B031",
+        "Receiver4K8KFWFile_00": "WJ007_8K_Dongle_AT405_APP_v0.00.05.00_20251023.hex",
+        "Receiver4K8KFWFile_01": "WJ007_8K_Dongle_820_APP_v0.00.05.00_20251023.hex",
+        "Receiver1KBLVID": "",
+        "Receiver1KBLPID": "",
+        "Receiver1KFWFile_00": "",
+        "Receiver1KFWFile_01": ""
+      },
+      "provenanceManifest": ".mouselab-local/mainstream-drivers-20260911/gap-a/seeds-finalpages-fw.json",
+      "hex": {
+        "allRecordChecksumsValid": true,
+        "recordCount": 1642,
+        "recordTypeCounts": {
+          "4": 1,
+          "0": 1639,
+          "5": 1,
+          "1": 1
+        },
+        "eofPresent": true,
+        "overlapConflicts": 0,
+        "ranges": [
+          {
+            "start": "0x8006000",
+            "endExclusive": "0x800c670",
+            "bytes": 26224
+          }
+        ],
+        "populatedBytes": 26224,
+        "holeBytes": 0,
+        "startAddressRecords": [
+          {
+            "type": 5,
+            "value": "080061e1"
+          }
+        ]
+      },
+      "vectors": [
+        "0x200033c0",
+        "0x80062c1",
+        "0x8006619",
+        "0x8006611",
+        "0x8006615",
+        "0x80065a3",
+        "0x8006921",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x8006653",
+        "0x80065a7",
+        "0x0",
+        "0x8006651",
+        "0x8006655"
+      ],
+      "architecture": "ARM Cortex-M little-endian Thumb inferred from RAM stack + odd in-range handler vectors",
+      "payloadSha256": "593cf5fb1524d74adb7e6e05a17118df736c0982fde288b462100a771c0a9c47",
+      "usbDeviceDescriptors": [],
+      "decodedPath": ".mouselab-local/firmware-mining-20261014/inventory/WJ007_8K_Dongle_AT405_APP_v0.00.05.00_20251023.decoded.bin",
+      "stringsSelected": [
+        {
+          "address": "0x8007ba3",
+          "value": " Chilkey Config"
+        },
+        {
+          "address": "0x8007c07",
+          "value": " Chilkey Interface"
+        },
+        {
+          "address": "0x8007c43",
+          "value": " Chilkey"
+        },
+        {
+          "address": "0x8007c73",
+          "value": " Glacier LW 8K 2.4G"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/61642ac916f454e8-WJ007_8K_Dongle_820_APP_v0.00.05.00_20251023.hex",
+      "name": "WJ007_8K_Dongle_820_APP_v0.00.05.00_20251023.hex",
+      "sourceSha256": "61642ac916f454e8651c87f02346113cca3e7154303e0f496bc5e373aa5700d1",
+      "sourceBytes": 74876,
+      "url": "https://glacierlw.chilkey.com/Config/fwfiles/WJ007/WJ007_8K_Dongle_820_APP_v0.00.05.00_20251023.hex",
+      "parentUrl": "https://glacierlw.chilkey.com/Config/env-models.json",
+      "sourceRecord": {
+        "ModelEN": "Glacier LW 8K",
+        "ModelCN": "Glacier LW 8K",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+        "WebSiteUrlCN": "",
+        "WebSiteUrlEN": "",
+        "UIFolder": "WJ007",
+        "GoldenDongleNames": "",
+        "GoldenDonglePIDs": "",
+        "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+        "DefaultSleepTime": "1",
+        "VIDWired": "373E",
+        "PIDWired": "0030",
+        "VIDWireless": "373E",
+        "PIDWireless": "0031",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "0031",
+        "LightEnablePID": "",
+        "LightDeviceID": "1",
+        "LightEffects": "1,2,4,5",
+        "CoreVersion": "1.0.0.0",
+        "IsNewProtocol": "1",
+        "IsSensorModelCmd": "1",
+        "DPIMax": "26000",
+        "LOD": "1;2",
+        "HyperModeEnable": "1",
+        "CombineKeyEnable": "1",
+        "DPIXYEnable": "0",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "DPIIndicatorEnable": "0",
+        "KeyBindingSeq": "01;02;03;04;05",
+        "ReceiverKeyBindingSeq": "",
+        "ReceiverKeyBindingDeviceID": "01",
+        "DPIMaxStageNum": "6",
+        "PollingInfoLevel": "",
+        "DeviceLightingOnOff": "0",
+        "_1KDongle": "",
+        "_4KDongle": "",
+        "_8KDongle": "0031",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_4KDonglePollingRate": "125;500;1000;2000;4000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "filterProductName": "Glacier LW",
+        "FWFolder": "WJ007",
+        "DeviceBLVID": "373E",
+        "DeviceBLPID": "B030",
+        "DeviceFWFile_00": "WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.hex",
+        "DeviceFWFile_01": "WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.hex",
+        "Receiver4K8KBLVID": "373E",
+        "Receiver4K8KBLPID": "B031",
+        "Receiver4K8KFWFile_00": "WJ007_8K_Dongle_AT405_APP_v0.00.05.00_20251023.hex",
+        "Receiver4K8KFWFile_01": "WJ007_8K_Dongle_820_APP_v0.00.05.00_20251023.hex",
+        "Receiver1KBLVID": "",
+        "Receiver1KBLPID": "",
+        "Receiver1KFWFile_00": "",
+        "Receiver1KFWFile_01": ""
+      },
+      "provenanceManifest": ".mouselab-local/mainstream-drivers-20260911/gap-a/seeds-finalpages-fw.json",
+      "hex": {
+        "allRecordChecksumsValid": true,
+        "recordCount": 1704,
+        "recordTypeCounts": {
+          "4": 1,
+          "0": 1701,
+          "5": 1,
+          "1": 1
+        },
+        "eofPresent": true,
+        "overlapConflicts": 0,
+        "ranges": [
+          {
+            "start": "0x7000",
+            "endExclusive": "0xda48",
+            "bytes": 27208
+          }
+        ],
+        "populatedBytes": 27208,
+        "holeBytes": 0,
+        "startAddressRecords": [
+          {
+            "type": 5,
+            "value": "00007201"
+          }
+        ]
+      },
+      "vectors": [
+        "0x20003f80",
+        "0x73dd",
+        "0x73e5",
+        "0x73e7",
+        "0x73e9",
+        "0x73eb",
+        "0x73ed",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x73ef",
+        "0x73f1",
+        "0x0",
+        "0x73f3",
+        "0x73f5"
+      ],
+      "architecture": "ARM Cortex-M little-endian Thumb inferred from RAM stack + odd in-range handler vectors",
+      "payloadSha256": "147ce9d4bf79ff4de003bf227437d7b589bccfdf5e0bd44e1927f056f0b892d2",
+      "usbDeviceDescriptors": [],
+      "decodedPath": ".mouselab-local/firmware-mining-20261014/inventory/WJ007_8K_Dongle_820_APP_v0.00.05.00_20251023.decoded.bin",
+      "stringsSelected": [
+        {
+          "address": "0x7d4c",
+          "value": "components\\libraries\\usbd\\app_usbd_class_base.h"
+        },
+        {
+          "address": "0x7da8",
+          "value": "components\\libraries\\usbd\\app_usbd_class_base.h"
+        },
+        {
+          "address": "0x7df4",
+          "value": "components\\libraries\\usbd\\app_usbd.h"
+        },
+        {
+          "address": "0x7ea8",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x7fdb",
+          "value": "@components\\libraries\\usbd\\app_usbd_request.h"
+        },
+        {
+          "address": "0x830f",
+          "value": " components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x8350",
+          "value": "components\\libraries\\usbd\\app_usbd.h"
+        },
+        {
+          "address": "0x83dc",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x846c",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x876c",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x87d0",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x8bc0",
+          "value": "modules\\nrfx\\drivers\\src\\nrfx_usbd.c"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/795c636f42365a6a-WJ006_8K_Mouse_AT405_APP_v0.00.00.12_20251122.hex",
+      "name": "WJ006_8K_Mouse_AT405_APP_v0.00.00.12_20251122.hex",
+      "sourceSha256": "795c636f42365a6aa85f271a945e11449177a8eec84a093656e5d9031a76621a",
+      "sourceBytes": 63356,
+      "url": "https://glacierlw.chilkey.com/Config/fwfiles/WJ006/WJ006_8K_Mouse_AT405_APP_v0.00.00.12_20251122.hex",
+      "parentUrl": "https://glacierlw.chilkey.com/Config/env-models.json",
+      "sourceRecord": {
+        "ModelEN": "Glacier LW 8K L",
+        "ModelCN": "Glacier LW 8K L",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+        "WebSiteUrlCN": "",
+        "WebSiteUrlEN": "",
+        "UIFolder": "WJ006",
+        "GoldenDongleNames": "",
+        "GoldenDonglePIDs": "",
+        "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+        "DefaultSleepTime": "1",
+        "VIDWired": "373E",
+        "PIDWired": "0044",
+        "VIDWireless": "373E",
+        "PIDWireless": "0045",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "0045",
+        "LightEnablePID": "",
+        "LightDeviceID": "1",
+        "LightEffects": "1,2,4,5",
+        "CoreVersion": "1.0.0.0",
+        "IsNewProtocol": "1",
+        "IsSensorModelCmd": "1",
+        "DPIMax": "26000",
+        "LOD": "1;2",
+        "HyperModeEnable": "1",
+        "CombineKeyEnable": "1",
+        "DPIXYEnable": "0",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "DPIIndicatorEnable": "0",
+        "KeyBindingSeq": "01;02;03;04;05",
+        "ReceiverKeyBindingSeq": "",
+        "ReceiverKeyBindingDeviceID": "01",
+        "DPIMaxStageNum": "6",
+        "PollingInfoLevel": "",
+        "DeviceLightingOnOff": "0",
+        "_1KDongle": "",
+        "_4KDongle": "",
+        "_8KDongle": "0045",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_4KDonglePollingRate": "125;500;1000;2000;4000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "filterProductName": "Glacier LW",
+        "FWFolder": "WJ006",
+        "DeviceBLVID": "373E",
+        "DeviceBLPID": "B044",
+        "DeviceFWFile_00": "WJ006_8K_Mouse_AT405_APP_v0.00.00.12_20251122.hex",
+        "DeviceFWFile_01": "WJ006_8K_Mouse_840_APP_v0.00.00.12_20251122.hex",
+        "Receiver4K8KBLVID": "373E",
+        "Receiver4K8KBLPID": "B045",
+        "Receiver4K8KFWFile_00": "WJ006_8K_Dongle_AT405_APP_v0.00.00.12_20251122.hex",
+        "Receiver4K8KFWFile_01": "WJ006_8K_Dongle_820_APP_v0.00.00.12_20251122.hex",
+        "Receiver1KBLVID": "",
+        "Receiver1KBLPID": "",
+        "Receiver1KFWFile_00": "",
+        "Receiver1KFWFile_01": ""
+      },
+      "provenanceManifest": ".mouselab-local/mainstream-drivers-20260911/gap-a/seeds-finalpages-fw.json",
+      "hex": {
+        "allRecordChecksumsValid": true,
+        "recordCount": 1442,
+        "recordTypeCounts": {
+          "4": 1,
+          "0": 1439,
+          "5": 1,
+          "1": 1
+        },
+        "eofPresent": true,
+        "overlapConflicts": 0,
+        "ranges": [
+          {
+            "start": "0x8006000",
+            "endExclusive": "0x800b9ec",
+            "bytes": 23020
+          }
+        ],
+        "populatedBytes": 23020,
+        "holeBytes": 0,
+        "startAddressRecords": [
+          {
+            "type": 5,
+            "value": "080061e1"
+          }
+        ]
+      },
+      "vectors": [
+        "0x20003188",
+        "0x80062c1",
+        "0x80066e1",
+        "0x80066d9",
+        "0x80066dd",
+        "0x80065e7",
+        "0x80068bd",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x80067dd",
+        "0x80065eb",
+        "0x0",
+        "0x8006701",
+        "0x80067df"
+      ],
+      "architecture": "ARM Cortex-M little-endian Thumb inferred from RAM stack + odd in-range handler vectors",
+      "payloadSha256": "7e479dbe41923e04d2fd788081ca078c187bfde2ae7a842b835c8428a2404a08",
+      "usbDeviceDescriptors": [],
+      "decodedPath": ".mouselab-local/firmware-mining-20261014/inventory/WJ006_8K_Mouse_AT405_APP_v0.00.00.12_20251122.decoded.bin",
+      "stringsSelected": [
+        {
+          "address": "0x8007d6f",
+          "value": " Chilkey Config"
+        },
+        {
+          "address": "0x8007daf",
+          "value": " Chilkey Interface"
+        },
+        {
+          "address": "0x8007deb",
+          "value": " Chilkey"
+        },
+        {
+          "address": "0x8007e1b",
+          "value": " Glacier LW 8K L"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/f8ee63547dd5ce88-WJ006_8K_Mouse_840_APP_v0.00.00.12_20251122.hex",
+      "name": "WJ006_8K_Mouse_840_APP_v0.00.00.12_20251122.hex",
+      "sourceSha256": "f8ee63547dd5ce88ee45a7e8a3798d7819f130566ad359c3650199c6c8ef9b56",
+      "sourceBytes": 427744,
+      "url": "https://glacierlw.chilkey.com/Config/fwfiles/WJ006/WJ006_8K_Mouse_840_APP_v0.00.00.12_20251122.hex",
+      "parentUrl": "https://glacierlw.chilkey.com/Config/env-models.json",
+      "sourceRecord": {
+        "ModelEN": "Glacier LW 8K L",
+        "ModelCN": "Glacier LW 8K L",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+        "WebSiteUrlCN": "",
+        "WebSiteUrlEN": "",
+        "UIFolder": "WJ006",
+        "GoldenDongleNames": "",
+        "GoldenDonglePIDs": "",
+        "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+        "DefaultSleepTime": "1",
+        "VIDWired": "373E",
+        "PIDWired": "0044",
+        "VIDWireless": "373E",
+        "PIDWireless": "0045",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "0045",
+        "LightEnablePID": "",
+        "LightDeviceID": "1",
+        "LightEffects": "1,2,4,5",
+        "CoreVersion": "1.0.0.0",
+        "IsNewProtocol": "1",
+        "IsSensorModelCmd": "1",
+        "DPIMax": "26000",
+        "LOD": "1;2",
+        "HyperModeEnable": "1",
+        "CombineKeyEnable": "1",
+        "DPIXYEnable": "0",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "DPIIndicatorEnable": "0",
+        "KeyBindingSeq": "01;02;03;04;05",
+        "ReceiverKeyBindingSeq": "",
+        "ReceiverKeyBindingDeviceID": "01",
+        "DPIMaxStageNum": "6",
+        "PollingInfoLevel": "",
+        "DeviceLightingOnOff": "0",
+        "_1KDongle": "",
+        "_4KDongle": "",
+        "_8KDongle": "0045",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_4KDonglePollingRate": "125;500;1000;2000;4000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "filterProductName": "Glacier LW",
+        "FWFolder": "WJ006",
+        "DeviceBLVID": "373E",
+        "DeviceBLPID": "B044",
+        "DeviceFWFile_00": "WJ006_8K_Mouse_AT405_APP_v0.00.00.12_20251122.hex",
+        "DeviceFWFile_01": "WJ006_8K_Mouse_840_APP_v0.00.00.12_20251122.hex",
+        "Receiver4K8KBLVID": "373E",
+        "Receiver4K8KBLPID": "B045",
+        "Receiver4K8KFWFile_00": "WJ006_8K_Dongle_AT405_APP_v0.00.00.12_20251122.hex",
+        "Receiver4K8KFWFile_01": "WJ006_8K_Dongle_820_APP_v0.00.00.12_20251122.hex",
+        "Receiver1KBLVID": "",
+        "Receiver1KBLPID": "",
+        "Receiver1KFWFile_00": "",
+        "Receiver1KFWFile_01": ""
+      },
+      "provenanceManifest": ".mouselab-local/mainstream-drivers-20260911/gap-a/seeds-finalpages-fw.json",
+      "hex": {
+        "allRecordChecksumsValid": true,
+        "recordCount": 9725,
+        "recordTypeCounts": {
+          "4": 3,
+          "0": 9720,
+          "5": 1,
+          "1": 1
+        },
+        "eofPresent": true,
+        "overlapConflicts": 0,
+        "ranges": [
+          {
+            "start": "0x27000",
+            "endExclusive": "0x4cf78",
+            "bytes": 155512
+          }
+        ],
+        "populatedBytes": 155512,
+        "holeBytes": 0,
+        "startAddressRecords": [
+          {
+            "type": 5,
+            "value": "00027201"
+          }
+        ]
+      },
+      "vectors": [
+        "0x2000ecb8",
+        "0x274a5",
+        "0x274ad",
+        "0x274af",
+        "0x274b1",
+        "0x274b3",
+        "0x274b5",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x274b7",
+        "0x274b9",
+        "0x0",
+        "0x274bb",
+        "0x274bd"
+      ],
+      "architecture": "ARM Cortex-M little-endian Thumb inferred from RAM stack + odd in-range handler vectors",
+      "payloadSha256": "6f2d7aad48d34071214bd2522a2fbfbee788afec953139505f25f46575ebe48d",
+      "usbDeviceDescriptors": [
+        {
+          "address": "0x4b768",
+          "hex": "12010002000000403e374400600201020301",
+          "vid": "0x373e",
+          "pid": "0x44",
+          "bcdUSB": "0x200",
+          "bcdDevice": "0x260",
+          "manufacturerIndex": 1,
+          "productIndex": 2,
+          "serialIndex": 3
+        }
+      ],
+      "decodedPath": ".mouselab-local/firmware-mining-20261014/inventory/WJ006_8K_Mouse_840_APP_v0.00.00.12_20251122.decoded.bin",
+      "stringsSelected": [
+        {
+          "address": "0x307f0",
+          "value": "Chilkey"
+        },
+        {
+          "address": "0x323ec",
+          "value": "Glacier LW 8K L BT"
+        },
+        {
+          "address": "0x4b7c0",
+          "value": "Chilkey"
+        },
+        {
+          "address": "0x4b7c8",
+          "value": "Glacier LW 8K L"
+        },
+        {
+          "address": "0x4bbc4",
+          "value": "PM_EVT_CONN_SEC_SUCCEEDED"
+        },
+        {
+          "address": "0x4bbe0",
+          "value": "PM_EVT_PEER_DATA_UPDATE_SUCCEEDED"
+        },
+        {
+          "address": "0x4bc04",
+          "value": "PM_EVT_PEER_DELETE_SUCCEEDED"
+        },
+        {
+          "address": "0x4bc24",
+          "value": "PM_EVT_PEERS_DELETE_SUCCEEDED"
+        },
+        {
+          "address": "0x4bc44",
+          "value": "PM_EVT_LOCAL_DB_CACHE_APPLIED"
+        },
+        {
+          "address": "0x4bc64",
+          "value": "PM_EVT_CONN_SEC_FAILED"
+        },
+        {
+          "address": "0x4bc7c",
+          "value": "PM_EVT_PEER_DATA_UPDATE_FAILED"
+        },
+        {
+          "address": "0x4bc9c",
+          "value": "PM_EVT_PEER_DELETE_FAILED"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/c48e7a4250ba60ec-WJ006_8K_Dongle_AT405_APP_v0.00.00.12_20251122.hex",
+      "name": "WJ006_8K_Dongle_AT405_APP_v0.00.00.12_20251122.hex",
+      "sourceSha256": "c48e7a4250ba60ec0f613672c3703832efd4950dbefaa9c600ca2eac7605cd48",
+      "sourceBytes": 72184,
+      "url": "https://glacierlw.chilkey.com/Config/fwfiles/WJ006/WJ006_8K_Dongle_AT405_APP_v0.00.00.12_20251122.hex",
+      "parentUrl": "https://glacierlw.chilkey.com/Config/env-models.json",
+      "sourceRecord": {
+        "ModelEN": "Glacier LW 8K L",
+        "ModelCN": "Glacier LW 8K L",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+        "WebSiteUrlCN": "",
+        "WebSiteUrlEN": "",
+        "UIFolder": "WJ006",
+        "GoldenDongleNames": "",
+        "GoldenDonglePIDs": "",
+        "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+        "DefaultSleepTime": "1",
+        "VIDWired": "373E",
+        "PIDWired": "0044",
+        "VIDWireless": "373E",
+        "PIDWireless": "0045",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "0045",
+        "LightEnablePID": "",
+        "LightDeviceID": "1",
+        "LightEffects": "1,2,4,5",
+        "CoreVersion": "1.0.0.0",
+        "IsNewProtocol": "1",
+        "IsSensorModelCmd": "1",
+        "DPIMax": "26000",
+        "LOD": "1;2",
+        "HyperModeEnable": "1",
+        "CombineKeyEnable": "1",
+        "DPIXYEnable": "0",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "DPIIndicatorEnable": "0",
+        "KeyBindingSeq": "01;02;03;04;05",
+        "ReceiverKeyBindingSeq": "",
+        "ReceiverKeyBindingDeviceID": "01",
+        "DPIMaxStageNum": "6",
+        "PollingInfoLevel": "",
+        "DeviceLightingOnOff": "0",
+        "_1KDongle": "",
+        "_4KDongle": "",
+        "_8KDongle": "0045",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_4KDonglePollingRate": "125;500;1000;2000;4000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "filterProductName": "Glacier LW",
+        "FWFolder": "WJ006",
+        "DeviceBLVID": "373E",
+        "DeviceBLPID": "B044",
+        "DeviceFWFile_00": "WJ006_8K_Mouse_AT405_APP_v0.00.00.12_20251122.hex",
+        "DeviceFWFile_01": "WJ006_8K_Mouse_840_APP_v0.00.00.12_20251122.hex",
+        "Receiver4K8KBLVID": "373E",
+        "Receiver4K8KBLPID": "B045",
+        "Receiver4K8KFWFile_00": "WJ006_8K_Dongle_AT405_APP_v0.00.00.12_20251122.hex",
+        "Receiver4K8KFWFile_01": "WJ006_8K_Dongle_820_APP_v0.00.00.12_20251122.hex",
+        "Receiver1KBLVID": "",
+        "Receiver1KBLPID": "",
+        "Receiver1KFWFile_00": "",
+        "Receiver1KFWFile_01": ""
+      },
+      "provenanceManifest": ".mouselab-local/mainstream-drivers-20260911/gap-a/seeds-finalpages-fw.json",
+      "hex": {
+        "allRecordChecksumsValid": true,
+        "recordCount": 1643,
+        "recordTypeCounts": {
+          "4": 1,
+          "0": 1640,
+          "5": 1,
+          "1": 1
+        },
+        "eofPresent": true,
+        "overlapConflicts": 0,
+        "ranges": [
+          {
+            "start": "0x8006000",
+            "endExclusive": "0x800c674",
+            "bytes": 26228
+          }
+        ],
+        "populatedBytes": 26228,
+        "holeBytes": 0,
+        "startAddressRecords": [
+          {
+            "type": 5,
+            "value": "080061e1"
+          }
+        ]
+      },
+      "vectors": [
+        "0x200033c0",
+        "0x80062c1",
+        "0x8006619",
+        "0x8006611",
+        "0x8006615",
+        "0x80065a3",
+        "0x8006921",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x8006653",
+        "0x80065a7",
+        "0x0",
+        "0x8006651",
+        "0x8006655"
+      ],
+      "architecture": "ARM Cortex-M little-endian Thumb inferred from RAM stack + odd in-range handler vectors",
+      "payloadSha256": "1d9413f462fc5fb88191f9edd26e41fb6aadc6d99519cb7b1b284df951a2ab67",
+      "usbDeviceDescriptors": [],
+      "decodedPath": ".mouselab-local/firmware-mining-20261014/inventory/WJ006_8K_Dongle_AT405_APP_v0.00.00.12_20251122.decoded.bin",
+      "stringsSelected": [
+        {
+          "address": "0x8007ba3",
+          "value": " Chilkey Config"
+        },
+        {
+          "address": "0x8007c07",
+          "value": " Chilkey Interface"
+        },
+        {
+          "address": "0x8007c43",
+          "value": " Chilkey"
+        },
+        {
+          "address": "0x8007c73",
+          "value": " Glacier LW 8K L 2.4G"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/7a15ac42fb170ab9-WJ006_8K_Dongle_820_APP_v0.00.00.12_20251122.hex",
+      "name": "WJ006_8K_Dongle_820_APP_v0.00.00.12_20251122.hex",
+      "sourceSha256": "7a15ac42fb170ab99bb722356d2ffb9668c3ba2595cff54ee95a62017055559e",
+      "sourceBytes": 74876,
+      "url": "https://glacierlw.chilkey.com/Config/fwfiles/WJ006/WJ006_8K_Dongle_820_APP_v0.00.00.12_20251122.hex",
+      "parentUrl": "https://glacierlw.chilkey.com/Config/env-models.json",
+      "sourceRecord": {
+        "ModelEN": "Glacier LW 8K L",
+        "ModelCN": "Glacier LW 8K L",
+        "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+        "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+        "WebSiteUrlCN": "",
+        "WebSiteUrlEN": "",
+        "UIFolder": "WJ006",
+        "GoldenDongleNames": "",
+        "GoldenDonglePIDs": "",
+        "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+        "DefaultSleepTime": "1",
+        "VIDWired": "373E",
+        "PIDWired": "0044",
+        "VIDWireless": "373E",
+        "PIDWireless": "0045",
+        "VIDWireless4K8K": "373E",
+        "PIDWireless4K8K": "0045",
+        "LightEnablePID": "",
+        "LightDeviceID": "1",
+        "LightEffects": "1,2,4,5",
+        "CoreVersion": "1.0.0.0",
+        "IsNewProtocol": "1",
+        "IsSensorModelCmd": "1",
+        "DPIMax": "26000",
+        "LOD": "1;2",
+        "HyperModeEnable": "1",
+        "CombineKeyEnable": "1",
+        "DPIXYEnable": "0",
+        "SleepTimeEnable": "1",
+        "SleepTimeGrade": "",
+        "DPIIndicatorEnable": "0",
+        "KeyBindingSeq": "01;02;03;04;05",
+        "ReceiverKeyBindingSeq": "",
+        "ReceiverKeyBindingDeviceID": "01",
+        "DPIMaxStageNum": "6",
+        "PollingInfoLevel": "",
+        "DeviceLightingOnOff": "0",
+        "_1KDongle": "",
+        "_4KDongle": "",
+        "_8KDongle": "0045",
+        "_1KDonglePollingRate": "125;250;500;1000",
+        "_4KDonglePollingRate": "125;500;1000;2000;4000",
+        "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+        "filterProductName": "Glacier LW",
+        "FWFolder": "WJ006",
+        "DeviceBLVID": "373E",
+        "DeviceBLPID": "B044",
+        "DeviceFWFile_00": "WJ006_8K_Mouse_AT405_APP_v0.00.00.12_20251122.hex",
+        "DeviceFWFile_01": "WJ006_8K_Mouse_840_APP_v0.00.00.12_20251122.hex",
+        "Receiver4K8KBLVID": "373E",
+        "Receiver4K8KBLPID": "B045",
+        "Receiver4K8KFWFile_00": "WJ006_8K_Dongle_AT405_APP_v0.00.00.12_20251122.hex",
+        "Receiver4K8KFWFile_01": "WJ006_8K_Dongle_820_APP_v0.00.00.12_20251122.hex",
+        "Receiver1KBLVID": "",
+        "Receiver1KBLPID": "",
+        "Receiver1KFWFile_00": "",
+        "Receiver1KFWFile_01": ""
+      },
+      "provenanceManifest": ".mouselab-local/mainstream-drivers-20260911/gap-a/seeds-finalpages-fw.json",
+      "hex": {
+        "allRecordChecksumsValid": true,
+        "recordCount": 1704,
+        "recordTypeCounts": {
+          "4": 1,
+          "0": 1701,
+          "5": 1,
+          "1": 1
+        },
+        "eofPresent": true,
+        "overlapConflicts": 0,
+        "ranges": [
+          {
+            "start": "0x7000",
+            "endExclusive": "0xda48",
+            "bytes": 27208
+          }
+        ],
+        "populatedBytes": 27208,
+        "holeBytes": 0,
+        "startAddressRecords": [
+          {
+            "type": 5,
+            "value": "00007201"
+          }
+        ]
+      },
+      "vectors": [
+        "0x20003f80",
+        "0x73dd",
+        "0x73e5",
+        "0x73e7",
+        "0x73e9",
+        "0x73eb",
+        "0x73ed",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x73ef",
+        "0x73f1",
+        "0x0",
+        "0x73f3",
+        "0x73f5"
+      ],
+      "architecture": "ARM Cortex-M little-endian Thumb inferred from RAM stack + odd in-range handler vectors",
+      "payloadSha256": "aadb1fb926e4aeb354d304b625de184bf4f86bdb7aab876287cbd699620675ee",
+      "usbDeviceDescriptors": [],
+      "decodedPath": ".mouselab-local/firmware-mining-20261014/inventory/WJ006_8K_Dongle_820_APP_v0.00.00.12_20251122.decoded.bin",
+      "stringsSelected": [
+        {
+          "address": "0x7d4c",
+          "value": "components\\libraries\\usbd\\app_usbd_class_base.h"
+        },
+        {
+          "address": "0x7da8",
+          "value": "components\\libraries\\usbd\\app_usbd_class_base.h"
+        },
+        {
+          "address": "0x7df4",
+          "value": "components\\libraries\\usbd\\app_usbd.h"
+        },
+        {
+          "address": "0x7ea8",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x7fdb",
+          "value": "@components\\libraries\\usbd\\app_usbd_request.h"
+        },
+        {
+          "address": "0x830f",
+          "value": " components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x8350",
+          "value": "components\\libraries\\usbd\\app_usbd.h"
+        },
+        {
+          "address": "0x83dc",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x846c",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x876c",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x87d0",
+          "value": "components\\libraries\\usbd\\app_usbd.c"
+        },
+        {
+          "address": "0x8bc0",
+          "value": "modules\\nrfx\\drivers\\src\\nrfx_usbd.c"
+        }
+      ]
+    }
+  ],
+  "pairwiseDiffs": [
+    {
+      "role": "Mouse_AT405",
+      "left": "WJ006_8K_Mouse_AT405_APP_v0.00.00.12_20251122.hex",
+      "right": "WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.hex",
+      "commonBytes": 23020,
+      "changedCommonBytes": 7,
+      "leftOnlyBytes": 0,
+      "rightOnlyBytes": 0,
+      "changedRuns": [
+        {
+          "start": "0x8007e29",
+          "endExclusive": "0x8007e2b",
+          "left": "204c",
+          "right": "0000"
+        },
+        {
+          "start": "0x8008382",
+          "endExclusive": "0x8008383",
+          "left": "44",
+          "right": "30"
+        },
+        {
+          "start": "0x800b7b8",
+          "endExclusive": "0x800b7b9",
+          "left": "44",
+          "right": "30"
+        },
+        {
+          "start": "0x800b7be",
+          "endExclusive": "0x800b7c0",
+          "left": "000c",
+          "right": "0500"
+        },
+        {
+          "start": "0x800b95d",
+          "endExclusive": "0x800b95e",
+          "left": "44",
+          "right": "30"
+        }
+      ]
+    },
+    {
+      "role": "Mouse_840",
+      "left": "WJ006_8K_Mouse_840_APP_v0.00.00.12_20251122.hex",
+      "right": "WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.hex",
+      "commonBytes": 155124,
+      "changedCommonBytes": 139303,
+      "leftOnlyBytes": 388,
+      "rightOnlyBytes": 0
+    },
+    {
+      "role": "Dongle_AT405",
+      "left": "WJ006_8K_Dongle_AT405_APP_v0.00.00.12_20251122.hex",
+      "right": "WJ007_8K_Dongle_AT405_APP_v0.00.05.00_20251023.hex",
+      "commonBytes": 26224,
+      "changedCommonBytes": 17329,
+      "leftOnlyBytes": 4,
+      "rightOnlyBytes": 0
+    },
+    {
+      "role": "Dongle_820",
+      "left": "WJ006_8K_Dongle_820_APP_v0.00.00.12_20251122.hex",
+      "right": "WJ007_8K_Dongle_820_APP_v0.00.05.00_20251023.hex",
+      "commonBytes": 27208,
+      "changedCommonBytes": 3,
+      "leftOnlyBytes": 0,
+      "rightOnlyBytes": 0,
+      "changedRuns": [
+        {
+          "start": "0xb31a",
+          "endExclusive": "0xb31b",
+          "left": "45",
+          "right": "31"
+        },
+        {
+          "start": "0xd878",
+          "endExclusive": "0xd87a",
+          "left": "000c",
+          "right": "0500"
+        }
+      ]
+    }
+  ],
+  "wrappers": [
+    {
+      "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007_8K_Mouse_AT405_APP_v0.00.05.00_20251023.decoded.bin",
+      "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-AT405.analysis.elf",
+      "inputSha256": "abd34b488cd40fe18557c77ffee41244468ebb988a331d6d4b905dca62c7cf46",
+      "outputSha256": "5997aac8b58715906cb4fc8815431e17610f5276f5523ac8368be2de84adbb41",
+      "payloadBytes": 23020,
+      "payloadFileOffset": 4096,
+      "runtimeBase": "0x8006000",
+      "entry": "0x80062c1",
+      "architecture": "ARM little-endian Thumb, caller-supplied",
+      "sourcePayloadUnchanged": true,
+      "sourceSymbolsRecovered": false,
+      "vectorDerivedSymbols": 15,
+      "limitations": [
+        "Derived analysis container, not original firmware format",
+        "RAM and peripheral memory are not mapped",
+        "Entry/vector symbols are analyst annotations",
+        "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+      ]
+    },
+    {
+      "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007_8K_Mouse_840_APP_v0.00.05.00_20251023.decoded.bin",
+      "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf",
+      "inputSha256": "6a1dc00f2942e4928675265bcf289a934f3d1a4e61260b311dee58f70861eb27",
+      "outputSha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a",
+      "payloadBytes": 155124,
+      "payloadFileOffset": 4096,
+      "runtimeBase": "0x27000",
+      "entry": "0x274a5",
+      "architecture": "ARM little-endian Thumb, caller-supplied",
+      "sourcePayloadUnchanged": true,
+      "sourceSymbolsRecovered": false,
+      "vectorDerivedSymbols": 35,
+      "attributesObject": null,
+      "attributesObjectSha256": null,
+      "limitations": [
+        "Derived analysis container, not original firmware format",
+        "RAM and peripheral memory are not mapped",
+        "Entry/vector symbols are analyst annotations",
+        "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+      ]
+    }
+  ],
+  "reaAnalysis": {
+    "AT405Overview": {
+      "document": "target-5997aac8b587.elf",
+      "segments": [
+        {
+          "name": ".firmware",
+          "start": "0x8006000",
+          "end": "0x800b9ec",
+          "length": 23020
+        },
+        {
+          "name": ".shstrtab",
+          "start": ".shstrtab:0x0",
+          "end": ".shstrtab:0x25",
+          "length": 37
+        },
+        {
+          "name": ".strtab",
+          "start": ".strtab:0x0",
+          "end": ".strtab:0x118",
+          "length": 280
+        },
+        {
+          "name": ".symtab",
+          "start": ".symtab:0x0",
+          "end": ".symtab:0x100",
+          "length": 256
+        },
+        {
+          "name": "_elfHeader",
+          "start": "_elfHeader:0x0",
+          "end": "_elfHeader:0x34",
+          "length": 52
+        },
+        {
+          "name": "_elfProgramHeaders",
+          "start": "_elfProgramHeaders:0x0",
+          "end": "_elfProgramHeaders:0x20",
+          "length": 32
+        },
+        {
+          "name": "_elfSectionHeaders",
+          "start": "_elfSectionHeaders:0x0",
+          "end": "_elfSectionHeaders:0xc8",
+          "length": 200
+        }
+      ],
+      "segment_count": 7,
+      "procedure_count": 255,
+      "string_count": 23
+    },
+    "AT405Dispatcher": {
+      "evidence_id": "ev_9d6939b21969ea4f210f9c896b7b2d052b2f24a6b393bdf54edcae9a52376f1b",
+      "subject": {
+        "name": "WJ007-mouse-AT405.analysis.elf",
+        "digest": {
+          "sha256": "5997aac8b58715906cb4fc8815431e17610f5276f5523ac8368be2de84adbb41"
+        },
+        "format": "elf",
+        "architecture": "arm",
+        "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-AT405.analysis.elf"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "elf",
+          "architecture": "arm",
+          "available_architectures": [
+            "arm"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "f584542a7c1ad7a9acff1b1432827ec67ebc75815f3cc8dd6a75e2a11ee9b72e"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x080082e0"
+      },
+      "raw_result": {
+        "value": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid FUN_080082e0(void)\n\n{\n  if (DAT_2000293d == 0x80) {\n    DAT_2000293b = 9;\n    return;\n  }\n  if (DAT_2000293d < 0x81) {\n    switch(DAT_2000293d) {\n    case 0:\n      if ((DAT_2000006d == -0x60) && (DAT_2000293e != -0x60)) {\n        FUN_080068c0();\n      }\n      DAT_2000006d = DAT_2000293e;\n      if (DAT_2000293e == -0x50) {\n        _DAT_200197fc = 0xa55aa55a;\n        FUN_080068c0();\n      }\n      if ((((DAT_2000293e != -0x60) && (DAT_2000293e != '\\0')) && (DAT_2000293e == -0x40)) &&\n         (DAT_2000293f == '\\0')) {\n        FUN_080068c0();\n      }\n      break;\n    default:\n      goto switchD_080082f2_caseD_1;\n    case 2:\n      break;\n    case 3:\n      break;\n    case 4:\n      break;\n    case 5:\n    }\n  }\n  else {\n    if (DAT_2000293d == 0x81) {\n      DAT_2000293b = 6;\n      DAT_2000293e = 0;\n      DAT_2000293f = 0;\n      DAT_20002940 = 5;\n      DAT_20002941 = 0;\n      DAT_20002942 = 0;\n      DAT_20002943 = 0x30;\n      return;\n    }\n    if (DAT_2000293d == 0x82) {\n      DAT_2000293b = 6;\n      DAT_2000293e = 1;\n      DAT_2000293f = 2;\n      DAT_20002940 = 3;\n      DAT_20002941 = 4;\n      DAT_20002942 = 5;\n      DAT_20002943 = 6;\n      return;\n    }\n    if (DAT_2000293d == 0x83) {\n      return;\n    }\n    if (DAT_2000293d == 0x84) {\n      return;\n    }\nswitchD_080082f2_caseD_1:\n    DAT_20002938 = 0xa3;\n  }\n  return;\n}\n\n",
+        "limitations": []
+      },
+      "normalized_result": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid FUN_080082e0(void)\n\n{\n  if (DAT_2000293d == 0x80) {\n    DAT_2000293b = 9;\n    return;\n  }\n  if (DAT_2000293d < 0x81) {\n    switch(DAT_2000293d) {\n    case 0:\n      if ((DAT_2000006d == -0x60) && (DAT_2000293e != -0x60)) {\n        FUN_080068c0();\n      }\n      DAT_2000006d = DAT_2000293e;\n      if (DAT_2000293e == -0x50) {\n        _DAT_200197fc = 0xa55aa55a;\n        FUN_080068c0();\n      }\n      if ((((DAT_2000293e != -0x60) && (DAT_2000293e != '\\0')) && (DAT_2000293e == -0x40)) &&\n         (DAT_2000293f == '\\0')) {\n        FUN_080068c0();\n      }\n      break;\n    default:\n      goto switchD_080082f2_caseD_1;\n    case 2:\n      break;\n    case 3:\n      break;\n    case 4:\n      break;\n    case 5:\n    }\n  }\n  else {\n    if (DAT_2000293d == 0x81) {\n      DAT_2000293b = 6;\n      DAT_2000293e = 0;\n      DAT_2000293f = 0;\n      DAT_20002940 = 5;\n      DAT_20002941 = 0;\n      DAT_20002942 = 0;\n      DAT_20002943 = 0x30;\n      return;\n    }\n    if (DAT_2000293d == 0x82) {\n      DAT_2000293b = 6;\n      DAT_2000293e = 1;\n      DAT_2000293f = 2;\n      DAT_20002940 = 3;\n      DAT_20002941 = 4;\n      DAT_20002942 = 5;\n      DAT_20002943 = 6;\n      return;\n    }\n    if (DAT_2000293d == 0x83) {\n      return;\n    }\n    if (DAT_2000293d == 0x84) {\n      return;\n    }\nswitchD_080082f2_caseD_1:\n    DAT_20002938 = 0xa3;\n  }\n  return;\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ],
+      "locations": [],
+      "evidence_links": []
+    },
+    "primary840Functions": [
+      {
+        "evidence_id": "ev_0bbb431d0030f4b023460750779ce569bc2b41611b8fa4517a3cce46c80d3e9b",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x367dc"
+        },
+        "normalized_result": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid FUN_000367dc(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)\n\n{\n  int iVar1;\n  undefined4 uStack_18;\n  undefined4 uStack_14;\n  undefined4 uStack_10;\n  undefined4 uStack_c;\n  \n  uStack_18 = param_1;\n  uStack_14 = param_2;\n  uStack_10 = param_3;\n  uStack_c = param_4;\n  FUN_00048700();\n  FUN_00049a10();\n  FUN_00032c08();\n  FUN_00048580();\n  FUN_00034db4();\n  FUN_00048694(1,0x7d);\n  FUN_0004569c();\n  FUN_000454f8();\n  FUN_00048bd8();\n  FUN_0002a9c0();\n  FUN_00047674();\n  _DAT_40000578 = 1;\n  _DAT_40000400 = 0xffffffff;\n  FUN_0002f1e4();\n  iVar1 = FUN_000483e0();\n  if (iVar1 == 2) {\n    FUN_0004865c(1);\n    FUN_00034d70();\n    FUN_000489c8();\n    FUN_00034a3c();\n    FUN_00044630(2,1);\n    FUN_00039ba4();\n    FUN_00035168();\n    FUN_0003521c(4);\n    DAT_2000322b = 8;\n  }\n  else {\n    iVar1 = FUN_000483e0();\n    if (iVar1 == 1) {\n      FUN_0004ab54(*(undefined1 *)((uint)DAT_20005438 * 0x10a + 0x2000553d));\n      FUN_0004ac9c(&uStack_18);\n      FUN_0004a718(&uStack_18);\n      FUN_00039ba4();\n      FUN_00035168();\n    }\n    else {\n      iVar1 = FUN_000483e0();\n      if (iVar1 == 0) {\n        FUN_00035168();\n      }\n    }\n  }\n  do {\n    FUN_00049a34();\n    FUN_000483ec();\n    FUN_00041e48();\n    FUN_00047e14();\n    if (DAT_20003218 == -0x60) {\n      _DAT_20003998 = 0;\n      FUN_00048754();\n      FUN_0003df24();\n    }\n    else {\n      iVar1 = FUN_000483e0();\n      if (iVar1 == 0) {\n        FUN_0003dc9c();\n        FUN_0003df24();\n        FUN_00040710();\n      }\n      else {\n        iVar1 = FUN_000483e0();\n        if (iVar1 == 1) {\n          FUN_0003d984();\n          FUN_0004a900();\n          FUN_0003df24();\n          FUN_00040710();\n        }\n        else {\n          iVar1 = FUN_000483e0();\n          if (iVar1 == 2) {\n            FUN_0002aa90();\n            FUN_0002c974();\n          }\n        }\n      }\n    }\n    FUN_00048ed8();\n    FUN_00047c54(0);\n    FUN_0003cd30();\n    FUN_00042394(0);\n    if (DAT_20003a2a != '\\0') {\n      DAT_20003a2a = '\\0';\n      FUN_00035b4c();\n    }\n    FUN_0002efe8();\n    FUN_00042198();\n    if (_DAT_200039dc == 0) {\n      FUN_00039c1c();\n    }\n    FUN_0003d814();\n    FUN_0002e328();\n    FUN_000456cc();\n    FUN_00033eac();\n  } while( true );\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      },
+      {
+        "evidence_id": "ev_46c2a59ea7bbfd24571e2f4455edaad5722faa4431ed5ae2562de777fec0cf6c",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x3df24"
+        },
+        "normalized_result": "\nvoid FUN_0003df24(void)\n\n{\n  int iVar1;\n  char local_48 [2];\n  undefined1 auStack_46 [66];\n  \n  if (DAT_20003ccb != '\\0') {\n    DAT_20007240 = -0x60;\n    if (0x39 < DAT_20007243) {\n      DAT_20007243 = DAT_20007243 - 6;\n    }\n    switch(DAT_20007244) {\n    case 0:\n      FUN_0003cff0();\n      break;\n    case 1:\n      FUN_0003e048();\n      break;\n    case 2:\n      FUN_0003ee0c();\n      break;\n    case 3:\n      FUN_0003cb84();\n      break;\n    case 4:\n      FUN_0003d5f8();\n      break;\n    case 5:\n      FUN_0003d578();\n      break;\n    default:\n      DAT_20007240 = -0x5d;\n    }\n    if (DAT_20007240 == -0x60) {\n      DAT_20007240 = -0x5f;\n    }\n    DAT_20003ccb = '\\0';\n    if ((DAT_20007242 == '\\0') || (DAT_20005085 != '\\0')) {\n      if ((DAT_20005085 != '\\0') &&\n         ((DAT_20007242 != '\\0' &&\n          (iVar1 = FUN_00048ef4(5,&DAT_20007240,DAT_20007243 + 6), iVar1 != 0)))) {\n        DAT_20003ccb = '\\0';\n      }\n    }\n    else {\n      FUN_000274c8(auStack_46,&DAT_20007240,DAT_20007243 + 6);\n      local_48[0] = DAT_20007243 + 6;\n      iVar1 = FUN_0004aab8(5,local_48);\n      if (iVar1 == 1) {\n        DAT_20003ccb = '\\0';\n      }\n    }\n  }\n  return;\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      },
+      {
+        "evidence_id": "ev_daab7aa64d79f0de38e87f77ac5105dffd83a0782f5059a16534247fe3dcadbd",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x3cd30"
+        },
+        "normalized_result": "\n/* WARNING: Removing unreachable block (ram,0x0003cf8e) */\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid FUN_0003cd30(void)\n\n{\n  int iVar1;\n  uint uVar2;\n  bool bVar3;\n  \n  iVar1 = FUN_000483e0();\n  if ((iVar1 == 2) || (iVar1 = FUN_000483e0(), iVar1 == 1)) {\n    uVar2 = 600;\n  }\n  else {\n    uVar2 = 2000;\n  }\n  iVar1 = FUN_000483e0();\n  if (iVar1 == 2) {\n    uVar2 = 300;\n  }\n  if (uVar2 <= _DAT_20003998) goto LAB_0003cd7e;\n  if (DAT_20003219 != '\\0') goto LAB_0003cd7e;\n  if (DAT_20005085 != '\\0') goto LAB_0003cd7e;\n  if (DAT_2000321a != '\\0') goto LAB_0003cd7e;\n  bVar3 = _DAT_2000323a == 0;\n  while( true ) {\n    if (!bVar3) {\n      return;\n    }\nLAB_0003cd7e:\n    if (DAT_2000321c == 0) break;\n    bVar3 = false;\n    if (_DAT_2000321e == 0) {\n      FUN_00032204();\n      if ((DAT_2000321c & 2) != 0) {\n        _DAT_20005404 = 0x2e;\n        _DAT_20005430 = FUN_0002ee0c(&DAT_20005404,0x2c,0);\n        FUN_00032274(0xeb000);\n        FUN_000322c6(0xeb000,&DAT_20005404,0x2e);\n        DAT_2000321c = DAT_2000321c & 0xfd;\n        DAT_20003238 = 1;\n        if (DAT_2000321a != '\\0') {\n          DAT_2000321a = '\\0';\n        }\n      }\n      if ((DAT_2000321c & 1) != 0) {\n        _DAT_20005434 = 0x327;\n        _DAT_20005759 = FUN_0002ee0c(&DAT_20005434,0x325,0);\n        FUN_00032274(0xec000);\n        FUN_000322c6(0xec000,&DAT_20005434,0x327);\n        DAT_2000321c = DAT_2000321c & 0xfe;\n        if ((DAT_20003218 == -0x40) && (DAT_20003219 == '\\x01')) {\n          DAT_20003219 = '\\0';\n          DAT_20003218 = '\\0';\n          FUN_0002a3a4();\n        }\n      }\n      if ((DAT_2000321c & 0x80) != 0) {\n        if ((DAT_20003218 == -0x40) && (DAT_20003219 == '\\x02')) {\n          FUN_000274c8(&DAT_20005434,&DAT_0004ace6,0x327);\n          if (DAT_20003209 == '\\x01') {\n            for (uVar2 = 0; uVar2 < 3; uVar2 = uVar2 + 1 & 0xff) {\n              *(undefined2 *)(uVar2 * 0x10a + 0x200054ac) = 26000;\n            }\n            *(undefined2 *)(uVar2 * 0x10a + 0x200054ae) = 26000;\n          }\n          _DAT_20005434 = 0x327;\n          _DAT_20005759 = FUN_0002ee0c(&DAT_20005434,0x325,0);\n          FUN_00032274(0xec000);\n          FUN_000322c6(0xec000,&DAT_20005434,0x327);\n          FUN_00032274(0x8c000);\n          for (uVar2 = 0x90; uVar2 < 0xe0; uVar2 = uVar2 + 1 & 0xff) {\n            FUN_00032274(uVar2 << 0xc);\n            FUN_00049a34();\n          }\n          DAT_20003219 = '\\0';\n          DAT_20003218 = '\\0';\n          FUN_0002a3a4();\n        }\n        DAT_2000321c = DAT_2000321c & 0x7f;\n      }\n      if ((DAT_2000321c & 8) != 0) {\n        _DAT_20007ad5 = FUN_0002ee0c(&DAT_20007280,0x855,0);\n        FUN_00032274(0x8c000);\n        FUN_000322c6(0x8c000,&DAT_20007280,0x857);\n        DAT_2000321c = DAT_2000321c & 0xf7;\n      }\n      FUN_00032240();\n      iVar1 = FUN_000483e0();\n      if (iVar1 != 0) {\n        _DAT_200039c2 = 0;\n        DAT_200039c1 = 1;\n      }\n      iVar1 = FUN_000483e0();\n      if (iVar1 == 0) {\n        DAT_20005080 = 1;\n        _DAT_50000508 = 0x8000000;\n      }\n      return;\n    }\n  }\n  return;\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      },
+      {
+        "evidence_id": "ev_c8137216d32631f4aab1cf179de06435e1eee8c3aa5eb88414c29316a17a58b0",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x3cff0"
+        },
+        "normalized_result": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid FUN_0003cff0(void)\n\n{\n  uint uVar1;\n  uint uVar2;\n  int iVar3;\n  undefined4 in_r3;\n  bool bVar4;\n  undefined4 local_10;\n  \n  uVar1 = (uint)DAT_20007245;\n  if (uVar1 == 0x81) {\n    DAT_20007243 = 6;\n    DAT_20007246 = 0;\n    DAT_20007247 = 0;\n    DAT_20007248 = 5;\n    DAT_20007249 = 0;\n    DAT_2000724a = 0;\n    DAT_2000724b = 0x30;\n    return;\n  }\n  local_10 = in_r3;\n  if (uVar1 < 0x82) {\n    if (uVar1 == 6) {\n      if (DAT_20007246 == 0) {\n        DAT_20007240 = 0xa2;\n        return;\n      }\n      DAT_20005439 = DAT_20007246;\n      if (3 < DAT_20007246) {\n        DAT_20005439 = 3;\n      }\n      FUN_00040430(8,0);\n      return;\n    }\n    if (6 < uVar1) {\n      if (uVar1 == 0xd) {\n        if (DAT_20007246 == 0) {\n          DAT_20007240 = 0xa3;\n          return;\n        }\n        FUN_000274c8((DAT_20007246 - 1) * 0x10a + 0x2000543b,\n                     &UNK_0004aced + (DAT_20007246 - 1) * 0x10a,0x10a);\n        FUN_0004a17c(DAT_20007246 - 1,2,(DAT_20007246 - 1) * 0x12 + 0x20003cdc,0x12);\n        FUN_0003f1ac();\n        DAT_200050f5 = 1;\n        FUN_00040430(8,0);\n        if (DAT_20003209 == '\\x01') {\n          *(undefined2 *)((DAT_20007246 - 1) * 0x10a + 0x200054ac) = 26000;\n          *(undefined2 *)((DAT_20007246 - 1) * 0x10a + 0x200054ae) = 26000;\n          return;\n        }\n        return;\n      }\n      if (uVar1 < 0xe) {\n        if (uVar1 == 7) {\n          if (DAT_20007246 == 0) {\n            DAT_20007240 = 0xa2;\n            return;\n          }\n          *(ushort *)((DAT_20007246 - 1) * 0x10a + 0x2000553b) = CONCAT11(DAT_20007247,DAT_20007248)\n          ;\n          FUN_00040430(8,0);\n          return;\n        }\n        bVar4 = uVar1 == 8;\n      }\n      else {\n        if (uVar1 == 0xe) {\n          if (DAT_20007246 == 0) {\n            DAT_20007240 = 0xa3;\n            return;\n          }\n          iVar3 = FUN_0004a17c(DAT_20007246 - 1,2,&DAT_20007248,DAT_20007247);\n          if (iVar3 == 0) {\n            DAT_20007240 = 0xa2;\n          }\n          _DAT_20003998 = 0;\n          return;\n        }\n        bVar4 = false;\n        if (uVar1 == 0x80) {\n          DAT_20007243 = 1;\n          DAT_20007246 = DAT_20003218;\n          return;\n        }\n      }\n      if (!bVar4) {\n        DAT_20007240 = 0xa3;\n        return;\n      }\n      if (DAT_20007246 == 0) {\n        DAT_20007240 = 0xa3;\n        return;\n      }\n      *(char *)((DAT_20007246 - 1) * 0x10a + 0x2000543c) = DAT_20007247;\n      *(char *)((DAT_20007246 - 1) * 0x10a + 0x2000543d) = DAT_20007247;\n      FUN_00040430(8,0);\n      FUN_0002de48();\n      return;\n    }\n    bVar4 = 5 < uVar1;\n    uVar2 = uVar1;\n  }\n  else {\n    uVar2 = uVar1 - 0x82;\n    bVar4 = 0xc < uVar2;\n    if (!bVar4) {\n                    /* WARNING: Could not find normalized switch variable to match jumptable */\n      switch(uVar1) {\n      case 0x82:\n        FUN_000274c8(&DAT_20007246,0x20005406,DAT_20007243);\n        return;\n      case 0x83:\n        DAT_20003a5f = DAT_2000a2fc;\n        DAT_20003a61 = DAT_200046e7 == '\\0';\n        DAT_20007246 = DAT_200046e7 == '\\0';\n        DAT_20007247 = DAT_2000a2fc;\n        return;\n      case 0x84:\n        DAT_20007243 = 1;\n        DAT_20007246 = DAT_20005436;\n        return;\n      case 0x85:\n        DAT_20007243 = 1;\n        DAT_20007246 = DAT_20005438 + '\\x01';\n        return;\n      case 0x86:\n        DAT_20007243 = 1;\n        DAT_20007246 = DAT_20005439;\n        return;\n      case 0x87:\n        goto LAB_0003d2f4;\n      case 0x88:\n        if (DAT_20007246 == 0) {\n          DAT_20007240 = 0xa3;\n          return;\n        }\n        DAT_20007243 = 2;\n        DAT_20007247 = *(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x2000543c);\n        return;\n      case 0x89:\n        iVar3 = FUN_0004a6f8();\n        DAT_20007246 = iVar3 == 6;\n        return;\n      case 0x8a:\n        DAT_20007243 = 4;\n        DAT_20007246 = (char)_DAT_10000060;\n        DAT_20007247 = (char)((uint)_DAT_10000060 >> 8);\n        DAT_20007248 = (char)((uint)_DAT_10000060 >> 0x10);\n        DAT_20007249 = (char)((uint)_DAT_10000060 >> 0x18);\n        return;\n      default:\n        DAT_20007240 = 0xa3;\n        return;\n      case 0x8e:\n        if (DAT_20007246 == 0) {\n          DAT_20007240 = 0xa3;\n          return;\n        }\n        iVar3 = FUN_0003fab4(DAT_20007246 - 1,2,&DAT_20007248,&local_10);\n        if (iVar3 == 0) {\n          DAT_20007240 = 0xa2;\n        }\n        DAT_20007243 = (char)local_10 + '\\x02';\n        DAT_20007247 = (char)local_10;\n        return;\n      }\n    }\n  }\n  if (bVar4) {\n    DAT_20007240 = 0xa3;\n    return;\n  }\n                    /* WARNING: Could not recover jumptable at 0x0003d008. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n  (*(code *)(&DAT_0003d00c + (uint)(byte)(&DAT_0003d00c)[uVar2] * 2))();\n  return;\nLAB_0003d2f4:\n  if (DAT_20007246 == 0) {\n    DAT_20007240 = 0xa2;\n    return;\n  }\n  DAT_20007243 = 3;\n  DAT_20007247 = (char)((ushort)*(undefined2 *)((DAT_20007246 - 1) * 0x10a + 0x2000553b) >> 8);\n  DAT_20007248 = *(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x2000553b);\n  return;\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      },
+      {
+        "evidence_id": "ev_2d28f20b8623068fde8fda93f61c802c77aedb6aa967f3dfc43c12257d20f364",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x3e048"
+        },
+        "normalized_result": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid FUN_0003e048(void)\n\n{\n  uint uVar1;\n  byte bVar2;\n  bool bVar3;\n  \n  uVar1 = (uint)DAT_20007245;\n  if (uVar1 == 0x81) {\n    if (DAT_20007246 != 0) {\n      DAT_20007247 = *(byte *)((DAT_20007246 - 1) * 0x10a + 0x20005496);\n      for (uVar1 = 0; uVar1 < DAT_20007247; uVar1 = uVar1 + 1 & 0xff) {\n        (&DAT_20007248)[uVar1 * 4] =\n             (char)((ushort)*(undefined2 *)((DAT_20007246 - 1) * 0x10a + 0x20005498 + uVar1 * 4) >>\n                   8);\n        (&DAT_20007249)[uVar1 * 4] =\n             *(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x20005498 + uVar1 * 4);\n        (&DAT_2000724a)[uVar1 * 4] =\n             (char)((ushort)*(undefined2 *)((DAT_20007246 - 1) * 0x10a + uVar1 * 4 + 0x2000549a) >>\n                   8);\n        (&DAT_2000724b)[uVar1 * 4] =\n             *(undefined1 *)((DAT_20007246 - 1) * 0x10a + uVar1 * 4 + 0x2000549a);\n      }\n      DAT_20007243 = DAT_20007247 * '\\x04' + '\\x02';\n      return;\n    }\n    DAT_20007240 = 0xa2;\n    return;\n  }\n  if (uVar1 < 0x82) {\n    if (uVar1 == 7) {\n      if (DAT_20007246 == DAT_20003267) {\n        return;\n      }\n      DAT_20003267 = DAT_20007246;\n      if (DAT_20007246 != 0) {\n        FUN_00045d18();\n        return;\n      }\n      FUN_00045cf2();\n      return;\n    }\n    if (uVar1 < 8) {\n      bVar3 = 6 < uVar1;\nswitchD_0003e092_default:\n      if (!bVar3) {\n                    /* WARNING: Could not recover jumptable at 0x0003e062. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n        (*(code *)(&DAT_0003e066 + (uint)(byte)(&DAT_0003e066)[uVar1] * 2))();\n        return;\n      }\n    }\n    else {\n      if (uVar1 == 0xb) {\n        if (DAT_20007246 != 0) {\n          *(bool *)((DAT_20007246 - 1) * 0x10a + 0x20005542) = DAT_20007247 != 0;\n          if (((*(byte *)((DAT_20007246 - 1) * 0x10a + 0x2000553d) < 0x20) &&\n              (*(char *)((DAT_20007246 - 1) * 0x10a + 0x20005542) != '\\0')) &&\n             (DAT_20007246 - 1 == (uint)DAT_20005438)) {\n            DAT_20003281 = 1;\n          }\n          else if (((*(byte *)((DAT_20007246 - 1) * 0x10a + 0x2000553d) < 0x20) &&\n                   (*(char *)((DAT_20007246 - 1) * 0x10a + 0x20005542) == '\\0')) &&\n                  (DAT_20007246 - 1 == (uint)DAT_20005438)) {\n            DAT_20003281 = 1;\n          }\n          FUN_00040430(8,0);\n          DAT_20007243 = 2;\n          return;\n        }\n        DAT_20007240 = 0xa2;\n        return;\n      }\n      if (uVar1 < 0xc) {\n        if (uVar1 == 8) {\n          if (DAT_20007246 == 0) {\n            DAT_20007240 = 0xa2;\n            return;\n          }\n          if (DAT_20003209 == 1) {\n            if (DAT_20007247 == 2) {\n              *(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x2000553f) = 2;\n            }\n            else if (DAT_20007247 == 1) {\n              *(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x2000553f) = 1;\n            }\n            if (DAT_20007246 - 1 == (uint)DAT_20005438) {\n              FUN_00044434(*(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x2000553f),0);\n            }\n          }\n          else if (DAT_20003209 == 2) {\n            bVar2 = DAT_20007247 & 0x7f;\n            if (((bVar2 != 1) && (bVar2 != 2)) && (bVar2 != 7)) {\n              DAT_20007240 = 0xa2;\n              return;\n            }\n            *(byte *)((DAT_20007246 - 1) * 0x10a + 0x2000553f) = DAT_20007247;\n            if (DAT_20007246 - 1 == (uint)DAT_20005438) {\n              FUN_00044434(*(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x2000553f),0);\n            }\n          }\n          FUN_00040430(8,0);\n          DAT_20007243 = 2;\n          return;\n        }\n        if (uVar1 == 9) {\n          if (DAT_20007246 != 0) {\n            *(bool *)((DAT_20007246 - 1) * 0x10a + 0x2000553e) = DAT_20007247 != 0;\n            if (DAT_20007246 - 1 == (uint)DAT_20005438) {\n              FUN_00044c38(*(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x2000553e),0);\n            }\n            FUN_00040430(8,0);\n            DAT_20007243 = 2;\n            return;\n          }\n          DAT_20007240 = 0xa2;\n          return;\n        }\n        bVar3 = uVar1 == 10;\n      }\n      else {\n        if (uVar1 == 0xd) {\n          if (DAT_20007246 != 0) {\n            *(bool *)((DAT_20007246 - 1) * 0x10a + 0x20005544) = DAT_20007247 != 0;\n            FUN_00040430(8,0);\n            DAT_20007243 = 2;\n            return;\n          }\n          DAT_20007240 = 0xa2;\n          return;\n        }\n        bVar3 = false;\n        if (uVar1 == 0x80) {\n          if (DAT_20007246 != 0) {\n            DAT_20007243 = 2;\n            DAT_20007247 = *(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x2000553d);\n            return;\n          }\n          DAT_20007240 = 0xa2;\n          return;\n        }\n      }\n      if (bVar3) {\n        if (DAT_20007246 != 0) {\n          *(bool *)((DAT_20007246 - 1) * 0x10a + 0x20005541) = DAT_20007247 != 0;\n          if (DAT_20007246 - 1 == (uint)DAT_20005438) {\n            FUN_00045154(*(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x20005541),0);\n          }\n          FUN_00040430(8,0);\n          DAT_20007243 = 2;\n          return;\n        }\n        DAT_20007240 = 0xa2;\n        return;\n      }\n    }\n    DAT_20007240 = 0xa3;\n  }\n  else {\n    uVar1 = uVar1 - 0x82;\n    bVar3 = true;\n    switch(uVar1) {\n    case 0:\n      if (DAT_20007246 != 0) {\n        DAT_20007247 = *(char *)((DAT_20007246 - 1) * 0x10a + 0x20005497) + 1;\n        DAT_20007243 = 2;\n      }\n      break;\n    case 1:\n      if (DAT_20007246 == 0) {\n        DAT_20007240 = 0xa2;\n      }\n      else {\n        DAT_20007247 = (byte)((ushort)*(undefined2 *)((DAT_20007246 - 1) * 0x10a + 0x20005492) >> 8)\n        ;\n        DAT_20007248 = *(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x20005492);\n        DAT_20007249 = (undefined1)\n                       ((ushort)*(undefined2 *)((DAT_20007246 - 1) * 0x10a + 0x20005494) >> 8);\n        DAT_2000724a = *(undefined1 *)((DAT_20007246 - 1) * 0x10a + 0x20005494);\n        DAT_20007243 = 5;\n      }\n      break;\n    case 2:\n      if (DAT_20007246 == 0) {\n        DAT_20007240 = 0xa2;\n      }\n      else {\n        DAT_20007247 = *(byte *)((DAT_20007246 - 1) * 0x10a + 0x20005540);\n        DAT_20007243 = 2;\n      }\n      break;\n    case 3:\n      DAT_20007246 = DAT_20003268;\n      break;\n    case 4:\n      DAT_20007246 = DAT_2000326a;\n      DAT_20007247 = DAT_2000326b;\n      break;\n    case 5:\n      DAT_20007246 = DAT_20003267;\n      break;\n    case 6:\n      if (DAT_20007246 == 0) {\n        DAT_20007240 = 0xa2;\n      }\n      else {\n        DAT_20007247 = *(byte *)((DAT_20007246 - 1) * 0x10a + 0x2000553f);\n        DAT_20007243 = 2;\n      }\n      break;\n    case 7:\n      if (DAT_20007246 == 0) {\n        DAT_20007240 = 0xa2;\n      }\n      else {\n        DAT_20007247 = *(byte *)((DAT_20007246 - 1) * 0x10a + 0x2000553e);\n        DAT_20007243 = 2;\n      }\n      break;\n    case 8:\n      if (DAT_20007246 == 0) {\n        DAT_20007240 = 0xa2;\n      }\n      else {\n        DAT_20007247 = *(byte *)((DAT_20007246 - 1) * 0x10a + 0x20005541);\n        DAT_20007243 = 2;\n      }\n      break;\n    case 9:\n      if (DAT_20007246 == 0) {\n        DAT_20007240 = 0xa2;\n      }\n      else {\n        DAT_20007247 = *(byte *)((DAT_20007246 - 1) * 0x10a + 0x20005542);\n        DAT_20007243 = 2;\n      }\n      break;\n    case 10:\n      DAT_20007246 = (byte)((ushort)_DAT_20003258 >> 8);\n      DAT_20007247 = DAT_20003258;\n      DAT_20007243 = 2;\n      break;\n    case 0xb:\n      if (DAT_20007246 == 0) {\n        DAT_20007240 = 0xa2;\n      }\n      else {\n        DAT_20007247 = *(byte *)((DAT_20007246 - 1) * 0x10a + 0x20005544);\n        DAT_20007243 = 2;\n      }\n      break;\n    case 0xc:\n      if (DAT_20003209 == 2) {\n        DAT_20007246 = DAT_2000326c;\n      }\n      break;\n    case 0xd:\n      if (DAT_20003209 == 1) {\n        DAT_20007246 = DAT_20003209;\n      }\n      else if (DAT_20003209 == 2) {\n        DAT_20007246 = DAT_20003209;\n      }\n      break;\n    default:\n      goto switchD_0003e092_default;\n    }\n  }\n  return;\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      },
+      {
+        "evidence_id": "ev_fb5fe1ecf4adf9a19eff931a7a15cae0c97f04c31962f527722f9be1176ac4f2",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x44c38"
+        },
+        "normalized_result": "\nvoid FUN_00044c38(int param_1,int param_2)\n\n{\n  if (DAT_20003280 != '\\0') {\n    if (param_2 == 0) {\n      DAT_20003981 = (undefined1)param_1;\n      FUN_00045608(0x44ce5);\n    }\n    else if (DAT_20003209 == '\\x01') {\n      if (param_1 == 0) {\n        FUN_000474c8(0x7f,0xd);\n        FUN_000474c8(0x48,0xdc);\n        FUN_000474c8(0x7f,0);\n      }\n      else {\n        FUN_000474c8(0x7f,0xd);\n        FUN_000474c8(0x48,0xdd);\n        FUN_000474c8(0x7f,0);\n      }\n    }\n    else if (DAT_20003209 == '\\x02') {\n      if (param_1 == 0) {\n        FUN_000474c8(0x7f,0xd);\n        FUN_000474c8(0x48,0xfc);\n        FUN_000474c8(0x7f,0);\n      }\n      else {\n        FUN_000474c8(0x7f,0xd);\n        FUN_000474c8(0x48,0xfd);\n        FUN_000474c8(0x7f,0);\n      }\n    }\n  }\n  return;\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      },
+      {
+        "evidence_id": "ev_b4f42e2a8cef55c7276dda35936525ba94b9a04bdb139b564c034392599cdf08",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x40430"
+        },
+        "normalized_result": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid FUN_00040430(int param_1)\n\n{\n  _DAT_20003998 = 0;\n  if (param_1 == 2) {\n    DAT_2000321c = DAT_2000321c | 1;\n    _DAT_2000321e = 300;\n  }\n  else if (param_1 == 4) {\n    DAT_2000321c = DAT_2000321c | 2;\n  }\n  else if (param_1 == 8) {\n    DAT_2000321c = DAT_2000321c | 1;\n    _DAT_2000321e = 300;\n  }\n  else if (param_1 == 1) {\n    DAT_2000321c = DAT_2000321c | 4;\n    _DAT_2000321e = 0;\n  }\n  else if (param_1 == 0x10) {\n    DAT_2000321c = DAT_2000321c | 5;\n  }\n  else if (param_1 == 0x20) {\n    DAT_2000321c = DAT_2000321c | 8;\n    _DAT_2000321e = 300;\n  }\n  return;\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      },
+      {
+        "evidence_id": "ev_181620b851cdde7fe9bfd37a1f75faa9e8b16b816d1f1d6dbded7d6736fb2ff1",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x44ce4"
+        },
+        "normalized_result": "\nundefined4 FUN_00044ce4(void)\n\n{\n  undefined4 uVar1;\n  \n  if (DAT_200050e3 == '\\0') {\n    if (DAT_20003209 == '\\x01') {\n      if (DAT_20003981 == '\\0') {\n        FUN_000474c8(0x7f,0xd);\n        FUN_000474c8(0x48,0xdc);\n        FUN_000474c8(0x7f,0);\n      }\n      else {\n        FUN_000474c8(0x7f,0xd);\n        FUN_000474c8(0x48,0xdd);\n        FUN_000474c8(0x7f,0);\n      }\n    }\n    else if (DAT_20003209 == '\\x02') {\n      if (DAT_20003981 == '\\0') {\n        FUN_000474c8(0x7f,0xd);\n        FUN_000474c8(0x48,0xfc);\n        FUN_000474c8(0x7f,0);\n      }\n      else {\n        FUN_000474c8(0x7f,0xd);\n        FUN_000474c8(0x48,0xfd);\n        FUN_000474c8(0x7f,0);\n      }\n    }\n    uVar1 = 1;\n  }\n  else {\n    uVar1 = 0;\n  }\n  return uVar1;\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      },
+      {
+        "evidence_id": "ev_b749054dcec3a9113807ad1be172aadbd3a740a659ab34056c6013c9174d888e",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x474c8"
+        },
+        "normalized_result": "\nbool FUN_000474c8(byte param_1,undefined1 param_2)\n\n{\n  bool bVar1;\n  \n  bVar1 = DAT_200050df != '\\0';\n  if (bVar1) {\n    DAT_200050df = '\\0';\n    FUN_00037e70(0x18);\n    DAT_2000b9c1 = param_1 | 0x80;\n    DAT_2000b9c2 = param_2;\n    FUN_0004751c(&DAT_2000b9c1,2,&DAT_2000b9d0,0);\n    FUN_00038ccc(1);\n    FUN_000380de(0x18);\n    FUN_00038ccc(3);\n  }\n  return bVar1;\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      },
+      {
+        "evidence_id": "ev_f17165e00fd39cee51c386250e58c9e01276f80e0c3dff308b367ebbf0e256ff",
+        "subject": {
+          "name": "WJ007-mouse-840.analysis.elf",
+          "digest": {
+            "sha256": "c87a8f3335ef7d269bb63e9cdb0adfefc75b4c88e32bd93c173041e2d32ecb1a"
+          },
+          "format": "elf",
+          "architecture": "arm",
+          "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/inventory/WJ007-mouse-840.analysis.elf"
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "procedure": "0x45608"
+        },
+        "normalized_result": "\nvoid FUN_00045608(int param_1)\n\n{\n  uint uVar1;\n  \n  if ((param_1 != 0) && (DAT_20006a6a < 8)) {\n    for (uVar1 = 0; uVar1 < 8; uVar1 = uVar1 + 1 & 0xff) {\n      if (*(int *)(uVar1 * 4 + 0x20006a6b) == 0) {\n        *(int *)(uVar1 * 4 + 0x20006a6b) = param_1;\n        DAT_20006a6a = DAT_20006a6a + 1;\n        return;\n      }\n    }\n  }\n  return;\n}\n\n",
+        "limitations": [
+          "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+          "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+          "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+          "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+          "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+          "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+          "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+          "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "kind": "observed-byte-difference",
+      "statement": "WJ006 and WJ007 AT405 mouse payloads differ in seven bytes; 820 dongle payloads differ in three bytes. In both pairs, a PID immediate within version-response code differs; remaining changes are product-string/identity/version data."
+    },
+    {
+      "kind": "derived-control-flow",
+      "statement": "WJ007 mouse840 reset path enters main loop 0x367dc, which calls command dispatcher 0x3df24. Frame SRAM base0x20007240; group byte4 selects groups0..5; opcode byte5; payload byte6."
+    },
+    {
+      "kind": "derived-control-flow",
+      "statement": "Group1 setter09 and getter89 address profile Boolean0x2000553e+(profile-1)*0x10a. Current-profile setter queues sensor bank0D/register48 bit0 toggle via0x44c38 and callback0x44ce4, emitting DC/DD(sensor-type1) or FC/FD(type2). Semantic name MotionSync is a family-protocol hypothesis; exact official Chilkey UI association and precise sensor models remain unverified."
+    },
+    {
+      "kind": "derived-persistence",
+      "statement": "Most profile-setting paths invoke0x40430(8); persistence flag bit0/defer300 consumed by0x3cd30 to write807-byte block0x327 to address0xEC000."
+    }
+  ],
+  "unknowns": [
+    "Exact AT405 silicon subtype; filenames are not silicon proof",
+    "Exact physical bus wiring or mapping of split MCU targets",
+    "Exact sensor model identities for runtime selectors1/2",
+    "Complete live WebHID report/entry path and runtime acknowledgments",
+    "All group1 setters0..6: Ghidra leaves their computed-jump table unresolved",
+    "No upper profile index validation claim or memory safety conclusion from this bounded pass",
+    "Encryption/authentication/bootloader acceptance and device compatibility",
+    "WJ006 primary840 behavior has not been independently decompiled; large byte diff invalidates automatic address/semantics transfer"
+  ]
+}

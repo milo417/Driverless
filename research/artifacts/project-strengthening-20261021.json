@@ -1,0 +1,2152 @@
+{
+  "schemaVersion": 1,
+  "scope": "ongoing-project-strengthening-checkpoint",
+  "updatedAt": "2026-10-21T23:54:28.912430+00:00",
+  "goalStopCondition": "User removed the prior quota stop condition and requested continued whole-project architecture implementation.",
+  "baseline": {
+    "registeredDrivers": 32,
+    "adapterIds": 38,
+    "counts": {
+      "directlyUsableGuarantees": 0,
+      "distinctExactNormalizedLabels": 832,
+      "excludedVendorPolicyRows": 83,
+      "hardwareVerifiedSourceRows": 0,
+      "inspectedArtifactSourceRows": 0,
+      "localAdapterUsbIdentities": 429,
+      "localExactUsbCandidateRows": 133,
+      "manualIdentityReviewRows": 4,
+      "mappedSourceRows": 1239,
+      "nonMouseSourceRows": 2,
+      "normalizedBrands": 166,
+      "omittedSourceRows": 0,
+      "protocolReviewedSourceRows": 0,
+      "reviewEntries": 8,
+      "reviewedSourceRows": 22,
+      "rowsWithBrandOnlySourceLeads": 119,
+      "rowsWithExactLabelVendorReferences": 83,
+      "sourceRows": 1239,
+      "sources": {
+        "openmouse-live-observation": 668,
+        "openmouse-mouse-protocol": 345,
+        "openmouse-supported-list": 226
+      },
+      "unresolvedMouseSourceRows": 1237,
+      "upstreamSupportClaimRows": 235
+    }
+  },
+  "current": {
+    "registeredDrivers": 58,
+    "adapterIds": 64,
+    "counts": {
+      "directlyUsableGuarantees": 0,
+      "distinctExactNormalizedLabels": 832,
+      "excludedVendorPolicyRows": 83,
+      "hardwareVerifiedSourceRows": 0,
+      "inspectedArtifactSourceRows": 0,
+      "localAdapterUsbIdentities": 467,
+      "localExactUsbCandidateRows": 152,
+      "manualIdentityReviewRows": 4,
+      "mappedSourceRows": 1239,
+      "nonMouseSourceRows": 2,
+      "normalizedBrands": 166,
+      "omittedSourceRows": 0,
+      "protocolReviewedSourceRows": 0,
+      "reviewEntries": 8,
+      "reviewedSourceRows": 22,
+      "rowsWithBrandOnlySourceLeads": 119,
+      "rowsWithExactLabelVendorReferences": 83,
+      "sourceRows": 1239,
+      "sources": {
+        "openmouse-live-observation": 668,
+        "openmouse-mouse-protocol": 345,
+        "openmouse-supported-list": 226
+      },
+      "unresolvedMouseSourceRows": 1237,
+      "upstreamSupportClaimRows": 235
+    }
+  },
+  "verification": {
+    "wholeSuiteWave1": {
+      "tests": 6460,
+      "pass": 6458,
+      "fail": 1,
+      "skip": 1,
+      "failure": "research family inventory stale; fixed and targeted checks passed"
+    },
+    "wholeSuiteWave2": {
+      "tests": 6758,
+      "pass": 6746,
+      "fail": 11,
+      "skip": 1,
+      "failure": "Glorious removed runtime fields still asserted; fixed, 46/46 targeted passed"
+    },
+    "integrationWave4": {
+      "tests": 57,
+      "pass": 57
+    },
+    "physicalHardwareVerified": false,
+    "realPostgres": {
+      "kind": "isolated-real-postgresql-integration",
+      "startedAt": "2026-10-21T08:08:48.734Z",
+      "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+      "steps": [
+        {
+          "name": "version",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "initdb",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "start",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "integration",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "stop",
+          "exitCode": 0,
+          "signal": null
+        }
+      ],
+      "passed": true,
+      "stopped": true,
+      "removed": true,
+      "finishedAt": "2026-10-21T08:08:50.170Z",
+      "testCounts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skip": 0
+      }
+    },
+    "adminFlow": {
+      "scope": "Report submission to private admin research queue and public summary review; actual React/jsdom component regressions, no browser E2E",
+      "changedFiles": [
+        {
+          "path": "components/catalog.tsx",
+          "sha256": "6863580a0c86abc58b2c6cb0da609e8190bc6f862c6060ff662d5587f4cc436d"
+        },
+        {
+          "path": "tests/catalog-admin-session.test.mjs",
+          "sha256": "d43f00d176bdbd3569e153fe818f6e659f00ebf07bf27b5afc9a6d5a064ad77b"
+        }
+      ],
+      "baseline": ".mouselab-local/strengthen-goal-20261021/report-flow-baseline/components/catalog.tsx",
+      "verification": {
+        "newComponentTests": {
+          "passed": 8,
+          "failed": 0
+        },
+        "sameTestsAgainstBaseline": {
+          "passed": 1,
+          "failed": 7,
+          "expectedFailure": true
+        },
+        "existingApiAndUiTests": {
+          "passed": 57,
+          "failed": 0
+        },
+        "eslint": "pass",
+        "typescriptNoEmit": "pass"
+      },
+      "remainingBoundaries": [
+        "No real browser or live database deployment exercised; component HTTP boundary is deferred synthetic responses.",
+        "Logout/unmount suppresses stale UI/download completion, but cannot retract an already authorized server request.",
+        "No new backend access-control or raw-report disclosure defect established in reviewed endpoints."
+      ]
+    },
+    "interactiveTables": "research/artifacts/steelseries-table-ui-20261021.json",
+    "integrationWave5": {
+      "tests": 70,
+      "pass": 70
+    },
+    "keyboardFlow": {
+      "schemaVersion": 1,
+      "date": "2026-10-21",
+      "scope": "VIA/Vial definition import, connect, read layers/keymap, edit and independent readback, disconnect",
+      "finding": {
+        "file": "components/keyboard-workbench.tsx",
+        "line": 136,
+        "trigger": "Start a deferred File.text import while connected, unplug the current keyboard, reconnect, then resolve the old file with valid JSON.",
+        "before": "The stale importer releases the new current session before checking its generation.",
+        "after": "The importer checks alive and generation immediately after File.text, before parse/release; only a current importer clears the file input."
+      },
+      "baseline": {
+        "snapshot": ".mouselab-local/strengthen-goal-20261021/keyboard-baseline/components/keyboard-workbench.tsx",
+        "asyncComponentTests": {
+          "pass": 4,
+          "fail": 1,
+          "failure": "Stale File.text completion must not release the current session"
+        }
+      },
+      "validation": [
+        {
+          "command": "node --test tests/keyboard-workbench-session.test.mjs tests/keyboard-ui.test.mjs tests/keyboard-session-cleanup.test.mjs tests/hid-via.test.mjs tests/hid-vial.test.mjs",
+          "exitCode": 0,
+          "tests": 56,
+          "pass": 56
+        },
+        {
+          "command": "npx eslint components/keyboard-workbench.tsx tests/keyboard-workbench-session.test.mjs",
+          "exitCode": 0,
+          "errors": 0,
+          "warnings": 1,
+          "warning": "Existing react-hooks/exhaustive-deps warning at keyboard-workbench.tsx:95; identical against baseline snapshot."
+        },
+        {
+          "command": "npx tsc --noEmit --incremental false",
+          "exitCode": 0
+        }
+      ],
+      "testBoundary": "New tests render the actual KeyboardWorkbench in React/jsdom, with only the WebHID and protocol session transport boundaries mocked. Existing HID protocol tests exercise confirmed baseline checks and independent readback. No physical keyboard, vendor code, browser automation or E2E execution.",
+      "hashes": {
+        "components/keyboard-workbench.tsx": "52221a7411ab865a200fac10af64c5832ff9a99eeca95005858b5fe8e9b5396e",
+        "tests/keyboard-workbench-session.test.mjs": "d50c5cbd8a99f1f05cdefd0c5d2154703255ca3210d6e5ff2f5343e00f126cad"
+      }
+    },
+    "sonyProfileReadOnly": {
+      "tests": 63,
+      "pass": 63,
+      "artifact": "research/artifacts/inzone-profile-readonly-20261021.json"
+    },
+    "asusFixedTable": {
+      "tests": 46,
+      "pass": 46,
+      "sharedUiAndCommandChecks": 42,
+      "artifact": "research/artifacts/asus-fixed-dpi-table-20261021.json"
+    },
+    "rapooTable": {
+      "tests": 14,
+      "pass": 14,
+      "artifact": "research/artifacts/rapoo-dpi-table-validation-20261021.json"
+    },
+    "captureIntegrity": {
+      "tests": 116,
+      "pass": 116,
+      "artifact": "research/artifacts/capture-evidence-integrity-20261021.json"
+    },
+    "mouseWorkbench": {
+      "schemaVersion": 1,
+      "date": "2026-10-21",
+      "scope": [
+        "components/workbench.tsx persistent device panel",
+        "components/device-panel.tsx USB chooser/disconnect/selection epoch",
+        "components/hardware-session.tsx read/write/close/cancel generation guards",
+        "existing hardware UI/session cleanup/catalog chooser tests"
+      ],
+      "finding": {
+        "file": "components/device-panel.tsx",
+        "line": 63,
+        "trigger": "Connected mouse A; begin Connect another device; unplug A before chooser settles; select B.",
+        "before": "A disconnect increments requestVersion, releases connectLock and clears busy. The valid B selection is ignored and the unresolved chooser is unlocked.",
+        "after": "The old device disconnect updates its disconnected state and session epoch without invalidating or unlocking the replacement chooser. Explicit clear, demo and unmount still invalidate a pending selection."
+      },
+      "productionChange": [
+        "components/device-panel.tsx"
+      ],
+      "reviewedUnmodified": [
+        "components/workbench.tsx",
+        "components/hardware-session.tsx",
+        "lib/protocols/session-cleanup.ts"
+      ],
+      "baseline": {
+        "path": ".mouselab-local/strengthen-goal-20261021/mouse-workbench/baseline",
+        "asyncTests": {
+          "pass": 4,
+          "fail": 3
+        }
+      },
+      "validation": [
+        {
+          "command": "node --test tests/mouse-workbench-session.test.mjs tests/hardware-session-ui.test.mjs tests/catalog-connection.test.mjs tests/panel-shell-ui.test.mjs",
+          "exitCode": 0,
+          "tests": 64,
+          "pass": 64
+        },
+        {
+          "command": "npx eslint components/device-panel.tsx components/hardware-session.tsx tests/mouse-workbench-session.test.mjs",
+          "exitCode": 0,
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "command": "npx tsc --noEmit --incremental false",
+          "exitCode": 0
+        }
+      ],
+      "newReactTests": [
+        "Replacement choice survives old mouse unplug",
+        "Replacement chooser stays locked until it settles",
+        "Cancellation remains visible after old device unplug",
+        "Explicit demo cancels unresolved choice",
+        "Ordinary unplug disables settings and same-device reconnect works",
+        "Cancelled write late success cannot replace reopened session",
+        "Cancelled write late failure cannot report against reopened session"
+      ],
+      "testBoundary": "Real DevicePanel, HardwareSession and HardwareControls mounted with React/jsdom. Browser HID chooser and session transport use independent deferred test doubles; unrelated DeviceResearch is omitted. No physical HID, vendor execution or E2E.",
+      "limitations": [
+        "This tests browser event/request ordering deterministically; no native browser chooser or physical mouse was exercised.",
+        "No second concrete lifecycle defect was demonstrated in hardware-session read/write/close generation guards."
+      ],
+      "hashes": {
+        "components/device-panel.tsx": "943b5dec3c5c1350ea5821ea58a1bc092d376865991d37c62b470e6b4f83fca9",
+        "components/hardware-session.tsx": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+        "tests/mouse-workbench-session.test.mjs": "00df5c72755e5140b0772c7ae9da208c86ebe67ac1d7771a0ad0558ec0ffb28b"
+      }
+    },
+    "reportIdempotency": {
+      "tests": 29,
+      "pass": 29,
+      "artifact": "research/artifacts/server-report-idempotency-20261021.json"
+    },
+    "fullLintWave3": {
+      "errors": 0,
+      "warnings": 18,
+      "log": ".mouselab-local/strengthen-goal-20261021/full-verify-wave3/lint.log"
+    },
+    "wholeSuiteWave3": {
+      "kind": "whole-project-verify-with-isolated-real-postgresql",
+      "startedAt": "2026-10-21T08:22:07.344Z",
+      "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+      "steps": [
+        {
+          "name": "version",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "initdb",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "start",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "integration",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "stop",
+          "exitCode": 0,
+          "signal": null
+        }
+      ],
+      "passed": true,
+      "stopped": true,
+      "removed": true,
+      "finishedAt": "2026-10-21T08:36:30.902Z",
+      "testCounts": {
+        "tests": 7021,
+        "pass": 7021,
+        "fail": 0,
+        "skip": 0
+      },
+      "offlinePythonTests": {
+        "pass": 35,
+        "fail": 0
+      },
+      "sourceManifestFiles": 875,
+      "sourceManifestUnchangedAtCompletion": true
+    },
+    "postgresIdenticalReportRace": {
+      "kind": "isolated-real-postgresql-integration",
+      "startedAt": "2026-10-21T08:37:29.389Z",
+      "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+      "steps": [
+        {
+          "name": "version",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "initdb",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "start",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "integration",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "stop",
+          "exitCode": 0,
+          "signal": null
+        }
+      ],
+      "passed": true,
+      "stopped": true,
+      "removed": true,
+      "finishedAt": "2026-10-21T08:37:30.675Z",
+      "testCounts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skip": 0
+      },
+      "newRegression": "Two identical requests both complete initial UUID lookup before either report INSERT; one201/false and one200/true, one row and count1."
+    },
+    "roccatOriginalFirmwareCorrection": {
+      "nativeTests": 59,
+      "nativePass": 59,
+      "integrationTests": 58,
+      "integrationPass": 58,
+      "eslint": "pass; zero warnings",
+      "typescript": "pass",
+      "artifact": "research/artifacts/roccat-kone-emp-native-controls-20261021.json",
+      "scope": "Complete original 000b/0000 Feature root, exact firmware 1.17, corrected Feature5 length and preserved opaque bytes; final cancellation boundary fixed",
+      "hardwareVerified": false
+    },
+    "capturePanel": {
+      "actualReactJsdomTests": 14,
+      "combinedCaptureDraftPanelTests": 44,
+      "pass": 44,
+      "eslint": "pass; zero warnings",
+      "typescript": "pass",
+      "artifact": "research/artifacts/capture-evidence-integrity-20261021.json",
+      "scope": "Upload invalidates pending imports; unavailable recording channels disable Start using existing privacy allowlist",
+      "hardwareIO": false,
+      "browserE2E": false
+    },
+    "integrationWave6": {
+      "tests": 60,
+      "pass": 60,
+      "fail": 0,
+      "skip": 0,
+      "typescript": "pass",
+      "sharedEslint": "pass; zero warnings",
+      "log": ".mouselab-local/strengthen-goal-20261021/integration-wave6.log"
+    },
+    "primePlus": {
+      "tests": 50,
+      "pass": 50,
+      "independentReviewTests": 11,
+      "hardwareVerified": false,
+      "tableFollowUp": {
+        "tableTests": 9,
+        "tablePass": 9,
+        "coreRerun": 50,
+        "corePass": 50,
+        "sourceChecks": 57
+      }
+    },
+    "rival310": {
+      "tests": 25,
+      "pass": 25,
+      "hardwareVerified": false
+    },
+    "asusNativeAdmission": {
+      "tests": 49,
+      "pass": 49,
+      "baselineNewCases": {
+        "pass": 1,
+        "fail": 2
+      },
+      "artifact": "research/artifacts/asus-native-admission-20261021.json",
+      "hardwareVerified": false
+    },
+    "integrationWave7": {
+      "tests": 60,
+      "pass": 60,
+      "fail": 0,
+      "skip": 0,
+      "typescript": "pass",
+      "sharedEslint": "pass; zero warnings",
+      "log": ".mouselab-local/strengthen-goal-20261021/integration-wave7-tests.log",
+      "additionalHarnessInventory": {
+        "tests": 9,
+        "pass": 9
+      }
+    },
+    "sensei310": {
+      "tests": 25,
+      "pass": 25,
+      "hardwareVerified": false
+    },
+    "sharedControlsReview": {
+      "tests": 17,
+      "pass": 17,
+      "finding": "No confirmed new user-impact defect",
+      "artifact": ".mouselab-local/strengthen-goal-20261021/shared-controls-audit/review.md"
+    },
+    "linkedTableInputSnapshot": {
+      "baseline": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4
+      },
+      "fixedLinkedTables": {
+        "tests": 32,
+        "pass": 32,
+        "fail": 0
+      },
+      "codecChecks": {
+        "tests": 35,
+        "pass": 35
+      },
+      "scope": "Direct JavaScript accessor-backed row inputs; ordinary UI plain rows are unaffected",
+      "artifact": "research/artifacts/steelseries-table-input-snapshot-20261021.json"
+    },
+    "steelseries310NominalTelemetry": {
+      "tests": 72,
+      "pass": 72,
+      "fail": 0,
+      "skip": 0,
+      "sourceChecks": 57,
+      "artifact": "research/artifacts/steelseries-310-units-20261021.json",
+      "hardwareVerified": false
+    },
+    "integrationWave8": {
+      "tests": 61,
+      "pass": 61,
+      "fail": 0,
+      "skip": 0,
+      "log": ".mouselab-local/strengthen-goal-20261021/integration-wave8-tests.log"
+    },
+    "integrationWave9": {
+      "tests": 182,
+      "pass": 182,
+      "fail": 0,
+      "skip": 0,
+      "log": ".mouselab-local/strengthen-goal-20261021/integration-wave9-tests.log"
+    },
+    "bequietStrictShape": {
+      "tests": 44,
+      "pass": 44,
+      "log": ".mouselab-local/strengthen-goal-20261021/bequiet-mode-followup/strict-shape-tests.log",
+      "artifact": "research/artifacts/bequiet-info-admission-20261021.json"
+    },
+    "rivalSensei310Ui": {
+      "cases": 8,
+      "passed": 8,
+      "hardwareVerified": false,
+      "result": ".mouselab-local/strengthen-goal-20261021/rival-sensei-telemetry/ui-review/result.json"
+    },
+    "wholeSuiteWave4": {
+      "kind": "whole-project-verify-with-isolated-real-postgresql",
+      "startedAt": "2026-10-21T09:33:48.971Z",
+      "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+      "steps": [
+        {
+          "name": "version",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "initdb",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "start",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "integration",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "stop",
+          "exitCode": 0,
+          "signal": null
+        }
+      ],
+      "passed": true,
+      "stopped": true,
+      "removed": true,
+      "manifestFiles": 1120,
+      "changedFiles": [],
+      "manifestUnchanged": true,
+      "finishedAt": "2026-10-21T09:48:03.339Z",
+      "testCounts": {
+        "tests": 7266,
+        "pass": 7266,
+        "fail": 0,
+        "skip": 0
+      },
+      "offlinePythonTests": {
+        "pass": 35,
+        "fail": 0
+      },
+      "scopeNote": "Frozen wave9 integration before subsequent button extensions and publication-cancellation fixes."
+    },
+    "bequietUi": {
+      "passedCases": 4,
+      "result": ".mouselab-local/strengthen-goal-20261021/bequiet-mode-review/result.json",
+      "physicalHardware": false
+    },
+    "publicationCancellation": {
+      "tests": 36,
+      "pass": 36,
+      "baselineFailed": 30,
+      "artifact": "research/artifacts/session-publication-cancellation-20261021.json"
+    },
+    "moddoButtons": {
+      "tests": 134,
+      "pass": 134,
+      "uiCases": 4,
+      "artifact": "research/artifacts/moddomouse-buttons-20261021.json",
+      "integratedLog": ".mouselab-local/strengthen-goal-20261021/moddo-buttons-native/integrated-tests.log"
+    },
+    "rival3Gen2Buttons": {
+      "tests": 83,
+      "pass": 83,
+      "artifact": "research/artifacts/steelseries-rival3-gen2-20261021.json",
+      "independentUiReview": {
+        "status": "review-complete",
+        "scope": "Independent actual components/dispatch review of applied Gen2 basic mouse buttons; no production/tests/public edits.",
+        "ui": {
+          "status": "pass",
+          "sourceHashes": {
+            "lib/protocols/steelseries-rival3-gen2-codec.ts": "a715c019b7500d70f5a53d99336ee18a73191437d404768c54f2dab37f473115",
+            "lib/protocols/steelseries-rival3-gen2-session.ts": "9d958e96f4b5bc980e4aa92856cf7ff8e48bd5fa98b431e255d9c110b0d0c6e6",
+            "tests/helpers/steelseries-rival3-gen2-device.mjs": "ad3ad42cac1e8bff13be6e4a47378b14af3da1b63ebde9a06dccfc6f77d82df7",
+            "components/mouse-controls/hardware-controls.tsx": "7ccab2ba08f39df989a519232283934e5f76011451d28e4611ee2c45fd142327",
+            "lib/protocols/control-actions.ts": "8fbe69a6580a5b95f02489f5b6dadc57504d11df947ac7aaad28f87d56ffa8c5"
+          },
+          "scenarios": [
+            {
+              "scenario": "known",
+              "calls": [
+                {
+                  "kind": "buttonMapping",
+                  "value": 5,
+                  "button": 2
+                }
+              ],
+              "writes": [
+                42,
+                17
+              ],
+              "whole40BytesPreserved": true,
+              "physicalLabels": [
+                "左键",
+                "右键",
+                "中键",
+                "侧后键",
+                "侧前键"
+              ]
+            },
+            {
+              "scenario": "physical1",
+              "calls": [
+                {
+                  "kind": "buttonMapping",
+                  "value": 2,
+                  "button": 1
+                }
+              ],
+              "writes": [
+                42,
+                17
+              ],
+              "whole40BytesPreserved": true
+            },
+            {
+              "scenario": "physical2",
+              "calls": [
+                {
+                  "kind": "buttonMapping",
+                  "value": 3,
+                  "button": 2
+                }
+              ],
+              "writes": [
+                42,
+                17
+              ],
+              "whole40BytesPreserved": true
+            },
+            {
+              "scenario": "physical3",
+              "calls": [
+                {
+                  "kind": "buttonMapping",
+                  "value": 4,
+                  "button": 3
+                }
+              ],
+              "writes": [
+                42,
+                17
+              ],
+              "whole40BytesPreserved": true
+            },
+            {
+              "scenario": "physical4",
+              "calls": [
+                {
+                  "kind": "buttonMapping",
+                  "value": 5,
+                  "button": 4
+                }
+              ],
+              "writes": [
+                42,
+                17
+              ],
+              "whole40BytesPreserved": true
+            },
+            {
+              "scenario": "physical5",
+              "calls": [
+                {
+                  "kind": "buttonMapping",
+                  "value": 2,
+                  "button": 5
+                }
+              ],
+              "writes": [
+                42,
+                17
+              ],
+              "whole40BytesPreserved": true
+            },
+            {
+              "scenario": "unknown-current",
+              "calls": [
+                {
+                  "kind": "buttonMapping",
+                  "value": 5,
+                  "button": 2
+                }
+              ],
+              "writes": [
+                42,
+                17
+              ],
+              "whole40BytesPreserved": true,
+              "unknownRows": "raw current retained with empty options; generic shared UI displays disabled Unavailable placeholder"
+            },
+            {
+              "scenario": "no-primary",
+              "calls": [
+                {
+                  "kind": "buttonMapping",
+                  "value": 1,
+                  "button": 4
+                }
+              ],
+              "writes": [
+                42,
+                17
+              ],
+              "whole40BytesPreserved": true
+            }
+          ],
+          "environment": "Actual HardwareControls + control-actions dispatch + applied Gen2 real session; SSR and mounted React/jsdom; synthetic source-derived transport",
+          "hardwareIO": false,
+          "browserE2E": false,
+          "productionEdits": false
+        },
+        "firmwareBoundary": {
+          "status": "bounded-observation-reproduced",
+          "scenarios": [
+            {
+              "phase": "initial-unreviewed",
+              "admitted": false,
+              "writes": 0
+            },
+            {
+              "phase": "before-button-preflight",
+              "admitted": true,
+              "reportedFirmware": "1.1.6 +e57ff6a1",
+              "syntheticEndpointFirmware": "1.1.7 +e57ff6a1",
+              "firmwareGetsAfterConnect": 0,
+              "writes": [
+                42,
+                17
+              ],
+              "classification": "New button path inherits pre-existing connect-only firmware gate; no new parser/descriptor bypass or live firmware change is claimed."
+            },
+            {
+              "phase": "after-2A-before-save",
+              "admitted": true,
+              "reportedFirmware": "1.1.6 +e57ff6a1",
+              "syntheticEndpointFirmware": "1.1.7 +e57ff6a1",
+              "firmwareGetsAfterConnect": 0,
+              "writes": [
+                42,
+                17
+              ],
+              "classification": "New button path inherits pre-existing connect-only firmware gate; no new parser/descriptor bypass or live firmware change is claimed."
+            }
+          ],
+          "source": "lib/protocols/steelseries-rival3-gen2-session.ts",
+          "unchangedDesign": {
+            "baselineAvailable": true,
+            "baselineFirmwareExchangeCount": 1,
+            "currentFirmwareExchangeCount": 1
+          },
+          "interpretation": "Initial mismatch is rejected. New mapping preflight/beforeSAVE snapshots do not resample firmware; synthetic post-connect changes are invisible while cached exact-version label remains. This omission existed for earlier writers. It limits repeated exact-firmware-gate claims for new buttons; it does not prove a physical firmware transition can occur without disconnect.",
+          "productionEdits": false,
+          "hardwareIO": false
+        },
+        "sessionLineEvidence": {
+          "interface Rival3Gen2Config": 11,
+          "private async readConfig": 168,
+          "private async stableConfig": 177,
+          "private publish": 183,
+          "const firmware = rival3Gen2DecodeFirmware": 227,
+          "private async write": 243,
+          "setButtonMapping(button:": 295
+        },
+        "newButtonSpecificBlockers": [],
+        "limits": [
+          "UI8scenarios and firmware3scenarios use source-derived synthetic device; no physical HID, vendor execution, browser/E2E or persistence verification.",
+          "Connect-only firmware gate is inherited existing behavior, not new button regression; no physical transition without disconnect is established."
+        ]
+      }
+    },
+    "primeFamilyButtonsLod": {
+      "buttonsChecks": 47,
+      "lodChecks": 38,
+      "newControls": false,
+      "artifact": "research/artifacts/steelseries-prime-family-buttons-lod-20261021.json"
+    },
+    "integrationWave10": {
+      "tests": 181,
+      "pass": 180,
+      "fail": 1,
+      "failure": "Research inventory expectation omitted newly added Gen2 buttons test; corrected expected list.",
+      "log": ".mouselab-local/strengthen-goal-20261021/integration-wave10-tests.log",
+      "targetedRerun": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "log": ".mouselab-local/strengthen-goal-20261021/integration-wave10-inventory-retest.log"
+      },
+      "typescript": "passed whole-project tsc --noEmit --incremental false",
+      "targetedLint": "passed",
+      "scope": "One original failing expectation corrected and whole inventory suite rerun; no combined rerun claimed."
+    },
+    "primeFamilyFilesystem": {
+      "sourceChecks": 67,
+      "nativeSpans": 24,
+      "artifact": "research/artifacts/steelseries-prime-family-fs-20261021.json",
+      "result": "saved-only staging cannot verify live button edits; no writer admitted"
+    },
+    "steelseriesFirmwareRefresh": {
+      "newMatrix": {
+        "tests": 123,
+        "pass": 123
+      },
+      "existingSuites": {
+        "tests": 338,
+        "pass": 336,
+        "fail": 2,
+        "correctedTestHooksRerun": {
+          "tests": 2,
+          "pass": 2
+        }
+      },
+      "artifact": "research/artifacts/steelseries-firmware-refresh-20261021.json",
+      "harnessInventory": {
+        "tests": 9,
+        "pass": 9,
+        "log": ".mouselab-local/strengthen-goal-20261021/firmware-harness-integration.log"
+      }
+    },
+    "rival5Buttons": {
+      "newButtons": {
+        "tests": 35,
+        "pass": 35
+      },
+      "relatedRegression": {
+        "tests": 210,
+        "pass": 210
+      },
+      "source": {
+        "originalStaticChecks": 74,
+        "independentPreservationCases": 25,
+        "parentReproduced": true
+      },
+      "artifact": "research/artifacts/steelseries-rival5-20261021.json",
+      "releaseManifest": ".mouselab-local/strengthen-goal-20261021/rival5-buttons-native/implementation/released-manifest.json",
+      "scope": "Static original-source checks plus actual mounted React/jsdom UI using synthetic transport; no physical hardware",
+      "independentReview": {
+        "nativeChecks": 20,
+        "uiScenarios": 9,
+        "passed": true,
+        "artifact": "research/artifacts/steelseries-rival5-20261021.json"
+      }
+    },
+    "aeroxFirmwareRefresh": {
+      "tests": 73,
+      "pass": 73,
+      "newMatrix": 39,
+      "existing": 34,
+      "artifact": "research/artifacts/steelseries-aerox-firmware-refresh-20261021.json"
+    },
+    "integrationWave11": {
+      "tests": 62,
+      "pass": 62,
+      "log": ".mouselab-local/strengthen-goal-20261021/integration-wave11-tests.log"
+    },
+    "publicationCancellationExpansion": {
+      "changedSessions": 39,
+      "registeredSessions": 43,
+      "staticPublicationSites": 65,
+      "artifact": "research/artifacts/session-publication-cancellation-expanded-20261021.json"
+    },
+    "integrationWave12": {
+      "tests": 62,
+      "pass": 62,
+      "log": ".mouselab-local/strengthen-goal-20261021/integration-wave12-tests.log",
+      "scope": "Includes expanded shared publication-family harness dependencies"
+    },
+    "wholeSuiteWave5": {
+      "kind": "whole-project-verify-with-isolated-real-postgresql",
+      "startedAt": "2026-10-21T10:24:01.453Z",
+      "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+      "steps": [
+        {
+          "name": "version",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "initdb",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "start",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "integration",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "stop",
+          "exitCode": 0,
+          "signal": null
+        }
+      ],
+      "passed": true,
+      "stopped": true,
+      "removed": true,
+      "manifestFiles": 1136,
+      "changedFiles": [],
+      "manifestUnchanged": true,
+      "finishedAt": "2026-10-21T10:38:36.366Z",
+      "testCounts": {
+        "tests": 7737,
+        "pass": 7737,
+        "fail": 0,
+        "skipped": 0
+      },
+      "offlinePythonTests": {
+        "pass": 35,
+        "fail": 0
+      },
+      "lint": {
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 18,
+        "log": ".mouselab-local/strengthen-goal-20261021/full-verify-wave5/lint.log"
+      }
+    },
+    "legacyRival3Refresh": {
+      "tests": 85,
+      "pass": 85,
+      "artifact": "research/artifacts/steelseries-rival3-firmware-refresh-20261021.json",
+      "postdatesWholeSuiteWave5": true
+    },
+    "rival310WriteBoundaries": {
+      "staticFirstStudy": 48,
+      "fixedStudy": 32,
+      "fixedStudyIncludesSynthetic": 1,
+      "parentReproduced": true,
+      "newWriter": false,
+      "artifact": "research/artifacts/steelseries-rival310-write-boundaries-20261021.json"
+    },
+    "mm710Followup": {
+      "originalHashes": 4,
+      "byteAnchors": 39,
+      "callTargets": 14,
+      "nativeSpans": 18,
+      "parentReproduced": true,
+      "admitted": false
+    },
+    "sixFamilyDpiTableCapture": {
+      "parentFullSuites": 180,
+      "delegatedTargeted": 24,
+      "newCases": 21,
+      "baselineFailures": 15,
+      "artifact": "research/artifacts/dpi-table-input-capture-20261021.json",
+      "postdatesWholeSuiteWave5": true,
+      "independentFollowup": {
+        "boundaryChecks": 122,
+        "newSecondStageCases": 8,
+        "baselineSecondStageFailures": 8,
+        "secondStageFamilyPass": 69
+      }
+    },
+    "integrationWave13": {
+      "status": "registered-targeted-verified",
+      "integrationCases": {
+        "catalogAndHarness": 53,
+        "runtimeSurface": 11,
+        "failed": 0,
+        "skipped": 0
+      },
+      "typecheckExitCode": 0,
+      "sharedLintExitCode": 0,
+      "hardwareIO": false,
+      "postdatesWholeSuiteWave5": true,
+      "logs": {
+        "catalog": ".mouselab-local/strengthen-goal-20261021/integration-wave13-tests.log",
+        "surface": ".mouselab-local/strengthen-goal-20261021/integration-wave13-surface-tests.log",
+        "types": ".mouselab-local/strengthen-goal-20261021/integration-wave13-types.log",
+        "lint": ".mouselab-local/strengthen-goal-20261021/integration-wave13-lint.log"
+      },
+      "sharedFileHashes": {
+        "lib/protocols/registry.ts": "9b3def0fcaa864b91ab9613eaf08f5cf29ed736339a23f9bd55682e08a66d86b",
+        "lib/protocols/adapter-metadata.ts": "2826b7faab789fc6c62ad5ea0c364f094eb902dd6e3497f74a87adab9eff93d6",
+        "scripts/driver-coverage.mjs": "4e16f8521138f33569c5c43ec84638715325e99d6ac92780ac6667223ce5ff02",
+        "scripts/research/harness-families.mjs": "9c824df0424dd7778ff0cc2dae4cf945b4e5d0d410baa75169c8eff04b2d7397",
+        "tests/adapter-coverage-parity.test.mjs": "639df16357305ddba40b1fefed8c745d8413ebf6e42dda1eef68b8409aa19bbb",
+        "tests/catalog-support.test.mjs": "e02a8bb09095f233c2509bf303e1cd21d908404f47b18887fd0ecf0af214810a"
+      },
+      "uiArtifact": "research/artifacts/steelseries-sensei-ten-aerox5-ui-20261021.json"
+    },
+    "senseiTen": {
+      "protocolPass": 62,
+      "nativeChecks": 351,
+      "uiCases": 6,
+      "artifact": "research/artifacts/steelseries-sensei-ten-20261021.json"
+    },
+    "aerox5": {
+      "protocolPass": 72,
+      "nativeChecks": 114,
+      "originalDpiPairs": 180,
+      "uiCases": 6,
+      "artifact": "research/artifacts/steelseries-aerox5-20261021.json"
+    },
+    "wholeSuiteWave6": {
+      "kind": "whole-project-verify-with-isolated-real-postgresql",
+      "startedAt": "2026-10-21T10:56:29.511Z",
+      "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+      "steps": [
+        {
+          "name": "version",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "initdb",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "start",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "integration",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "stop",
+          "exitCode": 0,
+          "signal": null
+        }
+      ],
+      "passed": true,
+      "stopped": true,
+      "removed": true,
+      "manifestFiles": 1152,
+      "changedFiles": [],
+      "manifestUnchanged": true,
+      "finishedAt": "2026-10-21T11:11:30.417Z",
+      "testCounts": {
+        "tests": 7966,
+        "pass": 7966,
+        "fail": 0,
+        "skipped": 0
+      },
+      "offlinePythonTests": 35,
+      "lint": {
+        "exitCode": 0,
+        "errors": 0,
+        "existingWarnings": 18,
+        "log": ".mouselab-local/strengthen-goal-20261021/full-verify-wave6/lint.log"
+      },
+      "log": ".mouselab-local/strengthen-goal-20261021/full-verify-wave6/integration.log",
+      "snapshotManifest": ".mouselab-local/strengthen-goal-20261021/full-verify-wave6/source-manifest.json",
+      "scope": "Sixth frozen whole-project verification, including Sensei Ten/Aerox5 and all second-stage DPI capture fixes. Later changes require separate verification."
+    },
+    "senseiTenAerox5Independent": {
+      "status": "review-complete-no-confirmed-defect",
+      "findings": [],
+      "reviewedFiles": 18,
+      "sourceChecks": 111,
+      "sourcePins": 13,
+      "originalNativeSpans": 75,
+      "independentLeafCases": 25,
+      "nodeReportedTests": 26,
+      "pass": 26,
+      "fail": 0,
+      "skip": 0,
+      "parentExistingFullSuitesRerun": false,
+      "productionOrTestsPublicEdited": false,
+      "hardwareIO": false,
+      "vendorExecuted": false,
+      "firmwareExecuted": false,
+      "noPhysicalFreshnessOrImageAuthenticationClaim": true,
+      "runtimeSha256": {
+        "lib/protocols/steelseries-sensei-ten-codec.ts": "42fd06b7e0d313bb3453ff0a6a6807b8d9c58f46666a21d5325fcdcc92c07b21",
+        "lib/protocols/steelseries-sensei-ten-session.ts": "559045963633c8b0dd8cf1ee8757cc71ece754320421fdb4af74392e9e85f352",
+        "lib/protocols/steelseries-aerox5-codec.ts": "35fa65b2b7a9e0e1cd3d3dfb8cb6df9b8ec240a0e850f016442a4a1ee02aa096",
+        "lib/protocols/steelseries-aerox5-session.ts": "5e5aabd3f7545f24b840659ab508bc9baeb8e6223897c408699cfa4d4e27965c"
+      },
+      "evidenceSha256": {
+        "manifest.json": "8eb4c4fbfd4667e7447194ab90f6591307b2ed2eb9edc5395bef6a0c14884e81",
+        "verify-original.py": "7b75aa2f30023b173340fea64bd73f4343588a0d5f95ffc39dbc89fe9d97c490",
+        "source-result.json": "630e9e075095d28859cc4cfe3154dc712aa8b9b9f5f36cf9114c18f7ce4563b9",
+        "original-dpi-pairs.json": "dc63d2711e6b67eef11b2ca20cf3d4bd2d0002167d3e31abd47863f7d1a84ccb",
+        "replay.test.mjs": "8ac171e7d70c3dcf0581f6033df071000c09535fdc730417b1ab9fe68f3bf3a7",
+        "replay-result.json": "86f30b301078f65eb6195fb048d8003b8f488f40932be31b7d1db7fafe1e6724",
+        "replay.tap": "17423d1245e1f83b8a4c780be9666a9522ab8ef35c91189f652b0265505279ba",
+        "report.md": "01936cfbe289e4677bf3d0de9b137b22158933f35729cc4f3376dae74a2d9e28"
+      },
+      "parentOriginalChecksReproduced": 111,
+      "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/readonly-steelseries-independent",
+      "scope": "Independent static source and synthetic lifecycle review; 25 leaf cases, Node counts26. No physical-device test."
+    },
+    "legacySteelSeriesDpiGetBoundaries": {
+      "models": [
+        "Rival500",
+        "Rival600",
+        "Rival700",
+        "Rival710"
+      ],
+      "artifact": "research/artifacts/steelseries-legacy-dpi-get-sideeffects-20261021.json",
+      "nativeSourceReproduced": true,
+      "hardwareVerified": false
+    },
+    "rival3WirelessSource": {
+      "phases": [
+        {
+          "checks": 343,
+          "sourcePins": 10,
+          "spans": 44
+        },
+        {
+          "checks": 223,
+          "sourcePins": 4,
+          "spans": 36
+        }
+      ],
+      "parentReproduced": true,
+      "runtimeRegistered": false,
+      "artifact": "research/artifacts/steelseries-rival3-wireless-boundary-20261021.json"
+    },
+    "rival600Integration": {
+      "status": "pass",
+      "tests": {
+        "pass": 84,
+        "fail": 0,
+        "skip": 0
+      },
+      "types": "pass",
+      "lint": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "sourceHashes": {
+        "lib/protocols/registry.ts": "4bb7939eced6436b61ebe5a5b2d331c552552e5edf309a62175f0ee28cb999b7",
+        "lib/protocols/adapter-metadata.ts": "75641261e18e7c0f6c26837cc811411be32623a65c2d90a9192fa33b79c08928",
+        "tests/adapter-coverage-parity.test.mjs": "67bc6728ddd5931104843312dd888f138caa472df48e7e2471f0bb6204c0fc30",
+        "tests/catalog-support.test.mjs": "e178244c8dd08d7b2012300accc832f5a14c3be8912cc641de08b11670ed6224",
+        "scripts/driver-coverage.mjs": "2f88afeb9bbe72977fbfb683516ae7a8e469781acdd8735c814193e4e043f072",
+        "scripts/research/harness-families.mjs": "6fb938691c339cdd30b0aed7c87d1fb11fb709753220070ed0cbb91708506638",
+        "lib/protocols/README.md": "86bfb08de9549670be4551ad43a8a086c699b9b494a3099ec6db521a62446e1f"
+      },
+      "ui": {
+        "scenarios": 5,
+        "applyCalls": 0,
+        "featureCalls": 0,
+        "hardwareIO": false,
+        "browserE2E": false,
+        "artifact": "research/artifacts/steelseries-rival600-ui-20261021.json"
+      },
+      "dedicatedTests": {
+        "pass": 56,
+        "fail": 0,
+        "skip": 0
+      },
+      "logs": {
+        "rival600-integration/tests.tap": "1a500508362a5bfa1f6d01972be5ff30c993aa2ea150a9527af4d18af7a7872e",
+        "rival600-integration/types.log": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1",
+        "rival600-integration/lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rival600-ui/run.log": "e91b17b3281fab16198334c902002008ca7120c4056e5285b69c23b12e65db92"
+      },
+      "wholeVerifyCoverage": "Postdates wave6; targeted checks only"
+    },
+    "rival600Independent": {
+      "artifact": "research/artifacts/steelseries-rival600-independent-20261021.json",
+      "parentReproduced": {
+        "validationAssertions": 30,
+        "independentReplayPass": 9,
+        "fail": 0,
+        "skip": 0
+      },
+      "status": "PASS-no-new-blocking-finding"
+    },
+    "primeWirelessSourceQualification": {
+      "artifact": "research/artifacts/steelseries-prime-wireless-native-20261021.json",
+      "parentReproducedStaticChecks": [
+        132,
+        44,
+        71
+      ],
+      "parentReproducedSyntheticChecks": [
+        16,
+        33
+      ],
+      "originalNominalPairs": 180,
+      "runtimeStatus": "implementation in progress, not yet registered",
+      "hardwareIO": false
+    },
+    "primeWirelessIntegration": {
+      "status": "pass",
+      "integrationTests": {
+        "pass": 70,
+        "fail": 0,
+        "skip": 0
+      },
+      "researchHarnessTests": {
+        "pass": 8,
+        "fail": 0,
+        "skip": 0
+      },
+      "types": "pass",
+      "sharedLint": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "sourceHashes": {
+        "lib/protocols/registry.ts": "8449ec85f014603fbee790e22ded0819a31283cb5f5ee18083c70cb41f171729",
+        "lib/protocols/adapter-metadata.ts": "3071c063ead2c536071edee0185d8077130d742151ffe43e58472375a70ddd34",
+        "tests/adapter-coverage-parity.test.mjs": "9759ef80364a7155a8cda7e0fc0756a98ba4e1e8117b22d50a17b33c76a35129",
+        "tests/catalog-support.test.mjs": "ca75e17fe9c0f20f478f4513ec47d36cfc0f1fd84692a412a18cecfa87edcec7",
+        "scripts/driver-coverage.mjs": "a1dcc7ac37470270fb833d3a4702bbe9e8765f648405408ce7f716ca62a7b0b9",
+        "scripts/research/harness-families.mjs": "43723a60920f424153b322362d1b45dffc7985467aa0ebc5298bee70b420f3e5",
+        "lib/protocols/README.md": "295bfa7ef8845180fee4a079132dfa44135e7b94b2dc834443a5e7225717c34d"
+      },
+      "ui": {
+        "scenarios": 11,
+        "applyCalls": 0,
+        "featureCalls": 0,
+        "hardwareIO": false,
+        "browserE2E": false,
+        "artifact": "research/artifacts/steelseries-prime-wireless-ui-20261021.json"
+      },
+      "dedicatedTests": {
+        "pass": 72,
+        "fail": 0,
+        "skip": 0,
+        "provenance": "implementation and independent reviewer both72pass"
+      },
+      "logs": {
+        "prime-wireless-integration/tests.tap": "aa6b8ecceb8d81a7cc9ff6f42ae84dd3ca94da4c2a9cb495e81e1258b109ff1b",
+        "prime-wireless-integration/research-tests.tap": "66696a229475f4d9215c6a1fec5d5729c5ae19a00455c3f68cfc76d2251c6346",
+        "prime-wireless-integration/types.log": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1",
+        "prime-wireless-integration/lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "prime-wireless-integration/research-check.log": "2a5c61b2763ccb0c0bcc0f8b40f38db416afa9f4d7f2882b7774978a23369577",
+        "prime-wireless-ui/replay.log": "bbeb31878632ae80a0d31b5e323a1b9adda3b30c7020c6232333ac2c38f1d70c"
+      },
+      "wholeVerifyCoverage": "Postdates wave6; targeted checks only",
+      "independentReview": {
+        "checks": 13,
+        "replayTests": 24,
+        "parentReproduced": true,
+        "artifact": "research/artifacts/steelseries-prime-wireless-independent-20261021.json"
+      }
+    },
+    "wholeSuiteWave7": {
+      "kind": "whole-project-verify-with-isolated-real-postgresql",
+      "startedAt": "2026-10-21T11:49:52.941Z",
+      "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+      "steps": [
+        {
+          "name": "version",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "initdb",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "start",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "integration",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "stop",
+          "exitCode": 0,
+          "signal": null
+        }
+      ],
+      "passed": true,
+      "stopped": true,
+      "removed": true,
+      "manifestFiles": 1172,
+      "changedFiles": [],
+      "manifestUnchanged": true,
+      "finishedAt": "2026-10-21T12:04:57.895Z",
+      "testCounts": {
+        "tests": 8096,
+        "pass": 8096,
+        "fail": 0,
+        "skipped": 0
+      },
+      "offlinePythonTests": 35,
+      "lint": {
+        "exitCode": 0,
+        "errors": 0,
+        "existingWarnings": 18,
+        "log": ".mouselab-local/strengthen-goal-20261021/full-verify-wave7/lint.log"
+      },
+      "log": ".mouselab-local/strengthen-goal-20261021/full-verify-wave7/integration.log",
+      "snapshotManifest": ".mouselab-local/strengthen-goal-20261021/full-verify-wave7/source-manifest.json",
+      "scope": "Seventh frozen whole-project verification including Rival600 and PrimeWireless integrations and independent reviews. Later HID++ closed-handle/UI/loading changes are not included."
+    },
+    "rival650NativeBoundary": {
+      "status": "not-admitted",
+      "nativeChecks": 137,
+      "hostChecks": 333,
+      "independentChecks": 92,
+      "conditionalModelTests": 12,
+      "parentReproduced": true,
+      "report": "docs/reverse-engineering/steelseries-rival650-native-boundary-20261021.md"
+    },
+    "legacyUsbRoute500700710": {
+      "checks": 183,
+      "spans": 39,
+      "parentReproduced": true,
+      "runtimeAdmitted": false,
+      "report": "docs/reverse-engineering/steelseries-legacy-dpi-get-sideeffects-20261021.md"
+    },
+    "hidppClosedHandle": {
+      "artifact": "research/artifacts/hidpp-closed-handle-publication-20261021.json",
+      "parentIndependentCases": 28
+    },
+    "deviceResearchFirstRead": {
+      "artifact": "research/artifacts/device-research-draft-preservation-20261021.json",
+      "newTests": 4,
+      "parentIndependentCases": 5
+    },
+    "vpsRouteLoading": {
+      "artifact": "research/artifacts/vps-route-loading-20261021.json",
+      "currentBuiltJsBytes": {
+        "home": 245398,
+        "docs": 327425,
+        "keyboard": 338778
+      }
+    },
+    "vpsEdgeReleaseFixes": {
+      "artifact": "research/artifacts/vps-edge-release-fixes-20261021.json",
+      "parentIndependentHttpReact": 87,
+      "parentIndependentProxy": 24,
+      "packagingStartupTests": 2
+    },
+    "rival110NativeBoundary": {
+      "artifact": "research/artifacts/steelseries-rival110-native-boundary-20261021.json",
+      "parentArchiveChecks": 89,
+      "registered": false
+    },
+    "deploymentFailureRecovery": {
+      "artifact": "research/artifacts/deployment-failure-recovery-20261021.json",
+      "parentReproducedRegressionTests": 17,
+      "independentCommandFailures": 10,
+      "independentShellCases": 12
+    },
+    "keyboardInputBoundaries": {
+      "artifact": "research/artifacts/keyboard-input-boundaries-20261021.json",
+      "parentFunctionChecks": 70,
+      "parentComponentChecks": 4,
+      "confirmedFunctionalDefects": 0
+    },
+    "wholeSuiteWave8": {
+      "kind": "whole-project-verify-with-isolated-real-postgresql",
+      "startedAt": "2026-10-21T12:37:37.806Z",
+      "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+      "steps": [
+        {
+          "name": "version",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "initdb",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "start",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "integration",
+          "exitCode": 1,
+          "signal": null
+        },
+        {
+          "name": "stop",
+          "exitCode": 0,
+          "signal": null
+        }
+      ],
+      "passed": false,
+      "stopped": true,
+      "removed": true,
+      "error": "integration failed; inspect integration.log",
+      "manifestFiles": 1223,
+      "changedFiles": [],
+      "manifestUnchanged": true,
+      "finishedAt": "2026-10-21T12:52:46.550Z",
+      "testCounts": {
+        "tests": 8151,
+        "pass": 8151,
+        "fail": 0,
+        "skipped": 0
+      },
+      "offlinePythonTests": 35,
+      "lint": {
+        "errors": 0,
+        "existingWarnings": 18,
+        "exitCode": 0
+      },
+      "repairTail": {
+        "scope": "Resume failed runtime inventory check and remaining build after generated inventory-only repair; original full command remains failed",
+        "startedAt": "2026-10-21T12:54:18.576Z",
+        "changes": [
+          {
+            "file": "research/generated/runtime-surface.json",
+            "oldSha256": "9d227533a8dcf19a0a395afdec34f4949cda4199a6b1ec7ff3afe44bca0c42ef",
+            "newSha256": "a94b522d262197e3b5c50d4b4bf7e7798173dd8b069427bd93327fabb2d99bfc"
+          }
+        ],
+        "steps": [
+          {
+            "name": "runtime-inventory-check",
+            "status": 0,
+            "signal": null
+          },
+          {
+            "name": "runtime-inventory-tests",
+            "status": 0,
+            "signal": null
+          },
+          {
+            "name": "cloudflare-build",
+            "status": 0,
+            "signal": null
+          }
+        ],
+        "passed": true,
+        "finishedAt": "2026-10-21T12:54:32.192Z",
+        "sourceChangesAfterRepair": []
+      },
+      "compositeStatus": "application-and-python-tests-passed; stale-generated-runtime-inventory repaired; failed check and remaining build passed",
+      "scope": "Frozen cross-project implementation through deployment recovery. Later workspace UI and battery changes excluded. Original whole command failed only on stale generated inventory; original result is retained.",
+      "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/full-verify-wave8"
+    },
+    "workspaceInteractionFixes": {
+      "artifact": "research/artifacts/workspace-interaction-fixes-20261021.json",
+      "relatedTests": 33,
+      "types": "pass",
+      "postdatesWave8": true
+    },
+    "catalogAndConfigFlowAudit": {
+      "artifact": "research/artifacts/catalog-config-flow-audit-20261021.json",
+      "confirmedDefects": 0,
+      "parentReproduced": true
+    },
+    "bequietCachedBattery": {
+      "artifact": "research/artifacts/bequiet-battery-readonly-20261021.json",
+      "dedicatedPass": 72,
+      "parentIndependentRuntimePass": 24,
+      "actualUiScenarios": 12,
+      "postdatesWave8": true
+    },
+    "infoClosedHandlePublication": {
+      "artifact": "research/artifacts/info-closed-handle-publication-20261021.json",
+      "relatedPass": 158,
+      "independentParentReproducedPass": 24,
+      "integrationPass": 47,
+      "postdatesWave8": true
+    },
+    "endgameBasicButtons": {
+      "evidence": "research/artifacts/endgame-buttons-20261021.json",
+      "dedicatedPass": 19,
+      "existingEndgamePass": 137,
+      "parentDedicatedPass": 19,
+      "independentSourceReplay": "PASS",
+      "uiScenes": 13,
+      "parentUiReplay": "PASS",
+      "hardwareVerified": false
+    },
+    "dellMs3220Info": {
+      "evidence": "research/artifacts/dell-ms3220-info-20261021.json",
+      "dedicatedAndCatalogPass": 52,
+      "inventoryPass": 46,
+      "independentSyntheticPass": 30,
+      "independentNativeChecks": 16,
+      "parentIndependentReplay": "PASS",
+      "uiScenes": 3,
+      "types": "PASS",
+      "lint": "PASS0errors0warnings",
+      "hardwareVerified": false
+    }
+  },
+  "newDrivers": [
+    "steelseries-rival5",
+    "steelseries-rival3-gen2",
+    "steelseries-prime-wired",
+    "glorious-v2pro-info",
+    "wallhack-info",
+    "moddomouse-config",
+    "sony-inzone-info",
+    "steelseries-prime-plus",
+    "steelseries-rival310",
+    "steelseries-sensei310",
+    "bequiet-info",
+    "steelseries-sensei-ten",
+    "steelseries-aerox5",
+    "steelseries-rival600",
+    "steelseries-prime-wireless",
+    "dell-ms3220-info",
+    "steelseries-rival5-destiny2",
+    "steelseries-aerox9-wireless",
+    "steelseries-aerox9-wireless-we",
+    "steelseries-aerox5-wireless",
+    "steelseries-aerox5-wireless-diablo4",
+    "steelseries-aerox5-wireless-destiny2",
+    "steelseries-aerox3-wireless",
+    "steelseries-aerox3-wireless-dle",
+    "steelseries-prime-mini-wireless",
+    "steelseries-aerox3-wireless-gen2"
+  ],
+  "ongoing": [
+    "Global architecture A1/A3 and mouse-profile A6 integrated; full wave19 verification pending",
+    "A5 production bundle baseline measured; independent lazy-driver/catalog boundary assessment ongoing",
+    "Claude Code executor stopped at its own usage limit; parent continued implementation and acceptance without changing account settings"
+  ],
+  "blocked": [
+    "MM710 descriptor, firmware identity and mode lifecycle",
+    "Terra exact descriptor and response isolation",
+    "HTM legacy writes: native same-target post-SET readback and variant identity unresolved",
+    "Prime / Prime+ live button GET: ordinary DB is stub and FS0201 is saved-only; Prime+ LOD physical application remains unqualified",
+    "Rival500/600/700/710 DPI GET12/13 can materialize configuration records; unconditional pure DPI-read admission blocked",
+    "Rival3 Wireless selected paired-model identity and queued reply association across route changes",
+    "Rival650 payload-DMA failure is unchecked before reused request dispatch; conditional stale SET consequence remains unverified on hardware",
+    "Rival110 early dispatch and READY abort can leave prior buffer bytes; no runtime admission",
+    "Prime+ additional receive-boundary review stopped by tool risk detection; no new result. R6 and Neo Noir admission withheld; ordinary Prime qualification reopened per dedicated supplement."
+  ],
+  "evidenceLogsRoot": ".mouselab-local/strengthen-goal-20261021",
+  "report": "docs/reverse-engineering/project-strengthening-20261021.md",
+  "expandedClosedHandleProtection": {
+    "artifact": "research/artifacts/session-closed-handle-expanded-20261021.json",
+    "families": 14,
+    "publicationSites": 31,
+    "newBehaviorCases": 134,
+    "familyTests": 2148,
+    "independentReplayCases": 84,
+    "hardwareVerified": false,
+    "wholeProjectVerification": "pending wave9"
+  },
+  "wholeProjectVerificationWave9": {
+    "artifact": "research/artifacts/whole-project-verification-wave9-20261021.json",
+    "passed": true,
+    "testCounts": {
+      "tests": 8383,
+      "pass": 8383,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "offlinePythonTests": 35,
+    "manifestFiles": 1237,
+    "manifestUnchanged": true,
+    "databaseStoppedAndRemoved": true
+  },
+  "primeWirelessWriteBoundary": {
+    "artifact": "research/artifacts/steelseries-prime-wireless-write-boundary-20261021.json",
+    "status": "read-only retained",
+    "staticChecks": 52,
+    "originalSpans": 44,
+    "conditionalWitnesses": 10,
+    "parentReproduced": true
+  },
+  "hardwareSessionUiAudit": {
+    "artifact": "research/artifacts/hardware-session-ui-audit-20261021.json",
+    "status": "no new defect confirmed",
+    "cases": 6,
+    "passed": 6,
+    "parentReproduced": true
+  },
+  "endgameKeyboard": {
+    "artifact": "research/artifacts/endgame-keyboard-20261021.json",
+    "status": "implemented and independently reviewed",
+    "keys": 94,
+    "productIds": [
+      "3367:1964",
+      "3367:1980"
+    ],
+    "sharedTests": 49,
+    "parentIntegrationTests": 69,
+    "independentSessionCases": 43,
+    "independentCodecPlacements": 15040,
+    "mountedReactScenarios": 6,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "macroEditorFlowAudit": {
+    "artifact": "research/artifacts/macro-editor-flow-audit-20261021.json",
+    "mountedScenarios": 6,
+    "existingChecks": 21,
+    "newDefects": 0,
+    "hardwareVerified": false
+  },
+  "pageNavigationBrowserAudit": {
+    "artifact": "research/artifacts/page-navigation-browser-audit-20261021.json",
+    "productionChanges": false,
+    "visualScreenshot": false
+  },
+  "endgameClickSettings": {
+    "artifact": "research/artifacts/endgame-click-settings-20261021.json",
+    "productIds": [
+      "3367:1964",
+      "3367:1980"
+    ],
+    "sourceAssertions": 646,
+    "independentSourceAssertions": 221,
+    "parentIntegration": 89,
+    "independentRuntimeScenarios": 36,
+    "independentCodecCases": 632,
+    "mountedReactScenarios": 9,
+    "hardwareVerified": false,
+    "postdatesFullWave9": true
+  },
+  "endgameSensorSwitches": {
+    "artifact": "research/artifacts/endgame-sensor-switches-20261021.json",
+    "status": "implemented and independently reviewed",
+    "parentIntegrationTests": 53,
+    "independentRuntimeCases": 14,
+    "independentCodecCases": 3072,
+    "mountedReactCases": 5,
+    "hardwareVerified": false
+  },
+  "sqliteBackupPublication": {
+    "artifact": "research/artifacts/sqlite-backup-publication-20261021.json",
+    "status": "fixed and independently reviewed",
+    "regressionTests": 4,
+    "independentScenarios": 10,
+    "parentReproduced": true
+  },
+  "apiReleaseSpawnFailure": {
+    "artifact": "research/artifacts/api-release-spawn-failure-20261021.json",
+    "status": "fixed and independently reviewed",
+    "deploymentTests": 3,
+    "independentCurrentCases": 9,
+    "oldFalseSuccessCases": 2,
+    "parentReproduced": true
+  },
+  "wholeProjectVerificationWave10": {
+    "artifact": "research/artifacts/whole-project-verification-wave10-20261021.json",
+    "tests": 8432,
+    "passed": true,
+    "manifestFiles": 1251
+  },
+  "moddomouseKeyboardSleep": {
+    "artifact": "research/artifacts/moddomouse-keyboard-sleep-20261021.json",
+    "runtimeReview": "passed and parent reproduced"
+  },
+  "sqliteStartupRace": {
+    "artifact": "research/artifacts/sqlite-startup-race-20261021.json",
+    "fixed": true
+  },
+  "gloriousEternalDebounce": {
+    "artifact": "research/artifacts/glorious-eternal-debounce-withheld-20261021.json",
+    "decision": "withheld"
+  },
+  "primeWirelessCachedBattery": {
+    "artifact": "research/artifacts/steelseries-prime-wireless-battery-20261021.json",
+    "runtimeReview": "passed and parent reproduced"
+  },
+  "sqliteInitializationCleanup": {
+    "artifact": "research/artifacts/sqlite-init-cleanup-20261021.json",
+    "fixed": true,
+    "parentReproduced": true
+  },
+  "moddomouseBatteryAdmission": {
+    "artifact": "research/artifacts/moddomouse-battery-withheld-20261021.json",
+    "decision": "withheld",
+    "parentReproduced": true
+  },
+  "fullVerificationWave11": {
+    "artifact": "research/artifacts/whole-project-verification-wave11-20261021.json",
+    "passed": true,
+    "applicationTests": 8457,
+    "manifestFiles": 1261
+  },
+  "dellMS3220Settings": {
+    "artifact": "research/artifacts/dell-ms3220-settings-withheld-20261021.json",
+    "decision": "withheld",
+    "parentReproduced": true
+  },
+  "aerox9WirelessMouse": {
+    "artifact": "research/artifacts/steelseries-aerox9-wireless-20261021.json",
+    "runtime": "registered USB185a read-only",
+    "appliedTests": 85,
+    "sharedIntegrationTests": 67,
+    "independentObservations": 961,
+    "independentDomMounts": 7,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "aerox3WirelessGen2Mouse": {
+    "artifact": "research/artifacts/steelseries-aerox3-wireless-gen2-20261021.json",
+    "runtime": "registered USB1892 read-only",
+    "appliedTests": 99,
+    "sharedIntegrationTests": 97,
+    "independentObservations": 4258,
+    "independentDomMounts": 11,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "fullVerificationWave12": {
+    "artifact": "research/artifacts/whole-project-verification-wave12-20261021.json",
+    "passed": true,
+    "applicationTests": 8644,
+    "pythonTests": 35,
+    "manifestFiles": 1286,
+    "excludes": [
+      "Aerox5Wireless USB1854 later addition",
+      "original Aerox3Wireless USB183A later work"
+    ]
+  },
+  "rival650RequestLifecycleSupplement": {
+    "artifact": "research/artifacts/steelseries-rival650-native-boundary-20261021.json",
+    "checks": 67,
+    "parentReproduced": true,
+    "status": "withheld unchanged"
+  },
+  "aerox5WirelessMouse": {
+    "artifact": "research/artifacts/steelseries-aerox5-wireless-20261021.json",
+    "runtime": "registered USB1854 read-only",
+    "appliedTests": 93,
+    "catalogIntegrationTests": 49,
+    "sharedUiTests": 26,
+    "independentObservations": 1047,
+    "independentDomMounts": 14,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "aerox3WirelessOriginalMouse": {
+    "artifact": "research/artifacts/steelseries-aerox3-wireless-20261021.json",
+    "runtime": "registered USB183A read-only",
+    "appliedTests": 93,
+    "sharedIntegrationTests": 76,
+    "independentCodecAssertions": 768,
+    "independentRuntimeUiComposites": 45,
+    "independentDomMounts": 12,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "aerox9NormalInitialSettleCorrection": {
+    "artifact": "research/artifacts/steelseries-aerox9-wireless-20261021.json",
+    "initialSettleMs": 1000,
+    "spacingMs": 10,
+    "tests": 85,
+    "baselineRegressionFails": true,
+    "hardwareFailureObserved": false,
+    "postWave12": true
+  },
+  "primeMiniWirelessMouse": {
+    "artifact": "research/artifacts/steelseries-prime-mini-wireless-20261021.json",
+    "runtime": "registered USB184A read-only",
+    "appliedTests": 95,
+    "sharedIntegrationTests": 77,
+    "independentObservations": 1051,
+    "independentDomMounts": 14,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "aerox3WirelessDleMouse": {
+    "artifact": "research/artifacts/steelseries-aerox3-wireless-dle-20261021.json",
+    "runtime": "registered USB187A read-only",
+    "appliedTests": 95,
+    "catalogIntegrationTests": 52,
+    "independentObservations": 1055,
+    "independentDomMounts": 14,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "fullVerificationWave13": {
+    "artifact": "research/artifacts/whole-project-verification-wave13-20261021.json",
+    "passed": true,
+    "applicationTests": 8928,
+    "pythonTests": 35,
+    "manifestFiles": 1308,
+    "excludes": [
+      "Aerox3Wireless DLE187A later addition",
+      "WE/Destiny2/Diablo4 later work"
+    ]
+  },
+  "aerox9WirelessWeMouse": {
+    "artifact": "research/artifacts/steelseries-aerox9-wireless-we-20261021.json",
+    "runtime": "registered USB1876 read-only",
+    "appliedTests": 95,
+    "catalogIntegrationTests": 53,
+    "independentObservations": 1065,
+    "independentDomMounts": 15,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "aerox5WirelessDestiny2Mouse": {
+    "artifact": "research/artifacts/steelseries-aerox5-wireless-destiny2-20261021.json",
+    "runtime": "registered USB185E read-only",
+    "appliedTests": 95,
+    "sharedCatalogBatchTests": 55,
+    "independentObservations": 1068,
+    "independentDomMounts": 15,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "aerox5WirelessDiablo4Mouse": {
+    "artifact": "research/artifacts/steelseries-aerox5-wireless-diablo4-20261021.json",
+    "runtime": "registered USB1862 read-only",
+    "appliedTests": 95,
+    "sharedCatalogBatchTests": 55,
+    "independentObservations": 1068,
+    "independentDomMounts": 15,
+    "parentReproduced": true,
+    "hardwareVerified": false
+  },
+  "aeroxOriginalGet93Correction": {
+    "artifact": "research/artifacts/steelseries-aerox-original-get93-correction-20261021.json",
+    "runtimeChanged": false
+  },
+  "fullVerificationWave14": {
+    "artifact": "research/artifacts/whole-project-verification-wave14-20261021.json",
+    "passed": true,
+    "applicationTests": 9312,
+    "pythonTests": 35,
+    "manifestFiles": 1338,
+    "excludes": [
+      "Rival5 Destiny2 183E candidate and registration",
+      "Prime R6/Neo Noir source followups",
+      "Prime ordinary USB receive followup"
+    ]
+  },
+  "rival5Destiny2": {
+    "artifact": "research/artifacts/steelseries-rival5-destiny2-20261021.json",
+    "registered": true,
+    "targetedPass": 79,
+    "integrationPass": 56,
+    "independentObservations": 762,
+    "domMounts": 9,
+    "parentReplayed": true,
+    "hardwareVerified": false
+  },
+  "primeReceiveBoundary": {
+    "artifact": "research/artifacts/steelseries-prime-receive-boundary-20261021.json",
+    "ordinaryQualificationReopened": true,
+    "ordinaryRuntimeChanged": false,
+    "r6AndNeoNoirRegistered": false,
+    "parentActuallyReplayed": true,
+    "hardwareVerified": false
+  },
+  "endgameProfileKeyVocabulary": {
+    "artifact": "research/artifacts/endgame-profile-key-vocabulary-20261021.json",
+    "registeredKeys": 79,
+    "addedKeys": 38,
+    "testsPassed": 146,
+    "originalSnippetTransactions": 395,
+    "parentReplayed": true,
+    "hardwareVerified": false
+  },
+  "keychronM6SingleKeys": {
+    "artifact": "research/artifacts/keychron-m6-keyboard-20261021.json",
+    "keys": 107,
+    "modifierMask": 0,
+    "testsPass": 167,
+    "independentAssertions": 18315,
+    "domMounts": 3,
+    "parentReplayed": true,
+    "hardwareVerified": false
+  },
+  "valkyrieFixedSixTable": {
+    "artifact": "research/artifacts/valkyrie-fixed-table-20261021.json",
+    "testsPassed": 245,
+    "reactMounts": 3,
+    "hardwareVerified": false
+  },
+  "valkyrieHiddenRgbGuard": {
+    "artifact": "research/artifacts/valkyrie-hidden-rgb-guard-20261021.json",
+    "parentTests": 213,
+    "combinedTests": 266,
+    "hardwareVerified": false
+  },
+  "ksnakeFixedObservedTable": {
+    "artifact": "research/artifacts/ksnake-fixed-table-20261021.json",
+    "parentTests": 100,
+    "independentChecks": 87,
+    "reactMounts": 2,
+    "parentReplayed": true,
+    "hardwareVerified": false
+  },
+  "keychronStatusRepair": {
+    "artifact": "research/artifacts/keychron-m6-status-repair-20261021.json",
+    "parentTests": 211,
+    "independentChecks": 58,
+    "sourceVectors": 64,
+    "parentReplayed": true,
+    "hardwareVerified": false
+  },
+  "fullVerificationWave15": {
+    "artifact": "research/artifacts/whole-project-verification-wave15-20261021.json",
+    "passed": true,
+    "applicationTests": 9760,
+    "pythonTests": 35,
+    "manifestFiles": 1364,
+    "excludes": [
+      "Keychron fixed-five table",
+      "Scyrox fixed observed-count table",
+      "Nape fixed observed-count table",
+      "Seven unused test variables removed after this snapshot"
+    ]
+  },
+  "keychronFixedFiveTable": {
+    "artifact": "research/artifacts/keychron-m6-fixed-five-table-20261021.json",
+    "parentKeychronTests": 272,
+    "newTests": 61,
+    "parentRelatedWithTestCleanup": 475,
+    "independentChecks": 93,
+    "parentCopiedIndependentReplay": "exact JSON match",
+    "sourcePacketVectors": 20,
+    "exactResetCaller": 1,
+    "optionalSortCounterexample": 1,
+    "types": "pass",
+    "lint": "pass"
+  },
+  "scyroxFixedTable": {
+    "artifact": "research/artifacts/scyrox-fixed-table-20261021.json",
+    "parentProtocolTests": 915,
+    "newTests": 628,
+    "implementerAndReviewerBroaderTests": 968,
+    "reactMounts": 4,
+    "parentCopiedIndependentReplay": "exact JSON match",
+    "independentRecordChecks": 46600,
+    "independentRegisteredCases": 510,
+    "independentPartialFailureChecks": 24,
+    "independentGetterChecks": 4,
+    "types": "pass",
+    "lint": "pass"
+  },
+  "napeFixedTable": {
+    "artifact": "research/artifacts/nape-fixed-table-20261021.json",
+    "parentTargetedFirstRun": {
+      "tests": 155,
+      "passed": 154,
+      "failed": 1,
+      "failure": "Existing DOM test observed session confirmation before React committed busy=false; no protocol assertion failed."
+    },
+    "parentCorrectedDomRerun": {
+      "tests": 1,
+      "passed": 1
+    },
+    "newTableTests": 100,
+    "independentChecks": 31,
+    "independentSessions": 64,
+    "independentLiteralPackets": 365,
+    "parentCopiedIndependentReplay": "exact JSON match",
+    "sourceOriginals": 5,
+    "sourceSpans": 20,
+    "types": "pass",
+    "changedSourceAndNewTestLint": "pass",
+    "metadataAndCorrectedDomLint": "pass",
+    "additionalParentSharedTests": 42,
+    "generatedChecks": "research, driver coverage and runtime surface pass"
+  },
+  "endgameFixedFourTable": {
+    "artifact": "research/artifacts/endgame-fixed-four-table-20261021.json",
+    "parentProtocolTests": 232,
+    "newTests": 86,
+    "implementerBroaderTests": 379,
+    "independentScenarioGroups": 21,
+    "parentCopiedIndependentReplay": "exact JSON match",
+    "independentImportedSubjectInputs": 196,
+    "sourceNormalizedMethodMatches": 23,
+    "sourceScopes": 30,
+    "sourceSixPageVectors": 54,
+    "sourceWordAssertions": 432,
+    "admittedSourceVectorTransactions": 12,
+    "types": "pass",
+    "lint": "pass"
+  },
+  "ninjutsoFixedTable": {
+    "artifact": "research/artifacts/ninjutso-fixed-table-20261021.json",
+    "parentFocusedTests": 903,
+    "newTableSuiteTests": 635,
+    "independentV1Groups": 69,
+    "independentV1MatrixCombinations": 540,
+    "independentV2Groups": 12,
+    "independentV2ReactMounts": 8,
+    "parentCopiedV1AndV2Replay": "exact JSON matches",
+    "sourceOriginals": 9,
+    "sourceSpans": 17,
+    "sourceAsarMembers": 2,
+    "pureConverterGridValues": 599,
+    "active50Before": {
+      "tests": 12,
+      "passed": 4,
+      "failed": 8
+    },
+    "active50After": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "types": "pass",
+    "changedFileLint": "pass",
+    "parentRuntimeInventoryTests": 11,
+    "parentCatalogAndResearchTests": 71,
+    "generatedChecks": "research, driver coverage and runtime surface pass"
+  },
+  "fullVerificationWave16": {
+    "status": "failed",
+    "tests": 11270,
+    "passed": 11269,
+    "failed": 1,
+    "snapshotUnchanged": true,
+    "inputs": 1379,
+    "result": ".mouselab-local/strengthen-goal-20261021/full-verify-wave16/result.json",
+    "failure": "Sony malformed brightness fixture expired with two of three requests sent; test-only 90 ms timeout included real 40 ms query pacing. Production default is 1000 ms.",
+    "followup": "Removed fixture timeout override and added exact error assertions for all nine malformed snapshot cases; 63/63 file tests passed. No production protocol change.",
+    "targetedLog": ".mouselab-local/strengthen-goal-20261021/sony-wave16-diagnosis/fixed-tests.log"
+  },
+  "fullVerificationWave17": {
+    "status": "failed",
+    "tests": 11270,
+    "passed": 11268,
+    "failed": 2,
+    "snapshotUnchanged": true,
+    "inputs": 1379,
+    "databaseStopped": true,
+    "databaseRemoved": true,
+    "result": ".mouselab-local/strengthen-goal-20261021/full-verify-wave17/result.json",
+    "failure": "Two Pwnage fixtures retained a 10ms timeout conflicting with the driver command pacing; test fixtures repaired in accepted first slice. No protocol byte change."
+  },
+  "fullVerificationWave18": {
+    "status": "failed",
+    "tests": 11308,
+    "passed": 11307,
+    "failed": 1,
+    "snapshotUnchanged": true,
+    "inputs": 1383,
+    "databaseStopped": true,
+    "databaseRemoved": true,
+    "result": ".mouselab-local/strengthen-goal-20261021/full-verify-wave18/result.json",
+    "failure": "Coverage ledger source hash stale after hid-feature-group exports; exact two hash-only differences, coverage counts/rows unchanged. Refreshed generated ledger."
+  },
+  "deviceAppArchitectureProfile": "research/artifacts/device-app-architecture-profile-20261021.json",
+  "fullVerificationWave19": {
+    "passed": true,
+    "applicationTests": 11329,
+    "pythonTests": 35,
+    "manifestFiles": 1388,
+    "result": ".mouselab-local/strengthen-goal-20261021/full-verify-wave19/result.json",
+    "excludes": [
+      "Final A5/A2 integration"
+    ]
+  },
+  "fullVerificationWave20": {
+    "kind": "whole-project-verify-with-isolated-real-postgresql",
+    "startedAt": "2026-10-21T23:33:43.230Z",
+    "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+    "steps": [
+      {
+        "name": "version",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "initdb",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "start",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "integration",
+        "exitCode": 1,
+        "signal": null
+      },
+      {
+        "name": "stop",
+        "exitCode": 0,
+        "signal": null
+      }
+    ],
+    "passed": false,
+    "stopped": true,
+    "removed": true,
+    "error": "integration failed; inspect integration.log",
+    "manifestFiles": 1456,
+    "changedFiles": [],
+    "manifestUnchanged": true,
+    "finishedAt": "2026-10-21T23:35:22.597Z",
+    "status": "failed-stopped-early",
+    "failure": "Existing native DPI isolation regression in featureExplanation; corrected and68targetedchecks pass",
+    "earlyStop": ".mouselab-local/strengthen-goal-20261021/full-verify-wave20/early-stop.json"
+  },
+  "fullVerificationWave21": {
+    "artifact": "research/artifacts/whole-project-verification-wave21-20261021.json",
+    "passed": true,
+    "applicationTests": 11359,
+    "pythonTests": 35,
+    "manifestFiles": 1456,
+    "manifestUnchanged": true
+  }
+}

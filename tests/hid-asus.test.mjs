@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test,{after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
-const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}});
+const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 after(()=>vite.close());
 const {ASUS_WIRED_CANDIDATES}=await vite.ssrLoadModule('/lib/protocols/asus-candidates.ts');
 const codec=await vite.ssrLoadModule('/lib/protocols/asus-codec.ts');
@@ -65,7 +65,7 @@ test('only three reviewed wired identities and one real vendor report-zero chann
   for(const mutate of [d=>d.vendorId=0x1532,d=>d.productId=0x1845,d=>d.productId=0x18e1,d=>d.productId=0x1ace,d=>d.collections=[],d=>d.collections[0].usagePage=1,d=>d.collections[0].usage=2,d=>d.collections[0].inputReports[0].reportId=3,d=>d.collections[0].outputReports[0].items[0].reportCount=63,d=>d.collections[0].inputReports[0].items=[],d=>d.collections.push(descriptor()),d=>d.collections[0].children.push(d.collections[0])]){
     const d=new Device();mutate(d);assert.equal(matchAsusAdapter(d),null);assert.throws(()=>session(d));assert.equal(d.opens,0);
   }
-  const gladius=new Device(ASUS_WIRED_CANDIDATES[1]);gladius.collections[0].usagePage=0xff00;assert.ok(matchAsusAdapter(gladius),'Do not invent a Gladius usage-page requirement from the Keris capture');
+  const gladius=new Device(ASUS_WIRED_CANDIDATES[1]);gladius.collections[0].usagePage=0xff00;assert.equal(matchAsusAdapter(gladius),null,'Original ASUS HAL now independently proves Gladius FF01/1');
 });
 test('all reviewed models read current profile, DPI stages and rates without writing or firmware gates',async()=>{
   for(const candidate of ASUS_WIRED_CANDIDATES){const d=new Device(candidate),s=session(d);try{
@@ -225,4 +225,23 @@ test('ASUS debounce requires independent persistence and rejects failed or cross
     try{await s.connect();d.ignoreSet=fault==='set';d.ignoreSave=fault==='save';d.onSend=q=>{if(q[0]===0x51&&fault==='cancel')s.cancel();if(q[0]===0x50){if(fault==='neighbor')d.settings[40]^=1;if(fault==='profile')d.profile=2;}};
       await assert.rejects(s.setDebounce(16,consent));assert.equal(published,1);assert.equal(d.writes.length,fault==='cancel'?1:2);await assert.rejects(s.read());
     }finally{await s.disconnect();}}
+});
+
+for (const operation of ['connect', 'read', 'write', 'no-op']) test('publication cancellation rejects '+operation+' after a state subscriber closes the session', async () => {
+  const device = new Device(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = session(device, {timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; current.cancel(); }, {once: true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read()
+      : current.setPollingRate(operation === 'no-op' ? state.pollingRate.current : state.pollingRate.current === 500 ? 1000 : 500, {confirm: true});
+    await assert.rejects(pending, /cancel/i);
+    const stoppedAt = io; await assert.rejects(current.read(), /cancel/i);
+    assert.equal(io, stoppedAt); assert.equal(published, 1); assert.equal(disconnected, 1);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
 });

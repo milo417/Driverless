@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-20",
+  "scope": "Endgame OT / report0 profile family: VID3367 PID1903/1905/1906, FFA1:00A5",
+  "status": "retain-current-production-transport-native-evidence-supports-64-byte-webhid-payload",
+  "productionFilesChanged": [],
+  "hardwareVerified": false,
+  "vendorCodeExecuted": false,
+  "hidAccessed": false,
+  "firmwareFlashed": false,
+  "conclusion": {
+    "nativeBufferBytes": 65,
+    "reportIdPrefixBytes": 1,
+    "webHidPayloadBytesSupportedByShippedCalls": 64,
+    "nativeOffsets": {
+      "reportId": 0,
+      "protocolReserved": 1,
+      "command": 2,
+      "packetId": 3,
+      "data": 4
+    },
+    "webHidOffsets": {
+      "protocolReserved": 0,
+      "command": 1,
+      "packetId": 2,
+      "data": 3
+    },
+    "physicalDescriptorObserved": false,
+    "descriptorLengthConfidence": "Unobserved. Shipped call contract supports 64; it does not capture a device report descriptor."
+  },
+  "upstream": {
+    "repository": "https://github.com/OpenMouse-Project/mouse-protocol",
+    "snapshotCommit": "bac031567b28f2a55c616fc525b03f2d5fa452cc",
+    "sourceArchive": "https://codeload.github.com/OpenMouse-Project/mouse-protocol/tar.gz/bac031567b28f2a55c616fc525b03f2d5fa452cc",
+    "claimedPacketBytes": 64,
+    "defaultWebHidPayloadBytes": 63,
+    "testReportCount": 63,
+    "evidenceKind": "source plus synthetic test descriptor; no live OT hardware tests per upstream docs",
+    "contradiction": "Upstream docs assert OS_DATA_SIZE=64, but retained shipped v1.6.400 has OS_PACKET_ADJUST=1 and OS_DATA_SIZE=64+OS_PACKET_ADJUST."
+  },
+  "nativeProof": {
+    "provider": "ghidra",
+    "version": "12.1.2",
+    "caller": "0x180004190",
+    "sendFeature": "0x18000cde0",
+    "getFeature": "0x18000ce90",
+    "init": "0x18000be50",
+    "setFeatureFunctionPointer": "0x18004c8a8",
+    "summary": "Native caller copies all supplied array bytes and passes pointer plus end-begin length. Send helper changes RCX to device handle and preserves RDX buffer and R8 length for HidD_SetFeature; init resolves that pointer to HidD_SetFeature. No extra report-ID insertion or deletion occurs in this boundary.",
+    "caveat": "Decompiler omits unknown indirect-call arguments; retained assembly proves RDX/R8 are preserved. No vendor code or native API call was executed.",
+    "sessionClosed": true
+  },
+  "sources": {
+    "installer": {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/packages/endgame-gear/835643e05594-Endgame-Gear-Configuration-Software-OP1-and_OP1-RGB-1.6.400.exe",
+      "bytes": 78218286,
+      "sha256": "7475de90d0eae6e9530285332ddefd99b7c5a71f3556816b0146824f1abd97f8"
+    },
+    "shippedJavascript": {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/endgame-raw-2590cfdf/7475de90d0eae6e9/expanded/app/resources/app/main-es2015.js",
+      "bytes": 721204,
+      "sha256": "2f5c4095fc26f66408cd3e689851d5373ab2eae70c10449c588c073cc483be67"
+    },
+    "shippedNodeHidSource": {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/endgame-raw-2590cfdf/7475de90d0eae6e9/expanded/app/resources/app/node_modules/node-hid/src/HID.cc",
+      "bytes": 18793,
+      "sha256": "eb016b0d4420c889a499282978e07fea4645a377fa7b47ff3173c6016c92b092"
+    },
+    "shippedWindowsHidapiSource": {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/endgame-raw-2590cfdf/7475de90d0eae6e9/expanded/app/resources/app/node_modules/node-hid/hidapi/windows/hid.c",
+      "bytes": 27746,
+      "sha256": "f1d08fe663eded19c8bcf2d7f981934392692da7266d5870bf05f44470bf31eb"
+    },
+    "shippedHidapiContract": {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/endgame-raw-2590cfdf/7475de90d0eae6e9/expanded/app/resources/app/node_modules/node-hid/hidapi/hidapi/hidapi.h",
+      "bytes": 15760,
+      "sha256": "f5c388789781ac13d4b68bffb1b8ecbf447a7750bcc20b16ea60d9996b4295cd"
+    },
+    "shippedNodeHidLoader": {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/endgame-raw-2590cfdf/7475de90d0eae6e9/expanded/app/resources/app/node_modules/node-hid/nodehid.js",
+      "bytes": 3964,
+      "sha256": "b0a850dfd9126710546dc4ba5c26454d0d1687b982e1ddd9b2953e52cbc5b4c9"
+    },
+    "shippedNativeBinding": {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/endgame-raw-2590cfdf/7475de90d0eae6e9/expanded/app/resources/app/node_modules/node-hid/build/Release/HID.node",
+      "bytes": 315904,
+      "sha256": "3b5148abfffb6bb8a8a473c03def537c8fa4f0b907a641cc479258e3a120ff04"
+    },
+    "nativeOracleV1": {
+      "path": "tests/fixtures/endgame-profile-native-oracle.json",
+      "bytes": 27941,
+      "sha256": "4729468ef07d11de87ddb49f9f87ad3c0bd05eb309ca4e4d36dceae69583fcd9"
+    },
+    "nativeOracleV2": {
+      "path": "tests/fixtures/endgame-profile-native-oracle-v2.json",
+      "bytes": 30824,
+      "sha256": "4e88b7da47e5ad441d9ee81b195219ebdf23a8eaff5d8b635f4b971d1a80aa39"
+    },
+    "localSession": {
+      "path": "lib/protocols/endgame-profile-session.ts",
+      "bytes": 15290,
+      "sha256": "09b2dba33141c0388f36401549ccfb3ad6550a60ca10aab04b45f8fe198f5105"
+    },
+    "localCodec": {
+      "path": "lib/protocols/endgame-profile-codec.ts",
+      "bytes": 11028,
+      "sha256": "76745e984d556da94497c04f904b03caacdc011d4d38a69cdb1347d71f805c86"
+    },
+    "upstreamDriver": {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/endgame/egg-ot-hid.ts",
+      "bytes": 22863,
+      "sha256": "954291b9f56f7778782e4f3c85cbf0ef2e9c0b565a81eefb92ca4098ae939c61"
+    },
+    "upstreamCodec": {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/endgame-gear/ot.ts",
+      "bytes": 24724,
+      "sha256": "cf4ef86ea5183e4a73a4124f66b1b9404f449422b8c1e0864b1102c34145dfc7"
+    },
+    "upstreamTests": {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/endgame/egg-ot-hid.test.ts",
+      "bytes": 13599,
+      "sha256": "cc8a167e930e70592914843e651f92e0dfba76c4cf0309c0a8c7b4ebef886a92"
+    },
+    "upstreamDocumentation": {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/docs/endgame-gear-ot.md",
+      "bytes": 2770,
+      "sha256": "9494a936849ed94efe86ecbd02f53a481f7a6bf5851a0a867d064fb21f27acdc"
+    }
+  },
+  "excerpts": [
+    {
+      "source": "shippedJavascript",
+      "firstLine": 6075,
+      "lastLine": 6085,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/shippedJavascript-6075-6085.txt",
+      "sha256": "1c3cf2c04069aff3b6061478488c41a8f47ef5502afa6b1929bca92ee3abe67e"
+    },
+    {
+      "source": "shippedJavascript",
+      "firstLine": 6179,
+      "lastLine": 6184,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/shippedJavascript-6179-6184.txt",
+      "sha256": "ee75c481d6ba0ca57a680cffef4ccb77d11c9cdc800f7d1c6085b14c2dd135df"
+    },
+    {
+      "source": "shippedJavascript",
+      "firstLine": 6198,
+      "lastLine": 6200,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/shippedJavascript-6198-6200.txt",
+      "sha256": "c2f18955e649c33dc33598391e0a037b2c5f5651b30879edca5d28bdcdddfa81"
+    },
+    {
+      "source": "shippedJavascript",
+      "firstLine": 6234,
+      "lastLine": 6253,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/shippedJavascript-6234-6253.txt",
+      "sha256": "80609f80d8f07806ccd0e055e2e71e89a244f61f5f31128718d6164038cc217a"
+    },
+    {
+      "source": "shippedNodeHidSource",
+      "firstLine": 311,
+      "lastLine": 341,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/shippedNodeHidSource-311-341.txt",
+      "sha256": "232cabf859088ee4e9cb6e301899479026629d42aa13336d24130a0d73586202"
+    },
+    {
+      "source": "shippedNodeHidSource",
+      "firstLine": 347,
+      "lastLine": 382,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/shippedNodeHidSource-347-382.txt",
+      "sha256": "a7b05f3d6e90eb292468a676158d6a38cd0435295066ffaf7bd0f336e37ca1cb"
+    },
+    {
+      "source": "shippedWindowsHidapiSource",
+      "firstLine": 768,
+      "lastLine": 815,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/shippedWindowsHidapiSource-768-815.txt",
+      "sha256": "ba1bb117be8916ee9a03c18048d46a770d5ac2960d1381133d73248a48763dfa"
+    },
+    {
+      "source": "shippedHidapiContract",
+      "firstLine": 276,
+      "lastLine": 308,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/shippedHidapiContract-276-308.txt",
+      "sha256": "cf886d4ad0e233e9e7da78fb03ceb09392b7fdb10eae8529610fd2dfbec008b4"
+    },
+    {
+      "source": "upstreamTests",
+      "firstLine": 116,
+      "lastLine": 137,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/upstreamTests-116-137.txt",
+      "sha256": "4dd2efb848abda566b932a20ed4f8d3ec15575df7ce08a76c286056f49fcb5e8"
+    },
+    {
+      "source": "upstreamDriver",
+      "firstLine": 87,
+      "lastLine": 92,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/upstreamDriver-87-92.txt",
+      "sha256": "61d7bf23910f9267ef2e4fb1ce0a90a56fcbb1fcb0038af7fbe853c69c1da5b9"
+    },
+    {
+      "source": "upstreamDriver",
+      "firstLine": 118,
+      "lastLine": 122,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/upstreamDriver-118-122.txt",
+      "sha256": "65b2ec46ae8f3949bc1b3051cdaf06361a620c03cc01fc129f19369e77001eff"
+    },
+    {
+      "source": "upstreamDriver",
+      "firstLine": 505,
+      "lastLine": 513,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/upstreamDriver-505-513.txt",
+      "sha256": "0688202357c58625ac741f8da1f35d45b99489c35ea7e18462e14c0615e1f4b7"
+    },
+    {
+      "source": "upstreamDriver",
+      "firstLine": 554,
+      "lastLine": 570,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/upstreamDriver-554-570.txt",
+      "sha256": "503fd458293b083d685b239710701e1b66b529abe1db58155cf86e7d5f3368ca"
+    },
+    {
+      "source": "upstreamDocumentation",
+      "firstLine": 1,
+      "lastLine": 25,
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/upstreamDocumentation-1-25.txt",
+      "sha256": "6a3485da92c8701dadefa490995c61af48911d97e387c4db3e2d7292a5621ddb"
+    }
+  ],
+  "nativeEvidence": [
+    {
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/endgameFeature.json",
+      "evidenceId": "ev_f627266f136c594ec36563afe89d2058507d95dae5716327397ea234e9f7b590",
+      "operation": "search_procedures",
+      "sha256": "d89ad8277416c345a4b3cadebf21d0aa3c2161a73b03f040d4307f55e6874aee"
+    },
+    {
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/endgameGet.json",
+      "evidenceId": "ev_f21d54aff76d7f366c00a2622fbbeef3351473c6587e9af05fda414267072c70",
+      "operation": "procedure_pseudo_code",
+      "sha256": "9bbbe5eaa23fd7dec1b2410db99e5da4075685384a3c0f2c30e21d73c016b2bb"
+    },
+    {
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/endgameHidInit.json",
+      "evidenceId": "ev_9635a0d26da67afe691e8e5105e2b52ed7065ae1e232be53d74ed5b7c03921db",
+      "operation": "procedure_pseudo_code",
+      "sha256": "0c2a53eace2367edd1c056c3a8c9cd15e1aa6ae476c24287674deec3628f07f3"
+    },
+    {
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/endgameSend.json",
+      "evidenceId": "ev_b9140ae0b9bf0dbec21c52b96bdf57c6185d92087352171806ee9c525d66d675",
+      "operation": "procedure_pseudo_code",
+      "sha256": "6eacbb898ff841509f226752fa4ac1755b6b68a9a543f8eb1c16c5c503061552"
+    },
+    {
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/endgameSendAsm.json",
+      "evidenceId": "ev_4f91034ff983dc721c50b94d602eb8fe47f15223398e8db02af067c44b580091",
+      "operation": "procedure_assembly",
+      "sha256": "b9b97d12b8196b513fe69f8598e51aa82daea99e42cee92d62aec924e711a36a"
+    },
+    {
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/endgameSendBinding.json",
+      "evidenceId": "ev_20d5a793b3b33853df8262f55856cecae31304a592bd71d3c969689c78000e20",
+      "operation": "procedure_pseudo_code",
+      "sha256": "d74fd9533bcdbfca575e32a4bff268a1c64bf35504502c48b1322ce305214672"
+    },
+    {
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/endgameSendXrefs.json",
+      "evidenceId": "ev_309ff1c2abb318a18f7d21ec53bbcf1cc2c031f65ba35bfcaee8ce43ecc4d22d",
+      "operation": "xrefs",
+      "sha256": "6137a5684955d87aa872f7ff6fd13eed1710cab359fedd6088c1e3c650c549ce"
+    },
+    {
+      "path": ".mouselab-local/openmouse-followup-20261020/endgame/endgameSetFeatureXrefs.json",
+      "evidenceId": "ev_8df11b406de2aa8c4bf79fdffd952852a94f26c0a2a864cbeb7a614ad501cea9",
+      "operation": "xrefs",
+      "sha256": "1a92e0092831221954ba6ddc33dc0dcd0288a7d61f5fcae6f4a83cce668bc857"
+    }
+  ],
+  "existingOracles": [
+    {
+      "source": "nativeOracleV1",
+      "frameCount": 114,
+      "distinctFrameBytes": [
+        64
+      ],
+      "method": "Exact three shipped JavaScript packing methods evaluated on synthetic objects with an in-memory command recorder; no application constructor, native library, installer, HID or firmware execution.",
+      "interpretation": "Synthetic packer vectors are normalized to 64 bytes; they do not independently prove device descriptor length or native transport success."
+    },
+    {
+      "source": "nativeOracleV2",
+      "frameCount": 114,
+      "distinctFrameBytes": [
+        64
+      ],
+      "method": "Exact three shipped JavaScript packing methods evaluated on synthetic objects with an in-memory command recorder; no application constructor, native library, installer, HID or firmware execution.",
+      "interpretation": "Synthetic packer vectors are normalized to 64 bytes; they do not independently prove device descriptor length or native transport success."
+    }
+  ],
+  "validation": {
+    "existingTests": "Parent reports tests/hid-endgame-profile.test.mjs and tests/hid-endgame-profile-native-oracle.test.mjs passed on the shared current tree. See parent aggregate validation log; not rerun by this agent.",
+    "meaning": "Offline local codec/session regression only, no HID/descriptor observation."
+  },
+  "remainingGaps": [
+    "Physical report descriptor from an authorized XM1r/OP1/OP1 RGB remains unavailable.",
+    "No retained successful native USB/HID exchange with a physical OT mouse was used.",
+    "No evidence establishes that a real OT variant has a 63-byte WebHID payload. Do not broaden matching to 63 or shift commands on synthetic upstream evidence alone."
+  ]
+}

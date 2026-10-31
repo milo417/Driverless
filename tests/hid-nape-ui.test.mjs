@@ -4,14 +4,24 @@ import {build} from 'vite';
 import {createServer} from 'node:http';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
-import {readFile,writeFile,mkdir,mkdtemp,stat} from 'node:fs/promises';
-import {join,resolve} from 'node:path';
+import {readFile,writeFile,mkdir,mkdtemp,access,constants} from 'node:fs/promises';
+import {join,resolve,delimiter} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const out=join(root,'output/reviews/pro-library-handoff-20260911/config-change-pro/parallel-pro/keychron');
-const chrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+async function findChrome() {
+  const candidates=process.env.CHROME_PATH ? [resolve(process.env.CHROME_PATH)] : [
+    ...(process.platform==='darwin' ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Chromium.app/Contents/MacOS/Chromium'] : []),
+    ...(process.platform==='win32' ? [process.env.PROGRAMFILES,process.env['PROGRAMFILES(X86)'],process.env.LOCALAPPDATA].filter(Boolean).map(base=>join(base,'Google/Chrome/Application/chrome.exe')) : []),
+    ...(process.env.PATH??'').split(delimiter).filter(Boolean).flatMap(base=>['google-chrome','google-chrome-stable','chromium','chromium-browser','chrome.exe'].map(name=>join(base,name))),
+  ];
+  for(const candidate of candidates){
+    try{await access(candidate,constants.X_OK);return candidate;}catch{}
+  }
+  throw new Error(`Chrome executable unavailable. Set CHROME_PATH to an installed Chrome/Chromium executable. Checked: ${candidates.join(', ')}`);
+}
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
@@ -32,7 +42,8 @@ class CDP {
 }
 
  test('actual HardwareControls browser interactions confirm only independently read Nape writes',async()=>{
-  await stat(chrome);
+  const chrome=await findChrome();
+  await mkdir(out,{recursive:true});
   const run=await mkdtemp(join(out,'ui-run-'));const bundle=join(run,'bundle');
   let server,browser,cdp,target;
   const logs=[];
@@ -70,10 +81,27 @@ class CDP {
     evidence.browserEnvironment={HOME:home,TMPDIR:'.',XDG_CACHE_HOME:join(run,'cache'),XDG_CONFIG_HOME:join(run,'config')};
     browser=spawn(chrome,args,{cwd:tmp,env:{...process.env,...evidence.browserEnvironment},stdio:['ignore','pipe','pipe']});
     evidence.browserPid=browser.pid;
+    let browserError;
+    browser.once('error',error=>{browserError=error;});
     browser.stdout.on('data',b=>logs.push(b.toString()));browser.stderr.on('data',b=>logs.push(b.toString()));
-    let endpoint;
-    for(let i=0;i<100;i++){endpoint=logs.join('').match(/DevTools listening on (ws:\/\/[^\s]+)/)?.[1];if(endpoint)break;if(browser.exitCode!==null)throw new Error(`Browser exited ${browser.exitCode}: ${logs.join('')}`);await delay(50);}
-    assert.ok(endpoint,'Chrome provides an isolated debugging endpoint');
+    let endpoint;const startupStarted=Date.now(),startupDeadline=startupStarted+20000;
+    // Cold browser launches can exceed five seconds during the full suite.
+    // Only startup gets this allowance; all UI and readback checks stay bounded below.
+    while(Date.now()<startupDeadline){
+      if(browserError)throw browserError;
+      if(browser.exitCode!==null||browser.signalCode!==null)throw new Error(`Browser exited ${browser.exitCode??browser.signalCode}: ${logs.join('')}`);
+      endpoint=logs.join('').match(/DevTools listening on (ws:\/\/[^\s]+)/)?.[1];
+      if(!endpoint){
+        try{
+          const [port,path]=String(await readFile(join(profile,'DevToolsActivePort'),'utf8')).trim().split(/\r?\n/);
+          if(/^\d+$/.test(port)&&Number(port)>0&&Number(port)<=65535&&/^\/devtools\/browser\/[\w-]+$/.test(path??''))endpoint=`ws://127.0.0.1:${port}${path}`;
+        }catch(error){if(error.code!=='ENOENT')throw error;}
+      }
+      if(endpoint)break;
+      await delay(50);
+    }
+    evidence.browserStartupMs=Date.now()-startupStarted;
+    assert.ok(endpoint,`Chrome provides an isolated debugging endpoint within 20 seconds: ${logs.join('')}`);
     cdp=await CDP.connect(endpoint);evidence.browserVersion=await cdp.call('Browser.getVersion');
     const created=await cdp.call('Target.createTarget',{url:'about:blank'});target=created.targetId;
     const attached=await cdp.call('Target.attachToTarget',{targetId:target,flatten:true});const sid=attached.sessionId;

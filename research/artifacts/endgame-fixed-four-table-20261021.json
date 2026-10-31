@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Existing XM1r1903/OP11906/OP1RGB1905 report0 family; fixed four recognized enabled linked rows only",
+  "hardwareVerified": false,
+  "postdatesWholeProjectWave15": true,
+  "validation": {
+    "parentProtocolTests": 232,
+    "newTests": 86,
+    "implementerBroaderTests": 379,
+    "independentScenarioGroups": 21,
+    "parentCopiedIndependentReplay": "exact JSON match",
+    "independentImportedSubjectInputs": 196,
+    "sourceNormalizedMethodMatches": 23,
+    "sourceScopes": 30,
+    "sourceSixPageVectors": 54,
+    "sourceWordAssertions": 432,
+    "admittedSourceVectorTransactions": 12,
+    "types": "pass",
+    "lint": "pass"
+  },
+  "codeHashes": {
+    "lib/protocols/endgame-profile-codec.ts": "481036b7fc7f5f9775cff1d3f7c8eb7492356d645aa5d3620e7ae1dc1785cf9d",
+    "lib/protocols/endgame-profile-state.ts": "c6acd8e840ae5f39e9412dcd97b6ceccc5ec9ceddf084d7e16ffff29a5f8ceac",
+    "lib/protocols/endgame-profile-session.ts": "43e38ce4b625d91398cf197a939c2e44dfd18c7e4f00f60772c6927cc85bd0df",
+    "tests/hid-endgame-profile-fixed-four.test.mjs": "503d6ebfc8ad1d48fd6e0a78082c51a1e3c754f4d5246073366aeca3b6fcf929",
+    "tests/fixtures/endgame-fixed-four-source.json": "50c640318253464c74e658bfceae5cdb1531230bef1daf262b9ce7a09718de26"
+  },
+  "records": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-table-source/report.md",
+      "sha256": "36479193380dfaade29c1400dfc9629b8e3c1733df20843442e250710f03f1e0",
+      "bytes": 12914
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-table-source/source-pins.json",
+      "sha256": "539bf45910bbc48fbd7ef5bc976dd7a0deb560ae250ae7fec3eabf468841da9b",
+      "bytes": 62292
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-table-source/verify.mjs",
+      "sha256": "6e53abecb95c29e685bf0f0feee29ab8a1bd6d7bd776d48b3808a6997ede8a60",
+      "bytes": 12480
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-table-source/vectors.json",
+      "sha256": "50c640318253464c74e658bfceae5cdb1531230bef1daf262b9ce7a09718de26",
+      "bytes": 214618
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-table-source-parent-replay/vectors.json",
+      "sha256": "50c640318253464c74e658bfceae5cdb1531230bef1daf262b9ce7a09718de26",
+      "bytes": 214618
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-staged/REPORT.md",
+      "sha256": "47f78bfac40d7d3401c634b55f1071720fa7609fac41a889d957857d7c02a670",
+      "bytes": 7492
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-staged/freeze-code.json",
+      "sha256": "d48af014315970de5e2bb725276531deba9b5b6714b43435857e53fb65946d88",
+      "bytes": 1690
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-staged/artifact-hashes.json",
+      "sha256": "bd07d71b3b7017a4654a5cc73d6900edcbc25a4152c3f92384d02457f30fc18a",
+      "bytes": 1339
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-staged/integration.patch",
+      "sha256": "134c7c542e5e4d83bee6ae2c73e67e5b4b6e6f6af73ad340d8c734d0ae27fb77",
+      "bytes": 248931
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-independent/REPORT.md",
+      "sha256": "b3c84112b22d8dc35c6c9dc743095c76da4d07b660161df82352128c140c228f",
+      "bytes": 5822
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-independent/verify.mjs",
+      "sha256": "76b1eb10ed35bb6022c1dd671e8552e0cd52834126cc39b0169c8ea8b79c3c1a",
+      "bytes": 21524
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-independent/results.json",
+      "sha256": "e7b0b24f02f7b0a028cf2cd1a1f2b9f05f2c03ee1da435acb3ec1086535ef03c",
+      "bytes": 2734
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-independent/source-input-hashes.json",
+      "sha256": "2c8e5e09f131341114793084de09c0da54b5c4171a5c223f80615fb9dcd0d5e2",
+      "bytes": 1610
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-independent/subject-input-hashes.json",
+      "sha256": "02398d35515d47353e01e1b5f972d941931a96fb8404053d3c5fac5d2c51c8f6",
+      "bytes": 45026
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-independent/runtime-dependency-hashes.json",
+      "sha256": "2aa7ea0cdb3681eb940e7acd94d962323ed6f4632a8bddf95a443058015c9f6b",
+      "bytes": 144159
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-independent-parent-replay/verify.mjs",
+      "sha256": "76b1eb10ed35bb6022c1dd671e8552e0cd52834126cc39b0169c8ea8b79c3c1a",
+      "bytes": 21524
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-independent-parent-replay/results.json",
+      "sha256": "e7b0b24f02f7b0a028cf2cd1a1f2b9f05f2c03ee1da435acb3ec1086535ef03c",
+      "bytes": 2734
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-independent-parent-replay/replay.log",
+      "sha256": "358d1df96aa4f103f122af08463e6e8debf01376bee7e132b4aa47ef3f1a282a",
+      "bytes": 1683
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-parent/applied.json",
+      "sha256": "e800147688c94bae96feacf678c808222be56f34383f4505d8c3137089e01b0a",
+      "bytes": 1454
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-parent/tests.log",
+      "sha256": "26c7181c8d9574af37d78578057746449f06a4443bff56c988c15e64322a5eb9",
+      "bytes": 53441
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-parent/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-fixed-four-parent/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "limits": [
+    "Only page0 X words are changed; entire hiddenY page3 remains raw.",
+    "Six-page save is non-atomic; page0 last is not proof of firmware commit or rollback.",
+    "No new models/axes/enabled-slot operations; hardware acceptance/freshness/persistence unverified."
+  ]
+}

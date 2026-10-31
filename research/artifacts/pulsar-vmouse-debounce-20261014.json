@@ -1,0 +1,214 @@
+{
+  "date": "2026-10-14",
+  "scope": "Pulsar vMouse eS Xlite 3710:9604/5602; runtime mouse PID9604; no new endpoints",
+  "source": {
+    "source": ".mouselab-local/pulsar-ninjutso-write-support/pulsar-vmouse.js",
+    "sourceSha256": "a27c8ce5976e7a4e7b386caf9f32035f8134d3e6c7bbbca941c926c78ba190bc",
+    "sourceBytes": 253467,
+    "originalUrl": "https://bbb.pulsar.gg/vMouse/assets/index--Ohq-9Y9.js",
+    "scope": "Exact AST source spans with inert analysis wrappers; no vendor code executed; external globals are unresolved.",
+    "derivedSha256": "8fa2200af3721afd82de86d03b40d78adb7b7ddffed1662aad86ce810ed9d5d3",
+    "ranges": [
+      {
+        "name": "buildPacket",
+        "kind": "method",
+        "start": 88527,
+        "end": 88703,
+        "utf8ByteStart": 88565,
+        "utf8ByteEnd": 88741,
+        "sha256": "55c766a97db7f1901f4066997a775b04154f2b20bfb857ff8664a40921c18314"
+      },
+      {
+        "name": "sendFeatureCommand",
+        "kind": "method",
+        "start": 88703,
+        "end": 89100,
+        "utf8ByteStart": 88741,
+        "utf8ByteEnd": 89138,
+        "sha256": "f5b7fa2de4ece21c349a5478f671746093af15cf800d866c916386cae74721ba"
+      },
+      {
+        "name": "readCommand",
+        "kind": "method",
+        "start": 89100,
+        "end": 89681,
+        "utf8ByteStart": 89138,
+        "utf8ByteEnd": 89719,
+        "sha256": "6a261ca79c88bf348a3e62581fae46b8f4ec2faae2a4aabc482dec781e920f0f"
+      },
+      {
+        "name": "writeCommand",
+        "kind": "method",
+        "start": 90283,
+        "end": 90594,
+        "utf8ByteStart": 90321,
+        "utf8ByteEnd": 90632,
+        "sha256": "1d9b9df82b92abfb921e661fb1a6f8e00fa7855103950c5f6076bfaee9614df3"
+      },
+      {
+        "name": "readDebounce",
+        "kind": "static-method",
+        "start": 92979,
+        "end": 93302,
+        "utf8ByteStart": 93017,
+        "utf8ByteEnd": 93340,
+        "sha256": "3f3d40ae1e7ee1e304a68539bda8cba6c885d3f800e37862fde00245d5e10f85"
+      },
+      {
+        "name": "writeDebounce",
+        "kind": "static-method",
+        "start": 93302,
+        "end": 93564,
+        "utf8ByteStart": 93340,
+        "utf8ByteEnd": 93602,
+        "sha256": "7682dc13a7133da1a48476fea4a13cfabd0f9f38c7a45bbab07fdc4970302770"
+      },
+      {
+        "name": "fetchDeviceState",
+        "kind": "property",
+        "start": 114720,
+        "end": 119326,
+        "utf8ByteStart": 114758,
+        "utf8ByteEnd": 119364,
+        "sha256": "d1fb2eb0ac3978c1cb85e290ba3de853f052c1b0a237423974f5df389eedc951"
+      },
+      {
+        "name": "_dispatchProtocolCommand",
+        "kind": "property",
+        "start": 123141,
+        "end": 126769,
+        "utf8ByteStart": 123179,
+        "utf8ByteEnd": 126807,
+        "sha256": "95ab945bdf35610bc8f76ddf58e0ef016255f9be1ef48af6844d752bca206e0e"
+      },
+      {
+        "name": "debounceChange",
+        "kind": "declaration",
+        "start": 217077,
+        "end": 217165,
+        "utf8ByteStart": 217129,
+        "utf8ByteEnd": 217217,
+        "sha256": "d322219fb398e078918629f84a882b66fa29d7ccb05b02990fccd7d5332f49ac"
+      },
+      {
+        "name": "debounceSlider",
+        "kind": "expression",
+        "start": 227272,
+        "end": 227592,
+        "utf8ByteStart": 227325,
+        "utf8ByteEnd": 227645,
+        "sha256": "aa934f576a48566d4f1080d5ba09b60d7e8777fde6a4a697f084038338d0c1cf"
+      }
+    ]
+  },
+  "wire": {
+    "reportId": 14,
+    "payloadBytes": 63,
+    "readPrefix": [
+      165,
+      5,
+      1,
+      1
+    ],
+    "writePrefix": [
+      165,
+      5,
+      2,
+      1
+    ],
+    "mapping": [
+      {
+        "milliseconds": 0,
+        "code": 0
+      },
+      {
+        "milliseconds": 2,
+        "code": 1
+      },
+      {
+        "milliseconds": 4,
+        "code": 2
+      }
+    ],
+    "remainingBytes": 0,
+    "setAcknowledgement": "Transport completion only; success requires independent complete readback"
+  },
+  "admission": {
+    "ui": {
+      "min": 0,
+      "max": 4,
+      "step": 2
+    },
+    "readReplyLength": 1,
+    "knownCodes": [
+      0,
+      1,
+      2
+    ],
+    "unknownRawPreserved": true,
+    "snapshotReads": 2
+  },
+  "sourceDiscrepancies": [
+    "Initial fetch maps code3 to6ms and code4 to4ms, but post-write fetch maps both to0ms. Neither code is admitted.",
+    "readDebounce labels bytes after the declared one-byte payload as rapid-trigger/legacy fields; these are not adopted as supported settings.",
+    "This is the pinned historical vMouse branch, not a claim about the current cMouse route."
+  ],
+  "rea": {
+    "analysisEvidenceId": "ev_88111ac095069817dd6f59fd2cb418018c76a20ebd426d5ab51798a976b6d6cb",
+    "applicationCoverage": "complete",
+    "semanticCoverage": "unknown",
+    "semanticUnknowns": 721,
+    "traceEvidenceId": "ev_37f112b831db3b407da14bbe3a8ad38f72162e39caa200bc40227cce8bfc7b64",
+    "traceCoverage": "partial",
+    "traceNote": "Dynamic aliases remain unresolved; exact source spans were also manually verified. Static coverage does not prove runtime behavior.",
+    "bundle": {
+      "path": ".mouselab-local/feature-expansion-20261014/pulsar-vmouse/rea-evidence.json",
+      "bytes": 2945597,
+      "sha256": "b8d511530b2dd3b599a5a43b8c1bb7ef1e19800eeeea4a3a9c0ee81401d7f6e1"
+    }
+  },
+  "verification": {
+    "command": "node --test tests/hid-pulsar.test.mjs",
+    "tests": 118,
+    "pass": 118,
+    "fail": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "log": {
+      "path": ".mouselab-local/feature-expansion-20261014/pulsar-vmouse/tests-final.log",
+      "bytes": 24715,
+      "sha256": "ec987a4d2c7ffa63e9de99421bb8f9d67522644624d624509eafc719442488c4"
+    },
+    "scopedLintExitCode": 0,
+    "scopedLintLog": {
+      "path": ".mouselab-local/feature-expansion-20261014/pulsar-vmouse/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "implementation": [
+    {
+      "path": "lib/protocols/pulsar-vmouse-codec.ts",
+      "bytes": 10283,
+      "sha256": "5a96c08497174a59ead22289a7bed6998610511ce0a0e5b447f8583b3a381ea5"
+    },
+    {
+      "path": "lib/protocols/pulsar-vmouse-session.ts",
+      "bytes": 36713,
+      "sha256": "2d64a74f0c36cf6a394ace198e9691ab08d5c0d1967455af358d9d07f9449a46"
+    },
+    {
+      "path": "tests/hid-pulsar.test.mjs",
+      "bytes": 62487,
+      "sha256": "dedaa1482a5c04bba69c831a67987e0108df1537af9ed356d173c4d6cc5e89d5"
+    }
+  ],
+  "hardwareVerified": false,
+  "physicalDevicesAccessed": false,
+  "vendorCodeExecuted": false,
+  "hardwareRemaining": [
+    "Actual click debounce effect on both wired and receiver links",
+    "Firmware compatibility and unsupported command responses",
+    "Persistence after power cycle"
+  ]
+}

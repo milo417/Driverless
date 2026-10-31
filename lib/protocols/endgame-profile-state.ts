@@ -1,7 +1,9 @@
+import {ENDGAME_PROFILE_KEYS} from './endgame-profile-keyboard';
+export {ENDGAME_PROFILE_KEYS} from './endgame-profile-keyboard';
 import type {DeviceRuntimeState} from './runtime';
 import type {DeviceSettingGroup} from './settings-types';
 import {endgameProfileDpiValues, type EndgameProfileCandidate} from './endgame-profile-candidates';
-import type {EndgameProfileSnapshot} from './endgame-profile-codec';
+import {endgameProfileLinkedTableWritable,type EndgameProfileSnapshot} from './endgame-profile-codec';
 
 const label = (zh:string, en:string) => ({zh,en});
 const definitions:[string,string,string,number][] = [
@@ -16,11 +18,6 @@ const definitions:[string,string,string,number][] = [
   ['volume-up','增大音量','Volume up',24], ['volume-down','降低音量','Volume down',25],
   ['browser','浏览器','Browser',26], ['explorer','文件管理器','File explorer',27],
 ];
-export const ENDGAME_PROFILE_KEYS = Array.from({length:41},(_,index) => {
-  const usage = index+4;
-  const text = usage <= 29 ? String.fromCharCode(65+index) : usage <= 39 ? String((usage-29)%10) : ['Enter','Escape','Backspace','Tab','Space'][usage-40];
-  return {usage,label:label(text,text)};
-});
 export function endgameProfileAction(id:string):number | undefined {
   return definitions.find(row => row[0] === id)?.[3];
 }
@@ -73,6 +70,7 @@ export function endgameProfileState(snapshot:EndgameProfileSnapshot, candidate:E
   });
   return {adapterId:'endgame-profile-config',model:candidate.model,connection:'wired',protocolVersion:'Endgame profile pages 51/52',
     hardwareVerified:false,writeMode:'experimental-device',settingsTarget:`endgame:${candidate.productId}:${snapshot.profile}`,
+    ...(endgameProfileLinkedTableWritable(snapshot,candidate) ? {dpiTable:{min:50,max:candidate.dpiMax,step:50,values,minStages:4,maxStages:4,axes:'linked' as const}} : {}),
     ...(editable.length ? {dpiStageControls:{min:50,max:candidate.dpiMax,step:50,values,stages:editable,axes:'x',stageAxes}} : {}),
     ...(selected ? {dpi:{current:active.x,min:50,max:candidate.dpiMax,step:50,values,axes:active.independent ? 'x' : 'xy'},
       activeDpiStage:{current:snapshot.activeStage+1,options:stages.flatMap((stage,index) => stage.recognized && stage.enabled ? [index+1] : [])}} : {}),

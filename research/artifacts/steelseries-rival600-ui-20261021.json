@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "scenarios": [
+    {
+      "family": "rival600",
+      "scene": "known-active1-poll1000",
+      "currentNominalDpi": null,
+      "nominalPollingHz": 1000,
+      "active": 1,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8,
+      "featureCalls": 0
+    },
+    {
+      "family": "rival600",
+      "scene": "known-active2-poll125",
+      "currentNominalDpi": null,
+      "nominalPollingHz": 125,
+      "active": 2,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8,
+      "featureCalls": 0
+    },
+    {
+      "family": "rival600",
+      "scene": "unknown-active-known-poll",
+      "currentNominalDpi": null,
+      "nominalPollingHz": 500,
+      "active": null,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8,
+      "featureCalls": 0
+    },
+    {
+      "family": "rival600",
+      "scene": "known-active-unknown-poll",
+      "currentNominalDpi": null,
+      "nominalPollingHz": null,
+      "active": 1,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8,
+      "featureCalls": 0
+    },
+    {
+      "family": "rival600",
+      "scene": "all-unknown-no-defaults",
+      "currentNominalDpi": null,
+      "nominalPollingHz": null,
+      "active": null,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8,
+      "featureCalls": 0
+    }
+  ],
+  "sourceHashes": {
+    "lib/protocols/registry.ts": "4bb7939eced6436b61ebe5a5b2d331c552552e5edf309a62175f0ee28cb999b7",
+    "lib/protocols/adapter-metadata.ts": "75641261e18e7c0f6c26837cc811411be32623a65c2d90a9192fa33b79c08928",
+    "components/hardware-session.tsx": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+    "components/mouse-controls/hardware-controls.tsx": "7ccab2ba08f39df989a519232283934e5f76011451d28e4611ee2c45fd142327",
+    "components/mouse-controls/hardware-dpi.tsx": "32f04ec970f8a6ae5c38d4f095959ec3e48a46562302c81a49bca09be87bb625",
+    "lib/protocols/hardware-commands.ts": "1a1cf967f8799d6528778a60098bcb22cd49ef3ebcc4685744c1bcf857f3fe08",
+    "lib/protocols/steelseries-rival600-codec.ts": "90c642a57cd1f8e94f6239dbf3b93798b37e2bf7b6fd726987f9fd937e53cdb8",
+    "lib/protocols/steelseries-rival600-session.ts": "fdd1dcd0a17a5e99218231c5badb90cda232dd4c50cd477c81abcd5e96c69aa8",
+    "tests/helpers/steelseries-rival600-device.mjs": "985ae5fc6e2db2f909ba1f120d9002e218743105818eaceaf78181d2422a5a66"
+  },
+  "hardwareIO": false,
+  "vendorCodeExecuted": false,
+  "browserE2E": false,
+  "environment": "Actual registered runtime -> source-derived synthetic devices -> actual React HardwareControls / ReadOnlyTelemetry SSR and mounted jsdom",
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "report": "docs/reverse-engineering/steelseries-rival600-20261021.md"
+}

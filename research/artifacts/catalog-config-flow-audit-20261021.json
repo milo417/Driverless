@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "status": "bounded-review-no-confirmed-defect",
+  "catalog": {
+    "checks": 37,
+    "existingTests": 30,
+    "parentSourceAndArtifactPins": 13,
+    "parentReproduced": true,
+    "releaseSha256": "f234053606c8b87b01cc2e27ffd701ea26ab83e7d8267a63a2d223fd80562792"
+  },
+  "configuration": {
+    "actualReactCases": 3,
+    "malformedHelperCases": 42,
+    "existingTests": 10,
+    "sourcePins": 13,
+    "artifactPins": 26,
+    "parentReproduced": true,
+    "manifestSha256": "af1666e0817a2510591e1ae1cf82f685e46d9bd25c7bbf7fcdcd929a079fc05c"
+  },
+  "productionModified": false,
+  "hardwareIO": false,
+  "externalRequests": 0,
+  "limits": [
+    "No user-facing mouse demo import exists; helper serialization is not a UI import round trip",
+    "No deployed browser history or native download filesystem verification",
+    "Bounded cases, not exhaustive correctness proof"
+  ],
+  "evidenceRoots": [
+    ".mouselab-local/strengthen-goal-20261021/project-catalog-flow-audit",
+    ".mouselab-local/strengthen-goal-20261021/project-config-flow-audit"
+  ]
+}

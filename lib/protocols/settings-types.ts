@@ -22,7 +22,7 @@ export interface DeviceSettingGroup {
     min?: number;
     max?: number;
     step?: number;
-    unit?: 'ms' | 's' | 'mm';
+    unit?: 'ms' | 's' | 'mm' | 'DPI';
     /** May restrict numeric booleans to their currently permitted 0/1 values. */
     options?: number[];
     optionLabels?: Record<number, { zh: string; en: string }>;
@@ -33,6 +33,8 @@ export interface DeviceDpiTable {
   min: number;
   max: number;
   step: number;
+  /** Strictly ascending allowed DPI values; when present, replaces the uniform step grid. */
+  values?: number[];
   minStages: number;
   maxStages: number;
   axes: 'independent' | 'linked';

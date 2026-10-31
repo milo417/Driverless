@@ -16,7 +16,7 @@ jobs:
   verify:
     name: Types, builds and database tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:18-alpine
@@ -56,7 +56,22 @@ jobs:
       # creates dist-vps, so a clean runner must create this separate fixture.
       - name: Build preview HTML test fixture
         run: npx --no-install vinext build
+      - name: Locate Chrome for browser regression tests
+        run: |
+          chrome_path="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$chrome_path" ] || [ ! -x "$chrome_path" ]; then
+            echo '::error::Chrome/Chromium is required for browser regression tests but no executable was found.'
+            exit 1
+          fi
+          echo "CHROME_PATH=$chrome_path" >> "$GITHUB_ENV"
       - name: Run API, PostgreSQL, UI and Worker boundary tests
-        run: node --test server/*.test.mjs tests/*.test.mjs
+        run: node --test --test-concurrency=4 server/*.test.mjs tests/*.test.mjs
+      - name: Run offline Python regression tests
+        run: npm run test:python
+      - name: Check generated research and runtime inventories
+        run: |
+          npm run research:check
+          npm run driver:coverage:check
+          npm run runtime:surface:check
       - name: Build Cloudflare SSR application
         run: npm run build:edge

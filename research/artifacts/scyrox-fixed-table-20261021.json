@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Existing CID62/17 MID Scyrox model policy; fixed observed1..5 linked table, scalar fallback for split and6..8",
+  "hardwareVerified": false,
+  "postdatesWholeProjectWave15": true,
+  "validation": {
+    "parentProtocolTests": 915,
+    "newTests": 628,
+    "implementerAndReviewerBroaderTests": 968,
+    "reactMounts": 4,
+    "parentCopiedIndependentReplay": "exact JSON match",
+    "independentRecordChecks": 46600,
+    "independentRegisteredCases": 510,
+    "independentPartialFailureChecks": 24,
+    "independentGetterChecks": 4,
+    "types": "pass",
+    "lint": "pass",
+    "additionalParentSharedAndInventoryTests": 77,
+    "generatedChecks": "research, driver coverage and runtime surface pass"
+  },
+  "codeHashes": {
+    "lib/protocols/scyrox-codec.ts": "4621be6864676c2213d52d56be668ff893dcb4bd80b51fffdaa3b05a38258d03",
+    "lib/protocols/scyrox-session.ts": "3acbd7077f538c5ef8bf2bdc38d337785bfcd6218901b3bcc3e55fa6f0d01af1",
+    "tests/hid-scyrox-fixed-table.test.mjs": "8b4d730d44bc6e17021d45c11ae01341f99ca6212046c733393585a27feafef3"
+  },
+  "records": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-table-source/FINDINGS.md",
+      "sha256": "859f75bb683d98e85e0ddbbe6b1e3f23dca4464a2a9ea604d38363f00458c77a",
+      "bytes": 10508
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-table-source/SOURCE_PINS.json",
+      "sha256": "c10fd0afdbaaf8a2af88d6714bfdd6dc17f602a958924d6989c96f5045eb1f11",
+      "bytes": 12558
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-table-source/VERIFICATION.json",
+      "sha256": "2ad5ead1df6f29006f9bcc47f3756de56ca6c97a5ea4d8f10fbf1cb12cd7a106",
+      "bytes": 8921
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-table-source/verify.py",
+      "sha256": "cf7168d2f5afadd123ec7e54276233f81c2d5219f42cc91373e9fc2f3c62a200",
+      "bytes": 6187
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-table-source-parent-replay/VERIFICATION.json",
+      "sha256": "2ad5ead1df6f29006f9bcc47f3756de56ca6c97a5ea4d8f10fbf1cb12cd7a106",
+      "bytes": 8921
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-staged/report.md",
+      "sha256": "da98234a7575bfdaf9800482afbbb07ac80d694736f5ef239d5daa232adf8fea",
+      "bytes": 3638
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-staged/MANIFEST.json",
+      "sha256": "1f9f0e1c5cc71158e7c7e05e2a07bc4171a921a1afd2f4eb1f6189e8ede8a6b7",
+      "bytes": 1295
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-staged/FREEZE.json",
+      "sha256": "a78116a6d05d4bba3e2ba380bc228686b75b2e06ff37ffce71313c4e8692239e",
+      "bytes": 1296
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-staged/review.patch",
+      "sha256": "b700851e6cc2f4ba427784859b0d14ea6b78d95add276df31aaabb665d5b7345",
+      "bytes": 30917
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-staged/verification.json",
+      "sha256": "ab8ee74050c87c6e41001f221d152ce3a110eac799e9b999ad31756cdffa9db1",
+      "bytes": 1394
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-independent/report.md",
+      "sha256": "80002a5215d2d294b0f04024d764a76c65d3697eb627f74130374afebfd68a24",
+      "bytes": 4579
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-independent/FREEZE.json",
+      "sha256": "13b7fb1997e480f6bf9c60a995dd396644491791424b4c4aafcc42ee66f06593",
+      "bytes": 2332
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-independent/verify-independent.mjs",
+      "sha256": "d06437fbff12dfe84e84f44fec26196429be21fb1056521d14f673986849dc25",
+      "bytes": 7461
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-independent/independent-results.json",
+      "sha256": "0ff1cc4d23114f5c45c5d31da7388de7f52aabcb74eda1ddda1d94a9645aebbd",
+      "bytes": 884
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-independent-parent-replay/verify-independent.mjs",
+      "sha256": "d06437fbff12dfe84e84f44fec26196429be21fb1056521d14f673986849dc25",
+      "bytes": 7461
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-independent-parent-replay/independent-results.json",
+      "sha256": "0ff1cc4d23114f5c45c5d31da7388de7f52aabcb74eda1ddda1d94a9645aebbd",
+      "bytes": 884
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-independent-parent-replay/replay.log",
+      "sha256": "9a87170d93a5e47a64902fb4afe5bad93490037f87c50a4a67fcd1e4561b2bde",
+      "bytes": 494
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-parent/applied.json",
+      "sha256": "0880ea10856156fc5b12ee599d17c8a1870d3d25b09a01b36dcfe140a842041c",
+      "bytes": 1203
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-parent/tests.log",
+      "sha256": "838ddc1ae7a159b412f482a116ac6519ae8ce2adcf42b58c4a8045da82d1238b",
+      "bytes": 158670
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-parent/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/scyrox-fixed-table-parent/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-tables-shared-tests.log",
+      "sha256": "1c14c079b9ae1a785ed70d6168685893d3e8f9eace8960f5e35e35bdfe264b73",
+      "bytes": 322672
+    }
+  ],
+  "limits": [
+    "Per-row operations are not atomic; earlier verified rows may remain applied after a later failure.",
+    "Protected image includes observed used macro payloads, not every EEPROM byte.",
+    "No new model/count/axis scope and no hardware or persistence verification."
+  ]
+}

@@ -24,3 +24,31 @@ test('IP is not stored in business rows; limiter stores rotating digests',async(
 test('report limit persists in database',async()=>{const {DB,call}=setup();try{for(let i=0;i<20;i++)assert.equal((await call('/reports','POST',report())).status,201);assert.equal((await call('/reports','POST',report())).status,429);}finally{DB.close();}});
 test('reusing an id for a different fingerprint conflicts',async()=>{const {DB,call}=setup();try{const r=report();await call('/reports','POST',r);r.device.productId=99;assert.equal((await call('/reports','POST',r)).status,409);assert.equal((await(await call('/devices')).json()).stats.devices,1);}finally{DB.close();}});
 test('data survives close and reopening with migrations applied once',async()=>{const directory=mkdtempSync(join(tmpdir(),'mouselab-test-'));const path=join(directory,'test.sqlite');let DB=openDatabase(path);try{const req=new Request(origin+'/api/v1/reports',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(report())});assert.equal((await handleApi(req,{DB,ADMIN_TOKEN,PUBLIC_ORIGIN:origin})).status,201);const migrations=(await DB.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count;DB.close();DB=openDatabase(path);assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,1);assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM _mouselab_migrations').first()).count,migrations);}finally{DB.close();rmSync(directory,{recursive:true,force:true});}});
+
+test('concurrent identical report retries return one created result and one duplicate',async()=>{
+  const {DB,env,call}=setup();
+  // Hold both completed initial reads before either request can begin its batch.
+  // This deterministically exercises the check/insert race using real SQLite.
+  let reads=0,release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  env.DB={...DB,prepare(sql){
+    const wrap=statement=>({...statement,bind(...values){return wrap(statement.bind(...values));},async first(){
+      const row=await statement.first();
+      if(sql.startsWith('SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=')&&reads<2){
+        reads++;if(reads===2)release();await gate;
+      }
+      return row;
+    }});
+    return wrap(DB.prepare(sql));
+  }};
+  try{
+    const input=report();
+    const responses=await Promise.all([call('/reports','POST',input),call('/reports','POST',structuredClone(input))]);
+    const results=await Promise.all(responses.map(async response=>({status:response.status,...await response.json()})));
+    assert.deepEqual(results.map(result=>result.status).sort(),[200,201]);
+    assert.deepEqual(results.map(result=>result.duplicate).sort(),[false,true]);
+    assert.equal(results[0].fingerprint,results[1].fingerprint);
+    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,1);
+    assert.equal((await DB.prepare('SELECT reports_count FROM devices').first()).reports_count,1);
+  }finally{DB.close();}
+});

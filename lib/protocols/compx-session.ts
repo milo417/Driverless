@@ -1,19 +1,15 @@
+import { type CompxAdapterMatch, matchCompxAdapter } from './compx-match';
+export { type CompxAdapterMatch, matchCompxAdapter } from './compx-match';
 import { emitWritePhase } from './write-progress';
 import { CLASSIC_MACRO_MAX_BYTES, classicMacroSlots, classicMacroReferencesKnown, classicMacroBinding, validClassicMacroBinding, encodeClassicMacroBinding, encodeClassicMacroOperation, decodeClassicMacroReply, encodeClassicMacroEvents, classicMacroCapabilities, type ClassicMacroDialect, type ClassicMacroOperation, type ClassicMacroSnapshot } from './compx-classic-macros';
 import { COMPX_CLASSIC_BUTTON_ACTIONS, compxClassicKeyboardUsages, compxClassicActionId, compxClassicKeyboard, compxClassicParameters, validCompxClassicKeyboard, validCompxClassicParameters, compxClassicParameterRow } from './compx-classic-buttons';
 import type { DeviceDpiTable, DeviceSettingGroup, DeviceKeyboardBinding, DeviceMacroEvent, DeviceMacroBinding, DeviceMacroStore } from './settings-types';
 import { GWOLVES_MACRO_MAX_BYTES, GWOLVES_MACRO_MAX_EVENTS, GWOLVES_MACRO_BUTTON_IDS, GWOLVES_MACRO_MODIFIERS, encodeGwolvesMacroEvents, decodeGwolvesMacroEvents, validGwolvesMacroBinding, gwolvesMacroBinding, gwolvesMacroBindingRow, encodeGwolvesMacroOperation, decodeGwolvesMacroReply, type GwolvesMacroOperation, type GwolvesStoredBinding } from './compx-codec';
 import { createHidCloser } from './hid-close';
-import { COMPX_DEVICES } from './adapter-metadata';
-import { COMPX_CONFIG_CANDIDATES, type CompxConfigCandidate } from './compx-candidates';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
-import { decodeCompxSetting, encodeCompxLod, compxLodValue, GWOLVES_BUTTON_ACTIONS, GWOLVES_KEYBOARD_USAGES, compxKeyboardBinding, validGwolvesKeyboardBinding, compxButtonActionId, validCompxRgb, decodeCompxButton, type CompxRgb, type CompxLightingEffect, type CompxAdvancedSettings, type CompxAdvancedRead, decodeCompxActiveStage, decodeCompxBattery, decodeCompxDpiStages, decodeCompxFirmware, decodeCompxPolling, decodeCompxProfile, decodeCompxReply, decodeCompxWriteReply, decodeCompxMouseIdentity, encodeCompxRead, encodeCompxWrite, validCompxDpi, type CompxWrite, type CompxDialect, type CompxDpiStage, type CompxQuery } from './compx-codec';
 
-export interface CompxAdapterMatch {
-  adapterId:'compx-page-readonly' | 'compx-page-config'; model:string; vendorId:number; productId:number;
-  connection:'wired' | 'receiver'; target:0 | 2; dialect:CompxDialect; hardwareVerified:false; evidence:string[];
-  writeMode:'read-only' | 'experimental-device'; configuration?:CompxConfigCandidate;
-}
+import { type CompxConfigCandidate } from './compx-candidates';
+import type { HidApi, HidDevice } from '../hid';
+import { decodeCompxSetting, encodeCompxLod, compxLodValue, GWOLVES_BUTTON_ACTIONS, GWOLVES_KEYBOARD_USAGES, compxKeyboardBinding, validGwolvesKeyboardBinding, compxButtonActionId, validCompxRgb, decodeCompxButton, type CompxRgb, type CompxLightingEffect, type CompxAdvancedSettings, type CompxAdvancedRead, decodeCompxActiveStage, decodeCompxBattery, decodeCompxDpiStages, decodeCompxFirmware, decodeCompxPolling, decodeCompxProfile, decodeCompxReply, decodeCompxWriteReply, decodeCompxMouseIdentity, encodeCompxRead, encodeCompxWrite, validCompxDpi, type CompxWrite, type CompxDpiStage, type CompxQuery } from './compx-codec';
 interface GwolvesMacroSnapshot {totalBytes:number;freeBytes:number;slots:{id:number;size:number;data?:number[]}[];bindings:GwolvesStoredBinding[]}
 export interface CompxDeviceState {
   adapterId:'compx-page-readonly' | 'compx-page-config'; model:string; protocolVersion:'CompX page-command';
@@ -67,47 +63,7 @@ interface FeatureDevice extends HidDevice, EventTarget {
   receiveFeatureReport(id:number):Promise<DataView>;
 }
 
-const SOURCE = 'https://github.com/OpenMouse-Project/mouse-protocol/blob/eb9de5d9574b626fbb40a445edeb4aeafbdfe2bf/';
-
 const OWNERS = new WeakMap<object, symbol>();
-
-function bytes(report:HidReport):number {
-  if (!Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let total = 0;
-  for (const item of report.items) {
-    if (!Number.isInteger(item.reportSize) || !Number.isInteger(item.reportCount) || item.reportSize < 1 || item.reportSize > 32 || item.reportCount < 1 || item.reportCount > 1024) return -1;
-    total += item.reportSize * item.reportCount;
-  }
-  return total % 8 ? -1 : total / 8;
-}
-
-export function matchCompxAdapter(device:HidDevice):CompxAdapterMatch | null {
-  if (!device || !Number.isInteger(device.vendorId) || !Number.isInteger(device.productId) || !Array.isArray(device.collections)) return null;
-  const configuration = COMPX_CONFIG_CANDIDATES.find(item => item.vendorId === device.vendorId && item.productId === device.productId);
-  const candidate = configuration ? [configuration.model, configuration.connection, configuration.target] as const : COMPX_DEVICES[`${device.vendorId.toString(16)}:${device.productId.toString(16)}`];
-  if (!candidate || device.collections.some(collection => !collection)) return null;
-  const pending:{collection:HidCollection; depth:number; protectedParent:boolean}[] = device.collections.map(collection => ({collection, depth:0, protectedParent:collection.usagePage < 0xff00}));
-  let visited = 0; let valid = 0; let reports = 0;
-  while (pending.length) {
-    const {collection, depth, protectedParent} = pending.shift()!;
-    if (++visited > 64 || depth > 8 || !collection || !Array.isArray(collection.featureReports)) return null;
-    if (!Number.isInteger(collection.usagePage) || collection.usagePage < 0 || collection.usagePage > 65535 || !Number.isInteger(collection.usage) || collection.usage < 0 || collection.usage > 65535) return null;
-    for (const report of collection.featureReports) {
-      if (!report) return null;
-      if (report.reportId !== 0) continue;
-      reports++;
-      const vendor = Number.isInteger(collection.usagePage) && collection.usagePage >= 0xff00 && collection.usagePage <= 0xffff;
-      const knownDescriptor = configuration?.dialect==='gwolves' || device.vendorId === 0x37b0 || (device.vendorId === 0x373e && [0x006a,0x006b].includes(device.productId));
-      const preciseUsage = !knownDescriptor || (collection.usagePage === 0xffff && collection.usage === 0);
-      if (!protectedParent && vendor && preciseUsage && bytes(report) === 64) valid++;
-    }
-    if (Array.isArray(collection.children)) pending.push(...collection.children.map(child => ({collection:child, depth:depth + 1, protectedParent:protectedParent || collection.usagePage < 0xff00})));
-  }
-  if (valid !== 1 || reports !== 1) return null;
-  const dialect:CompxDialect = configuration?.dialect ?? (device.vendorId === 0x373e && [0x006a,0x006b].includes(device.productId) ? 'koone-r11' : 'lamzu');
-  return {adapterId:configuration ? 'compx-page-config' : 'compx-page-readonly', writeMode:configuration ? 'experimental-device' : 'read-only', ...(configuration ? {configuration} : {}), dialect, model:candidate[0], connection:candidate[1], target:candidate[2], vendorId:device.vendorId, productId:device.productId, hardwareVerified:false,
-    evidence:configuration ? [configuration.dialect === 'gwolves' ? 'https://www.mouse.fit/Config/env-models.json' : configuration.dialect === 'wlmouse' ? 'https://gm.wlmouse.gg/Config/env-models.json' : 'https://www.lamzu.net/Config/env-models.json', '/docs/compatibility#docs-adapter-scope'] : [...(dialect === 'koone-r11' ? ['https://preludia.net/panel/', '/docs/compatibility#docs-ko-one'] : []), `${SOURCE}src/lamzu/index.ts`, `${SOURCE}src/drivers/lamzu/hid.ts`, `${SOURCE}docs/lamzu-inca-testing.md`]};
-}
 
 
 // Battery/charging may change naturally. Every captured configuration field,
@@ -149,6 +105,10 @@ class Session extends EventTarget implements CompxReadSession {
     if ((event as Event & {device:HidDevice}).device === this.device) this.end(new Error('CompX device disconnected.'));
   };
 
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('CompX device closed before publication.');
+  }
   private check():void {
     if (this.failure) throw this.failure;
     if (this.options.confirmRead !== true) throw new Error('Explicit confirmation is required for experimental CompX reads.');
@@ -324,7 +284,7 @@ class Session extends EventTarget implements CompxReadSession {
     if(classicStore)this.publishClassicMacros(state,classicStore);
     if(publish)this.state = structuredClone(state);
     this.firmwareSignature = [...firmwareBytes].join(',');
-    if (publish) this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
+    this.checkOpen();if (publish) this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));this.checkOpen();
     return structuredClone(state);
   }
 
@@ -400,7 +360,7 @@ class Session extends EventTarget implements CompxReadSession {
       const beforeSlot=before.macros?.slots.find(s=>s.id===slot);
       if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!beforeSlot?.editable||events===undefined&&!beforeSlot.deletable)throw Error('Classic macro contents or references changed since the displayed read.');
       const old=before.telemetry.classicMacroStore!.slots.find(s=>s.id===slot)!;
-      if(data?JSON.stringify(data)===JSON.stringify(old.data):old.size===0) {this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));return before;}
+      if(data?JSON.stringify(data)===JSON.stringify(old.data):old.size===0) {this.state=structuredClone(before);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));this.checkOpen();return before;}
       const expected=structuredClone(before);
       await this.verifyReceiverMouse();
       if(data) {
@@ -427,7 +387,7 @@ class Session extends EventTarget implements CompxReadSession {
       emitWritePhase(this,'verifying');
       const after=await this.readState(false);await this.verifyReceiverMouse();
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw Error('Classic macro full readback mismatch. Reconnect and inspect the device.');
-      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
+      this.state=structuredClone(after);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));this.checkOpen();return after;
     });
   }
   private classicMacroBind(button:number,binding:DeviceMacroBinding,consent?:{confirm:true}):Promise<CompxDeviceState> {
@@ -459,7 +419,7 @@ class Session extends EventTarget implements CompxReadSession {
       emitWritePhase(this,'verifying');
       const after=await this.readState(false);await this.verifyReceiverMouse();
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw Error('Classic macro binding readback mismatch. The binding may have applied.');
-      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
+      this.state=structuredClone(after);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));this.checkOpen();return after;
     });
   }
 
@@ -561,7 +521,7 @@ class Session extends EventTarget implements CompxReadSession {
       if(!sameConfiguration(shown,before)||signature!==this.firmwareSignature||!before.macros?.slots.find(row=>row.id===slot)?.editable)throw new Error('G-Wolves macro store changed since the displayed read.');
       const store=before.telemetry.gwolvesMacroStore!,old=store.slots.find(row=>row.id===slot);
       if((!data&&!old)||(data&&JSON.stringify(data)===JSON.stringify(old?.data))) {
-        this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));return before;
+        this.state=structuredClone(before);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));this.checkOpen();return before;
       }
       const expected=structuredClone(before),references=store.bindings.filter(row=>gwolvesMacroBinding(row)?.slot===slot);
       // Detach every source-proven reference before the slot can disappear or
@@ -599,7 +559,7 @@ class Session extends EventTarget implements CompxReadSession {
         after=await this.readState(false);await this.verifyReceiverMouse();
         if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro reference restoration readback mismatch. Reconnect and inspect the device.');
       }
-      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
+      this.state=structuredClone(after);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));this.checkOpen();return after;
     });
   }
   setMacro(slot:number,events:DeviceMacroEvent[],consent?:{confirm:true}):Promise<CompxDeviceState> {
@@ -633,7 +593,7 @@ class Session extends EventTarget implements CompxReadSession {
       emitWritePhase(this,'verifying');
       const after=await this.readState(false);await this.verifyReceiverMouse();
       if(signature!==this.firmwareSignature||!sameConfiguration(expected,after))throw new Error('G-Wolves macro binding readback mismatch. The write may have applied.');
-      this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
+      this.state=structuredClone(after);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));this.checkOpen();return after;
     });
   }
   private async readAdvanced(profile:number, config:CompxConfigCandidate, firmware:string):Promise<CompxAdvancedSettings> {
@@ -831,7 +791,7 @@ class Session extends EventTarget implements CompxReadSession {
       }
       if (sameConfiguration(before,expected)) {
         this.state=structuredClone(before);
-        this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));
+        this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));this.checkOpen();
         return before;
       }
       await this.verifyReceiverMouse();
@@ -841,7 +801,7 @@ class Session extends EventTarget implements CompxReadSession {
       await this.verifyReceiverMouse();
       if (after.writeMode !== 'experimental-device' || this.firmwareSignature !== beforeSignature || !sameConfiguration(expected,after)) throw new Error('CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
       this.state=structuredClone(after);
-      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));
+      this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));this.checkOpen();
       return after;
     });
   }
@@ -869,17 +829,24 @@ class Session extends EventTarget implements CompxReadSession {
           after=await this.readState(false);await this.verifyReceiverMouse();
           if(after.writeMode!=='experimental-device'||this.firmwareSignature!==beforeSignature||!sameConfiguration(step.expected,after))throw new Error('CompX write readback mismatch. Reconnect and inspect the actual settings; the write may have applied.');
         }
-        this.state=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));return after;
+        this.state=structuredClone(after);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after)}));this.checkOpen();return after;
       }
-      this.state=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));return before;
+      this.state=structuredClone(before);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before)}));this.checkOpen();return before;
     });
   }
   setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<CompxDeviceState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this experimental CompX write.'));
     const table=this.state?.dpiTable;
     if(!this.match.configuration||!table||this.state?.writeMode!=='experimental-device')return Promise.reject(new Error('CompX DPI table is not available.'));
-    if(!Array.isArray(stages)||stages.length<table.minStages||stages.length>table.maxStages||stages.length<this.state.telemetry.activeStage||Array.from(stages).some(stage=>!stage||!validCompxDpi(stage.x,table.max)||!validCompxDpi(stage.y,table.max)))return Promise.reject(new Error('Invalid CompX DPI table. Keep the active stage in the table.'));
-    const captured=stages.map(({x,y})=>({x,y}));
+    let captured:{x:number;y:number}[];
+    try{
+      if(!Array.isArray(stages)||stages.length<table.minStages||stages.length>table.maxStages||stages.length<this.state.telemetry.activeStage)throw new Error('Invalid CompX DPI table. Keep the active stage in the table.');
+      captured=Array.from(stages,stage=>{
+        if(!stage)throw new Error('Invalid CompX DPI table. Keep the active stage in the table.');
+        const {x,y}=stage;return {x,y};
+      });
+      if(captured.length<table.minStages||captured.length>table.maxStages||captured.length<this.state.telemetry.activeStage||captured.some(stage=>!validCompxDpi(stage.x,table.max)||!validCompxDpi(stage.y,table.max)))throw new Error('Invalid CompX DPI table. Keep the active stage in the table.');
+    }catch(error){return Promise.reject(error);}
     return this.structuredChange((before,expected)=>{
       if(!before.dpiTable||captured.length<before.telemetry.activeStage)throw new Error('CompX active stage is outside the requested table.');
       expected.telemetry.dpiStages=captured;

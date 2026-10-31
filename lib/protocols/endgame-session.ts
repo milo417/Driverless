@@ -1,13 +1,11 @@
+import { type EndgameAdapterMatch, matchEndgameAdapter } from './endgame-match';
+export { type EndgameAdapterMatch, matchEndgameAdapter } from './endgame-match';
 import { createHidCloser } from './hid-close';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
-import type { DeviceSettingGroup } from './settings-types';
+import type { HidApi, HidDevice } from '../hid';
+import type { DeviceKeyboardBinding, DeviceSettingGroup } from './settings-types';
+import type { DeviceRuntimeState } from './runtime';
 import { endgameCandidate, endgameDpiValues, validEndgameDpi, type EndgameCandidate } from './endgame-candidates';
-import { ENDGAME_REPORT, decodeEndgameConfig, decodeEndgameFeature, encodeEndgameConfigQuery, encodeEndgameDpiStage, encodeEndgameDpiAxes, encodeEndgamePolling, encodeEndgameLiftOffDistance, encodeEndgameMotionSync, encodeEndgameForceMaxSensorFps, encodeEndgameSensorTuning, sameEndgameConfig, type EndgameConfig } from './endgame-codec';
-
-export interface EndgameAdapterMatch {
-  adapterId:'endgame-op1-config'; model:string; vendorId:number; productId:number;
-  connection:'wired'; hardwareVerified:false; writeMode:'experimental-device'; evidence:string[];
-}
+import { ENDGAME_REPORT, ENDGAME_MULTICLICK_VALUES, decodeEndgameClickSettings, encodeEndgameClickSetting, encodeEndgameSlamclick, decodeEndgameSensorSwitches, encodeEndgameSensorSwitch, ENDGAME_BUTTON_ACTIONS, ENDGAME_BUTTON_LABELS, ENDGAME_KEYBOARD_ACTION_ID, ENDGAME_KEYBOARD_USAGES, decodeEndgameButtonRecords, encodeEndgameButtonAction, encodeEndgameKeyboardBinding, decodeEndgameConfig, decodeEndgameFeature, encodeEndgameConfigQuery, encodeEndgameDpiStage, encodeEndgameDpiAxes, encodeEndgamePolling, encodeEndgameLiftOffDistance, encodeEndgameMotionSync, encodeEndgameForceMaxSensorFps, encodeEndgameSensorTuning, sameEndgameConfig, type EndgameConfig, type EndgameSensorSwitch } from './endgame-codec';
 export interface EndgameDeviceState {
   adapterId:'endgame-op1-config'; model:string; protocolVersion:string; connection:'wired';
   hardwareVerified:false; identityVerified:false; writeMode:'experimental-device';
@@ -17,7 +15,9 @@ export interface EndgameDeviceState {
   liftOffDistance?:{current:number; options:number[]};
   motionSync?:{current:boolean};
   settingGroups?:DeviceSettingGroup[];
-  telemetry:{dpiStages:{x:number; y:number}[]; pollingRateHz:number};
+  buttonActions?:DeviceRuntimeState['buttonActions'];
+  featureIssues?:DeviceRuntimeState['featureIssues'];
+  telemetry:{dpiStages:{x:number; y:number}[]; pollingRateHz:number; buttonAssignments?:{id:number;type:number;data:number[]}[]};
 }
 export interface EndgameSessionOptions {hidApi?:HidApi; timeoutMs?:number; confirmRead?:boolean}
 export interface EndgameSession extends EventTarget {
@@ -27,6 +27,8 @@ export interface EndgameSession extends EventTarget {
   setPollingRate(value:number, consent?:{confirm:true}):Promise<EndgameDeviceState>;
   setLiftOffDistance(value:number, consent?:{confirm:true}):Promise<EndgameDeviceState>;
   setMotionSync(value:boolean, consent?:{confirm:true}):Promise<EndgameDeviceState>;
+  setButtonAction(button:number, actionId:string, consent?:{confirm:true}):Promise<EndgameDeviceState>;
+  setKeyboardBinding(button:number, binding:DeviceKeyboardBinding, consent?:{confirm:true}):Promise<EndgameDeviceState>;
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<EndgameDeviceState>;
   cancel():void; disconnect():Promise<void>;
 }
@@ -36,41 +38,6 @@ interface FeatureDevice extends HidDevice {
   receiveFeatureReport(id:number):Promise<DataView>;
 }
 const OWNERS = new WeakMap<object, symbol>();
-
-function reportBytes(report:HidReport):number {
-  if (!report || !Array.isArray(report.items) || report.items.length < 1 || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (!item || !Number.isInteger(item.reportSize) || !Number.isInteger(item.reportCount) || item.reportSize < 1 || item.reportSize > 32 || item.reportCount < 1 || item.reportCount > 4096) return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
-}
-
-export function matchEndgameAdapter(device:HidDevice):EndgameAdapterMatch | null {
-  if (!device || device.vendorId !== 0x3367 || !Number.isInteger(device.productId) || !Array.isArray(device.collections) || !device.collections.length || device.collections.length > 32) return null;
-  const candidate = endgameCandidate(device.productId);
-  if (!candidate) return null;
-  let channelCount = 0; let configCount = 0; let commandCount = 0;
-  for (const collection of device.collections) {
-    if (!collection || !Array.isArray(collection.featureReports) || !Array.isArray(collection.children) || !Number.isInteger(collection.usagePage) || !Number.isInteger(collection.usage)) return null;
-    // WebHID top-level report lists already flatten their nested collections.
-    const config = collection.featureReports.filter(report => report?.reportId === ENDGAME_REPORT.config);
-    const command = collection.featureReports.filter(report => report?.reportId === ENDGAME_REPORT.command);
-    configCount += config.length; commandCount += command.length;
-    if (collection.usagePage === 0xff01 && collection.usage === 2 && config.length === 1 && command.length === 1 && reportBytes(config[0]) === 1040 && reportBytes(command[0]) === 63) channelCount++;
-    const queue:{collection:HidCollection; depth:number}[] = collection.children.map(child => ({collection:child, depth:1}));
-    let count = 0;
-    while (queue.length) {
-      const item = queue.shift()!;
-      if (++count > 64 || item.depth > 8 || !item.collection || !Array.isArray(item.collection.children)) return null;
-      queue.push(...item.collection.children.map(child => ({collection:child, depth:item.depth + 1})));
-    }
-  }
-  if (channelCount !== 1 || configCount !== 1 || commandCount !== 1) return null;
-  return {adapterId:'endgame-op1-config', model:candidate.model, vendorId:device.vendorId, productId:device.productId,
-    connection:'wired', hardwareVerified:false, writeMode:'experimental-device', evidence:[candidate.sourceUrl]};
-}
 
 class Session extends EventTarget implements EndgameSession {
   private closer?:()=>Promise<void>;
@@ -202,6 +169,27 @@ class Session extends EventTarget implements EndgameSession {
     if(config.smoothing!==undefined)settingGroups.push({id:'smoothing',label:{zh:'平滑调节',en:'Smoothing Tuning'},section:'performance',fields:[{key:'mode',label:{zh:'模式',en:'Mode'},kind:'number',current:config.smoothing,options:[2,0,1],optionLabels:{
       2:{zh:'强制关闭',en:'Force Off'},0:{zh:'关闭波纹抑制',en:'Ripple Control Off'},1:{zh:'开启波纹抑制',en:'Ripple Control On'},
     }}]});
+    const sensorSwitches=decodeEndgameSensorSwitches(config,this.candidate);
+    for (const [id,labels] of [
+      ['angleSnapping',{zh:'角度修正',en:'Angle Snapping'}],
+      ['motionJitterFilter',{zh:'移动抖动过滤',en:'Motion Jitter Filter'}],
+      ['rippleControl',{zh:'波纹抑制',en:'Ripple Control'}],
+    ] as const) {
+      const current=sensorSwitches[id];
+      if (current!==undefined) settingGroups.push({id,section:'performance',label:labels,
+        fields:[{key:'enabled',label:{zh:'启用',en:'Enabled'},kind:'boolean',current:Number(current)}]});
+    }
+    const clickSettings=decodeEndgameClickSettings(config,this.candidate);
+    for (const side of ['left','right'] as const) {
+      const current=clickSettings[side];
+      if (current !== undefined) settingGroups.push({id:`endgame-${side}-multiclick`,section:'buttons',
+        label:{zh:`${side === 'left' ? '左' : '右'}主键多次点击过滤`,en:`${side === 'left' ? 'Left' : 'Right'} Button Multiclick Filter`},
+        description:{zh:'数字为无单位的过滤设置；GX 模式与数字过滤互斥。未经实机验证。',en:'Unitless filter values; GX modes replace the numeric filter. Not hardware verified.'},
+        fields:[{key:'value',label:{zh:'过滤值 / GX 模式',en:'Filter value / GX mode'},kind:'number',current,options:[...ENDGAME_MULTICLICK_VALUES],
+          optionLabels:{240:{zh:'GX 安全模式',en:'GX Safe Mode'},241:{zh:'GX 速度模式',en:'GX Speed Mode'}}}]});
+    }
+    if (clickSettings.slamclick !== undefined) settingGroups.push({id:'endgame-slamclick',section:'buttons',label:{zh:'落地点击过滤',en:'Slamclick Filter'},
+      fields:[{key:'enabled',label:{zh:'启用',en:'Enabled'},kind:'boolean',current:Number(clickSettings.slamclick)}]});
     const state:EndgameDeviceState = {adapterId:'endgame-op1-config', model:this.match.model, protocolVersion:'Endgame Gear A0/A1 configuration', connection:'wired',
       hardwareVerified:false, identityVerified:false, writeMode:'experimental-device', evidenceLevel:'source-reviewed-synthetic-tested',
       dpiStageControls:{min:this.candidate.dpiMin, max:this.candidate.dpiMax, step:this.candidate.dpiStep, axes:'xy',
@@ -214,9 +202,30 @@ class Session extends EventTarget implements EndgameSession {
       ...(config.motionSyncWritable ? {motionSync:{current:config.motionSync}} : {}),
       ...(settingGroups.length?{settingGroups}:{}),
       telemetry:{dpiStages:config.stages.map(({x, y}) => ({x, y})), pollingRateHz:config.pollingRateHz}};
+    const records = decodeEndgameButtonRecords(config,this.candidate);
+    if (records) {
+      state.buttonActions = {
+        actions:[...ENDGAME_BUTTON_ACTIONS.map(action => ({id:action.id,label:{...action.label},category:'mouse' as const})),
+          {id:ENDGAME_KEYBOARD_ACTION_ID,label:{zh:'键盘按键 / 组合键',en:'Keyboard key / shortcut'},category:'keyboard' as const}],
+        keyboard:{actionId:ENDGAME_KEYBOARD_ACTION_ID,usages:ENDGAME_KEYBOARD_USAGES.map(key => ({usage:key.usage,label:{...key.label}})),modifierMask:15,
+          modifierLabels:{1:{zh:'Ctrl',en:'Ctrl'},2:{zh:'Shift',en:'Shift'},4:{zh:'Alt',en:'Alt'},8:{zh:'Win / ⌘',en:'Win / ⌘'}}},
+        buttons:records.slice(0,5).map((record,index) => ({
+          id:index + 1,label:{...ENDGAME_BUTTON_LABELS[index]},
+          current:record.action ?? `raw:${record.bytes.map(byte => byte.toString(16).padStart(2,'0')).join('')}`,
+          ...(record.keyboard ? {keyboard:{...record.keyboard}} : {}),
+          options:record.action ? [
+            ...ENDGAME_BUTTON_ACTIONS.filter(action => action.id === record.action || action.id === 'left-click'
+              || records.slice(0,5).some((other,otherIndex) => otherIndex !== index && other.action === 'left-click')).map(action => action.id),
+            ...(records.slice(0,5).some((other,otherIndex) => otherIndex !== index && other.action === 'left-click') ? [ENDGAME_KEYBOARD_ACTION_ID] : []),
+          ] : [],
+        })),
+      };
+      state.telemetry.buttonAssignments = records.map((record,index) => ({id:index + 1,type:record.bytes[0],data:record.bytes.slice(1)}));
+      if (records.slice(0,5).some(record => !record.action)) state.featureIssues = [{feature:'buttons',message:'An unreviewed button mapping is preserved and cannot be edited.'}];
+    }
     this.state = structuredClone(state);
     this.publishedConfig = structuredClone(config);
-    this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
+    this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));this.connected();
     return structuredClone(state);
   }
 
@@ -232,6 +241,32 @@ class Session extends EventTarget implements EndgameSession {
   }
   read():Promise<EndgameDeviceState> {return this.enqueue(async () => this.publish(await this.stableConfig()));}
   setDpi():Promise<never> {return Promise.reject(new Error('The running Endgame DPI stage is not reported. Select a specific DPI stage to edit.'));}
+
+  setButtonAction(button:number, actionId:string, consent?:{confirm:true}):Promise<EndgameDeviceState> {
+    try {
+      if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for Endgame writes.');
+      this.connected();
+      if (!this.publishedConfig) throw new Error('Read the Endgame configuration before writing.');
+      const displayed = structuredClone(this.publishedConfig);
+      encodeEndgameButtonAction(displayed,this.candidate,button,actionId);
+      return this.enqueue(() => this.write(displayed,config => encodeEndgameButtonAction(config,this.candidate,button,actionId)));
+    } catch (error) {return Promise.reject(error);}
+  }
+
+  setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<EndgameDeviceState> {
+    try {
+      if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for Endgame writes.');
+      this.connected();
+      if (!this.publishedConfig) throw new Error('Read the Endgame configuration before writing.');
+      if (!binding || typeof binding !== 'object' || Array.isArray(binding) || Object.keys(binding).length !== 2
+        || !Object.hasOwn(binding,'usage') || !Object.hasOwn(binding,'modifiers')) throw new Error('Unsupported Endgame keyboard binding.');
+      // Capture accessors once before queueing; later caller edits cannot change an I/O request.
+      const captured={usage:binding.usage,modifiers:binding.modifiers};
+      const displayed=structuredClone(this.publishedConfig);
+      encodeEndgameKeyboardBinding(displayed,this.candidate,button,captured);
+      return this.enqueue(() => this.write(displayed,config => encodeEndgameKeyboardBinding(config,this.candidate,button,captured)));
+    } catch (error) {return Promise.reject(error);}
+  }
 
   private async write(displayed:EndgameConfig, build:(config:EndgameConfig)=>{frame:Uint8Array<ArrayBuffer>; expected:Uint8Array}):Promise<EndgameDeviceState> {
     if (!this.publishedConfig || !sameEndgameConfig(displayed.bytes, this.publishedConfig.bytes)) throw new Error('Endgame configuration changed since this edit was requested. Reconnect to refresh before editing.');
@@ -279,23 +314,33 @@ class Session extends EventTarget implements EndgameSession {
   setLiftOffDistance(value:number, consent?:{confirm:true}):Promise<EndgameDeviceState> {return this.controlChange('liftOffDistance', value, consent);}
   setMotionSync(value:boolean, consent?:{confirm:true}):Promise<EndgameDeviceState> {return this.controlChange('motionSync', value, consent);}
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<EndgameDeviceState> {
-    if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Endgame writes.'));
-    const group = this.state?.settingGroups?.find(entry => entry.id === id);
-    if (!group || !this.publishedConfig) return Promise.reject(this.failure ?? new Error('This Endgame setting group is unavailable in the displayed configuration.'));
-    const axes = /^endgame-dpi-([1-4])-axes$/.exec(id);
-    if (axes) {
-      if (!values || Array.isArray(values) || Object.getPrototypeOf(values) !== Object.prototype || Object.keys(values).length !== 2
-        || !Object.hasOwn(values,'x') || !Object.hasOwn(values,'y') || !validEndgameDpi(this.candidate,values.x) || !validEndgameDpi(this.candidate,values.y)) return Promise.reject(new Error('Invalid Endgame axis values.'));
-      const displayed = structuredClone(this.publishedConfig), stage = Number(axes[1]), {x,y} = values;
-      return this.enqueue(() => this.write(displayed, config => encodeEndgameDpiAxes(config,this.candidate,stage,x,y)));
-    }
-    if(!['forceMaxSensorFps','cpiDownshift','smoothing'].includes(id))return Promise.reject(new Error('Unknown Endgame setting group.'));
-    const key=id==='forceMaxSensorFps'?'enabled':'mode';
-    if(!values||Array.isArray(values)||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,key)||!Number.isInteger(values[key])||values[key]<0||values[key]>(id==='forceMaxSensorFps'?1:id==='cpiDownshift'?3:2))return Promise.reject(new Error('Invalid Endgame setting group values.'));
-    const displayed=structuredClone(this.publishedConfig),value=values[key];
-    const build=(config:EndgameConfig)=>id==='forceMaxSensorFps'?encodeEndgameForceMaxSensorFps(config,this.candidate,value===1):encodeEndgameSensorTuning(config,this.candidate,id as 'cpiDownshift'|'smoothing',value);
-    try {build(displayed);} catch (error) {return Promise.reject(error);}
-    return this.enqueue(() => this.write(displayed, build));
+    try {
+      if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for Endgame writes.');
+      this.connected();
+      const group=this.state?.settingGroups?.find(entry => entry.id === id);
+      if (!group || !this.publishedConfig) throw new Error('This Endgame setting group is unavailable in the displayed configuration.');
+      const axes=/^endgame-dpi-([1-4])-axes$/.exec(id),click=/^endgame-(left|right)-multiclick$/.exec(id);
+      const sensorSwitch=['angleSnapping','motionJitterFilter','rippleControl'].includes(id);
+      if (!axes && !click && !sensorSwitch && !['endgame-slamclick','forceMaxSensorFps','cpiDownshift','smoothing'].includes(id)) throw new Error('Unknown Endgame setting group.');
+      const key=click ? 'value' : sensorSwitch || ['endgame-slamclick','forceMaxSensorFps'].includes(id) ? 'enabled' : 'mode';
+      const keys=axes ? ['x','y'] : [key];
+      if (!values || Array.isArray(values) || Object.getPrototypeOf(values) !== Object.prototype || Object.keys(values).length !== keys.length
+        || !keys.every(field => Object.hasOwn(values,field))) throw new Error('Invalid Endgame setting group values.');
+      // Capture each accessor once before validation or queueing, including older axes/tuning groups.
+      const captured=Object.fromEntries(keys.map(field => [field,values[field]]));
+      const displayed=structuredClone(this.publishedConfig),value=captured[key];
+      if (axes ? !validEndgameDpi(this.candidate,captured.x) || !validEndgameDpi(this.candidate,captured.y)
+        : !Number.isInteger(value) || value < 0 || (!click && value > (sensorSwitch || ['endgame-slamclick','forceMaxSensorFps'].includes(id) ? 1 : id === 'cpiDownshift' ? 3 : 2)))
+        throw new Error('Invalid Endgame setting group values.');
+      const build=(config:EndgameConfig) => axes ? encodeEndgameDpiAxes(config,this.candidate,Number(axes[1]),captured.x,captured.y)
+        : click ? encodeEndgameClickSetting(config,this.candidate,click[1] as 'left'|'right',value)
+        : sensorSwitch ? encodeEndgameSensorSwitch(config,this.candidate,id as EndgameSensorSwitch,value===1)
+        : id === 'endgame-slamclick' ? encodeEndgameSlamclick(config,this.candidate,value === 1)
+        : id === 'forceMaxSensorFps' ? encodeEndgameForceMaxSensorFps(config,this.candidate,value === 1)
+        : encodeEndgameSensorTuning(config,this.candidate,id as 'cpiDownshift'|'smoothing',value);
+      build(displayed);
+      return this.enqueue(() => this.write(displayed,build));
+    } catch (error) {return Promise.reject(error);}
   }
   cancel():void {this.end(new Error('Endgame session cancelled.'));}
   async disconnect():Promise<void> {this.cancel(); await this.close();}

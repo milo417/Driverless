@@ -1,0 +1,61 @@
+{
+  "status": "PASS-no-blocker-found",
+  "checks": 13,
+  "verifications": [
+    "release unchanged:lib/protocols/steelseries-prime-wireless-codec.ts",
+    "release unchanged:lib/protocols/steelseries-prime-wireless-session.ts",
+    "release unchanged:tests/helpers/steelseries-prime-wireless-device.mjs",
+    "release unchanged:tests/hid-steelseries-prime-wireless-codec.test.mjs",
+    "release unchanged:tests/hid-steelseries-prime-wireless-session.test.mjs",
+    "release unchanged:docs/reverse-engineering/steelseries-prime-wireless-20261021.md",
+    "release unchanged:research/artifacts/steelseries-prime-wireless-20261021.json",
+    "successful synthetic replay log:dedicated.tap",
+    "successful synthetic replay log:adversarial.tap",
+    "publication guarded by actual own connected after subscribers",
+    "snapshot consistency limited to source logical body lengths",
+    "all20 public writers terminal-check and reject",
+    "owned closer and abort/snapshot teardown inspected"
+  ],
+  "reviewedRelease": ".mouselab-local/strengthen-goal-20261021/prime-wireless-implementation/released-manifest.json",
+  "releaseFiles": {
+    "lib/protocols/steelseries-prime-wireless-codec.ts": "8838c927031d9e81490f0bc82c7c81916457ea5e362608b398632b857c1321d5",
+    "lib/protocols/steelseries-prime-wireless-session.ts": "1b6cf1db6d5744ef8025d3b6b7d0be97048080623dc78fb626e3b46956bc75c9",
+    "tests/helpers/steelseries-prime-wireless-device.mjs": "d63ef7e75750d43b98f49a5846b340b1af5ba48edc1665c429a49242f4b002f5",
+    "tests/hid-steelseries-prime-wireless-codec.test.mjs": "beb134801156f21c4229394fab32036e8201997110f260a0bcb1be9683cabce9",
+    "tests/hid-steelseries-prime-wireless-session.test.mjs": "00509eaa67c11076fe69211853df52ae7c8e5682c1801c3aee87425c07d2463b",
+    "docs/reverse-engineering/steelseries-prime-wireless-20261021.md": "fafe98d71c36ec1678559bb5a7941a2154f16acaaed4f8b9480ede49403fe807",
+    "research/artifacts/steelseries-prime-wireless-20261021.json": "5b82d5ba6df6abbc60fa2b226ee87521a3848f76977e7d9e515396e4e0e8ac6e"
+  },
+  "sourceEvidenceHashes": {
+    ".mouselab-local/strengthen-goal-20261021/prime-wireless-independent/evidence.json": "c7f13dd5eece9c35d46870f72c67589c2f15e71f5e5aa0d565cd1ac552c7b1de",
+    ".mouselab-local/strengthen-goal-20261021/prime-wireless-transport-review/evidence.json": "c7f13dd5eece9c35d46870f72c67589c2f15e71f5e5aa0d565cd1ac552c7b1de",
+    ".mouselab-local/strengthen-goal-20261021/prime-wireless-descriptor/evidence.json": "cbc9e08d14cb8a3c1c696fd2ea1183210d37f1882715644bc2881a411fc1f9af"
+  },
+  "dedicatedTests": 72,
+  "independentTests": 24,
+  "totalSyntheticTests": 96,
+  "hardwareIO": false,
+  "browserAcceptance": false,
+  "vendorExecuted": false,
+  "productionEdits": false,
+  "findings": [],
+  "limitations": [
+    "No physical freshness/atomicity/image authentication proof; matching stale/duplicate body remains protocol limit.",
+    "No hardware/browser/HID permission validation.",
+    "Unknown coherent raw count/active accepted as documented telemetry downgrade, not a malformed valid-setting claim."
+  ],
+  "parentReproduction": {
+    "checks": 13,
+    "independentReplayTests": 24,
+    "fail": 0,
+    "skip": 0,
+    "logHash": "2be1423def5bce311220c1dc7fa45b1e90d629be1c8846d300ed907cf5635995"
+  },
+  "evidenceFiles": {
+    "REPORT.md": "cf92e5660f322a6fbc6c923f6a338a5f249e2b9063b9ca3f7b53d6619fd6b354",
+    "verify.py": "897bb57bea98e6ddd579234d5d45992b3a50db6fd5111d710eafd034765ca3eb",
+    "adversarial.test.mjs": "951d1d80f5bf7b53974cb8109e199f26e1e46eae6dc1534a193f11dba72dda47",
+    "manifest.json": "e91ed969c8f453d91d5ac1b5e12a683910041cf39f6fc46af6a33e971c7d9e22"
+  },
+  "schemaVersion": 1
+}

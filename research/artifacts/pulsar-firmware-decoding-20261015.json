@@ -1,0 +1,962 @@
+{
+  "date": "2026-10-15",
+  "method": "Read-only original archive/extraction verification, independent CRC deinterleaving, native REA/Ghidra assembly and pseudocode",
+  "summary": {
+    "sourceContainers": 2,
+    "deinterleavedReadableReceiverImages": 2,
+    "nativeDeeplyInspectedImages": 1,
+    "crcValidCompleteRecords": 12405,
+    "metadataExceptions": 4,
+    "erasedCompleteRecords": 5,
+    "unexplainedCrcMismatches": 0,
+    "nativeSuccessfulFunctionQueries": 8,
+    "nativeFailedFunctionQueries": 1,
+    "nordicOrCH32Decoded": false,
+    "hardwareCapabilityEnabled": false
+  },
+  "priorContainerArtifact": {
+    "path": "research/artifacts/pulsar-firmware-container-20261014.json",
+    "bytes": 154196,
+    "sha256": "e646d81729d0e8dcf5a806eebb3a84d58f16c1d47dc3acaa35dad06784f9ddb8"
+  },
+  "sourceChain": {
+    "historicalSourceUrl": "https://bbb.pulsar.gg/",
+    "downloadUrl": "https://bbb-pulsar-cdn-huaadgambje7cub7.a02.azurefd.net/bbbpulsargg-cdn/PulsarHub/Pulsar_v1.31_setup.zip",
+    "manifest": {
+      "path": ".mouselab-local/driver-downloads-20260910/native-a/manifest.json",
+      "bytes": 104194,
+      "sha256": "361efedc792ee323c645a1d443a17f7d1ce1a4cda169f7bd03aa91850b94ccd2"
+    },
+    "archive": {
+      "path": ".mouselab-local/driver-downloads-20260910/library/packages/14d34512f317039e-Pulsar_v1.31_setup.zip",
+      "bytes": 52541101,
+      "sha256": "14d34512f317039e53b5eb287802061ebb5283dadf897f37c4c032adc7e547d3"
+    },
+    "installer": {
+      "path": ".mouselab-local/brand-acquisition-20260912/pulsar/outer/14d34512f317039e-Pulsar_v1.31_setup/f15b18c2f3af-Pulsar_v1.31_setup.exe",
+      "bytes": 53163352,
+      "sha256": "f15b18c2f3af0bb852db29c0ff085ff5916c646cf762e914b4ecde7f618f69c5"
+    },
+    "archiveEntryBytesIdentical": true,
+    "selectedFreshExtractions": [
+      {
+        "source": {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.bin",
+          "bytes": 211584,
+          "sha256": "a13cc21fa977b3d269bd8cb9ab28f4e8d6e539c95ac797ed118ad14e87852a48"
+        },
+        "fresh": {
+          "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/reextracted/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.bin",
+          "bytes": 211584,
+          "sha256": "a13cc21fa977b3d269bd8cb9ab28f4e8d6e539c95ac797ed118ad14e87852a48"
+        },
+        "byteIdentical": true
+      },
+      {
+        "source": {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5502-V2.08.bin",
+          "bytes": 226944,
+          "sha256": "5151e480fb4b894292669d2da5cdf4baad88412a936dcce20f378eed4a9600b2"
+        },
+        "fresh": {
+          "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/reextracted/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5502-V2.08.bin",
+          "bytes": 226944,
+          "sha256": "5151e480fb4b894292669d2da5cdf4baad88412a936dcce20f378eed4a9600b2"
+        },
+        "byteIdentical": true
+      }
+    ],
+    "hostDllComparisons": [
+      {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/HIDUsb.dll",
+        "bytes": 159232,
+        "sha256": "4629f26b3d69aef37bdfffe44a0feef51421562e4897495e75dcfa00b014fe9b"
+      },
+      {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/3aedcd7cf25a-Pulsar_v1.32_setup/app/Sys64/HIDUsb.dll",
+        "bytes": 159232,
+        "sha256": "4629f26b3d69aef37bdfffe44a0feef51421562e4897495e75dcfa00b014fe9b"
+      },
+      {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/hub1.32rev2/app/Sys64/HIDUsb.dll",
+        "bytes": 159232,
+        "sha256": "4629f26b3d69aef37bdfffe44a0feef51421562e4897495e75dcfa00b014fe9b"
+      }
+    ]
+  },
+  "decoding": {
+    "date": "2026-10-15",
+    "format": "32 data + 2 CRC-16/CMS bytes; exact address-aware deinterleaving, not cryptographic decryption",
+    "crc": {
+      "polynomial": "0x8005",
+      "initial": "0xffff",
+      "reflected": false,
+      "xorOut": 0,
+      "storedEndian": "big",
+      "allFF32Checksum": "0x000c"
+    },
+    "rows": [
+      {
+        "source": {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.bin",
+          "bytes": 211584,
+          "sha256": "a13cc21fa977b3d269bd8cb9ab28f4e8d6e539c95ac797ed118ad14e87852a48"
+        },
+        "containerImage": {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555521fb",
+          "headerChecksumRecomputed": "0x555521fb",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 203392,
+          "endExclusive": 211584,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "CX52660",
+          "typeCidMid": [
+            211,
+            26,
+            2
+          ],
+          "versionBytes": [
+            7,
+            2,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f40c&mi_01&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f40c&mi_01&col02",
+          "normalInputEndpoint": "vid_3710&pid_5501&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_5501&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x7000",
+          "payloadSha256": "1a84b72709d18772fc45efea7c77a28b9686776029e8186b33917d4e51049f4a",
+          "payloadEntropyBitsPerByte": 6.987824,
+          "payloadPrefixHex": "ffffffffffffffffffffffffffffffffffffffffffff000cffffffffffffffff",
+          "aligned16ByteBlocks": 12712,
+          "distinctAligned16ByteBlocks": 12135,
+          "packetCount32BytePayload": 6356
+        },
+        "payloadLength": 203392,
+        "decoded": {
+          "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.deinterleaved.bin",
+          "bytes": 191428,
+          "sha256": "2a5905c65a26f745bd0fafcc5f8a354c370165279ff95c13c6875bf06b635f47",
+          "analysisBase": "0x200696a",
+          "startupEntry": "0x2007901"
+        },
+        "roundTripSourcePayloadIdentical": true,
+        "negativeControlSingleDataBitDetected": true,
+        "recordSize": 34,
+        "dataBytes": 32,
+        "initialPartialDataBytes": 22,
+        "initialPartialRecordChecksumBytes": 2,
+        "completeRecordCount": 5981,
+        "recordClassifications": {
+          "erased-all-ff": 5,
+          "non-crc-metadata-record": 2,
+          "valid": 5974
+        },
+        "exceptionRecords": [
+          {
+            "payloadOffset": 4206,
+            "computed": "0x7601",
+            "stored": "0x200",
+            "classification": "non-crc-metadata-record",
+            "recordHex": "ffffffffffffffffffffffffffffffffffff07224f6a0c0080c253535353ffff0200"
+          },
+          {
+            "payloadOffset": 135310,
+            "computed": "0x277d",
+            "stored": "0x200",
+            "classification": "non-crc-metadata-record",
+            "recordHex": "ffffffffffffffffffffffffffffffffffff4d628b0a0c00804242424242ffff0200"
+          },
+          {
+            "payloadOffset": 203208,
+            "computed": "0xc",
+            "stored": "0xffff",
+            "classification": "erased-all-ff",
+            "recordHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          {
+            "payloadOffset": 203242,
+            "computed": "0xc",
+            "stored": "0xffff",
+            "classification": "erased-all-ff",
+            "recordHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          {
+            "payloadOffset": 203276,
+            "computed": "0xc",
+            "stored": "0xffff",
+            "classification": "erased-all-ff",
+            "recordHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          {
+            "payloadOffset": 203310,
+            "computed": "0xc",
+            "stored": "0xffff",
+            "classification": "erased-all-ff",
+            "recordHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          },
+          {
+            "payloadOffset": 203344,
+            "computed": "0xc",
+            "stored": "0xffff",
+            "classification": "erased-all-ff",
+            "recordHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        ],
+        "trailingPartialRecordBytes": 14,
+        "strings": [
+          {
+            "text": "hci_le_rx_test_v1_cmd_handler",
+            "decodedOffset": 58650,
+            "analysisAddress": "0x2014e84"
+          },
+          {
+            "text": "hci_le_test_end_cmd_handler,opcode:%x",
+            "decodedOffset": 64194,
+            "analysisAddress": "0x201642c"
+          },
+          {
+            "text": "write sr error! cpu_reset!!!",
+            "decodedOffset": 145546,
+            "analysisAddress": "0x202a1f4"
+          },
+          {
+            "text": "sr = 0x%x, val=0x%x",
+            "decodedOffset": 145578,
+            "analysisAddress": "0x202a214"
+          }
+        ]
+      },
+      {
+        "source": {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5502-V2.08.bin",
+          "bytes": 226944,
+          "sha256": "5151e480fb4b894292669d2da5cdf4baad88412a936dcce20f378eed4a9600b2"
+        },
+        "containerImage": {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552284",
+          "headerChecksumRecomputed": "0x55552284",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 218752,
+          "endExclusive": 226944,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "CX52660",
+          "typeCidMid": [
+            211,
+            87,
+            48
+          ],
+          "versionBytes": [
+            8,
+            2,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f40c&mi_01&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f40c&mi_01&col02",
+          "normalInputEndpoint": "vid_3710&pid_5502&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_5502&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x7000",
+          "payloadSha256": "324a0863b3c8a629f58ed19dd421936e6ac9b8c7563e760a7773c54c993501cd",
+          "payloadEntropyBitsPerByte": 6.963133,
+          "payloadPrefixHex": "ffffffffffffffffffffffffffffffffffffffffffff000cffffffffffffffff",
+          "aligned16ByteBlocks": 13672,
+          "distinctAligned16ByteBlocks": 12944,
+          "packetCount32BytePayload": 6836
+        },
+        "payloadLength": 218752,
+        "decoded": {
+          "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/Pulsar-8K-Dongle-Merge-3710-5502-V2.08.deinterleaved.bin",
+          "bytes": 205884,
+          "sha256": "19e2971d54cfbf862fa6b457851c285baad0d1fb9d95df6c28e6f6067617f6e1",
+          "analysisBase": "0x200696a",
+          "startupEntry": "0x2007901"
+        },
+        "roundTripSourcePayloadIdentical": true,
+        "negativeControlSingleDataBitDetected": true,
+        "recordSize": 34,
+        "dataBytes": 32,
+        "initialPartialDataBytes": 22,
+        "initialPartialRecordChecksumBytes": 2,
+        "completeRecordCount": 6433,
+        "recordClassifications": {
+          "non-crc-metadata-record": 2,
+          "valid": 6431
+        },
+        "exceptionRecords": [
+          {
+            "payloadOffset": 4206,
+            "computed": "0x69bb",
+            "stored": "0x200",
+            "classification": "non-crc-metadata-record",
+            "recordHex": "ffffffffffffffffffffffffffffffffffffc433b5cd0c0080d153535353ffff0200"
+          },
+          {
+            "payloadOffset": 135310,
+            "computed": "0x27ba",
+            "stored": "0x200",
+            "classification": "non-crc-metadata-record",
+            "recordHex": "ffffffffffffffffffffffffffffffffffff74f9d9a60c00805142424242ffff0200"
+          }
+        ],
+        "trailingPartialRecordBytes": 6,
+        "strings": [
+          {
+            "text": "hci_le_rx_test_v1_cmd_handler",
+            "decodedOffset": 58650,
+            "analysisAddress": "0x2014e84"
+          },
+          {
+            "text": "hci_le_test_end_cmd_handler,opcode:%x",
+            "decodedOffset": 64194,
+            "analysisAddress": "0x201642c"
+          },
+          {
+            "text": "write sr error! cpu_reset!!!",
+            "decodedOffset": 158058,
+            "analysisAddress": "0x202d2d4"
+          },
+          {
+            "text": "sr = 0x%x, val=0x%x",
+            "decodedOffset": 158090,
+            "analysisAddress": "0x202d2f4"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Two metadata-shaped records per image fail the ordinary per-record CRC; these are explicitly retained as exceptions, not successful CRC validations.",
+      "Initial and terminal partial records cannot have a complete 32-byte CRC check.",
+      "The 0x02000000 analysis alias is corroborated by pointers/code, not independent hardware identification.",
+      "No Nordic/CH32 cipher or key recovered."
+    ]
+  },
+  "externalCorroboration": {
+    "repository": "https://github.com/libretiny-eu/ltchiptool",
+    "commit": "ea6900ec52c0328d0317147a58b0c51ccf807893",
+    "references": [
+      {
+        "url": "https://raw.githubusercontent.com/libretiny-eu/ltchiptool/ea6900ec52c0328d0317147a58b0c51ccf807893/ltchiptool/soc/bk72xx/util/binary.py",
+        "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/upstream-binary.py",
+        "bytes": 7219,
+        "sha256": "b86bfc022345118cebee3d7e66db6424ce719f872ab470376e7704276c22fd3c"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/libretiny-eu/ltchiptool/ea6900ec52c0328d0317147a58b0c51ccf807893/ltchiptool/util/crc16.py",
+        "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/upstream-crc16.py",
+        "bytes": 5837,
+        "sha256": "08e6173b2a6a1894bdded1803d56f622207e94b8c37bf06d093bfcfed2f0a00c"
+      }
+    ],
+    "purpose": "Independent upstream implementation corroborates 32-byte data + CRC16/CMS framing; not vendor chip identification"
+  },
+  "reaRecords": [
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/app-seeded/function-0x02022450.json",
+      "bytes": 41494,
+      "sha256": "1905fca19104d26e84a1b724f136d273df012830984e8654ec32c837f968b0d2",
+      "ok": true,
+      "evidenceId": "ev_cba274cfa41270bd13043f93a562f1ce1402bd01ccf0dde6580e823134df3fe6",
+      "operation": "analyze_function",
+      "procedure": {
+        "address": "0x2022450",
+        "name": "observed_pointer_target_0",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x2022450",
+              "end": "0x2022459"
+            }
+          ],
+          "total_bytes": 10,
+          "span_bytes": 10,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined observed_pointer_target_0()",
+        "locals": []
+      },
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/app-seeded/function-0x02025b00.json",
+      "bytes": 69940,
+      "sha256": "3f2dd8e7ada8803d04e3d250ff8af018dbe1cf46b987169691682ae1cb2c9a92",
+      "ok": true,
+      "evidenceId": "ev_871b6da878a9c6820223860e0db243b8c8e4eed872b7bdf7f43b6cb949789da8",
+      "operation": "analyze_function",
+      "procedure": {
+        "address": "0x2025b00",
+        "name": "observed_pointer_target_1",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x2025b00",
+              "end": "0x2025b1f"
+            }
+          ],
+          "total_bytes": 32,
+          "span_bytes": 32,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined observed_pointer_target_1()",
+        "locals": []
+      },
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/function-0x02007900.json",
+      "bytes": 63736,
+      "sha256": "bbbbb25524bfaf0e8aed581d9bf156d53ede6907e22455416a78613b18f79159",
+      "ok": true,
+      "evidenceId": "ev_82e6169e709d946b9aa736544457245676f23ded307998568187041c0cc5413d",
+      "operation": "analyze_function",
+      "procedure": {
+        "address": "0x2007900",
+        "name": "observed_entry",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x2007900",
+              "end": "0x200791d"
+            }
+          ],
+          "total_bytes": 30,
+          "span_bytes": 30,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined observed_entry()",
+        "locals": []
+      },
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/function-0x02022450.json",
+      "bytes": 338,
+      "sha256": "22b7d37cb806536dbd1b454f60eb47f2c3d2ea27f704061c27c07fb516cfe5b2",
+      "ok": false,
+      "evidenceId": null,
+      "operation": null,
+      "procedure": {},
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x02022450"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x02007900.json",
+      "bytes": 63740,
+      "sha256": "02e3484f9e35d83d756dbd59c69a7e310e84d0779c939288fadeb4614ef7a820",
+      "ok": true,
+      "evidenceId": "ev_d7c99d5f20cb85ab850edf73967cc3e46554dc7a7c798db1ba79b33f94d95031",
+      "operation": "analyze_function",
+      "procedure": {
+        "address": "0x2007900",
+        "name": "observed_entry",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x2007900",
+              "end": "0x200791d"
+            }
+          ],
+          "total_bytes": 30,
+          "span_bytes": 30,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined observed_entry()",
+        "locals": []
+      },
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x0200791e.json",
+      "bytes": 32838,
+      "sha256": "83240ae7204e60fdb2e4fe7fa203066157213342c991372a45e4ac3954e8de28",
+      "ok": true,
+      "evidenceId": "ev_9ca21539d3f83935ab5aea805e45c098306651a33d446cc376afafea3b8d96d7",
+      "operation": "analyze_function",
+      "procedure": {
+        "address": "0x200791e",
+        "name": "FUN_0200791e",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x200791e",
+              "end": "0x2007925"
+            }
+          ],
+          "total_bytes": 8,
+          "span_bytes": 8,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined FUN_0200791e()",
+        "locals": []
+      },
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x02007d4c.json",
+      "bytes": 327618,
+      "sha256": "643fca06f736d5257546f8d4312016e3edb2f16b54255a6c1dbaafd0af9da147",
+      "ok": true,
+      "evidenceId": "ev_ec5832b97e549b3392aa68aa9de905ee1c1dbb091c2449186d6c3e623c2d0b38",
+      "operation": "analyze_function",
+      "procedure": {
+        "address": "0x2007d4c",
+        "name": "FUN_02007d4c",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x2007d4c",
+              "end": "0x2007d6f"
+            }
+          ],
+          "total_bytes": 36,
+          "span_bytes": 36,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined FUN_02007d4c()",
+        "locals": []
+      },
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x02007de4.json",
+      "bytes": 76230,
+      "sha256": "ba5f57fc1157b863f95ddc1c56b31be70efd2b5da15354b92eabaee4577fb35f",
+      "ok": true,
+      "evidenceId": "ev_9c29cceab8f08beace37151a613df628be7179f954646a6a527b5df2a81cf15c",
+      "operation": "analyze_function",
+      "procedure": {
+        "address": "0x2007de4",
+        "name": "FUN_02007de4",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x2007de4",
+              "end": "0x2007dfb"
+            }
+          ],
+          "total_bytes": 24,
+          "span_bytes": 24,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined FUN_02007de4()",
+        "locals": []
+      },
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x02022450.json",
+      "bytes": 41330,
+      "sha256": "5d6b6af8328e9ac7b79b6d14b25e16de6e8e4707265c4bf240a3516da3946ee6",
+      "ok": true,
+      "evidenceId": "ev_2baa1f5649d7b845dc27d1676c60cc4e47ba9994de4f245e553f007feff4a00e",
+      "operation": "analyze_function",
+      "procedure": {
+        "address": "0x2022450",
+        "name": "observed_pointer_target_0",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x2022450",
+              "end": "0x2022459"
+            }
+          ],
+          "total_bytes": 10,
+          "span_bytes": 10,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined observed_pointer_target_0()",
+        "locals": []
+      },
+      "error": null
+    }
+  ],
+  "nativeWrappers": [
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/pulsar-5501-app-seeded.elf",
+      "bytes": 196020,
+      "sha256": "d11c8973a6c21fb738f8026b5c4eda406feea728e6a3363648421f259e898472",
+      "provenance": {
+        "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/pulsar/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.deinterleaved.bin",
+        "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/pulsar/native/pulsar-5501-app-seeded.elf",
+        "inputSha256": "2a5905c65a26f745bd0fafcc5f8a354c370165279ff95c13c6875bf06b635f47",
+        "outputSha256": "d11c8973a6c21fb738f8026b5c4eda406feea728e6a3363648421f259e898472",
+        "payloadBytes": 191428,
+        "payloadFileOffset": 4096,
+        "runtimeBase": "0x200696a",
+        "entry": "0x2007901",
+        "architecture": "ARM little-endian Thumb, caller-supplied",
+        "sourcePayloadUnchanged": true,
+        "sourceSymbolsRecovered": false,
+        "analystSeedEntries": [
+          "0x2022451",
+          "0x2025b01"
+        ],
+        "vectorDerivedSymbols": 0,
+        "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/razer/cortex-m4-attributes.o",
+        "attributesObjectSha256": "b8ef0d4a1eb93fb04c59009ba963bcf71f077717627d2d1bc5f2846017fdd15a",
+        "limitations": [
+          "Derived analysis container, not original firmware format",
+          "RAM and peripheral memory are not mapped",
+          "Entry/vector symbols are analyst annotations",
+          "Executable section includes embedded data; provider disassembly is not proof of code boundaries",
+          "Decompiler boundaries can extend into literal/data bytes; claims use the cited instruction ranges."
+        ],
+        "inputIsDerivedFromOriginal": true,
+        "inputTransform": "address-aware removal of CRC framing bytes; original framing slots and exceptions recorded separately",
+        "sourcePayloadUnchangedMeaning": "The ELF bytes equal the deinterleaved input, not the original framed source payload.",
+        "analystEntrySymbols": 3
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/pulsar-5501-seeded.elf",
+      "bytes": 195976,
+      "sha256": "3f48a3b205d4006d00a2e8653456129b47317acdeeb23c3d76898b2b4f242465",
+      "provenance": {
+        "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/pulsar/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.deinterleaved.bin",
+        "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/pulsar/native/pulsar-5501-seeded.elf",
+        "inputSha256": "2a5905c65a26f745bd0fafcc5f8a354c370165279ff95c13c6875bf06b635f47",
+        "outputSha256": "3f48a3b205d4006d00a2e8653456129b47317acdeeb23c3d76898b2b4f242465",
+        "payloadBytes": 191428,
+        "payloadFileOffset": 4096,
+        "runtimeBase": "0x200696a",
+        "entry": "0x2007901",
+        "architecture": "ARM little-endian Thumb, caller-supplied",
+        "sourcePayloadUnchanged": true,
+        "sourceSymbolsRecovered": false,
+        "analystSeedEntries": [
+          "0x2022451"
+        ],
+        "vectorDerivedSymbols": 0,
+        "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/razer/cortex-m4-attributes.o",
+        "attributesObjectSha256": "b8ef0d4a1eb93fb04c59009ba963bcf71f077717627d2d1bc5f2846017fdd15a",
+        "limitations": [
+          "Derived analysis container, not original firmware format",
+          "RAM and peripheral memory are not mapped",
+          "Entry/vector symbols are analyst annotations",
+          "Executable section includes embedded data; provider disassembly is not proof of code boundaries",
+          "Decompiler boundaries can extend into literal/data bytes; claims use the cited instruction ranges."
+        ],
+        "inputIsDerivedFromOriginal": true,
+        "inputTransform": "address-aware removal of CRC framing bytes; original framing slots and exceptions recorded separately",
+        "sourcePayloadUnchangedMeaning": "The ELF bytes equal the deinterleaved input, not the original framed source payload.",
+        "analystEntrySymbols": 2
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/pulsar-5501-thumb.elf",
+      "bytes": 195936,
+      "sha256": "fa21044c3d6f24146b6f16ed16ea62fda01006fb58b609dbf1e97bafcd3030df",
+      "provenance": {
+        "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/pulsar/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.deinterleaved.bin",
+        "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/pulsar/native/pulsar-5501-thumb.elf",
+        "inputSha256": "2a5905c65a26f745bd0fafcc5f8a354c370165279ff95c13c6875bf06b635f47",
+        "outputSha256": "fa21044c3d6f24146b6f16ed16ea62fda01006fb58b609dbf1e97bafcd3030df",
+        "payloadBytes": 191428,
+        "payloadFileOffset": 4096,
+        "runtimeBase": "0x200696a",
+        "entry": "0x2007901",
+        "architecture": "ARM little-endian Thumb, caller-supplied",
+        "sourcePayloadUnchanged": true,
+        "sourceSymbolsRecovered": false,
+        "vectorDerivedSymbols": 0,
+        "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/razer/cortex-m4-attributes.o",
+        "attributesObjectSha256": "b8ef0d4a1eb93fb04c59009ba963bcf71f077717627d2d1bc5f2846017fdd15a",
+        "limitations": [
+          "Derived analysis container, not original firmware format",
+          "RAM and peripheral memory are not mapped",
+          "Entry/vector symbols are analyst annotations",
+          "Executable section includes embedded data; provider disassembly is not proof of code boundaries",
+          "Decompiler boundaries can extend into literal/data bytes; claims use the cited instruction ranges."
+        ],
+        "inputIsDerivedFromOriginal": true,
+        "inputTransform": "address-aware removal of CRC framing bytes; original framing slots and exceptions recorded separately",
+        "sourcePayloadUnchangedMeaning": "The ELF bytes equal the deinterleaved input, not the original framed source payload.",
+        "analystEntrySymbols": 1
+      }
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.deinterleaved.bin",
+      "bytes": 191428,
+      "sha256": "2a5905c65a26f745bd0fafcc5f8a354c370165279ff95c13c6875bf06b635f47"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/Pulsar-8K-Dongle-Merge-3710-5502-V2.08.deinterleaved.bin",
+      "bytes": 205884,
+      "sha256": "19e2971d54cfbf862fa6b457851c285baad0d1fb9d95df6c28e6f6067617f6e1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/crc-decoding.json",
+      "bytes": 9134,
+      "sha256": "016fded074921d755c2b404c31296c090e711a823f0732868567f57cf508cf14"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/decode_crc.py",
+      "bytes": 4174,
+      "sha256": "4a19c43c46894762b9988a6c37604a2eaf3c7abbf2e3f7110202f34adeeaf7a8"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/app-seeded/function-0x02022450.json",
+      "bytes": 41494,
+      "sha256": "1905fca19104d26e84a1b724f136d273df012830984e8654ec32c837f968b0d2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/app-seeded/function-0x02025b00.json",
+      "bytes": 69940,
+      "sha256": "3f2dd8e7ada8803d04e3d250ff8af018dbe1cf46b987169691682ae1cb2c9a92"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/function-0x02007900.json",
+      "bytes": 63736,
+      "sha256": "bbbbb25524bfaf0e8aed581d9bf156d53ede6907e22455416a78613b18f79159"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/function-0x02022450.json",
+      "bytes": 338,
+      "sha256": "22b7d37cb806536dbd1b454f60eb47f2c3d2ea27f704061c27c07fb516cfe5b2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/pulsar-5501-app-seeded.provenance.json",
+      "bytes": 1752,
+      "sha256": "9309c7173b45f65531d51af933df88d272168d0acaee086fb88b91a3fc42c696"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/pulsar-5501-seeded.provenance.json",
+      "bytes": 1731,
+      "sha256": "09f5bd54d64bf55eb1913612347b1509cc08329f603ce1b822c846b53d02263c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/pulsar-5501-thumb.provenance.json",
+      "bytes": 1683,
+      "sha256": "437f8789005ec05ce03adfc8f1de652ca4038463c2e87b87e2561e4903831811"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x02007900.json",
+      "bytes": 63740,
+      "sha256": "02e3484f9e35d83d756dbd59c69a7e310e84d0779c939288fadeb4614ef7a820"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x0200791e.json",
+      "bytes": 32838,
+      "sha256": "83240ae7204e60fdb2e4fe7fa203066157213342c991372a45e4ac3954e8de28"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x02007d4c.json",
+      "bytes": 327618,
+      "sha256": "643fca06f736d5257546f8d4312016e3edb2f16b54255a6c1dbaafd0af9da147"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x02007de4.json",
+      "bytes": 76230,
+      "sha256": "ba5f57fc1157b863f95ddc1c56b31be70efd2b5da15354b92eabaee4577fb35f"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/seeded/function-0x02022450.json",
+      "bytes": 41330,
+      "sha256": "5d6b6af8328e9ac7b79b6d14b25e16de6e8e4707265c4bf240a3516da3946ee6"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/owned-session-completion.json",
+      "bytes": 570,
+      "sha256": "af2caaa48ebf395325d42f4bf8069d39e2c7877da7095b4082d15e4ed993be26"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/reextracted/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.bin",
+      "bytes": 211584,
+      "sha256": "a13cc21fa977b3d269bd8cb9ab28f4e8d6e539c95ac797ed118ad14e87852a48"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/reextracted/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5502-V2.08.bin",
+      "bytes": 226944,
+      "sha256": "5151e480fb4b894292669d2da5cdf4baad88412a936dcce20f378eed4a9600b2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/source-chain.json",
+      "bytes": 2965,
+      "sha256": "cbb046d84b39da3b7bc0af210f394dec7c221d6eb1350104e1534b84fcdba9c6"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/upstream-binary.py",
+      "bytes": 7219,
+      "sha256": "b86bfc022345118cebee3d7e66db6424ce719f872ab470376e7704276c22fd3c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/upstream-crc16.py",
+      "bytes": 5837,
+      "sha256": "08e6173b2a6a1894bdded1803d56f622207e94b8c37bf06d093bfcfed2f0a00c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/upstream-provenance.json",
+      "bytes": 980,
+      "sha256": "a677755fd4cf2ea1d19f6683c97e6e49c28c8c54102dfe335982435b6d57db10"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/wrap_thumb.py",
+      "bytes": 5978,
+      "sha256": "e87789cfd4f7fab6e15f6c54eb075265ded8cb309fc701d47f692c4bcba0a7db"
+    }
+  ],
+  "ownedSessionCompletion": {
+    "sessions": [
+      {
+        "target": "native/pulsar-5501-thumb.elf",
+        "closeResult": {
+          "ok": true,
+          "value": null
+        },
+        "notes": "Initial unseeded target lookup failure retained."
+      },
+      {
+        "target": "native/pulsar-5501-seeded.elf",
+        "closeResult": {
+          "ok": true,
+          "value": null
+        }
+      },
+      {
+        "target": "native/pulsar-5501-app-seeded.elf",
+        "closeResult": {
+          "ok": true,
+          "value": null
+        }
+      }
+    ],
+    "targetExecution": false,
+    "hidTraffic": false,
+    "flashing": false
+  },
+  "findings": [
+    {
+      "claim": "CX52660-labelled source data uses 32-data/2-CRC framing with initial partial record.",
+      "confidence": "observed",
+      "evidence": ".mouselab-local/firmware-mining-round3-20261015/pulsar/crc-decoding.json"
+    },
+    {
+      "claim": "REA reads coherent Thumb startup and indirect branch chain 0x02007900 -> 0x02022450 -> 0x02025b00.",
+      "confidence": "derived-analysis",
+      "evidence": ".mouselab-local/firmware-mining-round3-20261015/pulsar/native/app-seeded/function-0x02025b00.json"
+    },
+    {
+      "claim": "The three retained Hub 64-bit HIDUsb DLLs are byte-identical.",
+      "confidence": "observed",
+      "evidence": ".mouselab-local/firmware-mining-round3-20261015/pulsar/source-chain.json"
+    }
+  ],
+  "limits": [
+    "The 0x02000000 alias and entry annotations are analyst-supplied and pointer-corroborated; no independent hardware address read.",
+    "Two metadata-shaped CRC exceptions in each image and partial edge records remain explicitly unvalidated.",
+    "Native analysis deeply checked only 5501; 5502 has independent full-record CRC checking, exact deinterleaving and intact diagnostics.",
+    "No Nordic/CH32 decryption key or decoded image recovered.",
+    "Decompiler function boundaries can include literal/data bytes; narrow assembly evidence grounds behavior claims.",
+    "No bootloader acceptance/authentication or safe-flashing claim."
+  ],
+  "report": {
+    "path": "docs/reverse-engineering/pulsar-firmware-decoding-20261015.md",
+    "bytes": 6828,
+    "sha256": "e3631769c9dbbeb9605f6747eb614fb7285a6fe5eb87ad6d9abbbe4f8102afd6"
+  },
+  "independentReview": {
+    "scope": "independent source/CRC checks and narrow native evidence wording/provenance review",
+    "result": "pass-after-corrections",
+    "corrected": [
+      "SP literal wording distinguishes address of literal from value set in SP.",
+      "No vector-derived symbols; 1/2/3 analyst entry symbols in successive wrappers."
+    ]
+  }
+}

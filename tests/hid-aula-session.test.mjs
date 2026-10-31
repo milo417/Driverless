@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 import {AulaMemoryDevice,aulaCollection,aulaFrame} from './helpers/aula-memory-device.mjs';
 
-const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
+const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 after(()=>vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/aula-codec.ts');
 const {createAulaSession,matchAulaAdapter}=await vite.ssrLoadModule('/lib/protocols/aula-session.ts');
@@ -90,4 +90,52 @@ test('AULA same-value edits do not write; returned state cannot mutate the inter
   const d=new AulaMemoryDevice(),s=createMouseSession(d,{confirmRead:true});try{const state=await s.connect();state.motionSync.current=false;state.telemetry.activeProfile=4;
     assert.equal((await s.setMotionSync(true,yes)).motionSync.current,true);assert.equal(d.writes().length,0);await s.setMotionSync(false,yes);assert.equal(d.writes().length,1);
   }finally{await s.disconnect();}
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new AulaMemoryDevice(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = session(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('AULA observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('AULA observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setMotionSync(changed ? !state.motionSync.current : state.motionSync.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
 });

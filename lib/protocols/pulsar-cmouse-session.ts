@@ -1,26 +1,22 @@
+import { matchPulsarCAdapter } from './pulsar-cmouse-match';
+export { matchPulsarCAdapter } from './pulsar-cmouse-match';
 import type { HidApi, HidDevice } from '../hid';
 import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
 import { createHidCloser } from './hid-close';
-import { getPulsarCCandidate, hasPulsarCChannel, PULSAR_C_CONFIG_SOURCE, PULSAR_C_SENSOR_SOURCE, PULSAR_C_SOURCE } from './pulsar-cmouse-candidates';
+import { encodePulsarCButton, pulsarCButtonCapabilities, pulsarCButtonSlots } from './pulsar-cmouse-buttons';
+
 import {
   decodePulsarCColor, decodePulsarCDpi, decodePulsarCIdentity, decodePulsarCRate, decodePulsarCReply, decodePulsarCScalar,
   encodePulsarCColor, encodePulsarCDpi, encodePulsarCHandshake, encodePulsarCOnline, encodePulsarCQuery, encodePulsarCRate,
-  encodePulsarCRead, encodePulsarCScalar, encodePulsarCWrite, pulsarCDpiValues, PULSAR_C_RATES, type PulsarCDeviceIdentity,
+  encodePulsarCRead, encodePulsarCScalar, encodePulsarCWrite, pulsarCDpiValues, pulsarCSensorControlsKnown, PULSAR_C_LOD, PULSAR_C_RATES, PULSAR_C_SLEEP_CODES, type PulsarCDeviceIdentity,
 } from './pulsar-cmouse-codec';
-
-export function matchPulsarCAdapter(device:HidDevice):RuntimeAdapterMatch|null {
-  const candidate=getPulsarCCandidate(device?.vendorId,device?.productId);
-  if(!candidate||!hasPulsarCChannel(device))return null;
-  return {adapterId:'pulsar-cmouse-config',model:device.productName?.trim()||candidate.model,vendorId:device.vendorId,productId:device.productId,
-    connection:candidate.connection,discovery:'protocol-handshake',hardwareVerified:false,writeMode:'experimental-device',
-    evidence:[PULSAR_C_SOURCE,PULSAR_C_CONFIG_SOURCE,PULSAR_C_SENSOR_SOURCE]};
-}
 interface Transport extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>}
 export interface PulsarCState extends DeviceRuntimeState {
   adapterId:'pulsar-cmouse-config';hardwareVerified:false;evidenceLevel:'source-reviewed-synthetic-tested';identityVerified:false;
   telemetry:NonNullable<DeviceRuntimeState['telemetry']>&{cid:number;mid:number;sensor:string;connectionType:number;receiverAddress:number[];storedPollingRateHz:number};
 }
-interface Snapshot {identity:PulsarCDeviceIdentity;profile:number|null;address:number[];core:number[];extended:number[];controls:number[]}
+interface Snapshot {identity:PulsarCDeviceIdentity;profile:number|null;address:number[];core:number[];extended:number[];controls:number[];performance:number[];buttons:number[]}
+interface Patch {address:number;data:Uint8Array}
 const owners=new WeakMap<object,symbol>();
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 const errorOf=(error:unknown)=>error instanceof Error?error:new Error(String(error));
@@ -50,6 +46,10 @@ class Session extends EventTarget implements MouseSession {
     try{pending.resolve(decodePulsarCReply(input.data,pending.request,pending.optional));}catch(error){this.stop(errorOf(error));}
   };
   private unplugged=(event:Event)=>{if((event as Event&{device:HidDevice}).device===this.device)this.stop(new Error('Pulsar device disconnected.'));};
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('Pulsar cMouse device closed before publication.');
+  }
   private check():void {
     if(this.terminal)throw this.terminal;
     if(this.options.confirmRead!==true)throw new Error('Explicit confirmation is required for Pulsar experimental reads.');
@@ -115,8 +115,11 @@ class Session extends EventTarget implements MouseSession {
     const identity=await this.identity(),profile=await this.profile();
     const core=await this.flash(0,76),extended=identity.sensor==='3955'?await this.flash(6912,48):[];
     const controls=await this.flash(169,10,true);
+    const performance=await this.flash(183,2,true);
+    const slots=pulsarCButtonSlots(identity);
+    const buttons=slots.length?await this.flash(96,(Math.max(...slots)+1)*4,true):[];
     if(!same(identity,await this.identity())||profile!==await this.profile()||!same(address,await this.online(true)))throw new Error('Pulsar identity, profile or receiver changed during the read.');
-    return {identity,profile,address:[...address],core,extended,controls};
+    return {identity,profile,address:[...address],core,extended,controls,performance,buttons};
   }
   private async stable(address:number[]):Promise<Snapshot>{
     const first=await this.sample(address),second=await this.sample(address);
@@ -134,6 +137,16 @@ class Session extends EventTarget implements MouseSession {
     const colors=Array.from({length:count},(_,index)=>decodePulsarCColor(Uint8Array.from(core.slice(44+index*4,48+index*4))));
     const optionalScalar=(address:number,max:number)=>{try{const value=decodePulsarCScalar(Uint8Array.from(controls.slice(address-169,address-167)));return value<=max?value:undefined;}catch{return undefined;}};
     const debounce=optionalScalar(169,identity.debounceMax),motion=optionalScalar(171,1),snap=optionalScalar(175,1);
+    const sleep=optionalScalar(173,255);
+    let performance:number|undefined;
+    try{performance=decodePulsarCScalar(Uint8Array.from(snapshot.performance));}catch{/* Unreadable coupled setting does not authorize a sleep edit. */}
+    const knownSleep=(value:number|undefined)=>value!==undefined&&(PULSAR_C_SLEEP_CODES as readonly number[]).includes(value);
+    const sleepAvailable=knownSleep(sleep)&&knownSleep(performance);
+    const buttonActions=pulsarCButtonCapabilities(snapshot.buttons,identity);
+    const sensorControlsKnown=pulsarCSensorControlsKnown(identity);
+    let lod:number|undefined;
+    if(sensorControlsKnown){try{lod=PULSAR_C_LOD.find(([,code])=>code===pair(10))?.[0];}catch{/* Preserve unrecognized raw LOD pairs without an editable control. */}}
+    const ripple=sensorControlsKnown?optionalScalar(177,1):undefined;
     const values=identity.sensor==='3955'?undefined:pulsarCDpiValues(identity),stageOptions=stages.map((_,index)=>index+1);
     return {adapterId:'pulsar-cmouse-config',model:this.match.model,protocolVersion:`Pulsar cMouse report 8 / ${identity.sensor}`,
       connection:identity.connection,settingsTarget:`${identity.cid}:${identity.mid}:${snapshot.address.join('-')}:${snapshot.profile??'fixed'}`,
@@ -141,17 +154,24 @@ class Session extends EventTarget implements MouseSession {
       dpi:{current:stages[active-1].x,min:identity.sensor==='pulsar x1'?10:50,max:identity.dpiMax,step:identity.sensor==='3955'?1:identity.sensor==='pulsar x1'?10:50,
         ...(values?{values}:{}),editableStages:stageOptions,axes:stages[active-1].x===stages[active-1].y?'xy':'x',
         stageAxes:Object.fromEntries(stages.map((stage,index)=>[index+1,stage.x===stage.y?'xy':'x']))},
+      dpiTable:{min:identity.sensor==='pulsar x1'?10:50,max:identity.dpiMax,step:identity.sensor==='3955'?1:identity.sensor==='pulsar x1'?10:50,
+        ...(values?{values}:{}),minStages:count,maxStages:count,axes:'independent'},
       activeDpiStage:{current:active,options:stageOptions},pollingRate:{current:rate,options:PULSAR_C_RATES.filter(value=>value<=identity.maxRate)},
       ...(colors.every(Boolean)?{dpiColors:{colors:colors as {r:number;g:number;b:number}[]}}:{}),
       ...(debounce===undefined?{}:{debounce:{current:debounce,min:0,max:identity.debounceMax,step:1}}),
       ...(motion===undefined?{}:{motionSync:{current:motion===1}}),...(snap===undefined?{}:{angleSnapping:{current:snap===1}}),
+      ...(sleepAvailable?{sleepTimeout:{current:sleep!/6,min:1/6,max:30,step:1/6,values:PULSAR_C_SLEEP_CODES.map(value=>value/6)}}:{}),
+      ...(buttonActions?{buttonActions}:{}),
+      ...(lod===undefined?{}:{liftOffDistance:{current:lod,options:PULSAR_C_LOD.map(([mm])=>mm)}}),
+      ...(ripple===undefined?{}:{settingGroups:[{id:'rippleControl',label:{zh:'波纹修正',en:'Ripple control'},section:'performance' as const,
+        fields:[{key:'enabled',label:{zh:'启用',en:'Enabled'},kind:'boolean' as const,current:ripple}]}]}),
       telemetry:{cid:identity.cid,mid:identity.mid,sensor:identity.sensor,connectionType:identity.type,receiverAddress:[...snapshot.address],
-        ...(snapshot.profile===null?{}:{activeProfile:snapshot.profile+1}),dpiX:stages[active-1].x,dpiY:stages[active-1].y,dpiStages:stages,activeStage:active,pollingRateHz:rate,storedPollingRateHz:storedRate},
+        ...(snapshot.profile===null?{}:{activeProfile:snapshot.profile+1}),...(knownSleep(sleep)?{sleepTimeoutSeconds:sleep!*10}:{}),dpiX:stages[active-1].x,dpiY:stages[active-1].y,dpiStages:stages,activeStage:active,pollingRateHz:rate,storedPollingRateHz:storedRate},
     };
   }
   private publish(snapshot:Snapshot):PulsarCState {
     this.check();this.snapshot=structuredClone(snapshot);this.state=this.toState(snapshot);
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(this.state)}));return structuredClone(this.state);
+    this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(this.state)}));this.checkOpen();return structuredClone(this.state);
   }
   connect():Promise<PulsarCState>{
     return this.enqueue(async()=>{
@@ -166,25 +186,31 @@ class Session extends EventTarget implements MouseSession {
     });
   }
   read():Promise<PulsarCState>{return this.enqueue(async()=>this.publish(await this.controlled(address=>this.stable(address))));}
-  private edit(consent:{confirm:true}|undefined,prepare:(snapshot:Snapshot,state:PulsarCState)=>{address:number;data:Uint8Array}):Promise<PulsarCState>{
+  private edit(consent:{confirm:true}|undefined,prepare:(snapshot:Snapshot,state:PulsarCState)=>Patch|Patch[]):Promise<PulsarCState>{
     if(consent?.confirm!==true)return Promise.reject(new Error('Every Pulsar write requires explicit confirmation.'));
     if(!this.snapshot||!this.state)return Promise.reject(new Error('Read the Pulsar device before writing.'));
     const displayed=structuredClone(this.snapshot),state=structuredClone(this.state);
-    let patch:{address:number;data:Uint8Array};
-    try{patch=prepare(displayed,state);encodePulsarCWrite(patch.address,patch.data);}catch(error){return Promise.reject(error);}
+    let patches:Patch[];
+    try{const prepared=prepare(displayed,state);patches=(Array.isArray(prepared)?prepared:[prepared]).map(patch=>({address:patch.address,data:Uint8Array.from(patch.data)}));for(const patch of patches)encodePulsarCWrite(patch.address,patch.data);}catch(error){return Promise.reject(error);}
     return this.enqueue(async()=>{
       if(!same(displayed,this.snapshot))throw new Error('Pulsar displayed settings are stale. Refresh before writing.');
       const after=await this.controlled(async address=>{
         const before=await this.stable(address);
         if(!same(before,displayed))throw new Error('Pulsar settings, identity or profile changed since display. Refresh before writing.');
         const expected=structuredClone(before);
-        const target=patch.address>=6912?expected.extended:patch.address>=169?expected.controls:expected.core;
-        const offset=patch.address-(patch.address>=6912?6912:patch.address>=169?169:0);
-        if(same(target.slice(offset,offset+patch.data.length),[...patch.data]))return before;
-        target.splice(offset,patch.data.length,...patch.data);
-        await this.exchange(encodePulsarCWrite(patch.address,patch.data));
-        const observed=await this.stable(address);
-        if(!same(observed,expected))throw new Error('Pulsar write readback did not match the requested setting and preserved bytes. Reconnect to inspect.');
+        let observed=before;
+        for(const patch of patches){
+          const base=patch.address>=6912?6912:patch.address===183?183:patch.address>=169?169:patch.address>=96?96:0;
+          const target=base===6912?expected.extended:base===183?expected.performance:base===169?expected.controls:base===96?expected.buttons:expected.core;
+          const offset=patch.address-base;
+          if(same(target.slice(offset,offset+patch.data.length),[...patch.data]))continue;
+          target.splice(offset,patch.data.length,...patch.data);
+          await this.exchange(encodePulsarCWrite(patch.address,patch.data));
+          // Confirm each step before another SET. Partial failure never retries
+          // or rolls back, and no intermediate state is published as success.
+          observed=await this.stable(address);
+          if(!same(observed,expected))throw new Error('Pulsar write readback did not match the requested setting and preserved bytes. Reconnect to inspect.');
+        }
         return observed;
       });return this.publish(after);
     });
@@ -201,6 +227,18 @@ class Session extends EventTarget implements MouseSession {
     return {address:(extended?6912:12)+offset,data:encodePulsarCDpi(value,previous.x===previous.y?value:previous.y,snapshot.identity)};
   }
   setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,snapshot=>this.dpiPatch(snapshot,stage,value));}
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(snapshot,state)=>{
+    const current=state.telemetry.dpiStages!;
+    if(!Array.isArray(stages)||stages.length!==current.length)throw new Error('Pulsar DPI stage count must remain unchanged.');
+    const extended=snapshot.identity.sensor==='3955',length=extended?6:4,base=extended?6912:12;
+    return Array.from(stages).flatMap((row,index)=>{
+      if(!row||typeof row!=='object')throw new Error('Invalid Pulsar DPI stage.');
+      const {x,y}=row;
+      const data=encodePulsarCDpi(x,y,snapshot.identity);
+      // Preserve opaque/canonical aliases for every semantically unchanged row.
+      return x===current[index].x&&y===current[index].y?[]:[{address:base+index*length,data}];
+    });
+  });}
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(_snapshot,state)=>{
     if(!state.activeDpiStage!.options.includes(stage))throw new Error('DPI stage is not enabled in the displayed settings.');return {address:4,data:encodePulsarCScalar(stage-1)};
   });}
@@ -221,6 +259,28 @@ class Session extends EventTarget implements MouseSession {
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(_snapshot,state)=>{
     if(!state.angleSnapping||typeof value!=='boolean')throw new Error('Angle snapping is unavailable in the displayed settings.');return {address:175,data:encodePulsarCScalar(value?1:0)};
   });}
+  setLiftOffDistance(value:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(_snapshot,state)=>{
+    const row=PULSAR_C_LOD.find(([mm])=>mm===value);
+    if(!state.liftOffDistance||!row)throw new Error('Lift-off distance is unavailable or outside the displayed options.');
+    return {address:10,data:encodePulsarCScalar(row[1])};
+  });}
+  setSleepTimeout(minutes:number,consent?:{confirm:true}):Promise<PulsarCState>{return this.edit(consent,(_snapshot,state)=>{
+    if(!state.sleepTimeout?.values?.includes(minutes))throw new Error('Sleep timeout is unavailable or outside the displayed options.');
+    const data=encodePulsarCScalar(Math.round(minutes*6));
+    return [{address:173,data},{address:183,data}];
+  });}
+  setButtonAction(button:number,actionId:string,consent?:{confirm:true}):Promise<PulsarCState>{
+    return this.edit(consent,snapshot=>encodePulsarCButton(snapshot.buttons,snapshot.identity,button,actionId));
+  }
+  setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<PulsarCState>{
+    // Capture the sole scalar at invocation, before the queued transaction.
+    if(id!=='rippleControl'||!values||Reflect.ownKeys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Unsupported Pulsar setting group or value.'));
+    const enabled=values.enabled;
+    return this.edit(consent,(_snapshot,state)=>{
+      if(!state.settingGroups?.some(group=>group.id==='rippleControl'))throw new Error('Ripple control is unavailable in the displayed settings.');
+      return {address:177,data:encodePulsarCScalar(enabled)};
+    });
+  }
   cancel():void{this.stop(new Error('Pulsar session cancelled. Reconnect to retry.'));}
   async disconnect():Promise<void>{this.cancel();await this.close();}
 }

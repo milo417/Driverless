@@ -23,15 +23,16 @@ for(const pid of [0x0100,0x0300,0x0301,0x0310,0x0311])for(const phase of ['conne
 for(const pid of [0x0100,0x0300,0x0301,0x0310,0x0311])test(`XPanel ${pid.toString(16)} stable settings preserve exact one-SET semantics and all established fields`,async()=>{
   const d=new FinalmouseSnapshotDevice(pid),s=create(d);
   try{const initial=await s.connect();assert.equal(initial.dpi.current,1600);assert.equal(d.writes().length,0);
-    let state=await s.setDpi(1200,consent);assert.equal(state.dpi.current,1200);assert.equal(state.pollingRate.current,4000);assert.equal(d.writes().length,1);
-    state=await s.setPollingRate(1000,consent);assert.equal(state.pollingRate.current,1000);assert.equal(state.dpi.current,1200);assert.equal(d.writes().length,2);
-    assert.equal(state.liftOffDistance.current,1);assert.equal(state.hardwareVerified,false);assert.equal(d.lod,1);assert.deepEqual(d.actuation,[630,630,15,15]);
-    await s.setDpi(1200,consent);assert.equal(d.writes().length,2);
+    let state=await s.setDpi(1200,consent);assert.equal(state.dpi.current,1200);assert.equal(state.telemetry.pollingRateHz,4000);assert.equal(d.writes().length,1);
+    if(pid===0x0100){state=await s.setPollingRate(1000,consent);assert.equal(state.pollingRate.current,1000);assert.equal(state.dpi.current,1200);assert.equal(d.writes().length,2);}
+    else {const count=d.io.length;await assert.rejects(s.setPollingRate(1000,consent),/unavailable/);assert.equal(d.io.length,count);assert.equal(state.pollingRate,undefined);}
+    assert.equal(state.liftOffDistance?.current,pid===0x0100?1:undefined);assert.equal(state.hardwareVerified,false);assert.equal(d.lod,1);assert.deepEqual(d.actuation,[630,630,15,15]);
+    await s.setDpi(1200,consent);assert.equal(d.writes().length,pid===0x0100?2:1);
   }finally{await s.disconnect();}
 });
 
 test('XPanel optional absence stays local and does not manufacture unsupported controls on the second pass',async()=>{
-  const d=new FinalmouseSnapshotDevice(),s=create(d);let lodQueries=0;
+  const d=new FinalmouseSnapshotDevice(0x0100),s=create(d);let lodQueries=0;
   d.onSend=q=>{if((q[1]&127)===21){lodQueries++;return false;}};
   try{const state=await s.connect();assert.equal(state.liftOffDistance,undefined);assert.ok(state.motionSync);assert.equal(lodQueries,1);await s.setDpi(1200,consent);assert.equal(lodQueries,1);assert.equal(d.writes().length,1);}finally{await s.disconnect();}
 });

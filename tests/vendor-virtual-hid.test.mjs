@@ -77,7 +77,7 @@ test('Driverless reproduces all five SET frames emitted by the actual official W
 });
 
 test('official identity batch covers every admitted classic endpoint using exact catalog card names', async () => {
-  const batch = JSON.parse(await readFile(new URL('../output/browser/vendor-virtual-hid-20260909/classic-official-identity-results.json', import.meta.url), 'utf8'));
+  const batch = JSON.parse(await readFile(new URL('../research/artifacts/vendor-virtual-hid-classic-identity-20260909.json', import.meta.url), 'utf8'));
   const facts = JSON.parse(await readFile(new URL('../research/protocol-extraction/compx/classic-performance-buttons-source-facts.json', import.meta.url), 'utf8'));
   const {COMPX_CONFIG_CANDIDATES} = await vite.ssrLoadModule('/lib/protocols/compx-candidates.ts');
   const candidates = COMPX_CONFIG_CANDIDATES.filter(candidate=>candidate.dialect!=='gwolves');

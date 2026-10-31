@@ -1,0 +1,2270 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "status": "implemented-source-reviewed-information-only",
+  "adapterId": "steelseries-rival600",
+  "model": "SteelSeries Rival 600",
+  "sourceUrl": "https://engine.steelseriescdn.com/SteelSeriesGG118.0.0Setup.exe",
+  "exports": {
+    "factory": "createSteelSeriesRival600Session",
+    "matcher": "matchSteelSeriesRival600Adapter",
+    "rawAccessor": "Rival600ReadOnlySession.getRawSnapshot"
+  },
+  "runtimeContract": {
+    "vendorId": 4152,
+    "productId": 5924,
+    "connection": "wired",
+    "normalInterface": 0,
+    "usagePage": 65472,
+    "usage": 1,
+    "children": 0,
+    "reportId": 0,
+    "reportItemBits": 8,
+    "inputBytes": 32,
+    "outputBytes": 32,
+    "featureBytes": 578,
+    "oneRootOneReportAndItemPerList": true,
+    "reportedFirmware": "2.52",
+    "firmwareRawPrefix": [
+      52,
+      2
+    ],
+    "firmwareZeroPaddingBytes": 30,
+    "reportedRevisionGateOnly": true,
+    "exactImageAuthentication": false,
+    "hardwareVerified": false,
+    "confirmReadRequired": true,
+    "readOnly": true,
+    "queryAllowlistHex": [
+      "10",
+      "16",
+      "14"
+    ],
+    "requestTrailingBytesZero": true,
+    "queryRoundHex": [
+      "10",
+      "16",
+      "14",
+      "10"
+    ],
+    "stableRounds": 2,
+    "fullFramesCompared": true,
+    "nominalPollingHz": {
+      "1": 1000,
+      "2": 500,
+      "3": 250,
+      "4": 125
+    },
+    "knownActiveSlots": [
+      1,
+      2
+    ],
+    "unknownActiveAndPolling": "raw retained; no inferred telemetry/default",
+    "telemetry": [
+      "firmware",
+      "activeStage when raw1/2",
+      "pollingRateHz when raw1..4"
+    ],
+    "noDpiOrEnabledStageCount": true,
+    "all20ConfigurationMethodsRejectWithoutIO": true,
+    "noFeatureApi": true,
+    "noSetupOrSaveOrReset": true,
+    "spacingMs": 10,
+    "spacingQualification": "conservative software policy, not an original-host minimum"
+  },
+  "sources": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111396/firmware-rival-600-0x234.bin",
+      "bytes": 47704,
+      "sha256": "d282628874d709b6148b62ae4e3bbf7bf764616f7566a3954edcb1c38be4e80d"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-600.scm",
+      "bytes": 20190,
+      "sha256": "0b1c2c7474fedeaa07a17eac35a248a421493781db70d47c2c54034e3f0511ed"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/rival-600.edevice",
+      "bytes": 27553,
+      "sha256": "5ac1a22a05d8ca7d4dd88a5b51df8180de41f053630d517b3936306262fffdd2"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111396/version.json",
+      "bytes": 71,
+      "sha256": "196e6f95d1c86c1e33512d3161574aecec02a72986e0f4cba933bfe5e61038f7"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival-sensei-units/original/resources/app.asar",
+      "bytes": 116607208,
+      "sha256": "0b23b633e49c3b4cf2afb0bac9d12c2d8abb8631bab8b33fbb4d19b24a3ccd66"
+    }
+  ],
+  "originalHost": [
+    {
+      "path": "render/166.js",
+      "archiveOffset": 9504494,
+      "bytes": 1399671,
+      "sha256": "67d376d40e1d6bd9c2bbc3db6d5053c4d87e6555d1a496b4107ebbb231a79edd"
+    },
+    {
+      "path": "render/157.js",
+      "archiveOffset": 9410920,
+      "bytes": 14690,
+      "sha256": "ade3b323d607fe2767a793171bc8c2dbffc5d3560fbe18085de17444a2af95e8"
+    },
+    {
+      "path": "render/412.js",
+      "archiveOffset": 28491092,
+      "bytes": 9236749,
+      "sha256": "852b1178342d581148dd34172691f4f73d8843ee3f8538b26bc0de395a1ac04e"
+    },
+    {
+      "path": "render/templates/rival_600/settings.html",
+      "archiveOffset": 116456925,
+      "bytes": 6078,
+      "sha256": "43755b563504a70eb156bda5e4a9388613f7222b3bf29b2eda8d6c368a6833a1"
+    },
+    {
+      "path": "render/166.js",
+      "module": 67771,
+      "entryRange": [
+        900425,
+        900540
+      ],
+      "bytes": 115,
+      "sha256": "ac8af9155f87b97a360d3db94d3f64fa6e75f0ce12b171f6c5d945cdcfe4c0c3"
+    },
+    {
+      "path": "render/166.js",
+      "module": 83485,
+      "entryRange": [
+        1113145,
+        1120102
+      ],
+      "bytes": 6957,
+      "sha256": "c52a8c665cd17b200acd40618276b13ce90f21f0e770601aa59a0810399e34aa"
+    },
+    {
+      "path": "render/412.js",
+      "module": 25623,
+      "entryRange": [
+        100047,
+        100174
+      ],
+      "bytes": 127,
+      "sha256": "bde37bedefb41ec7fdb726939476e1e5d0fef6ed1cea33e98f39f454a540c522"
+    },
+    {
+      "path": "render/412.js",
+      "module": 38429,
+      "entryRange": [
+        175988,
+        176637
+      ],
+      "bytes": 649,
+      "sha256": "6d503461cd367f88223db9e35b15df6341cbdab3997f6a1be9d779fb5023356d"
+    },
+    {
+      "path": "render/166.js",
+      "module": 27271,
+      "entryRange": [
+        397764,
+        402715
+      ],
+      "bytes": 4951,
+      "sha256": "0e3ba8574befd2d4ac5dd92f42fe6ba52b38c84efd017339639d5b2cbe4520d2"
+    }
+  ],
+  "firmwareBase": "0x800a000",
+  "nativeSpans": [
+    {
+      "name": "reset",
+      "VA": [
+        "0x80108bc",
+        "0x8010900"
+      ],
+      "fileRange": [
+        26812,
+        26880
+      ],
+      "hex": "0b4d0c4c03e02b682360043504340a4b9c42f8d1094c02e0002323600434084b9c42f9d1faf7c6fc03f068f900f080f89444010800000020c4150020c41500208c4e0020",
+      "sha256": "34aa91caca361e1e2545b3ffb69993d35482c46a9613a6bd9523c5ca5075009e",
+      "listing": "reset.asm"
+    },
+    {
+      "name": "vector-defaults",
+      "VA": [
+        "0x800c280",
+        "0x800c2ac"
+      ],
+      "fileRange": [
+        8832,
+        8876
+      ],
+      "hex": "704700bf704700bf704700bf704700bffee700bffee700bffee700bffee700bf704700bf00207047704700bf",
+      "sha256": "2f6896fb21dcf6aef315eb50e7a458d0157f085d606ac3739166911e4d9de0a2",
+      "listing": "vector-defaults.asm"
+    },
+    {
+      "name": "device-descriptor",
+      "VA": [
+        "0x80142a4",
+        "0x80142b6"
+      ],
+      "fileRange": [
+        41636,
+        41654
+      ],
+      "hex": "120100020000004038102417340201020001",
+      "sha256": "f70b976f0c31da57c252a1f55b8d43e1033254078cfb5648a61d908d500a452e",
+      "listing": "device-descriptor.asm"
+    },
+    {
+      "name": "normal-HIDdescriptor",
+      "VA": [
+        "0x8014300",
+        "0x8014325"
+      ],
+      "fileRange": [
+        41728,
+        41765
+      ],
+      "hex": "06c0ff0901a10106c1ff150026ff00750809f09520810209f19520910209f2964202b102c0",
+      "sha256": "5556a7279c20d9e4083c0300f0e16a8ed2f795a2f72534c9dff282bba1166941",
+      "listing": "normal-HIDdescriptor.asm"
+    },
+    {
+      "name": "configuration",
+      "VA": [
+        "0x8014418",
+        "0x801446c"
+      ],
+      "fileRange": [
+        42008,
+        42092
+      ],
+      "hex": "09025400030100a0640904000001030000000921110100012225000705810320000109040100010301020009211101000122620007058203090001090402000103000000092111010001224c0007058303090001",
+      "sha256": "39593cdf03c4c40a7e8e67df10559ba75c9e9210e3044907f3a3ce6e0fc7ab83",
+      "listing": "configuration.asm"
+    },
+    {
+      "name": "descriptor-objects",
+      "VA": [
+        "0x80144c4",
+        "0x8014524"
+      ],
+      "fileRange": [
+        42180,
+        42276
+      ],
+      "hex": "40000000010000005c4401080900000043440108090000002a440108090000008c4301084c00000028430108620000000043010825000000fc42010804000000e442010818000000b84201082c0000001844010854000000a442010812000000",
+      "sha256": "e197d2beeb7490899df72624239b5e649cd7bc8771dbbc4810efcdd0085dd286",
+      "listing": "descriptor-objects.asm"
+    },
+    {
+      "name": "dispatch-entry",
+      "VA": [
+        "0x800e2c4",
+        "0x800e358"
+      ],
+      "fileRange": [
+        17092,
+        17240
+      ],
+      "hex": "2de9f04f1e4c87b094f89a3413b907b0bde8f08f00252022294604f2fc5084f89a5405f08bfc23689b78022b2ad0032bedd194f85832312b01f0a68640f22882802b01f07f8641f2eb85812b01f08c86f02bdcd1d4f85c32294640f2422203f1006504f1140005f069fc294604f114004ff4007207b0bde8f04f02f0dfba00bfe015002094f85832013bfe2bbfd801a252f823f0",
+      "sha256": "d0234ae76d36c3cc06bb42fe7757bce243e28d833d80101eba65fd1e49a7577a",
+      "listing": "dispatch-entry.asm"
+    },
+    {
+      "name": "dispatch-table",
+      "VA": [
+        "0x800e358",
+        "0x800e754"
+      ],
+      "fileRange": [
+        17240,
+        18260
+      ],
+      "hex": "03f4000843ed0008bbec0008dff30008d3e20008d1f30008a9f3000855ec000889f80008d3e200086df80008d3e20008d3e20008d3e2000849f8000895f70008ebfb0008cff8000875fb000807f50008d3e20008cff60008b5f60008d3e20008d3e20008a3f6000823f6000849fe0008d3e20008d3e200088ff50008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e2000843f50008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e200081df50008dffc0008d3e20008d3e2000885fc0008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e200087bfc0008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008fbfb0008edfd000885fd0008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e2000885fd0008b5f400084df4000827f300086bf20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e200088df3000843f20008ffef000841ef000861f3000875ee0008ddf100086fed00085fec000897ec0008bbf1000809f10008d5f00008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e20008d3e200081bf00008b1ec0008",
+      "sha256": "9f2f611ae87d5cbfa97ba14f6d607c4e98e37230c3bb800897885ee3624d0cd8",
+      "listing": "dispatch-table.asm"
+    },
+    {
+      "name": "fwGET10",
+      "VA": [
+        "0x800f794",
+        "0x800f848"
+      ],
+      "fileRange": [
+        22420,
+        22600
+      ],
+      "hex": "94f85a32002b7ef49aad4ff40d75c749c74b0a68202092b21344a4f8fc555b001b88c44a03f1005303f540535b001d80b4f8fe559d80b4f80066b4f802561e819d81b4f80656b4f804669d82b4f80a561e829d83b4f80866b4f80e561e839d84b4f80c66b4f812561e849d85b4f81066b4f816561e859d86b4f81466b4f818561e861d87b4f81a4609689c878bb21a445300a94a1860136823f4e04323f040039bb283f0300343f4004343f080031360fef745bd",
+      "sha256": "2ead467224f32dd25f673513b66d82587845286fb0e889448fc212b0809a87ad",
+      "listing": "fwGET10.asm"
+    },
+    {
+      "name": "activeGET16",
+      "VA": [
+        "0x800f6ce",
+        "0x800f75a"
+      ],
+      "fileRange": [
+        22222,
+        22362
+      ],
+      "hex": "2b49224d0a682d4b95f8025192b2134484f8fc555b001b88b4f8fc2503f1005303f540535b001a80b4f8fe55254a9d80b4f80066b4f802561e819d81b4f80656b4f804669d82b4f808561e821d83b4f80c56b4f80a661d84b4f810569e831d85b4f80e66b4f814569e841d86b4f81266b4f816569e859d86b4f818560968202089b20a44b4f81a4652003ee4",
+      "sha256": "f8f51d726e3d783437e83d3a755ae928cf8307f954b5e8cafbccd1fcbd3fa30a",
+      "listing": "activeGET16.asm"
+    },
+    {
+      "name": "pollGET14",
+      "VA": [
+        "0x800f506",
+        "0x800f51c"
+      ],
+      "fileRange": [
+        21766,
+        21788
+      ],
+      "hex": "94f8592296499a4b9b4d002a08bf194641f2f8769ce6",
+      "sha256": "1c9bd0038515a0ba9209a83335b8698e4703f68adc87b3fa68621ce63156e87d",
+      "listing": "pollGET14.asm"
+    },
+    {
+      "name": "scalar-emitter",
+      "VA": [
+        "0x800f256",
+        "0x800f26a"
+      ],
+      "fileRange": [
+        21078,
+        21098
+      ],
+      "hex": "2a68744b92b2895d134420205b0084f8fc157de6",
+      "sha256": "1004c81b98bd88110cba9b7241908cf3aed3c79ee4da6590a7b419cb790aa447",
+      "listing": "scalar-emitter.asm"
+    },
+    {
+      "name": "scalar-emitter-tail",
+      "VA": [
+        "0x800ef66",
+        "0x800effe"
+      ],
+      "fileRange": [
+        20326,
+        20478
+      ],
+      "hex": "1b88b4f8fc2503f1005303f540535b001a80b4f8fe155d4a9980b4f80066b4f802161e819981b4f80416b4f806661982b4f808169e821983b4f80a16b4f80c669983b4f80e161e84b4f810669984b4f812161e85b4f814669985b4f816161e869986296889b2b4f818560a44b4f81a46520047491d879c8710600b6823f4e04323f040039bb283f0300343f4004343f080030b60fff76ab9",
+      "sha256": "bee7ba956ffbb6dffbb799088273dabd16c03583e7ee2179b4c89102547405b2",
+      "listing": "scalar-emitter-tail.asm"
+    },
+    {
+      "name": "activeSET06-pollSET04",
+      "VA": [
+        "0x800f3d0",
+        "0x800f402"
+      ],
+      "fileRange": [
+        21456,
+        21506
+      ],
+      "hex": "94f85a221b4b83f80221fef77abf94f85a22104b94f859420d48511e002c08bf0346032900f2538641f2f8715a54fef768bf",
+      "sha256": "7224ea196f284d378996d91c0e96bab9f600380ffbbb38bad3cc13c41a5e1a8c",
+      "listing": "activeSET06-pollSET04.asm"
+    },
+    {
+      "name": "DPI-GET13-lookup",
+      "VA": [
+        "0x800fb74",
+        "0x800fbea"
+      ],
+      "fileRange": [
+        23412,
+        23530
+      ],
+      "hex": "94f85922a94faa4b94f85bc2002a08bf1f4694f85a62bcf1000f03d1d4f8403593f800c041f24573f85c844500f0c88507f5ba550b352a46012303e00133192b00f0e882117806326145f7d103eb430307eb430303f5ba530533012e00f04085022e7ff4f5a89a781b7984f8fc2584f8fd35fff7edb8",
+      "sha256": "66b4c57d27bf0f6ccb6383ef6e95285e1fdb5177d45b05b7a48249d3c8277e13",
+      "listing": "DPI-GET13-lookup.asm"
+    },
+    {
+      "name": "DPI-GET13-allocation",
+      "VA": [
+        "0x8010188",
+        "0x80101f6"
+      ],
+      "fileRange": [
+        24968,
+        25078
+      ],
+      "hex": "002800f0ff82012316e000bf505c004008300020e8f7ff1fecf7ff1ff0f7ff1f0a30002068360020681e0020141c00200133192b3ef402ae2a780635002af7d1062241f245704ff4005841f249754ff0000e02fb03f2b918131801f5ba5201f800c03b44a2f8068001f805e0ebe4",
+      "sha256": "40548414c8d6400e98e445415da701822c821299946317cbef9efc6ad0aa682c",
+      "listing": "DPI-GET13-allocation.asm"
+    },
+    {
+      "name": "DPI-GET13-stage1",
+      "VA": [
+        "0x8010654",
+        "0x8010664"
+      ],
+      "fileRange": [
+        26196,
+        26212
+      ],
+      "hex": "5a78db7884f8fc2584f8fd35fef7b0bb",
+      "sha256": "150e241180853766efb9f75c26672fcc674ca73e4d352aecd61f690fbf8045fa",
+      "listing": "DPI-GET13-stage1.asm"
+    },
+    {
+      "name": "DPI-GET13-record0",
+      "VA": [
+        "0x8010734",
+        "0x801073a"
+      ],
+      "fileRange": [
+        26420,
+        26426
+      ],
+      "hex": "0023fff743ba",
+      "sha256": "81cf23d22b172e3c3ffe56f2d755cc7ec6c4b63ad288cb47ed8bbe26b54908eb",
+      "listing": "DPI-GET13-record0.asm"
+    },
+    {
+      "name": "summaryGET12",
+      "VA": [
+        "0x800f8ce",
+        "0x800fb74"
+      ],
+      "fileRange": [
+        22734,
+        23412
+      ],
+      "hex": "94f859028549834a41f2f873002808bf1146cb5c012b00f0d883022b00f0d583032b00f0d283042b00f0cf8341f24572744b885c93f80231332884f8fd3500f0098701f5ba530b331f461d46012203e00132192a00f068842e780635332ef7d102eb420301eb430303f5ba5305335a78db78332884f8fe2584f8ff3500f0028701f5ba530b331f461d46012203e00132192a00f073842e780635332ef7d102eb420301eb430303f5ba5305339a781b79332884f8002684f8013600f0dd8601f5ba530b3301221d4603e00132192a00f07f842e780635332ef7d102eb420301eb430303f5ba5305335b7984f802363d2800f0d48601f5ba530b331f461d46012203e00132192a00f08c842e7806353d2ef7d102eb420301eb430303f5ba5305335a78db783d2884f8032684f8043600f0b28601f5ba530b331f461d46012203e00132192a00f097842e7806353d2ef7d102eb420301eb430303f5ba5305339a781b793d2884f8052684f8063600f0908601f5ba530b3301221d4603e00132192a00f0a3842e7806353d2ef7d102eb420301eb430303f5ba5305335b7984f80736422800f0728601f5ba530b331f461d46012203e00132192a00f0b0842e780635422ef7d102eb420301eb430303f5ba5305335a78db78422884f8082684f8093600f04d8601f5ba530b331f461d46012219e0505c0040083000200a300020045c004000000020003002400010024064360020604e002068360020681e00200132192a00f0a5842e780635422ef7d102eb420301eb430303f5ba5305339a781b79422884f80a2684f80b3600f0098601f5ba530b3301221d4603e00132192a00f0b1842e780635422ef7d102eb420201eb420101f5ba5105314b7984f80c36b249b34b0a6894f8206692b2134494f82156d4f81c2620205b0084f8116684f81256c4f80d267ce1",
+      "sha256": "d3bc4a662d64e189b5647764ca12a356fc86932ec3321e55e42f61d5b0d4ee99",
+      "listing": "summaryGET12.asm"
+    },
+    {
+      "name": "summary-PID42-allocation",
+      "VA": [
+        "0x80103ea",
+        "0x801043e"
+      ],
+      "fileRange": [
+        25578,
+        25662
+      ],
+      "hex": "002800f0c081012503e00135192d00f0f1803a780637002af7d1062341f2457000264ff0420941f2477e4ff0200841f2467c41f2497703fb05f3ca1802f80090034402f80e8002f80c60d6550b44085cfff731bb",
+      "sha256": "ac325cc93c03dbed62d3be0197b6691c3b0f2609b75ca15c925437517d6c309d",
+      "listing": "summary-PID42-allocation.asm"
+    },
+    {
+      "name": "summary-PID33-allocation",
+      "VA": [
+        "0x80101f6",
+        "0x801024a"
+      ],
+      "fileRange": [
+        25078,
+        25162
+      ],
+      "hex": "002800f0c682012503e00135192d3ff4a6ab3a780637002af7d1062341f2457000264ff0330941f2477e4ff0200841f2467c41f2497703fb05f3ca1802f80090034402f80e8002f80c60d6550b44085cfff779bb",
+      "sha256": "b524d67e0ec9c36687526f57dd70b91ccf6fd67ee052e9c4d21a44512fb42b11",
+      "listing": "summary-PID33-allocation.asm"
+    },
+    {
+      "name": "DPI-SET03",
+      "VA": [
+        "0x800ecba",
+        "0x800ed42"
+      ],
+      "fileRange": [
+        19642,
+        19778
+      ],
+      "hex": "94f859226848664b94f85dc2002a08bf184694f85a5294f85b6294f85c72bcf1000f03d1d4f8403593f800c041f2457310f803e0e64501f0238500f5ba5808f10b084246012303e00133192b01f0d081117806326145f7d103eb430300eb430303f5ba530533012d01f09f84022d7ff4d3aa9e701f714a4b98427ff4cdaa012384f83e35fff7c8ba",
+      "sha256": "6910d1b8efc73268cd0d256295b52fde7b9ed1c7079581eafed61c01234ede06",
+      "listing": "DPI-SET03.asm"
+    },
+    {
+      "name": "GET13-common-emitter",
+      "VA": [
+        "0x800edc4",
+        "0x800ee5c"
+      ],
+      "fileRange": [
+        19908,
+        20060
+      ],
+      "hex": "284d294b2a68b4f8fc6592b213445b001b88264903f1005303f540535b001e80b4f8fe2520209a80b4f80066b4f802261e819a81b4f80466b4f806261e829a82b4f80866b4f80a261e839a83b4f80c66b4f80e261e849a84b4f81066b4f812261e859a85b4f81626b4f814669a861e86b4f818261a87b4f81a462a689c8792b211444b0000f0edbcbf4c0020bd1c0020184d0020c51c0020",
+      "sha256": "3b7378c55918b1d99b32fc4a31b87e91a318da319e9cf65c5894fb85aae36d40",
+      "listing": "GET13-common-emitter.asm"
+    },
+    {
+      "name": "main-live-image",
+      "VA": [
+        "0x8010c82",
+        "0x8010c9c"
+      ],
+      "fileRange": [
+        27778,
+        27804
+      ],
+      "hex": "dff8f09019f80340102c74d841f2044319f80330072b6ed841f2",
+      "sha256": "7bc61b80250d76f7e94f20e284af973ee8ba23d9740745cf1a6da83858c3cdd9",
+      "listing": "main-live-image.asm"
+    },
+    {
+      "name": "sensorApplyCurrent",
+      "VA": [
+        "0x80127c6",
+        "0x801280c"
+      ],
+      "fileRange": [
+        34758,
+        34828
+      ],
+      "hex": "062303fb029303f5ba5505352022002114a801f012fa029b93f80231012b00f0d787aa782b798df850208df854208bf8e9378df855302b7814a9452b14bf0f201b20f9f79efd",
+      "sha256": "1f51bd83b81f60cfd67d1459854bd2f3e5e027eb71210939f17db9c2b0eb7401",
+      "listing": "sensorApplyCurrent.asm"
+    },
+    {
+      "name": "stage1-sensor-apply",
+      "VA": [
+        "0x8013796",
+        "0x80137ba"
+      ],
+      "fileRange": [
+        38806,
+        38842
+      ],
+      "hex": "6a78eb788df850208df854208bf8e9378df85530fff727b8012bccbf002401245f1cb8bf",
+      "sha256": "b9383aecc9b8fffa3afd02bbb2d6b9f6ea83a44735640fdd45e846e19309eb95",
+      "listing": "stage1-sensor-apply.asm"
+    },
+    {
+      "name": "activeToggle",
+      "VA": [
+        "0x8012730",
+        "0x8012748"
+      ],
+      "fileRange": [
+        34608,
+        34632
+      ],
+      "hex": "029b93f80231012b00f0e784022b03d10123029a82f80231",
+      "sha256": "314dfd612dcfc32e7f5539815432d8455faf39fa2b11a51f6f15a61a6d0b31ae",
+      "listing": "activeToggle.asm"
+    },
+    {
+      "name": "two-stage-otherbranch",
+      "VA": [
+        "0x801310a",
+        "0x8013116"
+      ],
+      "fileRange": [
+        37130,
+        37142
+      ],
+      "hex": "0223029a82f80231fff719bb",
+      "sha256": "cceb13996d6b134bc2bc1b73db446ce10c530c02e5a3467ec34c93da2ef20c54",
+      "listing": "two-stage-otherbranch.asm"
+    },
+    {
+      "name": "current-sensor-record",
+      "VA": [
+        "0x801452c",
+        "0x801453c"
+      ],
+      "fileRange": [
+        42284,
+        42300
+      ],
+      "hex": "420000006dc60008c1c4000875cb0008",
+      "sha256": "3a63912b36b29a8e889d7e67b4adf525f5e1dc7f493a4d8e270a7c26bd59bb53",
+      "listing": "current-sensor-record.asm"
+    },
+    {
+      "name": "GET1b-rawunknown",
+      "VA": [
+        "0x800f622",
+        "0x800f6a2"
+      ],
+      "fileRange": [
+        22050,
+        22178
+      ],
+      "hex": "2020554d4d492a68584bb1f8fc1092b213440a0a84f8fc1584f8fd255b001b88b4f8fc2503f1005303f540535b001a80b4f8fe154e4a9980b4f80066b4f802161e819981b4f80466b4f806161e829982b4f808161983b4f80a66b4f80c169e831984b4f80e66b4f810169e841985b4f81416b4f8126619869e85b4f8161691e4",
+      "sha256": "07f1e63264923b3eb2eb4e6f362a13d52a8dac0ef3d1164d725cf01e1cc8add9",
+      "listing": "GET1b-rawunknown.asm"
+    },
+    {
+      "name": "SET0b-mask",
+      "VA": [
+        "0x800f86c",
+        "0x800f888"
+      ],
+      "fileRange": [
+        22636,
+        22664
+      ],
+      "hex": "012294f85b0294f85a32964943ea0023a1f8fc3084f89926fef725bd",
+      "sha256": "a30fd81fddd5af1b3685c38b4d7d1f7640d2a493adab6bc4e886dfcd686e80b2",
+      "listing": "SET0b-mask.asm"
+    }
+  ],
+  "nativeDispatchTable": [
+    {
+      "command": 1,
+      "handler": "0x800f402"
+    },
+    {
+      "command": 2,
+      "handler": "0x800ed42"
+    },
+    {
+      "command": 3,
+      "handler": "0x800ecba"
+    },
+    {
+      "command": 4,
+      "handler": "0x800f3de"
+    },
+    {
+      "command": 5,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 6,
+      "handler": "0x800f3d0"
+    },
+    {
+      "command": 7,
+      "handler": "0x800f3a8"
+    },
+    {
+      "command": 8,
+      "handler": "0x800ec54"
+    },
+    {
+      "command": 9,
+      "handler": "0x800f888"
+    },
+    {
+      "command": 10,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 11,
+      "handler": "0x800f86c"
+    },
+    {
+      "command": 12,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 13,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 14,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 15,
+      "handler": "0x800f848"
+    },
+    {
+      "command": 16,
+      "handler": "0x800f794"
+    },
+    {
+      "command": 17,
+      "handler": "0x800fbea"
+    },
+    {
+      "command": 18,
+      "handler": "0x800f8ce"
+    },
+    {
+      "command": 19,
+      "handler": "0x800fb74"
+    },
+    {
+      "command": 20,
+      "handler": "0x800f506"
+    },
+    {
+      "command": 21,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 22,
+      "handler": "0x800f6ce"
+    },
+    {
+      "command": 23,
+      "handler": "0x800f6b4"
+    },
+    {
+      "command": 24,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 25,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 26,
+      "handler": "0x800f6a2"
+    },
+    {
+      "command": 27,
+      "handler": "0x800f622"
+    },
+    {
+      "command": 28,
+      "handler": "0x800fe48"
+    },
+    {
+      "command": 29,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 30,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 31,
+      "handler": "0x800f58e"
+    },
+    {
+      "command": 32,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 33,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 34,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 35,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 36,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 37,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 38,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 39,
+      "handler": "0x800f542"
+    },
+    {
+      "command": 40,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 41,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 42,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 43,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 44,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 45,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 46,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 47,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 48,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 49,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 50,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 51,
+      "handler": "0x800f51c"
+    },
+    {
+      "command": 52,
+      "handler": "0x800fcde"
+    },
+    {
+      "command": 53,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 54,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 55,
+      "handler": "0x800fc84"
+    },
+    {
+      "command": 56,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 57,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 58,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 59,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 60,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 61,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 62,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 63,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 64,
+      "handler": "0x800fc7a"
+    },
+    {
+      "command": 65,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 66,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 67,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 68,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 69,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 70,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 71,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 72,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 73,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 74,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 75,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 76,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 77,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 78,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 79,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 80,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 81,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 82,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 83,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 84,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 85,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 86,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 87,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 88,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 89,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 90,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 91,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 92,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 93,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 94,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 95,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 96,
+      "handler": "0x800fbfa"
+    },
+    {
+      "command": 97,
+      "handler": "0x800fdec"
+    },
+    {
+      "command": 98,
+      "handler": "0x800fd84"
+    },
+    {
+      "command": 99,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 100,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 101,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 102,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 103,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 104,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 105,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 106,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 107,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 108,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 109,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 110,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 111,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 112,
+      "handler": "0x800fd84"
+    },
+    {
+      "command": 113,
+      "handler": "0x800f4b4"
+    },
+    {
+      "command": 114,
+      "handler": "0x800f44c"
+    },
+    {
+      "command": 115,
+      "handler": "0x800f326"
+    },
+    {
+      "command": 116,
+      "handler": "0x800f26a"
+    },
+    {
+      "command": 117,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 118,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 119,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 120,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 121,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 122,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 123,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 124,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 125,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 126,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 127,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 128,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 129,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 130,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 131,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 132,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 133,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 134,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 135,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 136,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 137,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 138,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 139,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 140,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 141,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 142,
+      "handler": "0x800f38c"
+    },
+    {
+      "command": 143,
+      "handler": "0x800f242"
+    },
+    {
+      "command": 144,
+      "handler": "0x800effe"
+    },
+    {
+      "command": 145,
+      "handler": "0x800ef40"
+    },
+    {
+      "command": 146,
+      "handler": "0x800f360"
+    },
+    {
+      "command": 147,
+      "handler": "0x800ee74"
+    },
+    {
+      "command": 148,
+      "handler": "0x800f1dc"
+    },
+    {
+      "command": 149,
+      "handler": "0x800ed6e"
+    },
+    {
+      "command": 150,
+      "handler": "0x800ec5e"
+    },
+    {
+      "command": 151,
+      "handler": "0x800ec96"
+    },
+    {
+      "command": 152,
+      "handler": "0x800f1ba"
+    },
+    {
+      "command": 153,
+      "handler": "0x800f108"
+    },
+    {
+      "command": 154,
+      "handler": "0x800f0d4"
+    },
+    {
+      "command": 155,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 156,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 157,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 158,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 159,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 160,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 161,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 162,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 163,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 164,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 165,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 166,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 167,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 168,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 169,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 170,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 171,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 172,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 173,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 174,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 175,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 176,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 177,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 178,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 179,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 180,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 181,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 182,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 183,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 184,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 185,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 186,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 187,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 188,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 189,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 190,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 191,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 192,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 193,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 194,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 195,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 196,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 197,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 198,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 199,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 200,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 201,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 202,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 203,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 204,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 205,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 206,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 207,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 208,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 209,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 210,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 211,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 212,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 213,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 214,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 215,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 216,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 217,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 218,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 219,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 220,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 221,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 222,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 223,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 224,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 225,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 226,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 227,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 228,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 229,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 230,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 231,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 232,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 233,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 234,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 235,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 236,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 237,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 238,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 239,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 240,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 241,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 242,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 243,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 244,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 245,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 246,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 247,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 248,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 249,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 250,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 251,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 252,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 253,
+      "handler": "0x800e2d2"
+    },
+    {
+      "command": 254,
+      "handler": "0x800f01a"
+    },
+    {
+      "command": 255,
+      "handler": "0x800ecb0"
+    }
+  ],
+  "dpiReadBlocker": "GET13 and GET12 may insert a default missing-PID record into actual profile RAM; no unconditional pure-DPI-read admission",
+  "originalQualification": {
+    "checks": [
+      "sourcehash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111396/firmware-rival-600-0x234.bin",
+      "sourcehash .mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-600.scm",
+      "sourcehash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/rival-600.edevice",
+      "sourcehash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111396/version.json",
+      "image/vector ownbase",
+      "reset atownfile68bc copies data",
+      "ownreset literal source andbounds",
+      "ownvectordefaults resolve BXL R/infinite loops atfile2290",
+      "reset actual init calls",
+      "ownUSB VID1038 PID1724 bcd0234",
+      "ownproductstring",
+      "actualdescriptorpointertable",
+      "descriptorfunctions boundactual initializeddata",
+      "complete37Bnormaldescriptor I0/O0=32F0=578",
+      "ownconfig84threeinterfaces",
+      "config bounds0",
+      "config bounds9",
+      "config bounds18",
+      "config bounds27",
+      "config bounds34",
+      "config bounds43",
+      "config bounds52",
+      "config bounds59",
+      "config bounds68",
+      "config bounds77",
+      "interface0normal1mouse2keyboard",
+      "endpoint81normal32/82mouse9/83keyboard9",
+      "HIDlengths37/98/76",
+      "own output commandbyte0 direct255pointer dispatch",
+      "owndirecttable0x10",
+      "owndirecttable0x12",
+      "owndirecttable0x13",
+      "owndirecttable0x14",
+      "owndirecttable0x16",
+      "owndirecttable0x1b",
+      "owndirecttable0x3",
+      "owndirecttable0x4",
+      "owndirecttable0x6",
+      "owndirecttable0x9",
+      "owndirecttable0x60",
+      "own reply32zero and pendingflag reset",
+      "ownreplyzerohelper",
+      "own transport type2output vs3feature gate",
+      "GET10 requestbyte2zero literal0234",
+      "GET10 fixed32 reply and0342word inownresponsebuffer",
+      "GET10 firsthalfwordUSB packetmemorywrite",
+      "GET10 routes actualEP buffer count",
+      "GET10 writes32byteTX count",
+      "GET10 nevercallssetter orflashhelper",
+      "GET16 reads own RAM20000102",
+      "GET16 RAMbase literal",
+      "GET16 no call",
+      "GET14 selector0 picks RAM3668 and reads offset17f8 via common emitter",
+      "GET14 own selector RAM bases",
+      "common scalar reply reads selectedRAM and onlywrites responsebuffer",
+      "GET14 no helpercall",
+      "ownSET04 validates poll1..4 andsameprofile selector",
+      "poll ownstorage offset17f8",
+      "SET06 ownstagewrites RAM102 withoutGET16 call",
+      "main stage toggle only1/2",
+      "main toggles1to2",
+      "GET13 profile0live3668 else1e68",
+      "GET13 stagebyte2 PIDbyte3 zero resolvesownselectedsensor",
+      "GET13 checks firstsensor recordPID",
+      "GET13 scans24 more sixbyte records, miss→10188",
+      "miss maychoosefirstempty from10188",
+      "miss finds empty record through25entry bound",
+      "miss prepares6B record anddefault0x2000",
+      "GET13 writesPID toprofile, rawpair0/32 andtail0",
+      "GET13 returns to extraction aftermutation",
+      "GET13 stage2 returnsraw byte2/DCPIbyte4",
+      "GET13 stage1 returnsraw byte1/DCPIbyte3",
+      "GET12 selectsprofile andpoll offset17f8",
+      "GET12 PID33 miss→101f6",
+      "GET12 missingrecord path",
+      "GET12 PID42 miss→103ea",
+      "GET12 PID42missing handleractual own code",
+      "live main image is sameGETselector0 source",
+      "main loads liveSB image3668",
+      "native sensor descriptor PID42",
+      "current stage2 raw/DCPI forwarded into sensorapplyinput",
+      "own nonPID45 sensor rawregister0f",
+      "sensorSPIwriter call",
+      "SCM own IDs andfirmware",
+      "SCM fixedtwo levels noenable count",
+      "SCM normal33inclID andfeature579inclID",
+      "packageversion2.52.0.0 notfullGET",
+      "sourcehash .mouselab-local/strengthen-goal-20261021/rival-sensei-units/original/resources/app.asar",
+      "ASAR bounds render/166.js",
+      "ASAR bounds render/157.js",
+      "ASAR bounds render/412.js",
+      "ASAR bounds render/templates/rival_600/settings.html",
+      "original module 67771",
+      "original module 83485",
+      "original module 25623",
+      "original module 38429",
+      "original module 27271",
+      "own config67771→83485 binding",
+      "own device25623→38429→CPIwidget27271 binding",
+      "own both slots ownhost parameters",
+      "ownhost scale100/min0/max119/offset100/noDCPI",
+      "widget exact formula init andwrite",
+      "ownhost nominalpoll knownlabels",
+      "own template actually bindsboth slots",
+      "synthetic absentPID42 witness mutates actualprofile outside response",
+      "synthetic defaults canproduce readings withoutoriginalrecord"
+    ],
+    "staticChecks": 104,
+    "syntheticSourceWitnesses": 2,
+    "nativeSpans": 31,
+    "ownNominalCpiPairs": 120,
+    "nominalCpiPairsUsedInRuntime": false
+  },
+  "independentQualification": {
+    "status": "PASS",
+    "totalAssertions": 1303,
+    "semanticAssertions": 98,
+    "countCaveat": "Most assertions are CFG address bounds, not independent discoveries.",
+    "getters": [
+      {
+        "opcode": "0x10",
+        "entry": "0x800f794",
+        "nodes": 63,
+        "edges": [
+          [
+            "0x800f79a",
+            "0x800e2d2"
+          ],
+          [
+            "0x800f844",
+            "0x800e2d2"
+          ]
+        ],
+        "calls": [],
+        "stores": [
+          {
+            "VA": "0x800f7ae",
+            "hex": "a4f8fc55",
+            "instruction": "strh.w r5, [r4, #0x5fc]",
+            "category": "response staging 20001bdc"
+          },
+          {
+            "VA": "0x800f7c2",
+            "hex": "1d80",
+            "instruction": "strh r5, [r3]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7c8",
+            "hex": "9d80",
+            "instruction": "strh r5, [r3, #4]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7d2",
+            "hex": "1e81",
+            "instruction": "strh r6, [r3, #8]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7d4",
+            "hex": "9d81",
+            "instruction": "strh r5, [r3, #0xc]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7de",
+            "hex": "9d82",
+            "instruction": "strh r5, [r3, #0x14]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7e4",
+            "hex": "1e82",
+            "instruction": "strh r6, [r3, #0x10]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7e6",
+            "hex": "9d83",
+            "instruction": "strh r5, [r3, #0x1c]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7f0",
+            "hex": "1e83",
+            "instruction": "strh r6, [r3, #0x18]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7f2",
+            "hex": "9d84",
+            "instruction": "strh r5, [r3, #0x24]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7fc",
+            "hex": "1e84",
+            "instruction": "strh r6, [r3, #0x20]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f7fe",
+            "hex": "9d85",
+            "instruction": "strh r5, [r3, #0x2c]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f808",
+            "hex": "1e85",
+            "instruction": "strh r6, [r3, #0x28]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f80a",
+            "hex": "9d86",
+            "instruction": "strh r5, [r3, #0x34]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f814",
+            "hex": "1e86",
+            "instruction": "strh r6, [r3, #0x30]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f816",
+            "hex": "1d87",
+            "instruction": "strh r5, [r3, #0x38]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f81e",
+            "hex": "9c87",
+            "instruction": "strh r4, [r3, #0x3c]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f828",
+            "hex": "1860",
+            "instruction": "str r0, [r3]",
+            "category": "USB transmit-count descriptor 40006014+2*(BTABLE&ffff)"
+          },
+          {
+            "VA": "0x800f842",
+            "hex": "1360",
+            "instruction": "str r3, [r2]",
+            "category": "USB EP1 status/control 40005c04"
+          }
+        ]
+      },
+      {
+        "opcode": "0x16",
+        "entry": "0x800f6ce",
+        "nodes": 63,
+        "edges": [
+          [
+            "0x800f758",
+            "0x800efd8"
+          ],
+          [
+            "0x800effa",
+            "0x800e2d2"
+          ]
+        ],
+        "calls": [],
+        "stores": [
+          {
+            "VA": "0x800efda",
+            "hex": "1d87",
+            "instruction": "strh r5, [r3, #0x38]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efdc",
+            "hex": "9c87",
+            "instruction": "strh r4, [r3, #0x3c]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efde",
+            "hex": "1060",
+            "instruction": "str r0, [r2]",
+            "category": "USB transmit-count descriptor 40006014+2*(BTABLE&ffff)"
+          },
+          {
+            "VA": "0x800eff8",
+            "hex": "0b60",
+            "instruction": "str r3, [r1]",
+            "category": "USB EP1 status/control 40005c04"
+          },
+          {
+            "VA": "0x800f6de",
+            "hex": "84f8fc55",
+            "instruction": "strb.w r5, [r4, #0x5fc]",
+            "category": "response staging 20001bdc"
+          },
+          {
+            "VA": "0x800f6f4",
+            "hex": "1a80",
+            "instruction": "strh r2, [r3]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f6fc",
+            "hex": "9d80",
+            "instruction": "strh r5, [r3, #4]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f706",
+            "hex": "1e81",
+            "instruction": "strh r6, [r3, #8]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f708",
+            "hex": "9d81",
+            "instruction": "strh r5, [r3, #0xc]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f712",
+            "hex": "9d82",
+            "instruction": "strh r5, [r3, #0x14]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f718",
+            "hex": "1e82",
+            "instruction": "strh r6, [r3, #0x10]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f71a",
+            "hex": "1d83",
+            "instruction": "strh r5, [r3, #0x18]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f724",
+            "hex": "1d84",
+            "instruction": "strh r5, [r3, #0x20]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f72a",
+            "hex": "9e83",
+            "instruction": "strh r6, [r3, #0x1c]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f72c",
+            "hex": "1d85",
+            "instruction": "strh r5, [r3, #0x28]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f736",
+            "hex": "9e84",
+            "instruction": "strh r6, [r3, #0x24]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f738",
+            "hex": "1d86",
+            "instruction": "strh r5, [r3, #0x30]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f742",
+            "hex": "9e85",
+            "instruction": "strh r6, [r3, #0x2c]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800f744",
+            "hex": "9d86",
+            "instruction": "strh r5, [r3, #0x34]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          }
+        ]
+      },
+      {
+        "opcode": "0x14",
+        "entry": "0x800f506",
+        "nodes": 70,
+        "edges": [
+          [
+            "0x800f51a",
+            "0x800f256"
+          ],
+          [
+            "0x800f268",
+            "0x800ef66"
+          ],
+          [
+            "0x800effa",
+            "0x800e2d2"
+          ]
+        ],
+        "calls": [],
+        "stores": [
+          {
+            "VA": "0x800ef76",
+            "hex": "1a80",
+            "instruction": "strh r2, [r3]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800ef7e",
+            "hex": "9980",
+            "instruction": "strh r1, [r3, #4]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800ef88",
+            "hex": "1e81",
+            "instruction": "strh r6, [r3, #8]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800ef8a",
+            "hex": "9981",
+            "instruction": "strh r1, [r3, #0xc]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800ef94",
+            "hex": "1982",
+            "instruction": "strh r1, [r3, #0x10]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800ef9a",
+            "hex": "9e82",
+            "instruction": "strh r6, [r3, #0x14]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800ef9c",
+            "hex": "1983",
+            "instruction": "strh r1, [r3, #0x18]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efa6",
+            "hex": "9983",
+            "instruction": "strh r1, [r3, #0x1c]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efac",
+            "hex": "1e84",
+            "instruction": "strh r6, [r3, #0x20]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efb2",
+            "hex": "9984",
+            "instruction": "strh r1, [r3, #0x24]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efb8",
+            "hex": "1e85",
+            "instruction": "strh r6, [r3, #0x28]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efbe",
+            "hex": "9985",
+            "instruction": "strh r1, [r3, #0x2c]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efc4",
+            "hex": "1e86",
+            "instruction": "strh r6, [r3, #0x30]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efc6",
+            "hex": "9986",
+            "instruction": "strh r1, [r3, #0x34]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efda",
+            "hex": "1d87",
+            "instruction": "strh r5, [r3, #0x38]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efdc",
+            "hex": "9c87",
+            "instruction": "strh r4, [r3, #0x3c]",
+            "category": "USB PMA packet halfword 40006000+2*u16(TXADDR)+offset"
+          },
+          {
+            "VA": "0x800efde",
+            "hex": "1060",
+            "instruction": "str r0, [r2]",
+            "category": "USB transmit-count descriptor 40006014+2*(BTABLE&ffff)"
+          },
+          {
+            "VA": "0x800eff8",
+            "hex": "0b60",
+            "instruction": "str r3, [r1]",
+            "category": "USB EP1 status/control 40005c04"
+          },
+          {
+            "VA": "0x800f264",
+            "hex": "84f8fc15",
+            "instruction": "strb.w r1, [r4, #0x5fc]",
+            "category": "response staging 20001bdc"
+          }
+        ]
+      }
+    ],
+    "configurationSideEffects": "10/16/14 only reply/USB bookkeeping; each19stores, no helper calls/configuration writes",
+    "sourceReview": "BASE/rival600-independent/REPORT.md",
+    "reproducedOriginalChecks": 106
+  },
+  "limitations": [
+    "No hardware/browser/timing/power-cycle acceptance.",
+    "Revision2.52 is not image-hash or full package authentication.",
+    "No response opcode, selector, index or nonce echo. Active and polling responses can have identical shape and value.",
+    "Two stable rounds do not prove physical freshness, atomicity or exclusion of a matching delayed response.",
+    "Polling is configured nominal Hz, not measured USB frequency.",
+    "GET12/13 can materialize profile RAM defaults; all DPI, counts, Feature and editing operations remain unavailable."
+  ],
+  "validation": {
+    "tests": {
+      "pass": 56,
+      "fail": 0,
+      "skip": 0,
+      "hardware": false
+    },
+    "eslint": {
+      "exitCode": 0,
+      "warnings": 0
+    },
+    "types": {
+      "exitCode": 0
+    },
+    "commands": [
+      "node --test tests/hid-steelseries-rival600-codec.test.mjs tests/hid-steelseries-rival600-session.test.mjs",
+      "./node_modules/.bin/eslint lib/protocols/steelseries-rival600-codec.ts lib/protocols/steelseries-rival600-session.ts tests/helpers/steelseries-rival600-device.mjs tests/hid-steelseries-rival600-codec.test.mjs tests/hid-steelseries-rival600-session.test.mjs",
+      "npm run check:types"
+    ],
+    "logs": {
+      "tests-final.tap": "cd748bfe4a70e36bc20a3d3d50b8f799f71819b3ce2ef95001dcb8cbf35718d8",
+      "lint-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types-final.log": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+    }
+  },
+  "implementationFiles": {
+    "lib/protocols/steelseries-rival600-codec.ts": "90c642a57cd1f8e94f6239dbf3b93798b37e2bf7b6fd726987f9fd937e53cdb8",
+    "lib/protocols/steelseries-rival600-session.ts": "fdd1dcd0a17a5e99218231c5badb90cda232dd4c50cd477c81abcd5e96c69aa8",
+    "tests/helpers/steelseries-rival600-device.mjs": "985ae5fc6e2db2f909ba1f120d9002e218743105818eaceaf78181d2422a5a66",
+    "tests/hid-steelseries-rival600-codec.test.mjs": "b5a63288839476c6dd9f99d0b91c578927d268fc8894b3e735b16f47d2628f24",
+    "tests/hid-steelseries-rival600-session.test.mjs": "a300348741f7d3d442868099fb7b444147e21cd798b52f21062a2713ab4d4a2e",
+    "docs/reverse-engineering/steelseries-rival600-20261021.md": "bd9d00c64c460f8ba09a6deba4fa264c15b6e115be82c7e6231fa9d5df8066a5"
+  },
+  "evidenceSeparation": {
+    "source": "BASE/rival600-native and BASE/rival600-independent",
+    "implementation": "BASE/rival600-implementation"
+  },
+  "execution": {
+    "hardwareIO": false,
+    "vendorExecuted": false,
+    "firmwareExecuted": false,
+    "flashed": false,
+    "deployed": false,
+    "committed": false
+  },
+  "parentIntegration": {
+    "status": "pass",
+    "tests": {
+      "pass": 84,
+      "fail": 0,
+      "skip": 0
+    },
+    "types": "pass",
+    "lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "sourceHashes": {
+      "lib/protocols/registry.ts": "4bb7939eced6436b61ebe5a5b2d331c552552e5edf309a62175f0ee28cb999b7",
+      "lib/protocols/adapter-metadata.ts": "75641261e18e7c0f6c26837cc811411be32623a65c2d90a9192fa33b79c08928",
+      "tests/adapter-coverage-parity.test.mjs": "67bc6728ddd5931104843312dd888f138caa472df48e7e2471f0bb6204c0fc30",
+      "tests/catalog-support.test.mjs": "e178244c8dd08d7b2012300accc832f5a14c3be8912cc641de08b11670ed6224",
+      "scripts/driver-coverage.mjs": "2f88afeb9bbe72977fbfb683516ae7a8e469781acdd8735c814193e4e043f072",
+      "scripts/research/harness-families.mjs": "6fb938691c339cdd30b0aed7c87d1fb11fb709753220070ed0cbb91708506638",
+      "lib/protocols/README.md": "86bfb08de9549670be4551ad43a8a086c699b9b494a3099ec6db521a62446e1f"
+    },
+    "ui": {
+      "scenarios": 5,
+      "applyCalls": 0,
+      "featureCalls": 0,
+      "hardwareIO": false,
+      "browserE2E": false,
+      "artifact": "research/artifacts/steelseries-rival600-ui-20261021.json"
+    },
+    "dedicatedTests": {
+      "pass": 56,
+      "fail": 0,
+      "skip": 0
+    },
+    "logs": {
+      "rival600-integration/tests.tap": "1a500508362a5bfa1f6d01972be5ff30c993aa2ea150a9527af4d18af7a7872e",
+      "rival600-integration/types.log": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1",
+      "rival600-integration/lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rival600-ui/run.log": "e91b17b3281fab16198334c902002008ca7120c4056e5285b69c23b12e65db92"
+    },
+    "wholeVerifyCoverage": "Postdates wave6; targeted checks only"
+  },
+  "runtimeIndependentReview": {
+    "artifact": "research/artifacts/steelseries-rival600-independent-20261021.json",
+    "status": "PASS-no-new-blocking-finding",
+    "parentReproduced": {
+      "validationAssertions": 30,
+      "independentReplayPass": 9,
+      "fail": 0,
+      "skip": 0
+    },
+    "notes": "Public doc/artifact append postdates review pins; runtime/test/shared source unchanged."
+  }
+}

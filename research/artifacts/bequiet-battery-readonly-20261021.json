@@ -1,0 +1,299 @@
+{
+  "date": "2026-10-21",
+  "adapterId": "bequiet-info",
+  "scope": "Direct373f:0003/0005 exact original descriptor and nominal1.34.0; anonymous cached battery only",
+  "status": "implemented and independently reviewed; source, dedicated, integration and actual UI replays pass",
+  "hardwareVerified": false,
+  "originals": [
+    {
+      "model": "Ergo",
+      "originalPath": ".mouselab-local/mainstream-drivers-20260911/gap-b/web/be-quiet-/3b07f0234b93-perk_ergo_v1.34.suit",
+      "originalSha256": "d5e127b94069fc028763d15dc6441df3f289c4ac09ca7129c5946f9f8a61f865",
+      "radioPath": ".mouselab-local/strengthen-goal-20261021/bequiet-proof/3b07f0234b93-perk_ergo_v1.34-root_value_#radio_nested_value_#radio.bin",
+      "radioSha256": "dbe4515d74e24889430578149537071a0bb42cfae0a99895b4b26aee20219d78",
+      "radioBytes": 170964,
+      "radioOffsetInOriginal": 1517
+    },
+    {
+      "model": "Sym",
+      "originalPath": ".mouselab-local/mainstream-drivers-20260911/gap-b/web/be-quiet-/2d537c739da2-perk_sym_v1.34.suit",
+      "originalSha256": "d995278b20903dfc1a89c2f92dcd3351d55d900db4997c1ab9ec30de8c23dfca",
+      "radioPath": ".mouselab-local/strengthen-goal-20261021/bequiet-proof/2d537c739da2-perk_sym_v1.34-root_value_#radio_nested_value_#radio.bin",
+      "radioSha256": "9e27c7fd5be64ef88345eda3a22927899ad9961cee8988ebf7ebdf1576e1e051",
+      "radioBytes": 170964,
+      "radioOffsetInOriginal": 1517
+    }
+  ],
+  "webSource": {
+    "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+    "sha256": "927fe739f427ef7cec854a402a421738c765c421cd8c227fa450fae317d0812a"
+  },
+  "contract": {
+    "cycle": [
+      "DEVICE_INFO3/1",
+      "BATTERY9/1",
+      "DEVICE_INFO3/1"
+    ],
+    "requestIds": "three fresh nonwrapping IDs per complete cycle, preflight last<=252",
+    "batteryBodyLength": 2,
+    "sessionId": 0,
+    "percent": "publish raw0..100 only; unknown values omitted with power limitation",
+    "charging": "preserve raw enum, never publish boolean",
+    "identity": "complete normalized frames including unknown identity padding must match",
+    "battery": "full64B frame preserved; dynamic opaque tail not equality checked",
+    "unexpectedInput": "strict failure retained; active-session notification not ignored"
+  },
+  "sourceVerification": {
+    "nativeAuthor": {
+      "models": 2,
+      "nativeSpans": 58,
+      "webSpans": 9,
+      "framedSamples": 2550,
+      "echoRejections": 510
+    },
+    "nativeIndependent": {
+      "nativeAssertions": 373,
+      "exactSpanSelections": 146,
+      "independentLiteralFrames": 1562,
+      "notificationAssociationCases": 1024
+    },
+    "webIndependent": {
+      "checks": 42,
+      "astUtf8Spans": 31,
+      "globalMemberReferences": 34
+    },
+    "parentReplayedAll": true
+  },
+  "implementation": {
+    "files": {
+      "lib/protocols/bequiet-info-codec.ts": "132fdc06860e670b87b4b29b6e337ac7c016fc6f2bfc72f732ef1ed7d87bbfca",
+      "lib/protocols/bequiet-info-session.ts": "44c0a7d2c359017ce5740fe5594b161991f761a13a6566b402b10881d811be6b",
+      "tests/helpers/bequiet-info-device.mjs": "21be929059ccd57836a5519552e8ac34f2cff41630b3367d62ebd3ea6da2c7cb",
+      "tests/hid-bequiet-info.test.mjs": "d79f11883420f3601acb1ba096512729841efbf4c53e9c7783f43af468436a08"
+    },
+    "dedicatedTests": {
+      "pass": 70,
+      "fail": 0,
+      "skip": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "types": "pass",
+    "sourceBlocker": "none; parent accepted independent native review before release",
+    "scope": "four owned files only; no hardware"
+  },
+  "ui": {
+    "status": "pass",
+    "scenarios": [
+      {
+        "pid": 3,
+        "level": 78,
+        "chargingRaw": 1,
+        "percent": 78,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 3,
+        "level": 0,
+        "chargingRaw": 0,
+        "percent": 0,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 3,
+        "level": 100,
+        "chargingRaw": 2,
+        "percent": 100,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 3,
+        "level": 99,
+        "chargingRaw": 2,
+        "percent": 99,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 3,
+        "level": 101,
+        "chargingRaw": 1,
+        "percent": null,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 3,
+        "level": 255,
+        "chargingRaw": 255,
+        "percent": null,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 5,
+        "level": 78,
+        "chargingRaw": 1,
+        "percent": 78,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 5,
+        "level": 0,
+        "chargingRaw": 0,
+        "percent": 0,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 5,
+        "level": 100,
+        "chargingRaw": 2,
+        "percent": 100,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 5,
+        "level": 99,
+        "chargingRaw": 2,
+        "percent": 99,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 5,
+        "level": 101,
+        "chargingRaw": 1,
+        "percent": null,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      },
+      {
+        "pid": 5,
+        "level": 255,
+        "chargingRaw": 255,
+        "percent": null,
+        "refreshedPercent": 42,
+        "requests": 6,
+        "applyCalls": 0
+      }
+    ],
+    "sourceHashes": {
+      "lib/protocols/registry.ts": "8449ec85f014603fbee790e22ded0819a31283cb5f5ee18083c70cb41f171729",
+      "lib/protocols/adapter-metadata.ts": "755a8e646441fe9479ddd047c6c3a2204d7aa600ad85a4e9bcd9ee2655f19a90",
+      "components/hardware-session.tsx": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+      "components/mouse-controls/hardware-controls.tsx": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac",
+      "lib/protocols/bequiet-info-codec.ts": "132fdc06860e670b87b4b29b6e337ac7c016fc6f2bfc72f732ef1ed7d87bbfca",
+      "lib/protocols/bequiet-info-session.ts": "f881faae0648f46243234c1fac23aa8397a2decf132b3ff28eb21a0a030a4ded",
+      "tests/helpers/bequiet-info-device.mjs": "21be929059ccd57836a5519552e8ac34f2cff41630b3367d62ebd3ea6da2c7cb"
+    },
+    "hardwareIO": false,
+    "vendorCodeExecuted": false,
+    "browserE2E": false,
+    "environment": "Actual registered runtime and actual React SSR + mounted jsdom, source-derived synthetic device"
+  },
+  "proofs": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/bequiet-anonymous-telemetry/release.json",
+      "sha256": "c94935d60c666a04f3046fc10fbaa10cf6b602b6abb2971fa8773605dc5c2270"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/bequiet-anonymous-telemetry/notifications/release.json",
+      "sha256": "f830c38bad976048c74292f2c8c070c2afd83980b60f3ad7069db4f97f4abc31"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/bequiet-battery-web-independent/release.json",
+      "sha256": "6486239126ac88ad91ed32376f821a28df9456266bf3074dcc53049d5881c3ef"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/bequiet-battery-native-independent/manifest.json",
+      "sha256": "77cc294d6c2e24d66a1d352ac0d8e7733997f2e4178138ee2637cf9a9468ddce"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/bequiet-battery-native-independent/replay.py",
+      "sha256": "aca903f2a4a8ec1b3cd4f8b6c26e26efbb1236a531ace70f880e0dbb458bed6f"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/bequiet-battery-implementation/release.json",
+      "sha256": "8d4369a44a2e88ca52cc35a18409b834a1fe6f68b41fc29019cb9b20c5063b20"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/bequiet-battery-ui/replay.mjs",
+      "sha256": "c7b5af4d52ea6495e4c4397b1ec00434ef8a3ac5f35fa34ffa5f551cb8b3f0db"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/bequiet-battery-ui/replay.log",
+      "sha256": "08794087bbaa84fa042e43c8a5dccb0c9e804935c7fadb2503dd187ef75344d0"
+    }
+  ],
+  "limits": [
+    "No physical hardware, vendor code, firmware or emulator executed",
+    "Cached battery may initially be zero and is not a fresh physical measurement",
+    "Separate cache reads are not atomic;99/2 is not contradictory",
+    "Exact reported version is not full installed-image authentication",
+    "Foreign-owner notifications can terminate the session; no coexistence availability guarantee",
+    "DPI8/3 repairs invalid selector in configuration RAM and remains excluded"
+  ],
+  "parentIntegration": {
+    "beforeClosedHandleAmendment": {
+      "pass": 152,
+      "fail": 0,
+      "skip": 0,
+      "scope": "dedicated, publication cancellation, catalog support and coverage parity"
+    },
+    "afterAmendment": {
+      "dedicatedPass": 72,
+      "dedicatedFail": 0,
+      "dedicatedSkip": 0,
+      "actualUiScenarios": 12,
+      "types": "pass",
+      "lintErrors": 0,
+      "lintWarnings": 0
+    },
+    "generatedChecks": "research, driver coverage and runtime surface passed at battery integration snapshot; later unrelated source changes require regeneration"
+  },
+  "runtimeIndependent": {
+    "manifest": ".mouselab-local/strengthen-goal-20261021/bequiet-battery-runtime-independent/manifest.json",
+    "manifestSha256": "98e20c9c053fd8dfac45870e3c15a1d6e07a4a4681e277b0c52e12570dd3a857",
+    "parentReplayed": true,
+    "baseline": {
+      "pass": 23,
+      "fail": 1
+    },
+    "after": {
+      "pass": 24,
+      "fail": 0
+    },
+    "finding": "Observed closed handle during synchronous state observer returned success; parent added after-dispatch opened guard",
+    "regression": {
+      "baselineFail": 2,
+      "afterPass": 2
+    },
+    "scope": "Cannot retract dispatched event; rejects method success and terminates if closure is already observable; no claim about asynchronous close after return",
+    "currentSourcePins": {
+      "lib/protocols/bequiet-info-codec.ts": "132fdc06860e670b87b4b29b6e337ac7c016fc6f2bfc72f732ef1ed7d87bbfca",
+      "lib/protocols/bequiet-info-session.ts": "f881faae0648f46243234c1fac23aa8397a2decf132b3ff28eb21a0a030a4ded",
+      "tests/helpers/bequiet-info-device.mjs": "21be929059ccd57836a5519552e8ac34f2cff41630b3367d62ebd3ea6da2c7cb",
+      "tests/hid-bequiet-info.test.mjs": "9438624bea0dd8f9f802a27b6dfd8d41db6cf12834e16ee2b4c73ce57ade21d1",
+      "lib/protocols/hid-close.ts": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+    }
+  }
+}

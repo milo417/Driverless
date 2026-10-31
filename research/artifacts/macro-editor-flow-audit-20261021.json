@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "cases": 6,
+  "results": [
+    {
+      "name": "slot navigation and remount preserve user events without commands",
+      "status": "PASS"
+    },
+    {
+      "name": "busy and failed-save return retain draft, verified success clears only accepted draft",
+      "status": "PASS"
+    },
+    {
+      "name": "profile change requires explicit review even with identical stored content",
+      "status": "PASS"
+    },
+    {
+      "name": "reconnect needs review and old result cannot clear reviewed newer draft",
+      "status": "PASS"
+    },
+    {
+      "name": "changed source preserves draft and discard adopts newly observed events",
+      "status": "PASS"
+    },
+    {
+      "name": "opaque target preserves exportable draft and prevents applying it",
+      "status": "PASS"
+    }
+  ],
+  "sourcePins": {
+    "components/mouse-controls/hardware-macros.tsx": "e9f7e0e64a10434b04352d0d1e35a115c1c8de1dcd5e05ffdd4442bdc192a665",
+    "lib/protocols/macro-drafts.ts": "3b893dd27d67fbc422afeb7467b3956885ce365fcb0fb25434071cf61ca33999",
+    "lib/protocols/macro-actions.ts": "01effce977319f896aafba086aa79def6c0d529300e09edbfca0fe9d25340de0",
+    "lib/protocols/hardware-commands.ts": "1a1cf967f8799d6528778a60098bcb22cd49ef3ebcc4685744c1bcf857f3fe08",
+    "tests/helpers/macro-fixture.mjs": "5922aa1cc6f3e5a1d85ec3e0e354d149f05abd93d5e09afc8395b8b7a8cbe647"
+  },
+  "scope": "Actual mounted React macro editor and production draft helpers; synthetic state, command capture and simulated completion, no HID/session/browser verification",
+  "date": "2026-10-21",
+  "productionChanges": false,
+  "existingChecks": {
+    "files": [
+      "tests/macro-drafts.test.mjs",
+      "tests/hardware-macros-ui.test.mjs"
+    ],
+    "pass": 21,
+    "fail": 0
+  },
+  "manifest": ".mouselab-local/strengthen-goal-20261021/macro-editor-flow-audit/release.json",
+  "manifestSha256": "0d6c5a476c3584d9fdf72342a7f963341e4c6eff9055841f8058bb843bb808a0"
+}

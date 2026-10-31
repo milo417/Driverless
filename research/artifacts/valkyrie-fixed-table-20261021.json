@@ -1,0 +1,325 @@
+{
+  "kind": "valkyrie-fixed-six-complete-dpi-table",
+  "updatedAt": "2026-10-21T18:42:30.110214+00:00",
+  "adapterId": "valkyrie-m5-config",
+  "qualification": {
+    "visibleStages": 6,
+    "observedRawSlots": 8,
+    "allVisibleValid": true,
+    "visibleRgbNonzeroRequired": true,
+    "hiddenZeroOffsets": [
+      20,
+      21,
+      22,
+      23,
+      36,
+      37,
+      38,
+      39,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "activeZeroBased": [
+      0,
+      5
+    ],
+    "models": {
+      "M5": {
+        "max": 26000,
+        "step": 50,
+        "axes": "independent"
+      },
+      "M5 Lite": {
+        "max": 24000,
+        "step": 50,
+        "axes": "linked"
+      },
+      "M5 Pro": {
+        "max": 42000,
+        "step": 50,
+        "axes": "independent"
+      }
+    }
+  },
+  "preservation": [
+    "profile",
+    "active index",
+    "all visible RGB",
+    "all unrelated configuration",
+    "denied snapshots retain eight observed rows"
+  ],
+  "sources": {
+    "offsets": "half-open UTF-8 bytes; text may replace split code points",
+    "files": [
+      {
+        "file": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-54f33508.js",
+        "sha256": "75e727d663293b6f86d5dea0b47094e00d0dca2e3e9988dc1874cdb8619e8ca6",
+        "size": 15311,
+        "ranges": [
+          {
+            "start": 8685,
+            "end": 9151,
+            "purpose": "SET header, input-count, RGB prerequisite, separate X/Y/RGB payload",
+            "sha256": "ae1c08eabad19eb16e82a8ed982c91904c359acce32f976ff05318399c4a10f8",
+            "text": "setDPI=async(t,e,i)=>{const n=new Uint8Array(64);n[0]=this.Set_\u8bbe\u7f6eSENSORDPI\u53c2\u6570,n[1]=t>7?0:t,n[2]=e;const s=i.length;n[3]=s;let r=!0;for(let a=0;a<s;a++)if(i[a].rgb!==0){r=!1;break}if(r)return;for(let a=0;a<s;a++){const l=i[a].x;n[8+a*2]=l&255,n[9+a*2]=l>>8;const u=i[a].y;n[24+a*2]=u&255,n[25+a*2]=u>>8;const f=i[a].rgb,y=M.numToRgb(f);n[40+a*3]=y.r,n[41+a*3]=y.g,n[42+a*3]=y.b}const c=await this.sendMsg(n,o.Bit7);return c&&await this.vendorSleep(),c};getDPI="
+          },
+          {
+            "start": 9144,
+            "end": 9481,
+            "purpose": "GET fixed eight records",
+            "sha256": "79cf0a34548ff29b4e85487b0ce1b3ea47592c84c29c6bbcedca88e314809797",
+            "text": "getDPI=async(t=0)=>{const e=await this.commonMsg(new Uint8Array([this.Get_\u83b7\u53d6SENSORDPI\u53c2\u6570,t>7?0:t]),o.Bit7);if(e===void 0)return;const i=e[2],n=8,s=[];for(let r=0;r<n;r++){const c=e[8+r*2]|e[9+r*2]<<8,a=e[24+r*2]|e[25+r*2]<<8,l=e[40+r*3]<<16|e[41+r*3]<<8|e[42+r*3];s.push({x:c,y:a,rgb:l})}return{current:i,dpis:s}};setSilentHeight="
+          }
+        ]
+      },
+      {
+        "file": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-66507183.js",
+        "sha256": "4a762fb35fa15e04768428ac86acfeb9643cd7e62400a0063546958cd12124d7",
+        "size": 11937,
+        "ranges": [
+          {
+            "start": 4700,
+            "end": 5781,
+            "purpose": "declared-count truncation/padding and disabled-stage edit gate",
+            "sha256": "86b9eb9e29f0e3045fca9285c47023e5e0746cac599d6c7ed522e8afbef86e2b",
+            "text": "();se();const g=ie(),i=L.getCurrentDevice(),p=i.deviceType.type===\"mouse\"?i.deviceType.dpi:void 0;p===void 0?new Array(8):p.count;const[T,k]=s.useState(!1),[b,C]=s.useState(52e3),I=i.deviceType.other?.defaultCurrentDPI??0,m=i.deviceType.other?.defaultDPI,e=i.\u9f20\u6807\u8bbe\u7f6e,[x,D]=s.useState(e.currentDpiIndex),[r,v]=s.useState(e.dpiList),[l,j]=s.useState(r[x]),[$,w]=s.useState(!1),[c,f]=s.useState(r[x]?.x!==0),[R,S]=s.useState(!1);s.useEffect(()=>{D(e.currentDpiIndex)},[e.currentDpiIndex]),s.useEffect(()=>{},[]);const M=()=>{try{if(r!==e.dpiList||e.dpiList.length!=(p?p.count:8)){let t=[...e.dpiList];if(t.length===0){de.next({type:\"error\",message:[\"\u83b7\u53d6DPI\u5931\u8d25\uff0c\u8bf7\u91cd\u65b0\u63d2\u62d4\u8bbe\u5907\u540e\u91cd\u8bd5\"],options:{autoClose:3e3}});return}if(t.length>(p?p.count:8))t=t.slice(0,p?p.count:8);else{let u=(p?p.count:8)-e.dpiList.length;for(let o=0;o<(u>=0?u:0);o++)t.push({x:0,y:0,rgb:t[o].rgb})}e.dpiList=t}}catch{}},N=(t,u,o)=>{if(!c){ae.error(g.\u8bf7\u5f00\u542fDPI\u540e\u8bbe\u7f6e,L.toastOptions);return}e.dpiList=[...e.dpiList.slice(0,x),{x:t,y:u,rgb:o},...e.dpiList.slice(x+1)],j(e.dpiList[x])},V="
+          },
+          {
+            "start": 7560,
+            "end": 7638,
+            "purpose": "independent-axis UI gate",
+            "sha256": "0cf0f39452fd2b3e5bf5c34f0ebd521c1ce0fb366b26b50cd9b73a88ce5d6363",
+            "text": "L.supportIndependentXyDpi()&&(Y.getLocalStorage(\"dpi\u72ec\u7acb\u8bbe\u7f6e\")??!1)),[_,X]"
+          }
+        ]
+      },
+      {
+        "file": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-app.js",
+        "sha256": "8f7ce688bbc38d767608e44050ffbb25e4498dd3202318714864530b05488d8d",
+        "size": 2802232,
+        "ranges": [
+          {
+            "start": 579331,
+            "end": 579630,
+            "purpose": "M5 model2914 six PAW3395",
+            "sha256": "eaa2c67d8d1d31aac533b7caa0f66a58967fb86b880f7f4821b287a9a365474c",
+            "text": "{id:2914,vid:14154,pid:41761,name:\"mouse_ry6608_g11_3395_8k_8k\",displayName:\"VK M5\",type:\"mouse\",sensor:\"PAW3395\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:26e3,min:50,delt:50},other:{defaultDPI:[400,800,1200,1600,3200,5200],defaultCurrentDPI:2,lowLatency:809}},{id:"
+          },
+          {
+            "start": 583549,
+            "end": 583850,
+            "purpose": "Lite model3090 six PAW3311",
+            "sha256": "32dc1be09a09976ea08ec59e9fdfc10775b3a7529907042a71f37736a8dfa785",
+            "text": "{id:3090,vid:14154,pid:41752,name:\"ry6601_g11yjzc683311_1k_1k\",displayName:\"VK M5 Lite\",type:\"mouse\",sensor:\"PAW3311\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:24e3,min:50,delt:50},other:{defaultDPI:[800,1200,2e3,5e3,8e3,12e3],defaultCurrentDPI:2,lowLatency:106}},{id:"
+          },
+          {
+            "start": 588695,
+            "end": 589028,
+            "purpose": "Pro model3395 six PAW3950",
+            "sha256": "c4ca94a9c33e91937489a4bfcabde4c2087de0358e87d97f8e19bbd701b1dd1e",
+            "text": "{id:3395,vid:14154,pid:41768,name:\"mouse_ry6608_g11yjzc68_3950_8k_8k\",displayName:\"VK M5 PRO\",type:\"mouse\",sensor:\"PAW3950\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:42e3,min:50,delt:50},other:{defaultDPI:[400,800,1200,1600,3200,5200],defaultCurrentDPI:2,dpiDoubleStartValue:3e4,isCountDown:!0}},{id:"
+          },
+          {
+            "start": 589024,
+            "end": 589381,
+            "purpose": "Pro model3572 six PAW3950",
+            "sha256": "7dd0fd4c2a259e8879828c5ed52fcaa5f01e873914c9bc0224e81c43f994b6d4",
+            "text": "{id:3572,vid:14154,pid:41768,name:\"mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k\",displayName:\"VK M5 PRO\",type:\"mouse\",sensor:\"PAW3950\",company:\"VKMS\",mouseLayout:\"RongYuanMouselayout7\",layer:8,dpi:{count:6,max:42e3,min:50,delt:50},other:{defaultDPI:[400,800,1200,1600,3200,5200],defaultCurrentDPI:2,dpiDoubleStartValue:3e4,isCountDown:!0,lowLatency:802}},{id:"
+          },
+          {
+            "start": 1663773,
+            "end": 1663932,
+            "purpose": "sensor axis availability list",
+            "sha256": "3b5cf45b27e98ad1d5cc73baecd5374ca972cea4b4171e09c3c104ecb3f1fee7",
+            "text": "supportIndependentXyDpi=()=>{const t=w.getCurrentDevice().deviceType.sensor;return[\"PAW3395\",\"PAW3399\",\"PAW3950\",\"PAW3955\"].includes(t)};_isInitializingDevice="
+          },
+          {
+            "start": 1925320,
+            "end": 1925770,
+            "purpose": "full model-scoped setDPI caller truncation",
+            "sha256": "994c4d973c92953098d7f46a96f2882800b96a743a8697ef3dcd1e11a3a0d254",
+            "text": "},{current:i,list:n},async()=>{const o=this.dj.KB\u6539\u952e\u8bbe\u7f6e.\u5f53\u524d\u6309\u952e\u5c42,a=this.dev.deviceType.dpi?.count??8;this.dj.\u9f20\u6807\u8bbe\u7f6e.dpiList.length>a&&(this.dj.\u9f20\u6807\u8bbe\u7f6e.dpiList=this.dj.\u9f20\u6807\u8bbe\u7f6e.dpiList.slice(0,a)),await this.dev.setDPI(o,this.dj.\u9f20\u6807\u8bbe\u7f6e.currentDpiIndex,this.dj.\u9f20\u6807\u8bbe\u7f6e.dpiList)&&(this.prevCurrentDpiIndex=this.dj.\u9f20\u6807\u8bbe\u7f6e.currentDpiIndex,this.prevDpiList=pe(this.dj.\u9f20\u6807\u8bbe\u7f6e.dpiList))}),await this.___chec"
+          }
+        ]
+      },
+      {
+        "file": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-0e6106a9.js",
+        "sha256": "ee13070b3b6e3bba3e1c45a5c04a467f277860cb03cdbe239b9b5bb22747fb88",
+        "size": 14958,
+        "ranges": [
+          {
+            "start": 1466,
+            "end": 1701,
+            "purpose": "M5 module",
+            "sha256": "b4b7852948c62ddb4eb304312fd00d7940915462335a826cce36002698ce2506",
+            "text": "mouse_ry6608_g11_3395_8k_8k:()=>e(()=>import(\"./3476358e.js\"),[\"./3476358e.js\",\"./54f33508.js\",\"./index.a72343d0.js\",\"..\\\\assets\\\\css\\\\index.f84d2698.css\"],import.meta.url).then(_=>({default:_.Mouse_ry6608_g11_3395_8k_8k})),mouse_ry660"
+          },
+          {
+            "start": 6489,
+            "end": 6712,
+            "purpose": "Lite module",
+            "sha256": "0c788be9269982a9cbdf9699ae5a7b502d71143f754f18e0e450b9e902a442fa",
+            "text": "ry6601_g11yjzc683311_1k_1k:()=>e(()=>import(\"./c6f861b0.js\"),[\"./c6f861b0.js\",\"./54f33508.js\",\"./index.a72343d0.js\",\"..\\\\assets\\\\css\\\\index.f84d2698.css\"],import.meta.url).then(_=>({default:_.Ry6601_g11yjzc683311_1k_1k})),m"
+          },
+          {
+            "start": 10367,
+            "end": 10603,
+            "purpose": "Pro3395 module",
+            "sha256": "8744c8863eeee0d3d0cc89354d1f6d315569f1e33a5c470c70ddf1b1709b0fb8",
+            "text": "mouse_ry6608_g11yjzc68_3950_8k_8k:()=>e(()=>import(\"./e1fedabf.js\"),[\"./e1fedabf.js\",\"./54f33508.js\",\"./index.a72343d0.js\",\"..\\\\assets\\\\css\\\\index.f84d2698.css\"],import.meta.url).then(_=>({default:_.Mouse_ry6608_g11yjzc68_3950_8k_8k})),"
+          },
+          {
+            "start": 10603,
+            "end": 10874,
+            "purpose": "Pro3572 module",
+            "sha256": "0b3b4b59b028102e0f9f0c176061e0a57c32f170f50768e9676a0443b815b931",
+            "text": "mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k:()=>e(()=>import(\"./813096a0.js\"),[\"./813096a0.js\",\"./54f33508.js\",\"./index.a72343d0.js\",\"..\\\\assets\\\\css\\\\index.f84d2698.css\"],import.meta.url).then(_=>({default:_.Mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k})),mouse_ry6608_lxl_"
+          }
+        ]
+      },
+      {
+        "file": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-3476358e.js",
+        "sha256": "e426a73c41b981a489ac3d998aafb1b878699760f8f1a84c6fdf17e23ce2c795",
+        "size": 302,
+        "ranges": [
+          {
+            "start": 0,
+            "end": 302,
+            "purpose": "model subclass inherits CommonMSCH585 without DPI override",
+            "sha256": "e426a73c41b981a489ac3d998aafb1b878699760f8f1a84c6fdf17e23ce2c795",
+            "text": "import{CommonMSCH585 as o}from\"./54f33508.js\";import\"./index.a72343d0.js\";class m extends o{defaultMatrix=[1,0,240,0,1,0,241,0,1,0,242,0,1,0,244,0,1,0,243,0,20,0,0,0,10,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,249,1,1,0,249,255,1,0,245,1,1,0,245,255]}export{m as Mouse_ry6608_g11_3395_8k_8k};\n"
+          }
+        ]
+      },
+      {
+        "file": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-c6f861b0.js",
+        "sha256": "4a8f15e3e1463ee858d5d7cd8e7c0859c39af8f64d75fdb667fcbaba31aaa414",
+        "size": 301,
+        "ranges": [
+          {
+            "start": 0,
+            "end": 301,
+            "purpose": "model subclass inherits CommonMSCH585 without DPI override",
+            "sha256": "4a8f15e3e1463ee858d5d7cd8e7c0859c39af8f64d75fdb667fcbaba31aaa414",
+            "text": "import{CommonMSCH585 as o}from\"./54f33508.js\";import\"./index.a72343d0.js\";class e extends o{defaultMatrix=[1,0,240,0,1,0,241,0,1,0,242,0,1,0,244,0,1,0,243,0,20,0,0,0,10,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,249,1,1,0,249,255,1,0,245,1,1,0,245,255]}export{e as Ry6601_g11yjzc683311_1k_1k};\n"
+          }
+        ]
+      },
+      {
+        "file": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-e1fedabf.js",
+        "sha256": "030c7be7eae8c596d6ff9343e74c77bc5516c36c86795152736602b036408de2",
+        "size": 308,
+        "ranges": [
+          {
+            "start": 0,
+            "end": 308,
+            "purpose": "model subclass inherits CommonMSCH585 without DPI override",
+            "sha256": "030c7be7eae8c596d6ff9343e74c77bc5516c36c86795152736602b036408de2",
+            "text": "import{CommonMSCH585 as o}from\"./54f33508.js\";import\"./index.a72343d0.js\";class m extends o{defaultMatrix=[1,0,240,0,1,0,241,0,1,0,242,0,1,0,244,0,1,0,243,0,20,0,0,0,10,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,249,1,1,0,249,255,1,0,245,1,1,0,245,255]}export{m as Mouse_ry6608_g11yjzc68_3950_8k_8k};\n"
+          }
+        ]
+      },
+      {
+        "file": ".mouselab-local/eloshapes-other-brands-20260909/valkyrie-813096a0.js",
+        "sha256": "43d9b48aa207c5489014c550a21b4758d0bfd369de5e997e29aae99c3cce5269",
+        "size": 317,
+        "ranges": [
+          {
+            "start": 0,
+            "end": 317,
+            "purpose": "model subclass inherits CommonMSCH585 without DPI override",
+            "sha256": "43d9b48aa207c5489014c550a21b4758d0bfd369de5e997e29aae99c3cce5269",
+            "text": "import{CommonMSCH585 as _}from\"./54f33508.js\";import\"./index.a72343d0.js\";class t extends _{defaultMatrix=[1,0,240,0,1,0,241,0,1,0,242,0,1,0,244,0,1,0,243,0,20,0,0,0,10,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,249,1,1,0,249,255,1,0,245,1,1,0,245,255]}export{t as Mouse_ry6608_g11_yj_zc68_3950_screen_8k_8k};\n"
+          }
+        ]
+      }
+    ]
+  },
+  "implementation": {
+    "lib/protocols/valkyrie-codec.ts": {
+      "sha256": "a15de8eec9e9fb68d159bbcff299e50cf766fd1adbe07e3363731271f9830f3a",
+      "bytes": 6523
+    },
+    "lib/protocols/valkyrie-session.ts": {
+      "sha256": "b73bc81afef3125c9a99619727393ec9f880cfde1cd4e55f66eb9b7918acd698",
+      "bytes": 22906
+    },
+    "tests/hid-valkyrie-fixed-table.test.mjs": {
+      "sha256": "f75fe0702da3be58b3f8cd2e364faefda56c2ba5aa6bbd3e5ab8bd2e17149715",
+      "bytes": 19884
+    }
+  },
+  "verification": {
+    "testsPassed": 245,
+    "newTests": 129,
+    "reactMounts": 3,
+    "typesExit": 0,
+    "lintExit": 0,
+    "parentRanAppliedTree": true,
+    "logs": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-fixed-table-parent/tests.log",
+        "sha256": "c85209ef370f94d8690f13d0b757234a1e8b7ae0677f93cab454d047490dbe96",
+        "bytes": 359935
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-fixed-table-parent/types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-fixed-table-parent/lint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-fixed-table-parent/static-verification.log",
+        "sha256": "8eea55fa3e7c17855530f7e31de2e87a516c05e4d935caf4149828f22744b002",
+        "bytes": 392
+      }
+    ],
+    "stagedReports": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-fixed-table-staged/revisions/v2/report.md",
+        "sha256": "ce67cfe880a960dd6f51057234e8117ff04bab512f58f8574f2875c3a8154abf",
+        "bytes": 6445
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-fixed-table-staged/verify_artifact.py",
+        "sha256": "18cc65075265b2400f76ba8aa65206a11c0b23bb45489980f00c5cc5cd0c9cb6",
+        "bytes": 2267
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-fixed-table-staged/implementation.patch",
+        "sha256": "a92157713be5a394aa801da02cf8c7155c063ad3c5030476c9247af71b67e8ba",
+        "bytes": 7885
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-fixed-table-staged/tests.patch",
+        "sha256": "08ca822bbf4c0e666990978c73b64ca797e0dbad8f6419a908d64a40bc719b47",
+        "bytes": 20160
+      }
+    ],
+    "before": {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-fixed-table-staged/before-hashes.json",
+      "sha256": "67980d1d730e76754c8378f8a22c31215019eec1277763f3d2eca9583347aeaf",
+      "bytes": 30773
+    }
+  },
+  "limits": [
+    "Original host construction and synthetic transport only. Physical acceptance and persistence remain unverified.",
+    "Older scalar and group setters retain their prior admission; their preservation of nonzero hidden RGB is not covered by this new complete-table qualification."
+  ],
+  "hardwareVerified": false,
+  "hardwareIO": false,
+  "vendorExecuted": false,
+  "postdatesFullVerificationWave14": true,
+  "subsequentRepair": {
+    "artifact": "research/artifacts/valkyrie-hidden-rgb-guard-20261021.json",
+    "note": "Initial implementation hashes and test results above remain historical; central old-path admission later tightened."
+  }
+}

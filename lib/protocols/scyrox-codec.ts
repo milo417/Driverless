@@ -7,6 +7,23 @@ export function scyroxDpiValid(value: number, model: ScyroxModel): boolean {
   return Number.isInteger(value) && value >= (model.sensor === '3950' ? 50 : 1) && value <= model.maxDpi &&
     (model.sensor === '3950' ? value % 50 === 0 : value <= 42000 || value % 2 === 0);
 }
+/** The source editor exposes five slots; preserve larger observed tables and split axes. */
+export function scyroxDpiTableWritable(snapshot: ScyroxSnapshot, model: ScyroxModel): boolean {
+  return Number.isInteger(snapshot.count) && snapshot.count >= 1 && snapshot.count <= 5 && snapshot.stages.length === snapshot.count &&
+    snapshot.stages.every(({x, y}) => x === y && scyroxDpiValid(x, model) && scyroxDpiValid(y, model));
+}
+/** Capture all row references before caller axis getters, and read each axis once. */
+export function captureScyroxDpiTable(stages: unknown, count: number, model: ScyroxModel): {x: number; y: number}[] {
+  if (!Number.isInteger(count) || count < 1 || count > 5 || !Array.isArray(stages) || stages.length !== count || Reflect.ownKeys(stages).length !== count + 1 ||
+    Array.from({length: count}, (_, index) => index).some(index => !Object.hasOwn(stages, index))) throw new Error('Scyrox requires the current enabled DPI row count.');
+  const rows: unknown[] = Array.from({length: count}, (_, index) => stages[index]);
+  return rows.map(row => {
+    if (!row || typeof row !== 'object' || Object.getPrototypeOf(row) !== Object.prototype || Reflect.ownKeys(row).length !== 2 || !Object.hasOwn(row, 'x') || !Object.hasOwn(row, 'y')) throw new Error('Invalid Scyrox DPI table row.');
+    const {x, y} = row as {x: number; y: number};
+    if (x !== y || !scyroxDpiValid(x, model) || !scyroxDpiValid(y, model)) throw new Error('Scyrox DPI table axes must be linked and on the supported grid.');
+    return {x, y};
+  });
+}
 export function scyroxDpiValues(model: ScyroxModel): number[] {
   return model.sensor === '3950' ? Array.from({length: model.maxDpi / 50}, (_, i) => (i + 1) * 50) :
     [...Array.from({length: 42000}, (_, i) => i + 1), ...Array.from({length: (model.maxDpi - 42000) / 2}, (_, i) => 42002 + i * 2)];

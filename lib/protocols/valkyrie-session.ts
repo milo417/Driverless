@@ -1,14 +1,13 @@
+export { matchValkyrieAdapter } from './valkyrie-match';
 import type {HidApi,HidDevice} from '../hid';
-import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import type {DeviceSettingGroup} from './settings-types';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
 import {createHidCloser} from './hid-close';
-import {VALKYRIE_DPI_UI_SOURCE,VALKYRIE_MODEL_SOURCE,VALKYRIE_PROTOCOL_SOURCE,valkyrieCandidate,type ValkyrieCandidate} from './valkyrie-candidates';
-import {VALKYRIE_RATES,decodeValkyrieDpi,decodeValkyrieIdentity,decodeValkyrieRate,patchValkyrieDpi,valkyrieDpiKey,valkyrieDpiPacket,valkyrieDpiWritable,valkyriePacket,valkyrieRatePacket,valkyrieReply,validValkyrieDpi,type ValkyrieDpi,type ValkyrieIdentity} from './valkyrie-codec';
+import { valkyrieCandidate, type ValkyrieCandidate } from './valkyrie-candidates';
+import {VALKYRIE_RATES,copyValkyrieDpiTable,patchValkyrieDpiTable,valkyrieDpiTableWritable,decodeValkyrieDpi,decodeValkyrieIdentity,decodeValkyrieRate,patchValkyrieDpi,valkyrieDpiKey,valkyrieDpiPacket,valkyrieDpiWritable,valkyriePacket,valkyrieRatePacket,valkyrieReply,validValkyrieDpi,type ValkyrieDpi,type ValkyrieIdentity} from './valkyrie-codec';
 
 interface FeatureDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>}
 export interface ValkyrieSessionOptions extends MouseSessionOptions {commandDelayMs?:number;settleAfterWriteMs?:number}
-export function matchValkyrieAdapter(device:HidDevice):RuntimeAdapterMatch|null {
-  const candidate=valkyrieCandidate(device);return candidate?{adapterId:'valkyrie-m5-config',model:candidate.model,vendorId:candidate.vendorId,productId:candidate.productId,connection:'wired',hardwareVerified:false,writeMode:'read-only',discovery:'protocol-handshake',evidence:[VALKYRIE_MODEL_SOURCE,VALKYRIE_PROTOCOL_SOURCE,VALKYRIE_DPI_UI_SOURCE]}:null;
-}
 interface Snapshot {identity:ValkyrieIdentity;profile:number;dpi:ValkyrieDpi;rate:number;lod?:number;angle?:boolean;motion?:boolean;ripple?:boolean}
 class ValkyrieReadError extends Error {}
 class ValkyrieStaleState extends Error {}
@@ -90,9 +89,10 @@ class ValkyrieSession extends EventTarget implements MouseSession {
   }
   private publish(snapshot:Snapshot):DeviceRuntimeState {
     this.connected();this.displayed=structuredClone(snapshot);this.refreshRequired=false;
-    const {dpi}=snapshot,stages=dpi.stages,active=stages[dpi.active],rates=VALKYRIE_RATES.filter(rate=>rate<=this.candidate.pollingMax),writable=valkyrieDpiWritable(dpi,this.candidate);
+    const {dpi}=snapshot,stages=dpi.stages,active=stages[dpi.active],rates=VALKYRIE_RATES.filter(rate=>rate<=this.candidate.pollingMax),writable=valkyrieDpiWritable(dpi,this.candidate),tableWritable=valkyrieDpiTableWritable(dpi,this.candidate);
     const state:DeviceRuntimeState={adapterId:'valkyrie-m5-config',model:this.candidate.model,connection:'wired',protocolVersion:`Valkyrie CH585 / model ${snapshot.identity.id}`,settingsTarget:`valkyrie:${snapshot.identity.id}:profile:${snapshot.profile}`,hardwareVerified:false,writeMode:'experimental-device',
-      telemetry:{firmware:`0x${snapshot.identity.firmware.toString(16).padStart(4,'0')}`,activeProfile:snapshot.profile+1,activeStage:dpi.active+1,dpiX:active.x,dpiY:active.y,dpiStages:stages.map(({x,y})=>({x,y})),pollingRateHz:snapshot.rate}};
+      telemetry:{firmware:`0x${snapshot.identity.firmware.toString(16).padStart(4,'0')}`,activeProfile:snapshot.profile+1,activeStage:dpi.active+1,dpiX:active.x,dpiY:active.y,dpiStages:(tableWritable?stages.slice(0,6):stages).map(({x,y})=>({x,y})),pollingRateHz:snapshot.rate}};
+    if(tableWritable)state.dpiTable={min:50,max:this.candidate.dpiMax,step:50,minStages:6,maxStages:6,axes:this.candidate.independentAxes?'independent':'linked'};
     if(rates.includes(snapshot.rate))state.pollingRate={current:snapshot.rate,options:rates};
     if(writable){
       const editable=stages.slice(0,6).flatMap((stage,index)=>validValkyrieDpi(stage.x,this.candidate)?[index+1]:[]),stageAxes=Object.fromEntries(editable.map(stage=>[stage,stages[stage-1].x===stages[stage-1].y?'xy':'x'])) as Record<number,'x'|'xy'>;
@@ -100,10 +100,20 @@ class ValkyrieSession extends EventTarget implements MouseSession {
     }
     if(snapshot.lod!==undefined)state.liftOffDistance={current:snapshot.lod,options:[...this.candidate.lod]};
     if(snapshot.angle!==undefined)state.angleSnapping={current:snapshot.angle};if(snapshot.motion!==undefined)state.motionSync={current:snapshot.motion};
-    if(snapshot.ripple!==undefined)state.settingGroups=[{id:'valkyrie-ripple',section:'performance',label:{zh:'波纹修正',en:'Ripple correction'},
+    const groups:DeviceSettingGroup[]=[];
+    if(writable)for(const [index,stage] of stages.slice(0,6).entries()){
+      if(!validValkyrieDpi(stage.x,this.candidate))continue;
+      const number=index+1;
+      groups.push({id:`valkyrie-color-${number}`,section:'performance',label:{zh:`DPI 档位 ${number} 颜色`,en:`DPI stage ${number} color`},color:{r:'r',g:'g',b:'b'},
+        fields:([{key:'r',label:{zh:'红色',en:'Red'},current:stage.rgb>>>16},{key:'g',label:{zh:'绿色',en:'Green'},current:(stage.rgb>>>8)&255},{key:'b',label:{zh:'蓝色',en:'Blue'},current:stage.rgb&255}]).map(field=>({...field,kind:'number',min:0,max:255,step:1}))});
+      if(this.candidate.independentAxes&&validValkyrieDpi(stage.y,this.candidate))groups.push({id:`valkyrie-axes-${number}`,section:'performance',label:{zh:`DPI 档位 ${number} 独立轴`,en:`DPI stage ${number} independent axes`},
+        fields:([{key:'x',label:{zh:'X 轴',en:'X axis'},current:stage.x},{key:'y',label:{zh:'Y 轴',en:'Y axis'},current:stage.y}]).map(field=>({...field,kind:'number',min:50,max:this.candidate.dpiMax,step:50,unit:'DPI'}))});
+    }
+    if(snapshot.ripple!==undefined)groups.push({id:'valkyrie-ripple',section:'performance',label:{zh:'波纹修正',en:'Ripple correction'},
       description:{zh:'只修改已独立读取的波纹修正开关，并回读确认；保留当前配置的其他设置。',en:'Change the independently read ripple setting and verify it, preserving the rest of the current configuration.'},
-      fields:[{key:'enabled',label:{zh:'启用波纹修正',en:'Enable ripple correction'},kind:'boolean',current:Number(snapshot.ripple)}]}];
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+      fields:[{key:'enabled',label:{zh:'启用波纹修正',en:'Enable ripple correction'},kind:'boolean',current:Number(snapshot.ripple)}]});
+    if(groups.length)state.settingGroups=groups;
+    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected();return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
     if(!this.owned){if(this.device.opened||OWNERS.has(this.device))throw new Error('Valkyrie device is already open or opening.');OWNERS.set(this.device,this.owner);this.owned=true;await this.bounded(()=>{this.opening=this.device.open();return this.opening;});}
@@ -127,6 +137,14 @@ class ValkyrieSession extends EventTarget implements MouseSession {
     if(!this.displayed||!valkyrieDpiWritable(this.displayed.dpi,this.candidate)||stage!==undefined&&!validValkyrieDpi(this.displayed.dpi.stages[stage-1].x,this.candidate))return Promise.reject(new Error('Valkyrie DPI table or disabled stage is outside the confirmed write scope.'));
     return this.mutate(expected=>{expected.dpi=patchValkyrieDpi(expected.dpi,stage===undefined?expected.dpi.active:stage-1,value,this.candidate);return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);},consent);
   }
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    let copied:{x:number;y:number}[];
+    try{
+      copied=copyValkyrieDpiTable(stages,this.candidate);
+      if(!this.displayed||!valkyrieDpiTableWritable(this.displayed.dpi,this.candidate))throw new Error('Valkyrie complete DPI table is outside the confirmed write scope.');
+    }catch(error){return Promise.reject(error);}
+    return this.mutate(expected=>{expected.dpi=patchValkyrieDpiTable(expected.dpi,copied,this.candidate);return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);},consent);
+  }
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.setDpiValue(value,undefined,consent);}
   setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.setDpiValue(value,stage,consent);}
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
@@ -148,8 +166,34 @@ class ValkyrieSession extends EventTarget implements MouseSession {
   }
   setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.booleanSetting('motion',value,consent);}
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.booleanSetting('angle',value,consent);}
+  /** Patch only proven stage bytes; keep disabled entries and uninterpreted payload intact. */
+  private stageGroupDpi(dpi:ValkyrieDpi,kind:'axes'|'color',stage:number,values:Record<string,number>):ValkyrieDpi {
+    const current=dpi.stages[stage];
+    if(!valkyrieDpiWritable(dpi,this.candidate)||!current||!validValkyrieDpi(current.x,this.candidate))throw new Error('Valkyrie DPI table or disabled stage is outside the confirmed write scope.');
+    const raw=Uint8Array.from(dpi.raw);
+    if(kind==='axes'){
+      if(!this.candidate.independentAxes||!validValkyrieDpi(current.y,this.candidate)||!validValkyrieDpi(values.x,this.candidate)||!validValkyrieDpi(values.y,this.candidate))throw new Error('Unsupported Valkyrie independent axis values.');
+      const view=new DataView(raw.buffer);view.setUint16(8+stage*2,values.x,true);view.setUint16(24+stage*2,values.y,true);
+    }else{
+      if([values.r,values.g,values.b].some(value=>!Number.isInteger(value)||value<0||value>255))throw new Error('Unsupported Valkyrie stage color.');
+      raw.set([values.r,values.g,values.b],40+stage*3);
+    }
+    const patched=decodeValkyrieDpi(raw);
+    if(!valkyrieDpiWritable(patched,this.candidate))throw new Error('Valkyrie requires at least one nonzero stage color.');
+    return patched;
+  }
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
-    if(id!=='valkyrie-ripple'||!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Unsupported Valkyrie setting group or value.'));
+    if(!values||Object.getPrototypeOf(values)!==Object.prototype)return Promise.reject(new Error('Unsupported Valkyrie setting group or value.'));
+    const stageGroup=/^valkyrie-(axes|color)-([1-6])$/.exec(id);
+    if(stageGroup){
+      const kind=stageGroup[1] as 'axes'|'color',stage=Number(stageGroup[2])-1,keys=kind==='axes'?['x','y']:['r','g','b'];
+      if(Reflect.ownKeys(values).length!==keys.length||keys.some(key=>!Object.hasOwn(values,key)))return Promise.reject(new Error('Unsupported Valkyrie stage fields.'));
+      // Copy the request before queueing so later draft edits cannot alter a pending SET.
+      const copied=Object.fromEntries(keys.map(key=>[key,values[key]]));
+      try{if(!this.displayed)throw new Error('Read Valkyrie settings before editing.');this.stageGroupDpi(this.displayed.dpi,kind,stage,copied);}catch(error){return Promise.reject(error);}
+      return this.mutate(expected=>{expected.dpi=this.stageGroupDpi(expected.dpi,kind,stage,copied);return valkyrieDpiPacket(expected.dpi,expected.profile,this.candidate);},consent);
+    }
+    if(id!=='valkyrie-ripple'||Reflect.ownKeys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Unsupported Valkyrie setting group or value.'));
     if(this.displayed?.ripple===undefined)return Promise.reject(new Error('Valkyrie ripple reading is unavailable.'));
     const enabled=values.enabled===1;
     return this.mutate(expected=>{

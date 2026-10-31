@@ -3,7 +3,7 @@ import test,{after} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
-const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
+const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 const {matchIncottAdapter,createIncottSession}=await vite.ssrLoadModule('/lib/protocols/incott-session.ts');
 const {matchRuntimeAdapter,createMouseSession}=await vite.ssrLoadModule('/lib/hid.ts');
 const oracle=JSON.parse(await readFile(new URL('./fixtures/incott-official-setters.json',import.meta.url),'utf8'));
@@ -170,4 +170,84 @@ test('receiver rate limits and real registered session route remain explicit',as
   const d=new Device();d.productId=0x522c;d.identity[3]=1;const s=createMouseSession(d,{confirmRead:true,timeoutMs:25});
   const state=await s.connect();assert.equal(state.adapterId,'incott-gseries-config');assert.deepEqual(state.pollingRate.options,[1000,500,250,125]);
   const before=d.sends.length;await assert.rejects(()=>s.setPollingRate(8000,yes));assert.equal(d.sends.length,before);await s.disconnect();
+});
+
+// Synchronous publication callbacks may close the session before the method returns.
+for (const [publicationModel, publicationOptions] of [['Incott', {}]]) for (const operation of ['connect', 'read', 'write', 'no-op']) test(`${publicationModel} publication cancellation wave5 ${operation}`, async () => {
+  const device = new Device(); Object.assign(device, publicationOptions);
+  const metrics = {io:0, closes:0, disconnects:0, published:0, cancelledAt:0};
+  const mutations = () => device.writes().length;
+  const edit = (s, state, changed) => s.setPollingRate(changed ? 500 : state.pollingRate.current, {confirm:true});
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { metrics.io++; return original(...args); };
+  }
+  const close = device.close.bind(device); device.close = (...args) => { metrics.closes++; return close(...args); };
+  const s = session(device);
+  s.addEventListener('disconnect', () => metrics.disconnects++);
+  let state;
+  try {
+    if (operation !== 'connect') state = await s.connect();
+    const writesBefore = mutations();
+    s.addEventListener('statechange', event => { state ??= event.detail; metrics.published++; metrics.cancelledAt = metrics.io; s.cancel(); });
+    const pending = operation === 'connect' ? s.connect() : operation === 'read' ? s.read() : edit(s, state, operation === 'write');
+    await assert.rejects(pending, /cancel/i);
+    assert.equal(metrics.published, 1); assert.equal(metrics.disconnects, 1);
+    assert.equal(metrics.io, metrics.cancelledAt, 'No protocol I/O after publication cancellation');
+    if (operation === 'write') assert.ok(mutations() > writesBefore, 'Changed intent exercises native SET');
+    else assert.equal(mutations(), writesBefore, 'Connect/read/no-op do not issue setting writes');
+    const stoppedAt = metrics.io;
+    await assert.rejects(s.read(), /cancel/i); await assert.rejects(s.connect(), /cancel/i);
+    if (state) await assert.rejects(edit(s, state, true));
+    s.cancel(); await s.disconnect(); await s.disconnect();
+    assert.equal(metrics.io, stoppedAt); assert.equal(metrics.published, 1);
+    assert.equal(metrics.disconnects, 1); assert.equal(metrics.closes, 1); assert.equal(device.opened, false);
+  } finally { await s.disconnect(); }
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new Device(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = session(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('Incott observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('Incott observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setPollingRate(changed ? state.pollingRate.options.find(value => value !== state.pollingRate.current) : state.pollingRate.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
 });

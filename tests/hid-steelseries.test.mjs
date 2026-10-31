@@ -159,3 +159,89 @@ test('active-stage post-save mutation never publishes success and queued edits r
   await q.connect();const results=await Promise.allSettled([q.setDpi(1600,{confirm:true}),q.setActiveDpiStage(1,{confirm:true})]);assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.match(results[1].reason.message,/displayed/);assert.equal(queued.active,2);assert.deepEqual(mutations(queued).map(bytes=>bytes[0]),[0x0b,0x09]);
  }finally{await q.disconnect();}
 });
+
+// A synchronous publication subscriber can invalidate this session before the pending operation returns.
+for(const operation of ["connect", "read", "write", "noop"])test('steelseries-session synchronous statechange cancellation rejects '+operation,async()=>{
+  const d=new Device(),s=session(d);let state,published=0,disconnected=0,stoppedAt=0;
+  const io=()=> (d.sends?.length??d.sent?.length??0)+(d.reads?.length??d.receiveCount??0);
+  const writes=()=>mutations(d).length;
+  try{
+    if(operation!=='connect')state=await s.connect();
+    const beforeWrites=writes();s.addEventListener('disconnect',()=>disconnected++);
+    s.addEventListener('statechange',()=>{published++;s.cancel();stoppedAt=io();},{once:true});
+    const pending=operation==='connect'?s.connect():operation==='read'?s.read():s.setDpi(operation === 'noop' ? state.dpi.current : state.dpi.current === 800 ? 1600 : 800, {confirm:true});
+    const queued=s.read();void queued.catch(()=>undefined);
+    await assert.rejects(pending,/cancel|closed/i);await assert.rejects(queued,/cancel|closed/i);
+    assert.equal(published,1);assert.equal(disconnected,1);assert.equal(io(),stoppedAt);
+    if(operation==='noop')assert.equal(writes(),beforeWrites);
+    if(operation==='write')assert.ok(writes()>beforeWrites);
+    await assert.rejects(s.read(),/cancel|closed/i);assert.equal(io(),stoppedAt);
+  }finally{await s.disconnect();assert.equal(d.opened,false);assert.equal(d.closes,1);}
+});
+
+// Fresh own firmware identity surrounds each complete configuration snapshot.
+const editors=[
+ ['dpi',s=>s.setDpi(1600,{confirm:true})],
+ ['stage',s=>s.setDpiStage(1,1600,{confirm:true})],
+ ['table',s=>s.setDpiTable([{x:400,y:400},{x:800,y:800},{x:1600,y:1600},{x:3200,y:3200}],{confirm:true})],
+ ['active',s=>s.setActiveDpiStage(1,{confirm:true})],
+ ['poll',s=>s.setPollingRate(500,{confirm:true})],
+];
+for(const [name,edit] of editors)for(const phase of ['preflight','live','saved'])test(`refresh rejection: ${name} at ${phase}`,async()=>{
+ const d=new Device();const s=session(d);await s.connect();d.sends=[];let published=0;s.addEventListener('statechange',()=>published++);
+ if(phase==='preflight')d.fw=82;
+ else d.onSend=b=>{if(phase==='live' && [0x0b,0x04].includes(b[0]))d.fw=82;if(phase==='saved' && b[0]===0x09)d.fw=82;};
+ await assert.rejects(edit(s),/firmware/);
+ assert.equal(published,0);assert.equal(d.opened,false);
+ assert.equal(mutations(d).filter(b=>b[0]!==9).length,phase==='preflight'?0:1);
+ assert.equal(mutations(d).filter(b=>b[0]===9).length,phase==='saved'?1:0);
+ const count=d.sends.length;await assert.rejects(s.read());await assert.rejects(s.connect());await assert.rejects(s.setDpi(800,{confirm:true}));assert.equal(d.sends.length,count);assert.equal(d.closes,1);
+});
+for(const [name,operation] of [['read',s=>s.read()],['reconnect',s=>s.connect()],['noop',s=>s.setDpi(800,{confirm:true})]])test(`refresh rejection: ${name} after changed revision`,async()=>{
+ const d=new Device();const s=session(d);await s.connect();d.sends=[];d.fw=82;let states=0;s.addEventListener('statechange',()=>states++);
+ await assert.rejects(operation(s),/firmware/);assert.equal(mutations(d).length,0);assert.equal(states,0);assert.equal(d.opened,false);
+});
+for(let slot=1;slot<=4;slot++)test(`bracketed firmware GET ${slot} rejects before write`,async()=>{
+ const d=new Device();const s=session(d);await s.connect();d.sends=[];let gets=0;
+ d.onSend=b=>{if(b[0]===0x10 && ++gets===slot)d.fw=82;};
+ await assert.rejects(s.setDpi(1600,{confirm:true}),/firmware/);assert.equal(gets,slot);assert.equal(mutations(d).length,0);
+});
+for(const [name,edit] of editors)test(`positive: ${name} keeps full firmware frames through all three windows`,async()=>{
+ const d=new Device();const s=session(d);await s.connect();assert.equal(d.sends.filter(b=>b[0]===0x10).length,4);d.sends=[];
+ await edit(s);assert.equal(d.sends.filter(b=>b[0]===0x10).length,12);assert.deepEqual(mutations(d).map(b=>b[0]),[name==='poll'?4:11,9]);
+ const frames=d.sends;let start=0;
+ for(const end of [...frames.map((b,i)=>[4,11,9].includes(b[0])?i:-1).filter(i=>i>=0),frames.length]){
+  const reads=frames.slice(start,end);assert.equal(reads[0][0],0x10);assert.equal(reads.at(-1)[0],0x10);assert.equal(reads.filter(b=>b[0]===0x10).length,4);start=end+1;
+ }
+ await s.disconnect();
+});
+test('positive: explicit read and no-op each bracket two complete snapshots',async()=>{
+ const d=new Device();const s=session(d);await s.connect();
+ for(const operation of [()=>s.read(),()=>s.connect(),()=>s.setDpi(800,{confirm:true})]){d.sends=[];await operation();assert.equal(d.sends.filter(b=>b[0]===0x10).length,4);assert.equal(mutations(d).length,0);}
+ await s.disconnect();
+});
+for(let byte=1;byte<32;byte++)test(`full firmware frame byte ${byte} is validated`,async()=>{
+ const d=new Device();d.onReply=(reply,b)=>{if(b[0]===0x10)reply[byte]=1;};const s=session(d);
+ await assert.rejects(s.connect(),/firmware/);assert.equal(mutations(d).length,0);assert.equal(d.opened,false);
+});
+for(const bytes of [31,33])test(`firmware packet length ${bytes} is rejected`,async()=>{
+ const d=new Device();d.onSend=b=>{if(b[0]===0x10){const reply=new Uint8Array(bytes);reply[0]=81;d.emit(reply);return false;}};
+ await assert.rejects(session(d).connect(),/length/);assert.equal(mutations(d).length,0);
+});
+test('table encoder validates and encodes the same captured axis values',()=>{
+ const table=new Uint8Array(32);table.set([0x1b,0,3,2,8,18,36,0,0]);let reads=0;
+ const row={get x(){return ++reads===1?400:800;},y:400};
+ const result=c.encodeSteelSeriesDpiTable({table,pollingCode:1,dcpi:[0,0,0,0,0]},[row,{x:800,y:800},{x:1600,y:1600}]);
+ assert.equal(reads,1);assert.equal(result.frame[4],8);
+});
+test('table session captures accessor values once before validation and queueing',async()=>{
+ const d=new Device();const s=session(d);await s.connect();d.sends=[];let xr=0,yr=0;
+ const row={get x(){return ++xr===1?400:800;},get y(){return ++yr===1?400:800;}};
+ await s.setDpiTable([row,{x:800,y:800},{x:1600,y:1600}],{confirm:true});
+ assert.equal(xr,1);assert.equal(yr,1);assert.equal(mutations(d).length,0);assert.deepEqual(d.slots,[8,18,36,0,0]);await s.disconnect();
+});
+test('table session retains requested values after caller mutates rows and array',async()=>{
+ const d=new Device();const s=session(d);await s.connect();d.sends=[];
+ const rows=[{x:800,y:800},{x:800,y:800},{x:1600,y:1600}];const pending=s.setDpiTable(rows,{confirm:true});rows[0].x=3200;rows[0].y=3200;rows.length=1;
+ await pending;assert.equal(d.count,3);assert.deepEqual(d.slots,[18,18,36,0,0]);assert.deepEqual(mutations(d).map(b=>b[0]),[11,9]);await s.disconnect();
+});

@@ -1,0 +1,4388 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-11T05:50:36.555888+00:00",
+  "status": "bounded network source refresh and selected static analysis completed; native deep analysis and hardware validation incomplete",
+  "report": "docs/reverse-engineering/rea-network-refresh-20261011.md",
+  "scope": "Existing 57 configured Web sources plus Ninjutso CN; 20 native vendor routes; fixed current OpenMouse repositories and relevant primary upstreams. Not an exhaustive internet/archive search.",
+  "noVendorExecutionOrHardwareActions": true,
+  "productionFilesChanged": false,
+  "web": {
+    "counts": {
+      "configuredSources": 58,
+      "sourceGroupsIncludingNinjutsoCN": 40,
+      "attemptedUrls": 1256,
+      "downloadedResponses": 1071,
+      "downloadedBytes": 228422288,
+      "failedUrls": 185,
+      "hashMismatches": 0,
+      "htmlFallbacksAtAssetUrls": 108,
+      "validSourceMaps": 7,
+      "comparisons": {
+        "identical-known-content": 387,
+        "changed-same-url": 65,
+        "newly-observed-url-and-content": 619
+      }
+    },
+    "usableComparisons": {
+      "identical-known-content": 293,
+      "changed-same-url": 54,
+      "newly-observed-url-and-content": 616
+    },
+    "bySourceGroup": [
+      {
+        "brand": "asus",
+        "downloaded": 79,
+        "failed": 2,
+        "htmlFallbacks": 1,
+        "comparisons": {
+          "changed-same-url": 2,
+          "newly-observed-url-and-content": 60,
+          "identical-known-content": 17
+        }
+      },
+      {
+        "brand": "atk-legacy",
+        "downloaded": 24,
+        "failed": 21,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "newly-observed-url-and-content": 19,
+          "changed-same-url": 1,
+          "identical-known-content": 4
+        }
+      },
+      {
+        "brand": "atk-vxe-desktop",
+        "downloaded": 6,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "identical-known-content": 5,
+          "newly-observed-url-and-content": 1
+        }
+      },
+      {
+        "brand": "attack-shark",
+        "downloaded": 3,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "newly-observed-url-and-content": 2,
+          "changed-same-url": 1
+        }
+      },
+      {
+        "brand": "attack-shark-iot",
+        "downloaded": 2,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "identical-known-content": 2
+        }
+      },
+      {
+        "brand": "attack-shark-qmk",
+        "downloaded": 7,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "newly-observed-url-and-content": 6
+        }
+      },
+      {
+        "brand": "aula",
+        "downloaded": 1,
+        "failed": 1,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1
+        }
+      },
+      {
+        "brand": "aula-hero",
+        "downloaded": 80,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "identical-known-content": 79
+        }
+      },
+      {
+        "brand": "aula-heu",
+        "downloaded": 0,
+        "failed": 1,
+        "htmlFallbacks": 0,
+        "comparisons": {}
+      },
+      {
+        "brand": "compx-lamzu",
+        "downloaded": 20,
+        "failed": 10,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 2,
+          "newly-observed-url-and-content": 15,
+          "identical-known-content": 3
+        }
+      },
+      {
+        "brand": "compx-wlmouse",
+        "downloaded": 143,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 2,
+          "identical-known-content": 12,
+          "newly-observed-url-and-content": 129
+        }
+      },
+      {
+        "brand": "corsair",
+        "downloaded": 73,
+        "failed": 4,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "identical-known-content": 71,
+          "newly-observed-url-and-content": 1
+        }
+      },
+      {
+        "brand": "darmoshark",
+        "downloaded": 4,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "identical-known-content": 4
+        }
+      },
+      {
+        "brand": "delux",
+        "downloaded": 65,
+        "failed": 0,
+        "htmlFallbacks": 59,
+        "comparisons": {
+          "identical-known-content": 62,
+          "newly-observed-url-and-content": 3
+        }
+      },
+      {
+        "brand": "eeprom16-atk",
+        "downloaded": 0,
+        "failed": 2,
+        "htmlFallbacks": 0,
+        "comparisons": {}
+      },
+      {
+        "brand": "eeprom16-vgn",
+        "downloaded": 1,
+        "failed": 1,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1
+        }
+      },
+      {
+        "brand": "endgame",
+        "downloaded": 2,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 2
+        }
+      },
+      {
+        "brand": "eweadn",
+        "downloaded": 37,
+        "failed": 0,
+        "htmlFallbacks": 33,
+        "comparisons": {
+          "identical-known-content": 35,
+          "newly-observed-url-and-content": 2
+        }
+      },
+      {
+        "brand": "eweadn-new",
+        "downloaded": 11,
+        "failed": 70,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "newly-observed-url-and-content": 9,
+          "identical-known-content": 1
+        }
+      },
+      {
+        "brand": "finalmouse",
+        "downloaded": 130,
+        "failed": 0,
+        "htmlFallbacks": 11,
+        "comparisons": {
+          "changed-same-url": 13,
+          "newly-observed-url-and-content": 112,
+          "identical-known-content": 5
+        }
+      },
+      {
+        "brand": "glorious",
+        "downloaded": 2,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 2
+        }
+      },
+      {
+        "brand": "gwolves",
+        "downloaded": 19,
+        "failed": 8,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 2,
+          "newly-observed-url-and-content": 15,
+          "identical-known-content": 2
+        }
+      },
+      {
+        "brand": "gwolves-wiki",
+        "downloaded": 22,
+        "failed": 5,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "newly-observed-url-and-content": 16,
+          "identical-known-content": 5
+        }
+      },
+      {
+        "brand": "gwolves-xyz",
+        "downloaded": 19,
+        "failed": 8,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "newly-observed-url-and-content": 16,
+          "changed-same-url": 1,
+          "identical-known-content": 2
+        }
+      },
+      {
+        "brand": "hidpp",
+        "downloaded": 1,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1
+        }
+      },
+      {
+        "brand": "keychron-m6-nape",
+        "downloaded": 5,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "newly-observed-url-and-content": 2,
+          "identical-known-content": 2
+        }
+      },
+      {
+        "brand": "koone",
+        "downloaded": 20,
+        "failed": 6,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "identical-known-content": 20
+        }
+      },
+      {
+        "brand": "ksnake",
+        "downloaded": 11,
+        "failed": 2,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "identical-known-content": 11
+        }
+      },
+      {
+        "brand": "lingbao-odm",
+        "downloaded": 6,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "newly-observed-url-and-content": 5
+        }
+      },
+      {
+        "brand": "mchose",
+        "downloaded": 26,
+        "failed": 26,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 5,
+          "newly-observed-url-and-content": 20,
+          "identical-known-content": 1
+        }
+      },
+      {
+        "brand": "ninjutso",
+        "downloaded": 36,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "newly-observed-url-and-content": 28,
+          "identical-known-content": 7
+        }
+      },
+      {
+        "brand": "ninjutso-cn",
+        "downloaded": 37,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "newly-observed-url-and-content": 29,
+          "identical-known-content": 7
+        }
+      },
+      {
+        "brand": "pulsar",
+        "downloaded": 18,
+        "failed": 2,
+        "htmlFallbacks": 4,
+        "comparisons": {
+          "identical-known-content": 4,
+          "changed-same-url": 10,
+          "newly-observed-url-and-content": 4
+        }
+      },
+      {
+        "brand": "rapoo",
+        "downloaded": 82,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 2,
+          "newly-observed-url-and-content": 69,
+          "identical-known-content": 11
+        }
+      },
+      {
+        "brand": "razer",
+        "downloaded": 66,
+        "failed": 16,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 6,
+          "identical-known-content": 9,
+          "newly-observed-url-and-content": 51
+        }
+      },
+      {
+        "brand": "scyrox",
+        "downloaded": 3,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "newly-observed-url-and-content": 1,
+          "identical-known-content": 2
+        }
+      },
+      {
+        "brand": "steelseries",
+        "downloaded": 1,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1
+        }
+      },
+      {
+        "brand": "vgn-global",
+        "downloaded": 5,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "changed-same-url": 1,
+          "newly-observed-url-and-content": 4
+        }
+      },
+      {
+        "brand": "waizowl",
+        "downloaded": 3,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "identical-known-content": 3
+        }
+      },
+      {
+        "brand": "zaunkoenig",
+        "downloaded": 1,
+        "failed": 0,
+        "htmlFallbacks": 0,
+        "comparisons": {
+          "identical-known-content": 1
+        }
+      }
+    ],
+    "sourceMapEntries": 1278,
+    "sourceMapUniqueContentHashes": 1271,
+    "sourceMapBytesIncludingDuplicates": 8911364,
+    "excludedReferenceCount": 546
+  },
+  "native": {
+    "routes": [
+      {
+        "id": "logitech",
+        "status": "new-core-acquired",
+        "version": "2026.6.981214",
+        "date": "2026-09-30T04:24:05Z",
+        "limitations": null
+      },
+      {
+        "id": "steelseries",
+        "status": "new-suite-acquired",
+        "version": "121.0.0",
+        "date": "2026-10-06",
+        "limitations": null
+      },
+      {
+        "id": "corsair",
+        "status": "new-modules-acquired",
+        "version": "5.52.93 core-protocol/listings; model modules retain separate versions",
+        "date": "2026-10-06T16:31:05Z",
+        "limitations": null
+      },
+      {
+        "id": "asus",
+        "status": "official-model-package-identified-not-downloaded",
+        "version": "Armoury Crate Gear1.0.3.2",
+        "date": "2025-07-31",
+        "limitations": null
+      },
+      {
+        "id": "hyperx",
+        "status": "new-version-link-identified-not-downloaded",
+        "version": "3.1.0 current;2.38.0.0 legacy",
+        "date": null,
+        "limitations": null
+      },
+      {
+        "id": "roccat-turtle-beach",
+        "status": "new-suite-acquired",
+        "version": "Swarm II1.0.0.59",
+        "date": "2026-10-07",
+        "limitations": null
+      },
+      {
+        "id": "cooler-master",
+        "status": "cache-revalidated",
+        "version": "MasterPlus1.9.6",
+        "date": "2025-03-25T07:37:11Z",
+        "limitations": null
+      },
+      {
+        "id": "g-wolves",
+        "status": "official-native-links-reconfirmed",
+        "version": "Driver_Software20240320; model firmware links separately retained",
+        "date": "2024-03-20",
+        "limitations": null
+      },
+      {
+        "id": "attack-shark",
+        "status": "official-native-catalog-refreshed-version-unresolved",
+        "version": null,
+        "date": null,
+        "limitations": null
+      },
+      {
+        "id": "atk",
+        "status": "official-desktop-entry-refreshed-package-unresolved",
+        "version": null,
+        "date": null,
+        "limitations": null
+      },
+      {
+        "id": "ajazz",
+        "status": "official-native-links-reconfirmed",
+        "version": "AJ159/AJ159P Dual modes PAW3395 label only",
+        "date": null,
+        "limitations": null
+      },
+      {
+        "id": "mchose",
+        "status": "official-installer-link-reconfirmed-version-unresolved",
+        "version": null,
+        "date": null,
+        "limitations": null
+      },
+      {
+        "id": "wlmouse",
+        "status": "official-native-links-refreshed-version-unresolved",
+        "version": null,
+        "date": null,
+        "limitations": null
+      },
+      {
+        "id": "ninjutso",
+        "status": "official-native-links-reconfirmed",
+        "version": "Sora SoftwareV1.1.28;4K_v1.0.0.4",
+        "date": "4K2023-09-21",
+        "limitations": null
+      },
+      {
+        "id": "vgn",
+        "status": "official-entry-refreshed-package-unresolved",
+        "version": null,
+        "date": null,
+        "limitations": null
+      },
+      {
+        "id": "vxe",
+        "status": "official-desktop-entry-refreshed-package-unresolved",
+        "version": null,
+        "date": null,
+        "limitations": null
+      },
+      {
+        "id": "scyrox",
+        "status": "official-native-link-refreshed-not-downloaded",
+        "version": "ScyRox_v1_0_1_3_2026_07_16",
+        "date": "filename2026-07-16",
+        "limitations": null
+      },
+      {
+        "id": "keychron",
+        "status": "official-native-links-and-source-status-reconfirmed",
+        "version": "Engine Windows1.2.1.2/macOS1.0.10",
+        "date": "Windows2024-04-28/macOS2024-12-05",
+        "limitations": null
+      },
+      {
+        "id": "redragon",
+        "status": "official-native-catalog-refreshed-version-unresolved",
+        "version": null,
+        "date": null,
+        "limitations": null
+      },
+      {
+        "id": "razer",
+        "status": "new-runtime-acquired",
+        "version": "4.0.827",
+        "date": "2026-10-01",
+        "limitations": null
+      }
+    ],
+    "statusCounts": {
+      "cache-revalidated": 1,
+      "new-core-acquired": 1,
+      "new-modules-acquired": 1,
+      "new-runtime-acquired": 1,
+      "new-suite-acquired": 2,
+      "new-version-link-identified-not-downloaded": 1,
+      "official-desktop-entry-refreshed-package-unresolved": 2,
+      "official-entry-refreshed-package-unresolved": 1,
+      "official-installer-link-reconfirmed-version-unresolved": 1,
+      "official-model-package-identified-not-downloaded": 1,
+      "official-native-catalog-refreshed-version-unresolved": 2,
+      "official-native-link-refreshed-not-downloaded": 1,
+      "official-native-links-and-source-status-reconfirmed": 1,
+      "official-native-links-reconfirmed": 3,
+      "official-native-links-refreshed-version-unresolved": 1
+    },
+    "downloadArtifacts": [
+      {
+        "brand": "logitech",
+        "name": "core",
+        "url": "https://updates.ghub.logitechg.com/depots/e4566bcc-25b0-4d8f-b4ad-170264654488/core.depot",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/ghub-core.depot",
+        "status": "downloaded-new",
+        "version": "2026.6.981214",
+        "size": 340515323,
+        "sha256": "4f6f0cdbd1b43c42c76e873fa122cf413cff7c829bf43749cc6516fe34a3e40c"
+      },
+      {
+        "brand": "logitech",
+        "name": "core_assets",
+        "url": "https://updates.ghub.logitechg.com/depots/c5710468-2c24-4729-bab2-eb537fec0577/core_assets.depot",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/ghub-core_assets.depot",
+        "status": "downloaded-new",
+        "version": "2026.6.981214",
+        "size": 22198999,
+        "sha256": "c171cc8ae8e3131b80918b42ab2c2ab276949d9d66af82415c13cf4b60bc8468"
+      },
+      {
+        "brand": "logitech",
+        "name": "driver_hid_mouse",
+        "url": "https://updates.ghub.logitechg.com/depots/2112abb9-c56c-4d65-9c4f-00f5230e7c26/driver_hid_mouse.depot",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/ghub-driver_hid_mouse.depot",
+        "status": "downloaded-revalidated-unchanged-sha",
+        "version": "2026.6.981214",
+        "size": 1857003,
+        "sha256": "3126e9042fa04cf1790f74d2c21767bb567bfbf76d57cc0df4089c70a5ec633a"
+      },
+      {
+        "brand": "steelseries",
+        "name": "GG121.0.0",
+        "url": "https://engine.steelseriescdn.com/SteelSeriesGG121.0.0Setup.exe",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/GG121.0.0",
+        "status": "downloaded-new",
+        "version": null,
+        "size": 433340936,
+        "sha256": "2fffd8fe5a22172f6d8c47bdcd79237c097f0691d6c7db531fa4d37e2dc21907"
+      },
+      {
+        "brand": "roccat-turtle-beach",
+        "name": "Swarm-II-1.0.0.59",
+        "url": "https://cdn.turtlebeach.com/device/software-standalone/swarm-ii/Swarm_II_1.0.0.59.zip",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/Swarm-II-1.0.0.59",
+        "status": "downloaded-new",
+        "version": null,
+        "size": 89543734,
+        "sha256": "8809dcbdd8f34ec0e08a50c6441bc693b39f3290d456dae19adee0664fb92ea7"
+      },
+      {
+        "brand": "corsair",
+        "name": "iCUE-bootstrapper",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/iCUE-bootstrapper",
+        "status": "downloaded-new",
+        "version": null,
+        "size": 3392688,
+        "sha256": "7ecefe7badd2b80d33dce7a82d8abc4caf2404793f17c472b6d06a7cef8145b4"
+      },
+      {
+        "brand": "corsair",
+        "name": "cuepkg-metadata",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/cuepkg-metadata.json",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/cuepkg-metadata",
+        "status": "downloaded-new",
+        "version": "metadata schema1.1; iCUE modules5.52.93",
+        "size": 547637,
+        "sha256": "bb2b4fc471ff3dd5d4eb170133afb70343de5bc3ce583cefd4299d2c0a026ce9"
+      },
+      {
+        "brand": "razer",
+        "name": "Razer App Engine",
+        "url": "https://manifest-assets.razersynapse.com/1790573238UZxzRtgARazerAppEngineSetup-v4.0.827.exe",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/RazerAppEngineSetup-v4.0.827.exe",
+        "status": "downloaded-new",
+        "version": "4.0.827",
+        "size": 220163576,
+        "sha256": "56b7865f424fb4f0c92d3abd210b128a6429df9b8b026cbb6c0f80945bdf4b06"
+      },
+      {
+        "brand": "razer",
+        "name": "Razer Synapse",
+        "url": "https://manifest-assets.razersynapse.com/1790573222oKhatIiSRazerSynapse4-Web-v4.0.827.exe",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/RazerSynapse4-Web-v4.0.827.exe",
+        "status": "downloaded-new",
+        "version": "4.0.827",
+        "size": 3253480,
+        "sha256": "5444ebe7f56a3476d0ecd36c4c9476bec2c845836948be5fbb47319e357297d1"
+      },
+      {
+        "brand": "corsair",
+        "name": "bragi-device-listing",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/bragi-device-listing_5.52.93_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/bragi-device-listing_5.52.93_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.52.93",
+        "size": 190452,
+        "sha256": "fad926bf064c47d3fe1cad576ab2a7cf29172245ad696d67c8e5cf559d5f2555"
+      },
+      {
+        "brand": "corsair",
+        "name": "bragi-proto",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/bragi-proto_5.52.93_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/bragi-proto_5.52.93_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.52.93",
+        "size": 1473533,
+        "sha256": "713e450fa10b2fb8b4dc94a0b8b4a5b7e7e140b6f2449182c0dc05075263b925"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-nightsword-rgb",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-nightsword-rgb_5.34.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-nightsword-rgb_5.34.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.34.1",
+        "size": 1665901,
+        "sha256": "a1322f4109bae6ca156bddd00ac7683a8b7f0dda01f2828abc5feda86031d8e5"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-sabre",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-sabre_5.34.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre_5.34.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.34.1",
+        "size": 538523,
+        "sha256": "05707388c8fa9bf64c5430c12d73c26b0d3e634cd136839929a11a2aacab5c27"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-sabre-1",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-sabre-1_5.34.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-1_5.34.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.34.1",
+        "size": 538590,
+        "sha256": "e3a2fcd8f33a924842144abb838db07de92f8654e7ce119ef391cebbffa2dd08"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-sabre-2",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-sabre-2_5.34.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-2_5.34.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.34.1",
+        "size": 538577,
+        "sha256": "21fa3166aac9565c230b8899730beafbaacf2ded0d5659212733764772aa3477"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-sabre-pro",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-sabre-pro_5.35.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-pro_5.35.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.35.1",
+        "size": 501833,
+        "sha256": "81580c9f994adf7367077d95ef2eb4999cb8b5ee2b3acb6d314e8640964584f9"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-sabre-rgb",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-sabre-rgb_5.34.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-rgb_5.34.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.34.1",
+        "size": 538548,
+        "sha256": "51a986831306f85476d2f5dc8b807bfc461467dd12f6c9187088c058d70385eb"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-sabre-rgb-pro",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-sabre-rgb-pro_5.35.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-rgb-pro_5.35.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.35.1",
+        "size": 479824,
+        "sha256": "b4eaed5ffa1bcd198cdf0aa2d464eeb5342e8181779d8c490b4e124858ba2fff"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-sabre-rgb-pro-wireless",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-sabre-rgb-pro-wireless_5.35.2_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-rgb-pro-wireless_5.35.2_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.35.2",
+        "size": 467314,
+        "sha256": "4491c137fd538e3b46069c207b75e77de87503273068a0562bc0916cfd948bdd"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-scimitar",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-scimitar_5.34.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar_5.34.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.34.1",
+        "size": 1467896,
+        "sha256": "e78c533785768540c9525823ebe38bbf36f228fd5c1b9c1fe5278f9ccdf3f6cd"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-scimitar-elite-rgb",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-scimitar-elite-rgb_5.34.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-elite-rgb_5.34.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.34.1",
+        "size": 678063,
+        "sha256": "d076d09f2386543f8448635d922c9055c66f882154cb3c874feace1a1dd8bf49"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-scimitar-elite-rgb-ss",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-scimitar-elite-rgb-ss_5.34.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-elite-rgb-ss_5.34.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.34.1",
+        "size": 1060451,
+        "sha256": "469d9dee2a4973fc4b4f824eced03a5b1ccd131fb87947d0fd0717790a2dd397"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-scimitar-elite-rgb-wireless",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-scimitar-elite-rgb-wireless_5.35.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-elite-rgb-wireless_5.35.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.35.1",
+        "size": 333203,
+        "sha256": "87a43561b5c2add95b59698253f9fd270e5c278b6a2ae3d62382644614882c76"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-scimitar-elite-rgb-wireless-v2",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-scimitar-elite-rgb-wireless-v2_5.35.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-elite-rgb-wireless-v2_5.35.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.35.1",
+        "size": 1062228,
+        "sha256": "3963097bb4d5af2441ced8f0b1358015f2eb4ed5ab3ae5b4fdf6f186becd72e4"
+      },
+      {
+        "brand": "corsair",
+        "name": "dev-scimitar-pro-rgb",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/dev-scimitar-pro-rgb_5.34.1_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-pro-rgb_5.34.1_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.34.1",
+        "size": 1411969,
+        "sha256": "2c77fb10133e4ea638e83848928113a16b66af1711c477c1bea7e40c201a3cd0"
+      },
+      {
+        "brand": "corsair",
+        "name": "device-listing",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/device-listing_5.52.93_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/device-listing_5.52.93_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.52.93",
+        "size": 47438,
+        "sha256": "02f4ac8d87fc9879b2163c0ff8cccfedc0f1cea809b21e6c2c629a580ff4ed4a"
+      },
+      {
+        "brand": "corsair",
+        "name": "legacy-proto",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/legacy-proto_5.52.93_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/legacy-proto_5.52.93_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.52.93",
+        "size": 779814,
+        "sha256": "9da55225f934681cd999e78ad5812e2165e64282aa2f830f2ffe5292ff558a83"
+      },
+      {
+        "brand": "corsair",
+        "name": "usb-device-listing",
+        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/packages/usb-device-listing_5.52.93_win32-release-amd64.cuepkg",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/usb-device-listing_5.52.93_win32-release-amd64.cuepkg",
+        "status": "downloaded-new",
+        "version": "5.52.93",
+        "size": 43588,
+        "sha256": "b41c14e06bf662fc8d5c5e8524d19d5ab03044631b51e4cf1a74272af9613a0b"
+      },
+      {
+        "brand": "cooler-master",
+        "name": "MasterPlus1.9.6",
+        "url": "https://linkto.cm/masterplus",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/work-review/final/Driverless/.mouselab-local/pipelines/eloshapes-20260907/native/packages/cooler-master-masterplus.zip",
+        "status": "cache-revalidated",
+        "version": "1.9.6",
+        "size": 366120507,
+        "sha256": "821bd692ba9446a1048c4b2f5a705c7280398da48b7faf7e72bca7d5f1767675"
+      }
+    ],
+    "verification": {
+      "files": [
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/ghub-core.depot",
+          "sha256": "4f6f0cdbd1b43c42c76e873fa122cf413cff7c829bf43749cc6516fe34a3e40c",
+          "verified": true,
+          "bytes": 340515323
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/ghub-core_assets.depot",
+          "sha256": "c171cc8ae8e3131b80918b42ab2c2ab276949d9d66af82415c13cf4b60bc8468",
+          "verified": true,
+          "bytes": 22198999
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/ghub-driver_hid_mouse.depot",
+          "sha256": "3126e9042fa04cf1790f74d2c21767bb567bfbf76d57cc0df4089c70a5ec633a",
+          "verified": true,
+          "bytes": 1857003
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/GG121.0.0",
+          "sha256": "2fffd8fe5a22172f6d8c47bdcd79237c097f0691d6c7db531fa4d37e2dc21907",
+          "verified": true,
+          "bytes": 433340936
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/Swarm-II-1.0.0.59",
+          "sha256": "8809dcbdd8f34ec0e08a50c6441bc693b39f3290d456dae19adee0664fb92ea7",
+          "verified": true,
+          "bytes": 89543734
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/iCUE-bootstrapper",
+          "sha256": "7ecefe7badd2b80d33dce7a82d8abc4caf2404793f17c472b6d06a7cef8145b4",
+          "verified": true,
+          "bytes": 3392688
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/cuepkg-metadata",
+          "sha256": "bb2b4fc471ff3dd5d4eb170133afb70343de5bc3ce583cefd4299d2c0a026ce9",
+          "verified": true,
+          "bytes": 547637
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/RazerAppEngineSetup-v4.0.827.exe",
+          "sha256": "56b7865f424fb4f0c92d3abd210b128a6429df9b8b026cbb6c0f80945bdf4b06",
+          "verified": true,
+          "bytes": 220163576
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/RazerSynapse4-Web-v4.0.827.exe",
+          "sha256": "5444ebe7f56a3476d0ecd36c4c9476bec2c845836948be5fbb47319e357297d1",
+          "verified": true,
+          "bytes": 3253480
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/bragi-device-listing_5.52.93_win32-release-amd64.cuepkg",
+          "sha256": "fad926bf064c47d3fe1cad576ab2a7cf29172245ad696d67c8e5cf559d5f2555",
+          "verified": true,
+          "bytes": 190452
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/bragi-proto_5.52.93_win32-release-amd64.cuepkg",
+          "sha256": "713e450fa10b2fb8b4dc94a0b8b4a5b7e7e140b6f2449182c0dc05075263b925",
+          "verified": true,
+          "bytes": 1473533
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-nightsword-rgb_5.34.1_win32-release-amd64.cuepkg",
+          "sha256": "a1322f4109bae6ca156bddd00ac7683a8b7f0dda01f2828abc5feda86031d8e5",
+          "verified": true,
+          "bytes": 1665901
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre_5.34.1_win32-release-amd64.cuepkg",
+          "sha256": "05707388c8fa9bf64c5430c12d73c26b0d3e634cd136839929a11a2aacab5c27",
+          "verified": true,
+          "bytes": 538523
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-1_5.34.1_win32-release-amd64.cuepkg",
+          "sha256": "e3a2fcd8f33a924842144abb838db07de92f8654e7ce119ef391cebbffa2dd08",
+          "verified": true,
+          "bytes": 538590
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-2_5.34.1_win32-release-amd64.cuepkg",
+          "sha256": "21fa3166aac9565c230b8899730beafbaacf2ded0d5659212733764772aa3477",
+          "verified": true,
+          "bytes": 538577
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-pro_5.35.1_win32-release-amd64.cuepkg",
+          "sha256": "81580c9f994adf7367077d95ef2eb4999cb8b5ee2b3acb6d314e8640964584f9",
+          "verified": true,
+          "bytes": 501833
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-rgb_5.34.1_win32-release-amd64.cuepkg",
+          "sha256": "51a986831306f85476d2f5dc8b807bfc461467dd12f6c9187088c058d70385eb",
+          "verified": true,
+          "bytes": 538548
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-rgb-pro_5.35.1_win32-release-amd64.cuepkg",
+          "sha256": "b4eaed5ffa1bcd198cdf0aa2d464eeb5342e8181779d8c490b4e124858ba2fff",
+          "verified": true,
+          "bytes": 479824
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-sabre-rgb-pro-wireless_5.35.2_win32-release-amd64.cuepkg",
+          "sha256": "4491c137fd538e3b46069c207b75e77de87503273068a0562bc0916cfd948bdd",
+          "verified": true,
+          "bytes": 467314
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar_5.34.1_win32-release-amd64.cuepkg",
+          "sha256": "e78c533785768540c9525823ebe38bbf36f228fd5c1b9c1fe5278f9ccdf3f6cd",
+          "verified": true,
+          "bytes": 1467896
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-elite-rgb_5.34.1_win32-release-amd64.cuepkg",
+          "sha256": "d076d09f2386543f8448635d922c9055c66f882154cb3c874feace1a1dd8bf49",
+          "verified": true,
+          "bytes": 678063
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-elite-rgb-ss_5.34.1_win32-release-amd64.cuepkg",
+          "sha256": "469d9dee2a4973fc4b4f824eced03a5b1ccd131fb87947d0fd0717790a2dd397",
+          "verified": true,
+          "bytes": 1060451
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-elite-rgb-wireless_5.35.1_win32-release-amd64.cuepkg",
+          "sha256": "87a43561b5c2add95b59698253f9fd270e5c278b6a2ae3d62382644614882c76",
+          "verified": true,
+          "bytes": 333203
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-elite-rgb-wireless-v2_5.35.1_win32-release-amd64.cuepkg",
+          "sha256": "3963097bb4d5af2441ced8f0b1358015f2eb4ed5ab3ae5b4fdf6f186becd72e4",
+          "verified": true,
+          "bytes": 1062228
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/dev-scimitar-pro-rgb_5.34.1_win32-release-amd64.cuepkg",
+          "sha256": "2c77fb10133e4ea638e83848928113a16b66af1711c477c1bea7e40c201a3cd0",
+          "verified": true,
+          "bytes": 1411969
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/device-listing_5.52.93_win32-release-amd64.cuepkg",
+          "sha256": "02f4ac8d87fc9879b2163c0ff8cccfedc0f1cea809b21e6c2c629a580ff4ed4a",
+          "verified": true,
+          "bytes": 47438
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/legacy-proto_5.52.93_win32-release-amd64.cuepkg",
+          "sha256": "9da55225f934681cd999e78ad5812e2165e64282aa2f830f2ffe5292ff558a83",
+          "verified": true,
+          "bytes": 779814
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/packages/usb-device-listing_5.52.93_win32-release-amd64.cuepkg",
+          "sha256": "b41c14e06bf662fc8d5c5e8524d19d5ab03044631b51e4cf1a74272af9613a0b",
+          "verified": true,
+          "bytes": 43588
+        },
+        {
+          "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/work-review/final/Driverless/.mouselab-local/pipelines/eloshapes-20260907/native/packages/cooler-master-masterplus.zip",
+          "sha256": "821bd692ba9446a1048c4b2f5a705c7280398da48b7faf7e72bca7d5f1767675",
+          "verified": true,
+          "bytes": 366120507
+        }
+      ],
+      "checked": 29,
+      "mismatches": 0
+    },
+    "upstreamRepositories": [
+      {
+        "repo": "libratbag/libratbag",
+        "url": "https://github.com/libratbag/libratbag",
+        "commit": "8235b5bb6032dea15901ab58a8218956f4494d08",
+        "fixedUrl": "https://github.com/libratbag/libratbag/tree/8235b5bb6032dea15901ab58a8218956f4494d08",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/open-source/libratbag",
+        "fetchedAt": "2026-10-11T05:40:51.003681+00:00",
+        "recentCommits": [
+          "8235b5bb6032dea15901ab58a8218956f4494d08 2026-09-17T20:56:39+08:00 data: add ASUS TUF Gaming M3 Gen II",
+          "b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21 2026-08-13T10:19:46+08:00 data: add ASUS ROG Strix Impact III Wireless",
+          "e07d72e2a777f2e5ee1008fdbb9242b9a97423d1 2026-08-13T10:19:46+08:00 data: add ASUS ROG Strix Impact III",
+          "d93a8bc47496129f11b544aa5ea46f9d269c6bab 2026-08-13T10:19:40+08:00 asus: add support for the Omni receiver and new data layouts",
+          "1f4efda9553a5efbbd5be49def22f993ef1410ca 2026-08-12T19:07:56+01:00 swig: use the Python 3 C API instead of the removed PyInt_* aliases (#1878)",
+          "03afbe49f30a4fd18d830530685804eb3bd57c39 2026-07-17T19:17:19-07:00 data: enable INDEX_OFFSET on G502 X and G502 X Wireless",
+          "f9d15748416d80326d83fa756a80b5aa50ad43ea 2026-06-22T13:49:04-07:00 data: enable INDEX_OFFSET on the G502 X PLUS",
+          "b0f27792700e5fcf31607aaece7a89abb6e88fd3 2026-07-10T14:29:12-07:00 hidpp20: support multiple quirks per device",
+          "43f76eee6771c8ee373e285a98bfdeb1c1667432 2026-07-10T12:57:22-04:00 data: add Logitech G502 X Wireless through LS dongle (046d:409f)",
+          "54edb7e0a24e04cad5049c678691c57d9d4c4b9d 2026-07-10T09:52:10-07:00 fix: clear stale modifiers when binding keys (#1843)",
+          "2fb9a701e8c02bbe261eb141ff311a379837c63d 2026-02-03T20:49:22-06:00 data: add Glorious Model O Eternal (usb:3794:a000)",
+          "805e7fb77fb90dc5680aba39c710106c4b01f897 2026-03-04T15:23:37+01:00 feature: Add support for ASUS TUF GAMING M4 AIR",
+          "1e20248b6dead6de76a2889502a5695d689e0d05 2026-02-19T20:06:51+03:00 data: add ASUS TUF Mini WL",
+          "d7bbed2eb189789af9ad5bcaeeece7ac5a3bb5d8 2026-04-25T21:19:58+03:00 ci: pin black and ruff versions",
+          "874c01732a7d3c074baefd8055c0d3efe8c9a935 2026-01-11T10:51:40-06:00 hidpp20: add quirk to fix active profile index on some devices (#1799)",
+          "c5214d26336695d1414a6b4e32697f5b5a835089 2025-12-13T23:10:47-08:00 data: add G502 X Plus in wireless mode (usb:046d:4099) (#1728)",
+          "b61da302055e55554a0025f56a82254c33c81424 2025-10-09T23:50:42+01:00 data: add Logitech MX Master 4",
+          "e4184c2227226d1120380662645cbe4c508a93a8 2025-07-20T16:10:52+07:00 data: add ASUS ROG Keris (Wired)",
+          "78d1124c3e7b992470017ab8a5b5af009745fe4f 2024-02-10T17:06:13+01:00 data: add Logitech G705 Mouse",
+          "65d07ae4d11a6985f445d547ac6d008b6d7f5a35 2025-05-10T11:59:41+01:00 hidpp20: add G502X Plus (Wired) Support (#1693)"
+        ],
+        "sinceSeptember": "8235b5bb6032dea15901ab58a8218956f4494d08 2026-09-17T20:56:39+08:00 data: add ASUS TUF Gaming M3 Gen II\n\n data/devices/asus-tuf-gaming-m3-gen-ii.device | 12 ++++++++++++\n 1 file changed, 12 insertions(+)\n"
+      },
+      {
+        "repo": "pwr-Solaar/Solaar",
+        "url": "https://github.com/pwr-Solaar/Solaar",
+        "commit": "e7304c4c451cc9bb4f206a914844525e67856a28",
+        "fixedUrl": "https://github.com/pwr-Solaar/Solaar/tree/e7304c4c451cc9bb4f206a914844525e67856a28",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/open-source/Solaar",
+        "fetchedAt": "2026-10-11T05:40:51.231872+00:00",
+        "recentCommits": [
+          "e7304c4c451cc9bb4f206a914844525e67856a28 2026-08-17T17:53:01-07:00 Align the colons in the solaar show device summary",
+          "af90e44631c3ea815028e040a92e7f0a418af5d1 2026-08-16T14:42:44+02:00 i18n: add missing translations for Deutsch (German)",
+          "19e09a64089b605b551bef58079958cb1808280c 2026-08-15T23:50:15+02:00 i18n: adding Bosnian, Serbian, Italian and Catalan to solaar.desktop",
+          "8a941c55531fee06e5528291913970d0ebbc0b14 2026-07-16T22:39:53-07:00 Fix crash on exit from device cleanup during interpreter shutdown",
+          "ce88a22fbd5cfd0f0cd019563dba75b025d246bc 2026-07-07T21:00:18-07:00 perkey: add PRO X RAPID media top row layout",
+          "35aad431d1a731e0f4921d7edff977834a9438af 2026-07-12T02:34:50-07:00 receiver: close paired devices before dropping the handle",
+          "15ecd5a1a0dd0ec03081199d132ef3225aae6310 2026-07-17T10:19:52+03:00 Update Swedish translation",
+          "5e4ae7261eb922d7b8d8e0df73756c32eab32821 2026-07-04T12:02:42-04:00 device: add descriptor for K380",
+          "47cfc7e3724db152bc2a8d6a4cb9668ed31a3a03 2026-06-20T08:11:32-04:00 cli: close devices before shutdown in show",
+          "b2afd88129533997eb3112fe9b8e75e6d9e2b1b4 2026-06-28T09:55:10-04:00 release 1.1.20",
+          "0ecae9f388aab0661025e169ad731eea74a2a826 2026-06-19T15:26:26+02:00 Update French translation (for release 1.1.20)",
+          "898349c403e9ab3d39e112265e4ffda795809b4a 2026-06-17T08:47:06-04:00 release 1.1.20.rc3",
+          "dadecb772aa82f4531d0c6303bd0b1648e80258f 2026-06-11T20:50:43+01:00 po: add Irish translation (#3256)",
+          "3d1e5020962b8bb09baa1964cbff0245480055dd 2026-06-02T21:12:15-04:00 ui: don't use old settings when reusing sboxes",
+          "74181125fe9ff925223bf8ff3fde45c497dd9118 2026-06-01T18:57:40-04:00 debug: add warning statements to determine reason for feature request failure",
+          "189a50e9264e510992a82bcdfea1c0e991bcd2d9 2026-05-30T01:58:11-07:00 perkey layouts: add POUND and ISO_BACKSLASH cells to MAIN_ISO",
+          "f68230b83d2ea83c222e1bdfc7f404777f78dc1b 2026-05-28T01:00:18+01:00 cli/config: wrap argv in list for Gio.Application.run (PyGObject 3.56)",
+          "7647cea478282bcd17ab65d919296e1393213115 2026-05-24T23:48:53+02:00 po: Update Polish translation (#3236)",
+          "be45e15552e516404a42a894d0af670988768fac 2026-05-12T07:21:17-04:00 release 1.1.20rc2",
+          "02fa95e622ecb5489a966b85e21b78f5074f7479 2026-03-14T11:07:55-04:00 release 1.1.20rc1"
+        ],
+        "sinceSeptember": ""
+      },
+      {
+        "repo": "ckb-next/ckb-next",
+        "url": "https://github.com/ckb-next/ckb-next",
+        "commit": "833ab50951e230674bda02e8448ef6ef365dfd81",
+        "fixedUrl": "https://github.com/ckb-next/ckb-next/tree/833ab50951e230674bda02e8448ef6ef365dfd81",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/open-source/ckb-next",
+        "fetchedAt": "2026-10-11T05:40:51.509984+00:00",
+        "recentCommits": [
+          "833ab50951e230674bda02e8448ef6ef365dfd81 2026-07-20T15:06:03+02:00 Merge remote-tracking branch 'ewhac/animation/plasma'",
+          "167358cffc4dd27672ac56b9b6e7ea7c1a655b3c 2025-11-13T09:55:40-08:00 New animation - Plasma",
+          "542a6b052e164bfb59cb6c45731c32565f683ac0 2026-07-10T23:56:52+03:00 Merge branch 'fix/k70-core-rgb-media-keys'",
+          "d4c07dcde656bbccbfca85144843d8fed098429b 2026-06-02T17:43:44+02:00 gui: keyaction - Make the dial on the K70 CORE RGB behave like the volume barrel",
+          "444a2503679999be16a74bd1e4a8632107244c23 2026-06-01T18:51:52+02:00 gui: keymap - Revise UI definition for the K70 CORE RGB",
+          "5f489ba71b64ee6536d9bda8009859b5be577105 2026-06-02T14:54:11+02:00 daemon: input, keymap - Vacant keymap slot 129",
+          "e50401edf6154de476242c81a0de6a90fff91398 2026-06-01T18:48:15+02:00 daemon: keymap_patch - Update K70 CORE RGB",
+          "917d2137bce2dd81cb9fbff4067c92cd80e8df89 2026-06-01T18:47:57+02:00 gui: keymap - Fix indentation of K70 CORE RGB definition",
+          "5edd3c14810c1aa93be5adde471071b97ef108b4 2026-06-02T14:41:33+03:00 scripts: Add update_changelog.sh",
+          "82393e1e0b266f5c8981fbbce93d749ccc7e3f64 2026-06-01T10:58:42+03:00 Merge remote-tracking branch 'fleischie/CKB-1322/fix-macro-delay'",
+          "37e511356b7ce9f95a6c334e8331a8733a49e13d 2026-06-01T09:52:08+02:00 gui: rebindwidget - Make macro repetition delay a minimum of 1ms",
+          "b9e6df320cb73cfd7c7be74169a373531de36554 2026-06-01T09:49:58+02:00 gui: Guard against accessing unavailable macro delay content",
+          "69e0a822649d7540061d0a7171fa635bdf9f6377 2026-05-26T21:20:58+03:00 Merge remote-tracking branch 'fleischie/CKB-1277/copy-buttons'",
+          "1fddf7bed840f8fe6a28eba74e8bb0b2a22f0620 2026-05-26T21:08:37+03:00 gui: Add Greek DaemonWarnDialog translations",
+          "a9cdfaf2dd1933026043a43cc8332a47aa9cd6d4 2026-05-26T11:07:25+02:00 gui: resources - Add german translations for DaemonWarnDialog",
+          "801535bc7b5c3e3c62a032f0337b0717fc990ca4 2026-05-26T11:07:07+02:00 gui: resources - Add DaemonWarnDialog translation files",
+          "97a63ea92c432cd862838530b0ab63fd845671d2 2026-03-10T09:59:44+01:00 gui: Implement Daemon Warn Dialog",
+          "389af0b63c88fd055427d0d9324f9d0af540ef1e 2026-05-26T00:38:14+03:00 Merge remote-tracking branch 'fleischie/chore/add-missing-de-translations'",
+          "8ecca15a7cf7f6866b6290cdfc6fd1634e7575aa 2026-02-13T14:16:28+01:00 gui: translations - Add german versions of unfinished items",
+          "e4e569d14352dbb056ad4aec0403dfe3d56d09a3 2026-05-26T00:01:25+03:00 gui: Update translation files"
+        ],
+        "sinceSeptember": ""
+      },
+      {
+        "repo": "Keychron/zgm",
+        "url": "https://github.com/Keychron/zgm",
+        "commit": "e77d7383750c3b10bf0d52a354886962e7698ec0",
+        "fixedUrl": "https://github.com/Keychron/zgm/tree/e77d7383750c3b10bf0d52a354886962e7698ec0",
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/open-source/zgm",
+        "fetchedAt": "2026-10-11T05:40:50.415530+00:00",
+        "recentCommits": [
+          "e77d7383750c3b10bf0d52a354886962e7698ec0 2026-04-13T23:04:17+08:00 Update index.html",
+          "bfb6e306f68332818ae159538307b4834a1b2d85 2026-04-12T01:31:26+08:00 Update styles.css",
+          "6fd5c477eb63bdc80d6502b7b56d5cc616630b3d 2026-04-12T01:31:16+08:00 Update index.html",
+          "11614a41b02408ca4cfc56638b63ec0749b03e47 2026-04-12T01:29:11+08:00 add email subscribe",
+          "0c77752ba7bd5101aa1376f2a165ae9718f98d59 2026-04-12T00:28:27+08:00 add favicon",
+          "f91513dab745019073d9f1f21ae1078980e69589 2026-04-12T00:25:01+08:00 Update index.html",
+          "476c5ae385bc6d9997e074dd29f44576eb719e6e 2026-04-12T00:22:57+08:00 Update index.html",
+          "d49be4bed28eac007c9378df173f5bfeccd7811f 2026-04-12T00:20:44+08:00 Update index.html",
+          "5304232253a1851e998a287b0bd86a348cbea7d8 2026-04-11T22:32:15+08:00 Update index.html",
+          "64289478bf5ff7eea40cc53d643712a35ebaf487 2026-04-11T22:30:22+08:00 Update index.html",
+          "1a8c8117cba38263c40e1762bb73ffe08bc9153e 2026-04-11T22:00:21+08:00 Create CNAME",
+          "76f5f90ae1bc322ca58802637f648bc6b289314a 2026-04-11T22:00:09+08:00 Delete CNAME",
+          "6f34b42d3cbb976127c4bc6f4a9144545592aca4 2026-04-11T10:00:31+08:00 Create CNAME",
+          "d893d94129dea91318ef94154c5cd1994ab47f10 2026-04-10T18:31:50+08:00 feat: 添加ZGM固件官网的初始版本",
+          "c160ac1ee97b3a973bbcadbb2956083b746cbb8c 2026-04-06T18:43:20+08:00 adding more content",
+          "cb3d248d7a4355b991a31f4427c4d911167d8400 2026-04-05T11:53:22+08:00 Update README.md",
+          "14eef577bbd6ed1e24054c3b430b0ee63962314c 2026-04-05T11:51:03+08:00 Expand README with community rationale",
+          "fd24871d21a2801ff343742020f7be24e53adbdd 2026-04-05T11:30:32+08:00 Update README.md",
+          "07ca0241afa3bc4c12e09951ec1c27b23625b029 2026-04-05T11:29:17+08:00 Update README.md",
+          "e093c3e6e566d8891096ea198f7aba42d357e5da 2026-04-05T11:28:57+08:00 Update README.md"
+        ],
+        "sinceSeptember": ""
+      }
+    ]
+  },
+  "openmouse": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-10-11 05:45:06 UTC",
+    "method": "Read-only GitHub live API and fixed-commit file inspection; no upstream code executed; full recursive trees have truncated=false.",
+    "protocol": {
+      "base": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "head": "a2e4aa5fc21a844601fba1fe3611f1dc368f2a94",
+      "aheadBy": 233,
+      "oldBlobCount": 241,
+      "newBlobCount": 479,
+      "oldRegistryRows": 49,
+      "newRegistryRows": 80,
+      "addedClients": [
+        {
+          "brand": "IPI",
+          "client": "BytechHidClient"
+        },
+        {
+          "brand": "ASUS",
+          "client": "AsusHidClient"
+        },
+        {
+          "brand": "Dareu",
+          "client": "DareuHidClient"
+        },
+        {
+          "brand": "Redragon",
+          "client": "RedragonHidClient"
+        },
+        {
+          "brand": "Redragon",
+          "client": "RedragonM690ProHidClient"
+        },
+        {
+          "brand": "Fater",
+          "client": "FaterHidClient"
+        },
+        {
+          "brand": "Motospeed",
+          "client": "MotospeedHidClient"
+        },
+        {
+          "brand": "Corsair",
+          "client": "CorsairBragiHidClient"
+        },
+        {
+          "brand": "Pulsar",
+          "client": "PulsarAresonHidClient"
+        },
+        {
+          "brand": "GravaStar",
+          "client": "GravaStarHidClient"
+        },
+        {
+          "brand": "VAXEE",
+          "client": "VaxeeHidClient"
+        },
+        {
+          "brand": "WLMouse",
+          "client": "WLMouseBeastX4kHidClient"
+        },
+        {
+          "brand": "Noir Gear",
+          "client": "NoirM1NexHidClient"
+        },
+        {
+          "brand": "Lamzu",
+          "client": "LamzuAtlantisHidClient"
+        },
+        {
+          "brand": "RAWM",
+          "client": "RawmHidClient"
+        },
+        {
+          "brand": "Delux",
+          "client": "DeluxHidClient"
+        },
+        {
+          "brand": "Keychron",
+          "client": "Keychron8kHidClient"
+        },
+        {
+          "brand": "Keychron",
+          "client": "Keychron1kHidClient"
+        },
+        {
+          "brand": "Keychron",
+          "client": "Keychron4kHidClient"
+        },
+        {
+          "brand": "Keychron",
+          "client": "Keychron8kNordicHidClient"
+        },
+        {
+          "brand": "G-Wolves",
+          "client": "GWolvesXviHidClient"
+        },
+        {
+          "brand": "SteelSeries",
+          "client": "SteelSeriesAerox3WirelessHidClient"
+        },
+        {
+          "brand": "Glorious",
+          "client": "GloriousCore2HidClient"
+        },
+        {
+          "brand": "MCHOSE",
+          "client": "MchoseA5ProMaxHidClient"
+        },
+        {
+          "brand": "MCHOSE",
+          "client": "MchoseV3HidClient"
+        },
+        {
+          "brand": "AJAZZ",
+          "client": "AjazzHidClient"
+        },
+        {
+          "brand": "Incott",
+          "client": "IncottHidClient"
+        },
+        {
+          "brand": "HyperX",
+          "client": "HyperXHidClient"
+        },
+        {
+          "brand": "Ryunix",
+          "client": "KyuProMx1Client"
+        },
+        {
+          "brand": "Rapoo",
+          "client": "RapooHidClient"
+        },
+        {
+          "brand": "Cooler Master",
+          "client": "CoolerMasterHidClient"
+        },
+        {
+          "brand": "AJAZZ",
+          "client": "AjazzAk820HidClient"
+        }
+      ],
+      "removedClients": [
+        {
+          "brand": "Keychron",
+          "client": "KeychronM6HidClient"
+        }
+      ],
+      "addedFiles": [
+        ".github/workflows/release.yml",
+        "LICENSE",
+        "captures/ajazz-aj179-pro.json",
+        "captures/atk-a9-plus-nk/receiver-1.30.json",
+        "captures/atk-a9-plus-nk/receiver.json",
+        "captures/atk-a9-plus-nk/sensor-mode.json",
+        "captures/atk-a9-plus-nk/wired-1.30.json",
+        "captures/atk-a9-plus-nk/wired.json",
+        "captures/atk-x1-pro-max/receiver.json",
+        "captures/atk-x1-pro-max/wired.json",
+        "captures/attackshark-x11/README.md",
+        "captures/coolermaster-mm711/README.md",
+        "captures/coolermaster-mm711/get-debounce.hex",
+        "captures/coolermaster-mm711/get-dpi-level.hex",
+        "captures/coolermaster-mm711/get-performance.hex",
+        "captures/coolermaster-mm711/get-polling.hex",
+        "captures/coolermaster-mm711/handshake.hex",
+        "captures/coolermaster-mm711/set-polling.hex",
+        "captures/corsair-ironclaw-rgb-wireless/README.md",
+        "captures/corsair-ironclaw-rgb-wireless/dpi-slider.hex",
+        "captures/corsair-ironclaw-rgb-wireless/usb-descriptors.txt",
+        "captures/delux-m600-pro/README.md",
+        "captures/delux-m600-pro/descriptors.hex",
+        "captures/delux-m600-pro/get-feature.txt",
+        "captures/delux-m600-pro/openmouse-hardware-test-wired.json",
+        "captures/delux-m600-pro/openmouse-hardware-test-wireless.json",
+        "captures/delux-m600-pro/receiver-timing.txt",
+        "captures/delux-m600-pro/windows-bridge.txt",
+        "captures/delux-m600-pro/windows-webhid.txt",
+        "captures/delux-m600-pro/writes.json",
+        "captures/glorious-o2-pro-4k8k-wired/README.md",
+        "captures/glorious-o2-pro-4k8k-wired/core-session.hex",
+        "captures/glorious-o2-pro-4k8k-wired/dpi-button-reports.hex",
+        "captures/incott-8k-wireless/README.md",
+        "captures/incott-8k-wireless/device-enumeration.txt",
+        "captures/incott-8k-wireless/input-report-battery.hex",
+        "captures/incott-8k-wireless/macro-upload-2026-09-11.hex",
+        "captures/incott-8k-wireless/profile-index-2026-09-11.hex",
+        "captures/incott-8k-wireless/query-sweep-0x80-0x8f.hex",
+        "captures/incott-8k-wireless/repeatability.hex",
+        "captures/incott-8k-wireless/targeted-reads.hex",
+        "captures/incott-8k-wireless/vendor-tool-session-2026-09-10.hex",
+        "captures/incott-8k-wireless/vendor-tool-session.hex",
+        "captures/incott-8k-wireless/wired-device-enumeration.txt",
+        "captures/incott-8k-wireless/wired-dpi-ceiling-2026-09-11.hex",
+        "captures/incott-8k-wireless/write-roundtrip.hex",
+        "captures/rapoo-vt9-pro/README.md",
+        "captures/rapoo-vt9-pro/sweep-2026-09-29.txt",
+        "captures/razer-deathadder-v3-pro/README.md",
+        "captures/razer-deathadder-v3-pro/wired-write-results-2026-09-15.json",
+        "captures/razer-deathadder-v3-pro/wired-write-roundtrip-2026-09-15.hex",
+        "captures/razer-deathadder-v3-pro/write-results-2026-09-15.json",
+        "captures/razer-deathadder-v3-pro/write-roundtrip-2026-09-15.hex",
+        "captures/razer-diamondback-chroma/README.md",
+        "captures/razer-diamondback-chroma/hardware-test-2026-09-30.json",
+        "captures/redragon-m612/README.md",
+        "captures/redragon-m612/openmouse-hardware-test.json",
+        "captures/redragon-m612/rdcfg-startup-push.hex",
+        "captures/redragon-m690-pro/README.md",
+        "captures/redragon-m690-pro/app-startup-cable-fw295.hex",
+        "captures/redragon-m690-pro/app-startup-cable-fw297.hex",
+        "captures/redragon-m690-pro/app-startup-receiver-factory.hex",
+        "captures/redragon-m690-pro/app-startup-receiver.hex",
+        "captures/redragon-m690-pro/bridge-receiver-session.hex",
+        "captures/redragon-m690-pro/button-remaps-cable.hex",
+        "captures/redragon-m690-pro/cable-charge-state.hex",
+        "captures/redragon-m690-pro/chrome-report5-stall.hex",
+        "captures/redragon-m690-pro/dpi-button-events.hex",
+        "captures/redragon-m690-pro/dpi-colours-cable.hex",
+        "captures/redragon-m690-pro/dpi-stage-edits-cable.hex",
+        "captures/redragon-m690-pro/keyboard-keys-receiver.hex",
+        "captures/redragon-m690-pro/lighting-edits-cable.hex",
+        "captures/redragon-m690-pro/macro-assign-cable.hex",
+        "captures/redragon-m690-pro/openmouse-hardware-test-bridge-wired.json",
+        "captures/redragon-m690-pro/openmouse-hardware-test-bridge-wireless.json",
+        "captures/redragon-m690-pro/openmouse-hardware-test-wired.json",
+        "captures/redragon-m690-pro/openmouse-hardware-test-wireless.json",
+        "captures/redragon-m690-pro/openmouse-receiver-session.hex",
+        "captures/redragon-m690-pro/polling-125-to-500-cable.hex",
+        "captures/redragon-m690-pro/receiver-offline-apply.hex",
+        "captures/redragon-m690-pro/receiver-polling-and-standby.hex",
+        "captures/redragon-m690-pro/report-descriptors.hex",
+        "docs/ajazz-aj179-pro.md",
+        "docs/ajazz-nj07.md",
+        "docs/asus-gladius-ii-testing.md",
+        "docs/attackshark-x11-testing.md",
+        "docs/dareu-a950-pro-mg.md",
+        "docs/delux-m600-pro-testing.md",
+        "docs/diamondback-custom-lighting.md",
+        "docs/fater-mcr-9000b.md",
+        "docs/glorious-o2-pro-4k8k.md",
+        "docs/incott-testing.md",
+        "docs/intellimouse-limitation.md",
+        "docs/lamzu-atlantis-testing.md",
+        "docs/lunafury-testing.md",
+        "docs/mchose-a5-gen1.md",
+        "docs/noir-m2-nex-testing.md",
+        "docs/pulsar-x2a-v3-testing.md",
+        "docs/rapoo-vt9-pro-testing.md",
+        "docs/rawm-testing.md",
+        "docs/redragon-m612-testing.md",
+        "docs/redragon-m690-pro-testing.md",
+        "docs/redragon-m724-testing.md",
+        "docs/vaxee-testing.md",
+        "docs/vxe-r1-pro-max-testing.md",
+        "scripts/fast-test-timers.mjs",
+        "src/ajazz/ak820.ts",
+        "src/ajazz/index.ts",
+        "src/asus/devices.ts",
+        "src/asus/index.ts",
+        "src/asus/omni.ts",
+        "src/bytech/index.ts",
+        "src/compx/x11-dpi.ts",
+        "src/coolermaster/index.test.ts",
+        "src/coolermaster/index.ts",
+        "src/corsair/bragi.test.ts",
+        "src/corsair/bragi.ts",
+        "src/dareu/index.test.ts",
+        "src/dareu/index.ts",
+        "src/delux/index.ts",
+        "src/drivers/ajazz/ak820-hid.test.ts",
+        "src/drivers/ajazz/ak820-hid.ts",
+        "src/drivers/ajazz/hid.test.ts",
+        "src/drivers/ajazz/hid.ts",
+        "src/drivers/asus/hid.test.ts",
+        "src/drivers/asus/hid.ts",
+        "src/drivers/atk/bitmouse-hid.test.ts",
+        "src/drivers/atk/device-catalog.generated.ts",
+        "src/drivers/atk/device-catalog.test.ts",
+        "src/drivers/atk/r1-pro-max-hid.test.ts",
+        "src/drivers/attackshark/dpi.test.ts",
+        "src/drivers/bytech/hid.test.ts",
+        "src/drivers/bytech/hid.ts",
+        "src/drivers/coolermaster/hid.test.ts",
+        "src/drivers/coolermaster/hid.ts",
+        "src/drivers/corsair/bragi-hid.test.ts",
+        "src/drivers/corsair/bragi-hid.ts",
+        "src/drivers/dareu/hid.test.ts",
+        "src/drivers/dareu/hid.ts",
+        "src/drivers/delux/hid.test.ts",
+        "src/drivers/delux/hid.ts",
+        "src/drivers/endgame/egg-op1-hid.test.ts",
+        "src/drivers/fater/hid.test.ts",
+        "src/drivers/fater/hid.ts",
+        "src/drivers/gearhub/bluetooth.test.ts",
+        "src/drivers/glorious/core2-hid.test.ts",
+        "src/drivers/glorious/core2-hid.ts",
+        "src/drivers/glorious/core2-protocol.test.ts",
+        "src/drivers/glorious/hid.test.ts",
+        "src/drivers/gravastar/hid.test.ts",
+        "src/drivers/gravastar/hid.ts",
+        "src/drivers/gravastar/products.ts",
+        "src/drivers/gwolves/magnetic.test.ts",
+        "src/drivers/gwolves/xvi-hid.test.ts",
+        "src/drivers/gwolves/xvi-hid.ts",
+        "src/drivers/hyperx/hid.test.ts",
+        "src/drivers/hyperx/hid.ts",
+        "src/drivers/incott/hid.test.ts",
+        "src/drivers/incott/hid.ts",
+        "src/drivers/keychron/launcher-mouse.test.ts",
+        "src/drivers/keychron/launcher-mouse.ts",
+        "src/drivers/keychron/mouse-1k-hid.test.ts",
+        "src/drivers/keychron/mouse-1k-hid.ts",
+        "src/drivers/keychron/mouse-4k-hid.test.ts",
+        "src/drivers/keychron/mouse-4k-hid.ts",
+        "src/drivers/keychron/mouse-8k-hid.test.ts",
+        "src/drivers/keychron/mouse-8k-hid.ts",
+        "src/drivers/keychron/mouse-8k-nordic-hid.test.ts",
+        "src/drivers/keychron/mouse-8k-nordic-hid.ts",
+        "src/drivers/lamzu-atlantis/client.test.ts",
+        "src/drivers/lamzu-atlantis/hid.test.ts",
+        "src/drivers/lamzu-atlantis/hid.ts",
+        "src/drivers/lamzu-atlantis/protocol.test.ts",
+        "src/drivers/lamzu/lunafury.test.ts",
+        "src/drivers/lamzu/magnetic.test.ts",
+        "src/drivers/logitech/dfu.test.ts",
+        "src/drivers/logitech/dfu.ts",
+        "src/drivers/logitech/smart-shift.test.ts",
+        "src/drivers/magnetic.ts",
+        "src/drivers/mchose/a5-gen1-hid.test.ts",
+        "src/drivers/mchose/a5-gen1-hid.ts",
+        "src/drivers/mchose/v3-hid.test.ts",
+        "src/drivers/mchose/v3-hid.ts",
+        "src/drivers/motospeed/hid.test.ts",
+        "src/drivers/motospeed/hid.ts",
+        "src/drivers/noir/m1-nex-hid.test.ts",
+        "src/drivers/noir/m1-nex-hid.ts",
+        "src/drivers/pulsar/pulsar-areson-hid.test.ts",
+        "src/drivers/pulsar/pulsar-areson-hid.ts",
+        "src/drivers/rapoo/hid.test.ts",
+        "src/drivers/rapoo/hid.ts",
+        "src/drivers/rawm/hid.test.ts",
+        "src/drivers/rawm/hid.ts",
+        "src/drivers/redragon/hid.test.ts",
+        "src/drivers/redragon/hid.ts",
+        "src/drivers/redragon/m612.test.ts",
+        "src/drivers/redragon/m690-pro-hid.ts",
+        "src/drivers/redragon/m690-pro.test.ts",
+        "src/drivers/ryunix/kyu-pro-mx1-hid.test.ts",
+        "src/drivers/ryunix/kyu-pro-mx1-hid.ts",
+        "src/drivers/steelseries/aerox3-wireless-hid.test.ts",
+        "src/drivers/steelseries/aerox3-wireless-hid.ts",
+        "src/drivers/vaxee/hid.test.ts",
+        "src/drivers/vaxee/hid.ts",
+        "src/drivers/wlmouse/beast-x-4k-hid.test.ts",
+        "src/drivers/wlmouse/beast-x-4k-hid.ts",
+        "src/fater/index.ts",
+        "src/gearhub/index.test.ts",
+        "src/glorious-core2/index.ts",
+        "src/gwolves/magnetic.test.ts",
+        "src/hyperx/index.ts",
+        "src/incott/index.test.ts",
+        "src/incott/index.ts",
+        "src/lamzu/atlantis.ts",
+        "src/lamzu/lunafury.test.ts",
+        "src/lamzu/lunafury.ts",
+        "src/lamzu/magnetic.ts",
+        "src/mchose/a5-gen1.test.ts",
+        "src/mchose/a5-gen1.ts",
+        "src/mchose/v3-buttons.ts",
+        "src/mchose/v3.test.ts",
+        "src/mchose/v3.ts",
+        "src/motospeed/index.test.ts",
+        "src/motospeed/index.ts",
+        "src/rapoo/index.test.ts",
+        "src/rapoo/index.ts",
+        "src/rawm/index.test.ts",
+        "src/rawm/index.ts",
+        "src/razer/custom-frame.test.ts",
+        "src/redragon/index.ts",
+        "src/redragon/keys.ts",
+        "src/redragon/m690-pro.ts",
+        "src/ryunix/index.ts",
+        "src/ryunix/kyu-pro-mx1.test.ts",
+        "src/ryunix/kyu-pro-mx1.ts",
+        "src/steelseries/aerox3-wireless.test.ts",
+        "src/steelseries/aerox3-wireless.ts",
+        "src/vaxee/index.test.ts",
+        "src/vaxee/index.ts",
+        "src/wlmouse/beast-x-4k.ts"
+      ],
+      "removedFiles": [
+        "src/drivers/keychron/m6-hid.test.ts",
+        "src/drivers/keychron/m6-hid.ts"
+      ],
+      "unchangedRelevantFiles": [
+        {
+          "path": "src/drivers/ninjutso/hid.ts",
+          "blobSha": "080c9ab4d980ade188c8f2e0e2355e81706315b7",
+          "currentBlobSha": "080c9ab4d980ade188c8f2e0e2355e81706315b7"
+        },
+        {
+          "path": "src/ninjutso/index.ts",
+          "blobSha": "1db568e1e8ecf4bfbc8070ae73afa4f3b6ef35ac",
+          "currentBlobSha": "1db568e1e8ecf4bfbc8070ae73afa4f3b6ef35ac"
+        }
+      ],
+      "compareApiFileListIsTruncatedAt": 300
+    },
+    "app": {
+      "base": "02cfaebae97f42f09c201aa881e74a0965230279",
+      "head": "bfc5d81be482a46d34616641336720f88ce3cdad",
+      "aheadBy": 464,
+      "oldRecordCount": 226,
+      "newRecordCount": 663,
+      "statusCounts": {
+        "supported": 142,
+        "driver": 46,
+        "likely": 100,
+        "unknown": 32,
+        "pr": 8,
+        "bridge": 14,
+        "quickwin": 1,
+        "pending": 320
+      },
+      "recordComparisonKey": "Exact brand/model text; label removal is not necessarily removal of hardware support.",
+      "addedRecords": [
+        {
+          "brand": "Logitech",
+          "model": "G303 Shroud Edition"
+        },
+        {
+          "brand": "Logitech",
+          "model": "G903 Lightspeed"
+        },
+        {
+          "brand": "Logitech",
+          "model": "G703 Lightspeed"
+        },
+        {
+          "brand": "Logitech",
+          "model": "PRO X SUPERLIGHT 2"
+        },
+        {
+          "brand": "Logitech",
+          "model": "PRO X SUPERLIGHT 2 SE"
+        },
+        {
+          "brand": "Logitech",
+          "model": "PRO X SUPERLIGHT 2 DEX"
+        },
+        {
+          "brand": "Logitech",
+          "model": "PRO X2 SUPERSTRIKE"
+        },
+        {
+          "brand": "Logitech",
+          "model": "G604 LIGHTSPEED"
+        },
+        {
+          "brand": "Logitech",
+          "model": "MX Anywhere 3S"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M724 K1NG 1K"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M690 PRO"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "NJ07 MC"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "NJ08 MC"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "NJ07 MC PRO"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "NJ08 MC PRO"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "NJ07"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "NJ08"
+        },
+        {
+          "brand": "Ryunix",
+          "model": "KYU Pro MX1"
+        },
+        {
+          "brand": "Delux",
+          "model": "M800 Mini"
+        },
+        {
+          "brand": "Dareu",
+          "model": "A950 PRO Mg"
+        },
+        {
+          "brand": "IPI",
+          "model": "Float 88"
+        },
+        {
+          "brand": "Lingbao",
+          "model": "M5 Pro"
+        },
+        {
+          "brand": "Razer",
+          "model": "Cobra Pro"
+        },
+        {
+          "brand": "Razer",
+          "model": "Abyssus 1800"
+        },
+        {
+          "brand": "Razer",
+          "model": "Abyssus 2000"
+        },
+        {
+          "brand": "Razer",
+          "model": "Abyssus 2014"
+        },
+        {
+          "brand": "Razer",
+          "model": "Abyssus Elite (D.Va Edition)"
+        },
+        {
+          "brand": "Razer",
+          "model": "Abyssus Essential"
+        },
+        {
+          "brand": "Razer",
+          "model": "Abyssus V2"
+        },
+        {
+          "brand": "Razer",
+          "model": "Atheris"
+        },
+        {
+          "brand": "Razer",
+          "model": "Basilisk Mobile"
+        },
+        {
+          "brand": "Razer",
+          "model": "Basilisk V2"
+        },
+        {
+          "brand": "Razer",
+          "model": "Basilisk V3 35K"
+        },
+        {
+          "brand": "Razer",
+          "model": "Basilisk V3 Pro 35K"
+        },
+        {
+          "brand": "Razer",
+          "model": "Basilisk V3 Pro 35K Phantom Green"
+        },
+        {
+          "brand": "Razer",
+          "model": "DeathAdder 1800"
+        },
+        {
+          "brand": "Razer",
+          "model": "DeathAdder 2000"
+        },
+        {
+          "brand": "Razer",
+          "model": "DeathAdder 2013"
+        },
+        {
+          "brand": "Razer",
+          "model": "DeathAdder 3500"
+        },
+        {
+          "brand": "Razer",
+          "model": "DeathAdder Chroma"
+        },
+        {
+          "brand": "Razer",
+          "model": "DeathAdder V2 Lite"
+        },
+        {
+          "brand": "Razer",
+          "model": "DeathAdder V2 Mini"
+        },
+        {
+          "brand": "Razer",
+          "model": "DeathAdder V3 HyperSpeed"
+        },
+        {
+          "brand": "Razer",
+          "model": "Diamondback Chroma"
+        },
+        {
+          "brand": "Razer",
+          "model": "Imperator 2012"
+        },
+        {
+          "brand": "Razer",
+          "model": "Lancehead"
+        },
+        {
+          "brand": "Razer",
+          "model": "Lancehead Tournament Edition"
+        },
+        {
+          "brand": "Razer",
+          "model": "Lancehead Wireless"
+        },
+        {
+          "brand": "Razer",
+          "model": "Mamba"
+        },
+        {
+          "brand": "Razer",
+          "model": "Mamba 2012"
+        },
+        {
+          "brand": "Razer",
+          "model": "Mamba Elite"
+        },
+        {
+          "brand": "Razer",
+          "model": "Mamba Tournament Edition"
+        },
+        {
+          "brand": "Razer",
+          "model": "Mamba Wireless"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga 2012"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga 2014"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga Chroma"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga Epic"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga Epic Chroma"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga Hex"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga Hex (Red)"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga Hex V2"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga Left-Handed Edition 2020"
+        },
+        {
+          "brand": "Razer",
+          "model": "Naga Pro"
+        },
+        {
+          "brand": "Razer",
+          "model": "Orochi"
+        },
+        {
+          "brand": "Razer",
+          "model": "Orochi 2013"
+        },
+        {
+          "brand": "Razer",
+          "model": "Ouroboros 2012"
+        },
+        {
+          "brand": "Razer",
+          "model": "Pro Click"
+        },
+        {
+          "brand": "Razer",
+          "model": "Pro Click Mini"
+        },
+        {
+          "brand": "Razer",
+          "model": "Pro Click V2"
+        },
+        {
+          "brand": "Razer",
+          "model": "Pro Click V2 Vertical Edition"
+        },
+        {
+          "brand": "Razer",
+          "model": "Taipan"
+        },
+        {
+          "brand": "Razer",
+          "model": "Viper Mini Signature Edition"
+        },
+        {
+          "brand": "HyperX",
+          "model": "Pulsefire Haste"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "Rival 3 (wired)"
+        },
+        {
+          "brand": "Corsair",
+          "model": "Ironclaw RGB Wireless"
+        },
+        {
+          "brand": "VXE",
+          "model": "R1 Pro Max"
+        },
+        {
+          "brand": "VXE",
+          "model": "R1 (SE)"
+        },
+        {
+          "brand": "ATK",
+          "model": "F1 Ultimate 2.0"
+        },
+        {
+          "brand": "ATK",
+          "model": "A9 Mini +"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "XE Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "NP-01S Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "AX Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "NP-01 Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "XE-S Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "XE-S-L Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "VAXEE x Ninjutso Sora"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "E1 Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "NP-01S V2 Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "XE V2 Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "NP-01S Ergo Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "NP-01S V3 Wireless"
+        },
+        {
+          "brand": "VAXEE",
+          "model": "NP-01 Ergo Wireless"
+        },
+        {
+          "brand": "Lamzu",
+          "model": "Atlantis (shared family ids)"
+        },
+        {
+          "brand": "LunaFury",
+          "model": "LUNA33"
+        },
+        {
+          "brand": "LunaFury",
+          "model": "TYPE33"
+        },
+        {
+          "brand": "Asus",
+          "model": "ROG Gladius II P502"
+        },
+        {
+          "brand": "Incott",
+          "model": "G23 V2 (SE / Pro)"
+        },
+        {
+          "brand": "Incott",
+          "model": "GHERO (and Pro)"
+        },
+        {
+          "brand": "Incott",
+          "model": "G23 (and Pro)"
+        },
+        {
+          "brand": "Incott",
+          "model": "G24 (and Pro)"
+        },
+        {
+          "brand": "Incott",
+          "model": "Zero 29 (and Pro)"
+        },
+        {
+          "brand": "Incott",
+          "model": "Zero 39 (and Pro)"
+        },
+        {
+          "brand": "RAWM",
+          "model": "Blade 1"
+        },
+        {
+          "brand": "RAWM",
+          "model": "ML01"
+        },
+        {
+          "brand": "RAWM",
+          "model": "MH01"
+        },
+        {
+          "brand": "RAWM",
+          "model": "SL01"
+        },
+        {
+          "brand": "RAWM",
+          "model": "SH01"
+        },
+        {
+          "brand": "RAWM",
+          "model": "SH01 Pro"
+        },
+        {
+          "brand": "RAWM",
+          "model": "ES21"
+        },
+        {
+          "brand": "RAWM",
+          "model": "ES21 Pro"
+        },
+        {
+          "brand": "RAWM",
+          "model": "ES21M"
+        },
+        {
+          "brand": "RAWM",
+          "model": "ER21 Pro"
+        },
+        {
+          "brand": "RAWM",
+          "model": "ER21M"
+        },
+        {
+          "brand": "Noir Gear",
+          "model": "M2-NEX"
+        },
+        {
+          "brand": "Mchose",
+          "model": "A7 V3 Ultra+"
+        },
+        {
+          "brand": "Mchose",
+          "model": "A7 V3 Pro+"
+        },
+        {
+          "brand": "Mchose",
+          "model": "A7 V3 Pro"
+        },
+        {
+          "brand": "Mchose",
+          "model": "A7 V3"
+        },
+        {
+          "brand": "Mchose",
+          "model": "A5 Pro Max"
+        },
+        {
+          "brand": "2E Gaming",
+          "model": "MG355 WL"
+        },
+        {
+          "brand": "Acer",
+          "model": "OMW950"
+        },
+        {
+          "brand": "Acer",
+          "model": "Predator Cestus 353"
+        },
+        {
+          "brand": "Acer",
+          "model": "Easy Fit"
+        },
+        {
+          "brand": "Acer",
+          "model": "Nitro"
+        },
+        {
+          "brand": "Acer",
+          "model": "Wireless Optical"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "AJ139 V2 MC"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "AJ159 Pro"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "AJ179 Pro"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "AJ159P MC"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "AM3 Max"
+        },
+        {
+          "brand": "AJAZZ",
+          "model": "AJ159 V2 MC"
+        },
+        {
+          "brand": "Alienware",
+          "model": "AW610M"
+        },
+        {
+          "brand": "Amkette",
+          "model": "XS Series Flow Plus"
+        },
+        {
+          "brand": "Andowl",
+          "model": "Q-144"
+        },
+        {
+          "brand": "Ant Esports",
+          "model": "GM320"
+        },
+        {
+          "brand": "Ant Esports",
+          "model": "GM40"
+        },
+        {
+          "brand": "AQIRYS",
+          "model": "NYX"
+        },
+        {
+          "brand": "Arbiter Studio",
+          "model": "Akitsu Carbon Fiber 8K"
+        },
+        {
+          "brand": "Armaggeddon",
+          "model": "Textron Scorpion 7"
+        },
+        {
+          "brand": "Asus",
+          "model": "ROG Harpe Ace Mini"
+        },
+        {
+          "brand": "Asus",
+          "model": "P513"
+        },
+        {
+          "brand": "Asus",
+          "model": "P709"
+        },
+        {
+          "brand": "Asus",
+          "model": "ROG Harpe II Ace"
+        },
+        {
+          "brand": "Asus",
+          "model": "ROG Keris Wireless AimPoint"
+        },
+        {
+          "brand": "ATK",
+          "model": "A9"
+        },
+        {
+          "brand": "ATK",
+          "model": "A9 Ultimate+"
+        },
+        {
+          "brand": "ATK",
+          "model": "G3 Pro"
+        },
+        {
+          "brand": "ATK",
+          "model": "Blazing Sky X1 Pro"
+        },
+        {
+          "brand": "ATK",
+          "model": "Ghost"
+        },
+        {
+          "brand": "ATK",
+          "model": "VXE Mad R Major+"
+        },
+        {
+          "brand": "ATK",
+          "model": "X3"
+        },
+        {
+          "brand": "ATK",
+          "model": "X1"
+        },
+        {
+          "brand": "Attack Shark",
+          "model": "X3 Max"
+        },
+        {
+          "brand": "Attack Shark",
+          "model": "G3 Pro"
+        },
+        {
+          "brand": "Attack Shark",
+          "model": "V6"
+        },
+        {
+          "brand": "Attack Shark",
+          "model": "X11 Ultra"
+        },
+        {
+          "brand": "Attack Shark",
+          "model": "R11 Ultra"
+        },
+        {
+          "brand": "Attack Shark",
+          "model": "V3"
+        },
+        {
+          "brand": "Attack Shark",
+          "model": "X2"
+        },
+        {
+          "brand": "Attack Shark",
+          "model": "X5"
+        },
+        {
+          "brand": "Aula",
+          "model": "SC900 Pro"
+        },
+        {
+          "brand": "Aula",
+          "model": "SC620"
+        },
+        {
+          "brand": "Aula",
+          "model": "SC380 Pro"
+        },
+        {
+          "brand": "Aula",
+          "model": "SC680"
+        },
+        {
+          "brand": "Baracuda",
+          "model": "BGM-121"
+        },
+        {
+          "brand": "Battletron",
+          "model": "3218230"
+        },
+        {
+          "brand": "Bloody",
+          "model": "A70"
+        },
+        {
+          "brand": "Bloody",
+          "model": "ES7"
+        },
+        {
+          "brand": "Bloody",
+          "model": "P90 Pro"
+        },
+        {
+          "brand": "Bloody",
+          "model": "X5MAX"
+        },
+        {
+          "brand": "Bloody",
+          "model": "J90S"
+        },
+        {
+          "brand": "Cepter",
+          "model": "Falco"
+        },
+        {
+          "brand": "Cepter",
+          "model": "Falco Pro"
+        },
+        {
+          "brand": "Cooler Master",
+          "model": "MM310 (SF6 Chun-Li)"
+        },
+        {
+          "brand": "Cooler Master",
+          "model": "MM730"
+        },
+        {
+          "brand": "Corsair",
+          "model": "Harpoon RGB Wireless"
+        },
+        {
+          "brand": "Corsair",
+          "model": "Sabre RGB Pro Champion Series"
+        },
+        {
+          "brand": "Cosmic Byte",
+          "model": "Firestorm"
+        },
+        {
+          "brand": "Cosmic Byte",
+          "model": "Kilonova 3389IC"
+        },
+        {
+          "brand": "Cosmic Byte",
+          "model": "Raptor"
+        },
+        {
+          "brand": "CyberPower",
+          "model": "MO-131-302"
+        },
+        {
+          "brand": "Dareu",
+          "model": "EM901"
+        },
+        {
+          "brand": "Dark Project",
+          "model": "Nexus"
+        },
+        {
+          "brand": "Dark Project",
+          "model": "Novus Pro"
+        },
+        {
+          "brand": "DarkFlash",
+          "model": "DFM80"
+        },
+        {
+          "brand": "Darmoshark",
+          "model": "M3"
+        },
+        {
+          "brand": "Darmoshark",
+          "model": "M3 4K"
+        },
+        {
+          "brand": "Darmoshark",
+          "model": "M3 Pro"
+        },
+        {
+          "brand": "Darmoshark",
+          "model": "M5 V2"
+        },
+        {
+          "brand": "Dell",
+          "model": "MS116"
+        },
+        {
+          "brand": "Dell",
+          "model": "MS900"
+        },
+        {
+          "brand": "Delux",
+          "model": "M900 Pro"
+        },
+        {
+          "brand": "Delux",
+          "model": "M700 Ultra"
+        },
+        {
+          "brand": "Delux",
+          "model": "Seeker M618XSD"
+        },
+        {
+          "brand": "Delux",
+          "model": "M900 Mini"
+        },
+        {
+          "brand": "DEVO",
+          "model": "Solis Black"
+        },
+        {
+          "brand": "DEXP",
+          "model": "DGSAdept 66662"
+        },
+        {
+          "brand": "Drakar",
+          "model": "Asgard"
+        },
+        {
+          "brand": "Dune Voyager",
+          "model": "DV-GE4"
+        },
+        {
+          "brand": "Endgame Gear",
+          "model": "OP1 8K V2"
+        },
+        {
+          "brand": "Endgame Gear",
+          "model": "OP1w 4K"
+        },
+        {
+          "brand": "Endgame Gear",
+          "model": "XM1r"
+        },
+        {
+          "brand": "Endgame Gear",
+          "model": "XM2w 4K V2"
+        },
+        {
+          "brand": "Endgame Gear",
+          "model": "OP1 RGB"
+        },
+        {
+          "brand": "Endorfy",
+          "model": "EY6A016"
+        },
+        {
+          "brand": "Epomaker",
+          "model": "NEX Lite"
+        },
+        {
+          "brand": "Epomaker",
+          "model": "Carbon X"
+        },
+        {
+          "brand": "EVGA",
+          "model": "X12"
+        },
+        {
+          "brand": "Evofox",
+          "model": "Shadow X Pro"
+        },
+        {
+          "brand": "Evofox",
+          "model": "Banshee 3"
+        },
+        {
+          "brand": "Evofox",
+          "model": "Banshee"
+        },
+        {
+          "brand": "Evofox",
+          "model": "Blaze"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "S9 Ultra"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "GS01"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "L1"
+        },
+        {
+          "brand": "EWEADN",
+          "model": "S9 Pro"
+        },
+        {
+          "brand": "Fantech",
+          "model": "Crypto II VX7V2"
+        },
+        {
+          "brand": "Fantech",
+          "model": "X9 Thor"
+        },
+        {
+          "brand": "Fantech",
+          "model": "Phantom II VX6"
+        },
+        {
+          "brand": "Fantech",
+          "model": "Venom I WGC"
+        },
+        {
+          "brand": "Fantech",
+          "model": "Venom II WGC2"
+        },
+        {
+          "brand": "Fantech",
+          "model": "Zeus X5s"
+        },
+        {
+          "brand": "Finalmouse",
+          "model": "Starlight Pro Tenz"
+        },
+        {
+          "brand": "Finalmouse",
+          "model": "UltraX"
+        },
+        {
+          "brand": "Fnatic",
+          "model": "Bolt"
+        },
+        {
+          "brand": "Furycube",
+          "model": "G13 Pro"
+        },
+        {
+          "brand": "G-Wolves",
+          "model": "Lycan 8K"
+        },
+        {
+          "brand": "G-Wolves",
+          "model": "WARG"
+        },
+        {
+          "brand": "G-Wolves",
+          "model": "Fenrir Asym"
+        },
+        {
+          "brand": "Gamen",
+          "model": "GM1200"
+        },
+        {
+          "brand": "Garuda Gear",
+          "model": "Hawk 1"
+        },
+        {
+          "brand": "Genesis",
+          "model": "Krypton 555"
+        },
+        {
+          "brand": "Genesis",
+          "model": "Krypton 750"
+        },
+        {
+          "brand": "Genesis",
+          "model": "Zircon XIII"
+        },
+        {
+          "brand": "Genesis",
+          "model": "Krypton 290"
+        },
+        {
+          "brand": "Gigabyte",
+          "model": "Aorus M5"
+        },
+        {
+          "brand": "Gigabyte",
+          "model": "Aorus M6"
+        },
+        {
+          "brand": "Glorious",
+          "model": "Model D 2 Wireless"
+        },
+        {
+          "brand": "Glorious",
+          "model": "Model D-"
+        },
+        {
+          "brand": "Hator",
+          "model": "Pulsar 3 Ultra 4K Wireless"
+        },
+        {
+          "brand": "HAVIT",
+          "model": "MS1035"
+        },
+        {
+          "brand": "HAVIT",
+          "model": "MS974WB"
+        },
+        {
+          "brand": "HAVIT",
+          "model": "MS966"
+        },
+        {
+          "brand": "HXSJ",
+          "model": "J900"
+        },
+        {
+          "brand": "HXSJ",
+          "model": "A869"
+        },
+        {
+          "brand": "HyperX",
+          "model": "HXMS235"
+        },
+        {
+          "brand": "HyperX",
+          "model": "Pulsefire Haste 2 Mini Wireless"
+        },
+        {
+          "brand": "HyperX",
+          "model": "HXMS231"
+        },
+        {
+          "brand": "Incott",
+          "model": "HPC02 Pro"
+        },
+        {
+          "brand": "INPHIC",
+          "model": "IN9 Pro"
+        },
+        {
+          "brand": "INPHIC",
+          "model": "09 Tri-Mode Wireless"
+        },
+        {
+          "brand": "INPHIC",
+          "model": "A9 Explorer V2"
+        },
+        {
+          "brand": "INPHIC",
+          "model": "F9"
+        },
+        {
+          "brand": "INPHIC",
+          "model": "F9-MECHA"
+        },
+        {
+          "brand": "ipi",
+          "model": "Float 88"
+        },
+        {
+          "brand": "ipi",
+          "model": "QI Pro"
+        },
+        {
+          "brand": "ipi",
+          "model": "Fly"
+        },
+        {
+          "brand": "ISY",
+          "model": "IWM 1000"
+        },
+        {
+          "brand": "JLab",
+          "model": "GO"
+        },
+        {
+          "brand": "KeepOut",
+          "model": "X9 Pro"
+        },
+        {
+          "brand": "Kensington",
+          "model": "Expert Wireless"
+        },
+        {
+          "brand": "Kensington",
+          "model": "Orbit Trackball With Scroll Ring"
+        },
+        {
+          "brand": "Keychron",
+          "model": "M7 8K"
+        },
+        {
+          "brand": "Kreo",
+          "model": "Hawk"
+        },
+        {
+          "brand": "Kreo",
+          "model": "Ikarus"
+        },
+        {
+          "brand": "Kreo",
+          "model": "Chimera V1"
+        },
+        {
+          "brand": "Kreo",
+          "model": "Pegasus"
+        },
+        {
+          "brand": "Krux",
+          "model": "KRX0115"
+        },
+        {
+          "brand": "Kysona",
+          "model": "Mercury Pro"
+        },
+        {
+          "brand": "Kysona",
+          "model": "Aztec"
+        },
+        {
+          "brand": "Kysona",
+          "model": "M600 V2"
+        },
+        {
+          "brand": "Lamzu",
+          "model": "Maya"
+        },
+        {
+          "brand": "Lamzu",
+          "model": "Maya Champion Edition"
+        },
+        {
+          "brand": "Lamzu",
+          "model": "Thorn V2"
+        },
+        {
+          "brand": "Lenovo",
+          "model": "IdeaPad Gaming M100"
+        },
+        {
+          "brand": "Lenovo",
+          "model": "Legion M410"
+        },
+        {
+          "brand": "Lenovo",
+          "model": "Legion M600"
+        },
+        {
+          "brand": "Lenovo",
+          "model": "Legion M600s"
+        },
+        {
+          "brand": "Logitech",
+          "model": "MX Master 3"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M510"
+        },
+        {
+          "brand": "Logitech",
+          "model": "Signature M650 / M650 L"
+        },
+        {
+          "brand": "Logitech",
+          "model": "MR0083"
+        },
+        {
+          "brand": "Logitech",
+          "model": "Pebble M350s"
+        },
+        {
+          "brand": "Logitech",
+          "model": "G302 Daedalus Prime"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M90"
+        },
+        {
+          "brand": "Logitech",
+          "model": "G602"
+        },
+        {
+          "brand": "Logitech",
+          "model": "Lift Vertical"
+        },
+        {
+          "brand": "Logitech",
+          "model": "Ergo M575S"
+        },
+        {
+          "brand": "Logitech",
+          "model": "G700"
+        },
+        {
+          "brand": "Logitech",
+          "model": "G900"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M-R0057"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M170"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M220"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M330"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M590"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M705"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M185"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M190"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M317"
+        },
+        {
+          "brand": "Logitech",
+          "model": "M550 L"
+        },
+        {
+          "brand": "Logitech",
+          "model": "MX Master"
+        },
+        {
+          "brand": "Mad Catz",
+          "model": "MMO TE"
+        },
+        {
+          "brand": "Mad Catz",
+          "model": "RAT 4+"
+        },
+        {
+          "brand": "Madlions",
+          "model": "MAD G+"
+        },
+        {
+          "brand": "Mambasnake",
+          "model": "M3"
+        },
+        {
+          "brand": "Mambasnake",
+          "model": "M2"
+        },
+        {
+          "brand": "Marvo",
+          "model": "G912W"
+        },
+        {
+          "brand": "Mchose",
+          "model": "A7X Ultra"
+        },
+        {
+          "brand": "Mchose",
+          "model": "G3 V2"
+        },
+        {
+          "brand": "Mchose",
+          "model": "G7"
+        },
+        {
+          "brand": "Mistel",
+          "model": "Md750 Delight"
+        },
+        {
+          "brand": "Mloong",
+          "model": "MX301"
+        },
+        {
+          "brand": "Mloong",
+          "model": "MX302"
+        },
+        {
+          "brand": "Monka",
+          "model": "M1 Pro"
+        },
+        {
+          "brand": "Monster Notebook",
+          "model": "Pusat One Shot Pro"
+        },
+        {
+          "brand": "MSI",
+          "model": "Clutch GM08"
+        },
+        {
+          "brand": "MSI",
+          "model": "Clutch GM41 Lightweight Wireless (Stalker 2 Edition)"
+        },
+        {
+          "brand": "MSI",
+          "model": "GM340"
+        },
+        {
+          "brand": "MSI",
+          "model": "Versa 300"
+        },
+        {
+          "brand": "Noir Gear",
+          "model": "NOIR E1"
+        },
+        {
+          "brand": "Noir Gear",
+          "model": "S1 Series"
+        },
+        {
+          "brand": "NOS",
+          "model": "M750"
+        },
+        {
+          "brand": "NOS",
+          "model": "M800"
+        },
+        {
+          "brand": "Novotek",
+          "model": "MA-120"
+        },
+        {
+          "brand": "NYK",
+          "model": "Nemesis Neon MQ-32"
+        },
+        {
+          "brand": "NYK",
+          "model": "Nemesis Razor MQ-11"
+        },
+        {
+          "brand": "Onikuma",
+          "model": "CW917"
+        },
+        {
+          "brand": "Onikuma",
+          "model": "CW921"
+        },
+        {
+          "brand": "Onikuma",
+          "model": "DM02"
+        },
+        {
+          "brand": "Pichau",
+          "model": "Netuno Rainbow 01"
+        },
+        {
+          "brand": "Pictek",
+          "model": "T18"
+        },
+        {
+          "brand": "Pictek",
+          "model": "T7"
+        },
+        {
+          "brand": "Portronics",
+          "model": "Vader Max"
+        },
+        {
+          "brand": "Pulsar",
+          "model": "X2A V3"
+        },
+        {
+          "brand": "Pulsar",
+          "model": "X2 Mini"
+        },
+        {
+          "brand": "Pulsar",
+          "model": "X2 V2"
+        },
+        {
+          "brand": "Pulsar",
+          "model": "X2H V3 ES"
+        },
+        {
+          "brand": "Pulsar",
+          "model": "X3 CrazyLight"
+        },
+        {
+          "brand": "Pulsar",
+          "model": "X2N CrazyLight"
+        },
+        {
+          "brand": "Pwnage",
+          "model": "Symm 3"
+        },
+        {
+          "brand": "Rakk",
+          "model": "Dasig"
+        },
+        {
+          "brand": "Rakk",
+          "model": "Gahum"
+        },
+        {
+          "brand": "Rapoo",
+          "model": "VT9 Pro"
+        },
+        {
+          "brand": "Rapoo",
+          "model": "M1620"
+        },
+        {
+          "brand": "Rapoo",
+          "model": "MT760 Pro"
+        },
+        {
+          "brand": "Rapoo",
+          "model": "VT7 Air Max V2"
+        },
+        {
+          "brand": "Rapoo",
+          "model": "V25"
+        },
+        {
+          "brand": "Rapoo",
+          "model": "V25S"
+        },
+        {
+          "brand": "Rapoo",
+          "model": "VT200"
+        },
+        {
+          "brand": "Rapoo",
+          "model": "VT3"
+        },
+        {
+          "brand": "Rapoo",
+          "model": "VT7 Max"
+        },
+        {
+          "brand": "Raptor",
+          "model": "Storm Grip Wireless"
+        },
+        {
+          "brand": "Razer",
+          "model": "DeathAdder Essential (2021)"
+        },
+        {
+          "brand": "Razer",
+          "model": "RC30-030501"
+        },
+        {
+          "brand": "Razer",
+          "model": "RZ01-0385"
+        },
+        {
+          "brand": "Redgear",
+          "model": "A10"
+        },
+        {
+          "brand": "Redgear",
+          "model": "X12 V2"
+        },
+        {
+          "brand": "Redgear",
+          "model": "A20"
+        },
+        {
+          "brand": "Redgear",
+          "model": "F-15"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M607"
+        },
+        {
+          "brand": "Redragon",
+          "model": "Phaser M609"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M712-RGB"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M811-RGB"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M908"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M916 Pro 1K"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M919-ULT"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M994"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M998-ULT"
+        },
+        {
+          "brand": "Redragon",
+          "model": "M808-KS"
+        },
+        {
+          "brand": "RedThunder",
+          "model": "M10"
+        },
+        {
+          "brand": "Renew Force",
+          "model": "Viper Wireless BM-800"
+        },
+        {
+          "brand": "Rexus",
+          "model": "TP10"
+        },
+        {
+          "brand": "Rexus",
+          "model": "Daxa Air II Wired"
+        },
+        {
+          "brand": "Rexus",
+          "model": "DX-V1"
+        },
+        {
+          "brand": "Rexus",
+          "model": "RX-115"
+        },
+        {
+          "brand": "Rexus",
+          "model": "Clif II"
+        },
+        {
+          "brand": "Rexus",
+          "model": "Daxa Air Mini"
+        },
+        {
+          "brand": "Roccat",
+          "model": "Kone AIMO"
+        },
+        {
+          "brand": "Roccat",
+          "model": "XP"
+        },
+        {
+          "brand": "Rokytop",
+          "model": "TA1726492"
+        },
+        {
+          "brand": "Royal Kludge",
+          "model": "M3"
+        },
+        {
+          "brand": "Sades",
+          "model": "Kojin MX10"
+        },
+        {
+          "brand": "Sades",
+          "model": "Raiden Pro"
+        },
+        {
+          "brand": "Scyrox",
+          "model": "V6"
+        },
+        {
+          "brand": "Shenzhen",
+          "model": "DZK01"
+        },
+        {
+          "brand": "Skyshiu",
+          "model": "M3"
+        },
+        {
+          "brand": "Smailwolf",
+          "model": "M3+"
+        },
+        {
+          "brand": "Smailwolf",
+          "model": "M3 Pro+"
+        },
+        {
+          "brand": "Solakaka",
+          "model": "Sm600"
+        },
+        {
+          "brand": "Solakaka",
+          "model": "SM809 Pro"
+        },
+        {
+          "brand": "Solakaka",
+          "model": "E9 Pro"
+        },
+        {
+          "brand": "Solakaka",
+          "model": "SM822"
+        },
+        {
+          "brand": "Sprime",
+          "model": "PM1"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "Aerox 3 Wireless"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "Rival 5"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "Aerox 3 Wireless Gen 2"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "Aerox 5 Wireless"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "M-00029"
+        },
+        {
+          "brand": "SteelSeries",
+          "model": "Rival 600"
+        },
+        {
+          "brand": "T-Dagger",
+          "model": "T-TGM205"
+        },
+        {
+          "brand": "T-Wolf",
+          "model": "G590"
+        },
+        {
+          "brand": "T-Wolf",
+          "model": "Q13"
+        },
+        {
+          "brand": "T-Wolf",
+          "model": "X9"
+        },
+        {
+          "brand": "T-Wolf",
+          "model": "X3"
+        },
+        {
+          "brand": "Tecknet",
+          "model": "TK-MS009"
+        },
+        {
+          "brand": "Tecknet",
+          "model": "UM013"
+        },
+        {
+          "brand": "Tecware",
+          "model": "EX2"
+        },
+        {
+          "brand": "The G-Lab",
+          "model": "Kult 170"
+        },
+        {
+          "brand": "TIETI",
+          "model": "M01R"
+        },
+        {
+          "brand": "TRONIC",
+          "model": "HG06607E"
+        },
+        {
+          "brand": "Trust",
+          "model": "GXT 109 Felox"
+        },
+        {
+          "brand": "Trust",
+          "model": "GXT 111 Neebo"
+        },
+        {
+          "brand": "Trust",
+          "model": "21090"
+        },
+        {
+          "brand": "Trust",
+          "model": "GST 170"
+        },
+        {
+          "brand": "Trust",
+          "model": "GXT 144 Rexx"
+        },
+        {
+          "brand": "Turbo-X",
+          "model": "Erebus EM10"
+        },
+        {
+          "brand": "Unctrl",
+          "model": "M1"
+        },
+        {
+          "brand": "Urage",
+          "model": "Reaper 410"
+        },
+        {
+          "brand": "URX",
+          "model": "M1"
+        },
+        {
+          "brand": "UtechSmart",
+          "model": "Venus"
+        },
+        {
+          "brand": "UtechSmart",
+          "model": "Venus Pro Wireless"
+        },
+        {
+          "brand": "VGN",
+          "model": "F2 Pro Max"
+        },
+        {
+          "brand": "VGN",
+          "model": "Y2 Ultra"
+        },
+        {
+          "brand": "VGN",
+          "model": "F1 MOBA"
+        },
+        {
+          "brand": "VGUARD",
+          "model": "V6"
+        },
+        {
+          "brand": "VortexSeries",
+          "model": "Oni R1"
+        },
+        {
+          "brand": "VortexSeries",
+          "model": "Ignix F7"
+        },
+        {
+          "brand": "VortexSeries",
+          "model": "Ignix F5 Pro"
+        },
+        {
+          "brand": "VortexSeries",
+          "model": "Inno X3 Pro"
+        },
+        {
+          "brand": "Wraith",
+          "model": "W1"
+        },
+        {
+          "brand": "Xtrfy",
+          "model": "MZ1"
+        },
+        {
+          "brand": "Xtrfy",
+          "model": "M8"
+        },
+        {
+          "brand": "Yeah Magic",
+          "model": "Tyrfig V1"
+        },
+        {
+          "brand": "Zaopin",
+          "model": "Z1 Pro"
+        },
+        {
+          "brand": "Zaopin",
+          "model": "Z1 Pro Max"
+        },
+        {
+          "brand": "Zaopin",
+          "model": "Z2"
+        },
+        {
+          "brand": "Zebronics",
+          "model": "Transformer-M"
+        },
+        {
+          "brand": "Zowie",
+          "model": "ZA13-DW"
+        },
+        {
+          "brand": "Zowie",
+          "model": "EC1-CW"
+        }
+      ],
+      "removedRecords": [
+        {
+          "brand": "Razer",
+          "model": "Basilisk V3 HyperSpeed"
+        },
+        {
+          "brand": "Razer",
+          "model": "Cobra HyperSpeed"
+        },
+        {
+          "brand": "Incott",
+          "model": "G23 V2 Pro"
+        }
+      ]
+    },
+    "sourceEndpoints": [
+      "https://api.github.com/repos/OpenMouse-Project/openmouse",
+      "https://api.github.com/repos/OpenMouse-Project/mouse-protocol",
+      "https://api.github.com/repos/OpenMouse-Project/openmouse/commits/main",
+      "https://api.github.com/repos/OpenMouse-Project/mouse-protocol/commits/main",
+      "https://api.github.com/repos/OpenMouse-Project/mouse-protocol/git/trees/3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4?recursive=1",
+      "https://api.github.com/repos/OpenMouse-Project/mouse-protocol/git/trees/a2e4aa5fc21a844601fba1fe3611f1dc368f2a94?recursive=1"
+    ],
+    "accessNotes": [
+      {
+        "method": "web.open api.github.com commits/main",
+        "status": "unavailable via web tool; succeeded via GitHub connector"
+      },
+      {
+        "method": "exec_command without sandbox_permissions",
+        "status": "blocked by old sub-session symlink writable-root configuration"
+      },
+      {
+        "method": "node_repl",
+        "status": "kernel startup failed with same symlink writable-root configuration"
+      },
+      {
+        "method": "GitHub connector API/tree/fixed-file reads",
+        "status": "succeeded"
+      },
+      {
+        "method": "source archives and retrieval manifest",
+        "status": "downloaded by parent agent; see manifest.json"
+      }
+    ],
+    "integrationBoundary": {
+      "appCommit": "bfc5d81be482a46d34616641336720f88ce3cdad",
+      "appProtocolDependency": "0.31.0",
+      "appProtocolTagCommit": "83e59811fc46a56137a22b8e5674258399613126",
+      "protocolHeadCommit": "a2e4aa5fc21a844601fba1fe3611f1dc368f2a94",
+      "protocolHeadPackageJsonVersion": "0.1.0",
+      "protocolLatestRelease": "v0.33.0",
+      "protocolLatestReleaseCommit": "a2e4aa5fc21a844601fba1fe3611f1dc368f2a94",
+      "appDependencyBehindProtocolHeadCommits": 2,
+      "unintegratedChanges": [
+        "ATK A9 Plus Nearlink identity and wired/receiver support",
+        "ATK A9 Plus Nearlink sensor mode"
+      ],
+      "cannotAssumeHeadsIntegrated": true
+    },
+    "implementationDeltaCorrection": {
+      "baselineCommit": "3e044d06b6bec9f869cbd1fdfdff32c4fbeb5ca4",
+      "alreadyInBaseline": [
+        "MCHOSE V2 buttons read/write, macro labels and timing",
+        "HID++ formats 2/3/4/7 profile read/write, enable/switch, CRC, buttons/g-shift and keyboard macros"
+      ],
+      "newSinceBaseline": [
+        "MCHOSE V2 matcher excludes V3 product IDs; new A5 Gen1 and V3 drivers",
+        "HID++ format8 verified/writable/factory reset",
+        "HID++ analog button profile codec and persistence",
+        "HID++ blank profile initialization",
+        "HID++ C0A9-specific full-rate USB transport exception"
+      ]
+    }
+  },
+  "rea": {
+    "providerVersion": "6.4.0",
+    "isolatedJavaScriptInputs": [
+      {
+        "label": "ninjutso-transport",
+        "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/web/artifacts/www.ninjaforce.co/_nuxt/BiYPX5p0.js",
+        "copy": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/ninjutso-transport/BiYPX5p0.js",
+        "sha256": "cd9cf8fdfb6f96e62d9bef64e6bce179364fa4e0f9b37f23a74f4b2f7e296da3"
+      },
+      {
+        "label": "ninjutso-config",
+        "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/web/artifacts/www.ninjaforce.co/_nuxt/CmYbJtZK.js",
+        "copy": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/ninjutso-config/CmYbJtZK.js",
+        "sha256": "9f41a0bc025d6bc05564349a84be61657a6e476c88e16710341899378e3f0a3e"
+      },
+      {
+        "label": "finalmouse-current",
+        "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/web/artifacts/xpanel.finalmouse.com/_app/immutable/chunks/idjvmUDg.js",
+        "copy": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/finalmouse-current/idjvmUDg.js",
+        "sha256": "8a78acbf01f69f855eb0ca089db04709c30812ac876c67fd803522c8edcd11c2"
+      },
+      {
+        "label": "finalmouse-baseline",
+        "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-baseline-20261011/control/Do-R1UTi.js",
+        "copy": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/finalmouse-baseline/Do-R1UTi.js",
+        "sha256": "5e9ae6ea31c1a47e52ff202a1041cdfbf7a24d8a5db9239610f17b10bdc26ea6"
+      },
+      {
+        "label": "ghub-preload",
+        "source": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/native/asar/ghub/preload.bundle.js",
+        "copy": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/ghub-preload/preload.bundle.js",
+        "sha256": "e17250fa6cc8ec9690ff3340baf4aaff591497e321992755f3225ec95ca86c36"
+      }
+    ],
+    "evidenceViews": [
+      {
+        "file": {
+          "path": ".mouselab-local/rea-refresh-20261011/analysis/finalmouse-baseline.evidence.json",
+          "bytes": 12714,
+          "sha256": "c5b948de5930849fd8c23ef925e182243912ec0d109eddcdfc143a2fb070266c"
+        },
+        "evidenceId": "ev_9b02102a0a7fde3978cb8f71df1ec6eef33729d7238a2d8ae379acb190e92b31",
+        "operation": "inspect_analysis_view",
+        "parentEvidenceId": "ev_99fc75de9829753ea93e0996294bb653618d19a838c357da62f82024d804585d",
+        "summary": {
+          "input_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/finalmouse-baseline",
+          "format": "directory",
+          "root_artifact_sha256": "e135573e80574034ef12aa8d4e87b0c350d633404e375f0e70f5eaa865adcee2",
+          "statistics": {
+            "relevant_files": 1,
+            "nested_asar_containers": 0,
+            "text_bytes_read": 33830,
+            "invalid_utf8_files": 0,
+            "parsed_javascript_files": 1,
+            "visited_ast_nodes": 10184,
+            "findings": 85,
+            "modules": 0,
+            "parse_failures": 0
+          },
+          "electron": {
+            "browser_windows": 0,
+            "explicit_web_preferences": 0,
+            "preload_entrypoints": 0,
+            "context_bridge_apis": 0,
+            "exposed_api_members": 0,
+            "ipc": {
+              "operations": 0,
+              "literal_channels": 0,
+              "dynamic_channel_operations": 0,
+              "renderer_transmissions": 0,
+              "renderer_listeners": 0,
+              "main_handlers": 0,
+              "paired_renderer_transmissions": 0,
+              "ambiguous_renderer_transmissions": 0,
+              "unpaired_literal_renderer_transmissions": 0
+            },
+            "sender_validation_observations": 0,
+            "utility_processes": 0,
+            "resolved_utility_entrypoints": 0,
+            "native_addon_bindings": 0,
+            "resolved_native_addon_bindings": 0
+          },
+          "coverage": {
+            "application": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "semantic": {
+              "status": "unknown",
+              "truncated": false,
+              "omitted_nodes": 0,
+              "omitted_relations": 0,
+              "limits": [],
+              "families": [
+                {
+                  "family": "boundary",
+                  "status": "partial",
+                  "retained_relations": 8,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "call-flow",
+                  "status": "partial",
+                  "retained_relations": 1185,
+                  "omitted_relations": 0,
+                  "unknown_count": 284
+                },
+                {
+                  "family": "child-process",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "closure",
+                  "status": "partial",
+                  "retained_relations": 690,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "configuration",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "data-flow",
+                  "status": "partial",
+                  "retained_relations": 5412,
+                  "omitted_relations": 0,
+                  "unknown_count": 829
+                },
+                {
+                  "family": "event",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "object-flow",
+                  "status": "partial",
+                  "retained_relations": 620,
+                  "omitted_relations": 0,
+                  "unknown_count": 945
+                },
+                {
+                  "family": "promise-ownership",
+                  "status": "partial",
+                  "retained_relations": 37,
+                  "omitted_relations": 0,
+                  "unknown_count": 18
+                },
+                {
+                  "family": "request",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "resource-lifecycle",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "timer",
+                  "status": "partial",
+                  "retained_relations": 13,
+                  "omitted_relations": 0,
+                  "unknown_count": 1
+                }
+              ]
+            },
+            "application_unknowns": 0,
+            "semantic_unknowns": 2077
+          },
+          "limitation_count": 5
+        }
+      },
+      {
+        "file": {
+          "path": ".mouselab-local/rea-refresh-20261011/analysis/finalmouse-comparison.evidence.json",
+          "bytes": 872555,
+          "sha256": "17db75e1c1726d603f6516f80fe0b94f36d8a05d1e3540d347bd3545820bb7f6"
+        },
+        "evidenceId": "ev_ecfdda796d43fef11da5dacebba3531c996c72f81e0874231284f98cf51ecc9f",
+        "operation": "compare_application_versions",
+        "parentEvidenceId": null,
+        "summary": {
+          "unchanged": 0,
+          "added": 46,
+          "removed": 52,
+          "changed": 0,
+          "unknown": 0
+        }
+      },
+      {
+        "file": {
+          "path": ".mouselab-local/rea-refresh-20261011/analysis/finalmouse-current.evidence.json",
+          "bytes": 12709,
+          "sha256": "c99b47bfeca750c525edfa069fd7dbe7c561d736fc47ae86517fa5e6d3d17f41"
+        },
+        "evidenceId": "ev_76d8cad81f722db68b5e6d1f670b2f0aeaf2bd458e27b701bb0c1757ab5c6e9f",
+        "operation": "inspect_analysis_view",
+        "parentEvidenceId": "ev_0eed36aaadb4f65884b744d11b801806f4c52302fb8d871581fc98d81d5acc34",
+        "summary": {
+          "input_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/finalmouse-current",
+          "format": "directory",
+          "root_artifact_sha256": "3798f9a33279e73b18a91d0b2d2e0875d6d901214f6a9cff9d45d698014f337f",
+          "statistics": {
+            "relevant_files": 1,
+            "nested_asar_containers": 0,
+            "text_bytes_read": 34595,
+            "invalid_utf8_files": 0,
+            "parsed_javascript_files": 1,
+            "visited_ast_nodes": 10443,
+            "findings": 89,
+            "modules": 0,
+            "parse_failures": 0
+          },
+          "electron": {
+            "browser_windows": 0,
+            "explicit_web_preferences": 0,
+            "preload_entrypoints": 0,
+            "context_bridge_apis": 0,
+            "exposed_api_members": 0,
+            "ipc": {
+              "operations": 0,
+              "literal_channels": 0,
+              "dynamic_channel_operations": 0,
+              "renderer_transmissions": 0,
+              "renderer_listeners": 0,
+              "main_handlers": 0,
+              "paired_renderer_transmissions": 0,
+              "ambiguous_renderer_transmissions": 0,
+              "unpaired_literal_renderer_transmissions": 0
+            },
+            "sender_validation_observations": 0,
+            "utility_processes": 0,
+            "resolved_utility_entrypoints": 0,
+            "native_addon_bindings": 0,
+            "resolved_native_addon_bindings": 0
+          },
+          "coverage": {
+            "application": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "semantic": {
+              "status": "unknown",
+              "truncated": false,
+              "omitted_nodes": 0,
+              "omitted_relations": 0,
+              "limits": [],
+              "families": [
+                {
+                  "family": "boundary",
+                  "status": "partial",
+                  "retained_relations": 7,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "call-flow",
+                  "status": "partial",
+                  "retained_relations": 1253,
+                  "omitted_relations": 0,
+                  "unknown_count": 299
+                },
+                {
+                  "family": "child-process",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "closure",
+                  "status": "partial",
+                  "retained_relations": 708,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "configuration",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "data-flow",
+                  "status": "partial",
+                  "retained_relations": 5516,
+                  "omitted_relations": 0,
+                  "unknown_count": 844
+                },
+                {
+                  "family": "event",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "object-flow",
+                  "status": "partial",
+                  "retained_relations": 632,
+                  "omitted_relations": 0,
+                  "unknown_count": 952
+                },
+                {
+                  "family": "promise-ownership",
+                  "status": "partial",
+                  "retained_relations": 37,
+                  "omitted_relations": 0,
+                  "unknown_count": 18
+                },
+                {
+                  "family": "request",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "resource-lifecycle",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "timer",
+                  "status": "partial",
+                  "retained_relations": 13,
+                  "omitted_relations": 0,
+                  "unknown_count": 1
+                }
+              ]
+            },
+            "application_unknowns": 0,
+            "semantic_unknowns": 2114
+          },
+          "limitation_count": 5
+        }
+      },
+      {
+        "file": {
+          "path": ".mouselab-local/rea-refresh-20261011/analysis/ghub-preload.evidence.json",
+          "bytes": 13521,
+          "sha256": "ae2cb691f9b32f79728b5d543e09d1f5d46c6ce60b5f03ac6f180941a5fc18a4"
+        },
+        "evidenceId": "ev_1f2210b1ee97381ae45014c7f8952e19b9f168ac060fac609ddbef981feffd36",
+        "operation": "inspect_analysis_view",
+        "parentEvidenceId": "ev_eef48bc0eb5b2db4d23e58ed67ed6545778c5d7df61720e300426ded7ee7319d",
+        "summary": {
+          "input_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/ghub-preload",
+          "format": "directory",
+          "root_artifact_sha256": "c8c073c09b9391eae9f0f5179c8a274fd4fb4f02e67510f96cf9a7113d6e3963",
+          "statistics": {
+            "relevant_files": 1,
+            "nested_asar_containers": 0,
+            "text_bytes_read": 11373,
+            "invalid_utf8_files": 0,
+            "parsed_javascript_files": 1,
+            "visited_ast_nodes": 2704,
+            "findings": 1,
+            "modules": 0,
+            "parse_failures": 0
+          },
+          "electron": {
+            "browser_windows": 0,
+            "explicit_web_preferences": 0,
+            "preload_entrypoints": 0,
+            "context_bridge_apis": 0,
+            "exposed_api_members": 0,
+            "ipc": {
+              "operations": 0,
+              "literal_channels": 0,
+              "dynamic_channel_operations": 0,
+              "renderer_transmissions": 0,
+              "renderer_listeners": 0,
+              "main_handlers": 0,
+              "paired_renderer_transmissions": 0,
+              "ambiguous_renderer_transmissions": 0,
+              "unpaired_literal_renderer_transmissions": 0
+            },
+            "sender_validation_observations": 0,
+            "utility_processes": 0,
+            "resolved_utility_entrypoints": 0,
+            "native_addon_bindings": 0,
+            "resolved_native_addon_bindings": 0
+          },
+          "coverage": {
+            "application": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "semantic": {
+              "status": "unknown",
+              "truncated": false,
+              "omitted_nodes": 0,
+              "omitted_relations": 0,
+              "limits": [],
+              "families": [
+                {
+                  "family": "boundary",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "call-flow",
+                  "status": "partial",
+                  "retained_relations": 14,
+                  "omitted_relations": 0,
+                  "unknown_count": 145
+                },
+                {
+                  "family": "child-process",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "closure",
+                  "status": "partial",
+                  "retained_relations": 315,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "configuration",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "data-flow",
+                  "status": "partial",
+                  "retained_relations": 1384,
+                  "omitted_relations": 0,
+                  "unknown_count": 219
+                },
+                {
+                  "family": "event",
+                  "status": "partial",
+                  "retained_relations": 34,
+                  "omitted_relations": 0,
+                  "unknown_count": 34
+                },
+                {
+                  "family": "object-flow",
+                  "status": "partial",
+                  "retained_relations": 224,
+                  "omitted_relations": 0,
+                  "unknown_count": 242
+                },
+                {
+                  "family": "promise-ownership",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "request",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "resource-lifecycle",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "timer",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                }
+              ]
+            },
+            "application_unknowns": 0,
+            "semantic_unknowns": 640
+          },
+          "limitation_count": 6
+        }
+      },
+      {
+        "file": {
+          "path": ".mouselab-local/rea-refresh-20261011/analysis/ninjutso-config.evidence.json",
+          "bytes": 12678,
+          "sha256": "d0834485641ff73fdf51774534bc2e29a8b6ad35bbc36a1b2b19e2e50a426019"
+        },
+        "evidenceId": "ev_cc0ed0f6627a81bcac20794518ad259c85b5be90fe7027997773cfa7f4a191d8",
+        "operation": "inspect_analysis_view",
+        "parentEvidenceId": "ev_e2c61e4ad3f128070700b32f32f1763083c4c3023fb414f511dcc50e12ccaa6a",
+        "summary": {
+          "input_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/ninjutso-config",
+          "format": "directory",
+          "root_artifact_sha256": "90f93c1ad0d3e11b7f803c5efa7003b5c658e0612b987954d1eb70e04ebf04d8",
+          "statistics": {
+            "relevant_files": 1,
+            "nested_asar_containers": 0,
+            "text_bytes_read": 1903,
+            "invalid_utf8_files": 0,
+            "parsed_javascript_files": 1,
+            "visited_ast_nodes": 686,
+            "findings": 6,
+            "modules": 0,
+            "parse_failures": 0
+          },
+          "electron": {
+            "browser_windows": 0,
+            "explicit_web_preferences": 0,
+            "preload_entrypoints": 0,
+            "context_bridge_apis": 0,
+            "exposed_api_members": 0,
+            "ipc": {
+              "operations": 0,
+              "literal_channels": 0,
+              "dynamic_channel_operations": 0,
+              "renderer_transmissions": 0,
+              "renderer_listeners": 0,
+              "main_handlers": 0,
+              "paired_renderer_transmissions": 0,
+              "ambiguous_renderer_transmissions": 0,
+              "unpaired_literal_renderer_transmissions": 0
+            },
+            "sender_validation_observations": 0,
+            "utility_processes": 0,
+            "resolved_utility_entrypoints": 0,
+            "native_addon_bindings": 0,
+            "resolved_native_addon_bindings": 0
+          },
+          "coverage": {
+            "application": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "semantic": {
+              "status": "unknown",
+              "truncated": false,
+              "omitted_nodes": 0,
+              "omitted_relations": 0,
+              "limits": [],
+              "families": [
+                {
+                  "family": "boundary",
+                  "status": "partial",
+                  "retained_relations": 1,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "call-flow",
+                  "status": "partial",
+                  "retained_relations": 28,
+                  "omitted_relations": 0,
+                  "unknown_count": 39
+                },
+                {
+                  "family": "child-process",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "closure",
+                  "status": "partial",
+                  "retained_relations": 13,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "configuration",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "data-flow",
+                  "status": "partial",
+                  "retained_relations": 294,
+                  "omitted_relations": 0,
+                  "unknown_count": 67
+                },
+                {
+                  "family": "event",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "object-flow",
+                  "status": "partial",
+                  "retained_relations": 84,
+                  "omitted_relations": 0,
+                  "unknown_count": 102
+                },
+                {
+                  "family": "promise-ownership",
+                  "status": "partial",
+                  "retained_relations": 19,
+                  "omitted_relations": 0,
+                  "unknown_count": 17
+                },
+                {
+                  "family": "request",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "resource-lifecycle",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "timer",
+                  "status": "partial",
+                  "retained_relations": 1,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                }
+              ]
+            },
+            "application_unknowns": 0,
+            "semantic_unknowns": 225
+          },
+          "limitation_count": 5
+        }
+      },
+      {
+        "file": {
+          "path": ".mouselab-local/rea-refresh-20261011/analysis/ninjutso-transport.evidence.json",
+          "bytes": 12701,
+          "sha256": "0d6ea75005ac3ade163d434cfe1d6af882c41b414127e13dec3bfb6c0e7ce976"
+        },
+        "evidenceId": "ev_5f3bd47cadf3c8e3fd273d070d4778691cfc168153a229a334733002e98abd35",
+        "operation": "inspect_analysis_view",
+        "parentEvidenceId": "ev_0cdfdead589352a405275d7f28cb1c1c645f23cca0a8028e16378e714461766d",
+        "summary": {
+          "input_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/analysis/rea-inputs/ninjutso-transport",
+          "format": "directory",
+          "root_artifact_sha256": "5243e6fd8ebc7c879dc32ca85bb5620e9ac74ee32c9ff46018f1f1b228305b38",
+          "statistics": {
+            "relevant_files": 1,
+            "nested_asar_containers": 0,
+            "text_bytes_read": 4856,
+            "invalid_utf8_files": 0,
+            "parsed_javascript_files": 1,
+            "visited_ast_nodes": 1861,
+            "findings": 18,
+            "modules": 0,
+            "parse_failures": 0
+          },
+          "electron": {
+            "browser_windows": 0,
+            "explicit_web_preferences": 0,
+            "preload_entrypoints": 0,
+            "context_bridge_apis": 0,
+            "exposed_api_members": 0,
+            "ipc": {
+              "operations": 0,
+              "literal_channels": 0,
+              "dynamic_channel_operations": 0,
+              "renderer_transmissions": 0,
+              "renderer_listeners": 0,
+              "main_handlers": 0,
+              "paired_renderer_transmissions": 0,
+              "ambiguous_renderer_transmissions": 0,
+              "unpaired_literal_renderer_transmissions": 0
+            },
+            "sender_validation_observations": 0,
+            "utility_processes": 0,
+            "resolved_utility_entrypoints": 0,
+            "native_addon_bindings": 0,
+            "resolved_native_addon_bindings": 0
+          },
+          "coverage": {
+            "application": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "semantic": {
+              "status": "unknown",
+              "truncated": false,
+              "omitted_nodes": 0,
+              "omitted_relations": 0,
+              "limits": [],
+              "families": [
+                {
+                  "family": "boundary",
+                  "status": "partial",
+                  "retained_relations": 1,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "call-flow",
+                  "status": "partial",
+                  "retained_relations": 106,
+                  "omitted_relations": 0,
+                  "unknown_count": 101
+                },
+                {
+                  "family": "child-process",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "closure",
+                  "status": "partial",
+                  "retained_relations": 35,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "configuration",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "data-flow",
+                  "status": "partial",
+                  "retained_relations": 722,
+                  "omitted_relations": 0,
+                  "unknown_count": 143
+                },
+                {
+                  "family": "event",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "object-flow",
+                  "status": "partial",
+                  "retained_relations": 172,
+                  "omitted_relations": 0,
+                  "unknown_count": 205
+                },
+                {
+                  "family": "promise-ownership",
+                  "status": "partial",
+                  "retained_relations": 70,
+                  "omitted_relations": 0,
+                  "unknown_count": 68
+                },
+                {
+                  "family": "request",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "resource-lifecycle",
+                  "status": "partial",
+                  "retained_relations": 0,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                },
+                {
+                  "family": "timer",
+                  "status": "partial",
+                  "retained_relations": 1,
+                  "omitted_relations": 0,
+                  "unknown_count": 0
+                }
+              ]
+            },
+            "application_unknowns": 0,
+            "semantic_unknowns": 517
+          },
+          "limitation_count": 5
+        }
+      }
+    ],
+    "limitations": [
+      "Isolated module graph completeness is not whole-application coverage.",
+      "No vendor code was executed; no runtime behavior or hardware compatibility established.",
+      "Finalmouse stable-identity add/remove counts are not feature counts.",
+      "G HUB preload Electron zero-count is an extraction limitation; APIs are present in original bytes."
+    ]
+  },
+  "evidenceFiles": [
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/web/manifest.json",
+      "bytes": 944581,
+      "sha256": "832f38276bfed88d76e16eea36fb9e4b52e42b63d0f280ac4e03b5c7182d7643"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/web/validation.json",
+      "bytes": 747178,
+      "sha256": "c58cb9f4386d5847a941fb4b7ca909ac53df8db13744fd01f54ef519daa2525f"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/web/recovered-sources/index.json",
+      "bytes": 727284,
+      "sha256": "b5fdbe0d5beafaf8f4b3e2bc975bb7dee20b5d0d75b686cccb3e30a595c73da1"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/manifest.json",
+      "bytes": 5486,
+      "sha256": "8d465250d1859cb7f10c810e3f00704148e9d889f690436b55b7e080859b68a6"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/comparison.json",
+      "bytes": 50871,
+      "sha256": "670cd15aff0cac15bd1a5b8e0d03d98cf77c9e297a1c471a3ee01f3e0487d2a8"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/summary.md",
+      "bytes": 13622,
+      "sha256": "b4fbe977f502d753721d1ed6ed622e6e4f8e3b68b58fbbeb6749408081b8afc4"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/native/manifest.json",
+      "bytes": 213108,
+      "sha256": "6fe82a443a47dd8612b0b01b2f9610be1dead3f89aaa44c37c6144c79589fd79"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/native/summary.md",
+      "bytes": 10895,
+      "sha256": "800917faf2c51f42a43be1b3bd10b75efb4bdbdbbddc2fb28c9a49c2dc27a539"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/native/download-verification.json",
+      "bytes": 8639,
+      "sha256": "63b4f6c28b16c9d774f9f322d6d531a11fd3515078ae7c964e1405a3d5b8bf42"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/native/asar-index.json",
+      "bytes": 3863650,
+      "sha256": "ea13323714d33835456ef55fd533f8d29e501a3d1b856f110cb0e6e9b45cdb02"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/native/pe-index.json",
+      "bytes": 1939750,
+      "sha256": "2902cc28998ea229d99c2f92d41d3e29a96462b546986f16255f06ca5654fcdc"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/native/ghub-feature-navigation.json",
+      "bytes": 32035,
+      "sha256": "983702dbf7ed43cdad9366148480fb38ac4084197914645dd3a58ca058cc79c5"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/analysis/rea-inputs/inputs.json",
+      "bytes": 2008,
+      "sha256": "5124daaf7e5ff2007d5881fe139f0ae13b1f3d9fc4456122a877f77854a395b3"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/analysis/manual-observations.json",
+      "bytes": 3275,
+      "sha256": "492108fa568337cbf5e3cead2bb30898aaebb9e94fe8da075615fa8f8ab6605d"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/analysis/rea-session-bundle.json",
+      "bytes": 34669899,
+      "sha256": "173b47a1eec45e1b210266fb718c77c405ea7440724e9e80c94e15aec81b182d"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/analysis/finalmouse-delta.md",
+      "bytes": 10644,
+      "sha256": "a76a3bec992ee5c649fd6117fc4776a1b3dfa379df23e9000cf16887c5d94039"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/analysis/finalmouse-delta.json",
+      "bytes": 4050,
+      "sha256": "f41852736a2f32c3c9d733a61eae2932e4217227f84fbaa7ac1ac5ac0623afc5"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/analysis/eweadn-source-map-review.md",
+      "bytes": 3369,
+      "sha256": "e7d26d3a3297066d6c5899b55022cc3477d328d0b8c7f994a689b653b2365f88"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/analysis/eweadn-source-map-review.json",
+      "bytes": 8262,
+      "sha256": "544358506444b14c7b4dfefc4cab6072627fb20c138dcbbf3cfb9ce260a11d12"
+    }
+  ],
+  "remaining": [
+    "Deep native call-graph work for new vendor packages",
+    "Exact model/firmware descriptors and hardware readback",
+    "Ninjutso web/desktop field conflict and macro directory behavior",
+    "Darmoshark macro lifecycle",
+    "Missing EWEADN mouse transport SDK modules",
+    "Unparsed ATK/VXE/VGN native installer routes and undownloaded candidate packages"
+  ]
+}

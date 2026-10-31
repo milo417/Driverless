@@ -1,0 +1,47 @@
+{
+  "sourcePath": ".mouselab-local/driver-downloads-20260910/web/mchose/434a522915213721.js",
+  "sha256": "434a52291521372186b8f78808999ef00f85efd7c1f1169f1a53ac3a60d25ed6",
+  "status": "inert exact declaration excerpts with const/semicolon wrappers; no vendor execution",
+  "excerpts": [
+    {
+      "name": "Xat",
+      "charStart": 1435437,
+      "charEnd": 1437218,
+      "byteStart": 1440793,
+      "byteEnd": 1442574,
+      "sha256": "a49acb0d32b9f6848786903d9a3a52f66f6a510796fe64e262267e64c30ffb5b"
+    },
+    {
+      "name": "Kat",
+      "charStart": 1439603,
+      "charEnd": 1439958,
+      "byteStart": 1444959,
+      "byteEnd": 1445314,
+      "sha256": "cc44883150e2f04a2a828492dbaf9d0fb78ee2e2e763a2c82d5f3c19c3f7f4ef"
+    },
+    {
+      "name": "Wo",
+      "charStart": 1440825,
+      "charEnd": 1441602,
+      "byteStart": 1446181,
+      "byteEnd": 1446958,
+      "sha256": "8b294c3fa27f400ea41c158a29499a8dbc4aafd060edb3b09410839855596111"
+    },
+    {
+      "name": "xR",
+      "charStart": 1464138,
+      "charEnd": 1464991,
+      "byteStart": 1470279,
+      "byteEnd": 1471154,
+      "sha256": "60cb889e681450240c4c07d55c8b323ad8e07acf1c2bd8e13ab884a935e72fc9"
+    },
+    {
+      "name": "i2t",
+      "charStart": 4274953,
+      "charEnd": 4285985,
+      "byteStart": 4283789,
+      "byteEnd": 4294821,
+      "sha256": "0ec3a898b0e0691f7d67ac2881240e254b7a2ac33e3f1e50dfde932d532c07f6"
+    }
+  ]
+}

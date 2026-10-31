@@ -1,0 +1,2093 @@
+{
+  "schemaVersion": 1,
+  "scope": "own-original-firmware-legacy-steelseries-DPI-get-sideeffects",
+  "date": "2026-10-21",
+  "models": [
+    {
+      "models": [
+        "Rival 500"
+      ],
+      "evidenceDirectory": ".mouselab-local/strengthen-goal-20261021/rival500-native",
+      "originals": [
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111374/firmware-rival500-0.101.bin",
+          "bytes": 37444,
+          "sha256": "8096150c94965709548aceb538988121466b6d7186f08dd7ceb5b8b3f71ad01d"
+        }
+      ],
+      "checks": 23,
+      "staticChecks": 23,
+      "sourceDerivedSyntheticWitnesses": 0,
+      "nativeSpans": [
+        {
+          "name": "reset",
+          "VA": [
+            "0x800a658",
+            "0x800a6a0"
+          ],
+          "fileRange": [
+            1624,
+            1696
+          ],
+          "sha256": "96951ccbb6d95e5046434fa00479541b819ef624289e96c932ed095b3c8bb22c"
+        },
+        {
+          "name": "defaults",
+          "VA": [
+            "0x800d72c",
+            "0x800d736"
+          ],
+          "fileRange": [
+            14124,
+            14134
+          ],
+          "sha256": "e7ce059298173536c247871936e879aab1f340bfb1df88521fe40ea506f32f3b"
+        },
+        {
+          "name": "device",
+          "VA": [
+            "0x8012e95",
+            "0x8012ea7"
+          ],
+          "fileRange": [
+            36501,
+            36519
+          ],
+          "sha256": "b095c4dd96674b06b02017026316b5be807f60f29a1c5ea39529baadab860c34"
+        },
+        {
+          "name": "normal-HID",
+          "VA": [
+            "0x8012e1c",
+            "0x8012e41"
+          ],
+          "fileRange": [
+            36380,
+            36417
+          ],
+          "sha256": "5556a7279c20d9e4083c0300f0e16a8ed2f795a2f72534c9dff282bba1166941"
+        },
+        {
+          "name": "descriptor-pointers",
+          "VA": [
+            "0x80130f4",
+            "0x8013130"
+          ],
+          "fileRange": [
+            37108,
+            37168
+          ],
+          "sha256": "f0de033e874cca3908412ecca9937f97ce009d18bff4ef834560d89638042471"
+        },
+        {
+          "name": "dispatch",
+          "VA": [
+            "0x800df1c",
+            "0x800dfe6"
+          ],
+          "fileRange": [
+            16156,
+            16358
+          ],
+          "sha256": "4db7b22b268c918a93ff86248381cecde6ae8292835422a5e920e8f05231d0b6"
+        },
+        {
+          "name": "GET13",
+          "VA": [
+            "0x800e2c0",
+            "0x800e2da"
+          ],
+          "fileRange": [
+            17088,
+            17114
+          ],
+          "sha256": "92677556eb575cb501ac44047b52d6313d2739ae2e07d85d2df18f289660bf2a"
+        },
+        {
+          "name": "selector",
+          "VA": [
+            "0x800cb08",
+            "0x800cb20"
+          ],
+          "fileRange": [
+            11016,
+            11040
+          ],
+          "sha256": "2a7a4ace43ce4215db85cd5bfeacb2467fe0339811a7efdc5829d4af6131c56c"
+        },
+        {
+          "name": "record-getter",
+          "VA": [
+            "0x800d41c",
+            "0x800d44a"
+          ],
+          "fileRange": [
+            13340,
+            13386
+          ],
+          "sha256": "44603178a643881092f30179e039f6e7e1909987e9eb0f6bc99ebb4976c62912"
+        },
+        {
+          "name": "record-lookup-allocation",
+          "VA": [
+            "0x800ce48",
+            "0x800ceac"
+          ],
+          "fileRange": [
+            11848,
+            11948
+          ],
+          "sha256": "bff1b8fb602dd74ebedcbe6488d0c3f5990d49abee5e78a6f58059421b02570b"
+        },
+        {
+          "name": "GET12calls",
+          "VA": [
+            "0x800e1d4",
+            "0x800e264"
+          ],
+          "fileRange": [
+            16852,
+            16996
+          ],
+          "sha256": "0fef7b03671cceca0a51ae694a536211e8d7b0ec10a209d2c112e7b2583b03e6"
+        },
+        {
+          "name": "FW10",
+          "VA": [
+            "0x800e160",
+            "0x800e172"
+          ],
+          "fileRange": [
+            16736,
+            16754
+          ],
+          "sha256": "b0fc2452d37bb2d788f564fad2bf5e03ccaebf30dee89e4a951cec9f894ae1bc"
+        }
+      ],
+      "recordBaseOffset": "0x15e1",
+      "recordStrideBytes": 6,
+      "recordCapacity": 25,
+      "nativeGetterPath": "0x0800d41c → 0x0800ce48",
+      "mutatingGetCommands": [
+        "0x12",
+        "0x13"
+      ],
+      "effect": "When requested sensor PID is absent and a free record exists, inserts PID/raw1=0/raw2=32/DCPI2=0 into actual selected configuration RAM; stage1 DCPI is left unchanged. Invalid-stage requests can allocate before stage rejection. Immediate flash persistence is not established.",
+      "conclusion": "Not admitted as unconditional pure DPI reads; no universal preexisting-record invariant proven.",
+      "reproductionFile": ".mouselab-local/strengthen-goal-20261021/rival500-native/verify.py",
+      "evidenceHashes": {
+        "verify.py": "541a7afb8bb9377a591267eaf7544878e55a74d8200359cb61b5bda850df0ccd",
+        "evidence.json": "3646bea134827077ba7b727017e30a1f961d8b4ac2e02b71c5f945a7df5c17b1",
+        "report.md": "47301ccaecb8de6a03fdf43da3502ba25857f3875f9f1c77e43bfa7c02feeca8"
+      }
+    },
+    {
+      "models": [
+        "Rival 700",
+        "Rival 710"
+      ],
+      "evidenceDirectory": ".mouselab-local/strengthen-goal-20261021/rival710-native",
+      "originals": [
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111408/firmware-rival710-0.114.bin",
+          "bytes": 71632,
+          "sha256": "28c1e719f401e03e3fb57b05615d56475fca2163a16a8adf69c35ae2e2899521"
+        },
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111360/firmware-rival700-0.114.bin",
+          "bytes": 71632,
+          "sha256": "6f22041ac05fc2af872a21646b709ce08894ba1447c8694a9c38a2fcf300464e"
+        }
+      ],
+      "checks": 50,
+      "staticChecks": 50,
+      "sourceDerivedSyntheticWitnesses": 0,
+      "nativeSpans": [
+        {
+          "name": "reset",
+          "VA": [
+            "0x800d784",
+            "0x800d7c8"
+          ],
+          "fileRange": [
+            14212,
+            14280
+          ],
+          "sha256": "f87bd037eca3b036348ab3aff0be49a97cd34db8bcc5c7e7620f134be0686f9c"
+        },
+        {
+          "name": "defaults",
+          "VA": [
+            "0x800fcc4",
+            "0x800fcd8"
+          ],
+          "fileRange": [
+            23748,
+            23768
+          ],
+          "sha256": "0c21aa22945a1f928778c3ad6d1e44c3ca63a178e93fb3073eb79bff033ef800"
+        },
+        {
+          "name": "device",
+          "VA": [
+            "0x8018ce4",
+            "0x8018cf6"
+          ],
+          "fileRange": [
+            60644,
+            60662
+          ],
+          "sha256": "667753a3588dcb58f902850a937ec9d94c7ae14b9cbfa5c6dabea6be2690b96b"
+        },
+        {
+          "name": "normal-report",
+          "VA": [
+            "0x8018d5c",
+            "0x8018d81"
+          ],
+          "fileRange": [
+            60764,
+            60801
+          ],
+          "sha256": "5556a7279c20d9e4083c0300f0e16a8ed2f795a2f72534c9dff282bba1166941"
+        },
+        {
+          "name": "config",
+          "VA": [
+            "0x8018e34",
+            "0x8018e88"
+          ],
+          "fileRange": [
+            60980,
+            61064
+          ],
+          "sha256": "39593cdf03c4c40a7e8e67df10559ba75c9e9210e3044907f3a3ce6e0fc7ab83"
+        },
+        {
+          "name": "descriptor-objects",
+          "VA": [
+            "0x801b2d8",
+            "0x801b328"
+          ],
+          "fileRange": [
+            70360,
+            70440
+          ],
+          "sha256": "506bb9e5ec8cad89dc01f2bde59c77a6c1b74b6d366c761ae93bd00dd98d5d83"
+        },
+        {
+          "name": "dispatch",
+          "VA": [
+            "0x800dfb8",
+            "0x800dfe4"
+          ],
+          "fileRange": [
+            16312,
+            16356
+          ],
+          "sha256": "c567dbeba5ea4346f87f2a7c6447cc8f93931860f1829701722c0fc56e7c9928"
+        },
+        {
+          "name": "dispatch-table",
+          "VA": [
+            "0x800e06c",
+            "0x800e480"
+          ],
+          "fileRange": [
+            16492,
+            17536
+          ],
+          "sha256": "0cc7cc1591011b581c1bf1f3132a11dca9122ea9efd42fc7146b2e19928ad18c"
+        },
+        {
+          "name": "GET13",
+          "VA": [
+            "0x800ea4e",
+            "0x800eaa4"
+          ],
+          "fileRange": [
+            19022,
+            19108
+          ],
+          "sha256": "83bf148907b54fa4ac496b26bcaec43649a1b5d9fe4c8a6ae0fd35b2dddc566f"
+        },
+        {
+          "name": "GET12",
+          "VA": [
+            "0x800eaa4",
+            "0x800eb64"
+          ],
+          "fileRange": [
+            19108,
+            19300
+          ],
+          "sha256": "b0fedd73cbe00e29db570d8d9fcb01a30ee4fd72551315da4b9c222674f6aba6"
+        },
+        {
+          "name": "record-getter",
+          "VA": [
+            "0x8010444",
+            "0x8010518"
+          ],
+          "fileRange": [
+            25668,
+            25880
+          ],
+          "sha256": "c789e983cad078beafdeb33ddc870c2a460c86dae87188edd8e814c9bc8a0dab"
+        },
+        {
+          "name": "normal-emitter",
+          "VA": [
+            "0x800e730",
+            "0x800e740"
+          ],
+          "fileRange": [
+            18224,
+            18240
+          ],
+          "sha256": "0890978a2f3255196287c4fac0b0d3b19bab83651b4de0fb2b1c59cd52a3b91f"
+        },
+        {
+          "name": "FW10",
+          "VA": [
+            "0x800ecd6",
+            "0x800ecea"
+          ],
+          "fileRange": [
+            19670,
+            19690
+          ],
+          "sha256": "9b6a0849a9cd462f3d71024319f08fa6b794bfbc4f58326a88202b579047b763"
+        }
+      ],
+      "recordBaseOffset": "0x1599",
+      "recordStrideBytes": 6,
+      "recordCapacity": 25,
+      "nativeGetterPath": "0x0800ea4e → 0x08010444",
+      "mutatingGetCommands": [
+        "0x12",
+        "0x13"
+      ],
+      "effect": "When requested sensor PID is absent and a free record exists, inserts PID/raw1=0/raw2=32/DCPI2=0 into actual selected configuration RAM; stage1 DCPI is left unchanged. Invalid-stage requests can allocate before stage rejection. Immediate flash persistence is not established.",
+      "conclusion": "Not admitted as unconditional pure DPI reads; no universal preexisting-record invariant proven.",
+      "reproductionFile": ".mouselab-local/strengthen-goal-20261021/rival710-native/verify.py",
+      "evidenceHashes": {
+        "verify.py": "58740c41f56732417b56b9ae9b24864f1584e1ddb722f20c3e11a55a5b0197b9",
+        "evidence.json": "36883db58eae7c9aea63950618c5c96896ba0bbfcfe73dffe1b2f07c1b08e94f",
+        "report.md": "415118b9bc2dcb042bd19e80ff23e4d5396ba354458be80a147914396156d532"
+      }
+    },
+    {
+      "models": [
+        "Rival 600"
+      ],
+      "evidenceDirectory": ".mouselab-local/strengthen-goal-20261021/rival600-native",
+      "originals": [
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111396/firmware-rival-600-0x234.bin",
+          "bytes": 47704,
+          "sha256": "d282628874d709b6148b62ae4e3bbf7bf764616f7566a3954edcb1c38be4e80d"
+        },
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-600.scm",
+          "bytes": 20190,
+          "sha256": "0b1c2c7474fedeaa07a17eac35a248a421493781db70d47c2c54034e3f0511ed"
+        },
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/rival-600.edevice",
+          "bytes": 27553,
+          "sha256": "5ac1a22a05d8ca7d4dd88a5b51df8180de41f053630d517b3936306262fffdd2"
+        },
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111396/version.json",
+          "bytes": 71,
+          "sha256": "196e6f95d1c86c1e33512d3161574aecec02a72986e0f4cba933bfe5e61038f7"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/rival-sensei-units/original/resources/app.asar",
+          "bytes": 116607208,
+          "sha256": "0b23b633e49c3b4cf2afb0bac9d12c2d8abb8631bab8b33fbb4d19b24a3ccd66"
+        }
+      ],
+      "checks": 106,
+      "staticChecks": 104,
+      "sourceDerivedSyntheticWitnesses": 2,
+      "nativeSpans": [
+        {
+          "name": "reset",
+          "VA": [
+            "0x80108bc",
+            "0x8010900"
+          ],
+          "fileRange": [
+            26812,
+            26880
+          ],
+          "sha256": "34aa91caca361e1e2545b3ffb69993d35482c46a9613a6bd9523c5ca5075009e",
+          "listing": "reset.asm"
+        },
+        {
+          "name": "vector-defaults",
+          "VA": [
+            "0x800c280",
+            "0x800c2ac"
+          ],
+          "fileRange": [
+            8832,
+            8876
+          ],
+          "sha256": "2f6896fb21dcf6aef315eb50e7a458d0157f085d606ac3739166911e4d9de0a2",
+          "listing": "vector-defaults.asm"
+        },
+        {
+          "name": "device-descriptor",
+          "VA": [
+            "0x80142a4",
+            "0x80142b6"
+          ],
+          "fileRange": [
+            41636,
+            41654
+          ],
+          "sha256": "f70b976f0c31da57c252a1f55b8d43e1033254078cfb5648a61d908d500a452e",
+          "listing": "device-descriptor.asm"
+        },
+        {
+          "name": "normal-HIDdescriptor",
+          "VA": [
+            "0x8014300",
+            "0x8014325"
+          ],
+          "fileRange": [
+            41728,
+            41765
+          ],
+          "sha256": "5556a7279c20d9e4083c0300f0e16a8ed2f795a2f72534c9dff282bba1166941",
+          "listing": "normal-HIDdescriptor.asm"
+        },
+        {
+          "name": "configuration",
+          "VA": [
+            "0x8014418",
+            "0x801446c"
+          ],
+          "fileRange": [
+            42008,
+            42092
+          ],
+          "sha256": "39593cdf03c4c40a7e8e67df10559ba75c9e9210e3044907f3a3ce6e0fc7ab83",
+          "listing": "configuration.asm"
+        },
+        {
+          "name": "descriptor-objects",
+          "VA": [
+            "0x80144c4",
+            "0x8014524"
+          ],
+          "fileRange": [
+            42180,
+            42276
+          ],
+          "sha256": "e197d2beeb7490899df72624239b5e649cd7bc8771dbbc4810efcdd0085dd286",
+          "listing": "descriptor-objects.asm"
+        },
+        {
+          "name": "dispatch-entry",
+          "VA": [
+            "0x800e2c4",
+            "0x800e358"
+          ],
+          "fileRange": [
+            17092,
+            17240
+          ],
+          "sha256": "d0234ae76d36c3cc06bb42fe7757bce243e28d833d80101eba65fd1e49a7577a",
+          "listing": "dispatch-entry.asm"
+        },
+        {
+          "name": "dispatch-table",
+          "VA": [
+            "0x800e358",
+            "0x800e754"
+          ],
+          "fileRange": [
+            17240,
+            18260
+          ],
+          "sha256": "9f2f611ae87d5cbfa97ba14f6d607c4e98e37230c3bb800897885ee3624d0cd8",
+          "listing": "dispatch-table.asm"
+        },
+        {
+          "name": "fwGET10",
+          "VA": [
+            "0x800f794",
+            "0x800f848"
+          ],
+          "fileRange": [
+            22420,
+            22600
+          ],
+          "sha256": "2ead467224f32dd25f673513b66d82587845286fb0e889448fc212b0809a87ad",
+          "listing": "fwGET10.asm"
+        },
+        {
+          "name": "activeGET16",
+          "VA": [
+            "0x800f6ce",
+            "0x800f75a"
+          ],
+          "fileRange": [
+            22222,
+            22362
+          ],
+          "sha256": "f8f51d726e3d783437e83d3a755ae928cf8307f954b5e8cafbccd1fcbd3fa30a",
+          "listing": "activeGET16.asm"
+        },
+        {
+          "name": "pollGET14",
+          "VA": [
+            "0x800f506",
+            "0x800f51c"
+          ],
+          "fileRange": [
+            21766,
+            21788
+          ],
+          "sha256": "1c9bd0038515a0ba9209a83335b8698e4703f68adc87b3fa68621ce63156e87d",
+          "listing": "pollGET14.asm"
+        },
+        {
+          "name": "scalar-emitter",
+          "VA": [
+            "0x800f256",
+            "0x800f26a"
+          ],
+          "fileRange": [
+            21078,
+            21098
+          ],
+          "sha256": "1004c81b98bd88110cba9b7241908cf3aed3c79ee4da6590a7b419cb790aa447",
+          "listing": "scalar-emitter.asm"
+        },
+        {
+          "name": "scalar-emitter-tail",
+          "VA": [
+            "0x800ef66",
+            "0x800effe"
+          ],
+          "fileRange": [
+            20326,
+            20478
+          ],
+          "sha256": "bee7ba956ffbb6dffbb799088273dabd16c03583e7ee2179b4c89102547405b2",
+          "listing": "scalar-emitter-tail.asm"
+        },
+        {
+          "name": "activeSET06-pollSET04",
+          "VA": [
+            "0x800f3d0",
+            "0x800f402"
+          ],
+          "fileRange": [
+            21456,
+            21506
+          ],
+          "sha256": "7224ea196f284d378996d91c0e96bab9f600380ffbbb38bad3cc13c41a5e1a8c",
+          "listing": "activeSET06-pollSET04.asm"
+        },
+        {
+          "name": "DPI-GET13-lookup",
+          "VA": [
+            "0x800fb74",
+            "0x800fbea"
+          ],
+          "fileRange": [
+            23412,
+            23530
+          ],
+          "sha256": "66b4c57d27bf0f6ccb6383ef6e95285e1fdb5177d45b05b7a48249d3c8277e13",
+          "listing": "DPI-GET13-lookup.asm"
+        },
+        {
+          "name": "DPI-GET13-allocation",
+          "VA": [
+            "0x8010188",
+            "0x80101f6"
+          ],
+          "fileRange": [
+            24968,
+            25078
+          ],
+          "sha256": "40548414c8d6400e98e445415da701822c821299946317cbef9efc6ad0aa682c",
+          "listing": "DPI-GET13-allocation.asm"
+        },
+        {
+          "name": "DPI-GET13-stage1",
+          "VA": [
+            "0x8010654",
+            "0x8010664"
+          ],
+          "fileRange": [
+            26196,
+            26212
+          ],
+          "sha256": "150e241180853766efb9f75c26672fcc674ca73e4d352aecd61f690fbf8045fa",
+          "listing": "DPI-GET13-stage1.asm"
+        },
+        {
+          "name": "DPI-GET13-record0",
+          "VA": [
+            "0x8010734",
+            "0x801073a"
+          ],
+          "fileRange": [
+            26420,
+            26426
+          ],
+          "sha256": "81cf23d22b172e3c3ffe56f2d755cc7ec6c4b63ad288cb47ed8bbe26b54908eb",
+          "listing": "DPI-GET13-record0.asm"
+        },
+        {
+          "name": "summaryGET12",
+          "VA": [
+            "0x800f8ce",
+            "0x800fb74"
+          ],
+          "fileRange": [
+            22734,
+            23412
+          ],
+          "sha256": "d3bc4a662d64e189b5647764ca12a356fc86932ec3321e55e42f61d5b0d4ee99",
+          "listing": "summaryGET12.asm"
+        },
+        {
+          "name": "summary-PID42-allocation",
+          "VA": [
+            "0x80103ea",
+            "0x801043e"
+          ],
+          "fileRange": [
+            25578,
+            25662
+          ],
+          "sha256": "ac325cc93c03dbed62d3be0197b6691c3b0f2609b75ca15c925437517d6c309d",
+          "listing": "summary-PID42-allocation.asm"
+        },
+        {
+          "name": "summary-PID33-allocation",
+          "VA": [
+            "0x80101f6",
+            "0x801024a"
+          ],
+          "fileRange": [
+            25078,
+            25162
+          ],
+          "sha256": "b524d67e0ec9c36687526f57dd70b91ccf6fd67ee052e9c4d21a44512fb42b11",
+          "listing": "summary-PID33-allocation.asm"
+        },
+        {
+          "name": "DPI-SET03",
+          "VA": [
+            "0x800ecba",
+            "0x800ed42"
+          ],
+          "fileRange": [
+            19642,
+            19778
+          ],
+          "sha256": "6910d1b8efc73268cd0d256295b52fde7b9ed1c7079581eafed61c01234ede06",
+          "listing": "DPI-SET03.asm"
+        },
+        {
+          "name": "GET13-common-emitter",
+          "VA": [
+            "0x800edc4",
+            "0x800ee5c"
+          ],
+          "fileRange": [
+            19908,
+            20060
+          ],
+          "sha256": "3b7378c55918b1d99b32fc4a31b87e91a318da319e9cf65c5894fb85aae36d40",
+          "listing": "GET13-common-emitter.asm"
+        },
+        {
+          "name": "main-live-image",
+          "VA": [
+            "0x8010c82",
+            "0x8010c9c"
+          ],
+          "fileRange": [
+            27778,
+            27804
+          ],
+          "sha256": "7bc61b80250d76f7e94f20e284af973ee8ba23d9740745cf1a6da83858c3cdd9",
+          "listing": "main-live-image.asm"
+        },
+        {
+          "name": "sensorApplyCurrent",
+          "VA": [
+            "0x80127c6",
+            "0x801280c"
+          ],
+          "fileRange": [
+            34758,
+            34828
+          ],
+          "sha256": "1f51bd83b81f60cfd67d1459854bd2f3e5e027eb71210939f17db9c2b0eb7401",
+          "listing": "sensorApplyCurrent.asm"
+        },
+        {
+          "name": "stage1-sensor-apply",
+          "VA": [
+            "0x8013796",
+            "0x80137ba"
+          ],
+          "fileRange": [
+            38806,
+            38842
+          ],
+          "sha256": "b9383aecc9b8fffa3afd02bbb2d6b9f6ea83a44735640fdd45e846e19309eb95",
+          "listing": "stage1-sensor-apply.asm"
+        },
+        {
+          "name": "activeToggle",
+          "VA": [
+            "0x8012730",
+            "0x8012748"
+          ],
+          "fileRange": [
+            34608,
+            34632
+          ],
+          "sha256": "314dfd612dcfc32e7f5539815432d8455faf39fa2b11a51f6f15a61a6d0b31ae",
+          "listing": "activeToggle.asm"
+        },
+        {
+          "name": "two-stage-otherbranch",
+          "VA": [
+            "0x801310a",
+            "0x8013116"
+          ],
+          "fileRange": [
+            37130,
+            37142
+          ],
+          "sha256": "cceb13996d6b134bc2bc1b73db446ce10c530c02e5a3467ec34c93da2ef20c54",
+          "listing": "two-stage-otherbranch.asm"
+        },
+        {
+          "name": "current-sensor-record",
+          "VA": [
+            "0x801452c",
+            "0x801453c"
+          ],
+          "fileRange": [
+            42284,
+            42300
+          ],
+          "sha256": "3a63912b36b29a8e889d7e67b4adf525f5e1dc7f493a4d8e270a7c26bd59bb53",
+          "listing": "current-sensor-record.asm"
+        },
+        {
+          "name": "GET1b-rawunknown",
+          "VA": [
+            "0x800f622",
+            "0x800f6a2"
+          ],
+          "fileRange": [
+            22050,
+            22178
+          ],
+          "sha256": "07f1e63264923b3eb2eb4e6f362a13d52a8dac0ef3d1164d725cf01e1cc8add9",
+          "listing": "GET1b-rawunknown.asm"
+        },
+        {
+          "name": "SET0b-mask",
+          "VA": [
+            "0x800f86c",
+            "0x800f888"
+          ],
+          "fileRange": [
+            22636,
+            22664
+          ],
+          "sha256": "a30fd81fddd5af1b3685c38b4d7d1f7640d2a493adab6bc4e886dfcd686e80b2",
+          "listing": "SET0b-mask.asm"
+        }
+      ],
+      "recordBaseOffset": "0x1745",
+      "recordStrideBytes": 6,
+      "recordCapacity": 25,
+      "nativeGetterPath": "0x0800fb74 → 0x08010188",
+      "mutatingGetCommands": [
+        "0x12",
+        "0x13"
+      ],
+      "effect": "When requested sensor PID is absent and a free record exists, inserts PID/raw1=0/raw2=32/DCPI2=0 into actual selected configuration RAM; stage1 DCPI is left unchanged. Invalid-stage requests can allocate before stage rejection. Immediate flash persistence is not established.",
+      "conclusion": "Not admitted as unconditional pure DPI reads; no universal preexisting-record invariant proven.",
+      "reproductionFile": ".mouselab-local/strengthen-goal-20261021/rival600-native/verify.py",
+      "evidenceHashes": {
+        "verify.py": "ce476aec3bee81c150b7034633cc9484aaf86799048342423d1705ed38c78e36",
+        "evidence.json": "e0c67e05a0020f8f5e91808a0bd03d4f0cd779763d909a9a386e3a747b38d637",
+        "REPORT.md": "05dca5f11c2c79cb03740e02a3ea92d77f6740df6ed94823bf93fdd4921b3035"
+      },
+      "independentReview": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival600-independent",
+        "originalProofReproduction": 106,
+        "independentAssertions": 1303,
+        "qualification": "Most assertions are instruction address bounds. Actual CFG covers three information GET paths, each with19 transport-only stores and no helper calls; confirms DPI GET12/13 configuration mutation.",
+        "parentReproduced": true,
+        "reportSha256": "45725e7b5c3afeb4330f82d2b4791617f58b2f657dbe930ee67803fbcb58f5be"
+      }
+    }
+  ],
+  "summary": "All four exact ordinary retained images have source-proven configuration-RAM mutation paths in GET12/13; GET naming and repeated consistency are not sufficient for read-only admission.",
+  "hardwareVerified": false,
+  "hardwareIO": false,
+  "vendorExecuted": false,
+  "firmwareExecuted": false,
+  "firmwareEmulated": false,
+  "runtimeCapabilitiesAdded": false,
+  "limits": [
+    "Only the exact original model/firmware bytes listed are covered.",
+    "Rival600 has separately qualified information-only10/16/14 candidates; their later implementation does not qualify DPI GET12/13.",
+    "Rival500/700/710 bounded studies do not close all normal USB callback/lifecycle admission requirements.",
+    "No physical freshness, image authentication or flash persistence claim."
+  ],
+  "report": "docs/reverse-engineering/steelseries-legacy-dpi-get-sideeffects-20261021.md",
+  "independentReview500700710": {
+    "status": "PASS-no-confirmed-material-finding",
+    "independentChecks": 158,
+    "originalReproductions": [
+      23,
+      50
+    ],
+    "parentReproduced": true,
+    "rawSpans": 39,
+    "sources": {
+      "500": {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111374/firmware-rival500-0.101.bin",
+        "bytes": 37444,
+        "sha256": "8096150c94965709548aceb538988121466b6d7186f08dd7ceb5b8b3f71ad01d"
+      },
+      "700": {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111360/firmware-rival700-0.114.bin",
+        "bytes": 71632,
+        "sha256": "6f22041ac05fc2af872a21646b709ce08894ba1447c8694a9c38a2fcf300464e"
+      },
+      "710": {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111408/firmware-rival710-0.114.bin",
+        "bytes": 71632,
+        "sha256": "28c1e719f401e03e3fb57b05615d56475fca2163a16a8adf69c35ae2e2899521"
+      }
+    },
+    "fullImageDifferences700710": [
+      [
+        60654,
+        0,
+        48
+      ],
+      [
+        60704,
+        48,
+        49
+      ]
+    ],
+    "usbLayouts": {
+      "500": {
+        "endpoints": [
+          [
+            129,
+            32
+          ],
+          [
+            130,
+            12
+          ],
+          [
+            131,
+            9
+          ]
+        ],
+        "normal": {
+          "roots": [
+            [
+              65472,
+              1
+            ]
+          ],
+          "bits": {
+            "input:0": 256,
+            "output:0": 256,
+            "feature:0": 4624
+          }
+        },
+        "mouse": {
+          "roots": [
+            [
+              1,
+              2
+            ]
+          ],
+          "bits": {
+            "input:0": 96
+          }
+        },
+        "keyboard": {
+          "roots": [
+            [
+              1,
+              6
+            ],
+            [
+              12,
+              1
+            ]
+          ],
+          "bits": {
+            "input:1": 64,
+            "input:2": 32
+          }
+        }
+      },
+      "700": {
+        "endpoints": [
+          [
+            129,
+            32
+          ],
+          [
+            130,
+            9
+          ],
+          [
+            131,
+            9
+          ]
+        ],
+        "normal": {
+          "roots": [
+            [
+              65472,
+              1
+            ]
+          ],
+          "bits": {
+            "input:0": 256,
+            "output:0": 256,
+            "feature:0": 4624
+          }
+        },
+        "mouse": {
+          "roots": [
+            [
+              1,
+              2
+            ]
+          ],
+          "bits": {
+            "input:0": 72
+          }
+        },
+        "keyboard": {
+          "roots": [
+            [
+              1,
+              6
+            ],
+            [
+              12,
+              1
+            ]
+          ],
+          "bits": {
+            "input:1": 64,
+            "input:2": 32
+          }
+        }
+      },
+      "710": {
+        "endpoints": [
+          [
+            129,
+            32
+          ],
+          [
+            130,
+            9
+          ],
+          [
+            131,
+            9
+          ]
+        ],
+        "normal": {
+          "roots": [
+            [
+              65472,
+              1
+            ]
+          ],
+          "bits": {
+            "input:0": 256,
+            "output:0": 256,
+            "feature:0": 4624
+          }
+        },
+        "mouse": {
+          "roots": [
+            [
+              1,
+              2
+            ]
+          ],
+          "bits": {
+            "input:0": 72
+          }
+        },
+        "keyboard": {
+          "roots": [
+            [
+              1,
+              6
+            ],
+            [
+              12,
+              1
+            ]
+          ],
+          "bits": {
+            "input:1": 64,
+            "input:2": 32
+          }
+        }
+      }
+    },
+    "limits": [
+      "Does not establish full USB callback/lifecycle or any runtime admission.",
+      "GET creation is conditional on absent PID plus available record; no immediate flash persistence or actual hardware mutation witnessed.",
+      "Rival600 intentionally outside independent review scope."
+    ],
+    "localEvidenceRoot": ".mouselab-local/strengthen-goal-20261021/legacy-steelseries-dpi-independent",
+    "evidenceHashes": {
+      "report.md": "c1b98bc8c1160a0e4513d64d0505d6aedd3ef3ae09e51d0f5795bc65d6b3b1aa",
+      "verify.py": "5f6fa5a24d3b59e885e14889be46aa94cdad1d8a5e2d14ba82113c7b6dd086c6",
+      "result.json": "a811afbfd5aacd4870395211bdc96720df91e299ad8f1df214ed229f238bb99d",
+      "delivery-manifest.json": "132e6573c760841680b4950f2fd34542ccccd215ed8136881b1e74caa5945817"
+    }
+  },
+  "usbRouteFollowup500700710": {
+    "date": "2026-10-21",
+    "checks": 183,
+    "parentReproduced": true,
+    "sourcePins": [
+      {
+        "model": "500",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111374/firmware-rival500-0.101.bin",
+        "bytes": 37444,
+        "sha256": "8096150c94965709548aceb538988121466b6d7186f08dd7ceb5b8b3f71ad01d"
+      },
+      {
+        "model": "700",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111360/firmware-rival700-0.114.bin",
+        "bytes": 71632,
+        "sha256": "6f22041ac05fc2af872a21646b709ce08894ba1447c8694a9c38a2fcf300464e"
+      },
+      {
+        "model": "710",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111408/firmware-rival710-0.114.bin",
+        "bytes": 71632,
+        "sha256": "28c1e719f401e03e3fb57b05615d56475fca2163a16a8adf69c35ae2e2899521"
+      }
+    ],
+    "layouts": {
+      "500": {
+        "devicePointer": "0x8012e95",
+        "deviceHex": "120100020000004038100e17650001020001",
+        "configurationPointer": "0x8012e41",
+        "configurationHex": "09025400030100a0c809040000010300000009211101000122250007058103200001090401000103010200092111010001226200070582030c0001090402000103000000092111010001224c0007058303090001",
+        "reports": [
+          {
+            "pointer": "0x8012e1c",
+            "bytes": 37,
+            "hex": "06c0ff0901a10106c1ff150026ff00750809f09520810209f19520910209f2964202b102c0",
+            "parsed": {
+              "roots": [
+                [
+                  65472,
+                  1
+                ]
+              ],
+              "bits": {
+                "input:0": 256,
+                "output:0": 256,
+                "feature:0": 4624
+              }
+            }
+          },
+          {
+            "pointer": "0x8012dba",
+            "bytes": 98,
+            "hex": "05010902a1010901a100a1020509190129081500250195087501810205010930093116018026ff7f75109502810609381581257f750895018106c0a102050c0a38021581257f750895018106c0a10206c1ff150026ff00750809f095058102c0c0c0",
+            "parsed": {
+              "roots": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "bits": {
+                "input:0": 96
+              }
+            }
+          },
+          {
+            "pointer": "0x8012d6e",
+            "bytes": 76,
+            "hex": "05010906a1018501050719e029e715002501750195088102750895018101050719002aff00150026ff00750895068100c0050c0901a1018502050c19002aff0f150026ff0f751095028100c0",
+            "parsed": {
+              "roots": [
+                [
+                  1,
+                  6
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "bits": {
+                "input:1": 64,
+                "input:2": 32
+              }
+            }
+          }
+        ]
+      },
+      "700": {
+        "devicePointer": "0x8018ce4",
+        "deviceHex": "120100020000004038100017720001020001",
+        "configurationPointer": "0x8018e34",
+        "configurationHex": "09025400030100a0640904000001030000000921110100012225000705810320000109040100010301020009211101000122620007058203090001090402000103000000092111010001224c0007058303090001",
+        "reports": [
+          {
+            "pointer": "0x8018d5c",
+            "bytes": 37,
+            "hex": "06c0ff0901a10106c1ff150026ff00750809f09520810209f19520910209f2964202b102c0",
+            "parsed": {
+              "roots": [
+                [
+                  65472,
+                  1
+                ]
+              ],
+              "bits": {
+                "input:0": 256,
+                "output:0": 256,
+                "feature:0": 4624
+              }
+            }
+          },
+          {
+            "pointer": "0x8018d84",
+            "bytes": 98,
+            "hex": "05010902a1010901a100a1020509190129081500250195087501810205010930093116018026ff7f75109502810609381581257f750895018106c0a102050c0a38021581257f750895018106c0a10206c1ff150026ff00750809f095028102c0c0c0",
+            "parsed": {
+              "roots": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "bits": {
+                "input:0": 72
+              }
+            }
+          },
+          {
+            "pointer": "0x8018de8",
+            "bytes": 76,
+            "hex": "05010906a1018501050719e029e715002501750195088102750895018101050719002aff00150026ff00750895068100c0050c0901a1018502050c19002aff0f150026ff0f751095028100c0",
+            "parsed": {
+              "roots": [
+                [
+                  1,
+                  6
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "bits": {
+                "input:1": 64,
+                "input:2": 32
+              }
+            }
+          }
+        ]
+      },
+      "710": {
+        "devicePointer": "0x8018ce4",
+        "deviceHex": "120100020000004038103017720001020001",
+        "configurationPointer": "0x8018e34",
+        "configurationHex": "09025400030100a0640904000001030000000921110100012225000705810320000109040100010301020009211101000122620007058203090001090402000103000000092111010001224c0007058303090001",
+        "reports": [
+          {
+            "pointer": "0x8018d5c",
+            "bytes": 37,
+            "hex": "06c0ff0901a10106c1ff150026ff00750809f09520810209f19520910209f2964202b102c0",
+            "parsed": {
+              "roots": [
+                [
+                  65472,
+                  1
+                ]
+              ],
+              "bits": {
+                "input:0": 256,
+                "output:0": 256,
+                "feature:0": 4624
+              }
+            }
+          },
+          {
+            "pointer": "0x8018d84",
+            "bytes": 98,
+            "hex": "05010902a1010901a100a1020509190129081500250195087501810205010930093116018026ff7f75109502810609381581257f750895018106c0a102050c0a38021581257f750895018106c0a10206c1ff150026ff00750809f095028102c0c0c0",
+            "parsed": {
+              "roots": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "bits": {
+                "input:0": 72
+              }
+            }
+          },
+          {
+            "pointer": "0x8018de8",
+            "bytes": 76,
+            "hex": "05010906a1018501050719e029e715002501750195088102750895018101050719002aff00150026ff00750895068100c0050c0901a1018502050c19002aff0f150026ff0f751095028100c0",
+            "parsed": {
+              "roots": [
+                [
+                  1,
+                  6
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "bits": {
+                "input:1": 64,
+                "input:2": 32
+              }
+            }
+          }
+        ]
+      }
+    },
+    "nativeSpans": [
+      {
+        "model": "500",
+        "name": "USB-init-bind",
+        "VA": [
+          "0x800f110",
+          "0x800f144"
+        ],
+        "fileRange": [
+          20752,
+          20804
+        ],
+        "hex": "064b074a0749136002221a72064b074a1360074a1b681160184700bf1044002030440020c40100202c010020084400202c440020",
+        "sha256": "f9c6dcb58a7369bf603d6fe67a3abdf445f8900c90da2e80089e4437553c3bdd"
+      },
+      {
+        "model": "500",
+        "name": "own-vtable-objects",
+        "VA": [
+          "0x80130cc",
+          "0x801315c"
+        ],
+        "fileRange": [
+          37068,
+          37212
+        ],
+        "hex": "11dd000831dd00080ddf0008c5db0008c9db000891e60008b9dc000821de00082dde000839de00080000000040000000952e010812000000412e0108540000006a2d010804000000522d010818000000a72e0108460000001c2e010825000000ba2d0108620000006e2d01084c000000532e0108090000006c2e010809000000852e0108090000009e2e010809000000",
+        "sha256": "a51541df3a5248714ceec7b61386b7d28f997996dda7e8592c4dce2bde8f1e1b"
+      },
+      {
+        "model": "500",
+        "name": "class-setup",
+        "VA": [
+          "0x800dbc8",
+          "0x800dcb8"
+        ],
+        "fileRange": [
+          15304,
+          15544
+        ],
+        "hex": "10b52e4b1a68137803f07f03012b1fd1062803d00a2844d0022010bd507930b99378222b3fd0212bf6d1254b2be0012806d19378222b38d0212bedd1214b22e00228e9d19378222b31d0212b31d010bd212be1d101380828ded801a353f820f04ddc000867dc00087fdc0008e1db0008e1db0008e1db0008e1db0008e1db00085ddc0008104b00249361548220469847204610bd09210d4b19700d4bf3e70d4bf1e70d4befe70d4bede70d4bebe70d4be9e70d4be7e70d4be5e700bf304400207dde000889de0008a1de0008f43e0020ddde0008e1dc0008f9dc000859de000865de000871de000895de0008c9dc0008",
+        "sha256": "ad771020b519356dd6bf89412e10b20b676b6bec1d3b2384d9a5915ac0e13017"
+      },
+      {
+        "model": "500",
+        "name": "receive-copycallback",
+        "VA": [
+          "0x800dedc",
+          "0x800def8"
+        ],
+        "fileRange": [
+          16092,
+          16120
+        ],
+        "hex": "044b1b6810b9da881a827047588a024b1844704730440020593f0020",
+        "sha256": "167af9812c585528f4d74a8ec79c989bb6c9ae38f3a8d4338039a44a39085dbd"
+      },
+      {
+        "model": "500",
+        "name": "statusIN-consumer",
+        "VA": [
+          "0x800f0b0",
+          "0x800f10c"
+        ],
+        "fileRange": [
+          20656,
+          20748
+        ],
+        "hex": "10b5134c23681a7a022a01d0042a09d1fff786fc23681b7a22681372bde81040fff7e6bd062a10d15a78052a09d11a78520606d1d878fff7c3ff064b1b681b6a9847054b1b689b6898470823e4e700bf304400202c44002008440020",
+        "sha256": "bf54784760b0b6d1a038ae2a71718e63e5e871db5db6fe2124e7ffc9ffc19797"
+      },
+      {
+        "model": "500",
+        "name": "consumer-head",
+        "VA": [
+          "0x800df0c",
+          "0x800df60"
+        ],
+        "fileRange": [
+          16140,
+          16224
+        ],
+        "hex": "f0b5a54b85b01a7822b30025a34f2022294638461d70fcf729fba14b3e461b689b78022b40f0a6829e4d2b782c46332b00f00c8268d8102b00f00c8137d8062b00f0c58119d8022b00f0f48004d8012b00f0e880",
+        "sha256": "9930df4b46444bc9011ced319657eb273e7487179b289bde15a9df97a202eb95"
+      },
+      {
+        "model": "500",
+        "name": "normal14and16dispatch",
+        "VA": [
+          "0x800dfba",
+          "0x800dfd6"
+        ],
+        "fileRange": [
+          16314,
+          16342
+        ],
+        "hex": "162b00f0918111d8122b00f0e280c0f0d380132b00f07781142bc4d1",
+        "sha256": "1f4ff5cbdd95533d7e12f72940d991c1ac17ea5880e6e4063cc5138905062161"
+      },
+      {
+        "model": "500",
+        "name": "get14",
+        "VA": [
+          "0x800dfd6",
+          "0x800dfe6"
+        ],
+        "fileRange": [
+          16342,
+          16358
+        ],
+        "hex": "6878fef796fd41f6d003c35c3370cae0",
+        "sha256": "15a5c4bb0ebbe49df00766eca2d491fb7e8ae33f9c91c35d88b4d60b7b1b2ea6"
+      },
+      {
+        "model": "500",
+        "name": "get10-emitter",
+        "VA": [
+          "0x800e160",
+          "0x800e18c"
+        ],
+        "fileRange": [
+          16736,
+          16780
+        ],
+        "hex": "ab78002b7ff4fcae65233b702022394606e0104bdb883b701b0a7b7020220a49812005b0bde8f040fff7b6be",
+        "sha256": "73876b9b8d1f0dafb44bebfc7afa13dc683bfd02e5c34ec7d26d4d0006058c24"
+      },
+      {
+        "model": "500",
+        "name": "get16",
+        "VA": [
+          "0x800e2e2",
+          "0x800e2e8"
+        ],
+        "fileRange": [
+          17122,
+          17128
+        ],
+        "hex": "854b1b7840e7",
+        "sha256": "b55501f5da6290963b5d3edcb65954d2b49f286acbebcceab954e3e77f60d163"
+      },
+      {
+        "model": "500",
+        "name": "selector",
+        "VA": [
+          "0x800cb08",
+          "0x800cb20"
+        ],
+        "fileRange": [
+          11016,
+          11040
+        ],
+        "hex": "034b044a00280cbf10461846704700bff7250020240d0020",
+        "sha256": "2a7a4ace43ce4215db85cd5bfeacb2467fe0339811a7efdc5829d4af6131c56c"
+      },
+      {
+        "model": "500",
+        "name": "reply-wrapper",
+        "VA": [
+          "0x800def8",
+          "0x800df0c"
+        ],
+        "fileRange": [
+          16120,
+          16140
+        ],
+        "hex": "10b5044601f01cfb04f00f00bde8104001f02fba",
+        "sha256": "db194d112437b61fdcff0ef1872e0724f9922336e72060966bc08a6a2e88d10d"
+      },
+      {
+        "model": "500",
+        "name": "PMA-write",
+        "VA": [
+          "0x800f2c4",
+          "0x800f30c"
+        ],
+        "fileRange": [
+          21188,
+          21260
+        ],
+        "hex": "002310b501f10051013201f54051521049009a4200d110bd30f8024b21f823400133f6e7002310b501f10051013201f54051521049009a4200d110bd51f8234020f813400133f6e7",
+        "sha256": "df6d4b409ad79e64a2ddb0b1b5bc102911aa3e3437643bd3ec96ccde6bbf4299"
+      },
+      {
+        "model": "500",
+        "name": "TX-metadata",
+        "VA": [
+          "0x800f428",
+          "0x800f44c"
+        ],
+        "fileRange": [
+          21544,
+          21580
+        ],
+        "hex": "044b1b689bb203ebc000034b03445b0019607047505c0040023000200d4b0e4a1b683e29",
+        "sha256": "7ab8b2069849eebbfbf75fb49b45fa00e1ea787b0dca169c37b80c97c26773d4"
+      },
+      {
+        "model": "500",
+        "name": "endpoint-status",
+        "VA": [
+          "0x800f36a",
+          "0x800f390"
+        ],
+        "fileRange": [
+          21354,
+          21392
+        ],
+        "hex": "800000f1804000f5b840036823f4e04323f040039bb283f0300343f4004343f0800303607047",
+        "sha256": "f93b38f8812a92516aedd9a194571591a36441c3b511464c3a8426a9535964ae"
+      },
+      {
+        "model": "500",
+        "name": "send-payload",
+        "VA": [
+          "0x800f538",
+          "0x800f560"
+        ],
+        "fileRange": [
+          21816,
+          21856
+        ],
+        "hex": "70b500f07f05144628460e46fff7d0ffa4b2224601463046fff7b8fe28462146fff766ff002070bd",
+        "sha256": "14cb933ffdeaac4d05977b20d0f7359d9ee91ee9c40890a79e46167a93c0346a"
+      },
+      {
+        "model": "500",
+        "name": "own-zero-fill",
+        "VA": [
+          "0x800a578",
+          "0x800a62c"
+        ],
+        "fileRange": [
+          1400,
+          1580
+        ],
+        "hex": "70b4860746d0541e002a41d0cab2034602e014f1ff343bd303f8012b9d07f8d1032c2ed9cdb245ea05250f2c45ea054519d9264603f11002103e0f2e42f8105c42f80c5c42f8085c42f8045c02f11002f2d8a4f1100222f00f0204f00f041032032c13440dd91e462246043a032a46f8045bfad8221f22f003020432134404f003042cb1c9b21c4403f8011b9c42fbd170bc704714460346c2e700bfb1b10378b3b10144431c994214d010b41a785c1c32b1a142",
+        "sha256": "4561a480034ee9b4a7cb38b42dcdfe3b70c240034868f8c960c7fd6ea28ad3c6"
+      },
+      {
+        "model": "500",
+        "name": "actual-OUT-receive",
+        "VA": [
+          "0x800efa4",
+          "0x800f048"
+        ],
+        "fileRange": [
+          20388,
+          20552
+        ],
+        "hex": "f8b52c4d2c68237a022b50d0042b4ed0032b01d0052b44d1a369268aabb1a6b1a28a964228bf164630469847238a07469b1b2382638a00203344638200f092fa32460146384600f07df9238a53b100214ff44052184b08461a8000f013fa3022164b1a80a38a228a93422b6809d803221a722b681b7a2a681372bde8f840fff73dbe0ab10522f3e7062119720c4b19680c4b89b20b445b001a603022074b1a80e7e7072b",
+        "sha256": "b9084577007ce33abe70469a35cd7e019219b348575936827d90fa78f67789ec"
+      },
+      {
+        "model": "500",
+        "name": "RX-PMA-address",
+        "VA": [
+          "0x800f508",
+          "0x800f52c"
+        ],
+        "fileRange": [
+          21768,
+          21804
+        ],
+        "hex": "fff7f0bfc3b2000a40ea0320704700000020044b044a18604ff43f431380034a13607047",
+        "sha256": "22f3c619778ca4c56afbcff9651c407cf5becc0b72e697210324499cc78acae0"
+      },
+      {
+        "model": "710",
+        "name": "USB-init-bind",
+        "VA": [
+          "0x8013f60",
+          "0x8013f82"
+        ],
+        "fileRange": [
+          40800,
+          40834
+        ],
+        "hex": "0fc57a4f94e80300794a85e80300794b79497a487a4c167223603a601b6808609847",
+        "sha256": "edc84ed39e6f608098c536eaf694f3ef5cdd66b2fefae6c3383095a5d581d096"
+      },
+      {
+        "model": "710",
+        "name": "own-vtable",
+        "VA": [
+          "0x801b328",
+          "0x801b350"
+        ],
+        "fileRange": [
+          70440,
+          70480
+        ],
+        "hex": "95280108fd250108b9df00082d3901083d380108752301080d220108512301082d230108f5220108",
+        "sha256": "ea0affc221916a999dfb1f3d11ddd60ba21f3f0c83dd1202c1491d0983a9518c"
+      },
+      {
+        "model": "710",
+        "name": "class-setup",
+        "VA": [
+          "0x801383c",
+          "0x801392e"
+        ],
+        "fileRange": [
+          38972,
+          39214
+        ],
+        "hex": "2e4b1a68137803f07f03012b03d0212b0ed002207047062822d00a28f9d1284b10b500249361548220469847204610bd01380828edd801a353f820f0c7380108cb380108c33801084f3801084f3801084f3801084f3801084f380108cf380108507948b101281bd00228d2d19378222b1fd0212b1fd070479378222b0ed0212bc7d1104bcce7104bcae7104bc8e7104bc6e709200f49104b0870c1e70f4bbfe79378222b03d0212bb3d10d4bb8e70d4bb6e70d4bb4e70d4bb2e700bf58750020c521010865220108f5210108c1230108dd210108447b0020e1230108d122010841220108ad220108892201081d2201087047",
+        "sha256": "6fa135eeb0c51007563b3b6c47c05bdbe70922b03350526755038ac23e21c7dd"
+      },
+      {
+        "model": "710",
+        "name": "receive-copycallback",
+        "VA": [
+          "0x80123e0",
+          "0x8012400"
+        ],
+        "fileRange": [
+          33760,
+          33792
+        ],
+        "hex": "28b1054a054b1268508a18447047024b1b68da881a82704758750020fc720020",
+        "sha256": "b5a3e82cd38adcb7b3b1700466a22cf08fac55bc546a3d94e9af138eba70da13"
+      },
+      {
+        "model": "710",
+        "name": "statusIN-entry",
+        "VA": [
+          "0x800f044",
+          "0x800f05c"
+        ],
+        "fileRange": [
+          20548,
+          20572
+        ],
+        "hex": "68492de9f0470b68674c9bb2674d238022882b888eb01a40",
+        "sha256": "ff40481c8645e7fd827372913d3c713e9b0953b533f7478f4894bc647563cf3d"
+      },
+      {
+        "model": "710",
+        "name": "statusIN-consumer",
+        "VA": [
+          "0x800f4ec",
+          "0x800f51a"
+        ],
+        "fileRange": [
+          21740,
+          21786
+        ],
+        "hex": "48f60f73d8f80010dff8ec921940d9f80030c8f80010197a022900f08780042900f08480062900f0c08008210846",
+        "sha256": "8183bedba206c2a02baf818ab7b0b5ad58de1fbab81b57ce954d6141c8781ffd"
+      },
+      {
+        "model": "710",
+        "name": "statusIN-consumer-call",
+        "VA": [
+          "0x800f696",
+          "0x800f6b2"
+        ],
+        "fileRange": [
+          22166,
+          22194
+        ],
+        "hex": "5978052900f06c81636801929b6898470821d9f800300846019a33e7",
+        "sha256": "6116669df99b5532d954c136908f5a41343356b94dbd9cc36632a21b6601c339"
+      },
+      {
+        "model": "710",
+        "name": "consumer-head",
+        "VA": [
+          "0x800dfb8",
+          "0x800dfe4"
+        ],
+        "fileRange": [
+          16312,
+          16356
+        ],
+        "hex": "254b1a7802b970472de9f0470024adf5147d2022214621481c7007f0fbfe204b1b689b78022b45d0032b03d0",
+        "sha256": "c567dbeba5ea4346f87f2a7c6447cc8f93931860f1829701722c0fc56e7c9928"
+      },
+      {
+        "model": "710",
+        "name": "normal-output-dispatch",
+        "VA": [
+          "0x800e06c",
+          "0x800e084"
+        ],
+        "fileRange": [
+          16492,
+          16516
+        ],
+        "hex": "014d2b78013b01e0fc720020fe2bb3d801a252f823f000bf",
+        "sha256": "62e32f6e5b30de6f4b5be559bbb07438e0550937cc39aa99cce043ceede3388b"
+      },
+      {
+        "model": "710",
+        "name": "get10",
+        "VA": [
+          "0x800ecd6",
+          "0x800ecea"
+        ],
+        "fileRange": [
+          19670,
+          19690
+        ],
+        "hex": "ab78002b7ff483a9434b7224202203f2947127e6",
+        "sha256": "9b6a0849a9cd462f3d71024319f08fa6b794bfbc4f58326a88202b579047b763"
+      },
+      {
+        "model": "710",
+        "name": "get16and14",
+        "VA": [
+          "0x800ea3a",
+          "0x800ea4e"
+        ],
+        "fileRange": [
+          19002,
+          19022
+        ],
+        "hex": "134a0d4b547a78e76878094b0a4941f68802d6e5",
+        "sha256": "0d3b78cba5cf681c3b1ed8be33d7c9260c2dff9fe889a308cd646c3859f635c7"
+      },
+      {
+        "model": "710",
+        "name": "poll-live-selector",
+        "VA": [
+          "0x800e5fc",
+          "0x800e61e"
+        ],
+        "fileRange": [
+          17916,
+          17950
+        ],
+        "hex": "002808bf0b465d4c9b5c04f294712022812084f8943703f095fc012003f0e2fce2e4",
+        "sha256": "94288842bf3bf5296a5467f76d8a066efc1edf310b7467be940567dcb81c12b9"
+      },
+      {
+        "model": "710",
+        "name": "scalar-emitter",
+        "VA": [
+          "0x800e934",
+          "0x800e94e"
+        ],
+        "fileRange": [
+          18740,
+          18766
+        ],
+        "hex": "202203f29471812083f8944703f0fefa012003f04bfbfff74bbb",
+        "sha256": "89545cd0fe47a05512b7d97de21fc7605be08f677929df40de6ea6435509aeb7"
+      },
+      {
+        "model": "710",
+        "name": "PMA-send",
+        "VA": [
+          "0x8011f40",
+          "0x8011f9c"
+        ],
+        "fileRange": [
+          32576,
+          32668
+        ],
+        "hex": "144b00f07f001b68c0009bb2034403f1005392b270b403f54053561c5b0076101d880cd0002305f1005505f540556d0031f8024b25f8234001339e42f8d10549054b096870bc89b2084403445b0000201a607047505c004002300020",
+        "sha256": "0957d2e905a2f6c70f9d4aa3bdabd01d33e7a83bdaaeea6368528a9e17a16d08"
+      },
+      {
+        "model": "710",
+        "name": "endpoint-status",
+        "VA": [
+          "0x8011fe0",
+          "0x8012004"
+        ],
+        "fileRange": [
+          32736,
+          32772
+        ],
+        "hex": "800000f1804000f5b840036823f4e04323f040039bb283f0300343f4004343f080030360",
+        "sha256": "c9c0219fdda099cbbd8f53e7308a112cfb49be0ea74ca41f4a31b2f28b26aa85"
+      },
+      {
+        "model": "710",
+        "name": "own-zero-fill",
+        "VA": [
+          "0x8015dcc",
+          "0x8015e80"
+        ],
+        "fileRange": [
+          48588,
+          48768
+        ],
+        "hex": "70b4860746d0541e002a41d0cab2034602e014f1ff343bd303f8012b9d07f8d1032c2ed9cdb245ea05250f2c45ea054519d9264603f11002103e0f2e42f8105c42f80c5c42f8085c42f8045c02f11002f2d8a4f1100222f00f0204f00f041032032c13440dd91e462246043a032a46f8045bfad8221f22f003020432134404f003042cb1c9b21c4403f8011b9c42fbd170bc704714460346c2e700bfb1b10378b3b10144431c994214d010b41a785c1c32b1a142",
+        "sha256": "4561a480034ee9b4a7cb38b42dcdfe3b70c240034868f8c960c7fd6ea28ad3c6"
+      },
+      {
+        "model": "710",
+        "name": "OUT-state-gate",
+        "VA": [
+          "0x800f284",
+          "0x800f2da"
+        ],
+        "fileRange": [
+          21124,
+          21210
+        ],
+        "hex": "2388db0640f13081d8f800309bb2adf80e30bdf80e301b0500f16081bdf80e301b04bed540f68f71d8f80030dff828920b40d9f80060c8f80030337a022b0ad0042b08d0032b00f08d82052b00f08a82072b00f03183",
+        "sha256": "90160af4332269239def1364919d7d4bacdd5273e2dcc9ac14e13f1c1cf7edf6"
+      },
+      {
+        "model": "710",
+        "name": "actual-OUT-copy",
+        "VA": [
+          "0x800f7e8",
+          "0x800f85e"
+        ],
+        "fileRange": [
+          22504,
+          22622
+        ],
+        "hex": "b369308a002b00f09d81002800f0ab80b6f814800192804528bf80461ffa88fa50469847b349b44b0968864689b20b445b001988308ab6f812c0a0eb0a0001f1005108f1010301f5405180b2e2445b104fea41013082a6f812a0019a06d051f8040b013b2ef8020bf9d1308ad9f80010002800f01581",
+        "sha256": "b3e3fe12e052fdc1944df589d314322a5756a6770a3e9435b7c683dad3c26600"
+      },
+      {
+        "model": "710",
+        "name": "OUT-to-state6",
+        "VA": [
+          "0x800f94e",
+          "0x800f976"
+        ],
+        "fileRange": [
+          22862,
+          22902
+        ],
+        "hex": "b38a002b5ad006234ff0000c4ff0300e5f49337208685f4980b201444900c1f800c0a2f800e0b2e4",
+        "sha256": "375bbd94453e611793b3b18fdefbb733fb36868274e7925c753b8e18a1bd6446"
+      },
+      {
+        "model": "710",
+        "name": "OUT-remainingzero",
+        "VA": [
+          "0x800fa88",
+          "0x800fa92"
+        ],
+        "fileRange": [
+          23176,
+          23186
+        ],
+        "hex": "b38a002bbed00e4660e7",
+        "sha256": "62914cc8262090cce17b0a134ed42c69cf91f978480e258567331ab838452ac7"
+      }
+    ],
+    "literalBindings": [
+      {
+        "model": "500",
+        "instructionVA": "0x800f11c",
+        "poolVA": "0x800f138",
+        "fileOffset": 20792,
+        "hex": "2c010020",
+        "value": "0x2000012c"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800f11e",
+        "poolVA": "0x800f13c",
+        "fileOffset": 20796,
+        "hex": "08440020",
+        "value": "0x20004408"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800dc5e",
+        "poolVA": "0x800dc94",
+        "fileOffset": 15508,
+        "hex": "f43e0020",
+        "value": "0x20003ef4"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800dc62",
+        "poolVA": "0x800dc98",
+        "fileOffset": 15512,
+        "hex": "ddde0008",
+        "value": "0x800dedd"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800dedc",
+        "poolVA": "0x800def0",
+        "fileOffset": 16112,
+        "hex": "30440020",
+        "value": "0x20004430"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800deea",
+        "poolVA": "0x800def4",
+        "fileOffset": 16116,
+        "hex": "593f0020",
+        "value": "0x20003f59"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800f0f2",
+        "poolVA": "0x800f108",
+        "fileOffset": 20744,
+        "hex": "08440020",
+        "value": "0x20004408"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800df0e",
+        "poolVA": "0x800e1a4",
+        "fileOffset": 16804,
+        "hex": "f43e0020",
+        "value": "0x20003ef4"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800df18",
+        "poolVA": "0x800e1a8",
+        "fileOffset": 16808,
+        "hex": "dd430020",
+        "value": "0x200043dd"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800df26",
+        "poolVA": "0x800e1ac",
+        "fileOffset": 16812,
+        "hex": "30440020",
+        "value": "0x20004430"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800df34",
+        "poolVA": "0x800e1b0",
+        "fileOffset": 16816,
+        "hex": "593f0020",
+        "value": "0x20003f59"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800e2e2",
+        "poolVA": "0x800e4f8",
+        "fileOffset": 17656,
+        "hex": "28000020",
+        "value": "0x20000028"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x8013f6e",
+        "poolVA": "0x8014154",
+        "fileOffset": 41300,
+        "hex": "a4210020",
+        "value": "0x200021a4"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x8013f74",
+        "poolVA": "0x8014160",
+        "fileOffset": 41312,
+        "hex": "20520020",
+        "value": "0x20005220"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800f04c",
+        "poolVA": "0x800f1ec",
+        "fileOffset": 20972,
+        "hex": "1c520020",
+        "value": "0x2000521c"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x80138d0",
+        "poolVA": "0x8013910",
+        "fileOffset": 39184,
+        "hex": "447b0020",
+        "value": "0x20007b44"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x80138d2",
+        "poolVA": "0x8013914",
+        "fileOffset": 39188,
+        "hex": "e1230108",
+        "value": "0x80123e1"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x80123ee",
+        "poolVA": "0x80123f8",
+        "fileOffset": 33784,
+        "hex": "58750020",
+        "value": "0x20007558"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x80123e4",
+        "poolVA": "0x80123fc",
+        "fileOffset": 33788,
+        "hex": "fc720020",
+        "value": "0x200072fc"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800dfb8",
+        "poolVA": "0x800e050",
+        "fileOffset": 16464,
+        "hex": "447b0020",
+        "value": "0x20007b44"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800dfce",
+        "poolVA": "0x800e054",
+        "fileOffset": 16468,
+        "hex": "98510020",
+        "value": "0x20005198"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800dfd6",
+        "poolVA": "0x800e058",
+        "fileOffset": 16472,
+        "hex": "58750020",
+        "value": "0x20007558"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800e06c",
+        "poolVA": "0x800e074",
+        "fileOffset": 16500,
+        "hex": "fc720020",
+        "value": "0x200072fc"
+      },
+      {
+        "model": "500",
+        "instructionVA": "0x800efa6",
+        "poolVA": "0x800f058",
+        "fileOffset": 20568,
+        "hex": "30440020",
+        "value": "0x20004430"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800ea3a",
+        "poolVA": "0x800ea88",
+        "fileOffset": 19080,
+        "hex": "30210020",
+        "value": "0x20002130"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800ea3c",
+        "poolVA": "0x800ea74",
+        "fileOffset": 19060,
+        "hex": "044a0020",
+        "value": "0x20004a04"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800ea44",
+        "poolVA": "0x800ea6c",
+        "fileOffset": 19052,
+        "hex": "0c390020",
+        "value": "0x2000390c"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800ea46",
+        "poolVA": "0x800ea70",
+        "fileOffset": 19056,
+        "hex": "dc570020",
+        "value": "0x200057dc"
+      },
+      {
+        "model": "710",
+        "instructionVA": "0x800e602",
+        "poolVA": "0x800e778",
+        "fileOffset": 18296,
+        "hex": "044a0020",
+        "value": "0x20004a04"
+      }
+    ],
+    "limits": [
+      "Own ordinary500/700/710 pinned images only; no hardware/capture/runtime implementation.",
+      "GET12/13 still excluded for source-proven profile mutation.",
+      "Raw active/poll values only here; nominal units need independent own host review.",
+      "No response echo/nonce; stability is not physical freshness/image authentication.",
+      "Request buffer not cleared; USB OUT copies configured remaining/maxpacket bytes without a local actual RXCOUNT comparison. This task does not prove hardware reachability of stale dispatch for an exact32B WebHID send."
+    ],
+    "runtimeAdmitted": false,
+    "files": {
+      ".mouselab-local/strengthen-goal-20261021/legacy-steelseries-usb-route/REPORT.md": "067ac56186cfa3600d5bb292dabaa812217e6e343747aa96f8217797b6b7b30f",
+      ".mouselab-local/strengthen-goal-20261021/legacy-steelseries-usb-route/verify.py": "87e019dd304167d3106b335bca1e2907c99df9534ee8c94846d4e04f9f7ebbfa",
+      ".mouselab-local/strengthen-goal-20261021/legacy-steelseries-usb-route/evidence.json": "3b4abda405b5816a7d7ff707edd3f4610bfd4a10549c1a39605e4e9489ca3988",
+      ".mouselab-local/strengthen-goal-20261021/legacy-steelseries-usb-route/release.json": "a0a73d1f1b0e282668755f18b45ef9604be343ffeaa5b1fda8ce34207d02bc6c"
+    }
+  }
+}

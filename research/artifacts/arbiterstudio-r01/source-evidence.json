@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-09-12T20:42:52.952Z",
+  "manifest": {
+    "path": "output/reviews/brand-parallel-20260912/two-hour-195816/requests/arbiterstudio-r01/SOURCES.json",
+    "sha256": "59ff7e4a8382fbf2bf13dda260251362211f8c53ff5f275d83faad8d421fe964"
+  },
+  "mode": "static AST/text only; vendor code never evaluated",
+  "className": "lm",
+  "sources": [
+    {
+      "path": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "bytes": 1694594,
+      "url": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js"
+    },
+    {
+      "path": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "bytes": 474314,
+      "url": "https://webapp.arbiterstudio.com/static/js/index-055117d9.js"
+    },
+    {
+      "path": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/Config/env-models.json",
+      "sha256": "3195a928fb2d538be1dcceea30ed846ad84e6d94658d2a4d5b1c743c4b3c58fe",
+      "bytes": 11264,
+      "url": "https://webapp.arbiterstudio.com/Config/env-models.json"
+    }
+  ],
+  "records": [
+    {
+      "ModelEN": "Akitsu·知雨 3395",
+      "PollingRateWired": "500;1000",
+      "PollingRateWireless": "500;1000;2000;4000;8000",
+      "UIFolder": "TD006",
+      "DefaultSleepTime": "1",
+      "VIDWired": "373E",
+      "PIDWired": "0009",
+      "VIDWireless": "373E",
+      "PIDWireless": "000A",
+      "IsNewProtocol": "1",
+      "DPIMax": "26000",
+      "LOD": "1;2",
+      "HyperModeEnable": "0",
+      "_20KFPS": "0",
+      "CombineKeyEnable": "0",
+      "DPIXYEnable": "0",
+      "SleepTimeEnable": "1",
+      "DPIMaxStageNum": "5",
+      "ExtraBtnKeyBinding": "1"
+    },
+    {
+      "ModelEN": "Akitsu Medium 3950",
+      "PollingRateWired": "500;1000",
+      "PollingRateWireless": "500;1000;2000;4000;8000",
+      "UIFolder": "Akitsu_M_3950",
+      "DefaultSleepTime": "1",
+      "VIDWired": "373E",
+      "PIDWired": "0066",
+      "VIDWireless": "373E",
+      "PIDWireless": "0067",
+      "IsNewProtocol": "1",
+      "DPIMax": "30000",
+      "LOD": "0.7;1;2",
+      "HyperModeEnable": "0",
+      "_20KFPS": "1",
+      "CombineKeyEnable": "0",
+      "DPIXYEnable": "0",
+      "SleepTimeEnable": "1",
+      "DPIMaxStageNum": "5",
+      "ExtraBtnKeyBinding": "0"
+    }
+  ],
+  "fragments": [
+    {
+      "id": "findReadFileDeviceAndSetReportDevice",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1396610,
+      "utf16End": 1397325,
+      "byteStart": 1398384,
+      "byteEnd": 1399099,
+      "text": "ue(this,\"findReadFileDeviceAndSetReportDevice\",t=>ge(this,null,function*(){var r=this;let n=!1,o=!1;for(let a=0;a<t.length;a++){const i=t[a];let l=!1;for(let s=0;s<i.collections.length;s++)if(!(i.collections[s].inputReports.length<1)){for(let c=0;c<i.collections[s].inputReports.length;c++)if(i.collections[s].inputReports[c].reportId===4){l=!0,r.readFileDevice=i;break}if(l){n=!0;break}}}for(let a=0;a<t.length;a++){const i=t[a];let l=!1;for(let s=0;s<i.collections.length;s++)if(!(i.collections[s].featureReports.length<1)){for(let c=0;c<i.collections[s].featureReports.length;c++)if(i.collections[s].featureReports[c].items[0].reportCount===64){l=!0,r.setReportDevice=i;break}if(l){o=!0;break}}}return!!(n&&o)}))"
+    },
+    {
+      "id": "setReport",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1397736,
+      "utf16End": 1397949,
+      "byteStart": 1399510,
+      "byteEnd": 1399723,
+      "text": "ue(this,\"setReport\",t=>ge(this,null,function*(){var r=this;r.setReportDevice.opened||(yield r.setReportDevice.open(),yield r.mySleep(r.commonDelay));try{yield r.setReportDevice.sendFeatureReport(0,t)}catch(n){}}))"
+    },
+    {
+      "id": "getReport",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1397950,
+      "utf16End": 1398162,
+      "byteStart": 1399724,
+      "byteEnd": 1399936,
+      "text": "ue(this,\"getReport\",t=>ge(this,null,function*(){var r=this;r.setReportDevice.opened||(yield r.setReportDevice.open());const n=yield r.setReportDevice.receiveFeatureReport(0);return t=new Uint8Array(n.buffer),t}))"
+    },
+    {
+      "id": "setProfileID",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1402318,
+      "utf16End": 1402552,
+      "byteStart": 1404092,
+      "byteEnd": 1404326,
+      "text": "ue(this,\"setProfileID\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=1,n[5]=5,n[6]=t,yield r.setReport(n),yield r.mySleep(200);let a=yield r.getReport(o);a=yield r.retrySetGet(n,a)}))"
+    },
+    {
+      "id": "getProfileID",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1402553,
+      "utf16End": 1402816,
+      "byteStart": 1404327,
+      "byteEnd": 1404590,
+      "text": "ue(this,\"getProfileID\",()=>ge(this,null,function*(){var t=this;let r=new Uint8Array(64),n=new Uint8Array(64);r[2]=2,r[3]=1,r[5]=133,yield t.setReport(r),yield t.mySleep(t.commonDelay);let o=yield t.getReport(n);return o=yield t.retrySetGet(r,o),o[7-t.hidIndex]}))"
+    },
+    {
+      "id": "setPollingRate",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1403283,
+      "utf16End": 1403572,
+      "byteStart": 1405057,
+      "byteEnd": 1405346,
+      "text": "ue(this,\"setPollingRate\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=0,n.isNewProtocol?(o[6]=t,o[7]=r):o[6]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getPollingRate",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1403573,
+      "utf16End": 1403992,
+      "byteStart": 1405347,
+      "byteEnd": 1405766,
+      "text": "ue(this,\"getPollingRate\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=1,n[5]=128,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?(a[8-r.hidIndex]==16&&(a[8-r.hidIndex]=1),a[8-r.hidIndex]):(a[7-r.hidIndex]==16&&(a[7-r.hidIndex]=1),a[7-r.hidIndex])}))"
+    },
+    {
+      "id": "getDebounceTime",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1403993,
+      "utf16End": 1404320,
+      "byteStart": 1405767,
+      "byteEnd": 1406094,
+      "text": "ue(this,\"getDebounceTime\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[5]=136,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?a[8-r.hidIndex]:a[7-r.hidIndex]}))"
+    },
+    {
+      "id": "setDebounceTime",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1404321,
+      "utf16End": 1404659,
+      "byteStart": 1406095,
+      "byteEnd": 1406433,
+      "text": "ue(this,\"setDebounceTime\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[5]=8,n.isNewProtocol?(o[6]=t,o[7]=r):o[6]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);return i=yield n.retrySetGet(o,i),n.isNewProtocol?i[8-n.hidIndex]:i[7-n.hidIndex]}))"
+    },
+    {
+      "id": "getSleepTime",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1404660,
+      "utf16End": 1405026,
+      "byteStart": 1406434,
+      "byteEnd": 1406800,
+      "text": "ue(this,\"getSleepTime\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=3,n[5]=135,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?(a[8-r.hidIndex]<<8)+a[9-r.hidIndex]:(a[7-r.hidIndex]<<8)+a[8-r.hidIndex]}))"
+    },
+    {
+      "id": "setSleepTime",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1405027,
+      "utf16End": 1405345,
+      "byteStart": 1406801,
+      "byteEnd": 1407119,
+      "text": "ue(this,\"setSleepTime\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=3,o[5]=7,n.isNewProtocol?(o[6]=t,o[7]=r>>8&255,o[8]=r&255):(o[6]=r>>8&255,o[7]=r&255),yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getLOD",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1405346,
+      "utf16End": 1405671,
+      "byteStart": 1407120,
+      "byteEnd": 1407445,
+      "text": "ue(this,\"getLOD\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=1,n[5]=136,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?a[8-r.hidIndex]:a[7-r.hidIndex]}))"
+    },
+    {
+      "id": "setLOD",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1405672,
+      "utf16End": 1406000,
+      "byteStart": 1407446,
+      "byteEnd": 1407774,
+      "text": "ue(this,\"setLOD\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=8,n.isNewProtocol?(o[6]=t,r>=1?o[7]=r:o[7]=r*10|128):(o[6]=r,r>=1?o[7]=r:o[7]=r*10|128),yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getDPIIndicator",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1406635,
+      "utf16End": 1406975,
+      "byteStart": 1408409,
+      "byteEnd": 1408749,
+      "text": "ue(this,\"getDPIIndicator\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=2,n[5]=132,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?a[8-r.hidIndex]==1:a[7-r.hidIndex]==1}))"
+    },
+    {
+      "id": "setDPIIndicator",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1406976,
+      "utf16End": 1407266,
+      "byteStart": 1408750,
+      "byteEnd": 1409040,
+      "text": "ue(this,\"setDPIIndicator\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=2,o[5]=4,n.isNewProtocol?(o[6]=t,o[7]=r):o[6]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getDPIXYOnOff",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1407267,
+      "utf16End": 1407605,
+      "byteStart": 1409041,
+      "byteEnd": 1409379,
+      "text": "ue(this,\"getDPIXYOnOff\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=1,n[5]=141,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?a[8-r.hidIndex]==1:a[7-r.hidIndex]==1}))"
+    },
+    {
+      "id": "setDPIXYOnOff",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1407606,
+      "utf16End": 1407895,
+      "byteStart": 1409380,
+      "byteEnd": 1409669,
+      "text": "ue(this,\"setDPIXYOnOff\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=13,n.isNewProtocol?(o[6]=t,o[7]=r):o[6]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getAngleSnap",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1407896,
+      "utf16End": 1408233,
+      "byteStart": 1409670,
+      "byteEnd": 1410007,
+      "text": "ue(this,\"getAngleSnap\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=1,n[5]=132,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?a[8-r.hidIndex]==1:a[7-r.hidIndex]==1}))"
+    },
+    {
+      "id": "setAngleSnap",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1408234,
+      "utf16End": 1408521,
+      "byteStart": 1410008,
+      "byteEnd": 1410295,
+      "text": "ue(this,\"setAngleSnap\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=4,n.isNewProtocol?(o[6]=t,o[7]=r):o[6]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getMotionSync",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1408522,
+      "utf16End": 1408860,
+      "byteStart": 1410296,
+      "byteEnd": 1410634,
+      "text": "ue(this,\"getMotionSync\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=1,n[5]=137,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?a[8-r.hidIndex]==1:a[7-r.hidIndex]==1}))"
+    },
+    {
+      "id": "setMotionSync",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1408861,
+      "utf16End": 1409149,
+      "byteStart": 1410635,
+      "byteEnd": 1410923,
+      "text": "ue(this,\"setMotionSync\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=9,n.isNewProtocol?(o[6]=t,o[7]=r):o[6]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getTrackingMode",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1409150,
+      "utf16End": 1409490,
+      "byteStart": 1410924,
+      "byteEnd": 1411264,
+      "text": "ue(this,\"getTrackingMode\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=1,n[5]=147,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?a[8-r.hidIndex]==1:a[7-r.hidIndex]==1}))"
+    },
+    {
+      "id": "setTrackingMode",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1409491,
+      "utf16End": 1409782,
+      "byteStart": 1411265,
+      "byteEnd": 1411556,
+      "text": "ue(this,\"setTrackingMode\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=19,n.isNewProtocol?(o[6]=t,o[7]=r):o[6]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getHyperMode",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1409783,
+      "utf16End": 1410120,
+      "byteStart": 1411557,
+      "byteEnd": 1411894,
+      "text": "ue(this,\"getHyperMode\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=1,n[5]=139,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?a[8-r.hidIndex]==1:a[7-r.hidIndex]==1}))"
+    },
+    {
+      "id": "setHyperMode",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1410121,
+      "utf16End": 1410409,
+      "byteStart": 1411895,
+      "byteEnd": 1412183,
+      "text": "ue(this,\"setHyperMode\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=11,n.isNewProtocol?(o[6]=t,o[7]=r):o[6]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getRippleControl",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1410410,
+      "utf16End": 1410751,
+      "byteStart": 1412184,
+      "byteEnd": 1412525,
+      "text": "ue(this,\"getRippleControl\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=1,n[5]=138,r.isNewProtocol?n[6]=t:n[6]=0,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return a=yield r.retrySetGet(n,a),r.isNewProtocol?a[8-r.hidIndex]==1:a[7-r.hidIndex]==1}))"
+    },
+    {
+      "id": "setRippleControl",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1410752,
+      "utf16End": 1411044,
+      "byteStart": 1412526,
+      "byteEnd": 1412818,
+      "text": "ue(this,\"setRippleControl\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=10,n.isNewProtocol?(o[6]=t,o[7]=r):o[6]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "getDPIStageInfo",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1411874,
+      "utf16End": 1412427,
+      "byteStart": 1413648,
+      "byteEnd": 1414201,
+      "text": "ue(this,\"getDPIStageInfo\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=10,o[4]=1,o[5]=129,o[6]=t,o[7]=r,yield n.setReport(o),yield n.mySleep(100);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i),yield n.mySleep(n.commonDelay);const l=[],s=[];if(i[1-n.hidIndex]==161&&i[6-n.hidIndex]==129){let c=0,d=0,u=0,f=i[8-n.hidIndex];for(let v=0;v<f;v++)c=(i[9+u-n.hidIndex]<<8)+i[10+u-n.hidIndex],l.push(c),d=(i[11+u-n.hidIndex]<<8)+i[12+u-n.hidIndex],s.push(d),u+=4;return[f,l,s]}else return[0,l,s]}))"
+    },
+    {
+      "id": "setDPIStageInfo",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1412428,
+      "utf16End": 1412753,
+      "byteStart": 1414202,
+      "byteEnd": 1414527,
+      "text": "ue(this,\"setDPIStageInfo\",(t,r,n,o)=>ge(this,null,function*(){var a=this;let i=new Uint8Array(64),l=new Uint8Array(64);i[2]=2,i[3]=26,i[4]=1,i[5]=1,i[6]=t,i[7]=r;for(let c=0;c<o;c++)i[8+c]=n[c];yield a.setReport(i),yield a.mySleep(a.commonDelay);let s=yield a.getReport(l);return s=yield a.retrySetGet(i,s),s[8-a.hidIndex]}))"
+    },
+    {
+      "id": "getActiveDPI",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1412754,
+      "utf16End": 1413061,
+      "byteStart": 1414528,
+      "byteEnd": 1414835,
+      "text": "ue(this,\"getActiveDPI\",t=>ge(this,null,function*(){var r=this;let n=new Uint8Array(64),o=new Uint8Array(64);n[2]=2,n[3]=2,n[4]=1,n[5]=130,n[6]=t,yield r.setReport(n),yield r.mySleep(r.commonDelay);let a=yield r.getReport(o);return yield r.mySleep(r.commonDelay),a=yield r.retrySetGet(n,a),a[8-r.hidIndex]}))"
+    },
+    {
+      "id": "setActiveDPI",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1413062,
+      "utf16End": 1413351,
+      "byteStart": 1414836,
+      "byteEnd": 1415125,
+      "text": "ue(this,\"setActiveDPI\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=2,o[6]=t,o[7]=r,yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);return yield n.mySleep(n.commonDelay),i[8-n.hidIndex]}))"
+    },
+    {
+      "id": "GetDPIMax",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1413352,
+      "utf16End": 1413640,
+      "byteStart": 1415126,
+      "byteEnd": 1415414,
+      "text": "ue(this,\"GetDPIMax\",()=>ge(this,null,function*(){var t=this;let r=new Uint8Array(64),n=new Uint8Array(64);r[2]=2,r[3]=2,r[4]=1,r[5]=140,yield t.setReport(r),yield t.mySleep(t.commonDelay);let o=yield t.getReport(n);return o=yield t.retrySetGet(r,o),(o[7-t.hidIndex]<<8)+o[8-t.hidIndex]}))"
+    },
+    {
+      "id": "setActiveDPIValue",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1413641,
+      "utf16End": 1414351,
+      "byteStart": 1415415,
+      "byteEnd": 1416125,
+      "text": "ue(this,\"setActiveDPIValue\",(t,r,n,o)=>ge(this,null,function*(){var a=this;let i=new Uint8Array(64),l=new Uint8Array(64),s=new Uint8Array(64);i.fill(0),l.fill(0),s.fill(0),i[2]=2,i[3]=10,i[4]=1,i[5]=129,i[6]=t,i[7]=6,yield a.setReport(i),yield a.mySleep(a.commonDelay),s=yield a.getReport(l),s=yield a.retrySetGet(i,s),yield a.mySleep(a.commonDelay);let c=s[8-a.hidIndex];i.fill(0),l.fill(0);for(let u=0;u<c*4;u++){const f=s[9+u-a.hidIndex];i[8+u]=f}let d=8+(r-1)*4;i[d]=n>>8&255,i[d+1]=n&255,i[d+2]=o>>8&255,i[d+3]=o&255,i[2]=2,i[3]=26,i[4]=1,i[5]=1,i[6]=t,i[7]=c,s.fill(0),yield a.setReport(i),yield a.mySleep(a.commonDelay),s=yield a.getReport(l),s=yield a.retrySetGet(i,s),yield a.mySleep(a.commonDelay)}))"
+    },
+    {
+      "id": "setDPIStageNum",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1414352,
+      "utf16End": 1415810,
+      "byteStart": 1416126,
+      "byteEnd": 1417584,
+      "text": "ue(this,\"setDPIStageNum\",(t,r,n,o)=>ge(this,null,function*(){var a=this;let i=new Uint8Array(64),l=new Uint8Array(64);i[2]=2,i[3]=2,i[4]=1,i[5]=2,i[6]=t,r<=n?i[7]=r:i[7]=n,yield a.setReport(i),yield a.mySleep(a.commonDelay);let s=yield a.getReport(l);s=yield a.retrySetGet(i,s),i.fill(0),l.fill(0),i[2]=2,i[3]=10,i[4]=1,i[5]=129,i[6]=t,i[7]=6,yield a.setReport(i),yield a.mySleep(a.commonDelay),s=yield a.getReport(l),s=yield a.retrySetGet(i,s);let c=s[8-a.hidIndex];i.fill(0),l.fill(0);for(let d=0;d<n*4;d++){const u=s[9+d-a.hidIndex];i[8+d]=u}if(c<n){let d=0;if(d=1,(i[8+(d-1)*4]<<8)+i[9+(d-1)*4]==0){let g=8+(d-1)*4,m=400;i[g]=m>>8&255,i[g+1]=m&255,i[g+2]=m>>8&255,i[g+3]=m&255}if(d=2,(i[8+(d-1)*4]<<8)+i[9+(d-1)*4]==0){let g=8+(d-1)*4,m=800;i[g]=m>>8&255,i[g+1]=m&255,i[g+2]=m>>8&255,i[g+3]=m&255}if(d=3,(i[8+(d-1)*4]<<8)+i[9+(d-1)*4]==0){let g=8+(d-1)*4,m=1600;i[g]=m>>8&255,i[g+1]=m&255,i[g+2]=m>>8&255,i[g+3]=m&255}if(d=4,(i[8+(d-1)*4]<<8)+i[9+(d-1)*4]==0){let g=8+(d-1)*4,m=3200;i[g]=m>>8&255,i[g+1]=m&255,i[g+2]=m>>8&255,i[g+3]=m&255}if(d=5,(i[8+(d-1)*4]<<8)+i[9+(d-1)*4]==0){let g=8+(d-1)*4,m=6400;i[g]=m>>8&255,i[g+1]=m&255,i[g+2]=m>>8&255,i[g+3]=m&255}if(d=6,(i[8+(d-1)*4]<<8)+i[9+(d-1)*4]==0){let g=8+(d-1)*4,m=Number(o);i[g]=m>>8&255,i[g+1]=m&255,i[g+2]=m>>8&255,i[g+3]=m&255}}s.fill(0),i[2]=2,i[3]=26,i[4]=1,i[5]=1,i[6]=t,i[7]=n,s.fill(0),yield a.setReport(i),yield a.mySleep(a.commonDelay),s=yield a.getReport(l),s=yield a.retrySetGet(i,s)}))"
+    },
+    {
+      "id": "GetDPIStageColors",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1415811,
+      "utf16End": 1416073,
+      "byteStart": 1417585,
+      "byteEnd": 1417847,
+      "text": "ue(this,\"GetDPIStageColors\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=19,o[4]=2,o[5]=129,o[6]=t,yield n.setReport(o),yield n.mySleep(100);let i=yield n.getReport(a);return i=yield n.retrySetGet(o,i),i}))"
+    },
+    {
+      "id": "SetDPIStageColors",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1416074,
+      "utf16End": 1416374,
+      "byteStart": 1417848,
+      "byteEnd": 1418148,
+      "text": "ue(this,\"SetDPIStageColors\",(t,r)=>ge(this,null,function*(){var n=this;let o=new Uint8Array(64),a=new Uint8Array(64);o[2]=2,o[3]=19,o[4]=2,o[5]=1,o[6]=t;for(let l=0;l<r.length;l++)o[7+l]=r[l];yield n.setReport(o),yield n.mySleep(n.commonDelay);let i=yield n.getReport(a);i=yield n.retrySetGet(o,i)}))"
+    },
+    {
+      "id": "SetButton",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1419791,
+      "utf16End": 1420157,
+      "byteStart": 1421565,
+      "byteEnd": 1421931,
+      "text": "ue(this,\"SetButton\",(t,r,n,o,a)=>ge(this,null,function*(){var i=this;let l=new Uint8Array(64),s=new Uint8Array(64);l[2]=2,l[3]=0,l[4]=3,l[5]=0,l[6]=t,l[7]=r,l[8]=0,l[9]=n,l[10]=a;for(let d=0;d<o.length;d++)l[11+d]=o[d];l[3]=5+a,yield i.setReport(l),yield i.mySleep(i.commonDelay);let c=yield i.getReport(s);return c=yield i.retrySetGet(l,c),c[1-i.hidIndex]==161,c}))"
+    },
+    {
+      "id": "GetButton",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1420158,
+      "utf16End": 1420526,
+      "byteStart": 1421932,
+      "byteEnd": 1422300,
+      "text": "ue(this,\"GetButton\",(t,r,n,o,a)=>ge(this,null,function*(){var i=this;let l=new Uint8Array(64),s=new Uint8Array(64);l[2]=2,l[3]=0,l[4]=3,l[5]=128,l[6]=t,l[7]=r,l[8]=0,l[9]=n,l[10]=a;for(let d=0;d<o.length;d++)l[11+d]=o[d];l[3]=5+a,yield i.setReport(l),yield i.mySleep(i.commonDelay);let c=yield i.getReport(s);return c=yield i.retrySetGet(l,c),c[1-i.hidIndex]==161,c}))"
+    },
+    {
+      "id": "GetDevicePID",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1421656,
+      "utf16End": 1421978,
+      "byteStart": 1423430,
+      "byteEnd": 1423752,
+      "text": "ue(this,\"GetDevicePID\",()=>ge(this,null,function*(){var t=this;let r=new Uint8Array(64),n=new Uint8Array(64);r[2]=1,r[3]=6,r[5]=139,r[6]=2,yield t.setReport(r),yield t.mySleep(t.commonDelay);let o=yield t.getReport(n);o=yield t.retrySetGet(r,o);let a=(o[11-t.hidIndex]<<8)+o[12-t.hidIndex];return o[1-t.hidIndex]==161,a}))"
+    },
+    {
+      "id": "GetDeviceVID",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1421979,
+      "utf16End": 1422300,
+      "byteStart": 1423753,
+      "byteEnd": 1424074,
+      "text": "ue(this,\"GetDeviceVID\",()=>ge(this,null,function*(){var t=this;let r=new Uint8Array(64),n=new Uint8Array(64);r[2]=1,r[3]=6,r[5]=139,r[6]=2,yield t.setReport(r),yield t.mySleep(t.commonDelay);let o=yield t.getReport(n);o=yield t.retrySetGet(r,o);let a=(o[9-t.hidIndex]<<8)+o[10-t.hidIndex];return o[1-t.hidIndex]==161,a}))"
+    },
+    {
+      "id": "JustBitIsOne",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1422301,
+      "utf16End": 1422344,
+      "byteStart": 1424075,
+      "byteEnd": 1424118,
+      "text": "ue(this,\"JustBitIsOne\",(t,r)=>t==0?!1:t==r)"
+    },
+    {
+      "id": "retrySetGet",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1423295,
+      "utf16End": 1424329,
+      "byteStart": 1425069,
+      "byteEnd": 1426103,
+      "text": "ue(this,\"retrySetGet\",(t,r)=>ge(this,null,function*(){var n=this;if(r[1-n.hidIndex]==161||r[1-n.hidIndex]==2)return r;for(let o=0;o<5;o++)if(r[1-n.hidIndex]>161){yield n.mySleep(n.commonDelay),r.fill(0),yield n.setReport(t);for(let a=0;a<10;a++)if(yield n.mySleep(n.commonDelay),r=yield n.getReport(r),r[1-n.hidIndex]==161)return r}else if(r[1-n.hidIndex]<161)if(n.JustBitIsOne(t[5]&128,128)){for(let a=0;a<3;a++)if(yield n.mySleep(n.commonDelay),r.fill(0),r=yield n.getReport(r),r[1-n.hidIndex]==161)return r;yield n.mySleep(n.commonDelay),r.fill(0),yield n.setReport(t);for(let a=0;a<10;a++)if(yield n.mySleep(n.commonDelay),r=yield n.getReport(r),r[1-n.hidIndex]==161)return r}else{for(let a=0;a<30;a++)if(yield n.mySleep(n.commonDelay),r.fill(0),r=yield n.getReport(r),r[1-n.hidIndex]==161)return r;if(r[1-n.hidIndex]==161||r[1-n.hidIndex]==2)break;yield n.mySleep(n.commonDelay),r.fill(0),yield n.setReport(t);for(let a=0;a<10;a++)if(yield n.mySleep(n.commonDelay),r=yield n.getReport(r),r[1-n.hidIndex]==161)return r}return r}))"
+    }
+  ]
+}

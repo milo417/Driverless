@@ -1,18 +1,12 @@
+import { type NinjutsoAdapterMatch, matchNinjutsoAdapter, MICE } from './ninjutso-match';
+export { type NinjutsoAdapterMatch, matchNinjutsoAdapter } from './ninjutso-match';
 import { createHidCloser } from './hid-close';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
-import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import type { HidApi, HidDevice } from '../hid';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
 import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent } from './settings-types';
 import { NINJUTSO_BUTTON_ACTIONS, encodeNinjutsoButtonWrites, encodeNinjutsoKeyboard, ninjutsoButtonCapabilities, ninjutsoButtonCurrent, ninjutsoButtonOffset, ninjutsoButtonRecord } from './ninjutso-buttons';
 import { encodeNinjutsoMacroBinding, encodeNinjutsoMacroEvents, encodeNinjutsoMacroRead, encodeNinjutsoMacroWrites, ninjutsoMacroReferences, ninjutsoMacroStore, updateNinjutsoMacroDirectory, type NinjutsoMacroSlot } from './ninjutso-macros';
-import {
-  decodeNinjutsoV2Angle, encodeNinjutsoV2AngleWrite, encodeNinjutsoV2Read, inspectNinjutsoV2ControlReply, inspectNinjutsoV2Configuration,
-  normalizeNinjutsoV2Reply, encodeNinjutsoV2DpiWrite, encodeNinjutsoV2PollingWrite, encodeNinjutsoV2ActiveStageWrite, encodeNinjutsoV2MotionSyncWrite, encodeNinjutsoV2LodWrite, encodeNinjutsoV2ButtonDelayWrite,
-  type NinjutsoV2ControlQuery, type NinjutsoV2Format,
-} from './ninjutso-codec';
-
-const MICE = [0xae11,0xae12,0xae13,0xae14,0xae15,0xae16];
-const RECEIVERS = [0xae1c,0xae8c,0xae8a];
-const SOURCE = 'https://www.ninjaforce.co/_nuxt/BiYPX5p0.js';
+import { decodeNinjutsoV2Angle, encodeNinjutsoV2AngleWrite, encodeNinjutsoV2Read, inspectNinjutsoV2ControlReply, inspectNinjutsoV2Configuration, normalizeNinjutsoV2Reply, encodeNinjutsoV2DpiWrite, encodeNinjutsoV2PollingWrite, encodeNinjutsoV2ActiveStageWrite, encodeNinjutsoV2MotionSyncWrite, encodeNinjutsoV2LodWrite, encodeNinjutsoV2ButtonDelayWrite, type NinjutsoV2ControlQuery } from './ninjutso-codec';
 const OWNERS = new WeakMap<object,symbol>();
 const NOMINAL_8K_LOD_MM = [0.7,1,2];
 interface FeatureDevice extends HidDevice {
@@ -20,43 +14,7 @@ interface FeatureDevice extends HidDevice {
   sendFeatureReport(id:number,data:BufferSource):Promise<void>;
   receiveFeatureReport(id:number):Promise<DataView>;
 }
-export interface NinjutsoAdapterMatch extends RuntimeAdapterMatch { format:NinjutsoV2Format }
 export interface NinjutsoSessionOptions extends MouseSessionOptions { commandIntervalMs?:number }
-function reportBits(report:HidReport):number {
-  if(!Array.isArray(report.items)||!report.items.length||report.items.length>64)return -1;
-  let bits=0;
-  for(const item of report.items) {
-    if(!Number.isInteger(item.reportSize)||item.reportSize<1||item.reportSize>32||!Number.isInteger(item.reportCount)||item.reportCount<1||item.reportCount>8192)return -1;
-    bits+=item.reportSize*item.reportCount;
-  }
-  return bits;
-}
-/** Exact source PID candidates plus one unambiguous, unprotected vendor channel. */
-export function matchNinjutsoAdapter(device:HidDevice):NinjutsoAdapterMatch|null {
-  if(!device||device.vendorId!==0x1915||![...MICE,...RECEIVERS].includes(device.productId)||!Array.isArray(device.collections)||device.collections.length>64)return null;
-  const pending:{collection:HidCollection;depth:number;protectedParent:boolean}[]=device.collections.map(collection=>({collection,depth:0,protectedParent:false}));
-  let visited=0,controlCount=0,configCount=0,controlCollection:HidCollection|undefined,configCollection:HidCollection|undefined;
-  let format:NinjutsoV2Format|undefined;
-  while(pending.length) {
-    const {collection,depth,protectedParent}=pending.shift()!;
-    if(++visited>64||depth>8||!collection||!Array.isArray(collection.children)||!Array.isArray(collection.featureReports)
-      ||!Number.isInteger(collection.usagePage)||collection.usagePage<0||collection.usagePage>65535||!Number.isInteger(collection.usage)||collection.usage<0||collection.usage>65535)return null;
-    const protectedCollection=protectedParent||collection.usagePage<0xff00;
-    for(const report of collection.featureReports) {
-      if(!report)return null;
-      if(report.reportId!==4&&report.reportId!==5)continue;
-      if(protectedCollection)return null;
-      const bits=reportBits(report);
-      if(report.reportId===5){controlCount++;if(bits!==31*8)return null;controlCollection=collection;}
-      else {configCount++;if(bits!==73*8&&bits!==703*8)return null;format=bits===73*8?'short-73':'long-703';configCollection=collection;}
-    }
-    pending.push(...collection.children.map(collection=>({collection,depth:depth+1,protectedParent:protectedCollection})));
-  }
-  if(controlCount!==1||configCount!==1||controlCollection!==configCollection||!format)return null;
-  return {adapterId:'ninjutso-sora-v2',model:'Ninjutso Sora V2',vendorId:device.vendorId,productId:device.productId,
-    connection:RECEIVERS.includes(device.productId)?'receiver':'wired',format,hardwareVerified:false,writeMode:'experimental-device',
-    evidence:[SOURCE,'https://www.ninjaforce.co/_nuxt/C1GOt8qE.js','https://www.ninjaforce.co/_nuxt/DnKJfvde.js']};
-}
 interface Snapshot {state:DeviceRuntimeState; raw:Uint8Array; macros:NinjutsoMacroSlot[]; mousePid:number; endpointFirmware:string; maximum:26000|30000}
 function configurationSettings(raw:Uint8Array):number[] {
   return [...raw.slice(9,raw.length-2)].filter((_,index)=>index<7||index>10);
@@ -69,6 +27,25 @@ function sameSnapshot(a:Snapshot,b:Snapshot):boolean {
     &&a.state.telemetry!.activeProfile===b.state.telemetry!.activeProfile
     &&JSON.stringify(a.macros)===JSON.stringify(b.macros)
     &&JSON.stringify(configurationSettings(a.raw))===JSON.stringify(configurationSettings(b.raw));
+}
+/** Keep the source-cleared dormant words and the existing public 100-DPI minimum. */
+function dpiTableWritable(snapshot:Snapshot):boolean {
+  const count=snapshot.raw[20],stages=snapshot.state.telemetry?.dpiStages;
+  return !!snapshot.state.dpi&&count>=1&&count<=4&&stages?.length===count
+    &&stages.every(({x,y})=>x===y&&Number.isInteger(x)&&x>=100&&x<=snapshot.maximum&&x%50===0);
+}
+/** Read array length once and retain every row reference before reading any axis. */
+function captureDpiTable(stages:unknown,count:number,maximum:26000|30000):number[] {
+  if(!Array.isArray(stages)||stages.length!==count||Reflect.ownKeys(stages).length!==count+1
+    ||Array.from({length:count},(_,index)=>index).some(index=>!Object.hasOwn(stages,index)))throw new Error('Ninjutso requires the current enabled DPI row count.');
+  const rows:unknown[]=Array.from({length:count},(_,index)=>stages[index]);
+  return rows.map(row=>{
+    if(!row||typeof row!=='object'||Object.getPrototypeOf(row)!==Object.prototype||Reflect.ownKeys(row).length!==2
+      ||!Object.hasOwn(row,'x')||!Object.hasOwn(row,'y'))throw new Error('Invalid Ninjutso DPI table row.');
+    const {x,y}=row as {x:number;y:number};
+    if(x!==y||!Number.isInteger(x)||x<100||x>maximum||x%50!==0)throw new Error('Ninjutso DPI table axes must be linked and on the supported grid.');
+    return x;
+  });
 }
 class NinjutsoSession extends EventTarget implements MouseSession {
   private token=Symbol('ninjutso-session');
@@ -89,6 +66,10 @@ class NinjutsoSession extends EventTarget implements MouseSession {
     this.hid?.addEventListener('disconnect',this.unplugged);
   }
   private unplugged=(event:Event)=>{if((event as Event&{device:HidDevice}).device===this.device)this.fail(new Error('Ninjutso device disconnected.'));};
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('Ninjutso device closed before publication.');
+  }
   private check() {
     if(this.failure)throw this.failure;
     if(this.options.confirmRead!==true)throw new Error('Confirm the experimental Ninjutso connection before reading.');
@@ -255,15 +236,18 @@ class NinjutsoSession extends EventTarget implements MouseSession {
     // The source SET clears disabled table slots. Avoid modifying dormant data
     // when this firmware returns nonzero values outside the enabled stage count.
     if(!raw.slice(21+values.dpiStageCount*2,29).every(value=>value===0))delete state.dpi;
+    if(state.dpi&&values.dpiStages.some(value=>value===50))state.dpiStageControls={min:100,max:maximum,step:50,axes:'xy',
+      stages:values.dpiStages.map((value,index)=>({stage:index+1,value}))};
     state.telemetry!.buttonAssignments=Array.from({length:7},(_,i)=>{
       const record=ninjutsoButtonRecord(raw,identity.mousePid,i+1);return {id:i+1,type:record[0],data:[...record.slice(1)]};
     });
     this.macroCapabilities(state,macros,raw,identity.mousePid);
     const snapshot:Snapshot={state,raw,macros,mousePid:identity.mousePid,endpointFirmware:identity.endpointFirmware,maximum};
-    this.check();
+    if(dpiTableWritable(snapshot))state.dpiTable={min:100,max:maximum,step:50,minStages:values.dpiStageCount,maxStages:values.dpiStageCount,axes:'linked'};
+    this.checkOpen();
     if(publish){
       this.snapshot=structuredClone(snapshot);
-      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));
+      this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.checkOpen();
     }
     return snapshot;
   }
@@ -307,7 +291,7 @@ class NinjutsoSession extends EventTarget implements MouseSession {
         :before.state.telemetry!.dpiStages![targetStage!-1].x;
       if(current===value){
         this.snapshot=structuredClone(before);
-        this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));
+        this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));this.checkOpen();
         return before.state;
       }
       const expected=structuredClone(before),profile=before.state.telemetry!.activeProfile!;
@@ -333,7 +317,37 @@ class NinjutsoSession extends EventTarget implements MouseSession {
       const after=await this.readSnapshot(false);
       if(!sameSnapshot(expected,after))throw new Error('Ninjutso write readback did not match. Reconnect to inspect the device.');
       this.snapshot=structuredClone(after);
-      this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));return after.state;
+      this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));this.checkOpen();return after.state;
+    });
+  }
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState> {
+    // Pin private display state before touching even a caller-controlled consent getter.
+    const displayed=this.snapshot?structuredClone(this.snapshot):undefined,count=displayed?.raw[20];
+    let copied:number[];
+    try{
+      if(consent?.confirm!==true)throw new Error('Confirm this Ninjutso write.');
+      if(!displayed||count===undefined||!dpiTableWritable(displayed))throw new Error('Ninjutso complete DPI table is outside the confirmed write scope.');
+      copied=captureDpiTable(stages,count,displayed.maximum);
+    }catch(error){return Promise.reject(error);}
+    return this.enqueue(async()=>{
+      if(!this.snapshot||!sameSnapshot(displayed,this.snapshot))throw new Error('Ninjutso settings changed since this edit was requested. Reconnect and read again before applying the change.');
+      const before=await this.readSnapshot(false);
+      if(!sameSnapshot(displayed,before)||before.raw[20]!==count||!dpiTableWritable(before))throw new Error('Ninjutso settings changed. Read again before applying the change.');
+      if(copied.every((value,index)=>value===before.state.telemetry!.dpiStages![index].x)){
+        this.snapshot=structuredClone(before);
+        this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));this.checkOpen();
+        return before.state;
+      }
+      const expected=structuredClone(before),profile=before.state.telemetry!.activeProfile!;
+      copied.forEach((value,index)=>{const word=value/50-1;expected.raw[21+index*2]=word&255;expected.raw[22+index*2]=word>>8;});
+      const packet=encodeNinjutsoV2DpiWrite(profile,copied,before.maximum);
+      await this.io(()=>this.device.sendFeatureReport(packet.reportId,packet.data));await this.pause();
+      // The source has no table ACK or complete side-effect contract. Require
+      // separate complete GETs to match only the requested enabled-word changes.
+      const after=await this.readSnapshot(false);
+      if(!sameSnapshot(expected,after))throw new Error('Ninjutso write readback did not match. Reconnect to inspect the device.');
+      this.snapshot=structuredClone(after);
+      this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));this.checkOpen();return after.state;
     });
   }
   setDpi(value:number,consent?:{confirm:true}){return this.change('dpi',value,consent);}
@@ -366,7 +380,7 @@ class NinjutsoSession extends EventTarget implements MouseSession {
       // stored representation when the user reselects the current fixed action.
       const parameterized=actionId==='keyboard.combo'||actionId==='macro.binding';
       if(parameterized?existing.every((value,i)=>value===desired[i]):current.current===actionId){
-        this.snapshot=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));return before.state;
+        this.snapshot=structuredClone(before);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));this.checkOpen();return before.state;
       }
       const expected=structuredClone(before),offset=ninjutsoButtonOffset(before.mousePid);
       expected.raw.set(desired,offset+(button-1)*4);
@@ -383,7 +397,7 @@ class NinjutsoSession extends EventTarget implements MouseSession {
       for(const packet of packets){await this.io(()=>this.device.sendFeatureReport(packet.reportId,packet.data));await this.pause();}
       const after=await this.readSnapshot(false);
       if(!sameSnapshot(expected,after))throw new Error('Ninjutso button readback did not match. Reconnect to inspect the device.');
-      this.snapshot=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));return after.state;
+      this.snapshot=structuredClone(after);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));this.checkOpen();return after.state;
     });
   }
   setButtonAction(button:number,actionId:string,consent?:{confirm:true}){
@@ -418,7 +432,7 @@ class NinjutsoSession extends EventTarget implements MouseSession {
       const existing=before.macros.find(row=>row.id===slot)!;
       const references=ninjutsoMacroReferences(before.raw,before.mousePid).bindings.filter(row=>row.binding.slot===slot);
       if(existing.data?.length===desired.length&&existing.data.every((value,i)=>value===desired[i])&&(!deleting||references.length===0)){
-        this.snapshot=structuredClone(before);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));return before.state;
+        this.snapshot=structuredClone(before);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(before.state)}));this.checkOpen();return before.state;
       }
       const expected=structuredClone(before),profile=before.state.telemetry!.activeProfile!;
       expected.macros[slot-1]={id:slot,count:desired[0],data:[...desired]};
@@ -438,7 +452,7 @@ class NinjutsoSession extends EventTarget implements MouseSession {
       }
       const after=await this.readSnapshot(false);
       if(!sameSnapshot(expected,after))throw new Error('Ninjutso macro readback did not match. Reconnect to inspect the device.');
-      this.snapshot=structuredClone(after);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));return after.state;
+      this.snapshot=structuredClone(after);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(after.state)}));this.checkOpen();return after.state;
     });
   }
   setMacro(slot:number,events:DeviceMacroEvent[],consent?:{confirm:true}){

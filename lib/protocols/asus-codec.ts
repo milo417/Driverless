@@ -42,6 +42,21 @@ export function asusDpiPacket(stage:number,value:number,candidate:AsusCandidate)
   if(!Number.isInteger(stage)||stage<1||stage>candidate.dpiCount||!validAsusDpi(value,candidate))throw new Error('Unsupported ASUS DPI stage or value.');
   return setting(stage-1,value/100-1);
 }
+/** Fixed-size linked table: no count, activation or SETTINGS_V2 inference. */
+export function asusDpiTablePackets(stages:{x:number;y:number}[],candidate:AsusCandidate):Uint8Array<ArrayBuffer>[] {
+  if(!Array.isArray(stages)||stages.length!==candidate.dpiCount)throw new Error(`ASUS requires exactly ${candidate.dpiCount} DPI stages.`);
+  const captured=Array.from(stages);
+  if(captured.length!==candidate.dpiCount)throw new Error(`ASUS requires exactly ${candidate.dpiCount} DPI stages.`);
+  const packets:Uint8Array<ArrayBuffer>[]=[];
+  for(let index=0;index<captured.length;index++){
+    const stage=captured[index];
+    if(!stage)throw new Error('ASUS fixed DPI tables require linked X/Y values.');
+    const {x,y}=stage;
+    if(x!==y)throw new Error('ASUS fixed DPI tables require linked X/Y values.');
+    packets.push(asusDpiPacket(index+1,x,candidate));
+  }
+  return packets;
+}
 export function asusRatePacket(value:number,candidate:AsusCandidate):Uint8Array<ArrayBuffer>{
   const code=ASUS_POLLING_RATES.indexOf(value);if(code<0)throw new Error('Unsupported ASUS polling rate.');return setting(candidate.dpiCount,code);
 }

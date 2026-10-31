@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-14",
+  "scope": "Second direct REA research batch; no production/test changes or physical device operations",
+  "brands": [
+    {
+      "brand": "Attack Shark R6",
+      "analysisLevel": "original firmware instructions",
+      "report": {
+        "path": "docs/reverse-engineering/attackshark-firmware-mining-20261014.md",
+        "bytes": 11119,
+        "sha256": "fc4e01d22c180c9022ae6a291ab43acfefba3872f33fc153119c98503ae426c2"
+      },
+      "artifact": {
+        "path": "research/artifacts/attackshark-firmware-mining-20261014.json",
+        "bytes": 220268,
+        "sha256": "4e41b73780d619e87c029f80b760ebdd112bf07675dfe65a24ce0746ab069460"
+      }
+    },
+    {
+      "brand": "G-Wolves GW056 HTX Ultra",
+      "analysisLevel": "original firmware instructions",
+      "report": {
+        "path": "docs/reverse-engineering/gwolves-firmware-mining-20261014.md",
+        "bytes": 9634,
+        "sha256": "f32f30da1175313e8b7a7572ae18b254ad05ce54faa9a3665e5ba5e7a09076ee"
+      },
+      "artifact": {
+        "path": "research/artifacts/gwolves-firmware-mining-20261014.json",
+        "bytes": 27189,
+        "sha256": "873bdba8b145b5cd8ada4d06c80610c91ce54321d03292aff8095edeba997ccc"
+      }
+    },
+    {
+      "brand": "SteelSeries Prime Mini",
+      "analysisLevel": "original firmware instructions",
+      "report": {
+        "path": "docs/reverse-engineering/steelseries-firmware-mining-20261014.md",
+        "bytes": 11435,
+        "sha256": "206ba03ac7fe3849ebb3ba008f21d003795eac37050d03b557b704d007491d3b"
+      },
+      "artifact": {
+        "path": "research/artifacts/steelseries-firmware-mining-20261014.json",
+        "bytes": 80044,
+        "sha256": "93cf997cacb4c016646320bad509a46ab79be0c3665f71191e0fe2e8da21808c"
+      }
+    },
+    {
+      "brand": "MCHOSE A5 V3 Pro",
+      "analysisLevel": "original firmware instructions",
+      "report": {
+        "path": "docs/reverse-engineering/mchose-firmware-mining-20261014.md",
+        "bytes": 6033,
+        "sha256": "911bfb7d29ed2a15959adb2050134133f5ebe8ca4a4ed8088e65bb713df2ff4d"
+      },
+      "artifact": {
+        "path": "research/artifacts/mchose-firmware-mining-20261014.json",
+        "bytes": 27087,
+        "sha256": "a4010d0b150183e0beda8f8fc88d7a9835ebf3b9cda92e493bfb326f0b9337f3"
+      }
+    },
+    {
+      "brand": "Pulsar",
+      "analysisLevel": "original updater instructions and bounded container parsing; firmware decoding unresolved",
+      "report": {
+        "path": "docs/reverse-engineering/pulsar-firmware-container-20261014.md",
+        "bytes": 5544,
+        "sha256": "ebe43ed4ab0700ac9820267549ffa29c8b8297e61f752c4c6bd7eb51fd0418fc"
+      },
+      "artifact": {
+        "path": "research/artifacts/pulsar-firmware-container-20261014.json",
+        "bytes": 154196,
+        "sha256": "e646d81729d0e8dcf5a806eebb3a84d58f16c1d47dc3acaa35dad06784f9ddb8"
+      }
+    }
+  ],
+  "integrityValidation": {
+    "path": ".mouselab-local/firmware-mining-round2-20261014/integrity-validation.json",
+    "bytes": 85529,
+    "sha256": "aa20f23108999167fd5ca7210408dea59b38e58de8db5cb11198ccdcf3b8fb31"
+  },
+  "integrityValidator": {
+    "path": ".mouselab-local/firmware-mining-round2-20261014/verify_round2.py",
+    "bytes": 1723,
+    "sha256": "ca10f6c7516188538d23abd56f20274e2cf93766960defa6d7ad0526d57402a9"
+  },
+  "validationSummary": {
+    "artifactCount": 5,
+    "uniqueFilesHashed": 401,
+    "newFilesByArtifact": {
+      "attackshark-firmware-mining": 174,
+      "gwolves-firmware-mining": 20,
+      "steelseries-firmware-mining": 80,
+      "mchose-firmware-mining": 37,
+      "pulsar-firmware-container": 90
+    },
+    "errors": []
+  },
+  "peerReview": {
+    "mchose": "Independent native DPI/scaling/storage and mapping review: no actionable errors",
+    "pulsar": "Oversized-header rejection overstatement corrected; 81-container86-image validation independently confirmed"
+  },
+  "limitations": [
+    "Static analysis is not physical behavior or persistence validation",
+    "Pulsar MCU payload instructions remain unresolved",
+    "No new production feature inferred from these findings",
+    "Internal MCHOSE HAL IDs are not wire IDs",
+    "Brand-wide generalization is not established"
+  ]
+}

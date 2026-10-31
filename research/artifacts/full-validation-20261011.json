@@ -1,0 +1,877 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-11",
+  "recordedAtUtc": "2026-10-11T08:18:27.692732+00:00",
+  "project": "Driverless",
+  "baseCommit": "6252a56a5de7431f44e9a3ef56f5f6bea0dafff1",
+  "outcome": "validation-completed-with-known-feature-failures; awake-KO-ONE-production-read-passed-with-macro-unavailable",
+  "scope": "Direct REA tools, complete application test inventory, engineering checks, source research, independent review and bounded physical read attempt; no claim of all models/firmware hardware validation.",
+  "usage": {
+    "usedPercent": 17,
+    "remainingPercent": 83,
+    "windowDurationMins": 10080
+  },
+  "checks": [
+    {
+      "command": "npm run verify",
+      "exitCode": 1,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/verify-final.log",
+        "bytes": 1619463,
+        "sha256": "f822b3b392febbbb1a632b3ac747daa2610b349230fab18313c54aa2d154bd6b"
+      },
+      "status": "failed",
+      "counts": {
+        "tests": 6282,
+        "pass": 6238,
+        "fail": 43,
+        "skip": 1,
+        "cancelled": 0
+      },
+      "testFiles": 202,
+      "runnerError": "Application tests ETIMEDOUT",
+      "reportedDurationMs": 3335800.919833,
+      "systemSleepAffectedDuration": true
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/lint-delivery.log",
+        "bytes": 3510,
+        "sha256": "73ae3d03e696a366a1745adbd35d7aa2e3c361f1767b49e393118a87cb57e083"
+      },
+      "errors": 0,
+      "warnings": 18
+    },
+    {
+      "command": "npm run check:types",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/types-delivery.log",
+        "bytes": 68,
+        "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+      }
+    },
+    {
+      "command": "npm run build:edge",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/edge-final.log",
+        "bytes": 6305,
+        "sha256": "5367b7ea40a027a38ad628c87e5bd088bc83574634fcb5be0dafc3609447b0c0"
+      }
+    },
+    {
+      "command": "npm run test:python",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/python-final.log",
+        "bytes": 381,
+        "sha256": "415dcb89c3c16569c9fecd40c6de0eff1f0ed7e07f752b5a4293319148f54a17"
+      },
+      "counts": {
+        "tests": 35,
+        "pass": 35
+      }
+    },
+    {
+      "command": "npm run research:check",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/research-after-fixtures.log",
+        "bytes": 66,
+        "sha256": "d691e072fc61b45a2694a8145e558f6c67e6ca1bd6527695210009bb943eb0eb"
+      }
+    },
+    {
+      "command": "npm run driver:coverage:check",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/coverage-after-fixtures.log",
+        "bytes": 696,
+        "sha256": "c08eb2f5015ad26f3fd12e2fc0b9ff34746bdc674450a81a63dad7b92feff519"
+      }
+    },
+    {
+      "command": "npm run research:protocols:check",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/protocols-check.log",
+        "bytes": 160,
+        "sha256": "be3ba58390df203dd6167037bb39f963eb7b28769d2bc7328a1aa674c5f6ed07"
+      }
+    },
+    {
+      "command": "node --test server/postgres.test.mjs (isolated real PostgreSQL)",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/postgres-integration.log",
+        "bytes": 1638,
+        "sha256": "b9d19a6a9fa8f7c90feb15093141e6cf51e94cdefbc2ee4840bebdcc8c957d8b"
+      },
+      "counts": {
+        "tests": 2,
+        "pass": 2
+      }
+    },
+    {
+      "command": "node --test --test-concurrency=4 (four Nape test files)",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/nape-commit-race-targeted.log",
+        "bytes": 10148,
+        "sha256": "74e0f89e7f64b6f7aaa5f34663b049b418716880af15fd26df2d586b4538d704"
+      },
+      "counts": {
+        "tests": 43,
+        "pass": 43,
+        "skip": 0
+      }
+    },
+    {
+      "command": "node --test (seven affected files in independently installed clean-input mirror)",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/clean-input-targeted.log",
+        "bytes": 18905,
+        "sha256": "e5cc77d3356d09584c713acb81ecbf71ae5bd0743ad2f8735f8e47e55f0e8cda"
+      },
+      "counts": {
+        "tests": 92,
+        "pass": 92,
+        "skip": 0
+      }
+    },
+    {
+      "command": "CHROME_PATH=<nonexistent> node --test tests/hid-nape-ui.test.mjs",
+      "exitCode": 1,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/missing-chrome-negative.log",
+        "bytes": 1201,
+        "sha256": "6aece85e175859433d59afaff0a03a639d62d4b233cf88a75e38d84ed02539cd"
+      },
+      "status": "expected-negative"
+    },
+    {
+      "command": "node --test tests/hid-finalmouse-current-vendor.test.mjs",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/finalmouse-valid-release.log",
+        "bytes": 2756,
+        "sha256": "257ea821b84eca33d563d6346fbba540fef018a36ea2627b79064617b4dfb639"
+      },
+      "counts": {
+        "tests": 13,
+        "pass": 13
+      }
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/hid-mchose.test.mjs tests/hid-pulsar.test.mjs",
+      "exitCode": 1,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/mchose-pulsar-independent-pass1.log",
+        "bytes": 32963,
+        "sha256": "acfbcf4eb9e9deeec4a2de0ddf2681452245350a1fea8918f487d3f59e329a61"
+      },
+      "status": "unchanged-production-baseline",
+      "counts": {
+        "tests": 142,
+        "pass": 123,
+        "fail": 19,
+        "skip": 0
+      }
+    },
+    {
+      "command": "node --test tests/hid-valkyrie.test.mjs tests/research-harness-inventory.test.mjs",
+      "exitCode": 1,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/valkyrie-harness-repair-final.log",
+        "bytes": 34391,
+        "sha256": "94c8ee7a9ec155bde9e8b85b6d7bb8fd8f3a4a6928ccaec9343ae432cc00045e"
+      },
+      "counts": {
+        "tests": 67,
+        "pass": 45,
+        "fail": 22,
+        "skip": 0
+      }
+    },
+    {
+      "command": "npm run driver:pipeline:check (without required --run argument)",
+      "exitCode": 1,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/pipeline-check.log",
+        "bytes": 169,
+        "sha256": "3c245909e76f6402f45622e2fa23100e13dbf84a2d0a94ea8c88bdb1bb52768c"
+      },
+      "status": "invocation-error-not-product-verdict"
+    },
+    {
+      "command": "fixed-GET native KO-ONE capture script",
+      "exitCode": 1,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/koone-receiver-readonly.log",
+        "bytes": 777,
+        "sha256": "166fc726f0ade6ecc1e6c2aa813cb0c362af3f8c6f464896c7f98cdafa739459"
+      },
+      "status": "incomplete-unknown-a4",
+      "physicalIo": true,
+      "logicalGets": 1,
+      "logicalSettingWrites": 0
+    },
+    {
+      "command": "node .mouselab-local/full-validation-20261011/koone-error-replay.mjs",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/koone-error-replay.log",
+        "bytes": 308,
+        "sha256": "6c06b24ca0d2e3f08e1795e8c7bafda1fb8131b9b7f3ebdb27b3e9834e319974"
+      },
+      "status": "real-error-frame-rejection-path-passed",
+      "physicalIo": false,
+      "fullReadValidated": false
+    },
+    {
+      "command": "fixed-seven-GET awake retry with firmware/profile stability checks",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/koone-receiver-readonly-awake.log",
+        "bytes": 280,
+        "sha256": "0871b3d47cadf31e17f65c3f4ef290232a6ca8ba327239041f93644552162f1a"
+      },
+      "status": "passed",
+      "physicalIo": true
+    },
+    {
+      "command": "current production connect and read via exact-GET native bridge",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/koone-production-readonly.log",
+        "bytes": 4858,
+        "sha256": "81e4614e05e225cd7f9810cc758d68add2661aa9ed38344e75e07c537a3cbf5b"
+      },
+      "status": "passed",
+      "physicalIo": true
+    },
+    {
+      "command": "strict offline replay of all 56 real GET frames",
+      "exitCode": 0,
+      "evidence": {
+        "path": ".mouselab-local/full-validation-20261011/logs/koone-production-readonly-replay.log",
+        "bytes": 255,
+        "sha256": "ebd581c66af9ef3e6883ecefc57b3d0e548614d2540632ccac072f92283efcda"
+      },
+      "status": "passed",
+      "physicalIo": false
+    }
+  ],
+  "fullSuiteAfterFinalTargetedFixesRerun": false,
+  "remainingFailureGroups": {
+    "mchoseIndependentY": 7,
+    "pulsarLighting": 12,
+    "valkyrieAxesAndColors": 22,
+    "total": 41
+  },
+  "fixedFullSuiteFailureGroups": [
+    "Nape React DOM commit race",
+    "research harness missing HTM and Aerox mappings"
+  ],
+  "countsAreOverlappingDoNotSum": true,
+  "testsDeletedOrWeakened": false,
+  "temporaryFeatureRepairsDelivered": false,
+  "historicalAutomaticReviewRecordsAreNotNewRejections": true,
+  "physicalHardware": {
+    "usb": "373e:006b",
+    "transport": "receiver",
+    "nonexclusive": true,
+    "userConfirmedAwake": true,
+    "baseLogicalGets": 9,
+    "productionLogicalGets": 56,
+    "logicalSettingWrites": 0,
+    "status": "production-read-passed-with-macro-unavailable",
+    "fullProductionReadCompleted": true,
+    "snapshots": 2,
+    "sensorModelRaw": 2,
+    "firmware": "1.7.1.14",
+    "currentDpi": 800,
+    "pollingRateHz": 1000,
+    "batteryPercent": 23,
+    "nativeHandleClosed": true,
+    "writesVerified": false,
+    "allCapabilitiesValidated": false,
+    "macroReadStatus": "A2 on all three slots; no content or all-profile bindings read",
+    "capture": {
+      "path": "research/artifacts/koone-production-readonly-20261011.json",
+      "bytes": 93447,
+      "sha256": "0e797fdc9c90a38f9c619c81c60a533ef55c81ba4dd615f6dd7108766c714738"
+    },
+    "result": {
+      "path": "research/artifacts/koone-production-readonly-result-20261011.json",
+      "bytes": 75641,
+      "sha256": "ccecd5ea9cf8b6f62bdeab0efa4c625104991b8bfdab1e83bee7ba81c1df419f"
+    },
+    "replay": {
+      "path": "research/artifacts/koone-production-readonly-replay-20261011.json",
+      "bytes": 288,
+      "sha256": "a5fe23e22567671d60aee72c1ea19c824ca4e1e8c995c51c39bc3117c284bcf9"
+    }
+  },
+  "browser": {
+    "tool": "Ego Lite",
+    "taskSpace": 121,
+    "taskSpaceFinished": true,
+    "temporaryServerStopped": true,
+    "semanticChecks": [
+      "mouse demo DPI 1200 persists through language switch",
+      "AULA and Aerox catalog scope",
+      "keyboard demo Esc-to-Z requires apply"
+    ],
+    "screenshot": "capture failed; no pixel-level verification claimed"
+  },
+  "openmouse": {
+    "appCommit": "bfc5d81be482a46d34616641336720f88ce3cdad",
+    "protocolCommit": "a2e4aa5fc21a844601fba1fe3611f1dc368f2a94",
+    "appTests": {
+      "tests": 374,
+      "pass": 374
+    },
+    "protocolTests": {
+      "tests": 2330,
+      "pass": 2330
+    },
+    "evidence": {
+      "path": "research/artifacts/openmouse-validation-20261011.json",
+      "bytes": 24955,
+      "sha256": "a0b4fe472befef2784196fa005c2ec60badb726a3da0f24ed42ea0d51449814a"
+    }
+  },
+  "reports": [
+    {
+      "path": "docs/reverse-engineering/full-validation-20261011.md",
+      "bytes": 11555,
+      "sha256": "7f98ae27880ee4180d5150acda48ddef024458396c0e4149d6a0885d10f5ba11"
+    },
+    {
+      "path": "docs/reverse-engineering/catalog-parity-repair-20261011.md",
+      "bytes": 5033,
+      "sha256": "a4d40c9221525fcbd6a1ad64f37af30f1b3deb044b40a1713794818c8c0349f5"
+    },
+    {
+      "path": "docs/reverse-engineering/independent-validation-directions-20261011.md",
+      "bytes": 33459,
+      "sha256": "5006de8e6f6c3dc31d68d86c6e5c95227a3ed28fa52244da6623af61e01e093d"
+    },
+    {
+      "path": "docs/reverse-engineering/openmouse-full-validation-20261011.md",
+      "bytes": 12596,
+      "sha256": "ba255234052379d2070755bb60ea3fb111ed128cd4480cabc3793fd677f26dba"
+    },
+    {
+      "path": "docs/reverse-engineering/eweadn-transport-validation-20261011.md",
+      "bytes": 12174,
+      "sha256": "b5c454deffc80343c9f1b98bd93aba9276d53e1913418b4efb2d76f6e23951b3"
+    },
+    {
+      "path": "docs/reverse-engineering/finalmouse-current-validation-20261011.md",
+      "bytes": 10356,
+      "sha256": "905681ccf43b83ba2cdae6a3b1b313eb71bf1498a387c47fdcd976d119f76100"
+    },
+    {
+      "path": "docs/reverse-engineering/validation-regression-repair-20261011.md",
+      "bytes": 5207,
+      "sha256": "7b728b5394f35c2c27840def188de9bcebe10b7447bb50e18f759100312c1178"
+    },
+    {
+      "path": "docs/reverse-engineering/koone-awake-readonly-validation-20261011.md",
+      "bytes": 3833,
+      "sha256": "0155670ea83312a7d16b6f26734985f32c7d07baedc8ec39909d5a469e83752b"
+    }
+  ],
+  "auxiliaryEvidence": [
+    {
+      "path": ".mouselab-local/full-validation-20261011/failures-pass1.json",
+      "bytes": 10017,
+      "sha256": "0809c42980851662daf3d1d4e46ed456a7070687b17a189ee3032f589b33a2f4"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/mchose-pulsar-readonly-classification.json",
+      "bytes": 2365,
+      "sha256": "a6576039cb9aea6f4e76970d300deace981cd48211a00eb082f1e0ec33ee0ae9"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/mchose-pulsar-restored.json",
+      "bytes": 659,
+      "sha256": "4cd66631ec7046f1e5be83d67a34aa7bf40ab362fb560c503f7c384e002eb9a5"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/valkyrie-transient-edit-audit.json",
+      "bytes": 1529,
+      "sha256": "6820c23fe3c8031a7992e4b8051b5d26dddf9dbcd61489daacdeea6ddf9bec17"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/harness-gwolves-htm-repair.json",
+      "bytes": 3994,
+      "sha256": "fe3898f17672bb0db673e341d35bea4fea17094b1416732b0d2aae9358a97fb4"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/harness-steelseries-aerox3-repair.json",
+      "bytes": 7952,
+      "sha256": "999cc525a344939ba1cd543a39bbf2273418068dfaf8a6c42623ac6f4bbfb0a0"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/rea-bundles-index.json",
+      "bytes": 818,
+      "sha256": "4f8ecf891c89e76bef5021726012ae2d5d6a11468ad0b65e41f75b59faa7f119"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/browser-catalog-aula.json",
+      "bytes": 2841,
+      "sha256": "133550aaa4095cb709a8cf6a067969ecf6653fa73137ead2a63fe5878afad1b2"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/browser-keyboard-edit.json",
+      "bytes": 86,
+      "sha256": "dc6127f24bb1d5e04dfbc7cb3d7ced2bc2b1ba302c9955127ee27d160381afb6"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/postgres-result.json",
+      "bytes": 77,
+      "sha256": "043dbfe0595d6d4ee52501c5ad7574a584697585edb45de47d6c1d7b07cf339a"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/koone-receiver-readonly-awake.py",
+      "bytes": 8516,
+      "sha256": "214890d12e40fc97e346511e955753c1d824aba817e60548476832d3dc5567df"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/koone-production-readonly-bridge.py",
+      "bytes": 9177,
+      "sha256": "b10026ee54da2ddc466564faeb4dece91de32e488f5c89ba5529eece6a8184d7"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/koone-production-readonly.mjs",
+      "bytes": 6279,
+      "sha256": "6922e3c6cfb204bdd7ac9f8ce3569e463dce2edbeeaf29ec3d413cb8523318a9"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/koone-production-readonly-replay.mjs",
+      "bytes": 2807,
+      "sha256": "81878badae819b12cba4a1bd395c21cf89d3f5dce8171d901da358fe080218b3"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/koone-production-readonly-process.json",
+      "bytes": 40,
+      "sha256": "d2aa36f00ec47bf35ec11d81c4f7544ae3089844509dcc94d55d0df6b1d4365b"
+    },
+    {
+      "path": "research/artifacts/koone-awake-base-readonly-20261011.json",
+      "bytes": 16438,
+      "sha256": "902a5a510d59a8f38b7fad7cabf7de4696b9b6b6cf805dfd029feed6fc1d95f3"
+    }
+  ],
+  "reaBundleScope": "Three separate session exports; not every OpenMouse session record. Static application completion is not semantic certainty or hardware verification.",
+  "changedTrackedFiles": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 2527,
+      "sha256": "51a55b66cd691399f20f99b33b65bd9275ee0af37c20a0f38e1fd6964017d82a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17477,
+      "sha256": "ad0ab245a6c319751839472f703f5d928e701f457c287dcdf3cad7bea761bc88"
+    },
+    {
+      "path": "app/globals.css",
+      "bytes": 14166,
+      "sha256": "db917b35cd50d1d40b695a444cd4c2fd9370c48a9baefb6fef8f9570bc5a7e0e"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "bytes": 1185,
+      "sha256": "34722555de80e23df7d8562c2414eb7aff8dcdda11cc79bc1855d6c37c50402f"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "bytes": 34638,
+      "sha256": "8e7e7da65cc62b1637f6c449019ee3dd68ff20f3f77fd2b88bcbf7f5f1ccd3a1"
+    },
+    {
+      "path": "lib/protocols/finalmouse-session.ts",
+      "bytes": 40258,
+      "sha256": "1356574b30282d13c737e9aef3174cd07ee0de2709bdbcefe88ebac2fcec9735"
+    },
+    {
+      "path": "lib/protocols/settings-types.ts",
+      "bytes": 3877,
+      "sha256": "448247f61122ad8042b840c4cac3ae3a412136fb00aa93d14a6685d4121185b4"
+    },
+    {
+      "path": "lib/protocols/teevolution-controlhub-session.ts",
+      "bytes": 14170,
+      "sha256": "40cfaf0a820afabaa6a5bebe1c799b39b1b26e6fce1ca5af12193b0d50107293"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 520194,
+      "sha256": "75b5caf4295864255c4082c3f4b3b2375e57b9134b2bb2d98128532e0df10a1e"
+    },
+    {
+      "path": "package.json",
+      "bytes": 3765,
+      "sha256": "e3a2b7a37bcb8aec2ecc42adf57dc823fe2a99d3ac3f9d747608c6b31ffa4c61"
+    },
+    {
+      "path": "research/generated/DRIVER-COVERAGE.md",
+      "bytes": 470155,
+      "sha256": "fe1395fa4e53b001d5b22677bbb61e8f5193aac908f5c63503f65b8d4a96cc00"
+    },
+    {
+      "path": "research/generated/driver-coverage.json",
+      "bytes": 3303291,
+      "sha256": "0c5e764a2d765f2dfb368211e1c37077daaec3d774b007b3201155788e241966"
+    },
+    {
+      "path": "scripts/driver-coverage.mjs",
+      "bytes": 34454,
+      "sha256": "cc1358ea24a7a7a4418ec6c12d6446c4b535a653723fa8555cf10e56a7b4d283"
+    },
+    {
+      "path": "scripts/research/harness-families.mjs",
+      "bytes": 12990,
+      "sha256": "cc031ec20afe9315cfe93f96bd3a0d3abc201a33ad2bde98d18ca976cd16b1b6"
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "bytes": 2036,
+      "sha256": "a41211abd7dd4486290c86bd52f707c962e8c51b6d4fcdaa6f09030aa793e976"
+    },
+    {
+      "path": "tests/adapter-coverage-parity.test.mjs",
+      "bytes": 6023,
+      "sha256": "d03dbad972249ef3a0f5eb490c5da2925c1f9b70371bd09d6402a800ed7161c6"
+    },
+    {
+      "path": "tests/catalog-support.test.mjs",
+      "bytes": 27502,
+      "sha256": "9767d34acd8abf7039ec7368814f77885f0cefea655c0d39d9380024a1a8629d"
+    },
+    {
+      "path": "tests/fixtures/steelseries-aerox-ui.tsx",
+      "bytes": 4130,
+      "sha256": "a1db53915d7343497670064f611250e822c6f713bbadde8450742bddc9b5783c"
+    },
+    {
+      "path": "tests/helpers/corsair-r01-ui.tsx",
+      "bytes": 4549,
+      "sha256": "b5bdd40a0ef3c5da0ffc7d165ea0af489a0526220e42d3924d629259720b869a"
+    },
+    {
+      "path": "tests/helpers/nape-bindings-ui.tsx",
+      "bytes": 3839,
+      "sha256": "e8f6f971e9c2b18ae259b4e95833edd463e062633f7f9947cf86a0d386dd37ef"
+    },
+    {
+      "path": "tests/helpers/steelseries-r02-ui-server.mjs",
+      "bytes": 5009,
+      "sha256": "4cb7a2882b585ee689f65db91979a413c4fa306aba95fb0b2c8b81db79a35d71"
+    },
+    {
+      "path": "tests/helpers/steelseries-r03-ui-server.mjs",
+      "bytes": 4315,
+      "sha256": "788312f74dcb514e956e7c312505814f6b5a03a462f483fd446a435a4c9f0e2d"
+    },
+    {
+      "path": "tests/hid-arbiterstudio-r01-source.test.mjs",
+      "bytes": 6964,
+      "sha256": "554567f2d2784254b82b304762317f2e3c5bc51f337315cd056f9d45e20a3156"
+    },
+    {
+      "path": "tests/hid-elecom-r01-eg-sync.test.mjs",
+      "bytes": 7224,
+      "sha256": "aebb1d5078261cf3273a7d479f7bbf57215feea19b9ca19dfaaf2ef5ef59ec46"
+    },
+    {
+      "path": "tests/hid-finalmouse-snapshot.test.mjs",
+      "bytes": 3580,
+      "sha256": "8b5c12f971d3f879d8da7f2445309dc182876bbd50af7ecf5e791c008f6b0fd5"
+    },
+    {
+      "path": "tests/hid-finalmouse.test.mjs",
+      "bytes": 60927,
+      "sha256": "15b5a28e14c28d627e349e190b8ee51779c1b7626a7ed374315476fed8c89dd4"
+    },
+    {
+      "path": "tests/hid-nape-dom.test.mjs",
+      "bytes": 9747,
+      "sha256": "ef93fb6a759e8117935bd11ac3e6cc41b99ca482c344c856c0e76bb405b8ee2d"
+    },
+    {
+      "path": "tests/hid-nape-ui.test.mjs",
+      "bytes": 14680,
+      "sha256": "5d668a6118c4f3f5f25211d870015c2d74e51e72b91d8f7a7bb7c0cd0df2add5"
+    },
+    {
+      "path": "tests/hid-pwnage-family.test.mjs",
+      "bytes": 5043,
+      "sha256": "8fcf51e6a2837a6161e5b491b35d471ec470f53f877565221e3fce13c94e4a73"
+    },
+    {
+      "path": "tests/hid-sharkoon-sgm25w-profile.test.mjs",
+      "bytes": 8421,
+      "sha256": "ab6b8028e217e19bf34a9fa41e674fb512b768f707f36d7da2d549e5432f8483"
+    },
+    {
+      "path": "tests/vendor-virtual-hid-scyrox.test.mjs",
+      "bytes": 4503,
+      "sha256": "1294078f62fa0ebeab595a586d1359b9a7c773d9debc1a4953903fed24113e75"
+    },
+    {
+      "path": "tests/vendor-virtual-hid.test.mjs",
+      "bytes": 6767,
+      "sha256": "664578bbbd84b23d85a1dee3baab99b0bf7eb022127e7c43c97b0ecfb9ee6776"
+    },
+    {
+      "path": "tests/virtual-hid-scyrox.test.mjs",
+      "bytes": 13915,
+      "sha256": "be6a520678e626cf3dfd80a9464dcc21cd18c43568847da89e0d0369e8bf87b2"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 742,
+      "sha256": "e58fa565b56e36ce7372a46a098c3465425aa3368307b7145fca671670c42dc2"
+    }
+  ],
+  "logIndex": [
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/clean-input-targeted.log",
+      "bytes": 18905,
+      "sha256": "e5cc77d3356d09584c713acb81ecbf71ae5bd0743ad2f8735f8e47e55f0e8cda"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/coverage-after-fixtures.log",
+      "bytes": 696,
+      "sha256": "c08eb2f5015ad26f3fd12e2fc0b9ff34746bdc674450a81a63dad7b92feff519"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/coverage-regenerate.log",
+      "bytes": 697,
+      "sha256": "199731fa3262129c03c044b5864e8e90c1c8516a54286490ad3b64c4e2542ac5"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/edge-before-regression-fixes.log",
+      "bytes": 6305,
+      "sha256": "c93728e302923edc34e548ce68df3e43cd2ab0c7f6d6ac2724016d502183827b"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/edge-final.log",
+      "bytes": 6305,
+      "sha256": "5367b7ea40a027a38ad628c87e5bd088bc83574634fcb5be0dafc3609447b0c0"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/finalmouse-valid-release.log",
+      "bytes": 2756,
+      "sha256": "257ea821b84eca33d563d6346fbba540fef018a36ea2627b79064617b4dfb639"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/koone-error-replay.log",
+      "bytes": 308,
+      "sha256": "6c06b24ca0d2e3f08e1795e8c7bafda1fb8131b9b7f3ebdb27b3e9834e319974"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/koone-receiver-readonly.log",
+      "bytes": 777,
+      "sha256": "166fc726f0ade6ecc1e6c2aa813cb0c362af3f8c6f464896c7f98cdafa739459"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/lint-after-fixtures.log",
+      "bytes": 3510,
+      "sha256": "73ae3d03e696a366a1745adbd35d7aa2e3c361f1767b49e393118a87cb57e083"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/lint-application.log",
+      "bytes": 592,
+      "sha256": "cc14e22c76ea116c09896f9310814d0550e22ae9e692dc90a41da8f0848071e8"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/lint-baseline.log",
+      "bytes": 1582,
+      "sha256": "be63f552de6207201ecac1ff08e812b79e4698aaaf287ba5c88b3a3f9b87e0c1"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/lint-delivery.log",
+      "bytes": 3510,
+      "sha256": "73ae3d03e696a366a1745adbd35d7aa2e3c361f1767b49e393118a87cb57e083"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/lint-final.log",
+      "bytes": 3634,
+      "sha256": "2d1f242d990a5995ed849f7cfd6647dd3849752f945e70896702ae133d5f33f5"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/lint-scoped.log",
+      "bytes": 12019,
+      "sha256": "1f6271b2f64a758580be549b83135aea1a5aa36b951c68b211f22dd18d422284"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/mchose-pulsar-independent-pass1.log",
+      "bytes": 32963,
+      "sha256": "acfbcf4eb9e9deeec4a2de0ddf2681452245350a1fea8918f487d3f59e329a61"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/mchose-pulsar-repair-pass2.log",
+      "bytes": 13350,
+      "sha256": "67ee8839c0b6e4dd398a90015aa4584cc79293f49942eb1afe003cbc63ff682e"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/missing-chrome-negative.log",
+      "bytes": 1201,
+      "sha256": "6aece85e175859433d59afaff0a03a639d62d4b233cf88a75e38d84ed02539cd"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/nape-commit-race-repeat-1.log",
+      "bytes": 635,
+      "sha256": "d0e48fd28b27bc17cdc2bf7adc19dea1d16df74f82d0741d65f1075c0b9c36cf"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/nape-commit-race-repeat-2.log",
+      "bytes": 635,
+      "sha256": "d27bf5744e36bb73f2c5d5a702eb6d25a22677016868af85fd822274a37a5eb0"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/nape-commit-race-repeat-3.log",
+      "bytes": 635,
+      "sha256": "e7d8e0eddabb0201ca4ec0e9db02c4c4d1b4d2c5c7c37d4bd194bae857866026"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/nape-commit-race-targeted.log",
+      "bytes": 10148,
+      "sha256": "74e0f89e7f64b6f7aaa5f34663b049b418716880af15fd26df2d586b4538d704"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/pipeline-check.log",
+      "bytes": 169,
+      "sha256": "3c245909e76f6402f45622e2fa23100e13dbf84a2d0a94ea8c88bdb1bb52768c"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/postgres-integration.log",
+      "bytes": 1638,
+      "sha256": "b9d19a6a9fa8f7c90feb15093141e6cf51e94cdefbc2ee4840bebdcc8c957d8b"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/postgres-server.log",
+      "bytes": 5148,
+      "sha256": "566585a5a35fb9f31815b114079910b4e21b6089855811ccbe2d54310b81519b"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/protocols-check.log",
+      "bytes": 160,
+      "sha256": "be3ba58390df203dd6167037bb39f963eb7b28769d2bc7328a1aa674c5f6ed07"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/python-final.log",
+      "bytes": 381,
+      "sha256": "415dcb89c3c16569c9fecd40c6de0eff1f0ed7e07f752b5a4293319148f54a17"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/python.log",
+      "bytes": 381,
+      "sha256": "e45aea9c9a2532f9fc6454918f44cfd965eb4d9e41d2d50443f6ce82c317c0d2"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/research-after-fixtures.log",
+      "bytes": 66,
+      "sha256": "d691e072fc61b45a2694a8145e558f6c67e6ca1bd6527695210009bb943eb0eb"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/types-after-fixtures.log",
+      "bytes": 68,
+      "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/types-application.log",
+      "bytes": 9801,
+      "sha256": "9587cc3d10b669f1218a544ee244eca88544617f3075df627fe5d103ca366b41"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/types-delivery.log",
+      "bytes": 68,
+      "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/types-fixed.log",
+      "bytes": 68,
+      "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/verify-baseline.log",
+      "bytes": 1095480,
+      "sha256": "ce67e5996b56fd5a1d2fa816835ac9a748e5c9f04c66a911dc845993e48069fb"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/verify-final.log",
+      "bytes": 1619463,
+      "sha256": "f822b3b392febbbb1a632b3ac747daa2610b349230fab18313c54aa2d154bd6b"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/verify-fixed-pass1.log",
+      "bytes": 825455,
+      "sha256": "429a3f66f47e7ca23638616fcea48d29c3101a1ad710a1876f59f0d289eed54b"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/koone-receiver-readonly-awake.log",
+      "bytes": 280,
+      "sha256": "0871b3d47cadf31e17f65c3f4ef290232a6ca8ba327239041f93644552162f1a"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/koone-production-readonly.log",
+      "bytes": 4858,
+      "sha256": "81e4614e05e225cd7f9810cc758d68add2661aa9ed38344e75e07c537a3cbf5b"
+    },
+    {
+      "path": ".mouselab-local/full-validation-20261011/logs/koone-production-readonly-replay.log",
+      "bytes": 255,
+      "sha256": "ebd581c66af9ef3e6883ecefc57b3d0e548614d2540632ccac072f92283efcda"
+    }
+  ],
+  "limitations": [
+    "41 existing unimplemented-feature assertions remain red",
+    "No full-suite rerun after final targeted repairs",
+    "Thirty-minute test budget not validated on Ubuntu CI",
+    "All-model and all-firmware hardware claims remain unverified",
+    "Screenshots unavailable; browser checks were semantic",
+    "18 ESLint warnings remain",
+    "Awake KO-ONE production snapshots passed; macro slots returned A2, no macro contents/all-profile bindings or settings writes validated"
+  ],
+  "committed": false,
+  "published": false,
+  "hardwareFollowupRecordedAtUtc": "2026-10-11T19:59:52.166709+00:00",
+  "physicalHardwareInitialAttempt": {
+    "usb": "373e:006b",
+    "transport": "receiver",
+    "nonexclusive": true,
+    "logicalGets": 1,
+    "logicalSettingWrites": 0,
+    "status": "incomplete",
+    "reason": "Unknown A4 status on firmware GET",
+    "sensorModelRead": false,
+    "fullReadValidated": false,
+    "addedHardwareVerifiedClaims": 0,
+    "capture": {
+      "path": "research/artifacts/koone-readonly-20261011.json",
+      "bytes": 2442,
+      "sha256": "c7629be3efec734816a872f93fd6084307e72d6126f76d01999c051854e7dd30"
+    },
+    "replay": {
+      "path": "research/artifacts/koone-error-replay-20261011.json",
+      "bytes": 341,
+      "sha256": "b8360e9f0202c44685b0afb6cff523661550cd8c6e04eb0903526e97d56c09c2"
+    },
+    "captureScript": {
+      "path": ".mouselab-local/full-validation-20261011/koone-receiver-readonly.py",
+      "bytes": 8510,
+      "sha256": "3dca7aa6a53f1b07ae43b065ea2c62be8c92d668363e2e8fe6959659ec9565ea"
+    }
+  }
+}

@@ -111,7 +111,7 @@ test('Aerox connect verifies firmware and two complete independent snapshots wit
     assert.equal(state.dpi.current, 800); assert.equal(state.activeDpiStage.current, 2);
     assert.equal(state.pollingRate.current, 1000); assert.equal(state.settingGroups[0].fields[0].current, 60);
     assert.deepEqual(state.telemetry.dpiStages, pairs(400, 800, 1600)); assert.equal(state.hardwareVerified, false);
-    assert.deepEqual(d.sent.map(row => row[0]), [0x90, ...[0, 1].flatMap(() => [0xad, 0xac, 0xac, 0xac, 0xac, 0xac, 0xae, 0xab, 0xa3, 0xaa, 0xa6])]);
+    assert.deepEqual(d.sent.map(row => row[0]), [0, 1].flatMap(() => [0x90, 0xad, 0xac, 0xac, 0xac, 0xac, 0xac, 0xae, 0xab, 0xa3, 0xaa, 0xa6, 0x90]));
     assert.equal(d.writes().length, 0);
     state.telemetry.dpiStages[0].x = 8500;
     const reread = await s.read(); assert.equal(reread.telemetry.dpiStages[0].x, 400);
@@ -289,4 +289,62 @@ test('Aerox shared controls render native limits and lock edits while busy or st
     }
     assert.equal(d.sent.length, sent);
   } finally { await s.disconnect(); }
+});
+
+for (const operation of ['connect', 'read', 'write', 'no-op']) test('publication cancellation rejects '+operation+' after a state subscriber closes the session', async () => {
+  const device = new AeroxDevice(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = session(device, {timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; current.cancel(); }, {once: true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read()
+      : current.setPollingRate(operation === 'no-op' ? state.pollingRate.current : state.pollingRate.current === 500 ? 1000 : 500, {confirm: true});
+    await assert.rejects(pending, /cancel/i);
+    const stoppedAt = io; await assert.rejects(current.read(), /cancel/i);
+    assert.equal(io, stoppedAt); assert.equal(published, 1); assert.equal(disconnected, 1);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+test('capture-once: Aerox linked table validates the exact axis value it encodes',()=>{
+ let reads=0;const row={get x(){return ++reads===1?400:800;},y:400};
+ const edit=codec.encodeAeroxTable(config(),[row,{x:800,y:800},{x:1600,y:1600}]);
+ assert.equal(reads,1);assert.equal(edit.expected.table.codes[0],8);assert.equal(edit.frame[3],8);
+});
+test('capture-once: Aerox requested no-op preserves all current raw fields',async()=>{
+ const d=new AeroxDevice(),s=session(d);try{
+  const state=await s.connect(),before=d.snapshot(),rows=structuredClone(state.telemetry.dpiStages);let reads=0;
+  rows[0]={get x(){return ++reads===1?400:800;},y:400};await s.setDpiTable(rows,consent);
+  assert.equal(reads,1);assert.equal(d.saveCalls,0);assert.equal(d.sent.filter(q=>[0x2d,0x11].includes(q[0])).length,0);assert.deepEqual(d.snapshot(),before);
+ }finally{await s.disconnect();}
+});
+test('capture-once: Aerox accessor exceptions reject the promise before I/O',async()=>{
+ const d=new AeroxDevice(),s=session(d);try{
+  const state=await s.connect(),rows=structuredClone(state.telemetry.dpiStages),sent=d.sent.length,failure=new Error('caller axis failed');
+  rows[0]={get x(){throw failure;},y:400};let pending;assert.doesNotThrow(()=>{pending=s.setDpiTable(rows,consent);});await assert.rejects(pending,error=>error===failure);assert.equal(d.sent.length,sent);
+ }finally{await s.disconnect();}
+});
+
+for(const mode of ['invalid-tail','valid-tail','sparse-tail','no-op-growth'])test(`DPI table outer capture aerox: ${mode} cannot change the captured row list`,async()=>{
+  const d=new AeroxDevice(),s=session(d);
+  try{
+    const before=await s.connect(),rows=structuredClone(before.telemetry.dpiStages),last=rows.length-1;
+    if(mode==='invalid-tail')rows[last]={x:NaN,y:NaN};
+    if(mode==='valid-tail')rows[last]={x:1200,y:1200};
+    if(mode==='sparse-tail')delete rows[last];
+    const expected=mode==='valid-tail'?rows.map(row=>({...row})):undefined;if(expected)expected[0]={x:800,y:800};
+    let xReads=0,yReads=0;
+    rows[0]={get x(){xReads++;if(mode==='no-op-growth')rows.push({x:1600,y:1600});else{rows[last]={x:NaN,y:NaN};rows.length=1;}return mode==='no-op-growth'?400:800;},get y(){yReads++;return mode==='no-op-growth'?400:800;}};
+    const sent=d.sent.length;
+    if(mode==='invalid-tail'||mode==='sparse-tail'){
+      let pending;assert.doesNotThrow(()=>{pending=s.setDpiTable(rows,consent);});await assert.rejects(pending);assert.equal(d.sent.length,sent);assert.equal(d.opened,true);
+    }else{
+      const after=await s.setDpiTable(rows,consent);assert.equal(xReads,1);assert.equal(yReads,1);assert.deepEqual(after.telemetry.dpiStages,expected??before.telemetry.dpiStages);assert.equal(after.telemetry.activeStage,before.telemetry.activeStage);
+      assert.deepEqual(d.codes.slice(3),[245,0]);if(mode==='no-op-growth'){assert.equal(d.saveCalls,0);assert.equal(d.sent.filter(q=>[0x2d,0x11].includes(q[0])).length,0);}else assert.equal(d.saveCalls,1);
+    }
+  }finally{await s.disconnect();}
 });

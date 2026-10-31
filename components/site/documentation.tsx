@@ -6,10 +6,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { I18nProvider, useI18n } from '@/lib/i18n';
 import { SiteHeader, SiteFooter } from './site-header';
 import { DocsDiagram } from './docs-diagram';
+import { docSlugs } from '@/lib/docs-routes';
 import './docs.css';
 
-const docSlugs = ['how-it-works', 'data-and-hosting', 'settings', 'keyboard', 'compatibility', 'privacy', 'contributing', 'about'] as const;
-export const validDocSlugs: readonly string[] = docSlugs;
+export { validDocSlugs } from '@/lib/docs-routes';
 type DocSlug = '' | typeof docSlugs[number];
 type Text = { zh: string; en: string };
 type Localize = (zh: string, en: string) => string;

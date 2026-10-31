@@ -1,0 +1,329 @@
+{
+  "date": "2026-10-14",
+  "scope": "Existing Pulsar cMouse runtime X1/3950 LOD and ripple; PAW3955 excluded; no USB or hardwareVerified expansion.",
+  "sources": {
+    "sources": [
+      {
+        "url": "https://bbb.pulsar.gg/cMouse/js/app.7df3eacb.js",
+        "originalLocalPath": ".mouselab-local/official-web-full-20260909/pulsar/bcd4de344d48.js",
+        "savedPath": ".mouselab-local/feature-expansion-20261014/pulsar-cmouse/native/official-app.js",
+        "sha256": "bcd4de344d48a5d6358fcfe05b2533d8a926c9f7ff5ee01b72c267d9042a4c94",
+        "bytes": 299467,
+        "acquisition": "Pinned 2026-09-09 local vendor evidence; copied without executing."
+      },
+      {
+        "url": "https://bbb.pulsar.gg/cMouse/sensor.json",
+        "originalLocalPath": ".mouselab-local/pulsar-cmouse-mainstream-20260909/sensor.json",
+        "savedPath": ".mouselab-local/feature-expansion-20261014/pulsar-cmouse/native/sensor.json",
+        "sha256": "72c4b019ad255c2ca0f5b66599e43df1798b9299d380dc108eff81245185cdb6",
+        "bytes": 12767,
+        "acquisition": "Pinned 2026-09-09 local vendor evidence; copied without executing."
+      },
+      {
+        "url": "https://bbb.pulsar.gg/cMouse/lang/en.json",
+        "savedPath": ".mouselab-local/feature-expansion-20261014/pulsar-cmouse/native/en.json",
+        "sha256": "b1c52f28dab83222fde25e64bfa778f0d0a7acc4eef6fe81a9d10d5e5e5077aa",
+        "bytes": 21095,
+        "acquiredAt": "2026-10-14T06:33:17.140837+00:00",
+        "acquisition": "Fresh read-only official JSON fetch 2026-10-14. No claim that language bytes match pinned 2026-09-09 application release."
+      }
+    ],
+    "mixedDates": "Pinned September app/sensor specify protocol and admission; October language supplies units/table. 3955 remains excluded by pinned sensor gates."
+  },
+  "excerpts": {
+    "original": ".mouselab-local/feature-expansion-20261014/pulsar-cmouse/native/official-app.js",
+    "originalSha256": "bcd4de344d48a5d6358fcfe05b2533d8a926c9f7ff5ee01b72c267d9042a4c94",
+    "excerpt": ".mouselab-local/feature-expansion-20261014/pulsar-cmouse/analysis/controls-excerpt.js",
+    "excerptSha256": "d5ad2b16bc13b331c72779e34748c938887af2c8cce3bfd9843ae3fd68395b1e",
+    "derivation": "Acorn AST ranges; exact original declarations with inert const declaration/export syntax added. No vendor code executed. Undefined external references deliberately retained.",
+    "declarations": [
+      {
+        "name": "lt",
+        "start": 35591,
+        "end": 36034,
+        "utf8ByteStart": 35640,
+        "utf8ByteEnd": 36083,
+        "sha256": "8bdd4e70beba715422d82e4fbd352cc1d420682243e98f11738a4c94fc920bfb"
+      },
+      {
+        "name": "zs",
+        "start": 52999,
+        "end": 53161,
+        "utf8ByteStart": 53048,
+        "utf8ByteEnd": 53210,
+        "sha256": "ab73d895900cf950846c689027be944f5f9d6cf025b88488cb60ce44dd0ef6a7"
+      },
+      {
+        "name": "oi",
+        "start": 57286,
+        "end": 59162,
+        "utf8ByteStart": 57335,
+        "utf8ByteEnd": 59211,
+        "sha256": "78c52804c30e420d4d471ff355ecba2085ffb83eabeed39cc02e0f7f7314b736"
+      },
+      {
+        "name": "Bi",
+        "start": 65912,
+        "end": 66011,
+        "utf8ByteStart": 65961,
+        "utf8ByteEnd": 66060,
+        "sha256": "ed711a9dccd12cb8f2758c6ab9d19a96e8007d8b6e5edeb1ac33cb17ba641a5d"
+      },
+      {
+        "name": "Ui",
+        "start": 66392,
+        "end": 66500,
+        "utf8ByteStart": 66441,
+        "utf8ByteEnd": 66549,
+        "sha256": "121308bccfdce625824f67ccbca2962206e342dcbec05185dbaa4258634cae21"
+      },
+      {
+        "name": "Do",
+        "start": 168992,
+        "end": 170220,
+        "utf8ByteStart": 169275,
+        "utf8ByteEnd": 170503,
+        "sha256": "5b88ce500ee08dbf2117504686acfcf4e15538f747563880cf1c1bb4c4a82cc1"
+      },
+      {
+        "name": "Eo",
+        "start": 175345,
+        "end": 178040,
+        "utf8ByteStart": 175645,
+        "utf8ByteEnd": 178340,
+        "sha256": "536aac4653d5fa2b56c474c3f95dfc8a563207549d3d0fc1fdc6b611bd6144e6"
+      }
+    ]
+  },
+  "directRea": {
+    "finalAnalysisEvidenceId": "ev_dfb6357d5744a99fc11a9ee5dee50e274a268090f96efbb3032e7e2ced9f1bb5",
+    "finalSummaryEvidenceId": "ev_27388c3bb5719b956c54124cd9a5627ac80759bb52f01b5df4c145d70e1d6464",
+    "rootArtifactSha256": "344dcec984ab8b361c37c259070838c33e44c8bd22f5519e67e6a76a8859bcff",
+    "statistics": {
+      "relevant_files": 1,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 6676,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 1,
+      "visited_ast_nodes": 1778,
+      "findings": 7,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "coverage": {
+      "application": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semantic": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 1,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 6,
+            "omitted_relations": 0,
+            "unknown_count": 48
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 38,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 280,
+            "omitted_relations": 0,
+            "unknown_count": 58
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 115,
+            "omitted_relations": 0,
+            "unknown_count": 257
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 13,
+            "omitted_relations": 0,
+            "unknown_count": 13
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 1,
+            "omitted_relations": 0,
+            "unknown_count": 0
+          }
+        ]
+      },
+      "application_unknowns": 0,
+      "semantic_unknowns": 376
+    },
+    "limitations": [
+      "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+      "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+      "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+      "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+      "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+      "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+      "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+      "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+    ],
+    "exportPath": ".mouselab-local/feature-expansion-20261014/pulsar-cmouse/rea-evidence.json",
+    "exportSha256": "78c41dc2fd229fa638e641300bd4c476157a6fb3d191ed411981c8f1280e8c42",
+    "exportIncludesEarlierSixDeclarationAnalysis": true
+  },
+  "protocolFacts": {
+    "reportId": 8,
+    "getCommand": 8,
+    "setCommand": 7,
+    "scalarLength": 2,
+    "scalarChecksumSum": 85,
+    "sensorGate": [
+      "pulsar x1",
+      "3950"
+    ],
+    "excludedSensor": [
+      "3955"
+    ],
+    "lodAddress": 10,
+    "lodUnit": "mm",
+    "lodValues": [
+      [
+        0.7,
+        3
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rippleAddress": 177,
+    "rippleValues": [
+      0,
+      1
+    ],
+    "noNewQueries": true,
+    "preservation": "Unknown pair bytes remain in complete snapshot comparisons. Existing single-write transaction verifies identity/profile/receiver and all retained bytes independently."
+  },
+  "validation": {
+    "targetedTests": {
+      "command": "node --test tests/hid-pulsar-cmouse.test.mjs",
+      "passed": 86,
+      "failed": 0,
+      "skipped": 0,
+      "addedTests": 36,
+      "log": ".mouselab-local/feature-expansion-20261014/pulsar-cmouse/tests.tap",
+      "logSha256": "00474ec7a1616d0655af8b579d0f65825551098fbbfa068792bcc5d8ac31e6c4"
+    },
+    "scopedEslint": {
+      "command": "node node_modules/eslint/bin/eslint.js lib/protocols/pulsar-cmouse-codec.ts lib/protocols/pulsar-cmouse-session.ts tests/hid-pulsar-cmouse.test.mjs",
+      "exitCode": 0,
+      "findings": 0,
+      "log": ".mouselab-local/feature-expansion-20261014/pulsar-cmouse/eslint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scopedDiffCheck": "Passed",
+    "parentOwnsTypeAndIntegrationChecks": true,
+    "initialIssues": [
+      "New LOD test vector initially used outer checksum226; corrected arithmetic to229, production encoding unchanged.",
+      "First lint command could not resolve eslint; installed Node CLI passed.",
+      "Acorn-walk package unavailable; reproducible traversal uses Acorn AST directly."
+    ]
+  },
+  "implementationInputs": [
+    {
+      "path": "lib/protocols/pulsar-cmouse-codec.ts",
+      "sha256": "9e66b7f7400d047b67f9daa557978ef036bf2194cb6c5fc89a4a4e0a2407701a"
+    },
+    {
+      "path": "lib/protocols/pulsar-cmouse-session.ts",
+      "sha256": "877ea06f946d8683a4ee3038c98a8b307bac5173a7ca8c42e76e3cdc59312b2c"
+    },
+    {
+      "path": "tests/hid-pulsar-cmouse.test.mjs",
+      "sha256": "6e7c1ca805651730ae4da8bf1c02648948ea5110a2a98be4f809080856e92078"
+    },
+    {
+      "path": "docs/reverse-engineering/pulsar-cmouse-controls-20261014.md",
+      "sha256": "beb2b3b44d70946c193353fc1f68ba68811ed7faca48707b02985c5dc0ca24bd"
+    }
+  ],
+  "hardware": {
+    "physicalHidAccess": false,
+    "vendorProgramExecution": false,
+    "verified": false,
+    "remaining": [
+      "Corresponding device/browser acceptance",
+      "Actual LOD and ripple behavior",
+      "Firmware variants",
+      "Power-cycle persistence"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "kind": "darmoshark-stored-lighting-controls",
+  "observedAt": "2026-10-14",
+  "scope": {
+    "adapter": "darmoshark-config",
+    "variant": "dms_v2",
+    "models": "existing 14 wired candidates with hasLightDefinition",
+    "vendorId": "1915",
+    "newCandidates": 0,
+    "hardwareVerified": false
+  },
+  "source": {
+    "protocol": {
+      "path": ".mouselab-local/eloshapes-other-brands-20260909/darmoshark-app.js",
+      "sha256": "6eb9d758a036cac87f1e2f3bd8e433af828e1062d7e1dc1ace2d5125eb91ee2b",
+      "methods": [
+        {
+          "byteStart": 644031,
+          "byteEnd": 644357,
+          "memberSha256": "5c532b7578e8d4a9af32a177a152036bfa52337376bc0dd436c2a7303bf7ee0b",
+          "method": "constructor"
+        },
+        {
+          "byteStart": 657416,
+          "byteEnd": 658673,
+          "memberSha256": "c87863e0d5234b2aa316a86ac98fd8278a517f67603f2ae9a8e36cae42d1b3cb",
+          "method": "getLight"
+        },
+        {
+          "byteStart": 665134,
+          "byteEnd": 665741,
+          "memberSha256": "94d613389e60508103ba99a8d3e847f6ff71c37518bf27171585f1cc8b034c9a",
+          "method": "setLight"
+        },
+        {
+          "byteStart": 664881,
+          "byteEnd": 665134,
+          "memberSha256": "b9e46b1a92e20308f3d4dd1e6acc7430323e9cc2aa2150e991be788416494dd1",
+          "method": "saveData"
+        }
+      ]
+    },
+    "ui": {
+      "sourceUrl": "https://www.darmoshark.cc/411.770ba373d5c9f121.js",
+      "localPath": ".mouselab-local/feature-expansion-20261014/darmoshark/411.770ba373d5c9f121.js",
+      "bytes": 28057,
+      "sha256": "4aaa09e1456fa13c07eb2653e5126587be0c05d4aef9b95333906b18199f7262"
+    },
+    "uiLocators": [
+      {
+        "meaning": "ui-mode-gates",
+        "byteStart": 3746,
+        "byteEnd": 4446
+      },
+      {
+        "meaning": "speed-slider",
+        "byteStart": 850,
+        "byteEnd": 1550
+      },
+      {
+        "meaning": "brightness-slider",
+        "byteStart": 4484,
+        "byteEnd": 5184
+      },
+      {
+        "meaning": "variant-ranges",
+        "byteStart": 6647,
+        "byteEnd": 7347
+      },
+      {
+        "meaning": "setter-dispatch",
+        "byteStart": 8181,
+        "byteEnd": 8881
+      },
+      {
+        "meaning": "per-effect-memory",
+        "byteStart": 7881,
+        "byteEnd": 8581
+      }
+    ]
+  },
+  "contract": {
+    "brightness": {
+      "nativeEffects": [
+        0,
+        1,
+        2
+      ],
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "recordByte": 3
+    },
+    "speed": {
+      "nativeEffects": [
+        1,
+        2
+      ],
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "recordByte": 2
+    },
+    "recordLocations": [
+      {
+        "mode": 0,
+        "page": 0,
+        "offset": 7
+      },
+      {
+        "mode": 1,
+        "page": 0,
+        "offset": 35
+      },
+      {
+        "mode": 2,
+        "page": 1,
+        "offset": 4
+      }
+    ],
+    "setPrefix": [
+      5,
+      0,
+      157,
+      4
+    ],
+    "setRecordOffset": 5,
+    "recordBytes": 28,
+    "requiredRecordConstants": {
+      "0": 0,
+      "1": 7,
+      "4": 0,
+      "5": 0
+    },
+    "unknownSibling": "preserved; independent control availability",
+    "activeEffect": "preserved; no effect-switch SET",
+    "units": "integer OEM levels; no percentage conversion"
+  },
+  "rea": {
+    "inputPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/feature-expansion-20261014/darmoshark/rea-input",
+    "rootArtifactSha256": "19e0050b974d763fa23b3229fc1c37da109d20dadef41df0d80cc159cd98a362",
+    "evidenceId": "ev_9f0b9ed067bbad877918cd3dece3ea363fdc9f5f3264bf0600ec8ba1096ae070",
+    "summaryEvidenceId": "ev_1371e8e18818f80ffd4e69ffb7a38243e139bc4369a07b0cce410cb7d04dedc6",
+    "bundlePath": ".mouselab-local/feature-expansion-20261014/darmoshark/rea-evidence-bundle.json",
+    "parsedFiles": 2,
+    "parseFailures": 0,
+    "applicationCoverage": "complete only within the supplied two-file input",
+    "semanticCoverage": "unknown",
+    "semanticUnknowns": 1319,
+    "executedVendorCode": false
+  },
+  "validation": {
+    "lightSelection": {
+      "tests": 96,
+      "passed": 96,
+      "failed": 0,
+      "logPath": ".mouselab-local/feature-expansion-20261014/darmoshark/light-tests.log",
+      "logSha256": "fd8fafeff75d8fde8586b96d1992cf8d8aca8faeb482d22c4e4a1c2bae59cc46"
+    },
+    "affectedSelection": {
+      "tests": 393,
+      "passed": 393,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        "tests/hid-darmoshark.test.mjs",
+        "tests/hid-darmoshark-batch.test.mjs",
+        "tests/hid-darmoshark-model-data.test.mjs",
+        "tests/hid-darmoshark-light-batch.test.mjs",
+        "tests/hid-darmoshark-light-colors.test.mjs",
+        "tests/hid-darmoshark-light-controls.test.mjs"
+      ],
+      "logPath": ".mouselab-local/feature-expansion-20261014/darmoshark/affected-tests.log",
+      "logSha256": "3fdc1e69cb166b8be04242a7bbf6f3e824cdcf9820ba8e3e7928b82cc7b84ded"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "files": [
+        "lib/protocols/darmoshark-session.ts",
+        "lib/protocols/darmoshark-light-codec.ts",
+        "tests/hid-darmoshark-light-controls.test.mjs"
+      ],
+      "logPath": ".mouselab-local/feature-expansion-20261014/darmoshark/eslint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "fileHashes": {
+    "lib/protocols/darmoshark-session.ts": "adfd8d93243aa500d8f7d670e60b6b86b0a2670494784780891fb12f8594e0a0",
+    "lib/protocols/darmoshark-light-codec.ts": "480b3eeef592ecae6b07a44d14b4bf2ef1d7aa0f0d7b6267f66543f9621e8ac4",
+    "tests/hid-darmoshark-light-controls.test.mjs": "10834d55a7455dc3efd551e3457a3dfe870618e56928415e30808f68d67ffadc"
+  },
+  "limitations": [
+    "Static source analysis plus synthetic fixtures; no physical HID, vendor execution, browser interaction or power-cycle persistence validation.",
+    "REA semantic coverage remains unknown; static syntax recovery is not proof of complete program understanding.",
+    "Only existing dms_v2 wire and stored effect records are covered; legacy dms, receivers, BT and null-light declarations do not inherit controls.",
+    "Repeated snapshots and readback detect observed drift; source provides no atomic configuration lock.",
+    "Source units are OEM levels. No physical brightness, animation-period or frequency measurement was made."
+  ]
+}

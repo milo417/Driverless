@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Exact Nape Pro wired and single-active-0440 Link-KM child; fixed observed1..5 linked DPI table qualified by all-five stored reads",
+  "hardwareVerified": false,
+  "identityVerified": false,
+  "postdatesWholeProjectWave15": true,
+  "validation": {
+    "parentTargetedFirstRun": {
+      "tests": 155,
+      "passed": 154,
+      "failed": 1,
+      "failure": "Existing DOM test observed session confirmation before React committed busy=false; no protocol assertion failed."
+    },
+    "parentCorrectedDomRerun": {
+      "tests": 1,
+      "passed": 1
+    },
+    "newTableTests": 100,
+    "independentChecks": 31,
+    "independentSessions": 64,
+    "independentLiteralPackets": 365,
+    "parentCopiedIndependentReplay": "exact JSON match",
+    "sourceOriginals": 5,
+    "sourceSpans": 20,
+    "types": "pass",
+    "changedSourceAndNewTestLint": "pass",
+    "metadataAndCorrectedDomLint": "pass",
+    "additionalParentSharedTests": 42,
+    "generatedChecks": "research, driver coverage and runtime surface pass"
+  },
+  "codeHashes": {
+    "lib/protocols/nape-codec.ts": "1c450e10a8d46fdcc64d5a0776de5de745ecbfa32ed7cf496fd51c300603abdd",
+    "lib/protocols/nape-session.ts": "7ecc11f9019fd16594ca3428c0fa22db2d247f0d581e101557e1f61d8c9a0508",
+    "tests/hid-nape-fixed-table.test.mjs": "7271b98b2cfa0eba060b07f7f3de3bda69aa3cd16fd5e4380a372768e534cf6e",
+    "tests/hid-nape-dom.test.mjs": "57802d45617aa81489230277906f2c8eab33724550a342b2c3c85753c386586d"
+  },
+  "records": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-table-source/report.md",
+      "sha256": "032a6cb437ec169c8975cfa179e7a34e98ad620da82d5bbd6444106dc1854486",
+      "bytes": 11574
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-table-source/source-pins.json",
+      "sha256": "d2d55bcc52f2a6612eddb7de51c4af7e2aba3c5f3ed573a97bc6fc5d1ed2337f",
+      "bytes": 28521
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-table-source/verification.json",
+      "sha256": "aa317e2bca92c88537ca1d758fa302b81dae88319fd83ab1a4239e70d7bfdbce",
+      "bytes": 13299
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-table-source/verify.py",
+      "sha256": "be7fe1557917304962edaab277662c41bf4e06e03c086ec98e20610f9ed2bc52",
+      "bytes": 6079
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-table-source-parent-replay/verification.json",
+      "sha256": "aa317e2bca92c88537ca1d758fa302b81dae88319fd83ab1a4239e70d7bfdbce",
+      "bytes": 13299
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-staged/report.md",
+      "sha256": "bff3ae447864ced0b95b4a59b09708d05d455734dad654975173fffefb5a3401",
+      "bytes": 8078
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-staged/staged-hashes.json",
+      "sha256": "577368bf881eb207886925b8a021715999e01c9e1274abe52d8ce313736699aa",
+      "bytes": 436
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-staged/artifact-hashes.json",
+      "sha256": "a3d0d26ad8925451bfefcff39e17c33fcdb7cc11b4f2c13440c4320ebbeb3e3c",
+      "bytes": 1960
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-staged/v2-correction.patch",
+      "sha256": "fa4d374b79087bbb5f244614c3d0bd656ffa8e2193056b4f6c8286734ea68526",
+      "bytes": 5444
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-independent/report.md",
+      "sha256": "8d788d02cb14d211d7bd08e33b5b5e5fa6bbf66c7ebd0b41d5e544ac1084bb80",
+      "bytes": 5985
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-independent/artifact-hashes.json",
+      "sha256": "4c05ae2633810e7f69574a63b88ce11ad911296229d31827c3eb3ae5bb6c8741",
+      "bytes": 2072
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-independent/verify.mjs",
+      "sha256": "1598e6b61332e01dbc20282a129fc11b6502186bc76a7cda4096599f9f2673e9",
+      "bytes": 17984
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-independent/results.json",
+      "sha256": "904288c122c12edc1bfe18b3cd3405b49ee2dfb63e281c12576cdf09d02234ee",
+      "bytes": 4139
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-independent-parent-replay/verify.mjs",
+      "sha256": "1598e6b61332e01dbc20282a129fc11b6502186bc76a7cda4096599f9f2673e9",
+      "bytes": 17984
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-independent-parent-replay/results.json",
+      "sha256": "904288c122c12edc1bfe18b3cd3405b49ee2dfb63e281c12576cdf09d02234ee",
+      "bytes": 4139
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-independent-parent-replay/replay.log",
+      "sha256": "904288c122c12edc1bfe18b3cd3405b49ee2dfb63e281c12576cdf09d02234ee",
+      "bytes": 4139
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-parent/applied.json",
+      "sha256": "d2ccde11e02b0326b33f005fc9ba96dfd6f92ed317f4fc1ef1148eea1c73f775",
+      "bytes": 521
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-parent/tests.log",
+      "sha256": "4a494893ad944bc485197bfe33bb43bdd8449bd9afdde96826683d2d72791179",
+      "bytes": 29912
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-parent/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-parent/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-parent/dom-test-sync.patch",
+      "sha256": "7d316b18c737f104a4b064a2bc94380a50f3ee9df3084627198e09f003020d24",
+      "bytes": 1260
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-parent/dom-test-sync.json",
+      "sha256": "351d7bfded232e92ab5f6132c0041dba79a05620d013a5e77ab0f9bd8a583939",
+      "bytes": 328
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-parent/dom-recheck.log",
+      "sha256": "791770b23f8a637ef4b748b7fed4b8b7d92468ef69faaa0231074509752589c3",
+      "bytes": 574
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/nape-fixed-table-parent/metadata-dom-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-nape-shared-tests.log",
+      "sha256": "77427ad0da29a96386c0e41a32e66ba84169c4167a5ff9aa2f228c844c9562f9",
+      "bytes": 314681
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-nape-research-check.log",
+      "sha256": "d691e072fc61b45a2694a8145e558f6c67e6ca1bd6527695210009bb943eb0eb",
+      "bytes": 66
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-nape-coverage-check.log",
+      "sha256": "c3ce7991cb4ab435ca9274287cd24af78a001b7fea0d695699fd5bedd9b51be8",
+      "bytes": 696
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-nape-surface-check.log",
+      "sha256": "fd33a7b8ade852bdffdb7bde6c918735fcd7518bcee0f5d0d5cb220ab8aeb071",
+      "bytes": 112
+    }
+  ],
+  "limits": [
+    "Per-row operation is not atomic; earlier rows can remain changed after a later failure.",
+    "No strong index echo/nonce, physical acceptance, persistence or unobserved layer-bank evidence.",
+    "100ms preserves original host read pacing; not a proven firmware minimum.",
+    "Only readable mapping domains participate in protection."
+  ]
+}

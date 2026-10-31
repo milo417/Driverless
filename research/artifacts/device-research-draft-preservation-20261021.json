@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "scope": "first-read-device-research-draft-preservation",
+  "hardwareVerified": false,
+  "production": {
+    "status": "implemented-and-targeted-verified",
+    "changedFiles": {
+      "components/mouse-controls/hardware-controls.tsx": {
+        "sha256": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac",
+        "size": 24778
+      },
+      "tests/hardware-device-tools-lifecycle.test.mjs": {
+        "sha256": "af6666986f40f621c02ae5ca00e9f279eeb919d0791e541b05a6b02951230aeb",
+        "size": 7757
+      }
+    },
+    "baselineReproduced": {
+      "tests": 4,
+      "pass": 2,
+      "fail": 2,
+      "log": "before.tap"
+    },
+    "targeted": {
+      "tests": 97,
+      "pass": 97,
+      "fail": 0,
+      "skip": 0,
+      "log": "targeted.tap"
+    },
+    "lint": "pass",
+    "types": "pass",
+    "validation": "actual React/jsdom with real DevicePanel/HardwareSession/HardwareControls/DeviceResearch; synthetic HID/session/API boundary; no real HID, network or browser/E2E"
+  },
+  "independent": {
+    "status": "independent-review-complete-no-blocking-finding",
+    "validation": {
+      "newIndependent": 5,
+      "existingRerun": 4,
+      "total": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "reviewedFiles": {
+      "components/mouse-controls/hardware-controls.tsx": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac",
+      "tests/hardware-device-tools-lifecycle.test.mjs": "af6666986f40f621c02ae5ca00e9f279eeb919d0791e541b05a6b02951230aeb"
+    },
+    "artifacts": {
+      ".mouselab-local/strengthen-goal-20261021/project-ui-state-independent/REPORT.md": "cdaf0f225259ba33130f03dbbf3e322a1b427a3736db4ce4436ddaf1aa24f166",
+      ".mouselab-local/strengthen-goal-20261021/project-ui-state-independent/independent.test.mjs": "482a258b7ee3a0c16a9e53f4dae371baecd4c8deeb709c60d5624dd728c1473a",
+      ".mouselab-local/strengthen-goal-20261021/project-ui-state-independent/targeted.log": "a23d0856f59ba16237a3dc35eca6f8961739e52dabea5f32f8fc28173167072a"
+    },
+    "productionEdits": []
+  },
+  "parentReproduction": {
+    "sourceAndArtifactHashes": 5,
+    "independentTests": 5,
+    "pass": 5,
+    "fail": 0,
+    "skip": 0
+  },
+  "limits": [
+    "Actual React/jsdom with synthetic HID/API boundaries, not real hardware.",
+    "Physical disconnect/reselection retains existing device isolation and resets the research subtree.",
+    "Full verify wave7 predates this change."
+  ]
+}

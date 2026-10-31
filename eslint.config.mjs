@@ -14,9 +14,12 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Downloaded vendor artifacts, isolated browser fixtures and generated bundles.
     ".mouselab-local/**",
+    "rea/**",
+    ".claude/worktrees/**",
     ".playwright-cli/**",
-    "output/playwright/**",
+    "output/**",
     "dist-vps/**",
+    "dist-website/**",
     ".sites-runtime/**",
     ".wrangler/**",
     "data/upstream/raw/**",

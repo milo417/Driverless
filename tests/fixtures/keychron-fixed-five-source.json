@@ -1,0 +1,337 @@
+{
+  "hardwareVerified": false,
+  "method": "Exact selected original public forwarder, optional-sort dispatcher and SET40 packer evaluated on synthetic full-five inputs; inert memory-only observable/write recorder. No original application/native/HID/network execution.",
+  "source": {
+    "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+    "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+    "bytes": 5654315,
+    "modelPath": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/73239614f3c3.json",
+    "modelSha256": "73239614f3c3c8429f889440f1e4d0924dd69104a069daa1e680bc4702d330f0",
+    "spans": [
+      {
+        "name": "original mouse public setDpi forwarding",
+        "startByte": 1768841,
+        "endByte": 1768905,
+        "sha256": "43a7bb603dd4cb65a21b0fc83ac380708992bcb3491ebcb044b72441f55b2342",
+        "text": "setDpi(u,_){return new P.vb(this.action,this.baseInfo).set(u,_)}"
+      },
+      {
+        "name": "DPI dispatcher optional normalization and branch gate",
+        "startByte": 1835084,
+        "endByte": 1836141,
+        "sha256": "c30a25ae00c2ea4d1199dde464ae3933797eca7e1e847d061b1c027628da6374",
+        "text": "class Yn{constructor(Te,Pe){this.action=Te,this.baseInfo=Pe}set(Te,Pe){let He={...Te};if(Pe){const qe=Te.levelsVal.map((ur,Et)=>({enable:Te.enable?.[Et]||0,value:ur,valueY:Te.levelsValY?.[Et]||0,selected:Et===Te.level})).sort((ur,Et)=>ur.value-Et.value);console.log(He,qe);const Jt=qe.findIndex(ur=>ur.selected),Zt=qe.map(ur=>ur.value),kn=qe.map(ur=>ur.valueY),Vn=qe.map(ur=>ur.enable);He={...Te,level:Jt,levelY:Jt,enable:Vn,levelsVal:Zt,levelsValY:kn}}switch(this.action.info.protocol){case\"1k\":return new Le(this.action).set(He);case\"4k\":return new Qe(this.action,this.baseInfo).set(He);case\"8k_nordic\":return new en(this.action,this.baseInfo).set(He);case\"8k\":return this.baseInfo?.support?.dpiSeparateSupport?this.baseInfo?.version>=6?new ft(this.action).setXYV6(He):new ft(this.action).setXY(He):new ft(this.action).set(He);case\"kc_lite\":return new Lt(this.action).set(He);default:return(0,Ye.of)(null)}}getXY(){return\"8k\"===this.action.info.protocol?this.baseInfo?.version>=6?new ft(this.action).getXYV6():new ft(this.action).getXY():(0,Ye.of)(null)}}"
+      },
+      {
+        "name": "default8k full-table SET40 packer",
+        "startByte": 1831865,
+        "endByte": 1832213,
+        "sha256": "537dcf3ddf848ee6bc5de970fd785766b5ceb656c6f11473babf534f0e774e86",
+        "text": "set(Te){return new e.c(Pe=>{this.action.report$.pipe((0,t.p)(Jt=>228===Jt[0]||64===Jt[0]),(0,f.s)(1)).subscribe(Jt=>{Pe.next(Jt),Pe.complete()});const He=new Uint8Array(20);He[0]=64,He[1]=Te.level,He[2]=Te.level,He[3]=Te.level,i.XW.numToHighLow(Te.levelsVal).forEach((Jt,Zt)=>He[Zt+4]=Jt),He[14]=Te.levelNum,this.action.write(181,He).subscribe()})}"
+      },
+      {
+        "name": "low-to-high numeric packer",
+        "startByte": 3505119,
+        "endByte": 3505406,
+        "sha256": "b0b9f18ab3d4e8f958967c16fcf79bb7ff452eef8a0d5ecc203a976d90516403",
+        "text": "static numToHighLow(i,m=2,D=8,S=\"LowToHigh\"){let T=[];const z=N=>{const M=[];for(let P=0;P<m;P++){const E=Math.pow(2,D*(P+1))-1;M.push((N&E)>>P*D)}return\"HighToLow\"===S?M.reverse():M};return\"number\"==typeof i&&(T=T.concat(z(i))),i instanceof Array&&(T=T.concat(i.map(N=>z(N)).flat())),T}"
+      },
+      {
+        "name": "real fixed-five reset caller and shape",
+        "startByte": 2245146,
+        "endByte": 2245658,
+        "sha256": "d85acbb6c10499da750d7a548910812ec9ae4187552bff50fa9b87cc17a2669a",
+        "text": "resetMouseDpi(){var H=this;return(0,pe.A)(function*(){const U=H.ctx.getCurrentMouseDevice();if(\"string\"==typeof U)return U;try{const ee=U.json?.dpi?.level??[400,800,1600,3200,5e3],Ke={level:2,levelNum:5,levelsVal:ee,levelY:2,levelsValY:ee,enable:Array(8).fill(1)};return yield(0,fr._)(U.setDpi(Ke).pipe((0,Cr.w)(1e4))),yield H.refreshMouseBaseInfo(U),H.ctx.notifyConfigUpdate(\"dpi\"),\"Restored the mouse DPI to factory defaults.\"}catch(ee){return`Failed to reset the mouse DPI: ${H.ctx.getErrorMessage(ee)}`}})()}"
+      },
+      {
+        "name": "scalar tool caller sorts explicitly before forwarding",
+        "startByte": 2241586,
+        "endByte": 2243548,
+        "sha256": "7910bdb0d8e5e4686ecc4a6fa7d1d0471696e4e2a2c04003003977fb44a359a1",
+        "text": "setMouseDpi(H){var U=this;return(0,pe.A)(function*(){const ee=U.ctx.getCurrentMouseDevice();if(\"string\"==typeof ee)return ee;if(void 0===H.level&&void 0===H.value&&void 0===H.yValue&&void 0===H.levelNum&&void 0===H.separateAxes)return\"No DPI parameters to set were provided.\";try{yield U.refreshMouseBaseInfo(ee);const Ie=U.getMouseWorkMode(ee),Ke=ee.baseInfo?.dpi;if(!Ke?.levelsVal?.length)return\"The current mouse has no available DPI level configuration.\";const ht=H.levelNum??Ke.levelNum??Ke.levelsVal.length;if(!Number.isInteger(ht)||ht<1||ht>Ke.levelsVal.length)return`DPI level count ${ht} is unavailable; this device supports 1-${Ke.levelsVal.length} levels.`;const Ft=U.getModeValue(Ke.level,Ie);let nn=H.level??Ft;if(!Number.isInteger(nn)||nn<0||nn>=ht)return`DPI level ${nn} is unavailable; the currently-enabled level range is 0-${ht-1}.`;const ln=[...Ke.levelsVal],er=U.getMouseDpiLimit(ee);if(void 0!==H.value){const $r=U.validateRange(H.value,er[0],er[1],\"DPI\");if($r)return $r;ln[nn]=H.value}let tr,Hn;if(ee.feature?.dpiSeparateSupport){if(tr=Array.isArray(Ke.levelsValY)&&Ke.levelsValY.length?[...Ke.levelsValY]:[...ln],Hn=Array.isArray(Ke.enable)&&Ke.enable.length?[...Ke.enable]:Array(ln.length).fill(1),void 0!==H.yValue){const $r=U.validateRange(H.yValue,er[0],er[1],\"Y-axis DPI\");if($r)return $r;tr[nn]=H.yValue}else void 0!==H.value&&!0!==H.separateAxes&&(tr[nn]=H.value);void 0!==H.separateAxes&&(Hn[nn]=H.separateAxes?0:1)}nn=U.sortDpiLevels(ln,tr,Hn,ht,nn);const yr={level:nn,levelNum:ht,levelsVal:ln};ee.feature?.dpiSeparateSupport&&(yr.levelY=nn,yr.levelsValY=tr,yr.enable=Hn),yield(0,fr._)(ee.setDpi(yr).pipe((0,Cr.w)(1e4))),yield U.refreshMouseBaseInfo(ee);const Ur=ee.baseInfo?.dpi,fi=U.toNumberArray(Ur?.levelsVal),Wr=U.getModeValue(Ur?.level??nn,Ie),li=fi[Wr]??ln[nn];return U.ctx.notifyConfigUpdate(\"dpi\"),`Set mouse DPI: level ${Wr}, DPI ${li}.`}catch(Ie){return`Failed to set the mouse DPI: ${U.ctx.getErrorMessage(Ie)}`}})()}"
+      }
+    ]
+  },
+  "admission": "Existing linked five-stage gate only; full-five row order and existing active index are preserved. The public default forwarding path permits omitted sorting; the scalar tool caller explicitly normalizes separately. No count/axis/metadata scope expansion.",
+  "vectors": [
+    {
+      "active": 0,
+      "values": [
+        400,
+        800,
+        1600,
+        3200,
+        5000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "40000000900120034006800c8813050000000000"
+    },
+    {
+      "active": 1,
+      "values": [
+        400,
+        800,
+        1600,
+        3200,
+        5000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "40010101900120034006800c8813050000000000"
+    },
+    {
+      "active": 2,
+      "values": [
+        400,
+        800,
+        1600,
+        3200,
+        5000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "40020202900120034006800c8813050000000000"
+    },
+    {
+      "active": 3,
+      "values": [
+        400,
+        800,
+        1600,
+        3200,
+        5000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "40030303900120034006800c8813050000000000"
+    },
+    {
+      "active": 4,
+      "values": [
+        400,
+        800,
+        1600,
+        3200,
+        5000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "40040404900120034006800c8813050000000000"
+    },
+    {
+      "active": 0,
+      "values": [
+        100,
+        150,
+        1250,
+        26000,
+        26000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4000000064009600e20490659065050000000000"
+    },
+    {
+      "active": 1,
+      "values": [
+        100,
+        150,
+        1250,
+        26000,
+        26000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4001010164009600e20490659065050000000000"
+    },
+    {
+      "active": 2,
+      "values": [
+        100,
+        150,
+        1250,
+        26000,
+        26000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4002020264009600e20490659065050000000000"
+    },
+    {
+      "active": 3,
+      "values": [
+        100,
+        150,
+        1250,
+        26000,
+        26000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4003030364009600e20490659065050000000000"
+    },
+    {
+      "active": 4,
+      "values": [
+        100,
+        150,
+        1250,
+        26000,
+        26000
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4004040464009600e20490659065050000000000"
+    },
+    {
+      "active": 0,
+      "values": [
+        26000,
+        100,
+        800,
+        150,
+        3200
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "400000009065640020039600800c050000000000"
+    },
+    {
+      "active": 1,
+      "values": [
+        26000,
+        100,
+        800,
+        150,
+        3200
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "400101019065640020039600800c050000000000"
+    },
+    {
+      "active": 2,
+      "values": [
+        26000,
+        100,
+        800,
+        150,
+        3200
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "400202029065640020039600800c050000000000"
+    },
+    {
+      "active": 3,
+      "values": [
+        26000,
+        100,
+        800,
+        150,
+        3200
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "400303039065640020039600800c050000000000"
+    },
+    {
+      "active": 4,
+      "values": [
+        26000,
+        100,
+        800,
+        150,
+        3200
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "400404049065640020039600800c050000000000"
+    },
+    {
+      "active": 0,
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4000000064006400640064006400050000000000"
+    },
+    {
+      "active": 1,
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4001010164006400640064006400050000000000"
+    },
+    {
+      "active": 2,
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4002020264006400640064006400050000000000"
+    },
+    {
+      "active": 3,
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4003030364006400640064006400050000000000"
+    },
+    {
+      "active": 4,
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sortRequested": false,
+      "reportId": 181,
+      "hex": "4004040464006400640064006400050000000000"
+    }
+  ],
+  "sorted": {
+    "input": {
+      "active": 0,
+      "values": [
+        26000,
+        100,
+        800,
+        150,
+        3200
+      ]
+    },
+    "reportId": 181,
+    "hex": "40040404640096002003800c9065050000000000"
+  },
+  "defaultReset": {
+    "message": "Restored the mouse DPI to factory defaults.",
+    "reportId": 181,
+    "hex": "40020202900120034006800c8813050000000000"
+  }
+}

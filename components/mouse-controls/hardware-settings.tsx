@@ -5,7 +5,7 @@ import { Check, Plus, Trash2 } from 'lucide-react';
 import type { DeviceRuntimeState } from '@/lib/hid';
 import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceSettingGroup } from '@/lib/protocols/settings-types';
 import { canApplyHardwareValue, type HardwareWriteKind } from '@/lib/protocols/control-actions';
-import { canApplyHardwareCommand, hasHardwareCommandChange, type HardwareCommand } from '@/lib/protocols/hardware-commands';
+import { canApplyHardwareCommand, hasHardwareCommandChange, validDpiTableValue, type HardwareCommand } from '@/lib/protocols/hardware-commands';
 import { ChoiceButtons, ChoiceField, NumberField, SettingRow, SettingSection, useControlText } from './primitives';
 import { captureDpiSubmission, createDpiDraftStore, dpiDraftKey, dpiTableSource, type DpiDraftStore, type DpiDraftSource } from '@/lib/protocols/dpi-drafts';
 import { DpiDraftConflict, useDpiDrafts } from './dpi-draft-ui';
@@ -112,8 +112,8 @@ export function DpiTableControl({ state, enabled, onApply, onApplyValue, onDraft
   function input(source: DpiDraftSource, label: string, disabled: boolean) {
     const draft = getDraft(source), id = `${prefix}-${source.field}`;
     const value = Number(draft.raw);
-    const validValue = !!draft.raw.trim() && Number.isInteger(value) && value >= range.min && value <= range.max && (value - range.min) % range.step === 0;
-    return <div className="mc-field mc-number-field"><label htmlFor={id}>{source.field.endsWith(':x') ? l('X 轴', 'X axis') : l('Y 轴', 'Y axis')}</label><div className="mc-number-wrap"><input id={id} aria-label={label} type="number" inputMode="numeric" value={draft.raw} min={range.min} max={range.max} step={range.step} disabled={disabled} aria-invalid={draft.dirty && (!validValue || draft.conflict) || undefined} onChange={event => {
+    const validValue = !!draft.raw.trim() && validDpiTableValue(range, value);
+    return <div className="mc-field mc-number-field"><label htmlFor={id}>{source.field.endsWith(':x') ? l('X 轴', 'X axis') : l('Y 轴', 'Y axis')}</label><div className="mc-number-wrap"><input id={id} aria-label={label} type="number" inputMode="numeric" value={draft.raw} min={range.min} max={range.max} step={range.values === undefined ? range.step : 1} disabled={disabled} aria-invalid={draft.dirty && (!validValue || draft.conflict) || undefined} onChange={event => {
       const row = rows.findIndex(row => row.x === source || row.y === source);
       update(row, rows[row].x === source ? 'x' : 'y', event.target.value);
     }}/><span>DPI</span></div></div>;
@@ -215,6 +215,7 @@ function ButtonActionControl({ state, button, enabled, onApply, cache, sessionId
   const macroSlotOptions = macroSlots.map(slot => ({value: slot.id, label: l(`宏 ${slot.id}`, `Macro ${slot.id}`) + (slot.byteLength === 0 ? l(' · 空', ' · Empty') : slot.events === undefined ? l(' · 未读取', ' · Unread') : ''), disabled: !slot.events?.length || slot.byteLength === 0}));
   const command: HardwareCommand = parameterDefinition ? { kind: 'buttonParameters', button: button.id, actionId: value, values: parameterValues } : editingMacro ? { kind: 'macroBinding', button: button.id, binding: macroBinding } : editingKeyboard ? { kind: 'keyboardBinding', button: button.id, binding } : { kind: 'buttonAction', button: button.id, actionId: value };
   const editable = enabled && !!onApply && state.writeMode !== 'read-only';
+  const keyboardEditable = editable && !!keyboard && button.options.includes(keyboard.actionId);
   const valid = canApplyHardwareCommand(state, command);
   const canSave = editable && !conflict && valid && hasHardwareCommandChange(state, command);
   const targetLabel = [state.model, state.telemetry?.activeProfile === undefined ? undefined : l(`配置 ${state.telemetry.activeProfile}`, `Profile ${state.telemetry.activeProfile}`)].filter(Boolean).join(' · ');
@@ -233,7 +234,10 @@ function ButtonActionControl({ state, button, enabled, onApply, cache, sessionId
     { bit: 4, label: l('左 Alt', 'Left Alt') }, { bit: 8, label: l('左 Win / ⌘', 'Left Win / ⌘') },
     { bit: 16, label: l('右 Ctrl', 'Right Ctrl') }, { bit: 32, label: l('右 Shift', 'Right Shift') },
     { bit: 64, label: l('右 Alt', 'Right Alt') }, { bit: 128, label: l('右 Win / ⌘', 'Right Win / ⌘') },
-  ].filter(modifier => keyboard && (keyboard.modifierMask & modifier.bit) !== 0);
+  ].filter(modifier => keyboard && (keyboard.modifierMask & modifier.bit) !== 0).map(modifier => {
+    const label = keyboard?.modifierLabels?.[modifier.bit];
+    return label ? { ...modifier, label: l(label.zh, label.en) } : modifier;
+  });
   return <SettingRow title={name}><div className="hc-button-assignment"><div className="hc-polling-control"><div className="mc-field"><label htmlFor={id}>{l(`${name}动作`, `${name} action`)}</label><select id={id} value={value} disabled={!editable || !actions.length} onChange={event => setValue(event.target.value)}>
     {!actions.some(action => action.id === value) && <option value={value}>{l('当前动作未接入', 'Current action unavailable')}</option>}
     {Object.entries(categories).map(([category, label]) => {
@@ -254,12 +258,12 @@ function ButtonActionControl({ state, button, enabled, onApply, cache, sessionId
       </select></div>;
       return <NumberField key={field.key} label={l(field.label.zh, field.label.en)} ariaLabel={label} value={current ?? NaN} min={field.min!} max={field.max!} step={field.step} unit={field.unit} disabled={!editable} onChange={setParameter}/>;
     })}</div>}
-    {editingKeyboard && <div className="hc-keyboard-binding"><div className="mc-field"><label htmlFor={`${id}-key`}>{l('按键', 'Key')}</label><select id={`${id}-key`} aria-label={l(`${name}键盘按键`, `${name} keyboard key`)} value={binding.usage} disabled={!editable} onChange={event => setBinding(previous => ({ ...previous, usage: Number(event.target.value) }))}>
+    {editingKeyboard && <div className="hc-keyboard-binding"><div className="mc-field"><label htmlFor={`${id}-key`}>{l('按键', 'Key')}</label><select id={`${id}-key`} aria-label={l(`${name}键盘按键`, `${name} keyboard key`)} value={binding.usage} disabled={!keyboardEditable} onChange={event => setBinding(previous => ({ ...previous, usage: Number(event.target.value) }))}>
       {!keyboard.usages.some(key => key.usage === binding.usage) && <option value={binding.usage} disabled>{l('选择按键', 'Choose a key')}</option>}
       {keyboard.usages.map(key => <option key={key.usage} value={key.usage}>{l(key.label.zh, key.label.en)}</option>)}
     </select></div>
-    {keyboard.modifierOptions ? <div className="mc-field"><label htmlFor={`${id}-modifier`}>{l('修饰键', 'Modifier')}</label><select id={`${id}-modifier`} aria-label={l(`${name}修饰键`, `${name} modifier`)} value={binding.modifiers} disabled={!editable} onChange={event => { const value = Number(event.target.value); setBinding(previous => ({ ...previous, modifiers: value })); }}>{keyboard.modifierOptions.map(value => <option key={value} value={value}>{value === 0 ? l('无', 'None') : modifiers.filter(modifier => (value & modifier.bit) !== 0).map(modifier => modifier.label).join(' + ')}</option>)}</select></div>
-      : modifiers.length > 0 && <fieldset className="hc-keyboard-modifiers" disabled={!editable}><legend>{l('组合键', 'Modifiers')}</legend>{modifiers.map(modifier => <label className="mc-check" key={modifier.bit}><input type="checkbox" aria-label={`${name} ${modifier.label}`} checked={(binding.modifiers & modifier.bit) !== 0} onChange={event => { const checked = event.target.checked; setBinding(previous => ({ ...previous, modifiers: checked ? previous.modifiers | modifier.bit : previous.modifiers & ~modifier.bit })); }}/><span>{modifier.label}</span></label>)}</fieldset>}
+    {keyboard.modifierOptions ? <div className="mc-field"><label htmlFor={`${id}-modifier`}>{l('修饰键', 'Modifier')}</label><select id={`${id}-modifier`} aria-label={l(`${name}修饰键`, `${name} modifier`)} value={binding.modifiers} disabled={!keyboardEditable} onChange={event => { const value = Number(event.target.value); setBinding(previous => ({ ...previous, modifiers: value })); }}>{keyboard.modifierOptions.map(value => <option key={value} value={value}>{value === 0 ? l('无', 'None') : modifiers.filter(modifier => (value & modifier.bit) !== 0).map(modifier => modifier.label).join(' + ')}</option>)}</select></div>
+      : modifiers.length > 0 && <fieldset className="hc-keyboard-modifiers" disabled={!keyboardEditable}><legend>{l('组合键', 'Modifiers')}</legend>{modifiers.map(modifier => <label className="mc-check" key={modifier.bit}><input type="checkbox" aria-label={`${name} ${modifier.label}`} checked={(binding.modifiers & modifier.bit) !== 0} onChange={event => { const checked = event.target.checked; setBinding(previous => ({ ...previous, modifiers: checked ? previous.modifiers | modifier.bit : previous.modifiers & ~modifier.bit })); }}/><span>{modifier.label}</span></label>)}</fieldset>}
     </div>}
     {editingMacro && <div className="hc-macro-binding"><div className="mc-field"><label>{l('宏', 'Macro')}</label>
       {macroSlotOptions.length <= 12 ? <ChoiceButtons label={l(`${name}宏`, `${name} macro`)} value={macroBinding.slot} options={macroSlotOptions} disabled={!editable} onChange={slot => setMacroBinding(previous => ({...previous,slot}))}/> : <select aria-label={l(`${name}宏`, `${name} macro`)} value={macroBinding.slot} disabled={!editable} onChange={event => setMacroBinding(previous => ({...previous,slot:Number(event.target.value)}))}>

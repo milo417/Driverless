@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "First-five canonical basic mouse actions; USB hex3367:1964 /3367:1980 only",
+  "hardwareVerified": false,
+  "originalSource": {
+    "OP1 8k V1.12": {
+      "source_sha256": "128478d3df9fba11971972aa8beeb8a80592dc31da04546feca6138737127069",
+      "wire_records": 8,
+      "mapped_bytes": 56,
+      "body_span": [
+        55,
+        110
+      ],
+      "action_masks": [
+        1,
+        2,
+        4,
+        16,
+        8
+      ],
+      "physical_click_slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "offline_edits_checked": 25,
+      "dialog_sha256": "301fed5ccf0359a9d154cccee41dbce72a5d94914a383a9cee253f843cee558a",
+      "result": "PASS"
+    },
+    "XM2 8k v2 V1.07": {
+      "source_sha256": "57b6f1d00eef03b82cf0df1034dac94db2e4e4dd4f4752d15e5a43a9c53f9195",
+      "wire_records": 8,
+      "mapped_bytes": 56,
+      "body_span": [
+        55,
+        110
+      ],
+      "action_masks": [
+        1,
+        2,
+        4,
+        16,
+        8
+      ],
+      "physical_click_slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "offline_edits_checked": 25,
+      "dialog_sha256": "301fed5ccf0359a9d154cccee41dbce72a5d94914a383a9cee253f843cee558a",
+      "result": "PASS"
+    }
+  },
+  "sourceReview": {
+    "authorStaticChecks": 203,
+    "authorByteSpans": 47,
+    "authorPolicyReplay": 287,
+    "independentReview": "No source-derived blocker",
+    "independentFiles": {
+      ".mouselab-local/strengthen-goal-20261021/endgame-buttons-independent/REPORT.md": "4d2c37cfd46164228a7527240a9bbbc38abb5e071c9f4cfafed066b71c8f1ef6",
+      ".mouselab-local/strengthen-goal-20261021/endgame-buttons-independent/independent_check.py": "4629463e12df9b6a3d37f7c06b1a559f7c7fa66389cf126d4de144fa40be1d9c",
+      ".mouselab-local/strengthen-goal-20261021/endgame-buttons-independent/result.json": "4c0e44402e766c79f3afbb7d705012999dbb95ba2d9bbc3cb3a107cf279f9b5f"
+    },
+    "parentReplay": "PASS with bundled Python; initial system Python lacked Capstone",
+    "parentReplaySha256": "4c0e44402e766c79f3afbb7d705012999dbb95ba2d9bbc3cb3a107cf279f9b5f"
+  },
+  "implementation": {
+    "files": [
+      {
+        "path": "lib/protocols/endgame-codec.ts",
+        "sha256": "739b1826cf22622575b0098282cd4b089b313cf88b84fc323aed63f33b6c806e",
+        "size": 12518
+      },
+      {
+        "path": "lib/protocols/endgame-session.ts",
+        "sha256": "4e6dad7391825860752ad08164bfb1c8e60c71f72ca542b82b2c16c18979ba1c",
+        "size": 24186
+      },
+      {
+        "path": "tests/hid-endgame-buttons.test.mjs",
+        "sha256": "cd2cf6fa6abb16dd296cc1a5a26f800a71e53390888d34c6b1a85ccb0a6950fd",
+        "size": 11927
+      },
+      {
+        "path": "tests/helpers/endgame-buttons-device.mjs",
+        "sha256": "7f511a4d1ea66478e43a0cdecec9008693060b66ee99dec8f71923db08902758",
+        "size": 2461
+      }
+    ],
+    "tests": {
+      "dedicated": 19,
+      "existingEndgame": 137,
+      "failures": 0,
+      "skipped": 0
+    },
+    "types": "PASS",
+    "lint": "PASS",
+    "hardwareVerified": false
+  },
+  "policy": {
+    "physicalSlots": [
+      "Left",
+      "Right",
+      "Middle",
+      "Forward",
+      "Back"
+    ],
+    "wireActionMasks": {
+      "left-click": 1,
+      "right-click": 2,
+      "middle-click": 4,
+      "forward": 16,
+      "back": 8
+    },
+    "recordLayout": "body55..110: eight7-byte records; edit only56+7*(publicButtonId-1)",
+    "editable": "first5 only; type0, knownmask,zero parameter words",
+    "opaque": "record+6 plus unknown/auxiliary/wheel bytes preserved",
+    "primary": "retain another canonical Left among first5 for non-Left changes; safe noop allowed; Left repair allowed",
+    "transaction": "two stable full preflight reads against displayed snapshot; one complete SET/status; two stable full independent readbacks"
+  },
+  "limitations": [
+    "No hardware, firmware authenticity or power-cycle persistence claim.",
+    "Other PIDs1966,1978,1976 have no button capability.",
+    "Unknown slot5 and wheel6/7 never edited or counted as primary.",
+    "No separate SAVE invented; matching stale data cannot be distinguished."
+  ],
+  "uiValidation": {
+    "status": "pass",
+    "environment": "Actual registered Endgame session -> source-derived synthetic HID -> mounted React HardwareControls/HardwareSettings -> shared performHardwareCommand -> session readback",
+    "selected": [
+      {
+        "pid": "0x1964",
+        "registeredSession": true,
+        "physicalLabels": [
+          "Left button",
+          "Right button",
+          "Middle button",
+          "Forward button",
+          "Back button"
+        ],
+        "uiRows": 5,
+        "command": {
+          "kind": "buttonAction",
+          "button": 4,
+          "actionId": "back"
+        },
+        "writes": 1,
+        "readbackConfigGets": 4,
+        "changedByte": 77,
+        "preservedBytes": 1023
+      },
+      {
+        "pid": "0x1980",
+        "registeredSession": true,
+        "physicalLabels": [
+          "Left button",
+          "Right button",
+          "Middle button",
+          "Forward button",
+          "Back button"
+        ],
+        "uiRows": 5,
+        "command": {
+          "kind": "buttonAction",
+          "button": 4,
+          "actionId": "back"
+        },
+        "writes": 1,
+        "readbackConfigGets": 4,
+        "changedByte": 77,
+        "preservedBytes": 1023
+      }
+    ],
+    "otherPids": [
+      "0x1966",
+      "0x1978",
+      "0x1976"
+    ],
+    "scenes": [
+      {
+        "name": "pid-1964-baseline",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1964-baseline.html"
+      },
+      {
+        "name": "pid-1964-confirmed",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1964-confirmed.html"
+      },
+      {
+        "name": "pid-1964-disconnected",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1964-disconnected.html"
+      },
+      {
+        "name": "pid-1964-readonly",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1964-readonly.html"
+      },
+      {
+        "name": "pid-1980-baseline",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1980-baseline.html"
+      },
+      {
+        "name": "pid-1980-confirmed",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1980-confirmed.html"
+      },
+      {
+        "name": "pid-1980-disconnected",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1980-disconnected.html"
+      },
+      {
+        "name": "pid-1980-readonly",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1980-readonly.html"
+      },
+      {
+        "name": "opaque-forward-disabled",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/opaque-forward-disabled.html"
+      },
+      {
+        "name": "no-primary-repair-options",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/no-primary-repair-options.html"
+      },
+      {
+        "name": "pid-1966-no-button-editor",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1966-no-button-editor.html"
+      },
+      {
+        "name": "pid-1978-no-button-editor",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1978-no-button-editor.html"
+      },
+      {
+        "name": "pid-1976-no-button-editor",
+        "html": ".mouselab-local/strengthen-goal-20261021/endgame-buttons-ui/pid-1976-no-button-editor.html"
+      }
+    ],
+    "sourcePins": {
+      "lib/protocols/registry.ts": "8a267b72b607ebae816f2a28f84a6cbab78187ca08528660f3b16049b12cb094",
+      "lib/protocols/adapter-metadata.ts": "5269d3fa8476742ca22506e80e5db6d01ac3513c30375f1505e93867efabe62e",
+      "lib/protocols/endgame-candidates.ts": "9abd97e7d66bb176c00d7ad96e162dde7a0289ea8cef8482a505b08f52b12c71",
+      "lib/protocols/endgame-codec.ts": "739b1826cf22622575b0098282cd4b089b313cf88b84fc323aed63f33b6c806e",
+      "lib/protocols/endgame-session.ts": "4e6dad7391825860752ad08164bfb1c8e60c71f72ca542b82b2c16c18979ba1c",
+      "lib/protocols/hardware-commands.ts": "1a1cf967f8799d6528778a60098bcb22cd49ef3ebcc4685744c1bcf857f3fe08",
+      "components/hardware-session.tsx": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+      "components/mouse-controls/hardware-controls.tsx": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac",
+      "components/mouse-controls/hardware-settings.tsx": "04d7b072d66bb54277d7fd158a921510a446f929cf2975de0295e5e69c26b74c",
+      "components/mouse-controls/primitives.tsx": "6a66bdabffb8045003c29e3269ffdb6e9bc67ec24b4a2f28bec8b682572e591a",
+      "lib/protocols/button-drafts.ts": "7dd8ffc24de66a333018653c7a507a303ac317771f9940262e76148a8decbb3f",
+      "tests/helpers/endgame-buttons-device.mjs": "7f511a4d1ea66478e43a0cdecec9008693060b66ee99dec8f71923db08902758"
+    },
+    "vendorExecuted": false,
+    "hardwareIO": false,
+    "browserE2E": false,
+    "parentReplay": "PASS;28 source/artifact hashes matched"
+  }
+}

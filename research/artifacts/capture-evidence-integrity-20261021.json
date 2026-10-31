@@ -1,0 +1,154 @@
+{
+  "date": "2026-10-21",
+  "status": "fixed; recorder history retained; panel regressions and targeted checks pass",
+  "findings": [
+    {
+      "id": "synchronous-read-error-lost",
+      "before": "original error reaches caller; capture has0frames",
+      "after": "one emptyhex receiveFeatureReport errorframe; originalerrorobjectpreserved"
+    },
+    {
+      "id": "error-name-getter-replaces-original",
+      "before": "recordersafeError couldthrow andreplaceoriginalexception",
+      "after": "guardedlookuppreservesoriginalobjectwithfixedErrorfallback"
+    },
+    {
+      "id": "pending-import-hides-upload-receipt",
+      "before": "A pending file read can replace the displayed uploading capture and silently suppress its success or error receipt",
+      "after": "Upload invalidates prior import generations before POST; current capture, consent and receipt remain associated",
+      "verification": "Four import/upload success-error combinations plus latest-import, clear and unmount actual React regressions"
+    },
+    {
+      "id": "start-with-no-recordable-channel",
+      "before": "A descriptor with no eligible channel can show an active recording that can never contain frames",
+      "after": "Start is disabled with an interface limitation explanation; existing vendor input opt-in is required for input-only channels; import/export remain available",
+      "privacyScope": "Existing recorder allowlist and schema unchanged; descriptor channel evidence only, no model/VID/PID/size admission",
+      "verification": "Seven actual React cases cover excluded standard/mixed/shared channels and existing eligible output/feature/explicit-field/input-only channels"
+    }
+  ],
+  "files": [
+    {
+      "path": "lib/protocol-capture.mjs",
+      "baselineSha256": "bbf482a5b772d2927650113ab23d1d1387b649e3fe2c640f53a6cffc453664cf",
+      "currentSha256": "ffd28eae9760192819086e4b5cd2d8713c0cce32418f3addfa8371866467c430"
+    },
+    {
+      "path": "tests/protocol-capture.test.mjs",
+      "baselineSha256": "a3c951366ad1567ba8f2029862599ca1bf03243df551d4c78d317e7db6352d12",
+      "currentSha256": "02fe192cee407f480bbf099b5be29c3033b7ee908e7c1211dc29a73cb0e73ece"
+    },
+    {
+      "path": "public/research/driverless-capture.js",
+      "baselineSha256": "382ff2d6978d776ed3db06756babb11e27d3e49023ee5de5b3a0adf7f0293ea0",
+      "currentSha256": "f21e4fe33431850a458531793b34d789a0ed1f5b9c54d3c8642f6e9f35e6c88a"
+    },
+    {
+      "path": "components/protocol-capture.tsx",
+      "baselineSha256": "71775db6bb7b82d362460f508bafda5d9a93d4a9002d6bbd52b9d668c2ec6e79",
+      "currentSha256": "1a240265cca4d12ad5666760ec6d79ea455a1935acee7e3ec7c11edfb01768ba"
+    },
+    {
+      "path": "tests/protocol-capture-ui.test.mjs",
+      "currentSha256": "c76fb6d8e65ec6f4b9b8935bca47746ac47cc8a53100bad38cbdad9c1156bd61"
+    }
+  ],
+  "newTopLevelTests": 19,
+  "validation": {
+    "captureDraftReplayDiff": {
+      "tests": 85,
+      "passed": 85
+    },
+    "apiHarness": {
+      "tests": 31,
+      "passed": 31
+    },
+    "eslint": "pass0warnings",
+    "generatedHookParity": "pass",
+    "panelRecorderDraft": {
+      "tests": 44,
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0
+    },
+    "panelActualReact": {
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "environment": "ReactDOM mounted in jsdom via Vite SSR; no real browser or hardware"
+    },
+    "baselinePanelRace": {
+      "tests": 7,
+      "passed": 3,
+      "failed": 4,
+      "method": "Vite pre-load hook supplies retained original component without modifying production files"
+    },
+    "panelEslint": "pass: zero errors/warnings",
+    "wholeProjectTypes": "pass: tsc --noEmit --incremental false"
+  },
+  "reproduction": {
+    "beforeAfter": [
+      {
+        "version": "baseline",
+        "frames": 0,
+        "originalErrorPreserved": true,
+        "privateMessageExported": false
+      },
+      {
+        "version": "fixed",
+        "frames": 1,
+        "originalErrorPreserved": true,
+        "privateMessageExported": false
+      }
+    ],
+    "inProcessApi": {
+      "postStatus": 201,
+      "privateAdminDetailStatus": 200,
+      "completePayloadPreserved": true,
+      "canonicalHashMatches": true,
+      "offlineReplayComplete": true
+    },
+    "externalNetwork": false,
+    "hardwareIO": false,
+    "panelLocal": {
+      "path": ".mouselab-local/strengthen-goal-20261021/research-panel-audit/repro-import-upload.mjs",
+      "initialReceiptLost": true,
+      "localFetchPromiseOnly": true,
+      "externalNetwork": false,
+      "hardwareIO": false
+    }
+  },
+  "logs": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/capture-integrity/targeted-tests.log",
+      "sha256": "d50f05aba6b8c3e06b16130e560e01b622cc5aff06a72d0cd5dfa7f689a56daa"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/capture-integrity/api-harness-tests.log",
+      "sha256": "3daa2775446158e2976459050c39cb1ba03adcf7dea87bcdabdc13db6327eedd"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/research-panel-audit/baseline-ui-test.log",
+      "sha256": "92a684a78858af528555c97d596b94c98e194e2cdcb8131bfff66419a2bca626"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/research-panel-audit/final-targeted-tests.log",
+      "sha256": "def225129980e06b318436f6f00de6d55837cf3f0989459adfdd512c16864adc"
+    }
+  ],
+  "limits": [
+    "inmemorySQLiteonly;noexternaldatabase/upload",
+    "syntheticHIDonly",
+    "declaredharnesslineageonly;notunlistedtransitiveclosure",
+    "Actual React/jsdom panel lifecycle tests are not real browser lifecycle, physical device or HID verification",
+    "Descriptor fixtures do not claim physical model report sizes; eligible channels do not guarantee observed frames or hardware support"
+  ],
+  "externalUpload": false,
+  "hardwareIO": false,
+  "vendorExecution": false,
+  "newTestBreakdown": {
+    "historicalRecorder": 5,
+    "panelRaceAndLifecycle": 7,
+    "panelDescriptorChannels": 7
+  }
+}

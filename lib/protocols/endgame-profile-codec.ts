@@ -1,3 +1,4 @@
+import {validEndgameProfileKeyboardUsage} from './endgame-profile-keyboard';
 import { validEndgameProfileDpi, type EndgameProfileCandidate } from './endgame-profile-candidates';
 
 export const ENDGAME_PROFILE_REPORT = 0;
@@ -86,6 +87,31 @@ export function encodeEndgameProfileSave(pages:EndgameProfilePages):Uint8Array<A
   return ENDGAME_PROFILE_SAVE_ORDER.map(page => encodeEndgameProfileCommand(52, pages[page]));
 }
 
+/** The shared table represents four enabled linked storage slots without changing modes. */
+export function endgameProfileLinkedTableWritable(snapshot:EndgameProfileSnapshot,candidate:EndgameProfileCandidate):boolean {
+  return snapshot.stages.length===4 && snapshot.activeStage>=0 && snapshot.activeStage<4
+    && snapshot.stages.every(stage=>stage.recognized && stage.enabled && !stage.independent && validEndgameProfileDpi(stage.x,candidate));
+}
+
+/** Capture the complete raw baseline and all row identities before reading axes. */
+export function changeEndgameProfileLinkedTable(snapshot:EndgameProfileSnapshot,candidate:EndgameProfileCandidate,stages:{x:number;y:number}[]):EndgameProfilePages {
+  const baseline=decodeEndgameProfilePages(snapshot.pages,candidate);
+  if(!endgameProfileLinkedTableWritable(baseline,candidate))throw new Error('Endgame table requires four recognized enabled linked slots on the supported grid.');
+  if(!Array.isArray(stages))throw new Error('Endgame table requires exactly four linked rows.');
+  const length=stages.length;
+  if(length!==4)throw new Error('Endgame table requires exactly four linked rows.');
+  const rows=[stages[0],stages[1],stages[2],stages[3]];
+  const values=rows.map(row=>{
+    if(!row||typeof row!=='object'||Array.isArray(row)||Reflect.ownKeys(row).length!==2||!Object.hasOwn(row,'x')||!Object.hasOwn(row,'y'))throw new Error('Invalid Endgame linked DPI row.');
+    const x=row.x,y=row.y;
+    if(!validEndgameProfileDpi(x,candidate)||!validEndgameProfileDpi(y,candidate)||x!==y)throw new Error('Unsupported Endgame linked DPI value or grid.');
+    return x;
+  });
+  const pages=baseline.pages,words=view(pages[0]);
+  values.forEach((value,index)=>words.setUint16(4+index*2,value+Number(baseline.stages[index].enabled),true));
+  return pages;
+}
+
 export type EndgameProfileChange =
   | {kind:'dpi'; stage:number; value:number}
   | {kind:'axes'; stage:number; x:number; y:number}
@@ -166,7 +192,7 @@ export function changeEndgameProfile(snapshot:EndgameProfileSnapshot, candidate:
     case 'button': {
       const index = change.button - 1;
       if (!Number.isInteger(index) || index < 2 || index > 6 || ![0,1,2,3,4,5,6,7,8,9,10,11,20,21,22,23,24,25,26,27].includes(change.action)) throw new Error('Unsupported Endgame button action.');
-      if (change.action === 7 && (!Number.isInteger(change.usage) || change.usage! < 4 || change.usage! > 44 || !byte(change.modifiers!))) throw new Error('Invalid Endgame keyboard binding.');
+      if (change.action === 7 && (!validEndgameProfileKeyboardUsage(change.usage) || !byte(change.modifiers!))) throw new Error('Invalid Endgame keyboard binding.');
       base[39+index] = change.action;
       view(pages[1]).setUint16(4+index*2,change.action === 7 ? 0x0700 | change.usage! : 0,true);
       pages[1][18+index] = change.action === 7 ? change.modifiers! : 0;

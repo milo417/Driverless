@@ -1,0 +1,1749 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-14",
+  "brand": "SteelSeries",
+  "product": "Prime Mini wired",
+  "firmwareVersion": "1.0.11",
+  "usbIdentityHostDescriptor": {
+    "vendor": "0x1038",
+    "product": "0x184d",
+    "bootloaderProduct": "0x184e"
+  },
+  "scope": "Static native REA only; no production/test edits or hardware operations",
+  "source": {
+    "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111693/firmware-prime-mini-1.0.11.bin",
+    "sha256": "e3f1a3e698cbfebc9854391c01ec945d496d2564cda299722279237dcff1eb2b",
+    "bytes": 41984,
+    "installer": {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/SteelSeriesGG118.0.0Setup.exe",
+      "url": "https://engine.steelseriescdn.com/SteelSeriesGG118.0.0Setup.exe",
+      "sha256": "a7c2865262a8f3237212d5edf2e4a7152127a82b56488805580ed6f759c97e53",
+      "manifest": "research/artifacts/steelseries-round2.json",
+      "archiveExtractionLog": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/extraction-log.txt",
+      "freshNetworkVerification": false
+    },
+    "versionJson": {
+      "firmware_version": "1.0.11",
+      "device_name": "prime_mini"
+    },
+    "inventoryRecord": "research/artifacts/firmware-inventory-20261014.json"
+  },
+  "analysis": {
+    "engine": "REA native BinarySession + executeFunctionAnalysisEvidence; Ghidra12.1.2",
+    "language": "ARM:LE:32:Cortex",
+    "runtimeBase": "0x3800",
+    "exactMCU": "unresolved",
+    "providerToolsSource": "/opt/homebrew/lib/node_modules/rea-agents",
+    "originalSourceNeverModified": true,
+    "wrappers": [
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/steelseries/prime-mini-analysis.elf",
+        "sha256": "8ab0fc0a3b6fded2db1eac13ef646d97b0f402497e6abccb1732dbb97c25500d",
+        "status": "rejected-base-zero-trial; never used for conclusions",
+        "payloadByteIdentical": true,
+        "provenance": ".mouselab-local/firmware-mining-round2-20261014/steelseries/prime-mini-analysis.provenance.json"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/steelseries/prime-mini-base3800.elf",
+        "sha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+        "status": "verified-base-vector-only",
+        "payloadByteIdentical": true,
+        "provenance": ".mouselab-local/firmware-mining-round2-20261014/steelseries/prime-mini-base3800.provenance.json"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/steelseries/prime-mini-seeded.elf",
+        "sha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+        "status": "verified-base-observed-pointer-seeds",
+        "payloadByteIdentical": true,
+        "provenance": ".mouselab-local/firmware-mining-round2-20261014/steelseries/prime-mini-seeded.provenance.json"
+      }
+    ],
+    "analyticSeeds": "Original vectors plus callback pointers read from table0x817c and USB registration/continuation literals0x5b90..a4,0x5a90. Analyst labels are not recovered source symbols.",
+    "hostSemanticSeeds": [
+      ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_mini.scm",
+      ".mouselab-local/pipelines/brand-round2-20260908/steelseries/rivalcfg/rivalcfg/devices/prime_mini.py"
+    ],
+    "allOwnedSessionsClosed": true,
+    "failures": "Vector-only Ghidra did not create indirect handlers; first requests returned No procedure exists, resolved by unchanged-payload ELF symbol seeds. One duplicate evidence output requested triggered EEXIST; finally closed that session, new output directory used for subsequent successful analysis."
+  },
+  "commandTable": [
+    {
+      "rowAddress": "0x817c",
+      "command": "0x1",
+      "readThumbPointer": "0x5bc9",
+      "writeThumbPointer": "0x5fed",
+      "readEntry": "0x5bc8",
+      "writeEntry": "0x5fec"
+    },
+    {
+      "rowAddress": "0x8188",
+      "command": "0x6",
+      "readThumbPointer": "0x5bc9",
+      "writeThumbPointer": "0x5df5",
+      "readEntry": "0x5bc8",
+      "writeEntry": "0x5df4"
+    },
+    {
+      "rowAddress": "0x8194",
+      "command": "0x7",
+      "readThumbPointer": "0x5fdd",
+      "writeThumbPointer": "0x5fc9",
+      "readEntry": "0x5fdc",
+      "writeEntry": "0x5fc8"
+    },
+    {
+      "rowAddress": "0x81a0",
+      "command": "0x8",
+      "readThumbPointer": "0x5bc9",
+      "writeThumbPointer": "0x5fa9",
+      "readEntry": "0x5bc8",
+      "writeEntry": "0x5fa8"
+    },
+    {
+      "rowAddress": "0x81ac",
+      "command": "0x10",
+      "readThumbPointer": "0x5f85",
+      "writeThumbPointer": "0x5bc9",
+      "readEntry": "0x5f84",
+      "writeEntry": "0x5bc8"
+    },
+    {
+      "rowAddress": "0x81b8",
+      "command": "0x11",
+      "readThumbPointer": "0x5bc9",
+      "writeThumbPointer": "0x5e65",
+      "readEntry": "0x5bc8",
+      "writeEntry": "0x5e64"
+    },
+    {
+      "rowAddress": "0x81c4",
+      "command": "0x13",
+      "readThumbPointer": "0x5bc9",
+      "writeThumbPointer": "0x5f65",
+      "readEntry": "0x5bc8",
+      "writeEntry": "0x5f64"
+    },
+    {
+      "rowAddress": "0x81d0",
+      "command": "0x20",
+      "readThumbPointer": "0x5dfd",
+      "writeThumbPointer": "0x5f39",
+      "readEntry": "0x5dfc",
+      "writeEntry": "0x5f38"
+    },
+    {
+      "rowAddress": "0x81dc",
+      "command": "0x21",
+      "readThumbPointer": "0x5bc9",
+      "writeThumbPointer": "0x5d81",
+      "readEntry": "0x5bc8",
+      "writeEntry": "0x5d80"
+    },
+    {
+      "rowAddress": "0x81e8",
+      "command": "0x22",
+      "readThumbPointer": "0x5bc9",
+      "writeThumbPointer": "0x5da5",
+      "readEntry": "0x5bc8",
+      "writeEntry": "0x5da4"
+    },
+    {
+      "rowAddress": "0x81f4",
+      "command": "0x23",
+      "readThumbPointer": "0x5db5",
+      "writeThumbPointer": "0x5dc9",
+      "readEntry": "0x5db4",
+      "writeEntry": "0x5dc8"
+    },
+    {
+      "rowAddress": "0x8200",
+      "command": "0x27",
+      "readThumbPointer": "0x5bc9",
+      "writeThumbPointer": "0x5ddd",
+      "readEntry": "0x5bc8",
+      "writeEntry": "0x5ddc"
+    },
+    {
+      "rowAddress": "0x820c",
+      "command": "0x29",
+      "readThumbPointer": "0x5c1d",
+      "writeThumbPointer": "0x5c41",
+      "readEntry": "0x5c1c",
+      "writeEntry": "0x5c40"
+    },
+    {
+      "rowAddress": "0x8218",
+      "command": "0x2a",
+      "readThumbPointer": "0x5c65",
+      "writeThumbPointer": "0x5c99",
+      "readEntry": "0x5c64",
+      "writeEntry": "0x5c98"
+    },
+    {
+      "rowAddress": "0x8224",
+      "command": "0x2b",
+      "readThumbPointer": "0x5bed",
+      "writeThumbPointer": "0x5c01",
+      "readEntry": "0x5bec",
+      "writeEntry": "0x5c00"
+    },
+    {
+      "rowAddress": "0x8230",
+      "command": "0x2c",
+      "readThumbPointer": "0x5cc9",
+      "writeThumbPointer": "0x5efd",
+      "readEntry": "0x5cc8",
+      "writeEntry": "0x5efc"
+    },
+    {
+      "rowAddress": "0x823c",
+      "command": "0x2d",
+      "readThumbPointer": "0x5cfd",
+      "writeThumbPointer": "0x5ebd",
+      "readEntry": "0x5cfc",
+      "writeEntry": "0x5ebc"
+    },
+    {
+      "rowAddress": "0x8248",
+      "command": "0x2e",
+      "readThumbPointer": "0x5d6d",
+      "writeThumbPointer": "0x5e95",
+      "readEntry": "0x5d6c",
+      "writeEntry": "0x5e94"
+    },
+    {
+      "rowAddress": "0x8254",
+      "command": "0x2f",
+      "readThumbPointer": "0x5e83",
+      "writeThumbPointer": "0x5bc9",
+      "readEntry": "0x5e82",
+      "writeEntry": "0x5bc8"
+    },
+    {
+      "rowAddress": "0x8260",
+      "command": "0x31",
+      "readThumbPointer": "0x5bd1",
+      "writeThumbPointer": "0x5e29",
+      "readEntry": "0x5bd0",
+      "writeEntry": "0x5e28"
+    }
+  ],
+  "claims": [
+    {
+      "id": "S1",
+      "title": "Address mapping and startup",
+      "confidence": "high-static",
+      "functionEntries": [
+        "0x3c58",
+        "0x4fa8",
+        "0x7ac0"
+      ],
+      "facts": [
+        "File offset 0 maps runtime 0x3800: reset vector0x3c59 reaches MSP-load/reset initialization at file0x458; default vector0x3cfd reaches infinite loop at file0x4fc.",
+        "Reset copies0x90 bytes from runtime0x837c into RAM0x20000010 and clears0x200000a0..0x200009cc.",
+        "Main calls0x7ac0(0,0x3800); helper writes SCB VTOR0xe000ed08, independently corroborating load base.",
+        "ARM little-endian Cortex-M Thumb established; exact MCU and specific Cortex-M revision not established."
+      ],
+      "evidence": [
+        {
+          "address": "0x3c58",
+          "evidenceId": "ev_363908a7a2278d4e6b34006c01f2f1a7505de2d83ec924105fe4792be18d2d5a",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x3c58.json",
+          "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x4fa8",
+          "evidenceId": "ev_d9344a6ebd845eb77f0e65a25ae00bf7e3d56ba4ec9dad2f4ce04a9c567d92a2",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x4fa8.json",
+          "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x7ac0",
+          "evidenceId": "ev_7d52f9c8dd8bb80bec678f06509c630d15cf059a17ded5a93d968af732f12db2",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x7ac0.json",
+          "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Native dispatcher and response framing",
+      "confidence": "high-static",
+      "functionEntries": [
+        "0x6040",
+        "0x5b30",
+        "0x6018"
+      ],
+      "facts": [
+        "Dispatcher masks input[0] with0x7f and searches20 records of12 bytes at0x817c.",
+        "High bit set selects read pointer at row+4 and prefixes response with command|0x80. Clear selects write pointer at row+8 and initializes response[0:2] to command,0.",
+        "Normal buffer path allocates64 bytes and sends a64-byte response on endpoint4. Separate control-transfer path uses0x20000374 and response capacity0x202; it does not send endpoint4 from this routine.",
+        "Callback0x5b30 for callback argument3 queues0x200005b8 through0x6018; native USB setup value at0x200007ba selects response path.",
+        "Read command0x90 corresponds table command0x10; read0xab polling corresponds0x2b. No standalone0xad table entry is needed for CPI read."
+      ],
+      "evidence": [
+        {
+          "address": "0x6040",
+          "evidenceId": "ev_3fb8f059313113c4e9731b73f0a09df1c44ad2805d904e31eff972864fb9ad6d",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x6040.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x5b30",
+          "evidenceId": "ev_4032a5c02cbc7bcfb97d403b68b1407ae0a558271782f615670f027b2911842b",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5b30.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x6018",
+          "evidenceId": "ev_953567e15b219c75272f41d09ed7f638b0ae42fc955377f6d8c4d4f88cd66534",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6018.json",
+          "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Polling selector validation and scheduling",
+      "confidence": "high-static",
+      "functionEntries": [
+        "0x5bec",
+        "0x5c00",
+        "0x54e8"
+      ],
+      "facts": [
+        "Polling write0x2b accepts input[1]1..4, stores0x2000015b, silently ignores invalid values and still returns handler success1 with length0.",
+        "Read0xab returns one data byte, producing ab,value prefix on normal response.",
+        "Main loop computes1<<(value-1) for1..4 and fallback8 otherwise, both on entry and when the countdown expires. This gives1,2,4,8 report intervals; host descriptor/rivalcfg identifies these selectors as1000,500,250,125Hz.",
+        "The1ms absolute cadence is supported by timer initialization0x610c dividing system clock by1000, but no device timing was measured."
+      ],
+      "evidence": [
+        {
+          "address": "0x5bec",
+          "evidenceId": "ev_567d6f5d15a3a33ef46cc92c53a8e3c60048ffe2360dc97a7f9a4ca3cbeebbfa",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5bec.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x5c00",
+          "evidenceId": "ev_946f6b07b79ddc0e0f762b93531c9e0a5076b6f524bdc4fc069216cfda09522c",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5c00.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x54e8",
+          "evidenceId": "ev_83aaa3d6c73dc87e8a2a94538bd92034f78b20cae0fc1bedcd2f73f968962b76",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x54e8.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "CPI presets and sensor register chain",
+      "confidence": "high-static",
+      "functionEntries": [
+        "0x5cfc",
+        "0x5ebc",
+        "0x5cc8",
+        "0x5efc",
+        "0x5d6c",
+        "0x5e94",
+        "0x3e6c"
+      ],
+      "facts": [
+        "Write0x2d accepts count1..5 and active<count, stores count at0x20000167 and active index at0x20000166, copies exactly10 bytes from input+3 to0x2000015c, then calls0x3e6c.",
+        "The0x2d handler does not validate each16-bit CPI value against vendor advertised bounds; this is a parser observation, not an authorization to send out-of-range values.",
+        "Read0xad emits12 data bytes: count,active,then five little-endian16-bit preset units.",
+        "Write0x2c accepts index0..4, copies two bytes from input+2 into that preset and updates sensor only for active index. Read0xac accepts index0..4 and emits enabled=(index<count),low,high.",
+        "Write0x2e switches active index only if index<count and then calls0x3e6c; read0xae returns active index.",
+        "When sensor-ready flag0x200000c8 is nonzero,0x3e6c writes sensor register0x0d with4 if selected unsigned16-bit units>99 else0, register0x0f with high byte, and0x0e with low byte.",
+        "Vendor descriptor and rivalcfg define50DPI per stored unit and advertised1..0x168 units; these names/units were host-side seeds, while validation/copy/register details are firmware evidence."
+      ],
+      "evidence": [
+        {
+          "address": "0x5cfc",
+          "evidenceId": "ev_34b7a3f3f14b6d29c7bfd9705f2e7ddce5623bdd329ed7d056e9e3960e16539d",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5cfc.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x5ebc",
+          "evidenceId": "ev_bb5a5801d7cb1322f4beaa47a73ba2c031943172552d1f6e47794d15d6d9c3ff",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5ebc.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x5cc8",
+          "evidenceId": "ev_cf42491137d3bddf9da5f1387ee7b0a52475842c20a2c882de76272f4e800386",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5cc8.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x5efc",
+          "evidenceId": "ev_977c2b55f0808b705a3458c4de1d0b869f72ddd36b07c76833efb2ef1414b4a3",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5efc.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x5d6c",
+          "evidenceId": "ev_9d243329cc6c696b0048b9e79b22eea77d90a43e20f3eeb56aa7f86d66ddff48",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5d6c.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x5e94",
+          "evidenceId": "ev_8747752f47767793debb6e3c6ccfc7536a651eeccfb3bc5a1867ebca5f5d9318",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5e94.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x3e6c",
+          "evidenceId": "ev_715d3f48f22990ca2f6ef74a173f541ee8441f15be7253cc6ad4e0f45ea5dcca",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x3e6c.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Debounce configuration and active filter limitations",
+      "confidence": "high-static",
+      "functionEntries": [
+        "0x5c1c",
+        "0x5c40",
+        "0x4b58",
+        "0x4abc",
+        "0x6a12",
+        "0x6a1e",
+        "0x4b30",
+        "0x4b44",
+        "0x4b84",
+        "0x40a4"
+      ],
+      "facts": [
+        "Read0xa9 emits12 bytes by interleaving six bytes at0x20000181..186 and six at0x20000187..18c. Write0x29 deinterleaves input[1..12] into those arrays without per-byte validation.",
+        "Startup0x4b58 loads each pair into four-byte per-button states at0x20000216+4*i using initializer0x6a12;0x4abc samples six GPIOs, inverts to pressed boolean, calls filter0x6a1e and assembles button bitmask.",
+        "Filter picks byte0 threshold if stable state byte2=0, else byte1; it increments consecutive mismatch counter byte3, resets it on agreement, and toggles stable state only if counter>threshold. Counter has byte width.",
+        "0x29 write does not call0x4b58 or0x6a12; this recovered path only stages settings. Startup loads arrays, forcibly sets first two configured press thresholds to6, then0x4b44 overrides first two live states thresholds to0/20.",
+        "Main loop can call0x4b30 to override first two live threshold pairs to10/20; after50 elapsed tick-counter units it can restore0/20 through0x4b44. Thus there is no verified unrestricted live debounce write feature.",
+        "Threshold units are sample counts; absolute milliseconds and255-byte edge case behavior on hardware remain unverified."
+      ],
+      "evidence": [
+        {
+          "address": "0x5c1c",
+          "evidenceId": "ev_1f58dd364bf57f24919a9206333467d6c7f1a45d6966f9be81c4909184ada1b1",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x5c1c.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x5c40",
+          "evidenceId": "ev_5c4c208897f813a7787e06ee0b2f40d24093308cfdaa57681e436de6a592796a",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x5c40.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x4b58",
+          "evidenceId": "ev_0d6a417d8f9e31e9503b2cc75dc72cfb9fd6fd0afb5e72cf23d84323a66f5530",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4b58.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x4abc",
+          "evidenceId": "ev_9879076ed465b23f3984c8c8bda23adaa9989d842a00d1548fcaa2cae5fd65ee",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4abc.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x6a12",
+          "evidenceId": "ev_388836a6463d5e3944fcaeef672997494b9048c18398b5c6717f3f6172749408",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x6a12.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x6a1e",
+          "evidenceId": "ev_a3fdeac21a83da6e7819b1814b4b1d52c08b9f8ba08b4a2cf2e5ce4c2ed43004",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x6a1e.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x4b30",
+          "evidenceId": "ev_d13eb634429ae4ac66f69e441144524ef01bb499fcf98b234f44508a123b60c2",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4b30.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x4b44",
+          "evidenceId": "ev_8ec79236790ced98e4d56d501e982913f40d93f10a55ab88f26d05aa0a093bdf",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4b44.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x4b84",
+          "evidenceId": "ev_af1847008ffc9b5b5b84f10a745ab4cec9cba0cdd5a98ff3c2d3257cfb17481f",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4b84.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x40a4",
+          "evidenceId": "ev_fb2c1a90dc0d56abcf9fda07616e375f16410b181600b44483fcc77e74c6be36",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x40a4.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Flash persistence and integrity",
+      "confidence": "high-static",
+      "functionEntries": [
+        "0x5e64",
+        "0x4070",
+        "0x3f84",
+        "0x3f50",
+        "0x40a4",
+        "0x7e10",
+        "0x7e28"
+      ],
+      "facts": [
+        "Save command0x11 calls0x4070 for profiles0,1,2. Each invokes0x3f84, deriving flash base(profile+0x78)*0x200:0xf000,0xf200,0xf400.",
+        "0x3f84 calls erase helper0x7e10, computes CRC via0x3f50, stores CRC after respective payload span0x65,0x37,0x20, then writes and reads back12832-bit words (0x200 bytes).",
+        "CRC routine starts0xffffffff, uses reflected polynomial0xedb88320, returns complement.",
+        "Startup0x40a4 reads profile records, checks version tag and CRC, and falls back to defaults on failure. Flash regions0xf000+ lie beyond supplied image runtime end0xdc00; their live contents were not observed.",
+        "No firmware was executed, no flash was read from hardware, and no persistence durability was measured."
+      ],
+      "evidence": [
+        {
+          "address": "0x5e64",
+          "evidenceId": "ev_fb9e164226dfb15a91ae5163508c8b51cf87974591467a277ec52286002c2f8a",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5e64.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x4070",
+          "evidenceId": "ev_1567d72525baaa751f9116deab15c3d4a634a67cd38d61d07dbc03ccead30570",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x4070.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x3f84",
+          "evidenceId": "ev_47982588157b26ffd64fb92ba78895db4c1d2b323c25cfad8deed8685d2f210c",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x3f84.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x3f50",
+          "evidenceId": "ev_45aff1167a1b586c846dc071e97920ad38b1ef8c4fa8e610dfe01be5f57c8a84",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x3f50.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x40a4",
+          "evidenceId": "ev_fb2c1a90dc0d56abcf9fda07616e375f16410b181600b44483fcc77e74c6be36",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x40a4.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x7e10",
+          "evidenceId": "ev_36474f88a020d2ee681138c9c6e263465964613ce437ab16e7ac242882cbea97",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x7e10.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x7e28",
+          "evidenceId": "ev_7c55b6132a1f8d3176a5dbac33b88236d25a7ea3afad7b308fdd32a79781034d",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x7e28.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Sensor startup and ready gating",
+      "confidence": "high-static",
+      "functionEntries": [
+        "0x6d20",
+        "0x6bfe",
+        "0x6cbe",
+        "0x6e24",
+        "0x3ed4"
+      ],
+      "facts": [
+        "Sensor transfer object at0x7fe0 contains callbacks to0x44fc,0x44e8,0x47c0,0x4510.0x6bfe sets address high bit for writes and transfers bytes with delay callbacks;0x6cbe reads register via0x6c60.",
+        "Initialization0x6d20 writes reset register0x3a=0x5a, reads2..6, writes0x13 sequences, transfers block via register0x62, checks register0x2a against block byte1 and registers0x26=0xbe/0x25=0xef, and polls0x3d for0xc0 up to55 times.",
+        "0x6e24 performs an8-byte register0x6f exchange gated by0x6e status,32 rounds using tables0x826c/0x8274;0x3ed4 stores its result as sensor-ready and applies selected CPI on success.",
+        "Exact sensor model, purpose of challenge exchange, delay units and execution timing remain unproved."
+      ],
+      "evidence": [
+        {
+          "address": "0x6d20",
+          "evidenceId": "ev_65df9362309307b5c83be2d12626c5539b4c4ce8a859fb3eab751f4e6edd2141",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x6d20.json",
+          "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x6bfe",
+          "evidenceId": "ev_8c121359110da2c157076150f4b735d7a20151a321b3cc202c0f160b393540f7",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6bfe.json",
+          "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x6cbe",
+          "evidenceId": "ev_3c6f1f3b7eba6134655910dbe0c3ee252b73545dc9ce97377b8c21e9d05f470c",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6cbe.json",
+          "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x6e24",
+          "evidenceId": "ev_85dccb43c2112b4eeb334f50f7a31512cb5495f3593a7d522ed8e1abf3f86e8f",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6e24.json",
+          "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        },
+        {
+          "address": "0x3ed4",
+          "evidenceId": "ev_caa551dae27a5a7e1b5246920529fd15728a5487dda0d68b3f3227323bdd30e6",
+          "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x3ed4.json",
+          "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+          "provider": {
+            "id": "ghidra",
+            "name": "Ghidra",
+            "version": "12.1.2"
+          },
+          "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "address": "0x3c58",
+      "evidenceId": "ev_363908a7a2278d4e6b34006c01f2f1a7505de2d83ec924105fe4792be18d2d5a",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x3c58.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x3e10",
+      "evidenceId": "ev_9022522db8bc67dc5d766f50aca7839aff662122766e12df23dc2d69ca67379b",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x3e10.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x3e6c",
+      "evidenceId": "ev_bd0d8ace47f586ddba865c9b4a23ef9ecaef61cc14ff65b6f9a3222e6a8c877e",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x3e6c.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x3ed4",
+      "evidenceId": "ev_caa551dae27a5a7e1b5246920529fd15728a5487dda0d68b3f3227323bdd30e6",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x3ed4.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x3f18",
+      "evidenceId": "ev_3a910d42332d88754fcc66be252134a549b9a9381f2942c2791e23944d863290",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x3f18.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x3f40",
+      "evidenceId": "ev_62333b948992c0f3b031047768130aa1372594ad6811380922548b9b48c04417",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x3f40.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4548",
+      "evidenceId": "ev_770740b94a27715c9c255816c15f61a12ad2733c1b815f326dc1f137d8440730",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x4548.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4658",
+      "evidenceId": "ev_d8493eb886b9881f264b7f12941d5fc7c176525120d3ce6bea9b046595d1390a",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x4658.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4bd8",
+      "evidenceId": "ev_a70dbd7e93753c762e4ff6987cbebe069a55542c30e1eb8b159cc0df3d8db1eb",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x4bd8.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4fa8",
+      "evidenceId": "ev_d9344a6ebd845eb77f0e65a25ae00bf7e3d56ba4ec9dad2f4ce04a9c567d92a2",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x4fa8.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x54e8",
+      "evidenceId": "ev_912e84c0a8d129ab9c7ddc7d9ad4da1c832eec2b1c4edb3c697352150c9c61ed",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x54e8.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x56cc",
+      "evidenceId": "ev_4e1982ccfeba90d22091405accf04f15e26fd66c0ac64a034e5ab0e275be5568",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x56cc.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5af0",
+      "evidenceId": "ev_7e38c3f81bacf03b9b47cf9f9f3829112a85f67a7bf6de38ee02d3d0bcc03492",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x5af0.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5b6c",
+      "evidenceId": "ev_017476a6efe069bc764b7aab71f71f93dc828198883eafec5354a39d396bfe76",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x5b6c.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5ba8",
+      "evidenceId": "ev_93fc8ef26deccd9d6b584df43301c4f249c9f1aa1251f46e2cb317c814319b4c",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x5ba8.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5c40",
+      "evidenceId": "ev_80de2b2f2dae273aceec87a34c852bff95ba8ac3f81b42461be4a3625a55d91d",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x5c40.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6018",
+      "evidenceId": "ev_953567e15b219c75272f41d09ed7f638b0ae42fc955377f6d8c4d4f88cd66534",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6018.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6040",
+      "evidenceId": "ev_dfe827aa289bf8056178a938a5f30731058b82c4be0324e368a64db75a59dc08",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6040.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x610c",
+      "evidenceId": "ev_1dec99a467197e3e5fb5715e653769b72d705c6d99251541760a41235affb00b",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x610c.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6bfe",
+      "evidenceId": "ev_8c121359110da2c157076150f4b735d7a20151a321b3cc202c0f160b393540f7",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6bfe.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6c60",
+      "evidenceId": "ev_7b2575d27d0bbafdd0441f975a2d8d14659978b0b6cd4c22bb569a374dd8a44e",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6c60.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6cac",
+      "evidenceId": "ev_1e7441d3069c1232f26e827382bc192db6750994165a7c7abb2a8c53948d1add",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6cac.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6cbe",
+      "evidenceId": "ev_3c6f1f3b7eba6134655910dbe0c3ee252b73545dc9ce97377b8c21e9d05f470c",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6cbe.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6d20",
+      "evidenceId": "ev_dabcddac6944a0143aee6a8f9ad51d0f770dd7f6855d0e41c56bdc7cbde1c6ce",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6d20.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6e24",
+      "evidenceId": "ev_85dccb43c2112b4eeb334f50f7a31512cb5495f3593a7d522ed8e1abf3f86e8f",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6e24.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6f0c",
+      "evidenceId": "ev_e97501208320a034a20ba75d816ce5498c268a89c13ccca0a6de326431728b99",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6f0c.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6f44",
+      "evidenceId": "ev_dd3a02771c2e8ef7283544482de268737023fedc83df2abbe7177e67e9f66496",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6f44.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6f94",
+      "evidenceId": "ev_9cc02d637bef45682d59f5549489b1b8418316ab3cab05f30f5d1723abb0fff0",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x6f94.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x735c",
+      "evidenceId": "ev_ed70ee4c215018dee6e159979e30021cc16dbc0fbcd900a7c6be1cd92b21941f",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x735c.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x73c0",
+      "evidenceId": "ev_b437ac2e5122553db98fdd4f8b5869db0efa462fb38d64853fed071ebe97f472",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x73c0.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x7ac0",
+      "evidenceId": "ev_7d52f9c8dd8bb80bec678f06509c630d15cf059a17ded5a93d968af732f12db2",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/functions/function-0x7ac0.json",
+      "targetSha256": "4999a7701202d1faa49dfefe7020e26fa6784797cdf1cc21f17aa3056ec42c49",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x3e6c",
+      "evidenceId": "ev_715d3f48f22990ca2f6ef74a173f541ee8441f15be7253cc6ad4e0f45ea5dcca",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x3e6c.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x3f24",
+      "evidenceId": "ev_b548339f76c5e3f31be138df2b0e52d57f924c653d48f1e7c4b4ec62aebebddf",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x3f24.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4070",
+      "evidenceId": "ev_1567d72525baaa751f9116deab15c3d4a634a67cd38d61d07dbc03ccead30570",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x4070.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x40a4",
+      "evidenceId": "ev_fb2c1a90dc0d56abcf9fda07616e375f16410b181600b44483fcc77e74c6be36",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x40a4.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x43d0",
+      "evidenceId": "ev_844d5ead8060ac10711b211b2bbf095bedafbb23a33bf425fb7f06141502dca3",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x43d0.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4484",
+      "evidenceId": "ev_ca37f56d97eb3652923fbe258eae7369be3eda34b48179f6fc2b6aaca63717b5",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x4484.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5b30",
+      "evidenceId": "ev_4032a5c02cbc7bcfb97d403b68b1407ae0a558271782f615670f027b2911842b",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5b30.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5bec",
+      "evidenceId": "ev_567d6f5d15a3a33ef46cc92c53a8e3c60048ffe2360dc97a7f9a4ca3cbeebbfa",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5bec.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5c00",
+      "evidenceId": "ev_946f6b07b79ddc0e0f762b93531c9e0a5076b6f524bdc4fc069216cfda09522c",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5c00.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5c1c",
+      "evidenceId": "ev_1f58dd364bf57f24919a9206333467d6c7f1a45d6966f9be81c4909184ada1b1",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5c1c.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5c40",
+      "evidenceId": "ev_5c4c208897f813a7787e06ee0b2f40d24093308cfdaa57681e436de6a592796a",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5c40.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5cc8",
+      "evidenceId": "ev_cf42491137d3bddf9da5f1387ee7b0a52475842c20a2c882de76272f4e800386",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5cc8.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5cfc",
+      "evidenceId": "ev_34b7a3f3f14b6d29c7bfd9705f2e7ddce5623bdd329ed7d056e9e3960e16539d",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5cfc.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5d6c",
+      "evidenceId": "ev_9d243329cc6c696b0048b9e79b22eea77d90a43e20f3eeb56aa7f86d66ddff48",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5d6c.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5e28",
+      "evidenceId": "ev_ae5f27f773c4fe4aadb4f364b9f3b1af90133804ac427d0a66dd72e001247a3e",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5e28.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5e64",
+      "evidenceId": "ev_fb9e164226dfb15a91ae5163508c8b51cf87974591467a277ec52286002c2f8a",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5e64.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5e94",
+      "evidenceId": "ev_8747752f47767793debb6e3c6ccfc7536a651eeccfb3bc5a1867ebca5f5d9318",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5e94.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5ebc",
+      "evidenceId": "ev_bb5a5801d7cb1322f4beaa47a73ba2c031943172552d1f6e47794d15d6d9c3ff",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5ebc.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5efc",
+      "evidenceId": "ev_977c2b55f0808b705a3458c4de1d0b869f72ddd36b07c76833efb2ef1414b4a3",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x5efc.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6040",
+      "evidenceId": "ev_3fb8f059313113c4e9731b73f0a09df1c44ad2805d904e31eff972864fb9ad6d",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x6040.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6c60",
+      "evidenceId": "ev_d73b53e83f506e9fce1112d9d9dc7706fe09807a10577f0a225f201a84e54d92",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x6c60.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6d20",
+      "evidenceId": "ev_65df9362309307b5c83be2d12626c5539b4c4ce8a859fb3eab751f4e6edd2141",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/seeded-functions/function-0x6d20.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x3f50",
+      "evidenceId": "ev_45aff1167a1b586c846dc071e97920ad38b1ef8c4fa8e610dfe01be5f57c8a84",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x3f50.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x3f84",
+      "evidenceId": "ev_47982588157b26ffd64fb92ba78895db4c1d2b323c25cfad8deed8685d2f210c",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x3f84.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4038",
+      "evidenceId": "ev_6ef17951b301129dfcee75feb7ed5e66c7e4f32dbfb8a3ac3ac4ceb9553dbc8d",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4038.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x407c",
+      "evidenceId": "ev_f44376ead9e5804b1733f44ba47a382eda8b0b3b84b923cfd9da9e12829eac7f",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x407c.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x47f0",
+      "evidenceId": "ev_00e73a3971b8076a7218f9d223c51757912433118ea15735b5a73784cbb6bba5",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x47f0.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4abc",
+      "evidenceId": "ev_9879076ed465b23f3984c8c8bda23adaa9989d842a00d1548fcaa2cae5fd65ee",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4abc.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4b30",
+      "evidenceId": "ev_d13eb634429ae4ac66f69e441144524ef01bb499fcf98b234f44508a123b60c2",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4b30.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4b44",
+      "evidenceId": "ev_8ec79236790ced98e4d56d501e982913f40d93f10a55ab88f26d05aa0a093bdf",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4b44.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4b58",
+      "evidenceId": "ev_0d6a417d8f9e31e9503b2cc75dc72cfb9fd6fd0afb5e72cf23d84323a66f5530",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4b58.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x4b84",
+      "evidenceId": "ev_af1847008ffc9b5b5b84f10a745ab4cec9cba0cdd5a98ff3c2d3257cfb17481f",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x4b84.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x54e8",
+      "evidenceId": "ev_83aaa3d6c73dc87e8a2a94538bd92034f78b20cae0fc1bedcd2f73f968962b76",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x54e8.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5c1c",
+      "evidenceId": "ev_1f58dd364bf57f24919a9206333467d6c7f1a45d6966f9be81c4909184ada1b1",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x5c1c.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5c40",
+      "evidenceId": "ev_5c4c208897f813a7787e06ee0b2f40d24093308cfdaa57681e436de6a592796a",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x5c40.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5c64",
+      "evidenceId": "ev_4684a67f4b7f158d5a5b1e69ae93071deae30328d41aaebc8eea1a6eddf98426",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x5c64.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5c98",
+      "evidenceId": "ev_3e1872018e792b4801b062d7901e4dd737a5c38d69065d333b7dc75479cb37a7",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x5c98.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x5f84",
+      "evidenceId": "ev_3b50c2a61d2fb56ee3272f7218fc173a1cf954bf2e9ea8bedfedaf0abd6a8975",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x5f84.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6180",
+      "evidenceId": "ev_f1b00b3e1cdcdb6fe58b51257a4a22926617b7741a15b339ad15dc1e53e06bae",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x6180.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6520",
+      "evidenceId": "ev_f680869b0dd43b3efce8c3247a3a7caf39c2fba532981fb5e060e531bfc82fa7",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x6520.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6a12",
+      "evidenceId": "ev_388836a6463d5e3944fcaeef672997494b9048c18398b5c6717f3f6172749408",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x6a12.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x6a1e",
+      "evidenceId": "ev_a3fdeac21a83da6e7819b1814b4b1d52c08b9f8ba08b4a2cf2e5ce4c2ed43004",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x6a1e.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x7e10",
+      "evidenceId": "ev_36474f88a020d2ee681138c9c6e263465964613ce437ab16e7ac242882cbea97",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x7e10.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    },
+    {
+      "address": "0x7e28",
+      "evidenceId": "ev_7c55b6132a1f8d3176a5dbac33b88236d25a7ea3afad7b308fdd32a79781034d",
+      "localEvidence": ".mouselab-local/firmware-mining-round2-20261014/steelseries/remaining-functions/function-0x7e28.json",
+      "targetSha256": "234fce8148b3ebbe55cdabfeff54783ef92d07bbfd01dbfe35ee6ed748a4da97",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfileDigest": "9417f86b1b3e99d3108a3c891d92f33f26111b93e0b9bb586637d29a38efc6ad"
+    }
+  ],
+  "limitations": [
+    "No hardware acceptance or write enablement implied.",
+    "No fresh web/vendor download performed. Original local installer hash matches existing provenance.",
+    "No cross-product or cross-firmware generalization.",
+    "Raw firmware has no symbols; signatures and boundaries are tool inferences.",
+    "RAM/peripheral addresses referenced by code are not mapped into synthetic memory.",
+    "Exact sensor identity, absolute debounce timing, actual device transport padding/report-ID behavior and unsupported commands remain unverified."
+  ]
+}

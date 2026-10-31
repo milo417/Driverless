@@ -1,19 +1,16 @@
-import type {HidApi,HidCollection,HidDevice,HidReport} from '../hid';
+import { type KeychronM6Match, matchKeychronAdapter } from './keychron-match';
+export { type KeychronM6Match, matchKeychronAdapter } from './keychron-match';
+import type {DeviceKeyboardBinding} from './settings-types';
+import type { HidApi, HidDevice } from '../hid';
 import type {DeviceRuntimeState} from './runtime';
 import {createHidCloser} from './hid-close';
-import {KEYCHRON_CANDIDATES,KEYCHRON_M6_SOURCE} from './keychron-candidates';
-import {decodeKeychronReceiver,decodeKeychronSleep,decodeKeychronStatus,encodeKeychronReceiver,encodeKeychronSleepRead,encodeKeychronStatus,encodeKeychronWrite,keychronConfigurationKey,validKeychronDpi,KEYCHRON_M6_DPI,KEYCHRON_M6_RATES,type KeychronM6Status,type KeychronM6Operation} from './keychron-codec';
 
-const KEYCHRON_LAUNCHER_SOURCE='https://launcher.keychron.com/main.66f2309431d82464.js';
-
-export interface KeychronM6Match {
-  adapterId:'keychron-m6-config';vendorId:number;productId:number;model:string;connection:'wired'|'receiver';
-  writeMode:'experimental-device';hardwareVerified:false;evidence:string[];settingsOutputBytes:number;settingsInputBytes:number;
-}
+import {encodeKeychronDpiTable,decodeKeychronMetadata,encodeKeychronMetadata,KeychronMetadataTargetError,keychronDpiWritable,keychronPollingWritable,keychronMetadataFlags,decodeKeychronReceiver,decodeKeychronSleep,decodeKeychronStatus,encodeKeychronReceiver,encodeKeychronSleepRead,encodeKeychronStatus,encodeKeychronWrite,keychronConfigurationKey,validKeychronDpi,KEYCHRON_M6_DPI,KEYCHRON_M6_RATES,KEYCHRON_M6_BUTTONS,KEYCHRON_M6_BUTTON_ACTIONS,decodeKeychronButton,encodeKeychronButtonRead,encodeKeychronButtonWrite,keychronButtonAction,keychronHasLeftClick,keychronButtonKeyboard,encodeKeychronKeyboardWrite,KEYCHRON_M6_KEYBOARD_ACTION,KEYCHRON_M6_KEYBOARD_USAGES,type KeychronButtonRecord,type KeychronM6Status,type KeychronM6Operation} from './keychron-codec';
 export interface KeychronM6Options {confirmRead?:boolean;timeoutMs?:number;hidApi?:HidApi}
 export interface KeychronM6Session extends EventTarget {
   connect():Promise<DeviceRuntimeState>;read():Promise<DeviceRuntimeState>;
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState>;
   setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
@@ -22,47 +19,12 @@ export interface KeychronM6Session extends EventTarget {
   setMotionSync(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
+  setButtonAction(button:number,actionId:string,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
+  setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState>;
   cancel():void;disconnect():Promise<void>;
 }
 interface OutputDevice extends HidDevice,EventTarget {
   opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>;
-}
-function byteLength(report:HidReport):number {
-  if(!report || !Array.isArray(report.items) || !report.items.length || report.items.length>64)return -1;
-  let bits=0;
-  for(const item of report.items) {
-    if(!item || !Number.isInteger(item.reportSize) || !Number.isInteger(item.reportCount) || item.reportSize<1 || item.reportSize>32 || item.reportCount<1 || item.reportCount>1024)return -1;
-    bits+=item.reportSize*item.reportCount;
-  }
-  return bits%8?-1:bits/8;
-}
-export function matchKeychronAdapter(device:HidDevice):KeychronM6Match|null {
-  if(!device || !Array.isArray(device.collections) || device.collections.length>64)return null;
-  const model=KEYCHRON_CANDIDATES.find(row=>device.vendorId===row.vendorId && device.productId===row.productId);
-  if(!model)return null;
-  const queue:{node:HidCollection;depth:number;protectedParent:boolean}[]=device.collections.map(node=>({node,depth:0,protectedParent:false}));
-  const counts=new Map<number,number>();let visited=0,controlCollections=0,match:{out:number;input:number}|undefined;
-  while(queue.length) {
-    const {node,depth,protectedParent}=queue.shift()!;
-    if(++visited>64 || depth>8 || !node || !Array.isArray(node.children) || !Array.isArray(node.inputReports) || !Array.isArray(node.outputReports) || !Array.isArray(node.featureReports)
-      || !Number.isInteger(node.usagePage) || node.usagePage<0 || node.usagePage>65535 || !Number.isInteger(node.usage) || node.usage<0 || node.usage>65535)return null;
-    const protectedNode=protectedParent || node.usagePage<0xff00;
-    if(node.usagePage===0xffc1 && node.usage===1)controlCollections++;
-    for(const reports of [node.inputReports,node.outputReports,node.featureReports])for(const report of reports) {
-      if(!report)return null;
-      if([0xb3,0xb4,0xb5,0xb6].includes(report.reportId))counts.set(report.reportId,(counts.get(report.reportId)??0)+1);
-    }
-    const input=node.inputReports.find(r=>r.reportId===0xb4),output=node.outputReports.find(r=>r.reportId===0xb3);
-    const setInput=node.inputReports.find(r=>r.reportId===0xb6),setOutput=node.outputReports.find(r=>r.reportId===0xb5);
-    if(!protectedNode && node.usagePage===0xffc1 && node.usage===1 && input && output && setInput && setOutput) {
-      const out=byteLength(setOutput),ack=byteLength(setInput);
-      if(byteLength(input)!==63 || byteLength(output)!==63 || out<20 || out>63 || ack<(model.connection==='receiver'?17:3) || ack>63 || match)return null;
-      match={out,input:ack};
-    }
-    queue.push(...node.children.map(node=>({node,depth:depth+1,protectedParent:protectedNode})));
-  }
-  if(!match || controlCollections!==1 || [0xb3,0xb4,0xb5,0xb6].some(id=>counts.get(id)!==1))return null;
-  return {...model,adapterId:'keychron-m6-config',writeMode:'experimental-device',hardwareVerified:false,evidence:[KEYCHRON_M6_SOURCE,KEYCHRON_LAUNCHER_SOURCE],settingsOutputBytes:match.out,settingsInputBytes:match.input};
 }
 const OWNERS=new WeakMap<object,symbol>();
 class StaleSettings extends Error {}
@@ -73,12 +35,16 @@ class Session extends EventTarget implements KeychronM6Session {
   private readonly timeout:number;private readonly hidApi?:HidApi;private readonly consent:boolean;
   private tail:Promise<unknown>=Promise.resolve();private owned=false;private opening?:Promise<void>;private closer?:()=>Promise<void>;
   private failure?:Error;private pending?:Pending;private snapshot?:KeychronM6Status;private refreshRequired=false;
-  private sleepReadIssue?:string;
+  private sleepReadIssue?:string;private buttonReadIssue?:string;private metadataReadIssue?:string;
   constructor(private readonly device:OutputDevice,private readonly match:KeychronM6Match,options:KeychronM6Options) {
     super();this.timeout=options.timeoutMs??1500;this.consent=options.confirmRead===true;
     if(!Number.isInteger(this.timeout)||this.timeout<20||this.timeout>10000)throw new Error('Invalid Keychron timeout.');
     this.hidApi=options.hidApi??(typeof navigator==='undefined'?undefined:(navigator as Navigator&{hid?:HidApi}).hid);
     this.device.addEventListener('inputreport',this.onInput);this.hidApi?.addEventListener('disconnect',this.onUnplug);
+  }
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('Keychron device closed before publication.');
   }
   private check():void {
     if(this.failure)throw this.failure;
@@ -147,12 +113,28 @@ class Session extends EventTarget implements KeychronM6Session {
   }
   private async status():Promise<KeychronM6Status> {
     const receiver=this.match.connection==='receiver'?await this.receiverIdentity():undefined;
-    const status=decodeKeychronStatus(await this.exchange(0xb3,0xb4,63,[6],encodeKeychronStatus()));
+    const workMode=this.match.connection==='receiver'?1:0;
+    let status=decodeKeychronStatus(await this.exchange(0xb3,0xb4,63,[6],encodeKeychronStatus()),workMode);
+    if(!this.metadataReadIssue){
+      try{
+        if(this.match.settingsInputBytes<16)throw new OptionalSleepRead('Keychron control metadata does not fit the declared reply.');
+        const reply=await this.exchange(0xb5,0xb6,this.match.settingsInputBytes,[2],encodeKeychronMetadata(workMode),undefined,true);
+        try{const metadata=decodeKeychronMetadata(reply,workMode);status=decodeKeychronStatus(new DataView(status.raw.buffer),workMode,metadata);}
+        catch(error){if(error instanceof KeychronMetadataTargetError)throw error;throw new OptionalSleepRead(error instanceof Error?error.message:String(error));}
+      }catch(error){if(!(error instanceof OptionalSleepRead))throw error;this.metadataReadIssue=`Keychron control metadata unavailable. ${error.message}`;}
+    }
     if(!this.sleepReadIssue){
       try{if(status.raw[18]!==await this.sleepTimeout())throw new OptionalSleepRead('Keychron sleep setting changed during reading. Refresh settings.');}
       catch(error){if(!(error instanceof OptionalSleepRead))throw error;this.sleepReadIssue=error.message;}
     }
     if(this.sleepReadIssue)delete status.sleepMinutes;
+    if(!this.buttonReadIssue){
+      try{
+        const buttons:KeychronButtonRecord[]=[];
+        for(const {index} of KEYCHRON_M6_BUTTONS)buttons.push(decodeKeychronButton(await this.exchange(0xb3,0xb4,63,[0x62],encodeKeychronButtonRead(index),view=>view.getUint8(0)===0x62&&view.getUint8(1)===index,true),index));
+        status.buttons=buttons;
+      }catch(error){if(!(error instanceof OptionalSleepRead))throw error;this.buttonReadIssue='Keychron M6 button readback is unavailable. Refresh to retry.';}
+    }
     if(receiver) {
       const after=await this.receiverIdentity();
       if(receiver.raw.length!==after.raw.length || receiver.raw.some((byte,index)=>byte!==after.raw[index]))throw new StaleSettings('Keychron paired identity changed during reading. Refresh settings.');
@@ -167,26 +149,44 @@ class Session extends EventTarget implements KeychronM6Session {
   }
   private publish(status:KeychronM6Status):DeviceRuntimeState {
     this.check();this.snapshot=structuredClone(status);this.refreshRequired=false;
-    const dpi=status.stages[status.activeStage];
+    const dpi=status.stages[status.activeStage],dpiWritable=keychronDpiWritable(status),pollingWritable=keychronPollingWritable(status),metadata=!!status.metadata;
+    const flags=keychronMetadataFlags(status),linked=flags!==undefined&&!(flags&1);
+    const observedDpi=linked&&status.stageCount>=1&&status.stageCount<=5&&status.activeStage<status.stageCount&&dpi!==undefined;
     const state:DeviceRuntimeState & {identityVerified:false;evidenceLevel:string}={adapterId:'keychron-m6-config',model:this.match.model,protocolVersion:'Keychron M6 B3/B5',hardwareVerified:false,identityVerified:false,
       writeMode:'experimental-device',connection:this.match.connection,evidenceLevel:'source-reviewed-synthetic-tested',
-      ...(dpi===undefined?{}:{dpi:{current:dpi,...KEYCHRON_M6_DPI,axes:'xy' as const,editableStages:status.stages.map((_value,index)=>index+1)},activeDpiStage:{current:status.activeStage+1,options:status.stages.map((_value,index)=>index+1)}}),
-      ...(status.rate===undefined?{}:{pollingRate:{current:status.rate,options:[...new Set(status.pollingCodes.map(code=>KEYCHRON_M6_RATES[code]))]}}),
-      ...(status.lod===undefined?{}:{liftOffDistance:{current:status.lod,options:[1,2]},
+      ...(!dpiWritable||dpi===undefined?{}:{dpiTable:{...KEYCHRON_M6_DPI,minStages:5,maxStages:5,axes:'linked' as const},dpi:{current:dpi,...KEYCHRON_M6_DPI,axes:'xy' as const,editableStages:status.stages.map((_value,index)=>index+1)},activeDpiStage:{current:status.activeStage+1,options:status.stages.map((_value,index)=>index+1)}}),
+      ...(!pollingWritable||status.rate===undefined?{}:{pollingRate:{current:status.rate,options:[...new Set(status.pollingCodes.map(code=>KEYCHRON_M6_RATES[code]))]}}),
+      ...(!metadata||status.lod===undefined?{}:{liftOffDistance:{current:status.lod,options:[1,2]},
         motionSync:{current:!!(status.raw[15]&0x10)},angleSnapping:{current:!!(status.raw[15]&0x08)},
         settingGroups:[{id:'keychron-ripple',label:{zh:'波纹抑制',en:'Ripple control'},section:'performance' as const,
           fields:[{key:'enabled',label:{zh:'启用',en:'Enabled'},kind:'boolean' as const,current:Number(!!(status.raw[15]&0x04))}]}]}),
-      ...(status.sleepMinutes===undefined?{}:{sleepTimeout:{current:status.sleepMinutes,min:1,max:240,step:1}}),
-      featureIssues:[...(this.sleepReadIssue?[{feature:'power' as const,message:this.sleepReadIssue}]:[]),
-        ...(dpi===undefined?[{feature:'dpi' as const,message:'Keychron DPI values or active stage are unavailable.'}]:[]),
-        ...(status.rate===undefined?[{feature:'polling-rate' as const,message:'Keychron polling table contains an unknown value or index.'}]:[])],
-      telemetry:{...(dpi===undefined?{}:{dpiX:dpi,dpiY:dpi,dpiStages:status.stages.map(x=>({x,y:x})),activeStage:status.activeStage+1}),pollingRateHz:status.rate,
+      ...(!metadata||status.sleepMinutes===undefined?{}:{sleepTimeout:{current:status.sleepMinutes,min:1,max:240,step:1}}),
+      featureIssues:[...(this.metadataReadIssue?[{feature:'profile' as const,message:this.metadataReadIssue}]:[]),...(this.sleepReadIssue?[{feature:'power' as const,message:this.sleepReadIssue}]:[]),
+        ...(!dpiWritable?[{feature:'dpi' as const,message:'Keychron linked DPI writes require validated metadata, five stages, a 50-DPI grid and equal mode selections.'}]:[]),
+        ...(!pollingWritable?[{feature:'polling-rate' as const,message:'Keychron polling writes require validated metadata, a qualified nonseparate table and equal wired/receiver selections.'}]:[])],
+      telemetry:{...(observedDpi?{activeStage:status.activeStage+1,dpiX:dpi,dpiY:dpi,dpiStages:status.stages.slice(0,status.stageCount).map(x=>({x,y:x}))}:{}),pollingRateHz:status.rate,
         ...(status.batteryPercent===undefined?{}:{batteryPercent:status.batteryPercent}),charging:status.charging}};
+    if(status.buttons){
+      const hasLeft=keychronHasLeftClick(status.buttons);
+      const actions=KEYCHRON_M6_BUTTON_ACTIONS.map(row=>({id:row.id,label:{zh:row.zh,en:row.name},category:(row.type===5?'dpi':'mouse') as 'dpi'|'mouse'}));
+      const opaque=status.buttons.filter(row=>keychronButtonAction(row).startsWith('opaque:')).map(row=>({id:`opaque:${row.index}`,label:{zh:'未识别的设备配置',en:'Unrecognized device assignment'},category:'mouse' as const}));
+      state.buttonActions={actions:[...actions,{id:KEYCHRON_M6_KEYBOARD_ACTION,label:{zh:'单个键盘按键',en:'Single keyboard key'},category:'keyboard'},...opaque],keyboard:{actionId:KEYCHRON_M6_KEYBOARD_ACTION,usages:KEYCHRON_M6_KEYBOARD_USAGES.map(row=>({usage:row.usage,label:{...row.label}})),modifierMask:0},buttons:KEYCHRON_M6_BUTTONS.map(({index,name,zh})=>{
+        const record=status.buttons!.find(row=>row.index===index)!,current=keychronButtonAction(record);
+        const options=hasLeft?KEYCHRON_M6_BUTTON_ACTIONS.filter(action=>{
+          try{encodeKeychronButtonWrite(status,index+1,action.id);return true;}catch{return false;}
+        }).map(row=>row.id):['mouse.left'];
+        try{encodeKeychronKeyboardWrite(status,index+1,{usage:4,modifiers:0});options.push(KEYCHRON_M6_KEYBOARD_ACTION);}catch{/* Keep the selected unknown record or last left click unavailable to this new action. */}
+        const keyboard=keychronButtonKeyboard(record);
+        return {id:index+1,label:{zh,en:name},current,options:[...new Set(current===KEYCHRON_M6_KEYBOARD_ACTION?options:[current,...options])],...(keyboard?{keyboard}:{})};
+      })};
+      state.telemetry!.buttonAssignments=status.buttons.map(row=>({id:row.index+1,type:row.raw[3],data:[...row.raw.slice(4)]}));
+    }
+    if(this.buttonReadIssue)(state.featureIssues??=[]).push({feature:'buttons',message:this.buttonReadIssue});
     if(!state.featureIssues?.length)delete state.featureIssues;
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.checkOpen();return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{if(!this.owned)await this.open();return this.publish(await this.consistentStatus());});}
-  read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.sleepReadIssue=undefined;return this.publish(await this.consistentStatus());});}
+  read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.sleepReadIssue=undefined;this.buttonReadIssue=undefined;this.metadataReadIssue=undefined;return this.publish(await this.consistentStatus());});}
   private set(operation:KeychronM6Operation,value:number,consent?:{confirm:true},stage?:number):Promise<DeviceRuntimeState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Keychron writes.'));
     const invalid=operation==='active-stage'?!Number.isInteger(value)||value<1||value>5
@@ -213,7 +213,7 @@ class Session extends EventTarget implements KeychronM6Session {
       // B6 is only an opaque notification; it cannot satisfy a B4 status query.
       const ackMatcher=operation==='sleep-timeout'?(view:DataView)=>view.getUint8(0)===0x0a || view.getUint8(0)===0xe4 && view.byteLength>2 && view.getUint8(2)===0x0a
         :packet[0]===0x42?(view:DataView)=>view.getUint8(0)===0xe4 && view.byteLength>2 && view.getUint8(2)===0x42:undefined;
-      await this.exchange(packet[0]===0x42?0xb3:0xb5,packet[0]===0x42?0xb4:0xb6,packet[0]===0x42?63:this.match.settingsInputBytes,[packet[0],0xe4],packet,ackMatcher);
+      await this.exchange(0xb5,0xb6,this.match.settingsInputBytes,[packet[0],0xe4],packet,ackMatcher);
       const after=await this.consistentStatus().catch(error=>{throw new Error(`Keychron post-write status failed: ${error instanceof Error?error.message:String(error)}`);});
       if(keychronConfigurationKey(after)!==keychronConfigurationKey(expected))throw new Error('Keychron setting readback mismatch or another setting changed.');
       if(operation==='sleep-timeout'&&after.sleepMinutes===undefined)throw new StaleSettings('Keychron sleep write was sent but independent sleep readback failed. Refresh to inspect the result; the write was not repeated.');
@@ -221,6 +221,28 @@ class Session extends EventTarget implements KeychronM6Session {
     });
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('dpi',value,consent);}
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState> {
+    // Private display and refresh state precede all caller-controlled accessors.
+    const shown=this.snapshot?structuredClone(this.snapshot):undefined,blocked=this.refreshRequired;
+    let edit:ReturnType<typeof encodeKeychronDpiTable>;
+    try{
+      if(consent?.confirm!==true)throw new Error('Explicit confirmation is required for Keychron table writes.');
+      if(!shown||blocked)throw new Error('Refresh the Keychron M6 DPI table before editing.');
+      edit=encodeKeychronDpiTable(shown,stages);
+    }catch(error){return Promise.reject(error);}
+    return this.enqueue(async()=>{
+      const stale=()=>{this.refreshRequired=true;return new StaleSettings('Keychron settings changed since this table edit was requested. Refresh before editing.');};
+      if(!this.snapshot||this.refreshRequired||keychronConfigurationKey(this.snapshot)!==keychronConfigurationKey(shown))throw stale();
+      let before:KeychronM6Status;
+      try{before=await this.consistentStatus();}catch(error){if(error instanceof StaleSettings)throw stale();throw error;}
+      if(keychronConfigurationKey(before)!==keychronConfigurationKey(shown))throw stale();
+      if(keychronConfigurationKey(edit.expected)===keychronConfigurationKey(before))return this.publish(before);
+      await this.exchange(0xb5,0xb6,this.match.settingsInputBytes,[0x40,0xe4],edit.packet);
+      const after=await this.consistentStatus().catch(error=>{throw new Error(`Keychron post-write table status failed: ${error instanceof Error?error.message:String(error)}`);});
+      if(keychronConfigurationKey(after)!==keychronConfigurationKey(edit.expected))throw new Error('Keychron DPI table readback mismatch or another setting changed.');
+      return this.publish(after);
+    });
+  }
   setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('dpi-stage',value,consent,stage);}
   setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('active-stage',stage,consent);}
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('polling-rate',value,consent);}
@@ -231,6 +253,29 @@ class Session extends EventTarget implements KeychronM6Session {
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     if(id!=='keychron-ripple'||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Invalid Keychron ripple setting.'));
     return this.set('ripple-control',values.enabled,consent);
+  }
+  private setButton(encode:(status:KeychronM6Status)=>ReturnType<typeof encodeKeychronButtonWrite>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Keychron button writes.'));
+    if(!this.snapshot?.buttons||this.refreshRequired)return Promise.reject(new Error('Refresh Keychron M6 buttons before editing.'));
+    const shown=structuredClone(this.snapshot);let edit:ReturnType<typeof encodeKeychronButtonWrite>;
+    try{edit=encode(shown);}catch(error){return Promise.reject(error);}
+    return this.enqueue(async()=>{
+      if(!this.snapshot||this.refreshRequired||keychronConfigurationKey(this.snapshot)!==keychronConfigurationKey(shown))throw new StaleSettings('Keychron settings changed since the button edit was requested. Refresh before editing.');
+      const before=await this.consistentStatus();
+      if(!before.buttons||keychronConfigurationKey(before)!==keychronConfigurationKey(shown))throw new StaleSettings('Keychron button settings changed since display. Refresh before editing.');
+      if(keychronConfigurationKey(edit.expected)===keychronConfigurationKey(before))return this.publish(before);
+      const ack=await this.exchange(0xb3,0xb4,63,[0xe4],edit.packet,view=>view.getUint8(0)===0xe4&&view.getUint8(2)===0x52);
+      if(ack.getUint8(1)!==0)throw new Error('Keychron M6 rejected the button SET.');
+      const after=await this.consistentStatus();
+      if(!after.buttons||keychronConfigurationKey(after)!==keychronConfigurationKey(edit.expected))throw new StaleSettings('Keychron M6 button SET was sent but independent readback did not confirm it. Refresh to inspect it; no SET was repeated.');
+      return this.publish(after);
+    });
+  }
+  setButtonAction(button:number,actionId:string,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    return this.setButton(status=>encodeKeychronButtonWrite(status,button,actionId),consent);
+  }
+  setKeyboardBinding(button:number,binding:DeviceKeyboardBinding,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    return this.setButton(status=>encodeKeychronKeyboardWrite(status,button,binding),consent);
   }
   cancel():void{this.end(new Error('Keychron session cancelled.'));}
   async disconnect():Promise<void>{this.cancel();await this.close();}

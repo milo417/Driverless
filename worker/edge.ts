@@ -1,5 +1,6 @@
 import handler from 'vinext/server/app-router-entry';
 import { timingSafeEqual } from 'node:crypto';
+import { CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
 
 interface StoredObject {body: ReadableStream; size: number; httpEtag: string;}
 export interface EdgeEnv {
@@ -68,7 +69,9 @@ export async function proxyApi(request: Request, env: EdgeEnv) {
   headers.set('x-mouselab-origin-token', env.ORIGIN_SHARED_SECRET);
   headers.set('x-mouselab-client-ip', request.headers.get('cf-connecting-ip') || 'unknown');
   try {
-    const body = writes ? await boundedBody(request, API_BODY_LIMIT) : undefined;
+    const path = input.pathname.replace(/\/$/, '');
+    const maximum = request.method === 'POST' && path === '/api/v1/protocol-captures' ? CAPTURE_MAX_BODY : API_BODY_LIMIT;
+    const body = writes ? await boundedBody(request, maximum) : undefined;
     const response = await (env.BACKEND ? env.BACKEND.fetch.bind(env.BACKEND) : fetch)(target, {method: request.method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(15000)});
     const output = new Headers(response.headers);
     output.set('Cache-Control', 'no-store');

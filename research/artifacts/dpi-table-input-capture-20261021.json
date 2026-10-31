@@ -1,0 +1,141 @@
+{
+  "date": "2026-10-21",
+  "scope": "six-family accessor-backed DPI table input repair",
+  "status": "integrated-targeted-verified",
+  "hardwareIO": false,
+  "vendorCodeExecuted": false,
+  "postdatesWholeSuiteWave5": true,
+  "families": [
+    "compx",
+    "koone",
+    "razer",
+    "asus",
+    "steelseries-aerox3",
+    "pulsar-cmouse"
+  ],
+  "findings": {
+    "validationMismatch": "ASUS/Aerox encoded later accessor values than the validated pair; CompX/KO-ONE/Razer captured later accessor values after initial validation, bypassing family constraints.",
+    "pulsarFalseNoop": "Pulsar encoded the first pair but used later accessor values in no-op comparison, potentially dropping a valid requested edit.",
+    "scopeLimit": "Ordinary UI uses plain numeric tuples; no existing normal UI race or hardware failure was established."
+  },
+  "repair": "Read each row axis once, validate/encode/compare that same detached numeric input; setter accessor exceptions return rejected promises before I/O. Existing active-stage, fixed count, value grid and model constraints remain. ASUS/Aerox also freeze outer row references/count before reading any axis getter, then validate and traverse that fixed list; reentrant truncation, append and replacement cannot skip original rows or alter disabled slots.",
+  "verification": {
+    "parentBaseline": {
+      "tests": 12,
+      "pass": 3,
+      "fail": 9
+    },
+    "delegatedBaseline": {
+      "tests": 9,
+      "pass": 3,
+      "fail": 6
+    },
+    "parentFixedFullSuites": {
+      "tests": 180,
+      "pass": 180,
+      "fail": 0,
+      "skip": 0
+    },
+    "delegatedFixedNewCases": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    "delegatedFinalTargetedIncludingNewCases": {
+      "tests": 24,
+      "pass": 24,
+      "fail": 0
+    },
+    "lint": {
+      "errors": 0,
+      "exitCode": 0
+    },
+    "types": {
+      "exitCode": 0,
+      "scope": "delegate complete workspace at recorded execution; later new driver edits excluded"
+    },
+    "independentReview": {
+      "status": "complete-confirmed-shape-followup-fixed",
+      "checks": 122,
+      "parentNewTestsReplayed": 12,
+      "finding": "Pre-existing ASUS/Aerox caller-array shape mutation could skip invalid/sparse tail rows or alter disabled raw slots while keeping original stage count.",
+      "correction": {
+        "status": "second-stage-correction-released",
+        "ownedFiles": [
+          "lib/protocols/asus-codec.ts",
+          "lib/protocols/steelseries-aerox-codec.ts",
+          "tests/hid-asus-dpi-table.test.mjs",
+          "tests/hid-steelseries-aerox.test.mjs"
+        ],
+        "validation": {
+          "baseline.tap": {
+            "tests": 8,
+            "pass": 0,
+            "fail": 8,
+            "skipped": 0
+          },
+          "fixed-new.tap": {
+            "tests": 8,
+            "pass": 8,
+            "fail": 0,
+            "skipped": 0
+          },
+          "family-suites.tap": {
+            "tests": 69,
+            "pass": 69,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        "lintExitCode": 0,
+        "typesExitCode": 0,
+        "scopedDiffCheckExitCode": 0,
+        "baselineContainsSingleAxisFix": true,
+        "newFullSessionRegressions": 8,
+        "releasedSha256": {
+          "lib/protocols/asus-codec.ts": "ce0c10790f41f796f4681c83e465799698c41d2dbf8fed2084924e575708abcc",
+          "lib/protocols/steelseries-aerox-codec.ts": "b0b7453fe17ebd3cd57a471ecdad5c1759bbf79f83486c7005e507ee81b6f0c4",
+          "tests/hid-asus-dpi-table.test.mjs": "7a6f3bb93fc5181ed2a7ac70ce7e2d93d3e5deacdadf8f24d7866635a6defbdd",
+          "tests/hid-steelseries-aerox.test.mjs": "afe4f725e2a956700eba37e3a28214cfde7b4ae375ef93d831cdfad081989492"
+        },
+        "sharedOrOtherFamiliesEdited": false,
+        "hardwareIO": false,
+        "vendorExecution": false
+      },
+      "evidence": ".mouselab-local/strengthen-goal-20261021/dpi-table-capture-independent"
+    }
+  },
+  "evidence": {
+    "parent": ".mouselab-local/strengthen-goal-20261021/dpi-table-capture-parent",
+    "delegated": ".mouselab-local/strengthen-goal-20261021/dpi-table-capture-audit/implementation",
+    "audit": ".mouselab-local/strengthen-goal-20261021/dpi-table-capture-audit"
+  },
+  "firstStageSourceHashes": {
+    "lib/protocols/asus-codec.ts": "1918bcbbc744a13b5a76185e686e69ba57418cc140cf42951cebf83ec515e319",
+    "lib/protocols/steelseries-aerox-codec.ts": "0643981d5134bb65350d79c8616825e23c5f18072b5c4542838e645468702d43",
+    "lib/protocols/pulsar-cmouse-session.ts": "966a68e09c081461e1403bfab6e052ecdb3ed0dbcaeeee2d8cc6b22f94969aa2",
+    "tests/hid-asus-dpi-table.test.mjs": "711a3a1f7673a6c2b074ed8037abcf062f9e727a23e0d5725f805ec910f48ac5",
+    "tests/hid-steelseries-aerox.test.mjs": "676d18d8447878326535beab900a076478aa7ba919b0aae4afd2aed1169b6255",
+    "tests/hid-pulsar-cmouse.test.mjs": "70171a2f05eee2fad4931f6038df40db039db14fdd40f6785c3cffa9c88451d3",
+    "lib/protocols/compx-session.ts": "a2351d1a93ebac3588f396bcdd142db9e20db3fb87ccd4a7da91d38a4a4122f7",
+    "lib/protocols/koone-session.ts": "04a6e7be65cf37c14e07f6efd74d702d36717d78e1821913d389fca201615a1a",
+    "lib/protocols/razer-session.ts": "ceac5cfcc7b8354503013f8e44f9eaa93862f29154418afc533c4d420bf239af",
+    "tests/hid-compx.test.mjs": "8ef9c1b1294bde4da1ed8c2b031e262c4cfa5c72ba57bf05f6bd21e6d2898e35",
+    "tests/hid-koone-stock-controls.test.mjs": "b11e8fd46f6b6ff4c3bc96d33da27973bd2c3c256c6a6454b44717d210a49fd5",
+    "tests/hid-razer.test.mjs": "6bd5e33f60f880202ed2320154c11e1bb6c762c4295b3728deab3dab7c6d5a13"
+  },
+  "sourceHashes": {
+    "lib/protocols/asus-codec.ts": "ce0c10790f41f796f4681c83e465799698c41d2dbf8fed2084924e575708abcc",
+    "lib/protocols/steelseries-aerox-codec.ts": "b0b7453fe17ebd3cd57a471ecdad5c1759bbf79f83486c7005e507ee81b6f0c4",
+    "lib/protocols/pulsar-cmouse-session.ts": "966a68e09c081461e1403bfab6e052ecdb3ed0dbcaeeee2d8cc6b22f94969aa2",
+    "tests/hid-asus-dpi-table.test.mjs": "7a6f3bb93fc5181ed2a7ac70ce7e2d93d3e5deacdadf8f24d7866635a6defbdd",
+    "tests/hid-steelseries-aerox.test.mjs": "afe4f725e2a956700eba37e3a28214cfde7b4ae375ef93d831cdfad081989492",
+    "tests/hid-pulsar-cmouse.test.mjs": "70171a2f05eee2fad4931f6038df40db039db14fdd40f6785c3cffa9c88451d3",
+    "lib/protocols/compx-session.ts": "a2351d1a93ebac3588f396bcdd142db9e20db3fb87ccd4a7da91d38a4a4122f7",
+    "lib/protocols/koone-session.ts": "04a6e7be65cf37c14e07f6efd74d702d36717d78e1821913d389fca201615a1a",
+    "lib/protocols/razer-session.ts": "ceac5cfcc7b8354503013f8e44f9eaa93862f29154418afc533c4d420bf239af",
+    "tests/hid-compx.test.mjs": "8ef9c1b1294bde4da1ed8c2b031e262c4cfa5c72ba57bf05f6bd21e6d2898e35",
+    "tests/hid-koone-stock-controls.test.mjs": "b11e8fd46f6b6ff4c3bc96d33da27973bd2c3c256c6a6454b44717d210a49fd5",
+    "tests/hid-razer.test.mjs": "6bd5e33f60f880202ed2320154c11e1bb6c762c4295b3728deab3dab7c6d5a13"
+  }
+}

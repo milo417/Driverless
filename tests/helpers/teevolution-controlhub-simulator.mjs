@@ -8,6 +8,16 @@ export function checksumBlock(values) {
   return bytes;
 }
 
+// Independent native Windows HID framing: the 17-byte sum includes report ID8.
+export function checksumReport(values) {
+  const bytes = Uint8Array.from(values);
+  assert.equal(bytes.length, 16);
+  let total = 8;
+  for (let i = 0; i < 15; i++) total += bytes[i];
+  bytes[15] = (85 - total) & 255;
+  return bytes;
+}
+
 export function seedImage() {
   const image = Uint8Array.from({ length: 0x1b00 }, (_, i) => (i * 17 + 43) & 255);
   for (const [address, value] of [[0, 1], [2, 4], [4, 1], [10, 1], [0x4c, 1], [0x4e, 60],
@@ -93,7 +103,7 @@ export class MemoryPort {
           break;
         }
       }
-      let response = { reportId: 8, data };
+      let response = { reportId: 8, data: checksumReport(data) };
       if (this.after) response = await this.after(call, response, this, signal) ?? response;
       return response;
     } finally {

@@ -1,0 +1,92 @@
+{
+  "kind": "whole-project-verify-with-isolated-real-postgresql",
+  "startedAt": "2026-10-21T19:03:29.074Z",
+  "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+  "steps": [
+    {
+      "name": "version",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "initdb",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "start",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "integration",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "stop",
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "passed": true,
+  "stopped": true,
+  "removed": true,
+  "manifestFiles": 1364,
+  "changedFiles": [],
+  "manifestUnchanged": true,
+  "finishedAt": "2026-10-21T19:20:58.729Z",
+  "javascriptTests": {
+    "tests": 9760,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "pass": 9760
+  },
+  "offlinePythonTests": {
+    "kooneLiveCheck": 29,
+    "nativeProtocolExtract": 6,
+    "total": 35
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 25,
+    "existingWarnings": 18,
+    "newUnusedTestVariables": 7,
+    "exitCode": 0,
+    "separateLog": true,
+    "laterCleanup": ".mouselab-local/strengthen-goal-20261021/table-test-lint-cleanup/applied.json"
+  },
+  "scope": {
+    "included": [
+      "Rival5 Destiny2 read-only registration",
+      "Endgame 79-key vocabulary",
+      "Keychron 107-key assignments and exact default8k status/control repair",
+      "Valkyrie fixed-six table and hidden RGB guard",
+      "Ksnake fixed observed-count table"
+    ],
+    "excludedLaterWork": [
+      "Keychron fixed-five table",
+      "Scyrox fixed observed-count table",
+      "Nape fixed observed-count table",
+      "Seven unused test variables removed after this snapshot"
+    ],
+    "sourceManifestDescription": "Application, protocol, test, build, migration SQL, data, public research artifact and generated JSON inputs; documentation and local evidence logs excluded"
+  },
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/full-verify-wave15",
+  "sourceManifestSha256": "99d93d900ffb7267bc6cfd487fc951b7bba96e422a977313be009cdbcac54ec0",
+  "resultSha256": "c1cb92667ffdd8ee08432bce2e18ed67105876697712015af041e090d2f9dd2b",
+  "logSha256": {
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave15/start.log": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave15/version.log": "1fb2f20d9f998fb585cf5edb1878e8381f2e78c75597c8a18a19e50178f621b2",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave15/integration.log": "be7ef884f5fab6678e04044d11f3e0b50d703e0cb04cbc78e5a9eb3a5f598ba9",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave15/stop.log": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave15/initdb.log": "bf1205d9af4afe06cda215e76e8f4768fed9504fd36bfd6f5df13b57d1e64f3c",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave15/server.log": "d465e27fdbdd8d338d76625b812911aa3cfc07701f0d16e82dd19bd90cb200a5",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave15-lint.log": "01193d966383e1b638fd61b58707063e7f71526dd22dfe7111802320581a491e"
+  },
+  "physicalHardwareVerified": false,
+  "firmwareFlashed": false,
+  "deployed": false
+}

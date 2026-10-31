@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {Script,createContext} from 'node:vm';
+import ts from 'typescript';
+const source='.mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js',bytes=await readFile(source),hash=b=>createHash('sha256').update(b).digest('hex');
+assert.equal(hash(bytes),'1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8');
+const text=bytes.toString(),file=ts.createSourceFile(source,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS),matches=[];
+function visit(n){if(ts.isClassDeclaration(n)&&n.name?.text==='fn'&&n.getStart(file)>1844000&&n.getStart(file)<1846000)matches.push(n);ts.forEachChild(n,visit);}visit(file);assert.equal(matches.length,1);const node=matches[0];
+const legacy=JSON.parse(await readFile(new URL('../tests/fixtures/keychron-m6-official-system.json',import.meta.url),'utf8'));
+const program=`const e={c:class{constructor(run){this.run=run}subscribe(){this.run({next(){},complete(){}})}}},t={p:()=>null},f={s:()=>null};${node.getText(file)};let packet;const engine=new fn({report$:{pipe:()=>({subscribe:()=>null})},write:(reportId,bytes)=>{packet={reportId,hex:Array.from(bytes,value=>value.toString(16).padStart(2,'0')).join('')};return{subscribe(){}}}});const vectors=[];for(const input of ${JSON.stringify(legacy.vectors.map(row=>row.input))}){engine.set(input).subscribe();vectors.push({input,...packet});}JSON.stringify(vectors);`;
+const vectors=JSON.parse(new Script(program).runInContext(createContext({},{codeGeneration:{strings:false,wasm:false}}),{timeout:1000}));assert.equal(vectors.length,64);assert.ok(vectors.every(row=>row.reportId===181&&row.hex.length===40));
+const result={schemaVersion:1,evidence:'isolated exact original default8k system setter; prior kc_lite fixture retained as negative evidence',hardwareVerified:false,source:{path:source,sha256:hash(bytes),bytes:bytes.length,startByte:Buffer.byteLength(text.slice(0,node.getStart(file))),endByte:Buffer.byteLength(text.slice(0,node.end)),spanSha256:hash(node.getText(file))},vectors};
+await writeFile(new URL('../tests/fixtures/keychron-m6-default-system.json',import.meta.url),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({passed:true,vectors:vectors.length,sourceSha256:hash(bytes),sourceSpanSha256:result.source.spanSha256}));

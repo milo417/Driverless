@@ -83,3 +83,7 @@ The local OpenMouse pin was treated as a lead only. Its SteelSeries settings cam
 - `npm run check:types`: passed.
 - A separate artifact-generation check verified all 84 runtime DPI codes against the decrypted official resource and compared both firmware descriptors byte-for-byte.
 - No physical device was opened, written or flashed. No vendor program ran. No shared registry, catalog or metadata files were edited in this subtask.
+
+## Subsequent runtime hardening
+
+The [legacy Rival 3 follow-up](steelseries-rival3-firmware-refresh-20261021.md) brackets every complete settings read with fresh full firmware replies and captures table axis values once before validation and queueing. Its integrated 85-case suite passes. The Aerox research-only statements above describe the original historical study; later Aerox runtime admission and firmware refresh are documented separately.

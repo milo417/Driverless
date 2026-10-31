@@ -1,11 +1,13 @@
+import { type Match, matchEeprom16Adapter } from './eeprom16-match';
+export { matchEeprom16Adapter } from './eeprom16-match';
 import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent, DeviceSettingGroup } from './settings-types';
 import { createHidCloser } from './hid-close';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
-import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
-import { ATK_EEPROM_CANDIDATES, ATK_EEPROM_IDENTITIES, type AtkEepromCandidate } from './atk-eeprom-candidates';
-import {ATK_NATIVE_CANDIDATES,ATK_NATIVE_IDENTITIES,ATK_NATIVE_SOURCE_SHA,isNativeEepromSensor,NATIVE_EEPROM_RANGES} from './atk-native-eeprom-data';
+import type { HidApi, HidDevice } from '../hid';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
+import { ATK_EEPROM_IDENTITIES, type AtkEepromCandidate } from './atk-eeprom-candidates';
+import { ATK_NATIVE_IDENTITIES, isNativeEepromSensor, NATIVE_EEPROM_RANGES } from './atk-native-eeprom-data';
 import { eepromControlProfile } from './eeprom16-controlprofiles';
-import { VGN_EEPROM_CANDIDATES } from './vgn-candidates';
+
 import { canApplyHardwareCommand, type HardwareCommand } from './hardware-commands';
 import { EEPROM_BUTTON_ACTIONS, decodeEepromMacro, eepromButtonCapabilities, eepromButtonRecord, eepromMacroBinding, eepromMacroCapabilities, eepromMacroSlotCount, encodeEepromMacroBinding, encodeEepromMacroEvents, encodeEepromShortcut } from './eeprom16-buttons-macros';
 import {
@@ -14,10 +16,6 @@ import {
   encodeEepromRead, encodeEepromSimple, updateEepromScalar, type EepromDpiFormat,
   encodeEepromButtonWrite, encodeEepromShortcutWrite, encodeEepromMacroWrite,
 } from './eeprom16-codec';
-
-const ATK_SOURCE = 'https://bpcdn.atkgear.com/hub-v3/production/3.2.24/static/index-DepLl9Z8.js';
-const VGN_SOURCE = 'https://hub.vgnlab.com/assets/index-LRMymwW9.js';
-type Match = RuntimeAdapterMatch & {family:'atk'|'vgn';candidate:AtkEepromCandidate | typeof VGN_EEPROM_CANDIDATES[number]};
 interface OutputDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>}
 type Snapshot = {profile:number|null;system:Uint8Array;rawStages:Uint8Array;controls:Uint8Array;performance:Uint8Array;lod:Uint8Array;buttons:Uint8Array;shortcuts:Uint8Array[];macros:Uint8Array[];stages:{x:number;y:number}[];count:number;active:number;rate:number};
 const owners = new WeakMap<object,symbol>();
@@ -26,40 +24,6 @@ const equal = (a:Uint8Array,b:Uint8Array) => a.length === b.length && a.every((b
 const sameRows=(a:Uint8Array[],b:Uint8Array[])=>a.length===b.length&&a.every((row,i)=>equal(row,b[i]));
 const sameSnapshot=(a:Snapshot,b:Snapshot,includeMacros=true)=>a.profile===b.profile && (['system','rawStages','controls','performance','lod','buttons'] as const).every(key=>equal(a[key],b[key]))&&sameRows(a.shortcuts,b.shortcuts)&&(!includeMacros||sameRows(a.macros,b.macros));
 const macroSnapshot=(raw:Uint8Array)=>raw.slice(0,raw[31]>0&&raw[31]<=70?33+raw[31]*5:32);
-
-function bytes(report:HidReport):number {
-  if (!report || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (!item || !Number.isInteger(item.reportSize) || !Number.isInteger(item.reportCount) || item.reportSize < 1 || item.reportSize > 32 || item.reportCount < 1 || item.reportCount > 1024) return -1;
-    bits += item.reportSize*item.reportCount;
-  }
-  return bits % 8 === 0 ? bits/8 : -1;
-}
-function hasChannel(device:HidDevice):boolean {
-  if (!Array.isArray(device.collections) || !device.collections.length) return false;
-  const queue:{collection:HidCollection;depth:number;protectedAncestor:boolean}[] = device.collections.map(collection => ({collection,depth:0,protectedAncestor:false}));
-  let count=0;let input=0;let output=0;let valid=0;
-  while (queue.length) {
-    const {collection:c,depth,protectedAncestor} = queue.shift()!;
-    if (++count > 64 || depth > 8 || !c || !Array.isArray(c.children) || !Array.isArray(c.inputReports) || !Array.isArray(c.outputReports)) return false;
-    if (!Number.isInteger(c.usagePage) || c.usagePage < 0 || c.usagePage > 65535 || !Number.isInteger(c.usage) || c.usage < 0 || c.usage > 65535) return false;
-    const ins=c.inputReports.filter(r=>r?.reportId===8);const outs=c.outputReports.filter(r=>r?.reportId===8);
-    input+=ins.length;output+=outs.length;
-    if (!protectedAncestor && [0xff02,0xff04].includes(c.usagePage) && c.usage===2 && ins.length===1 && outs.length===1 && bytes(ins[0])===16 && bytes(outs[0])===16) valid++;
-    queue.push(...c.children.map(collection=>({collection,depth:depth+1,protectedAncestor:protectedAncestor || c.usagePage<0xff00})));
-  }
-  return valid===1 && input===1 && output===1;
-}
-export function matchEeprom16Adapter(device:HidDevice):Match|null {
-  if (!device || !Number.isInteger(device.vendorId) || !Number.isInteger(device.productId)) return null;
-  const vgn=VGN_EEPROM_CANDIDATES.find(row=>row.vendorId===device.vendorId && row.productId===device.productId);
-  const native=ATK_NATIVE_CANDIDATES.find(row=>row.vendorId===device.vendorId && row.productId===device.productId);
-  const candidate=vgn ?? ATK_EEPROM_CANDIDATES.find(row=>row.vendorId===device.vendorId && row.productId===device.productId) ?? native;
-  if (!candidate || !hasChannel(device)) return null;
-  const family=vgn?'vgn':'atk';
-  return {family,candidate,adapterId:`${family}-eeprom-config`,model:candidate.model,vendorId:device.vendorId,productId:device.productId,connection:candidate.connection,hardwareVerified:false,writeMode:'experimental-device',evidence:[vgn?VGN_SOURCE:native===candidate?`ATK HUB 3.2.25 native source SHA256 ${ATK_NATIVE_SOURCE_SHA}`:ATK_SOURCE]};
-}
 
 class EepromSession extends EventTarget implements MouseSession {
   private closer?:()=>Promise<void>;
@@ -103,6 +67,10 @@ class EepromSession extends EventTarget implements MouseSession {
       } else p.resolve(decodeEepromResponse(e.data,p.request));
     } catch(error) {this.end(asError(error));}
   };
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('EEPROM16 device closed before publication.');
+  }
   private check():void {
     if (this.failure) throw this.failure;
     if (!this.consent) throw new Error('Confirm access before reading mouse settings.');
@@ -255,7 +223,7 @@ class EepromSession extends EventTarget implements MouseSession {
       ...(sleepKnown?{sleepTimeout:{current:seconds/60,min:profile.sleepSeconds[0]/60,max:profile.sleepSeconds.at(-1)!/60,step:1/6,values:profile.sleepSeconds.map(value=>value/60)}}:{}),
       pollingRate:{current:rate,options},activeDpiStage:{current:active+1,options:Array.from({length:count},(_,i)=>i+1)},
       telemetry:{...(snapshot.profile===null?{}:{activeProfile:snapshot.profile}),dpiX:stages[active].x,dpiY:stages[active].y,dpiStages:stages,activeStage:active+1,pollingRateHz:rate}};
-    this.lastSnapshot=structuredClone(snapshot);this.state=structuredClone(state);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.lastSnapshot=structuredClone(snapshot);this.state=structuredClone(state);this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.checkOpen();return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{if(!this.state){await this.open();await this.identify(true);}return this.publish(await this.snapshot());});}
   read():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{if(!this.state)throw new Error('Connect the mouse first.');await this.identify(false);return this.publish(await this.snapshot());});}

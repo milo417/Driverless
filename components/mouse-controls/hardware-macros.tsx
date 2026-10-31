@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, Download, Search, Trash2 } from 'lucide-react';
-import { downloadJson, type DeviceRuntimeState } from '@/lib/hid';
+import { downloadJson, type DeviceRuntimeState } from '@/lib/hid-client';
 import { exportMacroDrafts, macroDraftHasConflict, macroDraftScope, rememberMacroDraft, reviewMacroDraft, type MacroDraftCache } from '@/lib/protocols/macro-drafts';
 import type { DeviceMacroEvent, DeviceMacroStore } from '@/lib/protocols/settings-types';
 import { canApplyHardwareCommand, hasHardwareCommandChange, type HardwareCommand } from '@/lib/protocols/hardware-commands';

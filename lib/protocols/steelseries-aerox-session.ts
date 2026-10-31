@@ -1,14 +1,21 @@
+import { matchSteelSeriesAerox3Adapter } from './steelseries-aerox-match';
+export { matchSteelSeriesAerox3Adapter } from './steelseries-aerox-match';
 import { createHidCloser } from './hid-close';
 import { aeroxButtonCapabilities, decodeAeroxButtons, encodeAeroxButton } from './steelseries-aerox-buttons';
 import { AEROX3_REACTIVE_GROUP, aeroxReactiveGroup, decodeAeroxReactive, encodeAeroxReactive } from './steelseries-aerox-reactive';
-import type { HidApi, HidDevice, HidReport } from '../hid';
-import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
+import type { HidApi, HidDevice } from '../hid';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
 import {
   AEROX3, AEROX3_BRIGHTNESS_GROUP, aeroxCommand, aeroxDpi, aeroxInput, aeroxPolling, aeroxReply,
   decodeAeroxTable, encodeAeroxActiveStage, encodeAeroxBrightness, encodeAeroxDpi,
   encodeAeroxPolling, encodeAeroxTable, sameAeroxConfig, verifyAeroxAck,
   verifyAeroxFirmware, verifyAeroxSlot, type AeroxConfig, type AeroxEdit,
 } from './steelseries-aerox-codec';
+
+interface AeroxSnapshot { firmware: Uint8Array; config: AeroxConfig }
+function sameAeroxSnapshot(a: AeroxSnapshot, b: AeroxSnapshot): boolean {
+  return a.firmware.length === b.firmware.length && a.firmware.every((value, index) => value === b.firmware[index]) && sameAeroxConfig(a.config, b.config);
+}
 
 interface OutputDevice extends HidDevice, EventTarget {
   opened: boolean;
@@ -18,18 +25,6 @@ interface OutputDevice extends HidDevice, EventTarget {
 }
 const OWNERS = new WeakMap<object, symbol>();
 class EditNeedsRead extends Error {}
-function exactReport(reports: HidReport[], bytes: number): boolean {
-  return Array.isArray(reports) && reports.length === 1 && reports[0]?.reportId === 0 &&
-    Array.isArray(reports[0].items) && reports[0].items.length === 1 && reports[0].items[0]?.reportSize === 8 && reports[0].items[0]?.reportCount === bytes;
-}
-export function matchSteelSeriesAerox3Adapter(device: HidDevice): RuntimeAdapterMatch | null {
-  if (!device || device.vendorId !== AEROX3.vendorId || device.productId !== AEROX3.productId || !Array.isArray(device.collections) || device.collections.length !== 1) return null;
-  const channel = device.collections[0];
-  if (!channel || channel.usagePage !== 0xffc0 || channel.usage !== 1 || !Array.isArray(channel.children) || channel.children.length ||
-    !exactReport(channel.inputReports, 64) || !exactReport(channel.outputReports, 64) || !exactReport(channel.featureReports, 514)) return null;
-  return { adapterId: 'steelseries-aerox3', model: AEROX3.model, vendorId: AEROX3.vendorId, productId: AEROX3.productId,
-    connection: 'wired', hardwareVerified: false, writeMode: 'experimental-device', evidence: [AEROX3.source] };
-}
 
 class AeroxSession extends EventTarget implements MouseSession {
   private readonly token = Symbol('steelseries-aerox3');
@@ -41,7 +36,7 @@ class AeroxSession extends EventTarget implements MouseSession {
   private closer?: () => Promise<void>;
   private owned = false;
   private failure?: Error;
-  private displayed?: AeroxConfig;
+  private displayed?: AeroxSnapshot;
   private pending?: { command: number; resolve: (bytes: Uint8Array) => void; reject: (error: Error) => void };
 
   constructor(private readonly device: OutputDevice, private readonly options: MouseSessionOptions) {
@@ -150,7 +145,13 @@ class AeroxSession extends EventTarget implements MouseSession {
   private query(command: number, ...parameters: number[]): Promise<Uint8Array> {
     return this.exchange(aeroxCommand(command, ...parameters));
   }
-  private async readConfig(): Promise<AeroxConfig> {
+  private async readFirmware(): Promise<Uint8Array> {
+    const firmware = await this.query(0x90);
+    verifyAeroxFirmware(firmware);
+    return firmware;
+  }
+  private async readConfig(): Promise<AeroxSnapshot> {
+    const firmware = await this.readFirmware();
     const table = decodeAeroxTable(await this.query(0xad));
     for (let slot = 0; slot < 5; slot++) verifyAeroxSlot(await this.query(0xac, slot), table, slot);
     if (aeroxReply(await this.query(0xae), 0xae, 1)[0] !== table.active) throw new Error('Aerox active-stage read disagrees with the DPI table.');
@@ -158,16 +159,19 @@ class AeroxSession extends EventTarget implements MouseSession {
     const brightness = aeroxReply(await this.query(0xa3), 0xa3, 1)[0];
     const buttons = decodeAeroxButtons(await this.query(0xaa));
     const reactive = decodeAeroxReactive(await this.query(0xa6));
-    return { table, pollingCode, brightness, buttons, reactive };
+    const afterFirmware = await this.readFirmware();
+    if (!firmware.every((value, index) => value === afterFirmware[index])) throw new Error('Aerox full firmware identity changed during the read.');
+    return { firmware, config: { table, pollingCode, brightness, buttons, reactive } };
   }
-  private async stableConfig(): Promise<AeroxConfig> {
+  private async stableConfig(): Promise<AeroxSnapshot> {
     const first = await this.readConfig();
     const second = await this.readConfig();
-    if (!sameAeroxConfig(first, second)) throw new EditNeedsRead('Aerox settings changed during read. Read again before editing.');
+    if (!sameAeroxSnapshot(first, second)) throw new EditNeedsRead('Aerox settings changed during read. Read again before editing.');
     return second;
   }
-  private publish(config: AeroxConfig): DeviceRuntimeState {
+  private publish(snapshot: AeroxSnapshot): DeviceRuntimeState {
     this.connected();
+    const config = snapshot.config;
     const stages = config.table.codes.slice(0, config.table.count).map(aeroxDpi);
     const stageIds = stages.map((_, index) => index + 1);
     const current = stages[config.table.active];
@@ -196,8 +200,9 @@ class AeroxSession extends EventTarget implements MouseSession {
     const reactive = aeroxReactiveGroup(config.reactive);
     if (reactive) state.settingGroups!.push(reactive);
     else state.featureIssues!.push({ feature: 'lighting', message: 'Aerox returned invalid reactive-lighting flags. Other independently read settings remain available.' });
-    this.displayed = structuredClone(config);
+    this.displayed = structuredClone(snapshot);
     this.dispatchEvent(new CustomEvent('statechange', { detail: structuredClone(state) }));
+    this.connected();
     return structuredClone(state);
   }
   connect(): Promise<DeviceRuntimeState> {
@@ -209,7 +214,6 @@ class AeroxSession extends EventTarget implements MouseSession {
         this.device.addEventListener('inputreport', this.onInput);
         await this.io(() => { this.opening = this.device.open(); return this.opening; });
         await this.delay(500);
-        verifyAeroxFirmware(await this.query(0x90));
       }
       return this.publish(await this.stableConfig());
     });
@@ -220,23 +224,24 @@ class AeroxSession extends EventTarget implements MouseSession {
       if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for Aerox writes.');
       if (!this.displayed) throw this.failure ?? new Error('Read Aerox settings before editing.');
       const snapshot = structuredClone(this.displayed);
-      const edit = build(snapshot);
+      const edit = build(snapshot.config);
       return this.enqueue(() => this.write(snapshot, edit));
     } catch (error) { return Promise.reject(error); }
   }
-  private async write(snapshot: AeroxConfig, edit: AeroxEdit): Promise<DeviceRuntimeState> {
+  private async write(snapshot: AeroxSnapshot, edit: AeroxEdit): Promise<DeviceRuntimeState> {
     if (!this.displayed) throw new EditNeedsRead('Read Aerox settings before editing.');
+    const expected: AeroxSnapshot = { firmware: snapshot.firmware.slice(), config: edit.expected };
     const before = await this.stableConfig();
-    if (!sameAeroxConfig(before, snapshot)) throw new EditNeedsRead('Aerox settings changed since display. Read again before editing.');
-    if (sameAeroxConfig(before, edit.expected)) return this.publish(before);
+    if (!sameAeroxSnapshot(before, snapshot)) throw new EditNeedsRead('Aerox settings changed since display. Read again before editing.');
+    if (sameAeroxSnapshot(before, expected)) return this.publish(before);
     verifyAeroxAck(await this.exchange(edit.frame), edit.frame[0]);
     await this.delay(50);
-    if (!sameAeroxConfig(await this.stableConfig(), edit.expected)) throw new EditNeedsRead('Aerox live readback mismatch. No save was sent. Read again before editing.');
+    if (!sameAeroxSnapshot(await this.stableConfig(), expected)) throw new EditNeedsRead('Aerox live readback mismatch. No save was sent. Read again before editing.');
     // SAVE ACK does not certify nonvolatile persistence.
     verifyAeroxAck(await this.query(0x11), 0x11);
     await this.delay(200);
     const after = await this.stableConfig();
-    if (!sameAeroxConfig(after, edit.expected)) throw new EditNeedsRead('Aerox post-save readback mismatch. Read again before editing.');
+    if (!sameAeroxSnapshot(after, expected)) throw new EditNeedsRead('Aerox post-save readback mismatch. Read again before editing.');
     return this.publish(after);
   }
   setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
@@ -268,7 +273,7 @@ class AeroxSession extends EventTarget implements MouseSession {
   async disconnect(): Promise<void> { this.cancel(); await this.close(); }
 }
 
-// Registry uses this exact factory; firmware gating stays inside connect().
+// Registry uses this exact factory; every configuration observation refreshes the exact firmware gate.
 export function createSteelSeriesAerox3Session(device: HidDevice, options: MouseSessionOptions = {}): MouseSession {
   const output = device as OutputDevice;
   if (!matchSteelSeriesAerox3Adapter(device) || !['open', 'close', 'sendReport', 'addEventListener', 'removeEventListener'].every(key => typeof output[key as keyof OutputDevice] === 'function')) throw new Error('No reviewed Aerox 3 adapter matches this HID device.');

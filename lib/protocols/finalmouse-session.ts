@@ -1,20 +1,16 @@
+import { type FinalmouseAdapterMatch, matchFinalmouseAdapter } from './finalmouse-match';
+export { type FinalmouseAdapterMatch, matchFinalmouseAdapter } from './finalmouse-match';
 import { createHidCloser } from './hid-close';
-import { FINALMOUSE_DEVICES } from './adapter-metadata';
-import type { HidApi, HidCollection, HidDevice, HidReport } from '../hid';
-import type { DeviceSettingGroup } from './settings-types';
-import { decodeFinalmouseValue, decodeFinalmouseColor, decodeFinalmouseClickModes, decodeFinalmouseActuation, decodeFinalmouseMsp, decodeFinalmouseFirmware, encodeFinalmouseRead, encodeFinalmouseWrite, encodeFinalmouseColorWrite, encodeFinalmouseClickModesWrite, encodeFinalmouseActuationWrite, finalmouseActuationMmToUm, finalmouseActuationUmToMm, FINALMOUSE_DPI_LIMITS, FINALMOUSE_BASE_RATES, FINALMOUSE_BHOP_MODES, FINALMOUSE_BHOP_WINDOWS_MS, FINALMOUSE_ULX_LED_MODES, FINALMOUSE_SLX_LED_MODES, finalmouseCommand, finalmouseFirmwareSupportsBhop, type FinalmouseFamily, type FinalmouseRead, type FinalmouseSetting, type FinalmouseFirmware, type FinalmouseColor, type FinalmouseClickModes, type FinalmouseActuation, type FinalmouseMsp } from './finalmouse-codec';
 
-export interface FinalmouseAdapterMatch {
-  adapterId:'finalmouse-xpanel-config'; model:string; vendorId:number; productId:number;
-  connection:'wired' | 'receiver'; family:FinalmouseFamily; outputReportId:number; inputReportId:number;
-  hardwareVerified:false; writeMode:'experimental-device'; evidence:string[];
-}
+import type { HidApi, HidDevice } from '../hid';
+import type { DeviceSettingGroup } from './settings-types';
+import { decodeFinalmouseValue, decodeFinalmouseColor, decodeFinalmouseClickModes, decodeFinalmouseActuation, decodeFinalmouseMsp, decodeFinalmouseFirmware, encodeFinalmouseRead, encodeFinalmouseWrite, encodeFinalmouseColorWrite, encodeFinalmouseClickModesWrite, encodeFinalmouseActuationWrite, finalmouseActuationMmToUm, finalmouseActuationUmToMm, FINALMOUSE_DPI_LIMITS, FINALMOUSE_BASE_RATES, FINALMOUSE_BHOP_MODES, FINALMOUSE_BHOP_WINDOWS_MS, FINALMOUSE_ULX_LED_MODES, FINALMOUSE_SLX_LED_MODES, finalmouseCommand, finalmouseFirmwareSupportsBhop, type FinalmouseRead, type FinalmouseSetting, type FinalmouseFirmware, type FinalmouseColor, type FinalmouseClickModes, type FinalmouseActuation, type FinalmouseMsp } from './finalmouse-codec';
 export interface FinalmouseDeviceState {
   adapterId:'finalmouse-xpanel-config'; model:string; protocolVersion:string;
   connection:'wired' | 'receiver'; hardwareVerified:false; identityVerified:false;
   writeMode:'experimental-device'; evidenceLevel:'source-reviewed-synthetic-tested';
   dpi:{current:number; min:number; max:number; step:number};
-  pollingRate:{current:number; options:number[]};
+  pollingRate?:{current:number; options:number[]};
   liftOffDistance?:{current:number; options:number[]};
   motionSync?:{current:boolean};
   settingGroups?:DeviceSettingGroup[];
@@ -56,43 +52,7 @@ const sameSnapshot = (a:Snapshot, b:Snapshot) => (['dpi','polling-rate','lift-of
   && sameColor(a['indicator-color'], b['indicator-color']) && sameModes(a['click-mode'],b['click-mode']) && sameActuation(a['tmr-actuation'],b['tmr-actuation']) && sameMsp(a['tmr-msp'],b['tmr-msp'])
   && JSON.stringify(a['mouse-firmware']?.raw) === JSON.stringify(b['mouse-firmware']?.raw);
 
-const SOURCE = 'https://xpanel.finalmouse.com/_app/immutable/chunks/';
-
 const OWNERS = new WeakMap<object, symbol>();
-
-function reportBytes(report:HidReport):number {
-  if (!Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (!item || !Number.isInteger(item.reportSize) || !Number.isInteger(item.reportCount) || item.reportSize < 1 || item.reportSize > 32 || item.reportCount < 1 || item.reportCount > 1024) return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
-}
-
-export function matchFinalmouseAdapter(device:HidDevice):FinalmouseAdapterMatch | null {
-  if (!device || device.vendorId !== 0x361d || !Number.isInteger(device.productId) || !Array.isArray(device.collections)) return null;
-  const model = FINALMOUSE_DEVICES[device.productId];
-  if (!model) return null;
-  const outputReportId = model[2] === 'slx' ? 1 : 4;
-  const inputReportId = model[2] === 'slx' ? 2 : 5;
-  const pending:{collection:HidCollection; depth:number; protectedParent:boolean}[] = device.collections.map(collection => ({collection, depth:0, protectedParent:collection?.usagePage < 0xff00}));
-  let visited = 0; let matches = 0; let inputs = 0; let outputs = 0;
-  while (pending.length) {
-    const {collection, depth, protectedParent} = pending.shift()!;
-    if (++visited > 64 || depth > 8 || !collection || !Array.isArray(collection.inputReports) || !Array.isArray(collection.outputReports) || !Array.isArray(collection.children)) return null;
-    if (!Number.isInteger(collection.usagePage) || collection.usagePage < 0 || collection.usagePage > 65535 || !Number.isInteger(collection.usage) || collection.usage < 0 || collection.usage > 65535) return null;
-    const inReports = collection.inputReports.filter(report => report?.reportId === inputReportId);
-    const outReports = collection.outputReports.filter(report => report?.reportId === outputReportId);
-    inputs += inReports.length; outputs += outReports.length;
-    const vendor = model[2] === 'slx' ? collection.usagePage === 0xff00 : collection.usagePage >= 0xff00;
-    if (!protectedParent && vendor && inReports.length === 1 && outReports.length === 1 && reportBytes(inReports[0]) === 63 && reportBytes(outReports[0]) === 63) matches++;
-    pending.push(...collection.children.map(child => ({collection:child, depth:depth + 1, protectedParent:protectedParent || collection.usagePage < 0xff00})));
-  }
-  if (matches !== 1 || inputs !== 1 || outputs !== 1) return null;
-  return {adapterId:'finalmouse-xpanel-config', model:model[0], connection:model[1], family:model[2], vendorId:device.vendorId, productId:device.productId,
-    outputReportId, inputReportId, hardwareVerified:false, writeMode:'experimental-device', evidence:[`${SOURCE}ZBMmZATE.js`, `${SOURCE}B8wiu7R1.js`, `${SOURCE}Do-R1UTi.js`]};
-}
 
 class Session extends EventTarget implements FinalmouseSession {
   private readonly token = Symbol('finalmouse-session');
@@ -144,6 +104,10 @@ class Session extends EventTarget implements FinalmouseSession {
     }
   };
 
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('Finalmouse device closed before publication.');
+  }
   private check():void {
     if (this.failure) throw this.failure;
     if (!this.consent) throw new Error('Explicit confirmation is required for experimental Finalmouse reads.');
@@ -332,9 +296,15 @@ class Session extends EventTarget implements FinalmouseSession {
     this.eightKhzObserved ||= pollingRateHz === 8000;
     const state:FinalmouseDeviceState = {adapterId:'finalmouse-xpanel-config', model:this.match.model, protocolVersion:`Finalmouse ${this.match.family.toUpperCase()} control`, connection:this.match.connection,
       hardwareVerified:false, identityVerified:false, writeMode:'experimental-device', evidenceLevel:'source-reviewed-synthetic-tested', dpi:{current:dpi, ...FINALMOUSE_DPI_LIMITS},
-      pollingRate:{current:pollingRateHz, options:[...FINALMOUSE_BASE_RATES, ...(this.eightKhzObserved && (motion !== 1 || pollingRateHz === 8000) ? [8000] : [])]},
-      ...(lod !== undefined && [1,2].includes(lod) ? {liftOffDistance:{current:lod, options:[1,2]}} : {}),
-      ...(pollingRateHz !== 8000 && motion !== undefined && [0,1].includes(motion) ? {motionSync:{current:motion === 1}} : {}),
+      // XPanel exposes PerfectPolling as SLX status, and restricts the polling
+      // selector and MotionSync toggle to ULX. Keep SLX GETs for telemetry and
+      // snapshot preservation without granting writes from a legacy echo.
+      ...(this.match.family === 'ulx' ? {pollingRate:{current:pollingRateHz, options:[...FINALMOUSE_BASE_RATES, ...(this.eightKhzObserved && (motion !== 1 || pollingRateHz === 8000) ? [8000] : [])]}} : {}),
+      // Current XPanel ignores legacy 0x15 replies for SLX and routes mouse
+      // presets through PAW_LOD (0x19). A legacy echo cannot establish a writable
+      // SLX capability; retain it in the snapshot without granting edit access.
+      ...(this.match.family === 'ulx' && lod !== undefined && [1,2].includes(lod) ? {liftOffDistance:{current:lod, options:[1,2]}} : {}),
+      ...(this.match.family === 'ulx' && pollingRateHz !== 8000 && motion !== undefined && [0,1].includes(motion) ? {motionSync:{current:motion === 1}} : {}),
       telemetry:{dpiX:dpi, dpiY:dpi, pollingRateHz,...(snapshot['mouse-firmware']?.text ? {firmware:snapshot['mouse-firmware'].text} : {})}};
     const groups:DeviceSettingGroup[] = [];
     if (this.supportsBhop(snapshot)) {
@@ -371,7 +341,7 @@ class Session extends EventTarget implements FinalmouseSession {
     if (groups.length) state.settingGroups = groups;
     this.snapshot = structuredClone(snapshot);
     this.state = structuredClone(state);
-    this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
+    this.checkOpen();this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));this.checkOpen();
     return structuredClone(state);
   }
 
@@ -379,10 +349,11 @@ class Session extends EventTarget implements FinalmouseSession {
   read():Promise<FinalmouseDeviceState> { return this.enqueue(async () => this.publish(await this.readSnapshot())); }
   private setValue(operation:FinalmouseSetting, value:number, consent?:{confirm:true}):Promise<FinalmouseDeviceState> {
     if (consent?.confirm !== true) return Promise.reject(new Error('Explicit confirmation is required for Finalmouse writes.'));
+    if (this.match.family === 'slx' && (operation === 'polling-rate' || operation === 'motion-sync')) return Promise.reject(new Error('Finalmouse Starlight X polling rate and MotionSync are unavailable for editing with PerfectPolling.'));
     try { encodeFinalmouseWrite(operation, value); } catch (error) { return Promise.reject(error); }
     if (!this.state || !this.snapshot) return Promise.reject(this.failure ?? new Error('Connect the Finalmouse device first.'));
-    if (operation === 'polling-rate' && !this.state.pollingRate.options.includes(value)) return Promise.reject(new Error('Finalmouse polling rate requires firmware evidence and compatible MotionSync settings.'));
-    if (operation === 'lift-off-distance' && !this.state.liftOffDistance) return Promise.reject(new Error('Finalmouse lift-off distance is unavailable in the displayed settings.'));
+    if (operation === 'polling-rate' && !this.state.pollingRate?.options.includes(value)) return Promise.reject(new Error('Finalmouse polling rate requires firmware evidence and compatible MotionSync settings.'));
+    if (operation === 'lift-off-distance' && (this.match.family !== 'ulx' || !this.state.liftOffDistance)) return Promise.reject(new Error('Finalmouse lift-off distance is unavailable in the displayed settings.'));
     if (operation === 'motion-sync' && !this.state.motionSync) return Promise.reject(new Error('Finalmouse MotionSync is unavailable in the displayed settings.'));
     if (operation === 'indicator-mode' && !this.state.settingGroups?.some(group => group.id === 'receiverLedMode')) return Promise.reject(new Error('Finalmouse receiver indicator mode is unavailable in the displayed settings.'));
     const groupId = operation === 'bhop-mode' ? 'bhopMode' : operation === 'bhop-passthrough' ? 'bhopPassthrough' : undefined;
@@ -394,7 +365,7 @@ class Session extends EventTarget implements FinalmouseSession {
       if (!sameSnapshot(before, displayed)) throw new Error('Finalmouse settings changed since they were displayed. Read them again before editing.');
       // Keep the separately established 8 kHz policy: Bhop firmware support does
       // not prove the receiver/radio firmware combination supports that rate.
-      if (operation === 'polling-rate' && !this.state.pollingRate.options.includes(value)) throw new Error('Finalmouse polling rate requires firmware evidence.');
+      if (operation === 'polling-rate' && !this.state.pollingRate?.options.includes(value)) throw new Error('Finalmouse polling rate requires firmware evidence.');
       if (before[operation] === value) return this.publish(before);
       await this.write(operation, value);
       await this.verifyReadback(operation, value, () => this.query(operation));

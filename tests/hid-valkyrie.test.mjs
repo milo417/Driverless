@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test,{after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
-const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}});
+const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 after(()=>vite.close());
 const {VALKYRIE_CANDIDATES}=await vite.ssrLoadModule('/lib/protocols/valkyrie-candidates.ts');
 const codec=await vite.ssrLoadModule('/lib/protocols/valkyrie-codec.ts');
@@ -18,7 +18,7 @@ class Device extends EventTarget {
     super();this.productId=candidate.productId;this.modelId=candidate.modelIds[0];this.candidate=candidate;
     this.dpi=new Uint8Array(64);this.dpi.set([0x90,0xa5,this.active,0xc7,0x18,0x2b,0x3c,0x4d]);
     const view=new DataView(this.dpi.buffer),xs=[400,800,1600,0,3200,6400,0,0],ys=[400,800,1200,0,3200,6400,0,0];
-    for(let i=0;i<8;i++){view.setUint16(8+i*2,xs[i],true);view.setUint16(24+i*2,ys[i],true);this.dpi.set([i+1,0x55+i,0x90+i],40+i*3);}
+    for(let i=0;i<8;i++){view.setUint16(8+i*2,xs[i],true);view.setUint16(24+i*2,ys[i],true);if(i<6)this.dpi.set([i+1,0x55+i,0x90+i],40+i*3);}
   }
   async open(){this.opens++;if(this.onOpen)return this.onOpen();this.opened=true;}
   async close(){this.closes++;if(this.onClose)return this.onClose();this.opened=false;}
@@ -299,5 +299,61 @@ for(const fault of ['ignored','neighbor','profile','model','lost-read'])test(`Va
     d.onReceive=(q,reply)=>{if(written&&fault==='lost-read'&&q[0]===0x93)reply[0]=0xff;};
     await assert.rejects(async()=>s.setSettingGroup('valkyrie-ripple',{enabled:1},consent),/readback|verified/);
     assert.equal(publications,0);assert.equal(d.writes.length,1);await assert.rejects(s.read());
+  }finally{await s.disconnect();}
+});
+
+// Synchronous publication callbacks may close the session before the method returns.
+for (const [publicationModel, publicationOptions] of [['Valkyrie', {}]]) for (const operation of ['connect', 'read', 'write', 'no-op']) test(`${publicationModel} publication cancellation wave5 ${operation}`, async () => {
+  const device = new Device(); Object.assign(device, publicationOptions);
+  const metrics = {io:0, closes:0, disconnects:0, published:0, cancelledAt:0};
+  const mutations = () => device.writes.length;
+  const edit = (s, state, changed) => s.setMotionSync(changed ? !state.motionSync.current : state.motionSync.current, {confirm:true});
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { metrics.io++; return original(...args); };
+  }
+  const close = device.close.bind(device); device.close = (...args) => { metrics.closes++; return close(...args); };
+  const s = session(device);
+  s.addEventListener('disconnect', () => metrics.disconnects++);
+  let state;
+  try {
+    if (operation !== 'connect') state = await s.connect();
+    const writesBefore = mutations();
+    s.addEventListener('statechange', event => { state ??= event.detail; metrics.published++; metrics.cancelledAt = metrics.io; s.cancel(); });
+    const pending = operation === 'connect' ? s.connect() : operation === 'read' ? s.read() : edit(s, state, operation === 'write');
+    await assert.rejects(pending, /cancel/i);
+    assert.equal(metrics.published, 1); assert.equal(metrics.disconnects, 1);
+    assert.equal(metrics.io, metrics.cancelledAt, 'No protocol I/O after publication cancellation');
+    if (operation === 'write') assert.ok(mutations() > writesBefore, 'Changed intent exercises native SET');
+    else assert.equal(mutations(), writesBefore, 'Connect/read/no-op do not issue setting writes');
+    const stoppedAt = metrics.io;
+    await assert.rejects(s.read(), /cancel/i); await assert.rejects(s.connect(), /cancel/i);
+    if (state) await assert.rejects(edit(s, state, true));
+    s.cancel(); await s.disconnect(); await s.disconnect();
+    assert.equal(metrics.io, stoppedAt); assert.equal(metrics.published, 1);
+    assert.equal(metrics.disconnects, 1); assert.equal(metrics.closes, 1); assert.equal(device.opened, false);
+  } finally { await s.disconnect(); }
+});
+
+for(const candidate of VALKYRIE_CANDIDATES)for(let offset=58;offset<64;offset++)test(`Valkyrie ${candidate.modelIds[0]} hidden RGB byte ${offset} withholds DPI writes and preserves observed eight slots`,async()=>{
+  const d=new Device(candidate);d.dpi[offset]=1;const before=d.dpi.slice(),s=session(d);
+  try{
+    const state=await s.connect(),io=d.sends.length;
+    assert.equal(state.dpi,undefined);assert.equal(state.dpiTable,undefined);assert.equal(state.activeDpiStage,undefined);assert.equal(state.telemetry.dpiStages.length,8);
+    assert.deepEqual(state.telemetry.dpiStages.slice(6),[{x:0,y:0},{x:0,y:0}]);
+    assert.ok((state.settingGroups??[]).every(group=>!/^valkyrie-(color|axes)-/.test(group.id)));
+    await assert.rejects(s.setDpi(1200,consent));await assert.rejects(s.setDpiStage(3,2000,consent));await assert.rejects(s.setActiveDpiStage(3,consent));
+    await assert.rejects(s.setSettingGroup('valkyrie-color-3',{r:18,g:52,b:86},consent));await assert.rejects(s.setSettingGroup('valkyrie-axes-3',{x:800,y:1200},consent));
+    assert.equal(d.sends.length,io);assert.equal(d.writes.length,0);assert.deepEqual(d.dpi,before);
+    await s.setPollingRate(500,consent);assert.equal(d.writes.length,1);assert.equal(d.writes[0][0],8);assert.deepEqual(d.dpi,before);
+  }finally{await s.disconnect();}
+});
+for(const candidate of VALKYRIE_CANDIDATES)test(`Valkyrie ${candidate.modelIds[0]} zero hidden tail still permits scalar/group edits beside a disabled visible row`,async()=>{
+  const d=new Device(candidate),s=session(d);try{
+    const state=await s.connect();assert.deepEqual(state.telemetry.dpiStages[3],{x:0,y:0});assert.equal(state.telemetry.dpiStages.length,8);assert.equal(state.dpiTable,undefined);
+    assert.ok(state.dpi);assert.deepEqual(state.dpi.editableStages,[1,2,3,5,6]);assert.ok(state.settingGroups.some(group=>group.id==='valkyrie-color-3'));
+    await s.setDpi(1200,consent);await s.setSettingGroup('valkyrie-color-3',{r:18,g:52,b:86},consent);
+    if(candidate.independentAxes)await s.setSettingGroup('valkyrie-axes-3',{x:800,y:1200},consent);
+    const after=await s.read();assert.deepEqual(after.telemetry.dpiStages[3],{x:0,y:0});assert.equal(after.telemetry.dpiStages.length,8);assert.equal(after.dpiTable,undefined);
+    assert.ok(d.writes.every(packet=>packet[0]===16&&[20,21,22,23,36,37,38,39,58,59,60,61,62,63].every(offset=>packet[offset]===0)));
   }finally{await s.disconnect();}
 });

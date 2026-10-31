@@ -1,0 +1,94 @@
+{
+  "status": "integrated-and-targeted-verified",
+  "problem": "Legacy Rival3 only queried firmware on first connect; subsequent read and all5setting writers trusted cached0.81.",
+  "baseline": {
+    "tests": 18,
+    "failed": 18,
+    "failure": "Expected firmware rejection; operation fulfilled",
+    "log": ".mouselab-local/strengthen-goal-20261021/rival3-legacy-firmware-refresh/baseline-tests.log"
+  },
+  "prepared": {
+    "newMatrix": {
+      "tests": 64,
+      "pass": 64
+    },
+    "existingSuite": {
+      "tests": 21,
+      "pass": 21
+    },
+    "typescript": 0,
+    "eslint": 0,
+    "combinedFinal": {
+      "tests": 85,
+      "pass": 85,
+      "log": ".mouselab-local/strengthen-goal-20261021/rival3-legacy-firmware-refresh/prepared-final-tests.log"
+    }
+  },
+  "scope": "Reported firmware revision0.81 only, not image authentication or physical firmware transition proof; exact32B framing preserved; no hardware I/O; production frozen unchanged",
+  "files": {
+    "baseline": {
+      "lib/protocols/steelseries-session.ts": "56f099cc819229b0ecd26a02e8ade8de61f8af1be2d49f7e4d042109f4e7912f",
+      "lib/protocols/steelseries-codec.ts": "7040c94b212a170ad7e67280804c8a1377318e6162d8af7fbb5fe71862a22635"
+    },
+    "prepared": {
+      "lib/protocols/steelseries-session.ts": "d89c738f4c9df9fe429aaf9766b98b24903f1477fc401298acbab25273add870",
+      "lib/protocols/steelseries-codec.ts": "04ab33fd668951d45b4068ac46e6502c0bebd72d886b28a984685f30e4b5c74b"
+    },
+    "status": "prepared overlay only; production frozen for full verify"
+  },
+  "inputCaptureBaseline": {
+    "tests": 3,
+    "pass": 1,
+    "fail": 2,
+    "invalidSetupLogsExcluded": [
+      "input-fixture-setup-error.log",
+      "input-loader-setup-error.log"
+    ]
+  },
+  "independentFirmwareOnlyReview": {
+    "status": "review-complete",
+    "overlayNewConfirmedDefects": [],
+    "preExistingConfirmedFindings": [
+      {
+        "id": "legacy-rival3-dpi-dynamic-getters",
+        "codec": "lib/protocols/steelseries-codec.ts:55-56",
+        "sessionReviewedCopy": "reviewed-session.ts:186-187",
+        "observed": "first400/400 becomes800 written and saved; codec independently validates400/400 but encodes800",
+        "implemented": false,
+        "scope": "API accessor objects, not an ordinary UI race claim"
+      }
+    ],
+    "nativeChecks": 19,
+    "independentReportedNodeTests": 45,
+    "independentFailedTests": 0,
+    "defectReproductionsIncluded": 2,
+    "hardwareIO": false,
+    "vendorExecution": false,
+    "productionEdited": false,
+    "parentPreparedOrMatrixEdited": false,
+    "reviewedOverlaySha256": "b5304045e4774d8acd7474a40184ea3e2f07d4f299c4a573ac0b5e806e2beea0",
+    "files": {
+      "reviewed-session.ts": "b5304045e4774d8acd7474a40184ea3e2f07d4f299c4a573ac0b5e806e2beea0",
+      "replay.test.mjs": "614a03bb982662c9860734e74ae359f51991a179ddb490cb7dcd641043ed26fc",
+      "replay.tap": "4aa4b1e0d4498c268a755c23e6fa1a66c5b27f4de69f981a373e5c445629e523",
+      "verify-native.py": "9f5b38e0a4f0ea99882b0007a9ec783fbc4ac7a9cec454ec3f8f2397600850f2",
+      "native-result.json": "7f7451f7eff10d0521e363ff1dcc1153e06f688dc8a9c81f59c120444c53ebb6",
+      "report.md": "8d4b636e5a1fc7014c495d96a99c5bda723c097c8da0d9f30d46d61042916048"
+    }
+  },
+  "integratedFiles": {
+    "lib/protocols/steelseries-session.ts": "d89c738f4c9df9fe429aaf9766b98b24903f1477fc401298acbab25273add870",
+    "lib/protocols/steelseries-codec.ts": "04ab33fd668951d45b4068ac46e6502c0bebd72d886b28a984685f30e4b5c74b",
+    "tests/hid-steelseries.test.mjs": "6e5ec3a072e9880d33a5c25446664513ab578d8233a931112335702476b35dbc"
+  },
+  "integratedValidation": {
+    "tests": 85,
+    "pass": 85,
+    "fail": 0,
+    "skipped": 0,
+    "log": ".mouselab-local/strengthen-goal-20261021/rival3-legacy-firmware-refresh/integrated-tests.log",
+    "lintExit": 0,
+    "typescript": "Prepared source typecheck passed; integrated production source equals prepared source bytes",
+    "fullProjectScope": "Integrated after successful whole-project wave5 and not included in its7737test input snapshot"
+  }
+}

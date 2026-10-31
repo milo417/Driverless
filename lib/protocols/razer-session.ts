@@ -1,16 +1,13 @@
+import { type RazerAdapterMatch, matchRazerAdapter } from './razer-match';
+export { type RazerAdapterMatch, matchRazerAdapter } from './razer-match';
 import type { DeviceDpiTable, DeviceSettingGroup } from './settings-types';
 import type { DeviceRuntimeState } from './runtime';
 import { createHidCloser } from './hid-close';
-import { getRazerCandidate, type RazerCandidate } from './razer-candidates';
+import { type RazerCandidate } from './razer-candidates';
 import { encodeRazerCurrentDpiRead, encodeRazerCurrentDpiWrite, decodeRazerCurrentDpiReply } from './razer-current-dpi';
-import { getRazerFeatureAccess, getRazerAccessErrorMessage } from './razer-access';
+import { getRazerAccessErrorMessage } from './razer-access';
 import type { HidApi, HidDevice } from '../hid';
 import { RazerUnsupportedRead, decodeRazerMouseFirmware, razerRotationFirmwareSupported, decodeRazerRotation, decodeRazerSleepTimeout, decodeRazerCriticalLevel, decodeRazerReceiverIndicators, isRazerWrite, decodeRazerProximityState, decodeRazerProximityLift, decodeRazerProximityConfiguration, decodeRazerBattery, decodeRazerCharging, decodeRazerDpiStages, decodeRazerPolling, decodeRazerReply, encodeRazerRead, encodeRazerWrite, type RazerDpiStage, type RazerQuery, type RazerRead } from './razer-codec';
-
-export interface RazerAdapterMatch {
-  adapterId:RazerCandidate['adapterId']; model:string; vendorId:number; productId:number;
-  candidate:RazerCandidate; connection:'wired' | 'receiver'; writeMode:'experimental-device'; hardwareVerified:false; evidence:string[];
-}
 interface SmartTrackingState { state?:number; liftMode?:number; liftHeight?:number; configuration?:number[] }
 interface V4Settings { sleepSeconds?:number; criticalLevel?:number; indicators?:number[]; mouseFirmware?:number[]; rotation?:{state:number;rawAngle:number} }
 interface RazerConfiguration { stages:RazerDpiStage[]; activeStage:number; rate?:number; smartTracking?:SmartTrackingState; v4Settings?:V4Settings }
@@ -58,12 +55,6 @@ const configurationKey = (state:RazerDeviceState):string => JSON.stringify({
   activeStage:state.telemetry.activeStage, stages:state.telemetry.dpiStages, rate:state.pollingRate?.current, smartTracking:state.telemetry.smartTracking, v4Settings:state.telemetry.v4Settings,
 });
 const OWNERS = new WeakMap<object, symbol>();
-export function matchRazerAdapter(device:HidDevice):RazerAdapterMatch | null {
-  const candidate=device && getRazerCandidate(device.vendorId,device.productId);
-  if (!candidate || !getRazerFeatureAccess(device)) return null;
-  return {adapterId:candidate.adapterId, model:candidate.model, vendorId:device.vendorId, productId:device.productId, candidate,
-    connection:candidate.connection, writeMode:'experimental-device', hardwareVerified:false, evidence:[...candidate.evidence]};
-}
 
 class Session extends EventTarget implements RazerSession {
   private closer?:()=>Promise<void>;
@@ -97,6 +88,10 @@ class Session extends EventTarget implements RazerSession {
     if ((event as Event & {device:HidDevice}).device === this.device) this.end(new Error('Razer device disconnected.'));
   };
 
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('Razer device closed before publication.');
+  }
   private check():void {
     if (this.failure) throw this.failure;
     if (this.options.confirmRead !== true) throw new Error('Explicit confirmation is required for experimental Razer reads.');
@@ -253,7 +248,8 @@ class Session extends EventTarget implements RazerSession {
     this.familyConfiguration=structuredClone(current);
     this.state=structuredClone(state);
     this.refreshRequired=false;
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));
+    this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));
+    this.checkOpen();
     return structuredClone(state);
   }
 
@@ -367,7 +363,8 @@ class Session extends EventTarget implements RazerSession {
       telemetry:{...(smartTracking ? {smartTracking} : {}),...(v4Settings ? {v4Settings} : {}),...(v4Settings?.sleepSeconds===undefined ? {} : {sleepTimeoutSeconds:v4Settings.sleepSeconds}),dpiX:active.x, dpiY:active.y, dpiStages:stages, activeStage, ...(pollingRateHz===undefined ? {} : {pollingRateHz}), ...(batteryPercent===undefined ? {} : {batteryPercent}), ...(charging===undefined ? {} : {charging})}};
     this.state = structuredClone(state);
     this.refreshRequired = false;
-    this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
+    this.checkOpen();this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
+    this.checkOpen();
     return structuredClone(state);
   }
 
@@ -454,8 +451,15 @@ class Session extends EventTarget implements RazerSession {
   setDpiTable(stages:{x:number;y:number}[], consent?:{confirm:true}):Promise<RazerDeviceState> {
     if (consent?.confirm!==true) return Promise.reject(new Error('Explicit confirmation is required for Razer writes.'));
     if (!this.smartTrackingEndpoint() || !this.state?.dpiTable) return Promise.reject(new Error('Razer independent DPI table editing is unavailable.'));
-    if (!Array.isArray(stages) || stages.length<1 || stages.length>5 || stages.length<(this.state.telemetry.activeStage ?? 1) || Array.from(stages).some(stage=>!stage || ![stage.x,stage.y].every(value=>Number.isInteger(value)&&value>=100&&value<=50000))) return Promise.reject(new Error('Invalid Razer DPI table. Keep the active stage in the table.'));
-    const detached=stages.map(({x,y})=>({x,y}));
+    let detached:{x:number;y:number}[];
+    try{
+      if(!Array.isArray(stages)||stages.length<1||stages.length>5||stages.length<(this.state.telemetry.activeStage??1))throw new Error('Invalid Razer DPI table. Keep the active stage in the table.');
+      detached=Array.from(stages,stage=>{
+        if(!stage)throw new Error('Invalid Razer DPI table. Keep the active stage in the table.');
+        const {x,y}=stage;return {x,y};
+      });
+      if(detached.length<1||detached.length>5||detached.length<(this.state.telemetry.activeStage??1)||detached.some(stage=>![stage.x,stage.y].every(value=>Number.isInteger(value)&&value>=100&&value<=50000)))throw new Error('Invalid Razer DPI table. Keep the active stage in the table.');
+    }catch(error){return Promise.reject(error);}
     const displayed=configurationKey(this.state);
     return this.enqueue(async()=>{
       const current=await this.preflight(displayed);

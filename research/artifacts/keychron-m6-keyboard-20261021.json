@@ -1,0 +1,676 @@
+{
+  "kind": "registered-keychron-m6-single-key-bindings",
+  "updatedAt": "2026-10-21T18:35:30.162390+00:00",
+  "adapterId": "keychron-m6-config",
+  "scope": "3434:D060 wired and3434:D029 FFC1 receiver with exactly one active D060 child; unchanged matcher",
+  "source": {
+    "originalPath": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+    "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8",
+    "modelPath": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/73239614f3c3.json",
+    "modelSha256": "73239614f3c3c8429f889440f1e4d0924dd69104a069daa1e680bc4702d330f0",
+    "qualifiedKeys": [
+      {
+        "code": "KC_ESC",
+        "usage": 41
+      },
+      {
+        "code": "KC_A",
+        "usage": 4
+      },
+      {
+        "code": "KC_B",
+        "usage": 5
+      },
+      {
+        "code": "KC_C",
+        "usage": 6
+      },
+      {
+        "code": "KC_D",
+        "usage": 7
+      },
+      {
+        "code": "KC_E",
+        "usage": 8
+      },
+      {
+        "code": "KC_F",
+        "usage": 9
+      },
+      {
+        "code": "KC_G",
+        "usage": 10
+      },
+      {
+        "code": "KC_H",
+        "usage": 11
+      },
+      {
+        "code": "KC_I",
+        "usage": 12
+      },
+      {
+        "code": "KC_J",
+        "usage": 13
+      },
+      {
+        "code": "KC_K",
+        "usage": 14
+      },
+      {
+        "code": "KC_L",
+        "usage": 15
+      },
+      {
+        "code": "KC_M",
+        "usage": 16
+      },
+      {
+        "code": "KC_N",
+        "usage": 17
+      },
+      {
+        "code": "KC_O",
+        "usage": 18
+      },
+      {
+        "code": "KC_P",
+        "usage": 19
+      },
+      {
+        "code": "KC_Q",
+        "usage": 20
+      },
+      {
+        "code": "KC_R",
+        "usage": 21
+      },
+      {
+        "code": "KC_S",
+        "usage": 22
+      },
+      {
+        "code": "KC_T",
+        "usage": 23
+      },
+      {
+        "code": "KC_U",
+        "usage": 24
+      },
+      {
+        "code": "KC_V",
+        "usage": 25
+      },
+      {
+        "code": "KC_W",
+        "usage": 26
+      },
+      {
+        "code": "KC_X",
+        "usage": 27
+      },
+      {
+        "code": "KC_Y",
+        "usage": 28
+      },
+      {
+        "code": "KC_Z",
+        "usage": 29
+      },
+      {
+        "code": "KC_1",
+        "usage": 30
+      },
+      {
+        "code": "KC_2",
+        "usage": 31
+      },
+      {
+        "code": "KC_3",
+        "usage": 32
+      },
+      {
+        "code": "KC_4",
+        "usage": 33
+      },
+      {
+        "code": "KC_5",
+        "usage": 34
+      },
+      {
+        "code": "KC_6",
+        "usage": 35
+      },
+      {
+        "code": "KC_7",
+        "usage": 36
+      },
+      {
+        "code": "KC_8",
+        "usage": 37
+      },
+      {
+        "code": "KC_9",
+        "usage": 38
+      },
+      {
+        "code": "KC_0",
+        "usage": 39
+      },
+      {
+        "code": "KC_MINS",
+        "usage": 45
+      },
+      {
+        "code": "KC_EQL",
+        "usage": 46
+      },
+      {
+        "code": "KC_GRV",
+        "usage": 53
+      },
+      {
+        "code": "KC_LBRC",
+        "usage": 47
+      },
+      {
+        "code": "KC_RBRC",
+        "usage": 48
+      },
+      {
+        "code": "KC_BSLS",
+        "usage": 49
+      },
+      {
+        "code": "KC_SCLN",
+        "usage": 51
+      },
+      {
+        "code": "KC_QUOT",
+        "usage": 52
+      },
+      {
+        "code": "KC_COMM",
+        "usage": 54
+      },
+      {
+        "code": "KC_DOT",
+        "usage": 55
+      },
+      {
+        "code": "KC_SLSH",
+        "usage": 56
+      },
+      {
+        "code": "KC_F1",
+        "usage": 58
+      },
+      {
+        "code": "KC_F2",
+        "usage": 59
+      },
+      {
+        "code": "KC_F3",
+        "usage": 60
+      },
+      {
+        "code": "KC_F4",
+        "usage": 61
+      },
+      {
+        "code": "KC_F5",
+        "usage": 62
+      },
+      {
+        "code": "KC_F6",
+        "usage": 63
+      },
+      {
+        "code": "KC_F7",
+        "usage": 64
+      },
+      {
+        "code": "KC_F8",
+        "usage": 65
+      },
+      {
+        "code": "KC_F9",
+        "usage": 66
+      },
+      {
+        "code": "KC_F10",
+        "usage": 67
+      },
+      {
+        "code": "KC_F11",
+        "usage": 68
+      },
+      {
+        "code": "KC_F12",
+        "usage": 69
+      },
+      {
+        "code": "KC_F13",
+        "usage": 104
+      },
+      {
+        "code": "KC_F14",
+        "usage": 105
+      },
+      {
+        "code": "KC_F15",
+        "usage": 106
+      },
+      {
+        "code": "KC_F16",
+        "usage": 107
+      },
+      {
+        "code": "KC_F17",
+        "usage": 108
+      },
+      {
+        "code": "KC_F18",
+        "usage": 109
+      },
+      {
+        "code": "KC_F19",
+        "usage": 110
+      },
+      {
+        "code": "KC_F20",
+        "usage": 111
+      },
+      {
+        "code": "KC_F21",
+        "usage": 112
+      },
+      {
+        "code": "KC_F22",
+        "usage": 113
+      },
+      {
+        "code": "KC_F23",
+        "usage": 114
+      },
+      {
+        "code": "KC_F24",
+        "usage": 115
+      },
+      {
+        "code": "KC_PSCR",
+        "usage": 70
+      },
+      {
+        "code": "KC_SLCK",
+        "usage": 71
+      },
+      {
+        "code": "KC_PAUS",
+        "usage": 72
+      },
+      {
+        "code": "KC_TAB",
+        "usage": 43
+      },
+      {
+        "code": "KC_BSPC",
+        "usage": 42
+      },
+      {
+        "code": "KC_INS",
+        "usage": 73
+      },
+      {
+        "code": "KC_DEL",
+        "usage": 76
+      },
+      {
+        "code": "KC_HOME",
+        "usage": 74
+      },
+      {
+        "code": "KC_END",
+        "usage": 77
+      },
+      {
+        "code": "KC_PGUP",
+        "usage": 75
+      },
+      {
+        "code": "KC_PGDN",
+        "usage": 78
+      },
+      {
+        "code": "KC_NLCK",
+        "usage": 83
+      },
+      {
+        "code": "KC_CAPS",
+        "usage": 57
+      },
+      {
+        "code": "KC_ENT",
+        "usage": 40
+      },
+      {
+        "code": "KC_P1",
+        "usage": 89
+      },
+      {
+        "code": "KC_P2",
+        "usage": 90
+      },
+      {
+        "code": "KC_P3",
+        "usage": 91
+      },
+      {
+        "code": "KC_P4",
+        "usage": 92
+      },
+      {
+        "code": "KC_P5",
+        "usage": 93
+      },
+      {
+        "code": "KC_P6",
+        "usage": 94
+      },
+      {
+        "code": "KC_P7",
+        "usage": 95
+      },
+      {
+        "code": "KC_P8",
+        "usage": 96
+      },
+      {
+        "code": "KC_P9",
+        "usage": 97
+      },
+      {
+        "code": "KC_P0",
+        "usage": 98
+      },
+      {
+        "code": "KC_PSLS",
+        "usage": 84
+      },
+      {
+        "code": "KC_PAST",
+        "usage": 85
+      },
+      {
+        "code": "KC_PMNS",
+        "usage": 86
+      },
+      {
+        "code": "KC_PPLS",
+        "usage": 87
+      },
+      {
+        "code": "KC_PDOT",
+        "usage": 99
+      },
+      {
+        "code": "KC_PENT",
+        "usage": 88
+      },
+      {
+        "code": "KC_SPC",
+        "usage": 44
+      },
+      {
+        "code": "KC_LEFT",
+        "usage": 80
+      },
+      {
+        "code": "KC_DOWN",
+        "usage": 81
+      },
+      {
+        "code": "KC_UP",
+        "usage": 82
+      },
+      {
+        "code": "KC_RGHT",
+        "usage": 79
+      }
+    ],
+    "spans": [
+      {
+        "name": "default read and keyboard decoder",
+        "startByte": 1803283,
+        "endByte": 1805448,
+        "sha256": "7f6b7f71bda1de7181cbf211d10c0a3749a8550b4fbbaa0307a7b100c8a0d118"
+      },
+      {
+        "name": "default SET and ordered keyboard encoder",
+        "startByte": 1817159,
+        "endByte": 1818641,
+        "sha256": "2cdbcf3b163ccd085a4227bc2929a9b0df003a391dd22d8b2f1587c8e018331d"
+      },
+      {
+        "name": "read dispatcher default owns A",
+        "startByte": 1809204,
+        "endByte": 1809426,
+        "sha256": "fd624e9627d5f577d8d349997d8be6165d11014145fc0b7401d6e46642c26789"
+      },
+      {
+        "name": "set dispatcher default owns Ae",
+        "startByte": 1820332,
+        "endByte": 1820564,
+        "sha256": "736ec00cabfbb5e4385dd9b38d748fcbd26125d9f7e127eb4fa01b482a67d818"
+      },
+      {
+        "name": "key mapping import",
+        "startByte": 1797827,
+        "endByte": 1797886,
+        "sha256": "6f49310aceb67e5f28661f8532cac3803c31b82f6102bcb5d35be5eb06e9dbd5"
+      },
+      {
+        "name": "own default key enum44210",
+        "startByte": 1865328,
+        "endByte": 1875209,
+        "sha256": "f2a67c048ee752eaf68b398eaca6a830fbe9fefd81bb9b3d4a2a9db32b22e3f8"
+      },
+      {
+        "name": "own action and modifier enum75994",
+        "startByte": 1886299,
+        "endByte": 1887429,
+        "sha256": "f24d610e1f34d1a0521e834e3a3f83eddc211eec8fbc461dd8f66c2e940e6abb"
+      },
+      {
+        "name": "basic keycode list61507",
+        "startByte": 5618762,
+        "endByte": 5625673,
+        "sha256": "56dae4761ed9b04da004a35ef73904ba9b641865407460f16853d97ac8e217d7"
+      },
+      {
+        "name": "ordinary single-key caller",
+        "startByte": 2254473,
+        "endByte": 2254918,
+        "sha256": "7c2eb4f491cedba3cf0c04dd7022cd6951be33f87b6cd15b539f3a28fd4561b9"
+      },
+      {
+        "name": "ordinary caller key list",
+        "startByte": 2249665,
+        "endByte": 2249842,
+        "sha256": "8545e3e3d27e3676159b6661eb097fbe19adb74ffd7af150af8c39a49a071ce9"
+      },
+      {
+        "name": "UI read name conversion",
+        "startByte": 2503032,
+        "endByte": 2503276,
+        "sha256": "6a1f17c1e75a49ca4b58206a3bf019526cc639c156bc948a19aab2e6bd117786"
+      },
+      {
+        "name": "FFC1 selected mouse protocol plus model override",
+        "startByte": 3429564,
+        "endByte": 3430762,
+        "sha256": "f48b100ffa12dfeb53dd949601bb81f79eb6fe421a947b0c3d80118d4b0b6344"
+      }
+    ],
+    "callerImportSupplement": {
+      "name": "parent-confirmed explicit caller Id imports basic61507",
+      "startByte": 2249637,
+      "endByte": 2249665,
+      "sha256": "6b350af6eb130bf97e0d3f1f259404ec331e7770f9a70e63d428c3c6381ce7aa",
+      "text": "var nc=a(52732),Id=a(61507);"
+    },
+    "evidence": {
+      "REPORT.md": {
+        "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-source/REPORT.md",
+        "bytes": 7102,
+        "sha256": "cb28d59459576816f472b72119a294ae99f9c8661c0c273e4170ef067b5f5810"
+      },
+      "source-pins.json": {
+        "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-source/source-pins.json",
+        "bytes": 37545,
+        "sha256": "eb24c6070158ac5d39eccd49e29627a44e53c242f746f2ac772ccdd4f1cc8b8c"
+      },
+      "verify.py": {
+        "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-source/verify.py",
+        "bytes": 5617,
+        "sha256": "5fb389b52cab0418b10698bb1527782c175d146e3d8d6631e2d6047bb91e94f9"
+      },
+      "FAILURES.md": {
+        "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-source/FAILURES.md",
+        "bytes": 745,
+        "sha256": "9eea36f162fc661ef3727727180eb992f21654d5744a389021b1224e6e8addd4"
+      }
+    },
+    "parentSourceReplay": {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-source-parent-replay/parent-run.log",
+      "bytes": 133,
+      "sha256": "d39c8f64e56f054d29f0546a539dae78403275e3646ab565091456a3a2f263a3"
+    }
+  },
+  "contract": {
+    "keys": 107,
+    "modifierMask": 0,
+    "actionId": "keyboard.key",
+    "reportOut": 179,
+    "reportIn": 180,
+    "payloadBytes": 63,
+    "setPrefix": "52 index 00 02 00 key 00 ...00",
+    "getOffsets": {
+      "type": 3,
+      "modifiers": 4,
+      "key1": 5,
+      "key2": 6
+    },
+    "selectedHeader2": "opaque, retained in expected GET; outgoing SET byte2 zero",
+    "unknown": "nonzero modifier/key2/tail, unapproved key or alternate slot placement remains opaque and unavailable to new keyboard action",
+    "preservation": "All eleven full GET records/status/receiver identity retained in complete preflight/readback; last known left click must remain",
+    "noOp": "Fresh preflight but no SET for canonical equal key"
+  },
+  "implementation": {
+    "files": {
+      "lib/protocols/keychron-codec.ts": "2ee2cb7dca6c78fd7251e1ea79ba169ebe4c155bd72c11f6e856f49aea3a1c4f",
+      "lib/protocols/keychron-session.ts": "7eca5cfe2c0da524cfd2127940dab74ffc895c70fcef89ef73f73b9fe83df799"
+    },
+    "before": {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-parent/before.json",
+      "bytes": 973,
+      "sha256": "eecafa74486e9ee9b99d3caedee614d8933b0aa3851ed465c5f4845b1f83855d"
+    },
+    "tests": [
+      {
+        "path": "tests/hid-keychron-keyboard.test.mjs",
+        "bytes": 8363,
+        "sha256": "c26fd335d90e75fa7bb9bf2755b0e2f5d9eabdcb2be3d6a7396100078ecd6dd6"
+      },
+      {
+        "path": "tests/helpers/keychron-buttons-device.mjs",
+        "bytes": 2277,
+        "sha256": "8e27d688f3beefaab6fa6518bdb1d2379fdc8e95eda22f7c1f722f804c5b60fc"
+      }
+    ]
+  },
+  "verification": {
+    "baselineKeychronPass": 154,
+    "newTestsPass": 13,
+    "currentKeychronPass": 167,
+    "typesExit": 0,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "sourceStaticAssertions": 154,
+    "independent": {
+      "passed": true,
+      "observations": 18315,
+      "codecCases": 3997,
+      "sessions": 9,
+      "mounts": 3,
+      "hashes": {
+        "lib/protocols/keychron-codec.ts": "2ee2cb7dca6c78fd7251e1ea79ba169ebe4c155bd72c11f6e856f49aea3a1c4f",
+        "lib/protocols/keychron-session.ts": "7eca5cfe2c0da524cfd2127940dab74ffc895c70fcef89ef73f73b9fe83df799"
+      },
+      "hardware": false,
+      "vendorExecution": false
+    },
+    "parentActuallyReplayed": true,
+    "independentReport": {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-independent/REPORT.md",
+      "bytes": 4658,
+      "sha256": "876141b39eb41782a86897a941bc94bf9d5bf9d689c5f5a072a21f5e0a69e5a6"
+    },
+    "independentReplay": {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-independent/review.mjs",
+      "bytes": 11073,
+      "sha256": "5d775a9aed41ee683f5d0ea8977d2edd1720c2f99c4a4bc4b4418c8917ca3eb7"
+    },
+    "parentReplay": {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-parent-replay/review.mjs",
+      "bytes": 11075,
+      "sha256": "0f2ed68b71d840ed1bf03e3cd99ed734fbe28d8e8fbb993275e091c88bff030c"
+    },
+    "onlyReplayPathChange": {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-parent-replay/replay-path-change.json",
+      "bytes": 400,
+      "sha256": "2f9ee020bc3b9972900df359c017a4f3e6e73403be285a8054642bdaeebb84e7"
+    },
+    "parentResult": {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-parent-replay/result.json",
+      "bytes": 383,
+      "sha256": "11539fbfcaf19fc44885e965d248bfe358747870b937c705ef360c6e26bcbfcc"
+    },
+    "parentReplayLog": {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-parent-replay/parent-run.log",
+      "bytes": 335,
+      "sha256": "e9f912ead625e36192585ed7807bbdef91768de7fbb9091cb97f3d3352202e22"
+    },
+    "logs": {
+      "all-keychron-tests": {
+        "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-parent/all-keychron-tests.log",
+        "bytes": 34328,
+        "sha256": "dcd8caaf86cba40e76ecd99bfd7312dfaf89de9032111013d4317fe1465cfcd4"
+      },
+      "new-tests": {
+        "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-parent/new-tests.log",
+        "bytes": 3196,
+        "sha256": "0434b0a614bda83f760cd0ab76661e69bfbab90716eb2605a4f0b44a196e0dfb"
+      },
+      "types": {
+        "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-parent/types.log",
+        "bytes": 68,
+        "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+      },
+      "lint": {
+        "path": ".mouselab-local/strengthen-goal-20261021/keychron-keyboard-parent/lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "limits": [
+    "Source confirms lower4 modifier wire encoding, but no actual combination caller was established; modifier admission stays0.",
+    "Controlled synthetic transports and actual React/JSDOM mounts; no browser visual/hardware acceptance.",
+    "No vendor application execution, physical persistence, OS character synthesis or external process atomicity established."
+  ],
+  "hardwareVerified": false,
+  "hardwareIO": false,
+  "vendorApplicationExecuted": false,
+  "postdatesFullVerificationWave14": true
+}

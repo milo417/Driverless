@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
+import { CAPTURE_MAX_BODY, captureSubmissionSchema } from '../shared/protocol-capture-schema.mjs';
 
 // Exercise the real Worker without loading Vinext's build-time router module.
 // Only the unrelated SSR handler import is replaced with a response stub.
-const source = (await readFile(new URL('../worker/edge.ts',import.meta.url),'utf8'))
+const source = (await readFile(process.env.EDGE_TEST_BASELINE || new URL('../worker/edge.ts',import.meta.url),'utf8'))
+  .replace("from '../shared/protocol-capture-schema.mjs';", `from '${new URL('../shared/protocol-capture-schema.mjs',import.meta.url).href}';`)
   .replace("import handler from 'vinext/server/app-router-entry';", "const handler = {async fetch() {return new Response('<html>SSR</html>', {headers: {'content-type':'text/html'}});}};");
 const output = ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
 const {default:worker,proxyApi} = await import(`data:text/javascript;base64,${Buffer.from(output).toString('base64')}`);
@@ -98,4 +100,43 @@ test('legacy page origins redirect to the canonical domain while API and backups
   }
   assert.equal(calls.length,2);
   assert.equal((await worker.fetch(new Request(origin+'/'),env,ctx)).status,200);
+});
+
+// A literal stopped vendor capture, independent of proxy implementation. This
+// payload is valid but exceeds the ordinary API cap, as real captures can.
+function captureBody() {
+  return JSON.stringify({consent:true,consentVersion:'protocol-capture-v1',capture:{
+    format:'driverless-hid-capture',version:1,captureId:'22222222-2222-4222-8222-222222222222',startedAt:'2026-10-21T08:00:00.000Z',sourceOrigin:'https://synthetic.invalid',
+    device:{vendorId:1000,productId:1001,collections:[{path:'0',usagePage:65535,usage:0,input:[],output:[],feature:[{id:0,items:[{size:8,count:2048}]}]}]},
+    stopReason:'manual',frames:Array.from({length:20},(_,sequence)=>({sequence,elapsedMs:sequence,operation:'sendFeatureReport',reportId:0,label:'Capture byte-cap fixture',status:'ok',hex:'aa'.repeat(2048)})),
+  }});
+}
+for(const path of ['/api/v1/protocol-captures','/api/v1/protocol-captures/','/api/v1/protocol-captures?source=local']) {
+  test(`edge forwards a valid capture above64KiB at ${path}`,async()=>{
+    const {env,calls}=fixture(),body=captureBody();assert.ok(body.length>65536&&body.length<CAPTURE_MAX_BODY);captureSubmissionSchema.parse(JSON.parse(body));
+    const response=await proxyApi(new Request(origin+path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','Content-Length':String(Buffer.byteLength(body))},body}),env);
+    assert.equal(response.status,200);assert.equal(calls.length,1);assert.equal(new TextDecoder().decode(calls[0].options.body),body);
+  });
+}
+test('edge capture cap checks actual streamed bytes, exact limit and dishonest lengths',async()=>{
+  const {env,calls}=fixture();const path=origin+'/api/v1/protocol-captures';
+  const body=captureBody(),bytes=new TextEncoder().encode(body);
+  const stream=new ReadableStream({start(controller){controller.enqueue(bytes.subarray(0,40000));controller.enqueue(bytes.subarray(40000));controller.close();}});
+  assert.equal((await proxyApi(new Request(path,{method:'POST',duplex:'half',headers:{Origin:origin},body:stream}),env)).status,200);
+  assert.equal(calls.length,1);assert.deepEqual(calls[0].options.body,bytes);
+  const exact=new Uint8Array(CAPTURE_MAX_BODY);
+  assert.equal((await proxyApi(new Request(path,{method:'POST',headers:{Origin:origin},body:exact}),env)).status,200);assert.equal(calls.length,2);
+  let cancelled=false;const tooLarge=new ReadableStream({start(controller){controller.enqueue(new Uint8Array(CAPTURE_MAX_BODY));controller.enqueue(new Uint8Array(1));},cancel(){cancelled=true;}});
+  assert.equal((await proxyApi(new Request(path,{method:'POST',duplex:'half',headers:{Origin:origin},body:tooLarge}),env)).status,413);assert.equal(cancelled,true);assert.equal(calls.length,2);
+  for(const [declared,body,status] of [[String(CAPTURE_MAX_BODY+1),'x',413],['1','{}',400],['4','{}',400],['invalid','{}',400]]) {
+    assert.equal((await proxyApi(new Request(path,{method:'POST',headers:{Origin:origin,'Content-Length':declared},body}),env)).status,status);
+  }
+  assert.equal(calls.length,2);
+});
+test('larger capture allowance does not leak to other methods, API paths or encoded aliases',async()=>{
+  const {env,calls}=fixture(),body=captureBody();
+  for(const [method,path] of [['POST','/api/v1/reports'],['PUT','/api/v1/protocol-captures'],['POST','/api/v1/protocol-captures//'],['POST','/api/v1/protocol-captures/extra'],['POST','/api/v1/%70rotocol-captures'],['POST','/api/v1/protocol-captures%2F']]) {
+    assert.equal((await proxyApi(new Request(origin+path,{method,headers:{Origin:origin},body}),env)).status,413,method+' '+path);
+  }
+  assert.equal(calls.length,0);
 });

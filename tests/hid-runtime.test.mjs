@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const vite = await createServer({appType:'custom', configFile:false, root, optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true}});
+const vite = await createServer({appType:'custom', configFile:false, root, optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 after(() => vite.close());
 const {createMouseSession, matchRuntimeAdapter, snapshotDevice} = await vite.ssrLoadModule('/lib/hid.ts');
 const {encodeHidpp, decodeDpiLimits, decodeDpi, validDpi, decodePollingOptions, decodePollingRate} = await vite.ssrLoadModule('/lib/protocols/hidpp-codec.ts');
@@ -607,6 +607,102 @@ class ReceiverMouseMock extends MouseMock {
 }
 const receiverWrites=mouse=>mouse.sends.filter(p=>(p[1]===mouse.profileIndex&&(p[2]&0xf0)===0x10)||(p[1]===mouse.extendedRateIndex&&(p[2]&0xf0)===0x30)||writes(mouse).includes(p));
 
+// Link-sensitive synthetic replies independently model cable and RF state.
+class LinkRateMouseMock extends ReceiverMouseMock {
+  rateMasks=[0x0f,0x7f];rateCodes=[3,3];capabilityMask=0x7f;activeLink=1;
+  defaultReply(p){
+    if(p[0]===this.mouseSlot&&p[1]===this.extendedRateIndex){
+      const command=p[2]&0xf0;
+      if(command===0){
+        if(this.rejectCapabilities)return this.protocolError(p,9);
+        return this.reply(p,[this.capabilityMask>>8,this.capabilityMask&255]);
+      }
+      if(command===0x10)return this.reply(p,[this.rateMasks[p[3]]>>8,this.rateMasks[p[3]]&255]);
+      if(command===0x20)return this.reply(p,[this.rateCodes[p[3]]]);
+      if(command===0x30){this.rateCodes[this.activeLink]=p[3];return this.reply(p,[]);}
+    }
+    return super.defaultReply(p);
+  }
+}
+const extendedRateRequests=mouse=>mouse.sends.filter(p=>p[1]===mouse.extendedRateIndex);
+const cableRateMouse=()=>{
+  const mouse=new LinkRateMouseMock();mouse.productId=0xc094;mouse.mouseSlot=1;mouse.keyboardSlot=0xff;mouse.activeLink=0;
+  mouse.identityBytes=[1,0x12,0x34,0x56,0x78,0,12,0x40,0x93,0xc0,0x94,0,0];
+  return mouse;
+};
+
+test('8061 GETs select the confirmed link and rate-only SETs read back that same link',async()=>{
+  for(const link of [0,1]){
+    const mouse=link===0?cableRateMouse():new LinkRateMouseMock(),session=sessionFor(mouse);
+    try {
+      const initial=await session.connect();
+      assert.equal(initial.connection,link===0?'wired':'receiver');
+      assert.deepEqual(initial.pollingRate.options,link===0?[125,250,500,1000]:[125,250,500,1000,2000,4000,8000]);
+      if(link===0)await assert.rejects(session.setPollingRate(8000,{confirm:true}),/选项/);
+      const target=link===0?500:8000;
+      assert.equal((await session.setPollingRate(target,{confirm:true})).pollingRate.current,target);
+      const gets=extendedRateRequests(mouse).filter(p=>[0x10,0x20].includes(p[2]&0xf0));
+      assert.ok(gets.length>=6);assert.ok(gets.every(p=>p[3]===link));
+      assert.equal(extendedRateRequests(mouse).some(p=>(p[2]&0xf0)===0),false);
+      const sets=extendedRateRequests(mouse).filter(p=>(p[2]&0xf0)===0x30);
+      assert.equal(sets.length,1);assert.deepEqual(sets[0].slice(3),[link===0?2:6,...Array(15).fill(0)]);
+      assert.equal(mouse.rateCodes[1-link],3);
+    } finally {await session.disconnect();}
+  }
+});
+
+test('8061 wireless 1k lists can use function-0 capabilities without widening cable options',async()=>{
+  for(const link of [0,1]){
+    const mouse=link===0?cableRateMouse():new LinkRateMouseMock();mouse.rateMasks[1]=0x0f;
+    mouse.rateCodes[link]=link===0?3:6;
+    const session=sessionFor(mouse);
+    try {
+      const state=await session.connect();
+      assert.equal(state.pollingRate.current,link===0?1000:8000);
+      assert.equal(state.pollingRate.options.includes(8000),link===1);
+      if(link===1)assert.equal((await session.setPollingRate(4000,{confirm:true})).pollingRate.current,4000);
+      const capabilities=extendedRateRequests(mouse).filter(p=>(p[2]&0xf0)===0);
+      assert.equal(capabilities.length>0,link===1);assert.ok(capabilities.every(p=>p[3]===1));
+      assert.equal(state.hardwareVerified,false);
+    } finally {await session.disconnect();}
+  }
+});
+
+test('8061 optional capability rejection or a low-only mask retains the advertised wireless list',async()=>{
+  for(const rejected of [false,true]){
+    const mouse=new LinkRateMouseMock();mouse.rateMasks[1]=0x0f;mouse.capabilityMask=1;mouse.rejectCapabilities=rejected;
+    const session=sessionFor(mouse);
+    try {
+      const state=await session.connect();
+      assert.deepEqual(state.pollingRate,{current:1000,options:[125,250,500,1000]});
+      assert.equal(state.featureIssues,undefined);
+      await assert.rejects(session.setPollingRate(8000,{confirm:true}),/选项/);
+      assert.equal(receiverWrites(mouse).length,0);
+      assert.equal((await session.setDpi(1600,{confirm:true})).dpi.current,1600);
+    } finally {await session.disconnect();}
+  }
+});
+
+test('8061 capability fallback transport faults and malformed replies remain terminal',async()=>{
+  for(const fault of ['timeout','malformed','empty-mask']){
+    const mouse=new LinkRateMouseMock();mouse.rateMasks[1]=0x0f;
+    mouse.onSend=p=>{
+      if(p[1]===mouse.extendedRateIndex&&(p[2]&0xf0)===0){
+        if(fault==='timeout')return;
+        if(fault==='malformed')return mouse.reply(p,[],{data:new DataView(Uint8Array.from(p.slice(0,4)).buffer)});
+        return mouse.reply(p,[0,0]);
+      }
+      return mouse.defaultReply(p);
+    };
+    const session=sessionFor(mouse,{timeoutMs:15});
+    try {
+      await assert.rejects(session.connect(),fault==='timeout'?/超时/:fault==='malformed'?/长度/:/No supported/);
+      await assert.rejects(session.setDpi(1600,{confirm:true}));assert.equal(receiverWrites(mouse).length,0);
+      assert.equal(extendedRateRequests(mouse).some(p=>(p[2]&0xf0)===0x20),false);
+    } finally {await session.disconnect();}
+  }
+});
+
 test('receiver identities and 8061 bitmaps decode primary-source fixtures',()=>{
   const identity=decodeHidppIdentity(Uint8Array.from([1,0x12,0x34,0x56,0x78,0,12,0x40,0x93,0xc0,0x94,0,0]));
   assert.equal(identity.wirelessId,'4093');assert.equal(identity.usbId,'C094');
@@ -1123,4 +1219,34 @@ test('G602 stays unmatched until its transport shape is established', () => {
   const mouse = discoveryMouse(); mouse.productId = 0xc537;
   assert.equal(matchRuntimeAdapter(mouse), null);
   assert.ok(!HIDPP_RECEIVER_CANDIDATES.some(row => row.productId === 0xc537));
+});
+
+for (const operation of ['connect', 'read', 'write', 'no-op']) test('publication cancellation rejects '+operation+' after a state subscriber closes the session', async () => {
+  const device = new MouseMock(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = sessionFor(device, {confirmRead: true, timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; current.cancel(); }, {once: true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read()
+      : current.setPollingRate(operation === 'no-op' ? state.pollingRate.current : state.pollingRate.current === 500 ? 1000 : 500, {confirm: true});
+    await assert.rejects(pending, /cancel|取消/i);
+    const stoppedAt = io; await assert.rejects(current.read(), /cancel|取消/i);
+    assert.equal(io, stoppedAt); assert.equal(published, 1); assert.equal(disconnected, 1);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+test('publication cancellation at HID++ final write result rejects after the verified mutation', async () => {
+  const device = new MouseMock(), current = sessionFor(device, {confirmRead:true});
+  try {
+    await current.connect(); let publications = 0;
+    current.addEventListener('statechange', () => { if (++publications === 2) current.cancel(); });
+    await assert.rejects(current.setPollingRate(500, {confirm:true}), /取消/);
+    assert.equal(publications, 2); assert.equal(writes(device).length, 1);
+    const stoppedAt = device.sends.length; await assert.rejects(current.read(), /取消/); assert.equal(device.sends.length, stoppedAt);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
 });

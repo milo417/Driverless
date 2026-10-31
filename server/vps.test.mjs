@@ -21,6 +21,17 @@ test('VPS production static routes, API authentication, reporting and live backu
     const page=await fetch(origin);assert.equal(page.status,200);const html=await page.text();assert.ok(html.includes('Driverless'));assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));
     for(const match of html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)){assert.equal((await fetch(origin+match[1])).status,200);}
     assert.equal((await fetch(origin+'/admin')).status,200);
+    for(const path of ['/docs/privacy','/docs/privacy/','/docs/%70rivacy','/d%6fcs/privacy','/keyboard?demo=1','/index.html']) {
+      const response=await fetch(origin+path);assert.equal(response.status,200,path);assert.match(await response.text(),/id="root"/,path);
+    }
+    for(const path of ['/docs/not-a-real-page','/docs/privacy/extra','/docs%2fprivacy','/unknown-page']) {
+      const response=await fetch(origin+path);assert.equal(response.status,404,path);assert.match(await response.text(),/id="root"/,path);
+      const head=await fetch(origin+path,{method:'HEAD'});assert.equal(head.status,404,path);assert.equal(await head.text(),'');
+    }
+    for(const path of ['/assets/missing.js','/images/missing.png']) {
+      const response=await fetch(origin+path);assert.equal(response.status,404,path);assert.doesNotMatch(await response.text(),/id="root"/,path);
+    }
+    assert.equal((await fetch(origin+'/docs/%FF')).status,400);
     assert.equal((await fetch(origin+'/.env')).status,404);
     assert.equal((await fetch(origin+'/api/v1/admin/devices')).status,401);
     assert.equal((await fetch(origin+'/api/v1/admin/devices',{headers:{Authorization:`Bearer ${token}`}})).status,200);

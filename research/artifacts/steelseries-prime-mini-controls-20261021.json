@@ -1,0 +1,174 @@
+{
+  "date": "2026-10-21",
+  "kind": "original-source static contract and independent synthetic tests",
+  "hardwareVerified": false,
+  "scope": {
+    "vendorId": "0x1038",
+    "productId": "0x184d",
+    "firmware": "1.0.11 +b30061bc",
+    "connection": "wired",
+    "usagePage": "0xffc0",
+    "usage": 1,
+    "inputReportBytes": 64,
+    "outputReportBytes": 64,
+    "featureReportBytes": 514,
+    "reportId": 0
+  },
+  "sources": {
+    "firmware": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111693/firmware-prime-mini-1.0.11.bin",
+    "firmwareBytes": 41984,
+    "hostDescriptor": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_mini.scm",
+    "disassembly": ".mouselab-local/openmouse-strengthen-20261020/native/prime-mini-original-thumb-disassembly.txt",
+    "runtimeBase": "0x3800",
+    "verificationScript": ".mouselab-local/strengthen-goal-20261021/primemini-controls/verify_native.py",
+    "upstreamUsedAsAuthority": false
+  },
+  "originalVerification": {
+    "status": "verified",
+    "firmware_sha256": "e3f1a3e698cbfebc9854391c01ec945d496d2564cda299722279237dcff1eb2b",
+    "scm_sha256": "b13ee6efc89314d1158046b290f1a2e8fd66a2c2a43cb259417b8fccb70cd3cd",
+    "blocks": [
+      {
+        "runtime_address": "0x8218",
+        "observation": "button command record: 2A, AA getter Thumb 5C65, SET Thumb 5C99",
+        "bytes_hex": "2a000000655c0000995c0000"
+      },
+      {
+        "runtime_address": "0x5c64",
+        "observation": "AA getter copies 30 then 10 bytes; total length 40",
+        "bytes_hex": "f8b50b4e1e270c003100150020003a006a3102f008f931002f60e0190a22883102f001f92b6801200a332b60f8bdc046"
+      },
+      {
+        "runtime_address": "0x5c98",
+        "observation": "2A setter copies request+1 length30 and request+31 length10",
+        "bytes_hex": "70b50a4d040028001600611c1e226a3002f0eff8280021000a221f31883002f0e8f800230120336070bdc046"
+      },
+      {
+        "runtime_address": "0x63ee",
+        "observation": "physical mapper reads function byte; 1..8 map to 1<<(function-1), without parameter reads",
+        "bytes_hex": "037870b50c00512b22d00cd8332b1bd004d8013bdab2072a0fd970bd342bfcd1cb6a013312e0612b20d0622bf5d18378012bf2d1fff7cbffefe701229a4013000a6813430b60e8e7"
+      },
+      {
+        "runtime_address": "0x5ebc",
+        "observation": "2D validates count1..5 and active<count; copies all ten slot bytes",
+        "bytes_hex": "70b5140042780100531e042b0fd8807882420cd9084b03311d009d339e3518702a7006480a2201f0d2fffdf7c1ff00230120236070bdc046c90000205c010020"
+      },
+      {
+        "runtime_address": "0x41cc",
+        "observation": "physical configuration pointer 20000133 and wheel pointer 20000151",
+        "bytes_hex": "330100206d0dff1f51010020"
+      }
+    ]
+  },
+  "dpiTable": {
+    "get": "0xad",
+    "independentSlots": "0xac index 0..4",
+    "independentActive": "0xae",
+    "set": "0x2d",
+    "countRange": [
+      1,
+      5
+    ],
+    "activeZeroBased": true,
+    "maxDpi": 18000,
+    "minDpi": 50,
+    "stepDpi": 50,
+    "axes": "linked",
+    "disabledSlots": "preserve all five raw uint16 LE words; replace only supplied enabled stages",
+    "shrinkRemovingActive": "reject before I/O",
+    "unknownEnabledDpi": "hide DPI capability and refuse DPI edits"
+  },
+  "buttons": {
+    "get": "0xaa",
+    "set": "0x2a",
+    "getter": "0x5c64",
+    "setter": "0x5c98",
+    "physicalMapper": "0x63ee",
+    "payloadBytes": 40,
+    "recordCount": 8,
+    "bytesPerRecord": 5,
+    "physicalEditable": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "physicalBottomPreserved": 6,
+    "wheelPreserved": [
+      7,
+      8
+    ],
+    "targetActions": {
+      "left": 1,
+      "right": 2,
+      "middle": 3,
+      "button4": 4,
+      "button5": 5
+    },
+    "mutation": "one function byte; preserve all 39 other bytes and zero padding",
+    "parameters": "native physical codes1..8 do not inspect four parameter bytes; preserve them",
+    "unknownCurrent": "raw identifier plus exact telemetry bytes",
+    "guard": "retain at least one opcode1 among editable physical records",
+    "vendorHostBottomDefault": "30 00 00 00 00",
+    "implementationBottomBehavior": "preserve current raw record instead of resetting to host default"
+  },
+  "writeLifecycle": {
+    "snapshotCommands": [
+      "ad",
+      "ac 0",
+      "ac 1",
+      "ac 2",
+      "ac 3",
+      "ac 4",
+      "ae",
+      "ab",
+      "aa"
+    ],
+    "equalSnapshotsPerWindow": 2,
+    "windows": [
+      "display",
+      "fresh preflight",
+      "after SET before SAVE",
+      "after SAVE"
+    ],
+    "saveCommand": "11",
+    "ackInsufficient": true,
+    "postSaveReadbackDoesNotProvePowerCyclePersistence": true,
+    "mismatch": "invalidate display; no automatic rollback/retry",
+    "transportUncertainty": "close terminal session; no save or later traffic"
+  },
+  "testFixture": {
+    "kind": "independent source-derived synthetic; no production codec imports in helper; not hardware capture",
+    "literalMappingHex": "01a1b2c3d451040506070308090a0b040c0d0e0f051011121362141516173318191a1b711c1d1e1f",
+    "controlsTest": "tests/hid-steelseries-prime-mini-controls.test.mjs",
+    "existingTests": "tests/hid-steelseries-prime-mini*.test.mjs"
+  },
+  "limitations": [
+    "No physical hardware I/O or vendor binary execution",
+    "No cross-firmware or cross-model inference",
+    "No power-cycle persistence or endurance measurement",
+    "Keyboard/media/macro/wheel/CPI/disabled-action editing withheld"
+  ],
+  "validation": {
+    "nativeByteVerifier": "passed",
+    "existingPrimeMiniTests": {
+      "passed": 54,
+      "failed": 0
+    },
+    "newControlTests": {
+      "passed": 21,
+      "failed": 0
+    },
+    "scopedEslint": "passed",
+    "projectTypecheck": "blocked by unrelated lib/protocols/inzone-info-session.ts:95:38 BufferSource type error"
+  },
+  "linkedTableInputSnapshotFollowUp": {
+    "artifact": "research/artifacts/steelseries-table-input-snapshot-20261021.json",
+    "tests": 32,
+    "pass": 32,
+    "codecTests": 35,
+    "codecPass": 35,
+    "scope": "Capture getter-backed X/Y inputs once; UI plain rows unchanged"
+  }
+}

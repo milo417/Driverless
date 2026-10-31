@@ -8,7 +8,7 @@ const vite = await createServer({
   configFile: false,
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false },
+  server: { middlewareMode: true, hmr: false, ws:false, watch:null },
 });
 after(() => vite.close());
 const { encodeNinjutsoV2Read: encode, inspectNinjutsoV2ControlReply: control, inspectNinjutsoV2Configuration: config } =
@@ -905,4 +905,100 @@ for(const fault of ['stale-data','stale-other-slot','ignored','unrelated','profi
 test('Ninjutso double macro reads reject contents changing within one snapshot',async()=>{
   const d=new NinjutsoDevice();d.macros.set(0,ninjaBytes());let passes=0;d.onRead=(raw,q)=>{if(q.data[0]===16&&q.data[5]===0&&q.data[3]===1&&++passes===2)raw[11]=21;return raw;};const s=sessionFor(d);
   try{await assert.rejects(s.connect(),/macros changed during/);assert.equal(writes(d).length,0);}finally{await s.disconnect();}
+});
+
+for (const operation of ['connect', 'read', 'write', 'no-op']) test('publication cancellation '+operation+' preserves terminal lifecycle', async () => {
+  const device = new NinjutsoDevice(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = sessionFor(device, {confirmRead: true, timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0, cancelIo;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; cancelIo = io; current.cancel(); }, {once:true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read() : current.setPollingRate(operation === 'no-op' ? state.pollingRate.current : state.pollingRate.options.find(value => value !== state.pollingRate.current), {confirm:true});
+    const [result] = await Promise.allSettled([pending]);
+    if (operation === 'no-op' && published === 0) {
+      assert.equal(result.status, 'fulfilled'); assert.equal(disconnected, 0); return;
+    }
+    assert.equal(published, 1); assert.equal(result.status, 'rejected'); assert.match(result.reason.message, /cancel/i);
+    assert.equal(disconnected, 1); assert.equal(io, cancelIo);
+    await assert.rejects(current.read(), /cancel/i); assert.equal(io, cancelIo);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+for (const kind of ['button', 'macro']) for (const unchanged of [false, true]) test(`publication cancellation rejects Ninjutso ${kind} ${unchanged ? 'no-op' : 'write'}`, async () => {
+  const device = new NinjutsoDevice(), current = sessionFor(device);
+  const apply = () => kind === 'button' ? current.setButtonAction(2, 'mouse.forward', {confirm:true}) : current.setMacro(6, ninjaKeys(), {confirm:true});
+  try {
+    await current.connect(); if (unchanged) await apply();
+    let published = 0, stoppedAt;
+    current.addEventListener('statechange', () => { published++; stoppedAt = device.sends.length; current.cancel(); }, {once:true});
+    await assert.rejects(apply(), /cancel/i); assert.equal(published, 1); assert.equal(device.sends.length, stoppedAt);
+    await assert.rejects(current.read(), /cancel/i); assert.equal(device.sends.length, stoppedAt);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new NinjutsoDevice(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = sessionFor(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('Ninjutso observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('Ninjutso observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setPollingRate(changed ? state.pollingRate.options.find(value => value !== state.pollingRate.current) : state.pollingRate.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+
+for (const kind of ['button', 'macro']) for (const unchanged of [false, true]) test(`observed handle rejects Ninjutso ${kind} ${unchanged ? 'no-op' : 'write'}`, async () => {
+  const device = new NinjutsoDevice(), current = sessionFor(device);
+  const apply = () => kind === 'button' ? current.setButtonAction(2, 'mouse.forward', {confirm:true}) : current.setMacro(6, ninjaKeys(), {confirm:true});
+  try {
+    await current.connect(); if (unchanged) await apply();
+    let published = 0, stoppedAt;
+    device.close=async()=>{device.closes++;device.opened=false;};
+    current.addEventListener('statechange', () => { published++; stoppedAt = device.sends.length; void device.close(); }, {once:true});
+    await assert.rejects(apply(), /closed before publication/i); assert.equal(published, 1); assert.equal(device.sends.length, stoppedAt);
+    await assert.rejects(current.read(), /closed before publication/i); assert.equal(device.sends.length, stoppedAt);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
 });

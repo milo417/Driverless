@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-15",
+  "scope": "Continued original firmware REA research; documentation/evidence only",
+  "targets": [
+    {
+      "target": "Pulsar CX52660 receiver images",
+      "analysisLevel": "CRC-framing decode plus native startup; Nordic/CH32 unresolved",
+      "report": {
+        "path": "docs/reverse-engineering/pulsar-firmware-decoding-20261015.md",
+        "bytes": 6828,
+        "sha256": "e3631769c9dbbeb9605f6747eb614fb7285a6fe5eb87ad6d9abbbe4f8102afd6"
+      },
+      "artifact": {
+        "path": "research/artifacts/pulsar-firmware-decoding-20261015.json",
+        "bytes": 38844,
+        "sha256": "dc46530d054683b8163fe7a5d0a296397f43703f73d583777a5a74403519244b"
+      }
+    },
+    {
+      "target": "ATK F1 V2 Extreme",
+      "analysisLevel": "CBOR extraction plus native config-event transport; sensor/settings persistence unresolved",
+      "report": {
+        "path": "docs/reverse-engineering/atk-firmware-mining-20261015.md",
+        "bytes": 6963,
+        "sha256": "5a8ef15216f77b076febeab98e7ed1a67500291d47c4d561243a36252a6b7076"
+      },
+      "artifact": {
+        "path": "research/artifacts/atk-firmware-mining-20261015.json",
+        "bytes": 37336,
+        "sha256": "403adc06b91f6e4a8e5d5f66a6f301a6ea4ecd125bb68c24957f9fed556d2219"
+      }
+    },
+    {
+      "target": "Keychron M6",
+      "analysisLevel": "Original updater-native container/transfer proof; MCU payload opaque",
+      "report": {
+        "path": "docs/reverse-engineering/keychron-firmware-mining-20261015.md",
+        "bytes": 6870,
+        "sha256": "6adabbf53732f7d78eefc9b2254f575b05af3306b58ea4891ee04cd914778285"
+      },
+      "artifact": {
+        "path": "research/artifacts/keychron-firmware-mining-20261015.json",
+        "bytes": 88774,
+        "sha256": "c44168bf4fa962b14e446a3878b09d3a8dec45a5e0d3bfed769599f09cd3cb54"
+      }
+    },
+    {
+      "target": "MCHOSE A5 V3 Pro",
+      "analysisLevel": "Native receive/command/DPI application and record-storage chain; external HID bridge and hardware behavior unverified",
+      "report": {
+        "path": "docs/reverse-engineering/mchose-native-command-path-20261015.md",
+        "bytes": 7447,
+        "sha256": "f2c47e96472015ab923bb9003bb97199d874404951fad8f0db003ca61e959a89"
+      },
+      "artifact": {
+        "path": "research/artifacts/mchose-native-command-path-20261015.json",
+        "bytes": 35272,
+        "sha256": "477b35e5f24ac8e568b3226ebe4362a5c4fe4f8dfa19e49cc6b79b1d3f2c38ee"
+      }
+    }
+  ],
+  "priorBatchArtifact": {
+    "path": "research/artifacts/firmware-mining-round2-20261014.json",
+    "bytes": 4244,
+    "sha256": "dcf239d72077414de526b014c725bc3cd4cdd4ad3fd812cbfe8f7e71f06dec68"
+  },
+  "integrityValidation": {
+    "path": ".mouselab-local/firmware-mining-round3-20261015/integrity-validation.json",
+    "bytes": 52684,
+    "sha256": "83cc83b9785e675c43722ff3337ac261fa54e828330c2a5ea952ca17b17eb2bd"
+  },
+  "integrityValidator": {
+    "path": ".mouselab-local/firmware-mining-round3-20261015/verify_round3.py",
+    "bytes": 2726,
+    "sha256": "30288eceef545a4b45551210f3f2d10e978b77d7e8c87cfca070d217f5877940"
+  },
+  "validationSummary": {
+    "cborSpanChecks": 12,
+    "artifactCount": 4,
+    "uniqueFilesHashed": 172,
+    "evidenceIdChecks": 81,
+    "newFilesByArtifact": {
+      "keychron-firmware-mining": 36,
+      "atk-firmware-mining": 39,
+      "pulsar-firmware-decoding": 37,
+      "mchose-native-command-path": 60
+    },
+    "errors": []
+  },
+  "independentReview": {
+    "pulsar": "CRC/source/extraction/wrapper/native startup independently checked; SP wording and analyst-symbol provenance corrected",
+    "mchose": "Payload, active-profile source, stage shift, store keys/status and frame paths checked; weaker fixed-path bounds explicitly retained"
+  },
+  "operations": {
+    "firmwareExecuted": false,
+    "vendorProgramExecuted": false,
+    "physicalHid": false,
+    "flashed": false,
+    "productionFilesEdited": false,
+    "testsEdited": false,
+    "committed": false,
+    "deployed": false,
+    "ownedReaSessionsClosed": true
+  }
+}

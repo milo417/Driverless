@@ -1,25 +1,24 @@
-import type {HidApi, HidCollection, HidDevice, HidReport} from '../hid';
+import { type NapeAdapterMatch, matchNapeAdapter } from './nape-match';
+export { type NapeAdapterMatch, matchNapeAdapter } from './nape-match';
+import type { HidApi, HidDevice } from '../hid';
 import type {DeviceRuntimeState} from './runtime';
 import {createHidCloser} from './hid-close';
 import {NAPE_BINDING_COMMAND, decodeNapeEncoder, decodeNapeGestures, decodeNapeKeys, encodeNapeEncoderRead, encodeNapeGesturesRead, encodeNapeKeysRead} from './nape-bindings-codec';
 import {napeBindingGroups, napeBindingPlan} from './nape-binding-settings';
-import {NAPE_CANDIDATES, NAPE_DEFINITION_SOURCE, NAPE_LAUNCHER_SOURCE, NAPE_PRODUCT_API_SOURCE, NAPE_PRODUCT_SOURCE, NAPE_RECEIVER_API_SOURCE, napeCandidate, type NapeConnection} from './nape-candidates';
-import {NAPE_COMMAND, NAPE_DPI, NAPE_REPORT_BYTES, decodeNapeActiveDpiStage, decodeNapeCurrentLayer, decodeNapeDpiGearCount, decodeNapeDpiValue, decodeNapeFirmware, decodeNapeLayerCount, decodeNapeOrientation, decodeNapePolling, decodeNapeReceiver, encodeNapeActiveDpiStage, encodeNapeCommand, encodeNapeDpiStageValue, encodeNapeLayer, encodeNapeOrientation, encodeNapePolling, napePollingExponent, napeSnapshotKey, validNapeDpi, type NapeSnapshot} from './nape-codec';
+import { NAPE_CANDIDATES } from './nape-candidates';
 
-export interface NapeAdapterMatch {
-  adapterId:'keychron-nape-pro'; model:string; vendorId:0x3434; productId:number;
-  connection:NapeConnection; hardwareVerified:false; writeMode:'experimental-device'; evidence:string[];
-}
+import {NAPE_COMMAND, NAPE_DPI, NAPE_REPORT_BYTES, captureNapeDpiTable, decodeNapeActiveDpiStage, decodeNapeCurrentLayer, decodeNapeDpiGearCount, decodeNapeDpiValue, decodeNapeStoredDpiValue, decodeNapeFirmware, decodeNapeLayerCount, decodeNapeOrientation, decodeNapePolling, decodeNapeReceiver, encodeNapeActiveDpiStage, encodeNapeCommand, encodeNapeDpiStageValue, encodeNapeLayer, encodeNapeOrientation, encodeNapePolling, napeDpiTableWritable, napePollingExponent, napeSnapshotKey, validNapeDpi, type NapeSnapshot} from './nape-codec';
 export interface NapeDeviceState extends DeviceRuntimeState {
   adapterId:'keychron-nape-pro'; identityVerified:false; evidenceLevel:'source-reviewed-synthetic-tested';
   orientation:{current:number; options:number[]; layers:{layer:number; degrees:number}[]};
   pollingTransport:'usb' | 'receiver';
 }
-export interface NapeSessionOptions {confirmRead?:boolean; timeoutMs?:number; hidApi?:HidApi}
+export interface NapeSessionOptions {confirmRead?:boolean; timeoutMs?:number; hidApi?:HidApi; dpiReadIntervalMs?:number}
 export interface NapeSession extends EventTarget {
   connect():Promise<NapeDeviceState>; read():Promise<NapeDeviceState>;
   setDpi(value:number, consent?:{confirm:true}):Promise<NapeDeviceState>;
   setDpiStage(stage:number, value:number, consent?:{confirm:true}):Promise<NapeDeviceState>;
+  setDpiTable(stages:{x:number;y:number}[], consent?:{confirm:true}):Promise<NapeDeviceState>;
   setActiveDpiStage(stage:number, consent?:{confirm:true}):Promise<NapeDeviceState>;
   setPollingRate(value:number, consent?:{confirm:true}):Promise<NapeDeviceState>;
   setSettingGroup(id:string, values:Record<string,number>, consent?:{confirm:true}):Promise<NapeDeviceState>;
@@ -27,45 +26,6 @@ export interface NapeSession extends EventTarget {
 }
 interface NapeHidDevice extends HidDevice, EventTarget {
   opened:boolean; open():Promise<void>; close():Promise<void>; sendReport(reportId:number, data:BufferSource):Promise<void>;
-}
-
-function reportBytes(report:HidReport):number {
-  if (!report || !Number.isInteger(report.reportId) || report.reportId < 0 || report.reportId > 0xff || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (!item || !Number.isInteger(item.reportSize) || !Number.isInteger(item.reportCount) || item.reportSize < 1 || item.reportSize > 32 || item.reportCount < 1 || item.reportCount > 1024) return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
-}
-
-export function matchNapeAdapter(device:HidDevice):NapeAdapterMatch | null {
-  if (!device || device.vendorId !== 0x3434 || !Number.isInteger(device.productId) || !Array.isArray(device.collections) || !device.collections.length || device.collections.length > 64) return null;
-  const candidate = napeCandidate(device.productId);
-  if (!candidate) return null;
-  const queue:{collection:HidCollection; depth:number; protectedParent:boolean}[] = device.collections.map(collection => ({collection, depth:0, protectedParent:false}));
-  let visited = 0; let channelCount = 0; let inputZeroCount = 0; let outputZeroCount = 0; let featureZeroCount = 0;
-  while (queue.length) {
-    const {collection, depth, protectedParent} = queue.shift()!;
-    if (++visited > 64 || depth > 8 || !collection || !Number.isInteger(collection.usagePage) || collection.usagePage < 0 || collection.usagePage > 0xffff
-      || !Number.isInteger(collection.usage) || collection.usage < 0 || collection.usage > 0xffff || !Array.isArray(collection.children)
-      || !Array.isArray(collection.inputReports) || !Array.isArray(collection.outputReports) || !Array.isArray(collection.featureReports)) return null;
-    const protectedNode = protectedParent || collection.usagePage < 0xff00;
-    for (const report of collection.inputReports) {if (reportBytes(report) < 0) return null; if (report.reportId === 0) inputZeroCount++;}
-    for (const report of collection.outputReports) {if (reportBytes(report) < 0) return null; if (report.reportId === 0) outputZeroCount++;}
-    for (const report of collection.featureReports) {if (reportBytes(report) < 0) return null; if (report.reportId === 0) featureZeroCount++;}
-    if (collection.usagePage === 0xff60 && collection.usage === 0x61) {
-      if (protectedNode || collection.inputReports.length !== 1 || collection.outputReports.length !== 1 || collection.featureReports.length !== 0
-        || collection.inputReports[0].reportId !== 0 || collection.outputReports[0].reportId !== 0
-        || reportBytes(collection.inputReports[0]) !== NAPE_REPORT_BYTES || reportBytes(collection.outputReports[0]) !== NAPE_REPORT_BYTES) return null;
-      channelCount++;
-    }
-    queue.push(...collection.children.map(child => ({collection:child, depth:depth + 1, protectedParent:protectedNode})));
-  }
-  if (channelCount !== 1 || inputZeroCount !== 1 || outputZeroCount !== 1 || featureZeroCount !== 0) return null;
-  return {adapterId:'keychron-nape-pro', model:candidate.model, vendorId:0x3434, productId:candidate.productId,
-    connection:candidate.connection, hardwareVerified:false, writeMode:'experimental-device',
-    evidence:[NAPE_PRODUCT_SOURCE, NAPE_PRODUCT_API_SOURCE, NAPE_DEFINITION_SOURCE, NAPE_LAUNCHER_SOURCE, ...(candidate.connection === 'receiver' ? [NAPE_RECEIVER_API_SOURCE] : [])]};
 }
 
 const OWNERS = new WeakMap<object, symbol>();
@@ -80,6 +40,7 @@ class Session extends EventTarget implements NapeSession {
   private readonly owner = Symbol('nape-session');
   private readonly aborter = new AbortController();
   private readonly timeout:number;
+  private readonly dpiReadInterval:number;
   private readonly hidApi?:HidApi;
   private readonly confirmRead:boolean;
   private tail:Promise<unknown> = Promise.resolve();
@@ -90,18 +51,25 @@ class Session extends EventTarget implements NapeSession {
   private pending?:PendingReply;
   private snapshot?:NapeSnapshot;
   private refreshRequired = false;
+  private hiddenDpiUnavailable = false;
   private readonly bindingIssues = new Map<BindingDomain,string>();
 
   constructor(private readonly device:NapeHidDevice, private readonly match:NapeAdapterMatch, options:NapeSessionOptions) {
     super();
     this.timeout = options.timeoutMs ?? 1800;
+    this.dpiReadInterval = options.dpiReadIntervalMs ?? 100;
     if (!Number.isInteger(this.timeout) || this.timeout < 20 || this.timeout > 10000) throw new Error('Invalid Nape timeout.');
+    if (!Number.isInteger(this.dpiReadInterval) || this.dpiReadInterval < 0 || this.dpiReadInterval > 1000) throw new Error('Invalid Nape DPI read interval.');
     this.confirmRead = options.confirmRead === true;
     this.hidApi = options.hidApi ?? (typeof navigator === 'undefined' ? undefined : (navigator as Navigator & {hid?:HidApi}).hid);
     this.device.addEventListener('inputreport', this.onInput);
     this.hidApi?.addEventListener('disconnect', this.onUnplug);
   }
 
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('Nape device closed before publication.');
+  }
   private check():void {
     if (this.terminal) throw this.terminal;
     if (!this.confirmRead) throw new Error('Explicit confirmation is required for experimental Nape reads.');
@@ -219,6 +187,17 @@ class Session extends EventTarget implements NapeSession {
     for (const domain of this.bindingIssues.keys()) delete snapshot[domain];
   }
 
+  private async dpiReadDelay():Promise<void> {
+    this.check();
+    if (!this.dpiReadInterval) return;
+    await new Promise<void>((resolve,reject) => {
+      const abort = () => {clearTimeout(timer); reject(this.terminal ?? new Error('Nape session cancelled.'));};
+      const timer = setTimeout(() => {this.aborter.signal.removeEventListener('abort',abort); resolve();},this.dpiReadInterval);
+      this.aborter.signal.addEventListener('abort',abort,{once:true});
+    });
+    this.check();
+  }
+
   private async readSnapshot():Promise<NapeSnapshot> {
     this.check();
     const receiver = this.match.connection === 'receiver' ? decodeNapeReceiver(await this.query(NAPE_COMMAND.receiver)) : undefined;
@@ -234,7 +213,27 @@ class Session extends EventTarget implements NapeSession {
     const activeDpiStage = decodeNapeActiveDpiStage(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiStageGet));
     if (activeDpiStage >= dpiGearCount) throw new Error('Nape active DPI stage exceeds the reported gear count.');
     const dpiStages:number[] = [];
-    for (let stage = 0; stage < dpiGearCount; stage++) dpiStages.push(decodeNapeDpiValue(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiValueGet, [stage])));
+    const qualifyStoredDpi = !this.hiddenDpiUnavailable || dpiGearCount === 5;
+    for (let stage = 0; stage < dpiGearCount; stage++) {
+      dpiStages.push(decodeNapeDpiValue(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.dpiValueGet, [stage])));
+      // Own getAllDpiValues schedules the next step (including completion) after
+      // 100 ms. This is observed host pacing, not a proven firmware minimum.
+      if (qualifyStoredDpi) await this.dpiReadDelay();
+    }
+    let storedDpiStages:number[] | undefined;
+    if (dpiGearCount === 5) storedDpiStages = [...dpiStages];
+    else if (!this.hiddenDpiUnavailable) {
+      try {
+        storedDpiStages = [...dpiStages];
+        for (let stage = dpiGearCount; stage < 5; stage++) {
+          storedDpiStages.push(decodeNapeStoredDpiValue(await this.exchange(
+            encodeNapeCommand(NAPE_COMMAND.user,NAPE_COMMAND.dpiValueGet,[stage]),NAPE_COMMAND.user,NAPE_COMMAND.dpiValueGet,true)));
+          await this.dpiReadDelay();
+        }
+      } catch {
+        this.check(); this.hiddenDpiUnavailable = true; storedDpiStages = undefined;
+      }
+    }
     const polling = decodeNapePolling(await this.query(NAPE_COMMAND.user, NAPE_COMMAND.pollingGet));
     const buttonKeymaps = await this.optionalBinding('buttonKeymaps',async () => {
       const rows:number[][] = [];
@@ -255,14 +254,20 @@ class Session extends EventTarget implements NapeSession {
     const gestures = await this.optionalBinding('gestures',async () => decodeNapeGestures(await this.exchange(encodeNapeGesturesRead(),0xa7,NAPE_BINDING_COMMAND.gestureGet,true)));
     if (receiver && JSON.stringify(receiver) !== JSON.stringify(decodeNapeReceiver(await this.query(NAPE_COMMAND.receiver)))) throw new StaleNapeSettings('Nape receiver identity changed during reading. Refresh settings.');
     return {connection:this.match.connection, firmware, layerCount, currentLayer, currentOrientation, layerOrientations,
-      dpiGearCount, activeDpiStage, dpiStages, polling, ...(receiver ? {receiver} : {}),
+      dpiGearCount, activeDpiStage, dpiStages, ...(storedDpiStages ? {storedDpiStages} : {}), polling, ...(receiver ? {receiver} : {}),
       ...(buttonKeymaps ? {buttonKeymaps} : {}), ...(encoderKeymaps ? {encoderKeymaps} : {}), ...(gestures ? {gestures} : {})};
   }
 
-  private async stableSnapshot():Promise<NapeSnapshot> {
+  private async stableSnapshot(requireStoredDpi = false):Promise<NapeSnapshot> {
     const before = await this.readSnapshot();
     const after = await this.readSnapshot();
     this.omitUnavailable(before); this.omitUnavailable(after);
+    if (requireStoredDpi && (!napeDpiTableWritable(before) || !napeDpiTableWritable(after))) throw new Error('Nape complete DPI table readback is unavailable. Explicitly refresh or reconnect before applying.');
+    // Extra hidden-slot reads qualify the table; unavailable hidden reads do not
+    // invalidate the established visible-only scalar connection path.
+    if (!requireStoredDpi && this.hiddenDpiUnavailable && before.dpiGearCount < 5 && after.dpiGearCount < 5) {
+      delete before.storedDpiStages; delete after.storedDpiStages;
+    }
     if (napeSnapshotKey(before) !== napeSnapshotKey(after)) throw new StaleNapeSettings('Nape settings changed during reading. Refresh settings.');
     return after;
   }
@@ -289,8 +294,9 @@ class Session extends EventTarget implements NapeSession {
           options:snapshot.layerOrientations.map((_degrees,index)=>index+1)}]}, ...napeBindingGroups(snapshot)],
       telemetry:{firmware:snapshot.firmware, dpiX:dpi, dpiY:dpi, dpiStages:snapshot.dpiStages.map(value => ({x:value, y:value})), activeStage:snapshot.activeDpiStage + 1, pollingRateHz:rate},
     };
+    if (napeDpiTableWritable(snapshot)) state.dpiTable = {...NAPE_DPI,minStages:snapshot.dpiGearCount,maxStages:snapshot.dpiGearCount,axes:'linked'};
     if (this.bindingIssues.size) state.featureIssues = [...this.bindingIssues].map(([domain,message]) => ({feature:'buttons',kind:'read',message:`${domain}: ${message}`}));
-    this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
+    this.checkOpen();this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));this.checkOpen();
     return structuredClone(state);
   }
 
@@ -299,7 +305,7 @@ class Session extends EventTarget implements NapeSession {
   }
 
   read():Promise<NapeDeviceState> {
-    return this.enqueue(async () => {this.bindingIssues.clear(); return this.publish(await this.stableSnapshot());});
+    return this.enqueue(async () => {this.bindingIssues.clear(); this.hiddenDpiUnavailable = false; return this.publish(await this.stableSnapshot());});
   }
 
   private write(shown:string, build:(snapshot:NapeSnapshot)=>{packet:Uint8Array<ArrayBuffer>; expected:NapeSnapshot}, ack?:{command:number;subcommand?:number;matches?:(data:Uint8Array)=>boolean}):Promise<NapeDeviceState> {
@@ -348,7 +354,48 @@ class Session extends EventTarget implements NapeSession {
     return this.write(shown, snapshot => {
       if (stage >= snapshot.dpiGearCount) throw new StaleNapeSettings('Nape DPI stage is no longer available. Refresh settings.');
       const expected = structuredClone(snapshot); expected.dpiStages[stage] = value;
+      if (expected.storedDpiStages) expected.storedDpiStages[stage] = value;
       return {packet:encodeNapeDpiStageValue(stage, value), expected};
+    });
+  }
+
+  setDpiTable(stages:{x:number;y:number}[], consent?:{confirm:true}):Promise<NapeDeviceState> {
+    let shown:string, count:number, copied:number[], refreshWasRequired:boolean;
+    try {
+      const displayed = this.snapshot;
+      // Capture private authority before any caller property, including consent.
+      const displayedKey = displayed ? napeSnapshotKey(displayed) : undefined;
+      const displayedCount = displayed?.dpiGearCount;
+      refreshWasRequired = this.refreshRequired;
+      if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for Nape writes.');
+      if (!displayed || !napeDpiTableWritable(displayed)) throw new Error('Nape complete DPI table is outside the confirmed write scope. Explicitly refresh before applying.');
+      shown = displayedKey!; count = displayedCount!;
+      copied = captureNapeDpiTable(stages,count);
+    } catch (error) {return Promise.reject(error);}
+    return this.enqueue(async () => {
+      const stale = () => new StaleNapeSettings('Nape settings changed since display. Explicitly refresh before applying.');
+      if (refreshWasRequired || !this.snapshot || this.refreshRequired || napeSnapshotKey(this.snapshot) !== shown) throw stale();
+      let current = await this.stableSnapshot(true);
+      if (napeSnapshotKey(current) !== shown || current.dpiGearCount !== count) throw stale();
+      const changed = copied.map((value,index) => ({value,index})).filter(({value,index}) => value !== current.dpiStages[index]);
+      if (!changed.length) return this.publish(current);
+      for (const {value,index} of changed) {
+        this.checkOpen();
+        const expected = structuredClone(current);
+        expected.dpiStages[index] = value; expected.storedDpiStages![index] = value;
+        // There is no atomic table SET or confirmed completion ACK. Never retry
+        // a target: earlier rows may already have changed if a later step fails.
+        await this.bounded(() => this.device.sendReport(0,encodeNapeDpiStageValue(index,value)), 'Nape DPI table write timed out. Explicitly refresh or reconnect; prior rows may have changed.');
+        try {
+          if (decodeNapeDpiValue(await this.query(NAPE_COMMAND.user,NAPE_COMMAND.dpiValueGet,[index])) !== value) throw new Error('target DPI readback mismatch');
+          const after = await this.stableSnapshot(true);
+          if (napeSnapshotKey(after) !== napeSnapshotKey(expected)) throw new Error('full configuration readback mismatch');
+          current = after;
+        } catch (error) {
+          throw new Error(`Nape DPI table stopped after a write; prior rows may have changed. Explicitly refresh or reconnect: ${error instanceof Error ? error.message : String(error)}`);
+        }
+      }
+      return this.publish(current);
     });
   }
 

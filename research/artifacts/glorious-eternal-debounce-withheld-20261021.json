@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-21",
+  "status": "withheld; semantic current-value GET missing",
+  "assertions": 104,
+  "parentReproduced": true,
+  "hardwareVerified": false,
+  "runtimeChanged": false,
+  "sourceReportSha256": "348cb3934360d8310a2d75b7774f043114889272577b950f7b7564018afd5f27",
+  "artifacts": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/glorious-eternal-debounce-admission/REPORT.md",
+      "size": 9427,
+      "sha256": "348cb3934360d8310a2d75b7774f043114889272577b950f7b7564018afd5f27"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/glorious-eternal-debounce-admission/evidence.json",
+      "size": 33044,
+      "sha256": "6e931ca307b40098eab0cb2ea3291c3f4c83bf77cf3c2ff93666f5d2968bae4b"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/glorious-eternal-debounce-admission/result.json",
+      "size": 6425,
+      "sha256": "090864c8256280f9ebef1a3948526e9b473f66d4bb769e6e5620dcedd150a627"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/glorious-eternal-debounce-admission/verify.log",
+      "size": 79,
+      "sha256": "3a7a92ce254c733497e169b71b3b00f88bfcb99f36cabc9a1eaf34ba1065b1d6"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/glorious-eternal-debounce-admission/verify.mjs",
+      "size": 8562,
+      "sha256": "1df503cf0ddc722fec2149d28b108845774bd0dbb5190504f81ffb5b543a87ef"
+    }
+  ],
+  "qualified": "ownModelOEternal handler/UI9 unitless values0..16step2 and SETbody121",
+  "missing": "own model-bound GET parser or firmware evidence linking returned byte to current debounce",
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/glorious-eternal-debounce-admission"
+}

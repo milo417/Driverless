@@ -1,10 +1,10 @@
 @import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "../vendor/shadcn-tailwind-4.13.0.css";
 @source "./";
 @source "../components";
 @source "../lib";
 @source "../hooks";
-@import "tw-animate-css";
-@import "../vendor/shadcn-tailwind-4.13.0.css";
 @font-face { font-family:"Geist Variable"; font-style:normal; font-weight:100 900; font-display:swap; src:url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family:"Geist Mono Variable"; font-style:normal; font-weight:100 900; font-display:swap; src:url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2"); }
 @utility scrollbar-thin { scrollbar-width: thin; }
@@ -73,6 +73,12 @@ h1,h2,h3 {font-weight:600;letter-spacing:normal}
 .device-welcome__help {grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);color:#6d756c;font-size:13px}
 .device-welcome__help button {display:inline-flex;align-items:center;gap:6px;min-height:32px}
 .device-session {min-width:0}
+.device-switcher {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.device-switcher__item {display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;max-width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:7px;text-align:left;font-size:13px;color:#252a27}
+.device-switcher__item[aria-current="true"] {border-color:#252a27}
+.device-switcher__item:disabled:not([aria-current="true"]) {opacity:.45}
+.device-switcher__name {font-weight:500;overflow-wrap:anywhere}
+.device-switcher__status {font-size:12px;color:#656d65}
 .device-session__status {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:32px;margin-bottom:8px}
 .connection-status {display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#71786e}
 .connection-status>span {height:6px;width:6px;border-radius:50%;background:#9da29a}

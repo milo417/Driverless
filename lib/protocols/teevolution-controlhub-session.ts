@@ -107,7 +107,6 @@ export class ControlhubSession {
     const controller = new AbortController();
     return new Promise<T>((resolve, reject) => {
       let settled = false;
-      let timer: ReturnType<typeof setTimeout>;
       const finish = (error: unknown, value?: T) => {
         if (settled) return;
         settled = true;
@@ -117,7 +116,7 @@ export class ControlhubSession {
       };
       const abort = () => { controller.abort(); finish(new ControlhubError('ABORTED')); };
       signal.addEventListener('abort', abort, { once: true });
-      timer = setTimeout(() => { controller.abort(); finish(new ControlhubError('TIMEOUT')); }, this.#timeoutMs);
+      const timer = setTimeout(() => { controller.abort(); finish(new ControlhubError('TIMEOUT')); }, this.#timeoutMs);
       Promise.resolve().then(() => {
         requireValue(!controller.signal.aborted, 'ABORTED');
         return action(controller.signal);

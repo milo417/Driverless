@@ -1,0 +1,328 @@
+{
+  "date": "2026-10-14",
+  "scope": "Pulsar vMouse debounce; Pulsar cMouse X1/3950 LOD and ripple; Darmoshark dms_v2 stored lighting brightness and speed",
+  "completedAtUtc": "2026-10-14T07:12:34.455028+00:00",
+  "targetedChecks": [
+    {
+      "family": "pulsar-vmouse",
+      "result": {
+        "tests": 118,
+        "pass": 118,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": {
+        "path": ".mouselab-local/feature-expansion-20261014/pulsar-vmouse/tests-final.log",
+        "bytes": 24715,
+        "sha256": "ec987a4d2c7ffa63e9de99421bb8f9d67522644624d624509eafc719442488c4"
+      }
+    },
+    {
+      "family": "pulsar-cmouse",
+      "result": {
+        "tests": 86,
+        "pass": 86,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": {
+        "path": ".mouselab-local/feature-expansion-20261014/pulsar-cmouse/tests.tap",
+        "bytes": 17476,
+        "sha256": "00474ec7a1616d0655af8b579d0f65825551098fbbfa068792bcc5d8ac31e6c4"
+      }
+    },
+    {
+      "family": "darmoshark",
+      "result": {
+        "tests": 393,
+        "pass": 393,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": {
+        "path": ".mouselab-local/feature-expansion-20261014/darmoshark/affected-tests.log",
+        "bytes": 82253,
+        "sha256": "3fdc1e69cb166b8be04242a7bbf6f3e824cdcf9820ba8e3e7928b82cc7b84ded"
+      }
+    }
+  ],
+  "fullVerification": {
+    "run": {
+      "command": "npm run verify",
+      "isolatedPostgres": true,
+      "status": "passed",
+      "startedAtUtc": "2026-10-14T06:57:55.311713+00:00",
+      "postgresPort": 55588,
+      "exitCode": 0,
+      "timeout": false,
+      "elapsedSeconds": 802.13,
+      "postgresStopped": true,
+      "temporarySocketDirectoryRemoved": true
+    },
+    "applicationTests": {
+      "tests": 6375,
+      "pass": 6375,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "pythonTestsPassed": 35,
+    "stages": [
+      "TypeScript",
+      "VPS client",
+      "SSR test fixture",
+      "Application tests",
+      "Offline Python tests",
+      "Research snapshot",
+      "Driver coverage snapshot",
+      "Cloudflare production build"
+    ],
+    "realPostgresqlIntegration": "passed",
+    "log": {
+      "path": ".mouselab-local/feature-expansion-20261014/full-run-final/logs/verify-full.log",
+      "bytes": 1607349,
+      "sha256": "7bc7f467e3bd1aed0a952c859aa5b7f28b3bef0e1820f23f43236d8861397ef4"
+    }
+  },
+  "additionalChecks": [
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 18,
+      "log": {
+        "path": ".mouselab-local/feature-expansion-20261014/lint-full.log",
+        "bytes": 3510,
+        "sha256": "73ae3d03e696a366a1745adbd35d7aa2e3c361f1767b49e393118a87cb57e083"
+      }
+    },
+    {
+      "command": "npm run research:protocols:check",
+      "exitCode": 0,
+      "log": {
+        "path": ".mouselab-local/feature-expansion-20261014/protocols-check.log",
+        "bytes": 160,
+        "sha256": "be3ba58390df203dd6167037bb39f963eb7b28769d2bc7328a1aa674c5f6ed07"
+      }
+    }
+  ],
+  "implementationInputs": [
+    {
+      "path": "lib/protocols/pulsar-vmouse-codec.ts",
+      "bytes": 10283,
+      "sha256": "5a96c08497174a59ead22289a7bed6998610511ce0a0e5b447f8583b3a381ea5"
+    },
+    {
+      "path": "lib/protocols/pulsar-vmouse-session.ts",
+      "bytes": 36713,
+      "sha256": "2d64a74f0c36cf6a394ace198e9691ab08d5c0d1967455af358d9d07f9449a46"
+    },
+    {
+      "path": "lib/protocols/pulsar-cmouse-codec.ts",
+      "bytes": 8538,
+      "sha256": "9e66b7f7400d047b67f9daa557978ef036bf2194cb6c5fc89a4a4e0a2407701a"
+    },
+    {
+      "path": "lib/protocols/pulsar-cmouse-session.ts",
+      "bytes": 20700,
+      "sha256": "877ea06f946d8683a4ee3038c98a8b307bac5173a7ca8c42e76e3cdc59312b2c"
+    },
+    {
+      "path": "lib/protocols/darmoshark-light-codec.ts",
+      "bytes": 5238,
+      "sha256": "480b3eeef592ecae6b07a44d14b4bf2ef1d7aa0f0d7b6267f66543f9621e8ac4"
+    },
+    {
+      "path": "lib/protocols/darmoshark-session.ts",
+      "bytes": 33419,
+      "sha256": "adfd8d93243aa500d8f7d670e60b6b86b0a2670494784780891fb12f8594e0a0"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "bytes": 35570,
+      "sha256": "177028a71e9573d0c1b3514222e75a7b9e591434b8bbf0bc7a54829c145aefd5"
+    },
+    {
+      "path": "tests/hid-pulsar.test.mjs",
+      "bytes": 62487,
+      "sha256": "dedaa1482a5c04bba69c831a67987e0108df1537af9ed356d173c4d6cc5e89d5"
+    },
+    {
+      "path": "tests/hid-pulsar-cmouse.test.mjs",
+      "bytes": 26780,
+      "sha256": "6e7c1ca805651730ae4da8bf1c02648948ea5110a2a98be4f809080856e92078"
+    },
+    {
+      "path": "tests/hid-darmoshark-light-controls.test.mjs",
+      "bytes": 9496,
+      "sha256": "10834d55a7455dc3efd551e3457a3dfe870618e56928415e30808f68d67ffadc"
+    },
+    {
+      "path": "tests/hid-nape-ui.test.mjs",
+      "bytes": 15596,
+      "sha256": "7f9506503e44a4c73491b7f9f8be6441c5e94fc85bf4aab45c2196726214b482"
+    }
+  ],
+  "verificationInputsStable": {
+    "filesChecked": 825,
+    "changes": [],
+    "manifest": {
+      "path": ".mouselab-local/feature-expansion-20261014/verification-inputs.json",
+      "bytes": 123045,
+      "sha256": "47286eabdd799d6fe19da93533d4112145ad49335a2ce2e2b43e8175cf866f78"
+    }
+  },
+  "familySourceAndReaRecords": [
+    {
+      "path": "research/artifacts/pulsar-vmouse-debounce-20261014.json",
+      "bytes": 6705,
+      "sha256": "a9223ec23bdbb89129af89365aa35ffb78e26125dcfc2e7caac4353d55c45d19"
+    },
+    {
+      "path": "research/artifacts/pulsar-cmouse-controls-20261014.json",
+      "bytes": 12603,
+      "sha256": "fc79ed9804cf2abdd357d41ad76cfa587d4971128d52ae09c9a8063ea51e89f5"
+    },
+    {
+      "path": "research/artifacts/darmoshark-light-controls-20261014.json",
+      "bytes": 6399,
+      "sha256": "07438357d81b4502b2d3fb02868f4a4217e3e842b48690aee0a710632eab22b8"
+    }
+  ],
+  "independentReview": {
+    "status": "no-actionable-findings-in-oct14-additions",
+    "independentFromImplementers": true,
+    "sourceHashesAndByteRangesVerified": [
+      "pulsar-vmouse-debounce",
+      "pulsar-cmouse-lod-ripple",
+      "darmoshark-light-controls"
+    ],
+    "reviewed": [
+      "variant/sensor/effect gates",
+      "strict values and malformed complement preservation",
+      "unknown sibling and full lighting page preservation",
+      "copied queued inputs and displayed snapshot fence",
+      "identity/preflight/readback",
+      "shared scalar/group UI contracts",
+      "hardware verification remains false"
+    ],
+    "codeModified": false,
+    "testsRerun": false,
+    "physicalHidAccessed": false,
+    "vendorCodeExecuted": false,
+    "existingOutsideScopeLimitation": "sameDarmosharkSnapshot excludes lighting and macro contents for ordinary non-light edits; the new lighting-control transaction separately compares both lighting pages."
+  },
+  "verificationHarnessCorrection": {
+    "firstFullRun": {
+      "applicationTests": 6375,
+      "passed": 6374,
+      "failed": 1,
+      "skipped": 0,
+      "failure": "Nape browser UI test: no isolated debugging endpoint within the existing 5-second startup loop; zero UI assertions ran.",
+      "run": {
+        "command": "npm run verify",
+        "isolatedPostgres": true,
+        "status": "failed",
+        "startedAtUtc": "2026-10-14T06:41:07.203548+00:00",
+        "postgresPort": 54825,
+        "exitCode": 1,
+        "timeout": false,
+        "elapsedSeconds": 806.449,
+        "postgresStopped": true,
+        "temporarySocketDirectoryRemoved": true
+      },
+      "log": {
+        "path": ".mouselab-local/feature-expansion-20261014/full-run/logs/verify-full.log",
+        "bytes": 1600068,
+        "sha256": "3a586d51af333ba111039f4fbceb058a9dfcbaf1c0f3e224a59bcb7c53b90cf4"
+      }
+    },
+    "diagnosis": {
+      "isolatedBaselineInitiallyFailed": true,
+      "unchangedBaselineSubsequentlyPassed": true,
+      "freshShortAndLongPathProbesBothReadyWithinSeconds": true,
+      "rootCause": "Intermittent browser startup delay or stall; no definitive OS or browser root cause established.",
+      "baselineLogs": [
+        {
+          "path": ".mouselab-local/feature-expansion-20261014/nape-ui-isolated-before.log",
+          "bytes": 1092,
+          "sha256": "d4cb473b207ec40f41c716cafe8c5c83619102b07ce6d0c48d4233a0f12b3a5e"
+        },
+        {
+          "path": ".mouselab-local/feature-expansion-20261014/nape-ui-isolated-confirm.log",
+          "bytes": 571,
+          "sha256": "4d738b8db015db02106796c5f731d8357918de67e375970e46e752aa5c0424f3"
+        }
+      ]
+    },
+    "change": {
+      "file": "tests/hid-nape-ui.test.mjs",
+      "startupDeadlineMs": 20000,
+      "isolatedDevToolsActivePortFallback": true,
+      "earlyFailureOnSpawnErrorOrExit": true,
+      "existingBehaviorAssertionsUnchanged": true,
+      "deviceProtocolDelaysChanged": false,
+      "retryAdded": false,
+      "skipAdded": false
+    },
+    "targetedAfter": {
+      "passed": true,
+      "tests": 1,
+      "uiAssertions": 8,
+      "startupMs": 768,
+      "log": {
+        "path": ".mouselab-local/feature-expansion-20261014/nape-ui-startup-fixed.log",
+        "bytes": 570,
+        "sha256": "e066b50f6fe3fd6242b17a3c7c57a988cc7f37d1f363880d0918abce76089acf"
+      },
+      "evidence": {
+        "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/parallel-pro/keychron/ui-run-mHVi2y/UI_EVIDENCE.json",
+        "bytes": 11456,
+        "sha256": "473c5bd8bcf7e0a20526adec0cd7a3b389735548f1808de2c1cbda427546cd5e"
+      },
+      "scopedLint": {
+        "exitCode": 0,
+        "log": {
+          "path": ".mouselab-local/feature-expansion-20261014/nape-ui-lint.log",
+          "bytes": 235,
+          "sha256": "555d61819ad3790b6b39785865b215ada75157210a69baac7abcfff007940dab"
+        }
+      }
+    },
+    "independentReview": {
+      "status": "no-actionable-bugs-or-assertion-weakening",
+      "agent": "review_nape_startup_failure",
+      "codeModified": false,
+      "testsRerun": false
+    },
+    "fullRerunUiEvidence": {
+      "passed": true,
+      "uiAssertions": 8,
+      "startupMs": 5709,
+      "exceededOldFiveSecondDeadline": true,
+      "evidence": {
+        "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/parallel-pro/keychron/ui-run-XKAwek/UI_EVIDENCE.json",
+        "bytes": 11457,
+        "sha256": "3d6e35a0651de42754a2c36916f42a0bb5b9b1b2cd85d7b346fbee83a72706b3"
+      }
+    }
+  },
+  "hardware": {
+    "physicalDevicesAccessed": false,
+    "physicalSettingsWrites": 0,
+    "hardwareVerificationAdded": false,
+    "remaining": [
+      "Actual debounce effect and persistence on both vMouse links",
+      "cMouse X1/3950 physical LOD/ripple effects, firmware compatibility and persistence",
+      "Darmoshark brightness/speed appearance, stored effect selection and persistence",
+      "Browser/device acceptance for all three additions"
+    ]
+  }
+}

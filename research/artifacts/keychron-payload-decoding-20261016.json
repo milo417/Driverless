@@ -1,0 +1,1294 @@
+{
+  "date": "2026-10-16",
+  "result": "bounded-blocker-no-M6-native-decode",
+  "scope": {
+    "selectedPayload": {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/keychron/m6-original-payload.bin",
+      "bytes": 107632,
+      "sha256": "259c3094d016adcb5bffd017fff40fc721303d11640b5ebe4edcbf1571635e5e"
+    },
+    "selectedContainer": {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/b954a8333b36fbb6-keychron_m6_fw0.1.7_2504021714.kfw",
+      "bytes": 107675,
+      "sha256": "b954a8333b36fbb6e8c2ea2dd3d58c08919995d4fdac8abb6ce650609549c74d",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 6,
+          "valueHex": "4b43485f4d36",
+          "valueText": "KCH_M6"
+        },
+        {
+          "tag": 2,
+          "offset": 12,
+          "length": 5,
+          "valueHex": "302e312e37",
+          "valueText": "0.1.7"
+        },
+        {
+          "tag": 3,
+          "offset": 19,
+          "length": 4,
+          "valueHex": "cc6e469a",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 25,
+          "length": 4,
+          "valueHex": "00000000",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 31,
+          "length": 4,
+          "valueHex": "70a40100",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 37,
+          "length": 4,
+          "valueHex": "062b0d69",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 43,
+      "bodyBytes": 107632,
+      "bodySha256": "259c3094d016adcb5bffd017fff40fc721303d11640b5ebe4edcbf1571635e5e",
+      "bodyPrefixHex": "007dbca7cc3e326ed96c4527fa0783d3a2590b6e3349399fceae8ca9c550cb0c",
+      "bodyEntropyBitsPerByte": 7.998243204164132,
+      "bodyCrcRaw": "0x9a466ecc",
+      "headerCrcRaw": "0x690d2b06",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    "previousEvidence": {
+      "path": "research/artifacts/keychron-firmware-mining-20261015.json",
+      "bytes": 88774,
+      "sha256": "c44168bf4fa962b14e446a3878b09d3a8dec45a5e0d3bfed769599f09cd3cb54"
+    },
+    "noVendorOrFirmwareExecution": true,
+    "noHidOrFlashing": true,
+    "noProductionOrTestChanges": true,
+    "newNativeReaSessionsOpened": 0,
+    "ownedPtySessionsExited": [
+      67967,
+      89288,
+      43275,
+      64071
+    ]
+  },
+  "newInvestigations": [
+    {
+      "name": "Primary Telink-authored Google RCU signer, immutable commit",
+      "commit": "da69913e46140d5b7439b326024b7b735a1f474c",
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/ref_sign_fw.py",
+      "observations": [
+        "Preserves first32 header bytes and final64 signature bytes; AES-ECB encrypts middle only",
+        "Header has flags5a015b01 at0x1c; boot source has KNLT marker at0x08",
+        "README warns supplied encryption key is an example and production vendors need their own key material"
+      ],
+      "selectedPayloadCheck": {
+        "bytes": 107632,
+        "header32Hex": "007dbca7cc3e326ed96c4527fa0783d3a2590b6e3349399fceae8ca9c550cb0c",
+        "flags6Hex": "326e",
+        "bootMarker8Hex": "d96c4527",
+        "declaredLengthAt24": 2844569294,
+        "encSignFlags28Hex": "c550cb0c",
+        "trailingWordLE": "0xa17ccefd",
+        "computedRawCrcExcludingLast4": "0x86c4488a",
+        "trailingRawCrcMatches": false,
+        "clearTelinkMarkerMatches": false,
+        "referenceSignerFlagsMatch": false
+      },
+      "conclusion": "This exact public format does not directly describe the selected M6 body. An additional transform may exist but is unproven; no sample-key trial was justified or performed."
+    },
+    {
+      "name": "Original raw M2 Mini positive format/integrity control",
+      "source": {
+        "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/53deb341c6a1b762-keychron_m2_mini_fw0.1.4r_2505091656.bin",
+        "bytes": 104420,
+        "sha256": "53deb341c6a1b76257e42fef6034b8789cf62a1b0a06022b845fe0d72651af72"
+      },
+      "fresh": {
+        "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/m2mini-control.bin",
+        "bytes": 104420,
+        "sha256": "53deb341c6a1b76257e42fef6034b8789cf62a1b0a06022b845fe0d72651af72"
+      },
+      "freshUrl": "https://cdn.shopify.com/s/files/1/0059/0630/1017/files/keychron_m2_mini_fw0.1.4r_2505091656.bin?v=1750646619",
+      "httpStatus": 200,
+      "fields": {
+        "bytes": 104420,
+        "header32Hex": "0e80060302015d024b4e4c54d80688008e80000000000000e497010000000000",
+        "flags6Hex": "5d02",
+        "bootMarker8Hex": "4b4e4c54",
+        "declaredLengthAt24": 104420,
+        "encSignFlags28Hex": "00000000",
+        "trailingWordLE": "0x5b100b2b",
+        "computedRawCrcExcludingLast4": "0x5b100b2b",
+        "trailingRawCrcMatches": true,
+        "clearTelinkMarkerMatches": true,
+        "referenceSignerFlagsMatch": false
+      },
+      "conclusion": "This distinct original contains clear Telink boot marker, exact declared length and matching raw reflected CRC32; it validates the parser/control but supplies no M6 key or same-version plaintext pair."
+    },
+    {
+      "name": "Exact B87 applicability versus modern secure-boot documentation",
+      "sources": [
+        "https://doc.telink-semi.cn/doc/en/software/res/sdk/ble/tc_ble_en/tc_ble_single_connection_en/",
+        "https://doc.telink-semi.cn/doc/en/application_note/res/others/secure_boot/secure_boot_application_note_en/"
+      ],
+      "observations": [
+        "TC BLE guide includes TLSR8273/B87 and describes firmware encryption as a linked library",
+        "The separately found Secure Boot note explicitly targets TLSR952x/922x; its on-chip flash encryption is not evidence for M6/8273 transport format",
+        "Retained public firmware_encrypt.h declares only firmware_encrypt_based_on_uid(uid,ciphertext), not a KFW/image decoder"
+      ],
+      "conclusion": "No selected Keychron bootloader implementation or parameter/key linkage established."
+    },
+    {
+      "name": "Retained original updater candidate byte scan",
+      "records": [
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/f1782b3a179da3c3-M3minifirmwareUpdateApp_Mouse1.57D1.11_1.13_20231214.exe",
+          "bytes": 508416,
+          "sha256": "f1782b3a179da3c35c6812382d7820aa31dae6aa116a658faaff57f592c00725",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b65796368726f6e",
+              "count": 1,
+              "firstOffsets": [
+                76138
+              ]
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e6f72646963",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e5246",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ]
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/685112b024823b01-Keychron_M2_4K_Update_M1.63USB4K1.11_1.13USB1K1.01.exe",
+          "bytes": 568832,
+          "sha256": "685112b024823b0140eb3695092e4716e29e92c55862124586eefebb7d36e127",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b65796368726f6e",
+              "count": 2,
+              "firstOffsets": [
+                86506,
+                86552
+              ]
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e6f72646963",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e5246",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ]
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/b107f8202be6d66a-M4_4K_firmwareUpdateApp_M1.15USB4K1.12_1.16USB1K1.03_X86.zip",
+          "bytes": 439368,
+          "sha256": "b107f8202be6d66a2faf1b02d0304c2461b7faa4f75db0f9a18bcdeeb49c7828",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b65796368726f6e",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e6f72646963",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e5246",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ]
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/432480917a0f746c-Keychron_Bt_Firmware_Upgrade_v1.02.exe",
+          "bytes": 2230272,
+          "sha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 3,
+              "firstOffsets": [
+                1796844,
+                1796858,
+                1797012
+              ]
+            },
+            {
+              "pattern": "4b65796368726f6e",
+              "count": 12,
+              "firstOffsets": [
+                1850686,
+                1850729,
+                1950621,
+                1950881,
+                1958265,
+                1958486,
+                1958632,
+                1958724
+              ]
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e6f72646963",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e5246",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 1,
+              "firstOffsets": [
+                1799172
+              ]
+            }
+          ]
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/853d640f70fde091-Keychron_M1-20220313_1_6a0f615d-10d1-4f63-84d0-77b9c4aa1d42.pkg",
+          "bytes": 4179348,
+          "sha256": "853d640f70fde091cb9cdb2ccae93578a213f68bf6b6f6fcd3bda0c149d153ee",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 1,
+              "firstOffsets": [
+                776160
+              ]
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b65796368726f6e",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e6f72646963",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e5246",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ]
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/df7cd6a7efa57c50-M3_4KfirmwareUpdateApp_M1.07USB4K1.11_1.13_20231214.exe",
+          "bytes": 512512,
+          "sha256": "df7cd6a7efa57c50ffca0d6a28732121d6760b48da4dace84cc7f2b0ee104a49",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b65796368726f6e",
+              "count": 1,
+              "firstOffsets": [
+                76138
+              ]
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e6f72646963",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e5246",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ]
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/5d204c46173e0682-M3miniLVHEJINfirmwareUpdateApp_M1.06U4K1.11_1.13_20231214_1.exe",
+          "bytes": 512512,
+          "sha256": "5d204c46173e06821cbf13809cdb7a8113b9f84508ec86b0c576e07ecc1be73a",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b65796368726f6e",
+              "count": 1,
+              "firstOffsets": [
+                76138
+              ]
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e6f72646963",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e5246",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ]
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/dc43e1b1f73b1a6f-Keychron_M1_V1.2.zip",
+          "bytes": 2760955,
+          "sha256": "dc43e1b1f73b1a6f9d8e3a75c43fc0814ac3151c9bd6143e2068e3a17b7d30f8",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 1,
+              "firstOffsets": [
+                2207862
+              ]
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b65796368726f6e",
+              "count": 2,
+              "firstOffsets": [
+                30,
+                2760877
+              ]
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e6f72646963",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e5246",
+              "count": 1,
+              "firstOffsets": [
+                904855
+              ]
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ]
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/99669529ce567ecd-KeychronM6_4K_FirmwareUpdateX86_M1.20USB4K1.12_1.16USB1K1.03.exe",
+          "bytes": 549888,
+          "sha256": "99669529ce567ecd84a6bc098b5e85c594fa8ca8149c81a55e1c7102c2e4dcec",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b65796368726f6e",
+              "count": 2,
+              "firstOffsets": [
+                70990,
+                71034
+              ]
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e6f72646963",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4e5246",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ]
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/expanded/3436aa6fb73ff992/app/DUI.dll",
+          "bytes": 18273792,
+          "sha256": "bb119777798d0e1f9cb1f67a918355256687c0912c0252c2a18b1a1cccbca2c5",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "007dbca7cc3e326ed96c4527fa0783d3a2590b6e3349399fceae8ca9c550cb0c",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ],
+          "scope": "Retained expanded Keychron Mouse application member, literal scan only; member identity independently verified in prior parallel-keychron-20260912 batch."
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/expanded/3436aa6fb73ff992/app/DeviceDriver.exe",
+          "bytes": 1706496,
+          "sha256": "77d6a874f4f550fe464b59804e7fd94566700067caf2ca335bc8393549c1121e",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "007dbca7cc3e326ed96c4527fa0783d3a2590b6e3349399fceae8ca9c550cb0c",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ],
+          "scope": "Retained expanded Keychron Mouse application member, literal scan only; member identity independently verified in prior parallel-keychron-20260912 batch."
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/expanded/2f4cc9b82e67ebf1/app/DUI.dll",
+          "bytes": 18273792,
+          "sha256": "7363f9d0d48d07f2994e90eda3a804ede34ef3a5e38aa69992daad5f293986c3",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "007dbca7cc3e326ed96c4527fa0783d3a2590b6e3349399fceae8ca9c550cb0c",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ],
+          "scope": "Retained expanded Keychron Mouse application member, literal scan only; member identity independently verified in prior parallel-keychron-20260912 batch."
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/expanded/2f4cc9b82e67ebf1/app/DeviceDriver.exe",
+          "bytes": 1706496,
+          "sha256": "f1dcb5782a906ea6af8cc14e9794ab0065974e29e674c5c09cd0c9a3198282f0",
+          "markers": [
+            {
+              "pattern": "6b6677",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "6b0066007700",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "54656c696e6b",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4e4c54",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "4b4346574944",
+              "count": 0,
+              "firstOffsets": []
+            },
+            {
+              "pattern": "007dbca7cc3e326ed96c4527fa0783d3a2590b6e3349399fceae8ca9c550cb0c",
+              "count": 0,
+              "firstOffsets": []
+            }
+          ],
+          "scope": "Retained expanded Keychron Mouse application member, literal scan only; member identity independently verified in prior parallel-keychron-20260912 batch."
+        }
+      ],
+      "scopeLimit": "Literal/marker scans only; absence is not proof that an executable lacks a decoder. No unrelated updater was executed or treated as the M6 1K decoder."
+    },
+    {
+      "name": "Retained KFW body block statistics",
+      "records": [
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/01f522ee376f2dfb-release_keychron_m6_8k_fw1.0.1_2508041051.kfw",
+          "bodySha256": "60f6b4f1f9ec2b34087d868763d84ea8d4a7c522d2c00299851931b4aa273163",
+          "bodyBytes": 191488,
+          "multipleOf16": true,
+          "blocks16": 11968,
+          "uniqueBlocks16": 11968,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "3d7af2b19a5bad1045fa3defffa3cebd"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/0e9975f880ac7f97-keychron_m7_8k_fw1.0.1_2508191552.kfw",
+          "bodySha256": "da7c63fe84ecde3fe6d5fd2733635da184a51ca5e791e01024e6769e1c41b4c9",
+          "bodyBytes": 187472,
+          "multipleOf16": true,
+          "blocks16": 11717,
+          "uniqueBlocks16": 11717,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "8d1f9d99ba5524f4531376b1898bd1a4"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/1dcd61ba4b25233c-keychron_m7_fw0.1.1_2504031040.kfw",
+          "bodySha256": "6746d660149647f10cf272e7042737579f7c13a3f5917117e9d8c470e6fd612a",
+          "bodyBytes": 104400,
+          "multipleOf16": true,
+          "blocks16": 6525,
+          "uniqueBlocks16": 6525,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "b3f5f8bdfd8012b78866d284bfce9b73"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/1faee003409efc4a-Keychron_M6_lite_fw0.1.2_2508061646.kfw",
+          "bodySha256": "a7b80e46f2fde0506792c6b6a0e44d27fe8baef44318d8e1d452a059868df81a",
+          "bodyBytes": 187216,
+          "multipleOf16": true,
+          "blocks16": 11701,
+          "uniqueBlocks16": 11701,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "de0898e476a5de1c64baae0da3aa7dad"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/20a8ebd273a60837-Keychron_M1_fw1.0.6.kfw",
+          "bodySha256": "0da46698d106fd8946ef428ccd11e9180db6fb3b546207d70efdac7b95982c9c",
+          "bodyBytes": 113472,
+          "multipleOf16": true,
+          "blocks16": 7092,
+          "uniqueBlocks16": 7092,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "b06d8f49f1d0413d79f4b1d82b655872"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/229303d042258491-keychron_M2mini_8k_fw1.0.0_2508201143.kfw",
+          "bodySha256": "f81e5ced00ae1d2107ab14582c73084c21d959b17f45e96b26801f50283bf2d9",
+          "bodyBytes": 187520,
+          "multipleOf16": true,
+          "blocks16": 11720,
+          "uniqueBlocks16": 11720,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "7c9598516c1cdf4519af6c27a736e5c4"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/4435330d1812d58f-keychron_m5_8k_fw1.0.4_2508141448.kfw",
+          "bodySha256": "05c98de98b3025291ae066cbae58872317922ab86c4fbb762b5a40fbe8fddee9",
+          "bodyBytes": 187856,
+          "multipleOf16": true,
+          "blocks16": 11741,
+          "uniqueBlocks16": 11741,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "b3bae7dd3d6b204658849eb0a9a06772"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/8b1ec1eb566efa41-keychron_link_type_c_fw_c.3.0_2406131028.kfw",
+          "bodySha256": "3f4f41fd33922b7975d435752b7f1d21948881020514a0dad272582060eb6482",
+          "bodyBytes": 30512,
+          "multipleOf16": true,
+          "blocks16": 1907,
+          "uniqueBlocks16": 1907,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "40d2356e3aff9f5712175fddac718804"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/952a4ea3f03efa68-keychron_M6SE_fw1.0.2_2508061656.kfw",
+          "bodySha256": "7c6604b675695d765a3216b53ce77f66ce28265bbb713096ef09e2faeb961328",
+          "bodyBytes": 187264,
+          "multipleOf16": true,
+          "blocks16": 11704,
+          "uniqueBlocks16": 11704,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "ec28731a7d06dc87695811cd32ecc13b"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/9cc7e9362ad48189-Keychron_M6_KM_fw1.0.2_2508041448.kfw",
+          "bodySha256": "4734687e491a03a7320b873e3395ff029cd5214e7d49ab4f23fd92418165aa91",
+          "bodyBytes": 192624,
+          "multipleOf16": true,
+          "blocks16": 12039,
+          "uniqueBlocks16": 12039,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "c9c6b4a3e1fd53a601eeb1a753cdbdb0"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/9e6252ef634003d7-keychron_m3mini_fw1.0.5_2505141712.kfw",
+          "bodySha256": "d0edc24440b528148e402cac6ca2310388574087c206c231245e952f07c018c8",
+          "bodyBytes": 104352,
+          "multipleOf16": true,
+          "blocks16": 6522,
+          "uniqueBlocks16": 6522,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "23ccdb767f4af694475481398d337aa6"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/9f178a23698ff45c-keychron_m3-8k_fw1.0.3.kfw",
+          "bodySha256": "aa1c560f3d2dc6d7a4fb3ded4bb1a08c8aa8e323c5205ecf1d641916bd44b08e",
+          "bodyBytes": 187424,
+          "multipleOf16": true,
+          "blocks16": 11714,
+          "uniqueBlocks16": 11714,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "00d3c905951dae32f22b7d8cb019ad92"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/a40ad7ae9b762ee2-keychron_link_type_d_fw_d.3.0_2406071232.kfw",
+          "bodySha256": "46458a30b42fb0acf4a4940620194b5f187fae8aefc12c3fafa81385bc14d128",
+          "bodyBytes": 30512,
+          "multipleOf16": true,
+          "blocks16": 1907,
+          "uniqueBlocks16": 1907,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "40d2356e3aff9f5712175fddac718804"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/a725c8ecf5fcd83d-keychron_m2_fw1.0.5_2505141707.kfw",
+          "bodySha256": "4576191854c460c21f2b853172717303332c0638478e6d387900eed624c03b49",
+          "bodyBytes": 104336,
+          "multipleOf16": true,
+          "blocks16": 6521,
+          "uniqueBlocks16": 6521,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "23ccdb767f4af694475481398d337aa6"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/b954a8333b36fbb6-keychron_m6_fw0.1.7_2504021714.kfw",
+          "bodySha256": "259c3094d016adcb5bffd017fff40fc721303d11640b5ebe4edcbf1571635e5e",
+          "bodyBytes": 107632,
+          "multipleOf16": true,
+          "blocks16": 6727,
+          "uniqueBlocks16": 6727,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "007dbca7cc3e326ed96c4527fa0783d3"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/ce4a80624e7c03d3-keychron_m3_mouse_release_1.2.5r.kfw",
+          "bodySha256": "fbb11cb13e12a98e81d70db67107495935b366115f90e90406acefcac9f165bf",
+          "bodyBytes": 113344,
+          "multipleOf16": true,
+          "blocks16": 7084,
+          "uniqueBlocks16": 7084,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "9eb545e9043b0005d3f1cb9d80112fa6"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/d617bde29839ab24-release_keychron_m4_8k_fw1.0.0_2501181107.kfw",
+          "bodySha256": "e63d22873864c76ef101c5835c9521237d4ffa7fae85f13e0e830429a0185613",
+          "bodyBytes": 188432,
+          "multipleOf16": true,
+          "blocks16": 11777,
+          "uniqueBlocks16": 11777,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "7abcdd2bd0667c788f5229a58500e32f"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/ec25416f7a9466d3-release_keychron_m2_8k_fw1.0.0_2502271700.kfw",
+          "bodySha256": "0911e189b5f8ccefe69aa85e0c9b1c7badd0ad335d888f71fd0dd2f4287c21d6",
+          "bodyBytes": 188704,
+          "multipleOf16": true,
+          "blocks16": 11794,
+          "uniqueBlocks16": 11794,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "91fe7b2197e3b50a8fc8759cae471679"
+        },
+        {
+          "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/efb88093e1a90288-release_keychron_m3_mini_8k_fw1.0.1_2503211017.kfw",
+          "bodySha256": "226f15c6d8fac1fe6acee9ba34fdab76f970538cdbf6a21a3345756fbd753d9a",
+          "bodyBytes": 188912,
+          "multipleOf16": true,
+          "blocks16": 11807,
+          "uniqueBlocks16": 11807,
+          "maxMultiplicity": 1,
+          "repeatedBlocks16": 0,
+          "firstBlockHex": "27682cbd79d3058c480e536cea867132"
+        }
+      ],
+      "conclusion": "All19 saved bodies are16-aligned, with no repeated aligned16-byte blocks within any body. This does not identify a cipher, key, mode or compression method."
+    },
+    {
+      "name": "Current public Keychron repository listing",
+      "observedRepositories": [
+        "Keychron/keyboards",
+        "Keychron/qmk_firmware",
+        "Keychron/qmk_configurator",
+        "Keychron/vial-qmk",
+        "Keychron/zmk",
+        "Keychron/zephyr",
+        "Keychron/ChibiOS",
+        "Keychron/ProductImage",
+        "Keychron/ChibiOS-Contrib",
+        "Keychron/Keychron-Keyboards-Hardware-Design",
+        "Keychron/zgm",
+        "Keychron/hal_realtek"
+      ],
+      "conclusion": "This one organization-list response did not surface a named M6 mouse bootloader source; it is not a global absence claim."
+    }
+  ],
+  "publicFetches": [
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/?format=JSON",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/root.txt",
+      "bytes": 3275,
+      "sha256": "66b1a888d9d3391b2887ee357c60fc1b830047a3eec26ae6b18c9336bac58747"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/readme?format=TEXT",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/readme.txt",
+      "bytes": 3124,
+      "sha256": "80dfce550cffd0ced1999c1d8760d5d73612ebc9879d7a33da64c73268a44055"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/8271_ble_remote/?format=JSON",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/8271_ble_remote.txt",
+      "bytes": 1311,
+      "sha256": "97a17d9f98b4863521aeff9584f7c79554285a2ddaba9e7859c8ef444b1275af"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/proj_lib/?format=JSON",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/proj_lib.txt",
+      "bytes": 226,
+      "sha256": "7d53eea373d99a559f75b3bb6a49d6088a52987ae678cdaf466a17838b782113"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/vendor/827x_ble_remote/app_ui.c?format=TEXT",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/vendor-827x_ble_remote-app_ui.c.txt",
+      "bytes": 59296,
+      "sha256": "b99ca40c91c98ae301e106ae1d5a044febd646a2b5272618d3a95e1bad586e4e"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/ref_sign_fw.py?format=TEXT",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/ref_sign_fw.py",
+      "bytes": 8075,
+      "sha256": "cef20e6491999e8a331c24c8003877ee70af38d07483e9b630186bfc6a97429f"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/proj_lib/firmware_encrypt.h?format=TEXT",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/proj_lib-firmware_encrypt.h",
+      "bytes": 1097,
+      "sha256": "ddfb20a2809aeb1a8c68f070dabefaa76ac7f29ca2db6f86bfd547ff995285d1"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/tl_check_fw.sh?format=TEXT",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/tl_check_fw.sh",
+      "bytes": 594,
+      "sha256": "20588772d5c0480bb79bc812d0edf05d64aaad9fe62715f5e6fc19025c77331e"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/8271_ble_remote/makefile?format=TEXT",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/8271_ble_remote-makefile",
+      "bytes": 2284,
+      "sha256": "a88033c02a4374ad66c06c8fa7eb4d323386612c8bfa9a78612fcc0b3025e998"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/8271_ble_remote/objects.mk?format=TEXT",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/8271_ble_remote-objects.mk",
+      "bytes": 289,
+      "sha256": "9fc21e3b1395e6b9c1b2f03592de422a9054668054bd9b1d19d7fdbd2b7837ac"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/application/?format=JSON",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/application",
+      "bytes": 890,
+      "sha256": "e5c7239b83f16dd7e81238fb34747821e69bfe932f99efc9710a94dd774d6e07"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/algorithm/?format=JSON",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/algorithm",
+      "bytes": 347,
+      "sha256": "e88105fdf072786940a4e6caef37b43fea714b1650f0bdb575310081428268c4"
+    },
+    {
+      "url": "https://doc.telink-semi.cn/doc/en/software/res/sdk/ble/tc_ble_en/tc_ble_single_connection_en/",
+      "httpStatus": 200,
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/telink-tc-ble-single.html",
+      "bytes": 1591469,
+      "sha256": "54eaa606ebcb745189c2a151797d3f900091c84b699bb550505be9fa1a123f61",
+      "fetchedAt": "2026-10-16T08:28:56.516751+00:00"
+    },
+    {
+      "url": "https://doc.telink-semi.cn/doc/en/application_note/res/others/secure_boot/secure_boot_application_note_en/",
+      "httpStatus": 200,
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/telink-secureboot.html",
+      "bytes": 146334,
+      "sha256": "3ed25a7744d4954c8944550824fef7456f1d8ed04177629399b75f3b8c6111db",
+      "fetchedAt": "2026-10-16T08:28:58.092812+00:00"
+    },
+    {
+      "url": "https://api.github.com/orgs/Keychron/repos?per_page=100&type=public",
+      "httpStatus": 200,
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/keychron-public-repositories.json",
+      "bytes": 64809,
+      "sha256": "6efae887ceb003516e7e1beb99f5fc650cb4b0a576e2acb74dae0af317283d2d",
+      "fetchedAt": "2026-10-16T08:28:58.612967+00:00"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/boot/?format=JSON",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/boot-directory.json",
+      "bytes": 212,
+      "sha256": "44501b99f2e5c214af47a8f929390df93b184b4403992a24b7b0fbf3e2633be7"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/boot/8271/?format=JSON",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/boot-8271-directory.json",
+      "bytes": 231,
+      "sha256": "510ee8533096fba09869f4828c125f4e55aaa4a9fa338290adeb910c63afb768"
+    },
+    {
+      "url": "https://android.googlesource.com/platform/hardware/telink/atv/refDesignRcu/+/da69913e46140d5b7439b326024b7b735a1f474c/boot/8271/cstartup_8271_RET_32K.S?format=TEXT",
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/boot-8271-cstartup_8271_RET_32K.S",
+      "bytes": 11167,
+      "sha256": "dfbe5eaa19177d66c579131854ced6a536556537adcdc93aec05b167c86c648e"
+    }
+  ],
+  "primarySourceSpans": [
+    {
+      "file": ".mouselab-local/firmware-mining-round4-20261016/keychron/ref_sign_fw.py",
+      "fileSha256": "cef20e6491999e8a331c24c8003877ee70af38d07483e9b630186bfc6a97429f",
+      "start": 4102,
+      "endExclusive": 4952,
+      "spanSha256": "b541ea915b3ee735f8cd35c015024ad587395d73adfe87eb3739df8e7d9d9814",
+      "text": "def fw_enc_aes(ifwbuf, ikey) :\n\n    # header(32B) and signature(64B) data do not need to be encrypted\n    cfg_fw_data = [0xff for i in range(len(ifwbuf) - 32 - 64)]\n\n    for i in range(0,len(cfg_fw_data)):\n        cfg_fw_data[i] = ifwbuf[i+32]\n\n\n    # encryption\n    cipher = AES.new(ikey, AES.MODE_ECB)\n    ciphertext = cipher.encrypt(bytes(cfg_fw_data))\n\n\n    enc_fw =  [0xff for i in range(len(ifwbuf))]\n\n    for i in range(0,len(enc_fw)):\n        enc_fw[i] = ifwbuf[i]\n\n    for i in range(0,len(ciphertext)):\n        enc_fw[i+32] = ciphertext[i]\n\n    return enc_fw\n\ndef fw_crc_32(ifwbuf) :\n    # print(\"fw_crc_32\")\n\n    input_fw = bytes(ifwbuf)\n    # for i in range(0,len(ifwbuf)):\n    #     input_fw[i] = ifwbuf[i]\n\n    integer_crc = binascii.crc32(input_fw)\n    Invert_integer_crc = integer_crc^0xFFFFFFFF\n    # hex_crc = hex(integer_crc)\n\n    "
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round4-20261016/keychron/ref_sign_fw.py",
+      "fileSha256": "cef20e6491999e8a331c24c8003877ee70af38d07483e9b630186bfc6a97429f",
+      "start": 1454,
+      "endExclusive": 2304,
+      "spanSha256": "53e3e75b9c269bf9d5ed53c040d73c9cb438c5055185cd23eb894a2fb72a5651",
+      "text": "sign_fw_data[0x1C] = ENC_FLAG\n    sign_fw_data[0x1D] = ENC_INDEX\n    sign_fw_data[0x1E] = SIGN_FLAG\n    sign_fw_data[0x1F] = SIGN_INDEX\n\n    return sign_fw_data, common_fw_data\n\n\n\ndef fw_sha256_ecdsa(ifwbuf, ikey) :\n\n\n    # fw_fill_size = len(ifwbuf) + 15 - (len(ifwbuf)+15)%16\n    # fw_size = fw_fill_size + 64\n\n    # cfg_fw_data = [0xff for i in range(fw_fill_size)]\n\n    # for i in range(0,len(ifwbuf)):\n    #     cfg_fw_data[i] = ifwbuf[i]\n\n    # print(ifwbuf)\n\n\n    with open(ikey, 'rb') as pem_in:\n        priv_key  = ECC.import_key(pem_in.read())\n        pem_in.close()\n\n    pub_key =  priv_key.public_key()\n    \n    signer = DSS.new(priv_key, 'fips-186-3')\n    verifier = DSS.new(pub_key, 'fips-186-3')\n\n    # print(priv_key)\n    # print(pub_key)\n\n    # print('Private key: 0x%x' % priv_key.export_key())\n    # print('Public point (Uncompress"
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round4-20261016/keychron/readme.txt",
+      "fileSha256": "80dfce550cffd0ced1999c1d8760d5d73612ebc9879d7a33da64c73268a44055",
+      "start": 1599,
+      "endExclusive": 2449,
+      "spanSha256": "60193a8c1626c4a429b2fc4e79b171551cb53d89e55b8a70d989b947e0c25ecf",
+      "text": "3.3. Vendors need to contact Google for two key files \"FW_ENC_KEY\" and \"priv.pem\" and\n     copy them into the build directory \"8271_ble_remote\" to build a right encripted bin file\n     \"8271_ble_remote_enc_sign.bin\" that can pass an OTA process with encription enforced.\n\n**********!!!!! Important !!!!!**********\n\n========== Instructions for installing the burning tool via 3 (power, SWS, ground) wires ==========\n\n1. Download the SWS 3-wire burning tool from the link below\n\n   https://drive.google.com/drive/folders/1KjgLCcRC_cH9WayXCDaLsWwGyeLpsHWb\n\n   The current version of the tool is in folder \"Google Ref RCU For ATV/Linux_tcdb\"\n\n2  Extact the downloaded tgz file into a a directory and cd into the directory.\n\n3. Run ./install_tcdb.sh to install the tool. Or\n\n4. Follow the installation instructions in the document \"Telink Linux tcdb user "
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round4-20261016/keychron/proj_lib-firmware_encrypt.h",
+      "fileSha256": "ddfb20a2809aeb1a8c68f070dabefaa76ac7f29ca2db6f86bfd547ff995285d1",
+      "start": 990,
+      "endExclusive": 1097,
+      "spanSha256": "a80f7b108f896ed3efc46112661af452883f5b5a6d2950200dc180d15def933b",
+      "text": "void firmware_encrypt_based_on_uid(unsigned char* uid,unsigned char* ciphertext);\n\n#endif /* ENCRYPT_H_ */\n"
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round4-20261016/keychron/boot-8271-cstartup_8271_RET_32K.S",
+      "fileSha256": "dfbe5eaa19177d66c579131854ced6a536556537adcdc93aec05b167c86c648e",
+      "start": 2715,
+      "endExclusive": 3565,
+      "spanSha256": "f9e9fb5c87cf53b28e21d5cb2ecb125ecc52d1ebc0311da98b127e11328454cd",
+      "text": ".org 0x8\r\n    .word    (0x544c4e4b)\r\n    .word    (0x00880000 + 13) @208 byte: load vector part before START_SECTIONS\r\n\r\n    .org 0x10\r\n    tj        __irq\r\n    .org 0x18\r\n    .word    (_bin_size_)\r\n@********************************************************************************************************\r\n@                                   LOW-LEVEL INITIALIZATION\r\n@********************************************************************************************************\r\n    .extern  main\r\n\r\n\r\n\r\n    .org 0x20\r\n    .align 4\r\n\r\n\r\n\r\n__reset:\r\n\r\n#if 0\r\n    @ add debug, PB4 output 1\r\n    tloadr         r1, DEBUG_GPIO    @0x80058a  PB oen\r\n    tmov        r0, #139      @0b 11101111\r\n    tstorerb    r0, [r1, #0]\r\n\r\n    tmov        r0, #16            @0b 00010000\r\n    tstorerb    r0, [r1, #1]    @0x800583  PB output\r\n#endif\r\n@ efuse load need dela"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/8271_ble_remote-makefile",
+      "bytes": 2284,
+      "sha256": "a88033c02a4374ad66c06c8fa7eb4d323386612c8bfa9a78612fcc0b3025e998"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/8271_ble_remote-objects.mk",
+      "bytes": 289,
+      "sha256": "9fc21e3b1395e6b9c1b2f03592de422a9054668054bd9b1d19d7fdbd2b7837ac"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/8271_ble_remote.txt",
+      "bytes": 1311,
+      "sha256": "97a17d9f98b4863521aeff9584f7c79554285a2ddaba9e7859c8ef444b1275af"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/algorithm",
+      "bytes": 347,
+      "sha256": "e88105fdf072786940a4e6caef37b43fea714b1650f0bdb575310081428268c4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/application",
+      "bytes": 890,
+      "sha256": "e5c7239b83f16dd7e81238fb34747821e69bfe932f99efc9710a94dd774d6e07"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/block-statistics.json",
+      "bytes": 8481,
+      "sha256": "ace84d9369c22b17800ce5da35892597e5dfb04971d3a4efe9e7e6d33301ae50"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/boot-8271-cstartup_8271_RET_32K.S",
+      "bytes": 11167,
+      "sha256": "dfbe5eaa19177d66c579131854ced6a536556537adcdc93aec05b167c86c648e"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/boot-8271-directory.json",
+      "bytes": 231,
+      "sha256": "510ee8533096fba09869f4828c125f4e55aaa4a9fa338290adeb910c63afb768"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/boot-directory.json",
+      "bytes": 212,
+      "sha256": "44501b99f2e5c214af47a8f929390df93b184b4403992a24b7b0fbf3e2633be7"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/keychron-public-repositories.json",
+      "bytes": 64809,
+      "sha256": "6efae887ceb003516e7e1beb99f5fc650cb4b0a576e2acb74dae0af317283d2d"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/m2mini-control.bin",
+      "bytes": 104420,
+      "sha256": "53deb341c6a1b76257e42fef6034b8789cf62a1b0a06022b845fe0d72651af72"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/m2mini-control.headers",
+      "bytes": 1531,
+      "sha256": "f31438ba2bbda8828dd779fe3975acde9e17d7554d45650f33370090999ef7fb"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/proj_lib-firmware_encrypt.h",
+      "bytes": 1097,
+      "sha256": "ddfb20a2809aeb1a8c68f070dabefaa76ac7f29ca2db6f86bfd547ff995285d1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/proj_lib.txt",
+      "bytes": 226,
+      "sha256": "7d53eea373d99a559f75b3bb6a49d6088a52987ae678cdaf466a17838b782113"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/public-fetches.json",
+      "bytes": 6596,
+      "sha256": "bfc99af02cbb6b8cb620110cf93699d9c91ebe6f8fd2c53676134c3375b653aa"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/readme.txt",
+      "bytes": 3124,
+      "sha256": "80dfce550cffd0ced1999c1d8760d5d73612ebc9879d7a33da64c73268a44055"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/ref_sign_fw.py",
+      "bytes": 8075,
+      "sha256": "cef20e6491999e8a331c24c8003877ee70af38d07483e9b630186bfc6a97429f"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/retained-updater-candidates.json",
+      "bytes": 14351,
+      "sha256": "4b2da243b0131846b562a985747bd5b74949deee0f645613c3a3202f13ef4fef"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/root.txt",
+      "bytes": 3275,
+      "sha256": "66b1a888d9d3391b2887ee357c60fc1b830047a3eec26ae6b18c9336bac58747"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/telink-secureboot.html",
+      "bytes": 146334,
+      "sha256": "3ed25a7744d4954c8944550824fef7456f1d8ed04177629399b75f3b8c6111db"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/telink-tc-ble-single.html",
+      "bytes": 1591469,
+      "sha256": "54eaa606ebcb745189c2a151797d3f900091c84b699bb550505be9fa1a123f61"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/tl_check_fw.sh",
+      "bytes": 594,
+      "sha256": "20588772d5c0480bb79bc812d0edf05d64aaad9fe62715f5e6fc19025c77331e"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/keychron/vendor-827x_ble_remote-app_ui.c.txt",
+      "bytes": 59296,
+      "sha256": "b99ca40c91c98ae301e106ae1d5a044febd646a2b5272618d3a95e1bad586e4e"
+    }
+  ],
+  "blocker": {
+    "missingEvidence": "The selected M6 inner-image decoder/bootloader and its parameters, or a vendor-proven plaintext/ciphertext pair. Current host path only transmits original body bytes.",
+    "nativeCodeRecovered": false,
+    "algorithmIdentified": false,
+    "keysRecovered": false,
+    "keysGuessedOrTried": false,
+    "nativeArchitectureAssumed": false,
+    "nextUsefulEvidence": "A specifically linked Keychron M6 1K bootloader or image-generation implementation; generic Telink sample keys and different MCU firmware are insufficient."
+  },
+  "limitations": [
+    "Public reference source is an Android RCU example, not Keychron source.",
+    "The M2 Mini control is another retail model and is not a same-version M6 plaintext image.",
+    "No broad source-availability claim is made.",
+    "No native-function evidence IDs were newly generated; prior native updater IDs remain in the referenced Oct15 artifact."
+  ]
+}

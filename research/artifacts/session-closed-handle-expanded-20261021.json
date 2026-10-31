@@ -1,0 +1,210 @@
+{
+  "date": "2026-10-21",
+  "status": "fixed; targeted checks and independent replay passed",
+  "scope": "14 protocol sessions; 31 publication sites and connected silent snapshot returns",
+  "hardwareVerified": false,
+  "problem": "Observable closed HID handles could still fulfill connected reads or writes after final I/O or a synchronous state observer",
+  "change": "Check opened immediately before and after state publication and before connected silent returns; keep initial open and transport unchanged",
+  "sourceTestFiles": [
+    {
+      "file": "lib/protocols/aula-session.ts",
+      "before": "fe4d06eb5a5ace54619fca40c1fbb3b69dfeba578bfd87e8d17f3387c2c52adf",
+      "after": "4f4b2ead81a7955dc11d7aefbcc329024c9eb79c84250591de976def553270da"
+    },
+    {
+      "file": "lib/protocols/compx-session.ts",
+      "before": "a2351d1a93ebac3588f396bcdd142db9e20db3fb87ccd4a7da91d38a4a4122f7",
+      "after": "bf80cdadfc9ff0d6069883d40489678fa58dab4782db912271a580600e260d69"
+    },
+    {
+      "file": "lib/protocols/eeprom16-session.ts",
+      "before": "27bce3db78b8b91e7039bf38e259ec7342e48b4ecaf87e37d0180dee1013bf25",
+      "after": "93f29ee6973911d0fa1f4794af3d979ff0b817294fa82b1ab757aa3fca63e0d6"
+    },
+    {
+      "file": "lib/protocols/endgame-profile-session.ts",
+      "before": "5c6cd59bcc42fdcc7ddb87edda7b4ba7db06204404bfcf123dcc98905ea014ca",
+      "after": "07f26d47bb419b59608835ecb358c98fed23561e4a6bfad1e4bd992e2c7d0860"
+    },
+    {
+      "file": "lib/protocols/finalmouse-session.ts",
+      "before": "876a03acd577dabdae16cbd398b502333fcd58e7127c307d25f268331f1ac9c7",
+      "after": "ab2090a3b772644621556065bac88e7c20b0b172223eac39f75c8ecdbb5310b8"
+    },
+    {
+      "file": "lib/protocols/gwolves-htm-session.ts",
+      "before": "af8e898c5a744d89d01451733d40a98a25d4b3acf4ca975a6f458e89701e818c",
+      "after": "52ff62b1384396a4822c981785577ae7b1cb3153c1c7d75762a46a3750acd95a"
+    },
+    {
+      "file": "lib/protocols/incott-session.ts",
+      "before": "d50512a08e8b38a924f83ca379dc322c52dfd835e8a2f66151ad2a82a9f26169",
+      "after": "d637b65699001de76e8586b8d226bba3cf47ecbf1b8032be14690307eb327d21"
+    },
+    {
+      "file": "lib/protocols/keychron-session.ts",
+      "before": "e5f08558425dc253093ddd83d627db68be549391200adcc324f2c8da9c4280e2",
+      "after": "d2e87ea69184a6eaae797a9351500056db4a6192f7f836738291bf0dd081ea56"
+    },
+    {
+      "file": "lib/protocols/nape-session.ts",
+      "before": "a2903cd15b4d6d98f26aea79c07e9c1af35b4cda458b0ee067a5d467a31162f0",
+      "after": "bbcbc5a2b90cb58ec0770ca9f66dd31ea3de5da2ef9f5e1ccdeedc366acb266e"
+    },
+    {
+      "file": "lib/protocols/ninjutso-session.ts",
+      "before": "8f1fdefcdaf9ca03a957176e85f412b8b8ebecf854968cacfe6071fd7e81dcb3",
+      "after": "f827171388631ea8e2b6355958a630061951368b61f25c1dba0fe4575cfae26c"
+    },
+    {
+      "file": "lib/protocols/pulsar-cmouse-session.ts",
+      "before": "966a68e09c081461e1403bfab6e052ecdb3ed0dbcaeeee2d8cc6b22f94969aa2",
+      "after": "cc2e0d2087a188215b37d305fef7be4bcb7c432386236413508ecfd3b56e205a"
+    },
+    {
+      "file": "lib/protocols/pwnage-session.ts",
+      "before": "0420370110d8dcf1c715aff12223578ad118541c89c00118454d06d6b9d8698f",
+      "after": "2363ebab50f322fafd4cdf4e2506a8eda21793aa548aae8a0d98249f22cf7912"
+    },
+    {
+      "file": "lib/protocols/razer-session.ts",
+      "before": "ceac5cfcc7b8354503013f8e44f9eaa93862f29154418afc533c4d420bf239af",
+      "after": "191d08623e900c0873a27b5191df24ce038bb2a431043c7cbcd7a1e091dd10cc"
+    },
+    {
+      "file": "lib/protocols/scyrox-session.ts",
+      "before": "6d04b02e0e67023eb20fa8fa45f5d0a367e66406d5e36e6b3055ca98ecfa785e",
+      "after": "4306c7be82e3f481ac20289f5375ffb1049bcccb8dd891b8286083fa1ae83c12"
+    },
+    {
+      "file": "tests/hid-aula-session.test.mjs",
+      "before": "d067bfec4f6afeb4a31b40732549b4e608325ce3b7d1dd5df8569a6b9ee48511",
+      "after": "570329b6e95dbb5e93f27fa6e44df6225726f312bbbbfcdafbcdc1172792d87f"
+    },
+    {
+      "file": "tests/hid-compx-classic-macros.test.mjs",
+      "before": "1a85477c31c0ca57b6af5ff226dd1582aee8b13e97141035438af9076ad4ebba",
+      "after": "cd8ab37aa4fed80340c658520b209fe0c03df483dfb096183e8b0cdf4bb5f6ed"
+    },
+    {
+      "file": "tests/hid-compx.test.mjs",
+      "before": "8ef9c1b1294bde4da1ed8c2b031e262c4cfa5c72ba57bf05f6bd21e6d2898e35",
+      "after": "02372809b7f63d09fd850a54186fbe006da93579df9eaad0781dc3010350625c"
+    },
+    {
+      "file": "tests/hid-eeprom16.test.mjs",
+      "before": "62658fc54d5104b4a48f2ebf8463253a44b45d4bb2669484eaddd9a3451d2631",
+      "after": "975f994e0460bd2e545691141e9ca4906761a2d829250cc358df44e23a510ecf"
+    },
+    {
+      "file": "tests/hid-endgame-profile.test.mjs",
+      "before": "7dc7c41d5d7a397e1ef29fcad70ae9f524252f238141a03d9014c648a66eccf3",
+      "after": "aba48721cb3ac0106c6f56dc1a39f6a7506c92439432be7db55d6182070e394c"
+    },
+    {
+      "file": "tests/hid-finalmouse.test.mjs",
+      "before": "6642e69569bdc516e420624cb799185d478ac07b768419e420d56bf21fa6ce85",
+      "after": "dd95076f96a327b468fa35edaff431f3b74134d85195f1904ca931bd90ef6f28"
+    },
+    {
+      "file": "tests/hid-gwolves-htm.test.mjs",
+      "before": "f1ff6446dd6cdda2fcac89f806f143a17fa59da4eb6737a0b01939ebc1cd1cab",
+      "after": "24fd6778c4f65f68fe9dc527d1ececdc8ecc8e6a1cc39300472c7a96bd5158e2"
+    },
+    {
+      "file": "tests/hid-gwolves-new.test.mjs",
+      "before": "6a8e19fe19b39476246871e455a7625b2f160f4c9ca734a4483cf2f0d2d1bacc",
+      "after": "1b6919e7ca42d3caf9c05918070890b08a5c96652a9a039749fb2245c5dbf632"
+    },
+    {
+      "file": "tests/hid-incott-session.test.mjs",
+      "before": "9ac299199c427091d12e0d6564583d0824fafd053936783330a2cad11a1aaec4",
+      "after": "e5bc1f311ba3eea7b2cbdc4cfdc745deb5630733dee4f2c048aad58fed98efcc"
+    },
+    {
+      "file": "tests/hid-keychron.test.mjs",
+      "before": "2f9949727fea1c4ef8fa08ee6605ba5a94f32ff146760c2f723a67f3687fc0ee",
+      "after": "60a814ccc045ac10f851dc48814d29e81cd089d456d4f19b14b90242b0d0a8c0"
+    },
+    {
+      "file": "tests/hid-nape.test.mjs",
+      "before": "0f2606de7c2e20e7ee84d58afadaf5bbe00f79e8a4dc755169014681a902154c",
+      "after": "4e85b79909ab23702e12da944640f7bf941392d7fda55ea5c285af802feeb957"
+    },
+    {
+      "file": "tests/hid-ninjutso.test.mjs",
+      "before": "4eaf49ba1a24c274d83f5f5967fca48485c486de7ddf283a0d48f709231012c0",
+      "after": "ad247b758665d40edb915ae34ecd22f1a0976cfab051e26198d801ce1b675494"
+    },
+    {
+      "file": "tests/hid-pulsar-cmouse.test.mjs",
+      "before": "70171a2f05eee2fad4931f6038df40db039db14fdd40f6785c3cffa9c88451d3",
+      "after": "72cb39362803325265ea28f72aad7941dfaa4df8d57e60751ecff15fd0bde7a4"
+    },
+    {
+      "file": "tests/hid-pwnage.test.mjs",
+      "before": "cf670fe4538004179c5012301e3a8513931a62475150d87e781e5b84c3e0bb3c",
+      "after": "26bb96b9e742691d11b822e386684f1e630660e7bfcd1eff185732f8ee8d06c9"
+    },
+    {
+      "file": "tests/hid-razer.test.mjs",
+      "before": "6bd5e33f60f880202ed2320154c11e1bb6c762c4295b3728deab3dab7c6d5a13",
+      "after": "065b4565dff03070218fd208782bc54226d825df4257d857a7db88deef51741c"
+    },
+    {
+      "file": "tests/hid-scyrox.test.mjs",
+      "before": "2b925bb4f7119fb4ca655e8ede40715e7fea304117413def9df82b504e7a9e7e",
+      "after": "247b917ebef47d28a2b5346664f1974e3515bf9ffd90ce2a371d183311b7f1e3"
+    }
+  ],
+  "baseline": {
+    "cases": 84,
+    "normalPass": 28,
+    "observerFalseSuccess": 28,
+    "finalCompletionFalseSuccess": 28
+  },
+  "independentAfter": {
+    "cases": 84,
+    "normalPass": 28,
+    "normalFail": 0,
+    "observerClosedSuccess": 0,
+    "observerCorrectReject": 28,
+    "finalClosedSuccess": 0,
+    "finalCorrectReject": 28,
+    "setupFailure": 0
+  },
+  "newBehaviorCases": 134,
+  "familySuites": 35,
+  "familyTap": {
+    "tests": 2148,
+    "pass": 2148,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 877708.470666
+  },
+  "publicationSites": 31,
+  "parentReproduced": [
+    "structural source restoration",
+    "84 independent registered-factory cases"
+  ],
+  "typecheck": "passed",
+  "targetedLint": {
+    "errors": 0,
+    "existingWarnings": 2
+  },
+  "releaseManifest": ".mouselab-local/strengthen-goal-20261021/closed-handle-expanded-audit/implementation/release.json",
+  "releaseSha256": "6c61e557ec049b5fcc13c53b072fdebc1d42ccbfeb036ef724da5b626f412508",
+  "reportSha256": "f6511d6824176c53cadb39477d68c6caee59a0227acc90a7bee60cf5b8629b14",
+  "limits": [
+    "Synthetic peers only; no hardware or vendor execution.",
+    "Observed opened=false before publication or during synchronous statechange listener is rejected. Pending asynchronous closure after successful return is outside this proof.",
+    "A listener receives the event which triggers its close; post-dispatch guard rejects operation success after that event.",
+    "Writes already sent before an observed close are not undone. This change does not claim transactional rollback.",
+    "Normal no-op paths with no event remain normal and do not synthesize an event.",
+    "Transport, initial open, generic check, ownership, cancel and query methods remain byte-identical; conditional silent readbacks remain silent.",
+    "Lint has zero errors and two pre-existing unused-import warnings in AULA/Endgame-profile tests."
+  ],
+  "wholeProjectVerification": "pending wave9"
+}

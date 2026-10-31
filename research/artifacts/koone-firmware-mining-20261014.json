@@ -1,0 +1,2109 @@
+{
+  "date": "2026-10-14",
+  "scope": "Static original KO-ONE v01.09.02.05 application firmware mining; no hardware or flashed changes",
+  "source": {
+    "path": ".mouselab-local/hyperdrako-inspection-20261014/official-download.hex",
+    "bytes": 424147,
+    "sha256": "fd5bc42050cfc26d5e415fe208dd44560ed09ffe512a030f870a546459ae95d6",
+    "url": "https://panel.crdrako.com/Config/fwfiles/TD013/54H_mouse_Cpurad_App_v01.09.02.05.hex",
+    "freshDownloadMatchesPinnedRepository": true,
+    "pinnedThirdPartyCommit": "8091fa635256c8516fc6af6ef4128e746844f0f0",
+    "inspection": {
+      "format": "Intel HEX with validated record checksums",
+      "recordTypes": {
+        "4": 3,
+        "0": 9432,
+        "5": 1,
+        "1": 1
+      },
+      "dataBytes": 150723,
+      "start": "0xe067000",
+      "endExclusive": "0xe08bcd4",
+      "entry": "0xe07363d",
+      "decodedSha256": "2f6b8e0860add747993a7a6304cd787d7abafcecd760364b5c3e8eed89a1eb56",
+      "asciiStringCount": 237,
+      "selectedStrings": [
+        {
+          "address": "0xe0864b0",
+          "text": "battery_adc_thread"
+        },
+        {
+          "address": "0xe0864c3",
+          "text": "Button liftoff Thread"
+        },
+        {
+          "address": "0xe0864df",
+          "text": "Button event Main Thread"
+        },
+        {
+          "address": "0xe0864f8",
+          "text": "Keep CPU alive Thread"
+        },
+        {
+          "address": "0xe08650e",
+          "text": "LED effect process Thread"
+        },
+        {
+          "address": "0xe086528",
+          "text": "Sleep Wakeup check Thread"
+        },
+        {
+          "address": "0xe086542",
+          "text": "SPI_Prepare_Thread"
+        },
+        {
+          "address": "0xe086555",
+          "text": "rf_voice_ctrl cmd process Thread"
+        },
+        {
+          "address": "0xe086576",
+          "text": "macro Main Thread"
+        },
+        {
+          "address": "0xe086588",
+          "text": "system mode Thread"
+        },
+        {
+          "address": "0xe08659b",
+          "text": "Protocol cmd process Thread"
+        },
+        {
+          "address": "0xe0865b7",
+          "text": "RF_test_Thread"
+        },
+        {
+          "address": "0xe08676e",
+          "text": " RF_RX_DECODE_Thread"
+        },
+        {
+          "address": "0xe086783",
+          "text": "RF_RX_RECV_Thread"
+        },
+        {
+          "address": "0xe08687a",
+          "text": "*** Using Zephyr OS v4.1.99-1612683d4010 ***"
+        },
+        {
+          "address": "0xe086a77",
+          "text": "PAW3950 Main Thread"
+        },
+        {
+          "address": "0xe086a8b",
+          "text": "PAW3950 Poll done Thread"
+        }
+      ],
+      "officialDownloadMatchesPinnedRepository": true,
+      "gapBytes": 17,
+      "zeroFilledSha256": "b7196dca4c75aa9639e0f0b97f927ca47e6a86d20cfe216c1f5e0fe13a773c21",
+      "demoStockMatchesOfficialWithZeroFilledGaps": true
+    },
+    "analysisPayload": {
+      "path": ".mouselab-local/hyperdrako-inspection-20261014/demo-stock.bin",
+      "bytes": 150740,
+      "sha256": "b7196dca4c75aa9639e0f0b97f927ca47e6a86d20cfe216c1f5e0fe13a773c21"
+    },
+    "normalization": "Validate Intel HEX length/checksum and use zero for the 17 unpopulated addresses; every populated byte unchanged"
+  },
+  "method": {
+    "rea": "6.4.0",
+    "ghidra": "12.1.2",
+    "language": "ARM:LE:32:v8-m",
+    "genericHeaderSelection": "ARM:LE:32:v8 truncated at MSPLIM/PSPLIM; retained as limited evidence, not used for command conclusions",
+    "symbols": "Observed vectors and explicitly disclosed candidate seeds only, not recovered source symbols",
+    "targetExecution": false,
+    "hardwareAccess": false,
+    "firmwareFlashing": false,
+    "firmwarePatching": false
+  },
+  "analysisContainers": [
+    {
+      "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/hyperdrako-inspection-20261014/demo-stock.bin",
+      "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/koone-stock-cortex-m33.elf",
+      "inputSha256": "b7196dca4c75aa9639e0f0b97f927ca47e6a86d20cfe216c1f5e0fe13a773c21",
+      "outputSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "payloadBytes": 150740,
+      "payloadFileOffset": 4096,
+      "runtimeBase": "0xe067000",
+      "entry": "0xe07363d",
+      "architecture": "ARM little-endian Thumb, caller-supplied",
+      "sourcePayloadUnchanged": true,
+      "sourceSymbolsRecovered": false,
+      "vectorDerivedSymbols": 8,
+      "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/cortex-m33-metadata.o",
+      "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+      "limitations": [
+        "Derived analysis container, not original firmware format",
+        "RAM and peripheral memory are not mapped",
+        "Entry/vector symbols are analyst annotations",
+        "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+      ]
+    },
+    {
+      "source": ".mouselab-local/firmware-mining-20261014/koone-native/koone-stock-cortex-m33.elf",
+      "sourceSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "derived": ".mouselab-local/firmware-mining-20261014/koone-native/koone-stock-runtime-map.elf",
+      "derivedSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "sourcePayloadUnchanged": true,
+      "mappings": [
+        {
+          "name": ".ramtext",
+          "runtimeBase": "0x23000c58",
+          "flashBase": "0xe086ab4",
+          "bytes": 11208,
+          "fileOffset": 133812,
+          "sha256": "27f112b0a154bb2f1146072ad96b14a5a65bb18bd34e656e3ab6dfb5117384e7"
+        },
+        {
+          "name": ".ramdata",
+          "runtimeBase": "0x23003820",
+          "flashBase": "0xe08967c",
+          "bytes": 9800,
+          "fileOffset": 145020,
+          "sha256": "2c7c2e8d35bf9e05cea9991f52625196e1d4f7153e7351c4115aa9ac26e8ab4d"
+        }
+      ],
+      "provenance": {
+        "evidenceId": "ev_23a44c5aa680ce500a40a14d94cd1cc711e3f948e1334b9a091f831c30ee5297",
+        "function": "0xe07c1f8",
+        "copyImplementation": "0xe084ca4"
+      },
+      "limits": [
+        "Derived ELF only, never a flashing image",
+        "RAM contents describe startup copies only, not runtime mutation",
+        "BSS/peripherals remain unmapped",
+        "No original symbol recovery or hardware behavior claim"
+      ]
+    }
+  ],
+  "commandThread": {
+    "address": "0xe0701f8",
+    "frameBase": "0x23009ce4",
+    "offsets": {
+      "status": 0,
+      "target": 2,
+      "length": 3,
+      "group": 4,
+      "opcode": 5,
+      "payload": 6
+    },
+    "handlers": {
+      "0": "0xe06fc50",
+      "1": "0xe06ee3c",
+      "2": "0xe06f810",
+      "3": "0xe06f690",
+      "4": "0xe06fa38"
+    },
+    "statusTransitions": {
+      "initial": "0xa0",
+      "unchangedHandlerBecomes": "0xa1",
+      "unknownGroup": "0xa3"
+    },
+    "limits": [
+      "Complete transport ingress/physical timing not established"
+    ]
+  },
+  "profileStorage": {
+    "stride": "0xd6",
+    "currentZeroBasedProfileByte": "0x230064f4",
+    "requestProfile": "one-based",
+    "fields": [
+      {
+        "name": "hyper",
+        "group": 1,
+        "set": "0xb",
+        "get": "0x8b",
+        "profile1Address": "0x23006547",
+        "semantics": "Boolean"
+      },
+      {
+        "name": "independentAxes",
+        "group": 1,
+        "set": "0xd",
+        "get": "0x8d",
+        "profile1Address": "0x23006548",
+        "semantics": "Boolean"
+      },
+      {
+        "name": "competition",
+        "group": 1,
+        "set": "0x13",
+        "get": "0x93",
+        "profile1Address": "0x2300654b",
+        "semantics": "Boolean; internal selector 2 rejects enable"
+      },
+      {
+        "name": "panelDebounce",
+        "group": 0,
+        "set": "0x8",
+        "get": "0x88",
+        "profile1Address": "0x230064f7",
+        "semantics": "byte; reloads six-byte active block"
+      },
+      {
+        "name": "speedClickLeft",
+        "group": 0,
+        "set": "0x1a",
+        "get": "0x9a",
+        "profile1Address": "0x23006502",
+        "semantics": "Boolean; exact hardware capability domain unresolved"
+      },
+      {
+        "name": "speedClickRight",
+        "group": 0,
+        "set": "0x1a",
+        "get": "0x9a",
+        "profile1Address": "0x23006503",
+        "semantics": "Boolean; exact hardware capability domain unresolved"
+      }
+    ]
+  },
+  "newFindings": [
+    {
+      "finding": "Hyper and independent axes original commands corroborated by native getter/setter fields",
+      "evidence": "ev_4b58688b77240817b2fe27a3e2661ed5d14e4e3b4be3edec07f289275e917f9b",
+      "hostOutcome": "Expose original panel-gated controls with complete preflight and readback; see koone-stock-controls artifact"
+    },
+    {
+      "finding": "Panel debounce is wire group 0, not group 2 in third-party button report",
+      "path": [
+        "0xe0701f8 group0",
+        "0xe06fc50 case08/88",
+        "0xe06a86c"
+      ],
+      "hostOutcome": "Existing group0 implementation already agrees; no protocol renumbering"
+    },
+    {
+      "finding": "SpeedClick pair reaches button callback selection in stock image",
+      "path": [
+        "0xe06fc50 case1a/9a",
+        "0x230083c8/0x230083c4",
+        "0xe06996c/0xe069aac",
+        "0x230083d0/0x230083cc"
+      ],
+      "hostOutcome": "Deferred; capability GET95 points to23006798 but complete switch-type domain remains unknown"
+    },
+    {
+      "finding": "Startup copies recover exact RAM code/data addresses",
+      "path": [
+        "0xe073894",
+        "0xe07c1f8",
+        "0xe084ca4"
+      ],
+      "hostOutcome": "Transparent analysis mapping only"
+    },
+    {
+      "finding": "Examined DPI table setter clamps stored count to5 but loops over supplied count",
+      "path": [
+        "0xe06ee3c case01"
+      ],
+      "sixthPairOverwrites": "0x23006543-0x23006546: polling, MotionSync, angle-snapping, ripple",
+      "hostOutcome": "Encoder capped at5; anomalous >5stage read keeps telemetry and unrelated settings but hides and rejects DPI/table/active-stage writes; ordinary table retains its current count"
+    }
+  ],
+  "buttonState": {
+    "flashCallbackSeeds": [
+      "0xe068d8c",
+      "0xe068dd8",
+      "0xe068fe4"
+    ],
+    "edgeHandler": "0x23000e10",
+    "timerHandler": "0x23000f3c",
+    "eventDispatch": "0x230016ac",
+    "stateBase": "0x2300a977",
+    "stateStride": 12,
+    "lockoutOffset": 10,
+    "timeFields": [
+      {
+        "getter": "0xe06a89c",
+        "ram": "0x2300aa97",
+        "meaning": "press defer"
+      },
+      {
+        "getter": "0xe06a8b4",
+        "ram": "0x2300aa98",
+        "meaning": "release defer"
+      },
+      {
+        "getter": "0xe06a8c0",
+        "ram": "0x2300aa99",
+        "meaning": "press lockout"
+      },
+      {
+        "getter": "0xe06a8cc",
+        "ram": "0x2300aa9a",
+        "meaning": "release lockout"
+      }
+    ],
+    "pendingTimeoutRemoval": [
+      "0xe07b788",
+      "0xe082c9c",
+      "0xe083094",
+      "0xe07c258"
+    ],
+    "timeoutInsertion": "0xe07c290",
+    "limitations": [
+      "Candidate flash callbacks are explicit seeds; full interrupt registration not established",
+      "No expiry-boundary or physical timing validation",
+      "Only original panel debounce remains exposed; other time fields are not new writes"
+    ]
+  },
+  "evidence": [
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe06996c.json",
+      "bytes": 251938,
+      "sha256": "18db28f7c925d038b979e11f96634eaa031728d35ffe435752b3ea99ee4e9057",
+      "evidenceId": "ev_032f647e33f085ec8d9268e58d7efd251e6e8f60852820dc9b5d85f79a80e728",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe06996c"
+      },
+      "entry": "0xe06996c",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe06996c",
+            "end": "0xe0699b9"
+          }
+        ],
+        "total_bytes": 78,
+        "span_bytes": 78,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 33,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0xe0699a6 to 0xe0690ec FUN_0e0690ec (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "Ghidra Listing reports a terminal call at 0xe0699b6 to 0xe0687a0 FUN_0e0687a0 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe069aac.json",
+      "bytes": 243688,
+      "sha256": "9c6807c03ac07750905be50c3af911d7a7212d202a98244e30550702adff3fc9",
+      "evidenceId": "ev_727ce88db674a64da82f5ea490533af98020f85e11b51c1527b408335af29b23",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe069aac"
+      },
+      "entry": "0xe069aac",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe069aac",
+            "end": "0xe069af1"
+          }
+        ],
+        "total_bytes": 70,
+        "span_bytes": 70,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 29,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0xe069ade to 0xe0691e8 FUN_0e0691e8 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "Ghidra Listing reports a terminal call at 0xe069aee to 0xe0687cc FUN_0e0687cc (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe06a86c.json",
+      "bytes": 123948,
+      "sha256": "7ced6c97330b8b2beb41b0ee1609ef4e94d29a65609314e2c5470d3bec2f33dd",
+      "evidenceId": "ev_8646a78176b48016039f34b644dd11e9ae7e3b9fff8f06291ca4c7a9efdc70d0",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe06a86c"
+      },
+      "entry": "0xe06a86c",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe06a86c",
+            "end": "0xe06a891"
+          }
+        ],
+        "total_bytes": 38,
+        "span_bytes": 38,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 18,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe06ffc2.json",
+      "bytes": 7988300,
+      "sha256": "060de46b4dd2cfa822e675b8c5154e1dd19986f3b209c17a9ea9c2b44d5ecff1",
+      "evidenceId": "ev_1692150f9e1513d3c682bbd76f96e57c7849ec5439a3fb18e04368441dfce74b",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe06ffc2"
+      },
+      "entry": "0xe06fc50",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe06ed4c",
+            "end": "0xe06ed7f"
+          },
+          {
+            "start": "0xe06fb98",
+            "end": "0xe06fc35"
+          },
+          {
+            "start": "0xe06fc50",
+            "end": "0xe06fc73"
+          },
+          {
+            "start": "0xe06fcf0",
+            "end": "0xe06fcf9"
+          },
+          {
+            "start": "0xe06fd74",
+            "end": "0xe06ff19"
+          },
+          {
+            "start": "0xe06ff64",
+            "end": "0xe0701cf"
+          },
+          {
+            "start": "0xe071144",
+            "end": "0xe071153"
+          }
+        ],
+        "total_bytes": 1314,
+        "span_bytes": 9224,
+        "non_contiguous": true,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 537,
+      "decompilerWarnings": [
+        "/* WARNING: Removing unreachable block (ram,0x0e06ed50) */",
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0xe06fdee to 0xe0711a4 FUN_0e0711a4 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "Ghidra Listing reports a terminal call at 0xe06fee0 to 0xe06b964 FUN_0e06b964 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "Ghidra Listing reports a terminal call at 0xe06ffa4 to 0xe06b85c FUN_0e06b85c (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "Ghidra Listing reports a terminal call at 0xe06fff0 to 0xe06a86c FUN_0e06a86c (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe0701f8.json",
+      "bytes": 593172,
+      "sha256": "95782f0fa6acd0ec2acca4c1e9ead9b4f5bc7bf982bb597ee744dd4b9a4b94b4",
+      "evidenceId": "ev_303fe04b4bde64e7d2b09e9ec2f066592aef6019509643d0a08b9ed98ffd2436",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe0701f8"
+      },
+      "entry": "0xe0701f8",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe0701f8",
+            "end": "0xe070229"
+          },
+          {
+            "start": "0xe070230",
+            "end": "0xe07029d"
+          }
+        ],
+        "total_bytes": 160,
+        "span_bytes": 166,
+        "non_contiguous": true,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 63,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe0736cc.json",
+      "bytes": 101842,
+      "sha256": "683f834ba4ed5b232eaadce78826d8758229207074d8c935c8c710db69e383cf",
+      "evidenceId": "ev_bf7fbe7ed8b19b11d87851657473d08be918696f4e1496e9074c5a324fad8c74",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe0736cc"
+      },
+      "entry": "0xe0736cc",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe0736cc",
+            "end": "0xe073711"
+          }
+        ],
+        "total_bytes": 70,
+        "span_bytes": 70,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 25,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe073860.json",
+      "bytes": 58868,
+      "sha256": "d58dab1a853e9a4ce6b2e282878c16b63126c08eed834483512de2e89c74461a",
+      "evidenceId": "ev_bfe7799af79e6188fa9b667713be764cea8c58b1c672b80d5d225a4e589601be",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe073860"
+      },
+      "entry": "0xe073860",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe073860",
+            "end": "0xe073881"
+          }
+        ],
+        "total_bytes": 34,
+        "span_bytes": 34,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 13,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe073894.json",
+      "bytes": 82572,
+      "sha256": "72e5cbca4bdb853eeda5325bc0344fda62c8ad979e59cc312df25995fe65bdf3",
+      "evidenceId": "ev_3b862d7de993cad2710649a2260b3b2bdd8d800996e1c37b1ab54cb6c07bd616",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe073894"
+      },
+      "entry": "0xe073894",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe073894",
+            "end": "0xe0738b7"
+          }
+        ],
+        "total_bytes": 36,
+        "span_bytes": 36,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 10,
+      "decompilerWarnings": [
+        "/* WARNING: Control flow encountered bad instruction data */",
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */",
+        "/* WARNING: Bad instruction - Truncating control flow here */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe073940.json",
+      "bytes": 48688,
+      "sha256": "2f0ce1108f56b465ac9ccbce607c11233297a387003137ca5a94d61a67b32831",
+      "evidenceId": "ev_cc0966cf5468a1a56988f94689c8b94cc9f737931538c17f00084c29bb6c1bdb",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe073940"
+      },
+      "entry": "0xe073940",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe073940",
+            "end": "0xe073959"
+          }
+        ],
+        "total_bytes": 26,
+        "span_bytes": 26,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 11,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe07ad94.json",
+      "bytes": 45716,
+      "sha256": "867b3f629c12c17b2df622532e697fecfc97435db2a83267ad6bc9dfeda45a68",
+      "evidenceId": "ev_4229b3402570f3ad2ea20269212ea69193c85b39f91b50ab03f3161ceb7420c8",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe07ad94"
+      },
+      "entry": "0xe07ad94",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe07ad94",
+            "end": "0xe07ada9"
+          },
+          {
+            "start": "0xe083308",
+            "end": "0xe083309"
+          }
+        ],
+        "total_bytes": 24,
+        "span_bytes": 34166,
+        "non_contiguous": true,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 9,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe07c1f8.json",
+      "bytes": 76142,
+      "sha256": "b3a5950b3fb9943c8be433d4439ee07109906f1c43a4b7c7a69c9357b2246576",
+      "evidenceId": "ev_23a44c5aa680ce500a40a14d94cd1cc711e3f948e1334b9a091f831c30ee5297",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe07c1f8"
+      },
+      "entry": "0xe07c1f8",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe07c1f8",
+            "end": "0xe07c219"
+          },
+          {
+            "start": "0xe083306",
+            "end": "0xe083307"
+          }
+        ],
+        "total_bytes": 36,
+        "span_bytes": 28944,
+        "non_contiguous": true,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 14,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe07cd4c.json",
+      "bytes": 129886,
+      "sha256": "36317f7d12e94b282f3dec498f50dceae2dcb0776d5c2381ca3387bc1c972892",
+      "evidenceId": "ev_80a2126e454060839678e74ed108469ca9b509a95ca1d70ef76bcafafb786418",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe07cd4c"
+      },
+      "entry": "0xe07cd4c",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe07cd4c",
+            "end": "0xe07cd75"
+          }
+        ],
+        "total_bytes": 42,
+        "span_bytes": 42,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 17,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe084ca4.json",
+      "bytes": 369256,
+      "sha256": "f3bc0669dfd1708bc9b9e9a4db60ba8d876548070f446015f16a51422f8a938c",
+      "evidenceId": "ev_23a27411c64ca70dfdb2f2796afa9d4791d4866fd9353800755cbfc6b4d40faf",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe084ca4"
+      },
+      "entry": "0xe084ca4",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe084ca4",
+            "end": "0xe084cbd"
+          }
+        ],
+        "total_bytes": 26,
+        "span_bytes": 26,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 11,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe084e44.json",
+      "bytes": 180694,
+      "sha256": "32f8b35e4751216cfa4dca18ec007f4109bd66d0d034815868386bb75b7aed93",
+      "evidenceId": "ev_31b5aa731ecbe0fa20dfc0e5fd868a7365b4a37ef89a4fab3c37025caf2efd9d",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe084e44"
+      },
+      "entry": "0xe084e44",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe084e44",
+            "end": "0xe084e8d"
+          }
+        ],
+        "total_bytes": 74,
+        "span_bytes": 74,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 26,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/runtime-batch/function-0x23000c60.json",
+      "bytes": 1032147,
+      "sha256": "ac1b8da5e0d3981232ef0f05a6d7c7815033e39113a1988a901042348b1630b6",
+      "evidenceId": "ev_6e70571eeb1f4d19eacb13dc29babb9bd529b6bec0e3d4313df0eaaf736d6ecc",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0x23000c60"
+      },
+      "entry": "0x23000c60",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x23000c60",
+            "end": "0x23000dc7"
+          },
+          {
+            "start": "0x230037e0",
+            "end": "0x230037e3"
+          }
+        ],
+        "total_bytes": 364,
+        "span_bytes": 11140,
+        "non_contiguous": true,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 145,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */",
+        "/* WARNING: Could not recover jumptable at 0x23000c88. Too many branches */",
+        "/* WARNING: Treating indirect jump as call */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0x230037e0 to 0xe07b788 FUN_0e07b788 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0x23000e10.json",
+      "bytes": 584754,
+      "sha256": "5cb82c8ffd09f489d15fa87f9e8cd537499666c9af369adaf5fe36752909a063",
+      "evidenceId": "ev_7ec016261462cf9f71fe90f98dcda8a13d26acdc6acba9780844d07ab749aebd",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0x23000e10"
+      },
+      "entry": "0x23000e10",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x23000e10",
+            "end": "0x23000f25"
+          }
+        ],
+        "total_bytes": 278,
+        "span_bytes": 278,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 106,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0x23000f3c.json",
+      "bytes": 499120,
+      "sha256": "4ebfdeee0183c5e94841e1ee17e8a193ab85852c56cc2c3c77133ff9c9808339",
+      "evidenceId": "ev_5ffde5faff482da3349350db1093e2899ff6efb36970308e51b30f886edf99e6",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0x23000f3c"
+      },
+      "entry": "0x23000f3c",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x23000f3c",
+            "end": "0x23001047"
+          }
+        ],
+        "total_bytes": 268,
+        "span_bytes": 268,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 108,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0x230016ac.json",
+      "bytes": 648978,
+      "sha256": "b040399e5355eda92c6ecd4f9014e9387f7fc95c5e354df5a05b50af784d6ef5",
+      "evidenceId": "ev_ecd1310d98f15ef7c3655b865dee96b803d85eb43a554930c1e327e3c91aaf02",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0x230016ac"
+      },
+      "entry": "0x230016ac",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x230016ac",
+            "end": "0x230017d5"
+          }
+        ],
+        "total_bytes": 298,
+        "span_bytes": 298,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 110,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe067d88.json",
+      "bytes": 153581,
+      "sha256": "e36d6e6276148af3bb04e06564f46ac4a25ca2107f4b98bbb615556e72aacb0d",
+      "evidenceId": "ev_c2abc12360aa6cbefe25e18468d6fd79a57f426faa205149c902fa298bd27945",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe067d88"
+      },
+      "entry": "0xe067d88",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe067d88",
+            "end": "0xe067db9"
+          }
+        ],
+        "total_bytes": 50,
+        "span_bytes": 50,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 17,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe068d8c.json",
+      "bytes": 150841,
+      "sha256": "a3f6f0d40f2d2fabb8decf1c61978317cb4471823af7bf73b312cf79f7360f48",
+      "evidenceId": "ev_2d9d8611b87625b5873bf9ef17589540690c04160324d341f5119047e76d61fc",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe068d8c"
+      },
+      "entry": "0xe068d8c",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe068d8c",
+            "end": "0xe068dc5"
+          }
+        ],
+        "total_bytes": 58,
+        "span_bytes": 58,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 28,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0xe068dbc to 0x23000e10 FUN_23000e10 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe068dd8.json",
+      "bytes": 150841,
+      "sha256": "0168b28068ab6a443971293090c242382ace62962720f83b4ce50e38a5146492",
+      "evidenceId": "ev_d22ea09dec80155ef02f5317cdfc910f527f6cbe590886f9f04d102390a24f40",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe068dd8"
+      },
+      "entry": "0xe068dd8",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe068dd8",
+            "end": "0xe068e11"
+          }
+        ],
+        "total_bytes": 58,
+        "span_bytes": 58,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 28,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0xe068e08 to 0x23000e10 FUN_23000e10 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe068fe4.json",
+      "bytes": 211145,
+      "sha256": "cb69cba7195378af46cd02e89756f083b55d251947ff9f098defcbb4757189be",
+      "evidenceId": "ev_45ea5c3e3bc293678e6a59d9a8cfa12d740e17edb8de440209dd3fcefe9cb1af",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe068fe4"
+      },
+      "entry": "0xe068fe4",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe068fe4",
+            "end": "0xe06902f"
+          }
+        ],
+        "total_bytes": 76,
+        "span_bytes": 76,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 34,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0xe06901e to 0x23000e10 FUN_23000e10 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe06a89c.json",
+      "bytes": 30139,
+      "sha256": "495cacbb54db4005f5325eaf99a0680d1d0a862648716d72844c230a9af77461",
+      "evidenceId": "ev_b77bfbd480bc76754fdf7d2fda28d2206588ad0b418dc3587470012c33a5ad23",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe06a89c"
+      },
+      "entry": "0xe06a89c",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe06a89c",
+            "end": "0xe06a8a1"
+          }
+        ],
+        "total_bytes": 6,
+        "span_bytes": 6,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 3,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe06a8b4.json",
+      "bytes": 30139,
+      "sha256": "fc32ecd6a1675867bb57b4b0da0ff6061d8b3d230bc6c157c558651954e3c5f5",
+      "evidenceId": "ev_bd2cc546324ed8ef84ddccf5420e7a6fd54aacad1a427eebe3b71ce09307477a",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe06a8b4"
+      },
+      "entry": "0xe06a8b4",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe06a8b4",
+            "end": "0xe06a8b9"
+          }
+        ],
+        "total_bytes": 6,
+        "span_bytes": 6,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 3,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe06a8c0.json",
+      "bytes": 30139,
+      "sha256": "ddf3094477aa7bbeaf238640ee96e8d720e3e4c7e729bbcb57bbbdd50eec475a",
+      "evidenceId": "ev_4dfe7fe358a240a81e3e9652dfe2c2b94a3a706356abaf3b13bd8a5aedbd01b2",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe06a8c0"
+      },
+      "entry": "0xe06a8c0",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe06a8c0",
+            "end": "0xe06a8c5"
+          }
+        ],
+        "total_bytes": 6,
+        "span_bytes": 6,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 3,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe06a8cc.json",
+      "bytes": 30139,
+      "sha256": "351b7e21dc8bbc12870f6afd4d9589242dcfc8e00ab47909248084df67855d8b",
+      "evidenceId": "ev_a04e7fe10d63875d79089d845865ed1851f3e44ba063edc038fc52920a8a43b1",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe06a8cc"
+      },
+      "entry": "0xe06a8cc",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe06a8cc",
+            "end": "0xe06a8d1"
+          }
+        ],
+        "total_bytes": 6,
+        "span_bytes": 6,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 3,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe07b788.json",
+      "bytes": 248149,
+      "sha256": "776f27a3fa1b4e2e26f18e3f97823e1c0ed5ed2efc0aacd71e0712b815017fdc",
+      "evidenceId": "ev_adb5ebfd13ad56ad3db58958f2099d36c444033d07b49d608684f4a330998e67",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe07b788"
+      },
+      "entry": "0xe07b788",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe07b788",
+            "end": "0xe07b7dd"
+          }
+        ],
+        "total_bytes": 86,
+        "span_bytes": 86,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 32,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe07c258.json",
+      "bytes": 151305,
+      "sha256": "5623bb0b9c80a7baa5119a2360ef9b253ced5acf210f73e51b4bb6291f80f4d7",
+      "evidenceId": "ev_b4db1d78e3da268174c049a688498053109b556112a48543c746a8782e7aee63",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe07c258"
+      },
+      "entry": "0xe07c258",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe07c258",
+            "end": "0xe07c289"
+          }
+        ],
+        "total_bytes": 50,
+        "span_bytes": 50,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 19,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe07c290.json",
+      "bytes": 817649,
+      "sha256": "f2071a14755ff3d8f884f738a70776ebed90e30276154f99875a4d273eba1db1",
+      "evidenceId": "ev_669ab38d372e852a7fd4967cc2be1c91ba930f5a8c1659a33fba62edbb755fd2",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe07c290"
+      },
+      "entry": "0xe07c290",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe07c290",
+            "end": "0xe07c3a5"
+          }
+        ],
+        "total_bytes": 278,
+        "span_bytes": 278,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 94,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe082c86.json",
+      "bytes": 64777,
+      "sha256": "21d1fad6a59c26c3d06e07c0c1ef49969f591c1be70bbc2a2399a801530370f2",
+      "evidenceId": "ev_15d3b926d00c58bfe546b73910d180bb5de6adb7b1331aaf5f1af1905c9f3727",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe082c86"
+      },
+      "entry": "0xe082c86",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe082c86",
+            "end": "0xe082c9b"
+          }
+        ],
+        "total_bytes": 22,
+        "span_bytes": 22,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 8,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe082c9c.json",
+      "bytes": 68651,
+      "sha256": "25a1c0b3ade70bc6010346f0f86648c10fa9e59057627a6074634f3e64dcb754",
+      "evidenceId": "ev_9c4b2e8bd1433c9182068d3ac4af5617ca426be5bdf96a2da968d826e71a6ce9",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe082c9c"
+      },
+      "entry": "0xe082c9c",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe082c9c",
+            "end": "0xe082cb9"
+          }
+        ],
+        "total_bytes": 30,
+        "span_bytes": 30,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 11,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe083094.json",
+      "bytes": 261587,
+      "sha256": "9df0265c4ba6bd50676a5ebfd1f51a6522d0d7112ed321c4b782541a3fd77728",
+      "evidenceId": "ev_7df304e385c77486a7844981c4b10fd53647699b676329b53bb380c22dcc5ff2",
+      "subjectSha256": "070fdaa3112552a3010eddffcc6997cc790d67899c5cf6499f15417f0fb7432e",
+      "requested": {
+        "procedure": "0xe083094"
+      },
+      "entry": "0xe083094",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe083094",
+            "end": "0xe0830e3"
+          }
+        ],
+        "total_bytes": 80,
+        "span_bytes": 80,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "a278fa4f05fd043725fac989372f213454d7b7fab677f44590029a35c06a6364",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": "6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5",
+      "instructionCount": 27,
+      "decompilerWarnings": [],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "Ghidra analysis was seeded before auto-analysis from /Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv (sha256 6ca0bff816c672f49bc9a6ad51dac7ee9b37594b479c9b07ca3c524dd1d233e5: 3 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+        "Seed outcome: 3 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/rea-v8m-reset-configured.json",
+      "bytes": 137470,
+      "sha256": "f53cb0144b5b34189b058866ee70bdd1ca184133417042c125a41f640c3c7f75",
+      "evidenceId": "ev_6adcffc223ac6fd68775f3e9f354f3c7ad944dc5d3dd3cb612f8813d431b970c",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe07363c"
+      },
+      "entry": "0xe07363c",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe07363c",
+            "end": "0xe0736a7"
+          }
+        ],
+        "total_bytes": 108,
+        "span_bytes": 108,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 36,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/rea-v8m-dispatch.json",
+      "bytes": 3672987,
+      "sha256": "691c7d6976870c1e53453be51548cb99e9254991fcbb0a85332b1c1ff1980332",
+      "evidenceId": "ev_4b58688b77240817b2fe27a3e2661ed5d14e4e3b4be3edec07f289275e917f9b",
+      "subjectSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+      "requested": {
+        "procedure": "0xe06f66c"
+      },
+      "entry": "0xe06ee3c",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0xe06ee3c",
+            "end": "0xe06ee4f"
+          },
+          {
+            "start": "0xe06ee7a",
+            "end": "0xe06ee81"
+          },
+          {
+            "start": "0xe06eeb2",
+            "end": "0xe06f0cf"
+          },
+          {
+            "start": "0xe06f0f8",
+            "end": "0xe06f3bf"
+          },
+          {
+            "start": "0xe06f3dc",
+            "end": "0xe06f679"
+          }
+        ],
+        "total_bytes": 1952,
+        "span_bytes": 2110,
+        "non_contiguous": true,
+        "contains_entry": true
+      },
+      "profileDigest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5",
+      "language": "ARM:LE:32:v8-m",
+      "seedDigest": null,
+      "instructionCount": 775,
+      "decompilerWarnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0xe06f010 to 0xe0711a4 FUN_0e0711a4 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    }
+  ],
+  "failedOrUnresolvedFunctionQueries": [
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe068d8c.json",
+      "bytes": 337,
+      "sha256": "de98c36c646055362105d436e713c99f960b926bee572c15b9df65da633a0048",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe068d8c"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe068dd8.json",
+      "bytes": 337,
+      "sha256": "5dae9ed4e3abc3e045233e3253dbecb5ec1941341da2836aa1d0341a48eb921f",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe068dd8"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/batch/function-0xe068fe4.json",
+      "bytes": 337,
+      "sha256": "d7147f46b894bdb8af476739443ec8d39bccc7b4725838cfc43baa0bfb93aa8b",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe068fe4"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/runtime-batch/function-0x23000e10.json",
+      "bytes": 338,
+      "sha256": "b9b4be97abf2916e552b45de6bd1b74d38bfcc3b6d2822f7cf4c100c995755fe",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x23000e10"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/runtime-batch/function-0x23000f3c.json",
+      "bytes": 338,
+      "sha256": "3e803a6d908964366b87d7b1b9cbc5fe1d5f3013d5d373605d7e6d6ab32f89a5",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x23000f3c"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/runtime-batch/function-0xe068d8c.json",
+      "bytes": 337,
+      "sha256": "de98c36c646055362105d436e713c99f960b926bee572c15b9df65da633a0048",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe068d8c"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/koone-native/seeded-batch/function-0xe06a604.json",
+      "bytes": 337,
+      "sha256": "0d7432d7dd58ec764f26823140c8902e4d0e330032b5e7f940b45193e9f42a55",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe06a604"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    }
+  ],
+  "reproductionScripts": [
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/tools/wrap_arm_firmware.py",
+      "bytes": 5569,
+      "sha256": "9d6ae30b2bda3266abe9c60911c71fbff6b4b55ac119d1be25a57f780a359f3d"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/tools/add_proven_ram_mapping.py",
+      "bytes": 2263,
+      "sha256": "154403b3629789f5df4b8e7ff78981085a089da863958c6946bbfd9146d00af4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-20261014/tools/rea_batch.mjs",
+      "bytes": 1637,
+      "sha256": "077d435b1c7b2b6cc6f538b65d9b25ee92b2144961672d8afa065200a73faabb"
+    }
+  ],
+  "limitations": [
+    "Only this exact original image was analyzed; no claim all CompX firmware is unencrypted",
+    "Pseudocode is generated evidence with explicit boundary warnings, not source",
+    "No bootloader authentication or modified image acceptance conclusion",
+    "Other profiles are storage observations, not exposed write support",
+    "Exact SpeedClick capability domains and hardware behavior unresolved",
+    "Third-party custom patch commands are not stock capabilities"
+  ],
+  "candidateSeeds": {
+    "path": ".mouselab-local/firmware-mining-20261014/koone-native/button-seeds.tsv",
+    "bytes": 255,
+    "sha256": "3ef0acb25c42e7db0adc6fae67ee4ab5276922e890c583807899f44a03ba7e83",
+    "purpose": "Pinned third-party flash work-callback leads with original PUSH prologues; candidate names are analyst annotations; follow actual decoded calls for RAM entries"
+  }
+}

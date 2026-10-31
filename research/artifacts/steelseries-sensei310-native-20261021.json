@@ -1,0 +1,670 @@
+{
+  "date": "2026-10-21",
+  "status": "read-only runtime with original-source-qualified nominal DPI and polling telemetry; targeted checks pass",
+  "source": {
+    "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111394/firmware-sensei-310-1.24-B136.bin",
+    "sha256": "78a8b9a844b05a8ac3cffbe234679104905a01651864bc50ed46d9a411c7d91d",
+    "bytes": 24576,
+    "runtimeBase": "0x8002000"
+  },
+  "hostSources": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/sensei-310.scm",
+      "sha256": "991a396d93c520b3ad836bfd0330506e5f898203301ff44e647ba80f1faf21f7",
+      "bytes": 1680
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-310.scm",
+      "sha256": "1aa9bfa8235adc766bc94ce667f3f6c0fc1a15ecba5a97e296bf5e29fff67889",
+      "bytes": 21318
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111394/version.json",
+      "sha256": "b89aa492729b8e8abbcdb7822e31ed26d2a8aa04e72f86cc161de3814d384286",
+      "bytes": 72
+    }
+  ],
+  "identity": {
+    "vendorId": 4152,
+    "productId": 5922,
+    "excludedBootloader": 5923,
+    "firmwareReplyHex": "2401",
+    "firmwareReplyMeaning": "major1/minor36; no build hash in reply",
+    "packageVersion": "1.36.0.0",
+    "reportedRevision": "1.36",
+    "firmwareGateLimit": "Only two bytes returned; the getter does not authenticate the original binary SHA or package suffixes"
+  },
+  "usb": {
+    "deviceDescriptorOffset": "0x4e78",
+    "configurationDescriptorOffset": "0x4e20",
+    "configurationBytes": 84,
+    "reportDescriptorOffset": "0x4f94",
+    "reportDescriptorHex": "06c0ff0901a10106c1ff150026ff00750809f09540810209f19540910209f2960601b102c0",
+    "usagePage": 65472,
+    "usage": 1,
+    "input": {
+      "id": 0,
+      "bytes": 64,
+      "endpoint": "0x81"
+    },
+    "output": {
+      "id": 0,
+      "bytes": 64
+    },
+    "feature": {
+      "id": 0,
+      "bytes": 262
+    },
+    "activeDescriptorRelocation": {
+      "romStart": "0x08006e1c",
+      "ramStart": "0x2000012c",
+      "ramEndExclusive": "0x200002cc",
+      "configRam": "0x20000130",
+      "deviceRam": "0x20000188",
+      "vendorReportRam": "0x200002a4",
+      "usbGetReportDescriptorHandler": "0x08003cb8",
+      "lookupTable": "0x08006b5c"
+    }
+  },
+  "tables": {
+    "set": {
+      "address": "0x8006b80",
+      "fileOffset": "0x4b80",
+      "entries": [
+        {
+          "command": "0x1",
+          "handler": "0x80043c0",
+          "immediate": 0
+        },
+        {
+          "command": "0x3",
+          "handler": "0x8004654",
+          "immediate": 1
+        },
+        {
+          "command": "0x5",
+          "handler": "0x8003764",
+          "immediate": 0
+        },
+        {
+          "command": "0x7",
+          "handler": "0x8002bbc",
+          "immediate": 1
+        },
+        {
+          "command": "0x8",
+          "handler": "0x8002ba0",
+          "immediate": 1
+        },
+        {
+          "command": "0x9",
+          "handler": "0x8002b90",
+          "immediate": 1
+        },
+        {
+          "command": "0x10",
+          "handler": "0x8002c30",
+          "immediate": 1
+        },
+        {
+          "command": "0x31",
+          "handler": "0x8002ae8",
+          "immediate": 1
+        },
+        {
+          "command": "0x33",
+          "handler": "0x8002acc",
+          "immediate": 1
+        },
+        {
+          "command": "0x40",
+          "handler": "0x8002e9c",
+          "immediate": 1
+        },
+        {
+          "command": "0x53",
+          "handler": "0x8004bf0",
+          "immediate": 1
+        },
+        {
+          "command": "0x54",
+          "handler": "0x8002b5c",
+          "immediate": 1
+        },
+        {
+          "command": "0x59",
+          "handler": "0x8003660",
+          "immediate": 0
+        },
+        {
+          "command": "0x56",
+          "handler": "0x8004bb8",
+          "immediate": 1
+        },
+        {
+          "command": "0x5a",
+          "handler": "0x8004598",
+          "immediate": 1
+        },
+        {
+          "command": "0x5b",
+          "handler": "0x8004570",
+          "immediate": 1
+        },
+        {
+          "command": "0x60",
+          "handler": "0x8002b20",
+          "immediate": 1
+        },
+        {
+          "command": "0x61",
+          "handler": "0x80041ac",
+          "immediate": 1
+        },
+        {
+          "command": "0x70",
+          "handler": "0x8002ab8",
+          "immediate": 1
+        },
+        {
+          "command": "0x7e",
+          "handler": "0x8004600",
+          "immediate": 0
+        }
+      ]
+    },
+    "get": {
+      "address": "0x8006c70",
+      "fileOffset": "0x4c70",
+      "entries": [
+        {
+          "command": "0x3",
+          "handler": "0x800466c",
+          "immediate": 1
+        },
+        {
+          "command": "0x5",
+          "handler": "0x800378c",
+          "immediate": 0
+        },
+        {
+          "command": "0x7",
+          "handler": "0x800356c",
+          "immediate": 1
+        },
+        {
+          "command": "0x9",
+          "handler": "0x8002c38",
+          "immediate": 1
+        },
+        {
+          "command": "0x10",
+          "handler": "0x8002c48",
+          "immediate": 1
+        },
+        {
+          "command": "0x11",
+          "handler": "0x8002be4",
+          "immediate": 1
+        },
+        {
+          "command": "0x12",
+          "handler": "0x8003522",
+          "immediate": 1
+        },
+        {
+          "command": "0x1a",
+          "handler": "0x8004ac0",
+          "immediate": 0
+        },
+        {
+          "command": "0x20",
+          "handler": "0x800463c",
+          "immediate": 1
+        },
+        {
+          "command": "0x53",
+          "handler": "0x8002b70",
+          "immediate": 1
+        },
+        {
+          "command": "0x54",
+          "handler": "0x8002b4c",
+          "immediate": 1
+        },
+        {
+          "command": "0x56",
+          "handler": "0x8002b38",
+          "immediate": 1
+        },
+        {
+          "command": "0x7c",
+          "handler": "0x80036a4",
+          "immediate": 0
+        },
+        {
+          "command": "0x7d",
+          "handler": "0x8002b00",
+          "immediate": 1
+        },
+        {
+          "command": "0x7e",
+          "handler": "0x80045c0",
+          "immediate": 0
+        },
+        {
+          "command": "0x7f",
+          "handler": "0x8002b10",
+          "immediate": 1
+        }
+      ]
+    }
+  },
+  "nativeSpans": [
+    {
+      "name": "reset",
+      "address": "0x80069d8",
+      "fileOffset": "0x49d8",
+      "length": 76,
+      "hex": "72b6002103e00c4b5b58435004310b480b4b42189a42f6d30a4a02e0002342f8043b094b9a42f9d3fef71eff00f056f8fef798ff704700001c6e00082c010020cc020020cc020020ec110020",
+      "sha256": "b8645dbc1c63553b479d509c6304c1ff44b728a77efee9e3ac74814d8872ec77"
+    },
+    {
+      "name": "report-descriptor-serving",
+      "address": "0x8003cb8",
+      "fileOffset": "0x1cb8",
+      "length": 92,
+      "hex": "9a88022a1cd85988090a22290bd10c20114900fb0211da884b7a4c689a4228bf1a462146b2e721290ad10c214a430a4881188458da880b7a9a4228bf1a46f0e72246eee7012201f50671fff773ffcee79b78c1f81832cae75c6b0008",
+      "sha256": "a489d679a4f66a282a4f34c9c917654a35c72121dd57ea2cee0c29d7c46712f8"
+    },
+    {
+      "name": "descriptor-lookup-table",
+      "address": "0x8006b5c",
+      "fileOffset": "0x4b5c",
+      "length": 36,
+      "hex": "42010020a4020020092500005b010020400200200962000074010020f4010020094c0000",
+      "sha256": "7d1278bcb28d8b6e1a011c253a63ae2643d15b20aa63a080b3ed62f428e55ded"
+    },
+    {
+      "name": "firmware-get90",
+      "address": "0x8002c48",
+      "fileOffset": "0xc48",
+      "length": 10,
+      "hex": "4ff4927302200b807047",
+      "sha256": "b3cf4e106a00bbaceae15b168ea83b555b2abc77ac2385ccdfddc55fc09d790d"
+    },
+    {
+      "name": "mode-getfd",
+      "address": "0x8002b00",
+      "fileOffset": "0xb00",
+      "length": 16,
+      "hex": "024b01201b780b70704700bf0c010020",
+      "sha256": "368af4ed2fe90768c96d4769d1a2edc2e5d24f8992d45c78cd9db8f0c7268a9c"
+    },
+    {
+      "name": "stage-getd6",
+      "address": "0x8002b38",
+      "fileOffset": "0xb38",
+      "length": 20,
+      "hex": "034b012093f85c3501330b70704700bfe8020020",
+      "sha256": "c5c8067dba3a8c00f720c4a089cfbd6748fbea0c872ef6a3331ee5883f627a82"
+    },
+    {
+      "name": "poll-getd4-set54",
+      "address": "0x8002b4c",
+      "fileOffset": "0xb4c",
+      "length": 36,
+      "hex": "024b012093f85f350b707047e802002043785a1e032a9cbf014a82f85f357047e8020020",
+      "sha256": "4371073dc0a31ac209e10320e019c6927e146d058c0d7d01892012d0220b94dd"
+    },
+    {
+      "name": "slot-getd3",
+      "address": "0x8002b70",
+      "fileOffset": "0xb70",
+      "length": 32,
+      "hex": "4378013bdbb2012b9fbf044a01209b1893f85d358cbf00200b707047e8020020",
+      "sha256": "c4f858e447b42473ee5102be5c085fe3798611b22625042581a3b9a5da147705"
+    },
+    {
+      "name": "combined-get92",
+      "address": "0x8003522",
+      "fileOffset": "0x1522",
+      "length": 74,
+      "hex": "012370b5104d0b7095f85c350c4601334b7095f85d35d5f82c648b700023cb7095f85e2530464b710a718a1d05f22c61fff769ff304604f1090205f5c761fff762ff0c2070bde8020020",
+      "sha256": "acc58f8b3ce16ab905c68be638e35161551eba1f72b9309a172c111476a5fb44"
+    },
+    {
+      "name": "response64-noecho",
+      "address": "0x80043f8",
+      "fileOffset": "0x23f8",
+      "length": 76,
+      "hex": "70b50c460546114652b10e4b0422d3f8d01b036801f584712046bde8704018474022094802f06efb2b68402206492046984730b1bde87040402203498120fff777bb70bde80200203c0f0020",
+      "sha256": "3faf2d79456b6342ebc7fa7fda15f3f1b92d288ee21b7cc476e5504e0da5c04d"
+    },
+    {
+      "name": "queue-dispatch",
+      "address": "0x8004444",
+      "fileOffset": "0x2444",
+      "length": 136,
+      "hex": "f0b51e4cc3b094f8943c03f0ff05e3b140f2051204f69541684602f072fb2a0605f07f014ff0000315d40c26144a02f1240506fb03f0475d8f4208d10244936a68469847002384f8943c43b0f0bd0133142beed1f6e70c250a4805fb03f2165c8e4207d11044694694f89a2d0430fff7a1ffe7e70133102befd1e3e7e80200205c6b0008706c0008",
+      "sha256": "091c2dd31bc62423b0ec3b3c718974415e02702c008795eb90402b1d2183d1b7"
+    },
+    {
+      "name": "direct-dispatch",
+      "address": "0x80044cc",
+      "fileOffset": "0x24cc",
+      "length": 164,
+      "hex": "2de9f0410d46014611f8016b234b16f0800f06f07f0718d100204ff00c0c03f124040cfb00f212f804e0be4508d1134493f82c2012b3bde8f0419b6a0846184701301428edd1bde8f08100224ff00c0c03f58a700cfb02f414f800e0be4509d1234493f81c314bb120442a46bde8f04104305be70132102aecd1e4e7084c94f8943c002bdfd140f2051204f6954084f8946c02f0f2fa84f89a5dd4e75c6b0008e8020020",
+      "sha256": "39803dd02377d345b89f3eb5d7aac2a3cac11684f354d532714a6225bd405d5e"
+    },
+    {
+      "name": "save-mode1-record256",
+      "address": "0x8003660",
+      "fileOffset": "0x1660",
+      "length": 68,
+      "hex": "7fb50d4b1b78012b12d103a90420fff793ff9df80c305bb1059bff2b08d9074b4ff4807200930021054b0420fff7b4ff07b05df804fb00bf0c0100208138000810080020",
+      "sha256": "07b12914c809ae9bebd3bf2c89cedd4e3d2a5ff081e839081751a743774d923f"
+    },
+    {
+      "name": "stage-set56",
+      "address": "0x8004bb8",
+      "fileOffset": "0x2bb8",
+      "length": 56,
+      "hex": "08b54378013bdbb2012b0fd8084a82f85c35134493f85d05fff7dbff054b1b78012b03d1bde80840fef724bd08bd00bfe80200200c010020",
+      "sha256": "1b4892bcfdeb71f80663820e57598bcc1f2615002bc0bf99d1ba0191e01d1428"
+    },
+    {
+      "name": "slot-set53",
+      "address": "0x8004bf0",
+      "fileOffset": "0x2bf0",
+      "length": 36,
+      "hex": "4378013bdbb2012b09d8054a8078d11892f85c2581f85d059a4200d1bde77047e8020020",
+      "sha256": "f3c9f6fbb843ff0f6d07592b13465606fa1e5ca65287301e6d9d4cf7c6fe7378"
+    }
+  ],
+  "readFields": {
+    "90": "little-endian0124, rest of normal64B response zero",
+    "92": "[1, activeOneBased, slot1Raw,0,slot2Raw,0,RGB1(3),RGB2(3)] then zero; firstbyte is constant1, not polling selector",
+    "D3": "request [D3,0,stage1or2]; one storedrawbyte",
+    "D4": "one pollingselectorbyte",
+    "D6": "one activeOneBasedbyte",
+    "FD": "one modebyte"
+  },
+  "ram": {
+    "mode": "0x2000010c",
+    "activeZeroBased": "0x20000844",
+    "slot1": "0x20000845",
+    "slot2": "0x20000846",
+    "poll": "0x20000847"
+  },
+  "variantDifferences": [
+    "Sensei has8 button records instead of Rival3106; exact source inheritance does not make RAM layouts interchangeable",
+    "Sensei SAVE59 considers256 bytes, Rival310244 bytes; all writes excluded from this review output",
+    "Getter addresses and descriptor offsets independently recovered from Sensei original, not shifted by assumed constant"
+  ],
+  "limitations": [
+    "No real HID/browser/vendor code execution",
+    "No SET/SAVE/active-stage/memory-read runtime API implemented",
+    "Normal response has no echoed command or transaction ID; independent serialized reads cannot prove physical freshness",
+    "Firmware reply does not uniquely attest the binary or power-cycle persistence",
+    "Runtime candidate implemented; registry, metadata and harness admission are separate coordinating integration",
+    "Synthetic byte transport tests are not actual device or browser verification",
+    "Native spans alone do not establish units; original host model/widget proof establishes nominal settings, not actual physical accuracy/rate"
+  ],
+  "adapterId": "steelseries-sensei310",
+  "hardwareVerified": false,
+  "writeMode": "read-only",
+  "runtime": {
+    "matcher": "matchSteelSeriesSensei310Adapter",
+    "factory": "createSteelSeriesSensei310Session",
+    "source": "lib/protocols/steelseries-sensei310-session.ts",
+    "descriptorGate": {
+      "singleCollection": true,
+      "usagePage": "0xffc0",
+      "usage": 1,
+      "noChildren": true,
+      "reportId": 0,
+      "inputPayloadBytes": 64,
+      "outputPayloadBytes": 64,
+      "featurePayloadBytes": 262
+    },
+    "onlyTransmittedPrefixes": [
+      "90 00",
+      "92 00",
+      "d3 00 01",
+      "d3 00 02",
+      "d4 00",
+      "d6 00",
+      "fd 00"
+    ],
+    "getRound": [
+      "90",
+      "92",
+      "d3(stage1)",
+      "d3(stage2)",
+      "d6",
+      "d4",
+      "fd",
+      "90"
+    ],
+    "rounds": 2,
+    "independentReadChecks": [
+      "summaryraw1==D3(stage1)",
+      "summaryraw2==D3(stage2)",
+      "summaryactive==D6",
+      "polling/mode/revision equal across rounds"
+    ],
+    "dynamicRgb": "Preserved in raw reply frames; excluded from stored-setting stability comparison",
+    "standardTelemetry": [
+      "firmware: actual reported1.36",
+      "activeStage: native1or2",
+      "nominal active dpiX/dpiY when known",
+      "nominal dpiStages only when both known",
+      "nominal pollingRateHz only forselectors1..4"
+    ],
+    "rawAccessor": "getRawSnapshot returns a cloned last validated raw snapshot; no fresh IO or write support",
+    "capabilitiesNotPublished": [
+      "DPI editing",
+      "DPI table editing",
+      "active-stage setter",
+      "polling setter",
+      "buttons",
+      "macros"
+    ],
+    "closedBoundary": [
+      "no SET/SAVE",
+      "no arbitrary memory reads or GETA0",
+      "no unique ID/serial query",
+      "no reset/update"
+    ],
+    "terminalLifecycle": [
+      "identity/descriptor drift",
+      "wrong reportID/length/padding",
+      "unknown revision",
+      "duplicate/unsolicited input",
+      "timeout/late-response reuse",
+      "cancel",
+      "selected-device unplug"
+    ],
+    "settingsInstability": "No publication, snapshot cleared; fresh explicit read may recover",
+    "implementationReuse": "Existing Rival310 lifecycle structure only after independent Sensei native verification; no cross-model wire conclusion inferred"
+  },
+  "implementationFiles": [
+    {
+      "path": "lib/protocols/steelseries-sensei310-codec.ts",
+      "sha256": "336fe6b5d05a124ea66a63ed6f1f0028ff428c958e68206b440eb854bfb5ee57"
+    },
+    {
+      "path": "lib/protocols/steelseries-sensei310-session.ts",
+      "sha256": "20e6a323e84fb9c8a95e0d5121ae29c6b2a30409855e21534f1207c9d31972fc"
+    },
+    {
+      "path": "tests/helpers/steelseries-sensei310-device.mjs",
+      "sha256": "ca84ba6d227c83dee31aea7e0c84532c7212b97bd30c448875f1a435e774cbaf"
+    },
+    {
+      "path": "tests/hid-steelseries-sensei310-codec.test.mjs",
+      "sha256": "87a4d74d71863f8912a602385aec0961b36db808cf5a014eb8a59010ac0b6a11"
+    },
+    {
+      "path": "tests/hid-steelseries-sensei310.test.mjs",
+      "sha256": "6e74831e3ca4af73ed0dcd11a051bf54aa635ffa8491f7a069d7031ab4bd9fb0"
+    }
+  ],
+  "validation": {
+    "originalVerifier": {
+      "path": ".mouselab-local/strengthen-goal-20261021/sensei310-native/verify_native.py",
+      "sha256": "6f9afe04d65ca888ed98bbf7edfbfb897236875e604380b1f49d55e86fa2f861",
+      "result": "pass; own firmware SHA/vector/descriptors/getter bindings/relocation and15native spans",
+      "output": ".mouselab-local/strengthen-goal-20261021/sensei310-native/native-evidence.json",
+      "outputSha256": "fff47c62743eebeafa1bd4a8cbb0072fbce46c75cd954ce88027414e1a744414",
+      "log": ".mouselab-local/strengthen-goal-20261021/sensei310-native/independent-verify.log",
+      "logSha256": "c22098a34101406f4a02aa533c7f7f9cfeb5d9a1ef8c472aeaa03b62c309584d",
+      "runtime": "Bundled Python with capstone; no vendor/firmware execution"
+    },
+    "targeted": {
+      "command": "node --test tests/hid-steelseries-rival310*.test.mjs tests/hid-steelseries-sensei310*.test.mjs",
+      "passed": 72,
+      "modelPassed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "log": ".mouselab-local/strengthen-goal-20261021/rival-sensei-telemetry/tests.log",
+      "sha256": "4b983539b875c44a7fe59aadb45074f7d46d1a3a2c1f67f388a2fe2aff4de2b9"
+    },
+    "eslint": "pass; zero errors/warnings",
+    "types": "whole-project tsc --noEmit --incremental false passed",
+    "currentNominalTelemetry": {
+      "modelTests": {
+        "passed": 36,
+        "failed": 0,
+        "skipped": 0
+      },
+      "combinedTests": {
+        "command": "node --test tests/hid-steelseries-rival310*.test.mjs tests/hid-steelseries-sensei310*.test.mjs",
+        "passed": 72,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".mouselab-local/strengthen-goal-20261021/rival-sensei-telemetry/tests.log",
+        "sha256": "4b983539b875c44a7fe59aadb45074f7d46d1a3a2c1f67f388a2fe2aff4de2b9"
+      },
+      "coverage": [
+        "all120 nominal DPI codes and0/119 boundaries",
+        "raw120..255 and non-integer/type inputs remain unknown",
+        "polling1/2/3/4 andunknown0/5/255",
+        "both active positions and partial-known combinations",
+        "raw snapshot preservation and no write capabilities",
+        "strict aa55f0 notification termination",
+        "existing independent GET/identity/lifecycle guards"
+      ],
+      "unitProofIndependentRerun": {
+        "checks": 57,
+        "nativeSpans": 20,
+        "hostAnchors": 7,
+        "log": ".mouselab-local/strengthen-goal-20261021/rival-sensei-telemetry/independent-units.log",
+        "sha256": "276522f2384e83883b7bebbae713098ea1e7674dddb4dc6d4214da6c66976497"
+      },
+      "eslint": "pass: zero errors/warnings",
+      "types": "whole-project tsc --noEmit --incremental false passed"
+    }
+  },
+  "externalUpload": false,
+  "hardwareIO": false,
+  "vendorExecution": false,
+  "firmwareExecution": false,
+  "nominalTelemetry": {
+    "sourceDocument": "docs/reverse-engineering/steelseries-310-units-20261021.md",
+    "sourceArtifact": "research/artifacts/steelseries-310-units-20261021.json",
+    "sourceArtifactSha256": "ebd01ce2743b6d2f9eae39eb94fd009427264ffa4052c5a6c6a1ad5f54e633ae",
+    "nominalDpi": {
+      "rawMin": 0,
+      "rawMax": 119,
+      "formula": "100 + 100 * raw",
+      "min": 100,
+      "max": 12000,
+      "step": 100,
+      "unknown": "120..255 remain raw, no extrapolation"
+    },
+    "nominalPollingHzBySelector": {
+      "1": 1000,
+      "2": 500,
+      "3": 250,
+      "4": 125
+    },
+    "unknownPollingSelectors": "0 and5..255 remain raw; no fallback1000",
+    "publication": {
+      "dpiXandY": "Only when active slot is known, even if peer unknown",
+      "dpiStages": "Only when both stored slots are known",
+      "pollingRateHz": "Only known selector1..4; nominal configured label, not measured actual packet frequency",
+      "unknowns": "Original snapshot preserved; featureIssues for unknown dimensions independently",
+      "noEditingCapabilityObjects": [
+        "dpi",
+        "dpiStageControls",
+        "dpiTable",
+        "pollingRate",
+        "activeDpiStage"
+      ]
+    },
+    "writeMode": "read-only",
+    "hardwareVerified": false,
+    "transportChanged": false,
+    "notification": "aa55f0 remains terminal unexpected input",
+    "firmwareGate": "Only native two-byte1.36 revision, not exact image authentication",
+    "actualPhysicalMeasurement": false,
+    "writesAdmitted": false
+  },
+  "initialNativeOnlyValidation": {
+    "originalVerifier": {
+      "path": ".mouselab-local/strengthen-goal-20261021/sensei310-native/verify_native.py",
+      "sha256": "6f9afe04d65ca888ed98bbf7edfbfb897236875e604380b1f49d55e86fa2f861",
+      "result": "pass; own firmware SHA/vector/descriptors/getter bindings/relocation and15native spans",
+      "output": ".mouselab-local/strengthen-goal-20261021/sensei310-native/native-evidence.json",
+      "outputSha256": "fff47c62743eebeafa1bd4a8cbb0072fbce46c75cd954ce88027414e1a744414",
+      "log": ".mouselab-local/strengthen-goal-20261021/sensei310-native/independent-verify.log",
+      "logSha256": "c22098a34101406f4a02aa533c7f7f9cfeb5d9a1ef8c472aeaa03b62c309584d",
+      "runtime": "Bundled Python with capstone; no vendor/firmware execution"
+    },
+    "targeted": {
+      "command": "node --test tests/hid-steelseries-sensei310*.test.mjs",
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "log": ".mouselab-local/strengthen-goal-20261021/sensei310-native/tests.log",
+      "logSha256": "7b56415503213625db8587654981d6e746acc541469ad7c69baf9fb9715cd15e"
+    },
+    "eslint": "pass; zero errors/warnings",
+    "types": "whole-project tsc --noEmit --incremental false passed"
+  },
+  "telemetryValidation": {
+    "modelTests": {
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    },
+    "combinedTests": {
+      "command": "node --test tests/hid-steelseries-rival310*.test.mjs tests/hid-steelseries-sensei310*.test.mjs",
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0,
+      "log": ".mouselab-local/strengthen-goal-20261021/rival-sensei-telemetry/tests.log",
+      "sha256": "4b983539b875c44a7fe59aadb45074f7d46d1a3a2c1f67f388a2fe2aff4de2b9"
+    },
+    "coverage": [
+      "all120 nominal DPI codes and0/119 boundaries",
+      "raw120..255 and non-integer/type inputs remain unknown",
+      "polling1/2/3/4 andunknown0/5/255",
+      "both active positions and partial-known combinations",
+      "raw snapshot preservation and no write capabilities",
+      "strict aa55f0 notification termination",
+      "existing independent GET/identity/lifecycle guards"
+    ],
+    "unitProofIndependentRerun": {
+      "checks": 57,
+      "nativeSpans": 20,
+      "hostAnchors": 7,
+      "log": ".mouselab-local/strengthen-goal-20261021/rival-sensei-telemetry/independent-units.log",
+      "sha256": "276522f2384e83883b7bebbae713098ea1e7674dddb4dc6d4214da6c66976497"
+    },
+    "eslint": "pass: zero errors/warnings",
+    "types": "whole-project tsc --noEmit --incremental false passed"
+  }
+}

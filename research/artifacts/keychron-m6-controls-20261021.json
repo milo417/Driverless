@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "date": "2026-10-21",
+  "scope": "Keychron M6 3434:D060 wired and3434:D029 FFC1 receiver with exactly one active3434:D060 child; source-derived experimental button controls only",
+  "authority": "retained-original-official-Launcher-static",
+  "hardware_observed": false,
+  "vendor_code_executed": false,
+  "sources": [
+    {
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/1156d960dc55.js",
+      "size": 5654315,
+      "sha256": "1156d960dc55e42b475615a0e48ab40b1f7f56b21fe06edac94140121f1715d8"
+    },
+    {
+      "path": ".mouselab-local/official-web-full-20260909/keychron-m6-nape/73239614f3c3.json",
+      "size": 2450,
+      "sha256": "73239614f3c3c8429f889440f1e4d0924dd69104a069daa1e680bc4702d330f0"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/web/artifacts/launcher.keychron.com/main.642e3aca739de92b.js",
+      "size": 5817995,
+      "sha256": "3859b6e6edc2a0cfe3c67a7aecd755b3479899c00c1fd9a86a70db2f7e734333"
+    }
+  ],
+  "primary_url": "https://launcher.keychron.com/main.66f2309431d82464.js",
+  "model_url": "https://launcher.keychron.com/static/device/875876448/json/v3.json",
+  "byte_spans": [
+    {
+      "name": "button B3 GET and complete response parsing",
+      "startByte": 1803283,
+      "endByte": 1804232,
+      "sha256": "2d81ad1276d0a1efa0d269b1534a9d22e6adc8b3f1f095edacd1d2c261d8426e",
+      "text": "class A{constructor(Te){this.action=Te}getAll(Te){return new e.c(Pe=>{const He=this.action.report$.pipe((0,t.p)(Jt=>97===Jt[0])).subscribe(Jt=>{const Zt=[...Jt.slice(2)],kn=Jt[1],Vn=Te.filter(ur=>ur.index>4).map(ur=>this.get(ur.index));for(let ur=0;ur<kn;ur++){const ct=31&Zt.splice(0,2+(Zt[0]>>5))[0];Vn.push(this.get(ct))}if(!Vn.length)return Pe.next([]),Pe.complete(),void He.unsubscribe();(0,L.x)(...Vn).pipe((0,j.$)()).subscribe(ur=>{Pe.next(ur),Pe.complete(),He.unsubscribe()})}),qe=new Uint8Array(63);qe[0]=97,this.action.write(179,qe).subscribe()})}get(Te){return new e.c(Pe=>{const He=this.action.report$.pipe((0,t.p)(Jt=>98===Jt[0]&&Jt[1]===Te)).subscribe({next:Jt=>{const Zt=Jt[3],kn={index:Te,type:C.EFunKey[Zt],data:this.accountKey(Zt,Jt.slice(4))};Pe.next(kn),Pe.complete(),He.unsubscribe()},error:()=>{Pe.complete(),He.unsubscribe()}}),qe=new Uint8Array(63);qe[0]=98,qe[1]=Te,this.action.write(179,qe).subscribe()})}accountKey(Te,Pe){"
+    },
+    {
+      "name": "button GET common default dispatch: 8k and kc_lite",
+      "startByte": 1809204,
+      "endByte": 1809426,
+      "sha256": "fd624e9627d5f577d8d349997d8be6165d11014145fc0b7401d6e46642c26789",
+      "text": "get(Te){switch(this.action.info.protocol){case\"1k\":return new X(this.action).get(Te);case\"4k\":return new R(this.action).get(Te);case\"8k_nordic\":return new G(this.action).get(Te);default:return new A(this.action).get(Te)}}}"
+    },
+    {
+      "name": "button B3 SET, ACK, fixed mouse and DPI actions",
+      "startByte": 1817159,
+      "endByte": 1818120,
+      "sha256": "529366d47b3488d5e275ae6cfa3c297842a1764794778892750881a968b8599a",
+      "text": "class Ae{constructor(Te){this.action=Te}set(Te,Pe,He){return new e.c(qe=>{const Jt=this.action.report$.pipe((0,t.p)(kn=>228===kn[0]&&0===kn[1]&&82===kn[2])).subscribe(kn=>{qe.next(kn),Jt.unsubscribe()}),Zt=new Uint8Array(63);Zt[0]=82,Zt[1]=Pe,Zt[3]=Te,He&&He.length&&He.forEach((kn,Vn)=>Zt[Vn+4]=kn),this.action.write(179,Zt).subscribe()})}basic(Te,Pe){const He=i.XW.numToHighLow(Number(C.EBasicKey[Pe]),3,8,\"HighToLow\");return this.set(C.EFunKey.Mouse,Te,He)}keyboard(Te,Pe,He){const qe=Pe.reduce((Zt,kn)=>Zt+C.EModifierKey[kn],0),Jt=He.map(Zt=>Q.EMouseKeycodeDefault[Zt]);return Jt.unshift(qe),this.set(C.EFunKey.Keyboard,Te,Jt)}media(Te,Pe){const He=i.XW.numToHighLow(Number(C.EMediaKey[Pe]));return this.set(C.EFunKey.Media,Te,He)}dpi(Te,Pe){const He=i.XW.numToHighLow(Number(C.ELoopKey[Pe]));return this.set(C.EFunKey.Dpi,Te,He)}pollingRate(Te,Pe){const He=i.XW.numToHighLow(Number(C.ELoopKey[Pe]));return this.set(C.EFunKey.PollingRate,Te,He)}game(Te,Pe){"
+    },
+    {
+      "name": "button SET common default dispatch: 8k and kc_lite",
+      "startByte": 1820332,
+      "endByte": 1820564,
+      "sha256": "736ec00cabfbb5e4385dd9b38d748fcbd26125d9f7e127eb4fa01b482a67d818",
+      "text": "class de{constructor(Te){this.action=Te}set(){switch(this.action.info.protocol){case\"1k\":return new Me(this.action);case\"4k\":return new Oe(this.action);case\"8k_nordic\":return new ze(this.action);default:return new Ae(this.action)}}}"
+    },
+    {
+      "name": "button action type and mouse24 enum",
+      "startByte": 1886299,
+      "endByte": 1887271,
+      "sha256": "84dc0a8640eeca50f4ac641eb5b23c95569ff5a407d6625df55e773b1f2c1f72",
+      "text": "75994:(yt,le,a)=>{\"use strict\";a.r(le),a.d(le,{EBasicKey:()=>t,EFunKey:()=>e,EGameMouseKey:()=>T,EGameType:()=>S,ELightKey:()=>N,ELoopKey:()=>D,EMediaKey:()=>m,EModifierKey:()=>i,EShortcutKey:()=>z});var e=function(M){return M[M.Remove=0]=\"Remove\",M[M.Mouse=1]=\"Mouse\",M[M.Keyboard=2]=\"Keyboard\",M[M.Media=3]=\"Media\",M[M.Macro=4]=\"Macro\",M[M.Dpi=5]=\"Dpi\",M[M.Light=6]=\"Light\",M[M.Game=7]=\"Game\",M[M.ShortCut=8]=\"ShortCut\",M[M.Disable=9]=\"Disable\",M[M.Profile=10]=\"Profile\",M[M.PollingRate=13]=\"PollingRate\",M}(e||{}),t=function(M){return M[M.left=65536]=\"left\",M[M.right=131072]=\"right\",M[M.middle=262144]=\"middle\",M[M.forward=1048576]=\"forward\",M[M.backward=524288]=\"backward\",M[M.leftDouble=8388608]=\"leftDouble\",M[M.upScroll=512]=\"upScroll\",M[M.downScroll=65024]=\"downScroll\",M[M.leftScroll=254]=\"leftScroll\",M[M.rightScroll=2]=\"rightScroll\",M[M.leftScrollSustain=4194559]=\"leftScrollSustain\",M[M.rightScrollSustain=4194305]=\"rightScrollSustain\",M}(t||{}),i=function(M)"
+    },
+    {
+      "name": "DPI cycle enum values",
+      "startByte": 1881759,
+      "endByte": 1881846,
+      "sha256": "f84a6f9a6e6b58f8ae5a8215c671b40c410cd92ae64d651b328740dcdda4d309",
+      "text": "D=function(M){return M[M.loop=1]=\"loop\",M[M.next=2]=\"next\",M[M.prev=3]=\"prev\",M}(D||{})"
+    },
+    {
+      "name": "FFC1 selected mouse protocol plus model override",
+      "startByte": 3429564,
+      "endByte": 3430762,
+      "sha256": "f48b100ffa12dfeb53dd949601bb81f79eb6fe421a947b0c3d80118d4b0b6344",
+      "text": "createByMouse(A){return new i.c(B=>{if(!this.colls.mouse&&!this.colls.mouse_4k&&!this.colls.bridge)return this.msg.error(this.i18n.instant(\"notify.hidDeviceNotFount\")+\"\\u3010M\\u3011\"),void B.error({code:\"mouse\",msg:this.i18n.instant(\"notify.hidDeviceNotFount\")+\"\\u3010M\\u3011\"});let G;if(this.colls.mouse)G=(0,m.of)({protocol:\"8k\",hid:this.colls.mouse.hid});else if(this.colls.bridge)G=(0,m.of)({protocol:\"1k\",hid:this.colls.bridge.hid});else{if(!this.colls.mouse_4k)return void B.error({code:\"mouse\",msg:this.i18n.instant(\"notify.hidDeviceNotFount\")+\"\\u3010M\\u3011\"});{const{hid:ce}=this.colls.mouse_4k;G=this.detectProtocol(ce).pipe((0,v.T)(fe=>({protocol:fe,hid:this.colls.mouse_4k.hid})))}}G.pipe((0,E.n)(ce=>this.http.get((0,w.CF)(A.product.vendor_product_id)).pipe((0,v.T)(fe=>({info:ce,json:fe})))),(0,E.n)(({info:ce,json:fe})=>this.device.createMouse(ce.hid,{json:fe,product:{...A,protocol:fe?.protocol||ce.protocol}}))).subscribe({next:()=>{B.next(null),B.complete()},error:ce=>{B.error(void 0!==ce?.status||ce?.url?{code:\"mouse\",msg:this.i18n.instant(\"notify.hidConfNotFound\")+\"\\u3010M\\u3011\"}:{code:\"mouse\",msg:this.getErrMsg(ce)+\"\\u3010M\\u3011\"}),B.complete()}})})}createByTrackball(A){"
+    },
+    {
+      "name": "debounce branch disagreement retained, no implementation",
+      "startByte": 1842211,
+      "endByte": 1843398,
+      "sha256": "a59b3ba0812c775577945da8cfc39d74641bce60fd9f9deb75a222fd356b0ca1",
+      "text": "class jt{constructor(Te){this.action=Te}set(Te,Pe){return new e.c(He=>{this.action.report$.pipe((0,t.p)(Jt=>228===Jt[0]&&67===Jt[2]),(0,f.s)(1)).subscribe(Jt=>{He.next(Jt),He.complete()});const qe=new Uint8Array(20);qe[0]=67,qe[1]=Te,Pe>=0&&(qe[2]=17,qe[3]=Pe,qe[4]=Te),this.action.write(181,qe).subscribe()})}}class Nt{constructor(Te,Pe){this.action=Te,this.baseInfo=Pe}set(Te,Pe){return new c(this.action,this.baseInfo).setSystemParams({debounceTime:Te})}}class On{constructor(Te){this.action=Te}set(Te,Pe){return new e.c(He=>{this.action.report$.pipe((0,t.p)(Jt=>228===Jt[0]&&67===Jt[2]),(0,f.s)(1)).subscribe(Jt=>{He.next(Jt),He.complete()});const qe=new Uint8Array(63);qe[0]=67,qe[1]=Te,Pe>=0&&(qe[2]=17,qe[3]=Pe,qe[4]=Te),this.action.write(179,qe).subscribe()})}}class nt{constructor(Te,Pe){this.action=Te,this.baseInfo=Pe}set(Te,Pe){switch(this.action.info.protocol){case\"1k\":return new un(this.action).set(Te);case\"4k\":return new At(this.action,this.baseInfo).set(Te,Pe);case\"8k_nordic\":return new Nt(this.action,this.baseInfo).set(Te,Pe);case\"kc_lite\":return new On(this.action).set(Te,Pe);default:return new jt(this.action).set(Te,Pe)}}}class Tt{constructor(Te){this.action=Te}"
+    },
+    {
+      "name": "B4 status debounce reads and reported support flags",
+      "startByte": 1780838,
+      "endByte": 1783184,
+      "sha256": "5778bde2cc85c542ad4b2d9c3be1afb14eae0373561ffa89c2a1bca404c6a88f",
+      "text": "class _{constructor(Te){this.action=Te}get(Te){return new e.c(Pe=>{this.sub&&this.sub.unsubscribe(),this.sub=this.action.report$.pipe((0,t.p)(qe=>6===qe[0])).subscribe({next:qe=>{this.sub.unsubscribe();const Jt={current:qe[1],levelNum:qe[50]},Zt={level:[15&qe[2],15&qe[3],15&qe[4]],levelsVal:[qe[6]<<8|qe[5],qe[8]<<8|qe[7],qe[10]<<8|qe[9],qe[12]<<8|qe[11],qe[14]<<8|qe[13]],levelNum:qe[16],levelValMax:qe[41]<<8|qe[40],levelValStep:qe[42]||50},kn={level:[qe[2]>>4&15,qe[3]>>4&15,qe[4]>>4&15],levelsVal:qe.slice(43,49),levelNum:qe[49]||6},Vn={lod:3&qe[15],wave:qe[15]>>2&1,line:qe[15]>>3&1,motion:qe[15]>>4&1,scrollDir:qe[15]>>6&1,fps20k:1&qe[52],angle:qe[55]>90?qe[55]-256:qe[55],lodLevel:qe[61]||0},ur={value:qe[17],values:qe.slice(30,40)},Et={speed:qe[27],inertia:qe[28],spl:qe[29]},Sn={time:qe[18]},ct={value:127&qe[19],state:qe[19]>>7&1},hn={key:qe[51]>>4&1,keySupport:!!(1&qe[51]),scroll:qe[51]>>5&1,scrollSupport:!!(2&qe[51]),move:qe[51]>>6&1,moveSupport:!!(4&qe[51]),sideScroll:qe[51]>>7&1,sideScrollSupport:!!(8&qe[51])};new N(this.action).get(Te).subscribe(yn=>{const $n=Number(yn.version)>=6?{feature1Flag:yn.feature1Flag,feature2Flag:yn.feature2Flag,feature3Flag:yn.feature3Flag,feature4Flag:yn.feature4Flag}:{feature1Flag:qe[26],feature2Flag:qe[53],feature3Flag:qe[60],feature4Flag:0};Pe.next({version:yn.version,vid:yn.vid,pid:yn.pid,power:ct,profile:Jt,dpi:Zt,pollingRate:kn,sysFeatures:Vn,sleep:Sn,debounce:ur,scroll:Et,rouseOrigin:hn,support:{scrollSupport:!!(1&$n.feature1Flag),debounceSupport:!!(2&$n.feature1Flag),MaxAndStepSupport:!!(8&$n.feature1Flag),pollingGearsSupport:!!(16&$n.feature1Flag),profileSupport:!!(32&$n.feature1Flag),rouseOriginSupport:!!(64&$n.feature1Flag),fps20kSupport:!!(128&$n.feature1Flag),sleepSupport:!0,loopDPressSupport:!0,pairKeySupport:!!($n.feature2Flag>>1&1),quickRespSupport:!1,profileSelectSupport:!0,angleSupport:!!($n.feature2Flag>>2&1),dpiSeparateSupport:!!(1&$n.feature3Flag),reportRateSeparateSupport:!!(2&$n.feature3Flag),triggerSenseSupport:[[3,\"ALL\"],[5,\"LIGHT\"],[6,\"MAGNETIC\"]].find(([Dr])=>$n.feature2Flag&1<<Dr)?.[1],motorSupport:!!(4&$n.feature4Flag),lodLevelSupport:!!(16&$n.feature3Flag)}}),Pe.complete()})},error:()=>{Pe.complete()}});const He=new Uint8Array(63);He[0]=6,this.action.write(179,He).subscribe()})}}var h=a(72831),f=a(38486);class l{constructor(Te){this.action=Te}"
+    },
+    {
+      "name": "numeric byte packing is explicitly low-to-high by default",
+      "startByte": 3505126,
+      "endByte": 3505422,
+      "sha256": "a9225e642aeb6dc699e01d60f63c5a1b527cf53e50675912e2a3ed65d75cd6a9",
+      "text": "numToHighLow(i,m=2,D=8,S=\"LowToHigh\"){let T=[];const z=N=>{const M=[];for(let P=0;P<m;P++){const E=Math.pow(2,D*(P+1))-1;M.push((N&E)>>P*D)}return\"HighToLow\"===S?M.reverse():M};return\"number\"==typeof i&&(T=T.concat(z(i))),i instanceof Array&&(T=T.concat(i.map(N=>z(N)).flat())),T}static byteToNum"
+    }
+  ],
+  "button_indices": [
+    {
+      "index": 0,
+      "id": "left"
+    },
+    {
+      "index": 2,
+      "id": "right"
+    },
+    {
+      "index": 1,
+      "id": "middle"
+    },
+    {
+      "index": 4,
+      "id": "forward"
+    },
+    {
+      "index": 3,
+      "id": "backward"
+    },
+    {
+      "index": 9,
+      "id": "leftTilt"
+    },
+    {
+      "index": 8,
+      "id": "rightTilt"
+    },
+    {
+      "index": 10,
+      "id": "rightScroll"
+    },
+    {
+      "index": 11,
+      "id": "leftScroll"
+    },
+    {
+      "index": 14,
+      "id": "upScroll"
+    },
+    {
+      "index": 13,
+      "id": "downScroll"
+    }
+  ],
+  "wire_contract": {
+    "GET": "B3,63bytes:62 index then zeros; B4 echo62,index; type byte3/data byte4 onward",
+    "SET": "B3,63bytes:52 index 00 type data...; B4 ACK e4 00 52",
+    "mouse": "type1,24bitBE mouse mask; left010000,right020000,middle040000,back080000,forward100000,upscroll000200,downscroll00fe00,leftscroll0000fe,rightscroll000002",
+    "dpi": "type5,value1cycle/2next/3previous, low-to-high packing",
+    "restore": "type0 means device default; exposed as Device default without inventing a current numeric assignment",
+    "disabled": "type9",
+    "public_button_id": "native index+1; original M6 indices only"
+  },
+  "preservation": "Every snapshot includes full63-byte status except battery byte19, complete receiver slots when applicable, and all11complete63-byte button replies. Two equal snapshots before publish, stale display preflight, targeted SET/ACK, two equal independentGETsnapshots afterward. Unknown peer records stay exact; no whole-table/default-backed writer.",
+  "left_click_guard": "Explicit mouse.left or original physical left index0 in device-default state counts as usable left. Replacement of last known left is rejected beforeI/O; unknown type/payload is opaque.",
+  "optional_reads": "Button GET timeout/malformed lengths hide button capabilities alone and allow explicit refresh retry. Send rejection/cancellation and malformed required status/identity remain terminal. An acceptedSET cannot be confirmed by itsACK alone.",
+  "debounce": "Not implemented: original default8k usesB5/20 43; kc_lite usesB3/63 43. Prior branch conflict remains; no attempted fallback or inferred cross-model writer.",
+  "validation": {
+    "targeted_command": "node --test tests/hid-keychron*.test.mjs",
+    "tests_passed": 142,
+    "failed": 0,
+    "oracle": "independent source-derived synthetic device, not hardware capture",
+    "baseline": ".mouselab-local/strengthen-goal-20261021/keychron/baseline"
+  },
+  "limitations": [
+    "No physical M6, firmware execution, timing/cadence measurement or power-cycle persistence verification.",
+    "No debounce, macros, keyboard/media binding, profile selection, other model or other HID protocol expansion.",
+    "Original source establishes host contract, not firmware implementation or hardware acceptance."
+  ]
+}

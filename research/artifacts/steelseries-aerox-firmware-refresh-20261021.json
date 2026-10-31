@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "date": "2026-10-21",
+  "model": "SteelSeries Aerox3 wired",
+  "candidate": {
+    "vendorId": "1038",
+    "productId": "1836",
+    "firmware": "1.0.22 +1922679c"
+  },
+  "authority": "existing-original-native-qualification plus runtime freshness repair",
+  "hardware_observed": false,
+  "original_or_firmware_executed": false,
+  "native_qualification_changed": false,
+  "original_source": {
+    "source": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111670/firmware-aerox_3-v1.0.22.bin",
+    "sha256": "e7497935a528db2e4df740e57fb74e760e8ccfe272965d145aaaf288f689a7b1",
+    "bytes": 47104,
+    "existing_native_qualification": "docs/reverse-engineering/parallel-steelseries-aerox3-gg118.md",
+    "full_version": "1.0.22 +1922679c",
+    "reply": "report0 payload64:echo90 +16ASCII +47zero bytes",
+    "spans": [
+      {
+        "name": "native firmware getter",
+        "file_range": [
+          11228,
+          11256
+        ],
+        "hex": "10b5080014000449402201f0b0fd40230120236010bdc046d4820000",
+        "sha256": "1fb43add930c080f3d76fb610312ecbedfdbf0d8caf35e9e61c95b65699314fd"
+      },
+      {
+        "name": "full version literal",
+        "file_range": [
+          19156,
+          19173
+        ],
+        "hex": "312e302e3232202b313932323637396300",
+        "sha256": "a61fe3b20890436c66c6d38e93dc3be9f4e0c32ba893eb31a32a66f1bba6d766"
+      },
+      {
+        "name": "GET command record",
+        "file_range": [
+          19224,
+          19236
+        ],
+        "hex": "10000000dd630000895d0000",
+        "sha256": "3b99945c34f77a7cb7cd6d35049fd7468842dea3c07a35bc424d1ae45285752c"
+      }
+    ],
+    "hardware_observed": false,
+    "native_executed": false
+  },
+  "runtime_scope": {
+    "descriptor": "one childless FFC0:1, report0 Input/Output64, Feature514",
+    "request_prefix": [
+      144
+    ],
+    "request_payload_bytes": 64,
+    "reply": "echo90 +16ASCII exact version/build +47zeroB",
+    "read_cycle": [
+      "verify full model firmware",
+      "existing full config/independent slot reads",
+      "verify full model firmware/raw frame equality"
+    ],
+    "stable_cycles": 2,
+    "firmware_gets_per_stable_snapshot": 4,
+    "writes": [
+      "fresh stale-display preflight",
+      "single native SET/ACK",
+      "fresh independent preSAVE verification",
+      "SAVE11/ACK",
+      "fresh independent postSAVE verification"
+    ],
+    "private_snapshot": "firmware Uint8Array + config:AeroxConfig; codecs retain their original types; session wraps expected settings with captured firmware",
+    "codecs_modified": false,
+    "editing_capabilities_changed": false
+  },
+  "verification": {
+    "baseline_count": 10,
+    "baseline_script": ".mouselab-local/strengthen-goal-20261021/aerox-firmware-refresh/baseline-repros.mjs",
+    "freshness_test": "tests/hid-steelseries-aerox-firmware-refresh.test.mjs",
+    "freshness_count": 39,
+    "existing_test": "tests/hid-steelseries-aerox.test.mjs",
+    "existing_count": 34,
+    "typecheck": "targeted session tsc",
+    "lint": "session + old/new tests"
+  },
+  "limitations": [
+    "No actual firmware transition without disconnect demonstrated",
+    "Reported identity is not flash-image authentication or atomic identity",
+    "AfterSAVE mismatch cannot undo prior SET/SAVE; it rejects completion and publication",
+    "No hardware timing, physical acceptance or power-cycle persistence evidence"
+  ],
+  "historical_evidence": "Earlier component/native review artifacts retain their historical scope and hashes"
+}

@@ -1,0 +1,26 @@
+{
+  "model": "Dell MS3220",
+  "usb": "413c:250e",
+  "decision": "withhold DPI and polling; existing identity-only runtime unchanged",
+  "sourceOnly": true,
+  "hardwareVerified": false,
+  "productionChanged": false,
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/dell-ms3220-settings-admission",
+  "releaseSha256": "5158ec91ca549bfdc84374521580ccd3c0b7e3c7874c3ec8a020d790d6c419d2",
+  "release": {
+    "decision": "withhold DPI and polling; identity only",
+    "files": {
+      "REPORT.md": "cce57bd8b164c8184bdb3d692ce7e70be461ead66b368d1d16fa107ee0c419e4",
+      "verify.py": "8ac1d1fb65d0986bd81d44f7c5d715f8786def9e4ea9d110032bc469c3bb1d3f",
+      "result.json": "d21a9ce4d117b76a48a4f272e70f5343000288856fb47aab861912feed29be38"
+    }
+  },
+  "parentVerification": {
+    "releaseSha256": "5158ec91ca549bfdc84374521580ccd3c0b7e3c7874c3ec8a020d790d6c419d2",
+    "releasePins": "pass",
+    "sourceReplay": "pass",
+    "linearDisassemblyBytes": 31150,
+    "textBytes": 31150
+  },
+  "staticInstructionAnchors": 23
+}

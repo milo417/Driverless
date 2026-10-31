@@ -534,7 +534,7 @@
     {
       "brand": "glorious",
       "exactLabels": 39,
-      "localExactUsbCandidateRows": 0,
+      "localExactUsbCandidateRows": 8,
       "reviewedSourceRows": 7,
       "sourceRows": 66,
       "unresolvedMouseSourceRows": 66,
@@ -1200,7 +1200,7 @@
     {
       "brand": "steelseries",
       "exactLabels": 34,
-      "localExactUsbCandidateRows": 1,
+      "localExactUsbCandidateRows": 12,
       "reviewedSourceRows": 0,
       "sourceRows": 50,
       "unresolvedMouseSourceRows": 50,
@@ -1407,7 +1407,7 @@
     {
       "brand": "wallhack",
       "exactLabels": 2,
-      "localExactUsbCandidateRows": 0,
+      "localExactUsbCandidateRows": 1,
       "reviewedSourceRows": 0,
       "sourceRows": 5,
       "unresolvedMouseSourceRows": 4,
@@ -1501,8 +1501,8 @@
     "excludedVendorPolicyRows": 83,
     "hardwareVerifiedSourceRows": 0,
     "inspectedArtifactSourceRows": 0,
-    "localAdapterUsbIdentities": 410,
-    "localExactUsbCandidateRows": 132,
+    "localAdapterUsbIdentities": 467,
+    "localExactUsbCandidateRows": 152,
     "manualIdentityReviewRows": 4,
     "mappedSourceRows": 1239,
     "nonMouseSourceRows": 2,
@@ -1522,7 +1522,7 @@
     "unresolvedMouseSourceRows": 1237,
     "upstreamSupportClaimRows": 235
   },
-  "inputDigest": "fadde40297b20483461e871bf1b80d01a846e025370b29136adcdeaeeb7c5922",
+  "inputDigest": "f5534334717f9369fbe3ca0d9c7a8c81b9fa3fb697645c970482aa5c7df9303e",
   "inputs": [
     {
       "path": "research/openmouse-live-observation.json",
@@ -1542,15 +1542,27 @@
     },
     {
       "path": "lib/protocols/adapter-metadata.ts",
-      "sha256": "7eb55e2383f5c41ff6412d82e23fc6b55f001d9111889ac98ab457dcfa2bf215"
+      "sha256": "2c646fd82322889bbafd81d18a4c7615cd88cf5d72eb245798c0a28b8def0437"
     },
     {
       "path": "lib/protocols/asus-candidates.ts",
-      "sha256": "17f3b17d6bff506db62e1956855e2ba390f1a753cee67ab5472d792aa6d01c02"
+      "sha256": "f0af843a49aa493485c0494197d8c6da07f4e6b0cc8518965ecf47d891ce6035"
     },
     {
       "path": "lib/protocols/atk-eeprom-candidates.ts",
       "sha256": "89fbaf9b815f5fe6cce5ba5ed6fbfc2c4aaeb32e9ee0c4f9e2dd098ff01bc0db"
+    },
+    {
+      "path": "lib/protocols/atk-native-eeprom-data.ts",
+      "sha256": "322a22613f0a953be09a853803979e5006e46205c5f45bc037935d49262a16fc"
+    },
+    {
+      "path": "lib/protocols/aula-codec.ts",
+      "sha256": "72ae52186fef87cbf4b1d59951f59b75678110cab74ffc8a3132614e9452a98e"
+    },
+    {
+      "path": "lib/protocols/bequiet-info-match.ts",
+      "sha256": "74376a7e64450cee3738cb214486aaa9d6ac25c2f56c673fefe87453fef6381b"
     },
     {
       "path": "lib/protocols/compx-candidates.ts",
@@ -1565,6 +1577,14 @@
       "sha256": "4cdb0e6001d5970ea4efb33d328f4703fc3990b115cb045924676103e49248e2"
     },
     {
+      "path": "lib/protocols/dell-ms3220-info-match.ts",
+      "sha256": "51f52c80496238fc95eb294ea6f576e7d19e7ea7a81f2f730bd4fbcf1191956c"
+    },
+    {
+      "path": "lib/protocols/eeprom16-codec.ts",
+      "sha256": "688e61b537a1689e66df444387bff57027b572ffc5d454746b7581474370d688"
+    },
+    {
       "path": "lib/protocols/endgame-candidates.ts",
       "sha256": "9abd97e7d66bb176c00d7ad96e162dde7a0289ea8cef8482a505b08f52b12c71"
     },
@@ -1577,12 +1597,32 @@
       "sha256": "2c9a80c0b4a842a27972232b05489691847d6de0c45771647839847bd5c8a092"
     },
     {
+      "path": "lib/protocols/glorious-v2pro-info.ts",
+      "sha256": "b5746c895ca63cff94ae12036fc6cd8f466a79a0d89e00859e3a5abfd2c1333e"
+    },
+    {
       "path": "lib/protocols/gwolves-candidates.ts",
       "sha256": "c4c08b6534ae97964ece2e08de15beb553dce4bc0281771d216fb18ac4facff3"
     },
     {
+      "path": "lib/protocols/gwolves-htm-codec.ts",
+      "sha256": "4f7adaf5091f3ada889bea68298d6d05c13f8714150dabc657e1aab824a162d8"
+    },
+    {
+      "path": "lib/protocols/gwolves-htm-match.ts",
+      "sha256": "ecec9a81d94a114a2462f87cf9112b22708c454a5787ccd7e3fe9eaba0017e0b"
+    },
+    {
+      "path": "lib/protocols/hid-feature-group.ts",
+      "sha256": "73311dd32258d5a114484eb7710c7831b7e2683dfc9f80d71c391b1ba4f91158"
+    },
+    {
       "path": "lib/protocols/hidpp-routing.ts",
       "sha256": "a1a470584aca29e7b9b22981d580433c6f293b4394fbee75bcbfd719a83c7131"
+    },
+    {
+      "path": "lib/protocols/inzone-info-match.ts",
+      "sha256": "c6a8c33b56d95425c7c99c82711df92d25680c971e4fa804b36169dcbc3e85e5"
     },
     {
       "path": "lib/protocols/keychron-candidates.ts",
@@ -1597,12 +1637,20 @@
       "sha256": "abd0ccaccb2351d34dbdea31bf2488d5e1ce5262819b9578beb60be4022a4854"
     },
     {
+      "path": "lib/protocols/moddomouse-native-match.ts",
+      "sha256": "b604b702a60e9d28a2d08f17008c7a4972e2338eb59322861b162ee12a401d66"
+    },
+    {
       "path": "lib/protocols/nape-candidates.ts",
       "sha256": "ede9de5972720f00c4aa63406b8713983761e1ab9653ab11ec3548a59557b03d"
     },
     {
       "path": "lib/protocols/pulsar-cmouse-candidates.ts",
       "sha256": "0d04a1d1827a9d30a81164c549bfbeaafdbe0aa1707daca7929b3650ff68304a"
+    },
+    {
+      "path": "lib/protocols/pwnage-models.ts",
+      "sha256": "a5e20e88fbe8d6c0aa4547abe862b95d3a0beae99f32c4c8f1a952495dd3471c"
     },
     {
       "path": "lib/protocols/rapoo-candidates.ts",
@@ -1618,23 +1666,119 @@
     },
     {
       "path": "lib/protocols/roccat-candidates.ts",
-      "sha256": "8125d6f329a92bcc991f63819d1e45a3cc4ef96129346fe02953144e822e3343"
+      "sha256": "a594418cab6494f6616e9ce2a9ac2c881af78dbe0bae20e1c3319dbfd9c48e5a"
     },
     {
       "path": "lib/protocols/scyrox-candidates.ts",
       "sha256": "59662db3338aa77bc1a971c2e5d1986b2b255c50f8f6787429e9ce43f8da1836"
     },
     {
+      "path": "lib/protocols/steelseries-aerox-codec.ts",
+      "sha256": "b0b7453fe17ebd3cd57a471ecdad5c1759bbf79f83486c7005e507ee81b6f0c4"
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox3-wireless-codec.ts",
+      "sha256": "0ac762e959fd6f214444caad6fba6f85c9d469152392f4c8897a9447551b2c6b"
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox3-wireless-dle-codec.ts",
+      "sha256": "604c3854e40e6c47b18907d7fba327675944b18eb548cd8c299a40f5eab02f59"
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox3-wireless-gen2-codec.ts",
+      "sha256": "27cfe0a586b79c552ea67d6229a54984d470333f0ea54f64eca30cba36b88d6f"
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox5-codec.ts",
+      "sha256": "35fa65b2b7a9e0e1cd3d3dfb8cb6df9b8ec240a0e850f016442a4a1ee02aa096"
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox5-wireless-codec.ts",
+      "sha256": "f1f0dd4863dce30b3f6a5822025be1661ed5b39fe563cffc1768e8acbc8f163b"
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox5-wireless-destiny2-codec.ts",
+      "sha256": "cd20b65d536a3bdce5c72c007ab1ae425ac2bc34b3a3b18a760194e0a5619a14"
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox5-wireless-diablo4-codec.ts",
+      "sha256": "9d0c19528adb90b22c96609bd94de8a806ad0aa059652210ae63896bdd5f95a9"
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox9-wireless-codec.ts",
+      "sha256": "d2dac60df3ec8446353c344dba1d9aca028100719f00a73f7f14565babee87e3"
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox9-wireless-we-codec.ts",
+      "sha256": "0d0cc2559c5bd275b472a0892cd9534b370761285adb0108f52940c31e2b2a73"
+    },
+    {
       "path": "lib/protocols/steelseries-candidates.ts",
       "sha256": "8152852d270aa24a9e57669e3b31e37055e90b0a2f3fd366fc9e772e76e24022"
     },
     {
+      "path": "lib/protocols/steelseries-codec.ts",
+      "sha256": "04ab33fd668951d45b4068ac46e6502c0bebd72d886b28a984685f30e4b5c74b"
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-mini-codec.ts",
+      "sha256": "2572935548ff5e648da84399bab093414f9b03929b6e3c9acce269d65c1cf72e"
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-mini-wireless-codec.ts",
+      "sha256": "24c566b7620d7f50c219a2b784de60b25b57d4a4cb17e3c93bb4b5ecc69acdca"
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-plus-codec.ts",
+      "sha256": "a998fdfc79b0403e0c9867a101b5793a93b01d68e64664176958021b9e126bf0"
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-wired-codec.ts",
+      "sha256": "4219323975d190266cd12eb688fccdf747eb852f9b8267847b8c9ba14fb42a44"
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-wireless-codec.ts",
+      "sha256": "e329f68789a7a4692603f31559c3248d319409650d5d2ee553f655755a798888"
+    },
+    {
+      "path": "lib/protocols/steelseries-rival3-gen2-codec.ts",
+      "sha256": "a715c019b7500d70f5a53d99336ee18a73191437d404768c54f2dab37f473115"
+    },
+    {
+      "path": "lib/protocols/steelseries-rival310-codec.ts",
+      "sha256": "e62fa7aadb2c28b3012c0d6ba790f38c58d70d297139e11c891fe2762297816b"
+    },
+    {
+      "path": "lib/protocols/steelseries-rival5-codec.ts",
+      "sha256": "f78d28997a7e8a6fb89f2b8a55ed7c4fecd9cfc09c69d3fe78069cd9d2075423"
+    },
+    {
+      "path": "lib/protocols/steelseries-rival5-destiny2-codec.ts",
+      "sha256": "375f61f66abbadcf164878502b199b75ddea21497ba0831665007906a78b8e82"
+    },
+    {
+      "path": "lib/protocols/steelseries-rival600-codec.ts",
+      "sha256": "90c642a57cd1f8e94f6239dbf3b93798b37e2bf7b6fd726987f9fd937e53cdb8"
+    },
+    {
+      "path": "lib/protocols/steelseries-sensei-ten-codec.ts",
+      "sha256": "42fd06b7e0d313bb3453ff0a6a6807b8d9c58f46666a21d5325fcdcc92c07b21"
+    },
+    {
+      "path": "lib/protocols/steelseries-sensei310-codec.ts",
+      "sha256": "336fe6b5d05a124ea66a63ed6f1f0028ff428c958e68206b440eb854bfb5ee57"
+    },
+    {
       "path": "lib/protocols/valkyrie-candidates.ts",
-      "sha256": "8ae3f1ad4a46f670a77edd7c58a0418d60b709b03a3f9c02109cbb75f45bfe50"
+      "sha256": "85457a0df93c470f2be6524b5750c7020c9a01564922ed7e793c163fc21da89d"
     },
     {
       "path": "lib/protocols/vgn-candidates.ts",
       "sha256": "962a7faed7ca3d68db678e5e8ce31b93ae0d1b3b708651c1e46c3858c5e33da9"
+    },
+    {
+      "path": "lib/protocols/wallhack-info-match.ts",
+      "sha256": "e7c83f472c3a3b66c11e75a5932a2f4e52512164898db0e146e90f695b5c7313"
     },
     {
       "path": "lib/protocols/zaunkoenig-candidates.ts",
@@ -1866,11 +2010,137 @@
       "vendorId": 6421
     },
     {
+      "adapterId": "incott-gseries-config",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 25132,
+      "requiredDescriptor": "Incott 093A:622C wired or 522C receiver; unique FF05/0001 Feature9 with 8-byte payload. Actual GET82 identity, receiver online state, active profile and repeated DPI/rate reads determine controls; unknown model or unavailable profile remains read-only. Ordinary receivers are limited to 1000 Hz unless identity establishes an 8K receiver. Preserve independent X/Y and stage colors, with independent identity/profile/settings readback after every write.",
+      "sourcePath": "lib/protocols/incott-session.ts",
+      "vendorId": 2362
+    },
+    {
+      "adapterId": "incott-gseries-config",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 21036,
+      "requiredDescriptor": "Incott 093A:622C wired or 522C receiver; unique FF05/0001 Feature9 with 8-byte payload. Actual GET82 identity, receiver online state, active profile and repeated DPI/rate reads determine controls; unknown model or unavailable profile remains read-only. Ordinary receivers are limited to 1000 Hz unless identity establishes an 8K receiver. Preserve independent X/Y and stage colors, with independent identity/profile/settings readback after every write.",
+      "sourcePath": "lib/protocols/incott-session.ts",
+      "vendorId": 2362
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 8193,
+      "requiredDescriptor": "Pwnage 3662:2001..2008 exact wired/receiver pairs for StormBreaker V2, Max CF, Trinity and V3; unique vendor Feature0 with 64-byte payload. Correlated native replies and repeated active-profile/settings reads; DPI values require a valid maximum reply, optional sensor/button/power controls depend on actual readback and model. Preserve surrounding fields and independently reread profile/settings after edits; no firmware or battery reads.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 8194,
+      "requiredDescriptor": "Pwnage 3662:2001..2008 exact wired/receiver pairs for StormBreaker V2, Max CF, Trinity and V3; unique vendor Feature0 with 64-byte payload. Correlated native replies and repeated active-profile/settings reads; DPI values require a valid maximum reply, optional sensor/button/power controls depend on actual readback and model. Preserve surrounding fields and independently reread profile/settings after edits; no firmware or battery reads.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 8195,
+      "requiredDescriptor": "Pwnage 3662:2001..2008 exact wired/receiver pairs for StormBreaker V2, Max CF, Trinity and V3; unique vendor Feature0 with 64-byte payload. Correlated native replies and repeated active-profile/settings reads; DPI values require a valid maximum reply, optional sensor/button/power controls depend on actual readback and model. Preserve surrounding fields and independently reread profile/settings after edits; no firmware or battery reads.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 8196,
+      "requiredDescriptor": "Pwnage 3662:2001..2008 exact wired/receiver pairs for StormBreaker V2, Max CF, Trinity and V3; unique vendor Feature0 with 64-byte payload. Correlated native replies and repeated active-profile/settings reads; DPI values require a valid maximum reply, optional sensor/button/power controls depend on actual readback and model. Preserve surrounding fields and independently reread profile/settings after edits; no firmware or battery reads.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 8197,
+      "requiredDescriptor": "Pwnage 3662:2001..2008 exact wired/receiver pairs for StormBreaker V2, Max CF, Trinity and V3; unique vendor Feature0 with 64-byte payload. Correlated native replies and repeated active-profile/settings reads; DPI values require a valid maximum reply, optional sensor/button/power controls depend on actual readback and model. Preserve surrounding fields and independently reread profile/settings after edits; no firmware or battery reads.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 8198,
+      "requiredDescriptor": "Pwnage 3662:2001..2008 exact wired/receiver pairs for StormBreaker V2, Max CF, Trinity and V3; unique vendor Feature0 with 64-byte payload. Correlated native replies and repeated active-profile/settings reads; DPI values require a valid maximum reply, optional sensor/button/power controls depend on actual readback and model. Preserve surrounding fields and independently reread profile/settings after edits; no firmware or battery reads.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 8199,
+      "requiredDescriptor": "Pwnage 3662:2001..2008 exact wired/receiver pairs for StormBreaker V2, Max CF, Trinity and V3; unique vendor Feature0 with 64-byte payload. Correlated native replies and repeated active-profile/settings reads; DPI values require a valid maximum reply, optional sensor/button/power controls depend on actual readback and model. Preserve surrounding fields and independently reread profile/settings after edits; no firmware or battery reads.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "pwnage-stormbreaker-v2",
+      "connection": "receiver",
+      "mode": "experimental-device",
+      "productId": 8200,
+      "requiredDescriptor": "Pwnage 3662:2001..2008 exact wired/receiver pairs for StormBreaker V2, Max CF, Trinity and V3; unique vendor Feature0 with 64-byte payload. Correlated native replies and repeated active-profile/settings reads; DPI values require a valid maximum reply, optional sensor/button/power controls depend on actual readback and model. Preserve surrounding fields and independently reread profile/settings after edits; no firmware or battery reads.",
+      "sourcePath": "lib/protocols/pwnage-session.ts",
+      "vendorId": 13922
+    },
+    {
+      "adapterId": "aula-native-eeprom",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 62737,
+      "requiredDescriptor": "AULA native EEPROM: exact USB, CID132/MID/type and profile gates. Independently read complete260 bytes; F511/F5D5/FB36 reviewed six identity lanes add symmetric base DPI100..26000 by100, stored stages and active stage. FB35 and V3 SE remain outside DPI scope. Polling and original sensor controls retain independent readback; known-byte masks must also match.",
+      "sourcePath": "lib/protocols/aula-session.ts",
+      "vendorId": 13652
+    },
+    {
+      "adapterId": "aula-native-eeprom",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 62933,
+      "requiredDescriptor": "AULA native EEPROM: exact USB, CID132/MID/type and profile gates. Independently read complete260 bytes; F511/F5D5/FB36 reviewed six identity lanes add symmetric base DPI100..26000 by100, stored stages and active stage. FB35 and V3 SE remain outside DPI scope. Polling and original sensor controls retain independent readback; known-byte masks must also match.",
+      "sourcePath": "lib/protocols/aula-session.ts",
+      "vendorId": 13652
+    },
+    {
+      "adapterId": "aula-native-eeprom",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 64310,
+      "requiredDescriptor": "AULA native EEPROM: exact USB, CID132/MID/type and profile gates. Independently read complete260 bytes; F511/F5D5/FB36 reviewed six identity lanes add symmetric base DPI100..26000 by100, stored stages and active stage. FB35 and V3 SE remain outside DPI scope. Polling and original sensor controls retain independent readback; known-byte masks must also match.",
+      "sourcePath": "lib/protocols/aula-session.ts",
+      "vendorId": 13652
+    },
+    {
+      "adapterId": "aula-native-eeprom",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 64309,
+      "requiredDescriptor": "AULA native EEPROM: exact USB, CID132/MID/type and profile gates. Independently read complete260 bytes; F511/F5D5/FB36 reviewed six identity lanes add symmetric base DPI100..26000 by100, stored stages and active stage. FB35 and V3 SE remain outside DPI scope. Polling and original sensor controls retain independent readback; known-byte masks must also match.",
+      "sourcePath": "lib/protocols/aula-session.ts",
+      "vendorId": 13652
+    },
+    {
       "adapterId": "asus-wired-config",
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 6492,
-      "requiredDescriptor": "Wired Keris 0B05:195C or Gladius II Origin 1877/18CD; unique vendor Input0/Output0 64-byte channel (Keris FF01/1). Source-defined model ranges, actual current profile, complete repeated settings GETs, one field SET and SAVE then independent readback; no receiver or inferred SETTINGS_V2 family.",
+      "requiredDescriptor": "Wired Keris 0B05:195C or Gladius II Origin 1877/18CD; original HAL primary FF01/1 predicate for all three IDs; live Input0/Output0 64-byte channel (report ID0 is a narrower runtime scope, not a vendor constant). Source-defined model ranges, actual current profile, complete repeated settings GETs, one field SET and SAVE then independent readback; no receiver or inferred SETTINGS_V2 family.",
       "sourcePath": "lib/protocols/asus-session.ts",
       "vendorId": 2821
     },
@@ -1879,7 +2149,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 6263,
-      "requiredDescriptor": "Wired Keris 0B05:195C or Gladius II Origin 1877/18CD; unique vendor Input0/Output0 64-byte channel (Keris FF01/1). Source-defined model ranges, actual current profile, complete repeated settings GETs, one field SET and SAVE then independent readback; no receiver or inferred SETTINGS_V2 family.",
+      "requiredDescriptor": "Wired Keris 0B05:195C or Gladius II Origin 1877/18CD; original HAL primary FF01/1 predicate for all three IDs; live Input0/Output0 64-byte channel (report ID0 is a narrower runtime scope, not a vendor constant). Source-defined model ranges, actual current profile, complete repeated settings GETs, one field SET and SAVE then independent readback; no receiver or inferred SETTINGS_V2 family.",
       "sourcePath": "lib/protocols/asus-session.ts",
       "vendorId": 2821
     },
@@ -1888,7 +2158,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 6349,
-      "requiredDescriptor": "Wired Keris 0B05:195C or Gladius II Origin 1877/18CD; unique vendor Input0/Output0 64-byte channel (Keris FF01/1). Source-defined model ranges, actual current profile, complete repeated settings GETs, one field SET and SAVE then independent readback; no receiver or inferred SETTINGS_V2 family.",
+      "requiredDescriptor": "Wired Keris 0B05:195C or Gladius II Origin 1877/18CD; original HAL primary FF01/1 predicate for all three IDs; live Input0/Output0 64-byte channel (report ID0 is a narrower runtime scope, not a vendor constant). Source-defined model ranges, actual current profile, complete repeated settings GETs, one field SET and SAVE then independent readback; no receiver or inferred SETTINGS_V2 family.",
       "sourcePath": "lib/protocols/asus-session.ts",
       "vendorId": 2821
     },
@@ -1897,7 +2167,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 11812,
-      "requiredDescriptor": "Kone EMP 1E7D:2E24 only; unique vendor Feature4/5 payload2 and Feature6 payload40 channel. Actual active profile and checksummed full settings; Feature4 selects a read bank, Feature6 writes one complete preserved record, followed by independent profile/settings readback.",
+      "requiredDescriptor": "Kone EMP 1E7D:2E24, original firmware 1.17 only; top-level 000B/0000 Feature root with all 17 original report capacities, including Feature5 payload3 and Feature9 payload5. Complete identity and opaque profile bytes are pinned or compared across repeated snapshots. Feature4 selects a read bank; Feature6 writes one preserved checksummed record followed by independent full identity/profile/settings readback. Second axis bytes are preserved without a physical Y claim; hardware remains unverified.",
       "sourcePath": "lib/protocols/roccat-session.ts",
       "vendorId": 7805
     },
@@ -2896,7 +3166,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 106,
-      "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.",
+      "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require a six-byte firmware reply ending in model marker 00,106 and profile 1, not one fixed version; DPI table and stage writes require at most five stages. Stock Hyper and independent X/Y controls require valid setting replies.",
       "sourcePath": "lib/protocols/koone-session.ts",
       "vendorId": 14142
     },
@@ -2905,7 +3175,7 @@
       "connection": "receiver",
       "mode": "experimental-device",
       "productId": 107,
-      "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.",
+      "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require a six-byte firmware reply ending in model marker 00,106 and profile 1, not one fixed version; DPI table and stage writes require at most five stages. Stock Hyper and independent X/Y controls require valid setting replies.",
       "sourcePath": "lib/protocols/koone-session.ts",
       "vendorId": 14142
     },
@@ -5191,7 +5461,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 6500,
-      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
       "sourcePath": "lib/protocols/endgame-session.ts",
       "vendorId": 13159
     },
@@ -5200,7 +5470,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 6528,
-      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
       "sourcePath": "lib/protocols/endgame-session.ts",
       "vendorId": 13159
     },
@@ -5209,7 +5479,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 6502,
-      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
       "sourcePath": "lib/protocols/endgame-session.ts",
       "vendorId": 13159
     },
@@ -5218,7 +5488,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 6520,
-      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
       "sourcePath": "lib/protocols/endgame-session.ts",
       "vendorId": 13159
     },
@@ -5227,7 +5497,7 @@
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 6518,
-      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+      "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
       "sourcePath": "lib/protocols/endgame-session.ts",
       "vendorId": 13159
     },
@@ -5286,12 +5556,237 @@
       "vendorId": 13284
     },
     {
+      "adapterId": "gwolves-htm-readback",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 39,
+      "requiredDescriptor": "Legacy HTM 258A:0027 or 33E4:6101/6102 wired only; separate top-level FF00/0001 Feature5 payload5 and Feature6 payload519 channels, present on one device or grouped only from one chooser selection. Repeated active-profile1..3 and complete500-byte profile reads; sensor-valid DPI and polling telemetry only. Write-target association is unverified; all settings/button/macro writes remain unavailable.",
+      "sourcePath": "lib/protocols/gwolves-htm-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "gwolves-htm-readback",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 24833,
+      "requiredDescriptor": "Legacy HTM 258A:0027 or 33E4:6101/6102 wired only; separate top-level FF00/0001 Feature5 payload5 and Feature6 payload519 channels, present on one device or grouped only from one chooser selection. Repeated active-profile1..3 and complete500-byte profile reads; sensor-valid DPI and polling telemetry only. Write-target association is unverified; all settings/button/macro writes remain unavailable.",
+      "sourcePath": "lib/protocols/gwolves-htm-session.ts",
+      "vendorId": 13284
+    },
+    {
+      "adapterId": "gwolves-htm-readback",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 24834,
+      "requiredDescriptor": "Legacy HTM 258A:0027 or 33E4:6101/6102 wired only; separate top-level FF00/0001 Feature5 payload5 and Feature6 payload519 channels, present on one device or grouped only from one chooser selection. Repeated active-profile1..3 and complete500-byte profile reads; sensor-valid DPI and polling telemetry only. Write-target association is unverified; all settings/button/macro writes remain unavailable.",
+      "sourcePath": "lib/protocols/gwolves-htm-session.ts",
+      "vendorId": 13284
+    },
+    {
       "adapterId": "steelseries-rival3",
       "connection": "wired",
       "mode": "experimental-device",
       "productId": 6180,
       "requiredDescriptor": "Rival 3 wired 1038:1824 only; sole childless FFC0/0001 collection with report 0 input/output 32 bytes and feature 514 bytes; firmware must be 51 00; firmware-proven GET14, complete DPI/DCPI preflight and independent readback.",
       "sourcePath": "lib/protocols/steelseries-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox3",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 6198,
+      "requiredDescriptor": "Aerox 3 wired 1038:1836 only; sole childless FFC0/0001 collection with Input0/Output0 payload64 and Feature0 payload514. Firmware reply must exactly identify 1.0.22 +1922679c. Repeated complete DPI/polling/button/brightness/reactive reads; one field SET, independent live readback, SAVE and independent complete readback. Reactive RGB component order and nonvolatile persistence are not established.",
+      "sourcePath": "lib/protocols/steelseries-aerox-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-prime-mini",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 6221,
+      "requiredDescriptor": "Prime Mini wired 1038:184D only; sole childless FFC0/0001 collection with Input0/Output0 payload64 and Feature0 payload514. Exact full firmware 1.0.11 +b30061bc; native AB/AC/AD/AE reads, all five raw DPI slots preserved. One field SET, independent live readback, SAVE and independent readback; no hardware or power-cycle persistence claim.",
+      "sourcePath": "lib/protocols/steelseries-prime-mini-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-rival5",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 6204,
+      "requiredDescriptor": "Rival 5 wired 1038:183C only; sole childless FFC0/0001 collection with Input0/Output0 payload64 and Feature0 payload512. Exact firmware 1.0.16 +344d4866, native AB/AC/AD/AE reads and original 180-entry DPI table. Preserve five raw DPI slots and all 55 mapping bytes. Native AA/2A enables only known basic mouse actions on B1–B5 with a last-primary guard; B6–B9, wheels and auxiliary bytes remain preserved. Each snapshot rechecks full firmware identity; independent whole-setting readback before SET, before SAVE and after SAVE. Hardware/persistence unverified.",
+      "sourcePath": "lib/protocols/steelseries-rival5-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-rival5-destiny2",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6206,
+      "requiredDescriptor": "Rival 5 Destiny 2 wired 1038:183E only; sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Full reported label1.0.16 +344d4866; only90/AB/AD/AC0..4/AE, two10-query rounds, exact echoed zero padding and cross-GET consistency. Own180 scalar nominal CPI pairs, poll1..4; unknown values preserved. No AA, battery, Feature I/O, SET/SAVE or other writers. Boot183F and ordinary183C excluded. Native positive short transfer tails remain possible; no physical freshness or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-rival5-destiny2-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-rival3-gen2",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 6256,
+      "requiredDescriptor": "Rival 3 Gen 2 wired 1038:1870 only; sole childless FFC0/0001 collection with Input0/Output0 payload64 and Feature0 payload514. Exact firmware 1.1.6 +e57ff6a1; native B4/B3 X/Y with AD/AE/AB cross-checks and original 84-entry DPI table. Preserve all raw slots, independent readback before SET, before SAVE and after SAVE. AA independently reads complete40B mapping in every settings snapshot. First-five known mouse actions edit only their opcode, retaining all auxiliary/bottom/wheel bytes; no last-primary deletion. Hardware/persistence unverified.",
+      "sourcePath": "lib/protocols/steelseries-rival3-gen2-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-prime-wired",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 6190,
+      "requiredDescriptor": "Regular Prime wired 1038:182E only; sole childless FFC0/0001 collection with Input0/Output0 payload64 and Feature0 payload642. Exact firmware 1.0.15+4244c08. Distinct native E1/D3/E6/DD reads with no opcode echo; DPI/active SETs emit no reply. Independent whole-setting snapshots before SET, before SAVE and after SAVE; no hardware/persistence claim.",
+      "sourcePath": "lib/protocols/steelseries-prime-wired-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-prime-plus",
+      "connection": "wired",
+      "mode": "experimental-device",
+      "productId": 6188,
+      "requiredDescriptor": "Prime+ wired1038:182C only, original firmware1.0.16+c4f2004; FFC0/1 Input0/Output0 payload64 Feature0 payload642. Independent native evidence and complete firmware/settings snapshots before SET, before SAVE and after SAVE. Complete linked 1–5-stage tables retain the active index and disabled raw words; no OLED/LOD/button or hardware claim.",
+      "sourcePath": "lib/protocols/steelseries-prime-plus-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-rival310",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 5920,
+      "requiredDescriptor": "Rival310 wired1038:1720 only, reported revision1.36; FFC0/1 Input0/Output0 payload64 Feature0 payload262. Read-only firmware, active stage and original-source nominal DPI100..12000/poll125..1000Hz via ordinary high-bit GETs. Unknown raw codes stay unknown. Independent stored-slot/active cross-checks, dynamic RGB excluded from stable comparison. No memory reads, SET/SAVE or hardware measurement claim.",
+      "sourcePath": "lib/protocols/steelseries-rival310-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-sensei310",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 5922,
+      "requiredDescriptor": "Sensei310 wired1038:1722 only, reported revision1.36; FFC0/1 Input0/Output0 payload64 Feature0 payload262. Read-only firmware, active stage and original-source nominal DPI100..12000/poll125..1000Hz via ordinary high-bit GETs. Unknown raw codes stay unknown. Independent stored-slot/active cross-checks, dynamic RGB excluded from stable comparison. No memory reads, SET/SAVE or hardware measurement claim.",
+      "sourcePath": "lib/protocols/steelseries-sensei310-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-sensei-ten",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6194,
+      "requiredDescriptor": "Sensei Ten wired 1038:1832 only, reported0.11; sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload262. Only ordinary90/D5/D4 GETs, full firmware bookends and two stable raw snapshots. All five factors and enable mask preserved; own nominal factor50 and polling1..4 mapping, unknown values stay unknown. No FF notification setup, memory reads, SET/SAVE or measurement claim. Hardware unverified.",
+      "sourcePath": "lib/protocols/steelseries-sensei-ten-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox5",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6224,
+      "requiredDescriptor": "Aerox5 wired1038:1850 only, full reported1.0.1 +local; sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload514. Two full90/AD/AC0..4/AE/AB cycles with firmware bookends; original own180-entry nominal CPI dictionary and1..4 polling mapping. Unknown codes stay unknown. +local cannot authenticate image identity; no SET/SAVE, mode setup, button writes or measurement claim. Hardware unverified.",
+      "sourcePath": "lib/protocols/steelseries-aerox5-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-rival600",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 5924,
+      "requiredDescriptor": "Ordinary Rival600 wired1038:1724 only; reported2.52, sole childless FFC0/1 Input0/Output0 payload32 Feature0 payload578. Only normal10/16/14 all-zero-padded requests, firmware bookends and two complete stable raw snapshots. Exposes known active1/2 and nominal polling1..4 only. GET12/13 can allocate actual configuration records and are excluded; no DPI, Feature I/O or settings writes. One-byte active/poll replies have no echo and overlap; repeated consistency is not physical freshness or image authentication. Hardware unverified.",
+      "sourcePath": "lib/protocols/steelseries-rival600-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-prime-wireless",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6210,
+      "requiredDescriptor": "Ordinary Prime Wireless mouse USB 1038:1842 only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Both own version1.1.7 and build literal checked at every bookend; two13-query rounds of only90/AB/AD/AC/AE/92 with settings logical-body consistency. GET92 cached status is volatile and excluded from settings equality; low1..21 maps nominal0..100 in5percent steps, bit80 charging, unknowns retained without defaults. GET93 active sampling excluded. Persistent raw64 tails retained, not zero padding or settings bytes. Own180 nominal DPI pairs and polling0..3 only; unknown values stay raw. Receiver1840, boot, Feature, E1 and all settings writes excluded. Matching delayed logical replies remain indistinguishable; no physical freshness, atomicity, full-image authentication or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-prime-wireless-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox9-wireless",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6234,
+      "requiredDescriptor": "Ordinary Aerox 9 Wireless mouse USB 1038:185a only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.2.4 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1858, boot185b, WE, Feature I/O, GET93 sampling and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-aerox9-wireless-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox9-wireless-we",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6262,
+      "requiredDescriptor": "Aerox 9 Wireless WE mouse USB 1038:1876 only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.5.2 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Own normal1000ms settle/10ms spacing. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1874/1875, boot1877, ordinary Aerox 9, Feature I/O, GET93 sampling and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-aerox9-wireless-we-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox5-wireless",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6228,
+      "requiredDescriptor": "Ordinary Aerox 5 Wireless mouse USB 1038:1854 only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.11.4 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1852/1853, boot1855, Feature I/O, unreviewed GETs (no own record13) and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-aerox5-wireless-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox5-wireless-diablo4",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6242,
+      "requiredDescriptor": "Aerox 5 Wireless Diablo IV mouse USB 1038:1862 only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.11.4 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1860/1861, boot1863, ordinary1854 and other edition185e, Feature I/O, unreviewed GETs (no own record13) and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-aerox5-wireless-diablo4-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox5-wireless-destiny2",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6238,
+      "requiredDescriptor": "Aerox 5 Wireless Destiny 2 mouse USB 1038:185e only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.11.4 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver185c/185d, boot185f, ordinary1854 and other edition1862, Feature I/O, unreviewed GETs (no own record13) and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-aerox5-wireless-destiny2-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox3-wireless",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6202,
+      "requiredDescriptor": "Ordinary Aerox 3 Wireless mouse USB 1038:183a only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.11.4 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver, boot183b, Gen2 and DLE, Feature I/O, unreviewed GETs (no own record13) and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-aerox3-wireless-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox3-wireless-dle",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6266,
+      "requiredDescriptor": "Ordinary Aerox 3 Wireless DLE mouse USB 1038:187a only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.14.1 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1878/1879, boot187b and ordinary Aerox 3, Feature I/O, unreviewed GETs and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-aerox3-wireless-dle-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-prime-mini-wireless",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6218,
+      "requiredDescriptor": "Ordinary Prime Mini Wireless mouse USB 1038:184a only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.1.7 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1848/1849, boot184b and wired Prime Mini, Feature I/O, GET93 sampling and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-prime-mini-wireless-session.ts",
+      "vendorId": 4152
+    },
+    {
+      "adapterId": "steelseries-aerox3-wireless-gen2",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 6290,
+      "requiredDescriptor": "Ordinary Aerox 3 Wireless Gen 2 mouse USB1038:1892 only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.1.6 and build literal; two13-query rounds only90/AB/AD/AC/AE/92, echoed identity logical32/64 with request31/63 kept zero, own zeroed64-byte reply scratch. Independent AD/AC/AE checks; direct nominal X/Y50..26000 step50, wired polling byte2 values2..5, cached battery separate status0..2 plus percent0..100; charging means own status1 label. Unknown axes retained independently, all raw fields retained; volatile battery excluded from settings equality. Native short terminal packets can retain request tail. No receiver/Bluetooth/other generation, Feature I/O, GET93 or settings writes; no freshness/atomicity/image authentication/hardware verification.",
+      "sourcePath": "lib/protocols/steelseries-aerox3-wireless-gen2-session.ts",
       "vendorId": 4152
     },
     {
@@ -5320,6 +5815,168 @@
       "requiredDescriptor": "Model O Eternal 3794:A000 only; unique FF01/0001 Feature4 519-byte and FF00/0001 Feature5 5-byte channels on one HIDDevice or interfaces returned together by a single physical-device chooser action; explicitly selected stored profiles 1–3, complete record preservation and independent readback; no active-profile query or grouping of restored devices by name/VID/PID.",
       "sourcePath": "lib/protocols/glorious-session.ts",
       "vendorId": 14228
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8209,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8210,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8211,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8213,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8215,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8216,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8217,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8218,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8219,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8220,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "glorious-v2pro-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 8221,
+      "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+      "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+      "vendorId": 9610
+    },
+    {
+      "adapterId": "wallhack-info",
+      "connection": "unknown",
+      "mode": "read-only",
+      "productId": 4368,
+      "requiredDescriptor": "M-0013879:1110, FF1C/0092 Report4 Input/Output63 source-derived gate. DirectA3/BC read-only actual identity, matrix8 and full57/40/53 firmware tuple; repeated complete images. No fastmode, settings writes or current-DPI/polling assumptions; connection unknown and no hardware evidence.",
+      "sourcePath": "lib/protocols/wallhack-info-session.ts",
+      "vendorId": 14457
+    },
+    {
+      "adapterId": "sony-inzone-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 4014,
+      "requiredDescriptor": "Wired054C:0FAE only; original native FF00 and web Input0/Output0 payload64, unique top-level channel; collection usage is not invented. Double actualA0/00 identity reads validate USB tuple,three raw firmware fields,profile andSKU. No receiver,battery percent,settings or mode commands; source-derived gate without hardware descriptor capture.",
+      "sourcePath": "lib/protocols/inzone-info-session.ts",
+      "vendorId": 1356
+    },
+    {
+      "adapterId": "bequiet-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 3,
+      "requiredDescriptor": "Direct Dark Perk Ergo/Sym373F:0003/0005; sole childlessFF00/1 Input0/Output0 64B, no Feature. Anonymous session0 DEVICE_INFO3/1, BATTERY9/1, DEVICE_INFO3/1 cycle. StrictCRC/header/request correlation and three fresh nonwrapping IDs; exact8B model/revision/MCU/1.34.0 identity twice with unknown padding preserved. Cached battery0..100 only, unknown levels and raw charging enum preserved without charging boolean. Alternate-mode echo rejected. No session lease, mode switch, settings reads or writes. Original embedded descriptor/native evidence; hardware unverified.",
+      "sourcePath": "lib/protocols/bequiet-info-session.ts",
+      "vendorId": 14143
+    },
+    {
+      "adapterId": "bequiet-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 5,
+      "requiredDescriptor": "Direct Dark Perk Ergo/Sym373F:0003/0005; sole childlessFF00/1 Input0/Output0 64B, no Feature. Anonymous session0 DEVICE_INFO3/1, BATTERY9/1, DEVICE_INFO3/1 cycle. StrictCRC/header/request correlation and three fresh nonwrapping IDs; exact8B model/revision/MCU/1.34.0 identity twice with unknown padding preserved. Cached battery0..100 only, unknown levels and raw charging enum preserved without charging boolean. Alternate-mode echo rejected. No session lease, mode switch, settings reads or writes. Original embedded descriptor/native evidence; hardware unverified.",
+      "sourcePath": "lib/protocols/bequiet-info-session.ts",
+      "vendorId": 14143
+    },
+    {
+      "adapterId": "dell-ms3220-info",
+      "connection": "wired",
+      "mode": "read-only",
+      "productId": 9486,
+      "requiredDescriptor": "MS3220 wired413C:250E original DPeM1.6.3 metadata mapping; unique actual top-level FF01/1 Feature8 with31 payload bytes. Send identity01 followed by native10ms delay and require actual32-byte Feature reply including ID8,command1,signature at5..10. Compare two complete identities; publish raw firmware word only, retain capability and unknown bytes. Uncertain queries quarantine the HID object. No DPI,polling,battery or settings writes. Dynamic source-derived gate; no captured MS3220 descriptor or hardware verification.",
+      "sourcePath": "lib/protocols/dell-ms3220-info-session.ts",
+      "vendorId": 16700
+    },
+    {
+      "adapterId": "moddomouse-config",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 1,
+      "requiredDescriptor": "Original moddoHUB USB hints2FE3:0001/0002; unique00FF/1or2 Feature2/3/10/13 lengths11/23/128/15. ActualA001 mouse and optionalA002 receiver identity with complete repeated snapshots. Conservative1.x write policy: X/Y DPI, polling,LOD,angle,axis transforms. Full mapping/unknown-byte preservation; known mouse-action rows among five physical buttons use Feature13 full15B preserving edits; same-action no-op;93 explicitly qualified keyboard usages and all8 modifier bits, canonical row/last-primary guards, opaque rows preserved. Sleep Timeout0..255minutes(0off) gated to mouse1.x>=1.2.0, only configbyte10 patched. Expansion maps preserved. No firmware/pairing writes. Connection roles and hardware persistence unverified.",
+      "sourcePath": "lib/protocols/moddomouse-native-session.ts",
+      "vendorId": 12259
+    },
+    {
+      "adapterId": "moddomouse-config",
+      "connection": "unknown",
+      "mode": "experimental-device",
+      "productId": 2,
+      "requiredDescriptor": "Original moddoHUB USB hints2FE3:0001/0002; unique00FF/1or2 Feature2/3/10/13 lengths11/23/128/15. ActualA001 mouse and optionalA002 receiver identity with complete repeated snapshots. Conservative1.x write policy: X/Y DPI, polling,LOD,angle,axis transforms. Full mapping/unknown-byte preservation; known mouse-action rows among five physical buttons use Feature13 full15B preserving edits; same-action no-op;93 explicitly qualified keyboard usages and all8 modifier bits, canonical row/last-primary guards, opaque rows preserved. Sleep Timeout0..255minutes(0off) gated to mouse1.x>=1.2.0, only configbyte10 patched. Expansion maps preserved. No firmware/pairing writes. Connection roles and hardware persistence unverified.",
+      "sourcePath": "lib/protocols/moddomouse-native-session.ts",
+      "vendorId": 12259
     },
     {
       "adapterId": "ksnake-x11-config",
@@ -58426,7 +59083,7 @@
           "mode": "experimental-device",
           "modelIdentityValidated": false,
           "productId": 106,
-          "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.",
+          "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require a six-byte firmware reply ending in model marker 00,106 and profile 1, not one fixed version; DPI table and stage writes require at most five stages. Stock Hyper and independent X/Y controls require valid setting replies.",
           "sourcePath": "lib/protocols/koone-session.ts",
           "vendorId": 14142
         }
@@ -58516,7 +59173,7 @@
           "mode": "experimental-device",
           "modelIdentityValidated": false,
           "productId": 107,
-          "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require firmware bytes 1,7,1,14,0,106 and profile 1.",
+          "requiredDescriptor": "Unique FFFF/0000 feature report 0 with 64 bytes; target 2; writes require a six-byte firmware reply ending in model marker 00,106 and profile 1, not one fixed version; DPI table and stage writes require at most five stages. Stock Hyper and independent X/Y controls require valid setting replies.",
           "sourcePath": "lib/protocols/koone-session.ts",
           "vendorId": 14142
         }
@@ -58606,7 +59263,7 @@
           "mode": "experimental-device",
           "modelIdentityValidated": false,
           "productId": 6500,
-          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
           "sourcePath": "lib/protocols/endgame-session.ts",
           "vendorId": 13159
         }
@@ -58689,7 +59346,7 @@
           "mode": "experimental-device",
           "modelIdentityValidated": false,
           "productId": 6518,
-          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
           "sourcePath": "lib/protocols/endgame-session.ts",
           "vendorId": 13159
         }
@@ -58760,7 +59417,7 @@
           "mode": "experimental-device",
           "modelIdentityValidated": false,
           "productId": 6520,
-          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
           "sourcePath": "lib/protocols/endgame-session.ts",
           "vendorId": 13159
         }
@@ -58962,7 +59619,7 @@
           "mode": "experimental-device",
           "modelIdentityValidated": false,
           "productId": 6502,
-          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
           "sourcePath": "lib/protocols/endgame-session.ts",
           "vendorId": 13159
         }
@@ -59033,7 +59690,7 @@
           "mode": "experimental-device",
           "modelIdentityValidated": false,
           "productId": 6528,
-          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage.",
+          "requiredDescriptor": "Unique top-level FF01/0002; feature A0 with 1040 bytes and A1 with 63 bytes; reject conflicting report IDs; stored DPI stages only, no inferred active stage. Only original3367:1964/1980 add canonical type0 mouse actions and type2 keyboard bindings on first five physical buttons: 94 explicit round-trip usages, modifier mask0..15, zero reserved word; preserve record+6 and full1024 bytes, retain a known primary, full stable preflight and twice independent readback. Exact two PIDs also allow known physical Left/Right Multiclick0..25/GX F1/F0 and Slamclick bit0 edits with full preservation; XM2 filter gate is observed body114===1, OP1 Slam flags only0/1/16/17. Same pair supports canonical Angle Snapping and Motion Jitter Filter; OP1 additionally Ripple Control. OP1 jitter accepts only flags0/1/16/17; XM2 masks bit4 across all current bytes. Other three PIDs expose no button, click, or these sensor controls.",
           "sourcePath": "lib/protocols/endgame-session.ts",
           "vendorId": 13159
         }
@@ -65973,19 +66630,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "glorious-v2pro-info",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 8218,
+          "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+          "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+          "vendorId": 9610
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Model D 2 PRO",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "glorious-classic/core1"
       ],
@@ -66049,19 +66719,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "glorious-v2pro-info",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 8220,
+          "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+          "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+          "vendorId": 9610
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Model D 2 PRO 4K/8KHz Edition",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "glorious-classic/core2"
       ],
@@ -66391,19 +67074,32 @@
       "inMouseScope": true,
       "investigationStage": "source-located",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "glorious-v2pro-info",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 8210,
+          "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+          "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+          "vendorId": 9610
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Model D Wireless",
-      "nextAction": "Continue the scoped source review; resolve remaining packet semantics, obtain a consented descriptor and implement independent read-only queries.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "glorious-classic/core1"
       ],
@@ -67396,19 +68092,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "glorious-v2pro-info",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 8213,
+          "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+          "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+          "vendorId": 9610
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Model O Pro",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "glorious-classic/core1"
       ],
@@ -67745,19 +68454,32 @@
       "inMouseScope": true,
       "investigationStage": "source-located",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "glorious-v2pro-info",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 8209,
+          "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+          "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+          "vendorId": 9610
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Model O Wireless",
-      "nextAction": "Continue the scoped source review; resolve remaining packet semantics, obtain a consented descriptor and implement independent read-only queries.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "glorious-classic/core1"
       ],
@@ -67846,19 +68568,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "glorious-v2pro-info",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 8211,
+          "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+          "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+          "vendorId": 9610
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Model O- Wireless",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "glorious-classic/core1"
       ],
@@ -67998,19 +68733,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "glorious-v2pro-info",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 8219,
+          "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+          "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+          "vendorId": 9610
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Model O2 Pro 4K/8K",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "glorious-classic/core2"
       ],
@@ -68328,19 +69076,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "glorious-v2pro-info",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 8216,
+          "requiredDescriptor": "Eleven original CORE MouseV2Pro cable endpoints, unique FFFF/0000 unnumbered Feature64. Firmware and battery reads only, known battery replies cannot become firmware; no DPI/polling/configuration writes, receivers or bootloaders. Firmware reply opcode correlation remains unproven; hardware unverified.",
+          "sourcePath": "lib/protocols/glorious-v2pro-session.ts",
+          "vendorId": 9610
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Series One Pro",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "glorious-classic/core1"
       ],
@@ -81618,19 +82379,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-aerox3",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "experimental-device",
+          "modelIdentityValidated": false,
+          "productId": 6198,
+          "requiredDescriptor": "Aerox 3 wired 1038:1836 only; sole childless FFC0/0001 collection with Input0/Output0 payload64 and Feature0 payload514. Firmware reply must exactly identify 1.0.22 +1922679c. Repeated complete DPI/polling/button/brightness/reactive reads; one field SET, independent live readback, SAVE and independent complete readback. Reactive RGB component order and nonvolatile persistence are not established.",
+          "sourcePath": "lib/protocols/steelseries-aerox-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Aerox 3",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/aerox3"
       ],
@@ -81689,19 +82463,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-aerox5",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 6224,
+          "requiredDescriptor": "Aerox5 wired1038:1850 only, full reported1.0.1 +local; sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload514. Two full90/AD/AC0..4/AE/AB cycles with firmware bookends; original own180-entry nominal CPI dictionary and1..4 polling mapping. Unknown codes stay unknown. +local cannot authenticate image identity; no SET/SAVE, mode setup, button writes or measurement claim. Hardware unverified.",
+          "sourcePath": "lib/protocols/steelseries-aerox5-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Aerox 5",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/aerox5"
       ],
@@ -81818,19 +82605,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-aerox5-wireless",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 6228,
+          "requiredDescriptor": "Ordinary Aerox 5 Wireless mouse USB 1038:1854 only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.11.4 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1852/1853, boot1855, Feature I/O, unreviewed GETs (no own record13) and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+          "sourcePath": "lib/protocols/steelseries-aerox5-wireless-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Aerox 5 Wireless (wired mode)",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/aerox5-wireless"
       ],
@@ -81934,19 +82734,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-aerox5-wireless-destiny2",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 6238,
+          "requiredDescriptor": "Aerox 5 Wireless Destiny 2 mouse USB 1038:185e only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.11.4 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver185c/185d, boot185f, ordinary1854 and other edition1862, Feature I/O, unreviewed GETs (no own record13) and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+          "sourcePath": "lib/protocols/steelseries-aerox5-wireless-destiny2-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Aerox 5 Wireless Destiny 2 Edition (wired mode)",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/aerox5-wireless"
       ],
@@ -82050,19 +82863,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-aerox5-wireless-diablo4",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 6242,
+          "requiredDescriptor": "Aerox 5 Wireless Diablo IV mouse USB 1038:1862 only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.11.4 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1860/1861, boot1863, ordinary1854 and other edition185e, Feature I/O, unreviewed GETs (no own record13) and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+          "sourcePath": "lib/protocols/steelseries-aerox5-wireless-diablo4-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Aerox 5 Wireless Diablo IV Edition (wired mode)",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/aerox5-wireless"
       ],
@@ -82166,19 +82992,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-aerox9-wireless",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 6234,
+          "requiredDescriptor": "Ordinary Aerox 9 Wireless mouse USB 1038:185a only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.2.4 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1858, boot185b, WE, Feature I/O, GET93 sampling and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+          "sourcePath": "lib/protocols/steelseries-aerox9-wireless-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Aerox 9 Wireless (wired mode)",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/aerox9-wireless"
       ],
@@ -82282,19 +83121,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-aerox9-wireless-we",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 6262,
+          "requiredDescriptor": "Aerox 9 Wireless WE mouse USB 1038:1876 only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.5.2 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Own normal1000ms settle/10ms spacing. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1874/1875, boot1877, ordinary Aerox 9, Feature I/O, GET93 sampling and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+          "sourcePath": "lib/protocols/steelseries-aerox9-wireless-we-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Aerox 9 Wireless WOW Edition (wired mode)",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/aerox9-wireless"
       ],
@@ -82398,19 +83250,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-prime-mini-wireless",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 6218,
+          "requiredDescriptor": "Ordinary Prime Mini Wireless mouse USB 1038:184a only; exact sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload512. Own reported1.1.7 and build literal at every bookend; two13-query rounds only90/AB/AD/AC/AE/92, with logical-body consistency and independent slot/active checks. Persistent64-byte reply tails retained as opaque history. Own180 nominal DPI pairs, polling0..3 and cached battery low1..21 with bit80 charging; unknowns remain unknown, volatile battery excluded from settings equality. Always sends full64; native successful host short packets can retain request tail and native application has no actual-length gate. Receiver1848/1849, boot184b and wired Prime Mini, Feature I/O, GET93 sampling and all settings writes excluded. No freshness, atomicity, full-image authentication or hardware verification.",
+          "sourcePath": "lib/protocols/steelseries-prime-mini-wireless-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Prime Mini Wireless (wired mode)",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/prime-mini-wireless"
       ],
@@ -82456,19 +83321,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-prime-plus",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "experimental-device",
+          "modelIdentityValidated": false,
+          "productId": 6188,
+          "requiredDescriptor": "Prime+ wired1038:182C only, original firmware1.0.16+c4f2004; FFC0/1 Input0/Output0 payload64 Feature0 payload642. Independent native evidence and complete firmware/settings snapshots before SET, before SAVE and after SAVE. Complete linked 1–5-stage tables retain the active index and disabled raw words; no OLED/LOD/button or hardware claim.",
+          "sourcePath": "lib/protocols/steelseries-prime-plus-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Prime+",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/prime-plus"
       ],
@@ -82741,19 +83619,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-rival310",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 5920,
+          "requiredDescriptor": "Rival310 wired1038:1720 only, reported revision1.36; FFC0/1 Input0/Output0 payload64 Feature0 payload262. Read-only firmware, active stage and original-source nominal DPI100..12000/poll125..1000Hz via ordinary high-bit GETs. Unknown raw codes stay unknown. Independent stored-slot/active cross-checks, dynamic RGB excluded from stable comparison. No memory reads, SET/SAVE or hardware measurement claim.",
+          "sourcePath": "lib/protocols/steelseries-rival310-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Rival 310",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/rival310"
       ],
@@ -83044,19 +83935,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "steelseries-sensei-ten",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "wired",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 6194,
+          "requiredDescriptor": "Sensei Ten wired 1038:1832 only, reported0.11; sole childless FFC0/1 Input0/Output0 payload64 Feature0 payload262. Only ordinary90/D5/D4 GETs, full firmware bookends and two stable raw snapshots. All five factors and enable mask preserved; own nominal factor50 and polling1..4 mapping, unknown values stay unknown. No FF notification setup, memory reads, SET/SAVE or measurement claim. Hardware unverified.",
+          "sourcePath": "lib/protocols/steelseries-sensei-ten-session.ts",
+          "vendorId": 4152
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "Sensei TEN",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "steelseries/sensei-ten"
       ],
@@ -83715,19 +84619,32 @@
       "inMouseScope": true,
       "investigationStage": "catalog-triaged",
       "knownProductIds": [],
-      "localAdapterCandidates": [],
+      "localAdapterCandidates": [
+        {
+          "adapterId": "wallhack-info",
+          "basis": "exact-source-row-vid-pid",
+          "connection": "unknown",
+          "descriptorValidated": false,
+          "firmwareValidated": false,
+          "mode": "read-only",
+          "modelIdentityValidated": false,
+          "productId": 4368,
+          "requiredDescriptor": "M-0013879:1110, FF1C/0092 Report4 Input/Output63 source-derived gate. DirectA3/BC read-only actual identity, matrix8 and full57/40/53 firmware tuple; repeated complete images. No fastmode, settings writes or current-DPI/polling assumptions; connection unknown and no hardware evidence.",
+          "sourcePath": "lib/protocols/wallhack-info-session.ts",
+          "vendorId": 14457
+        }
+      ],
       "missingEvidence": [
         "connection-not-established",
         "descriptor-and-report-layout-not-hardware-verified",
         "firmware-variant-not-hardware-verified",
         "independent-readback-not-hardware-verified",
         "pairing-protocol-not-implemented",
-        "local-exact-adapter-not-listed",
         "official-model-driver-not-established",
         "per-model-download-and-inspection-not-recorded"
       ],
       "model": "M-001",
-      "nextAction": "Inspect the cited protocol and exact official driver; establish descriptor, packet framing and read-only replies before implementing.",
+      "nextAction": "Obtain a consented descriptor; compare the exact report layout, then test the reviewed adapter read-only on this firmware.",
       "protocolClues": [
         "wallhack/mouse"
       ],

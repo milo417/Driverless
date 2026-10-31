@@ -3,9 +3,10 @@ import test,{after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 
-const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}});
+const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 after(()=>vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-codec.ts');
+const buttons=await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-buttons.ts');
 const candidates=await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-candidates.ts');
 const {matchPulsarCAdapter,createPulsarCSession}=await vite.ssrLoadModule('/lib/protocols/pulsar-cmouse-session.ts');
 const yes={confirm:true};
@@ -64,7 +65,7 @@ test('request bytes include report ID in checksum and use big-endian address',()
   assert.deepEqual([...codec.encodePulsarCHandshake(Uint8Array.of(1,2,3,4))],[1,0,0,0,8,1,2,3,4,0,0,0,0,0,0,58]);
   assert.equal(codec.encodePulsarCOnline(true)[4],0);assert.equal(codec.encodePulsarCOnline(true)[5],1);
   for(const [address,count] of [[0,0],[65535,2],[-1,4],[0,11]])assert.throws(()=>codec.encodePulsarCRead(address,count));
-  for(const [address,length] of [[2,2],[10,2],[76,4],[6913,6],[0,8]])assert.throws(()=>codec.encodePulsarCWrite(address,Uint8Array.from(record(new Array(length-1).fill(0)))));
+  for(const [address,length] of [[2,2],[11,2],[167,2],[181,2],[76,4],[6913,6],[0,8],[97,4],[124,4]])assert.throws(()=>codec.encodePulsarCWrite(address,Uint8Array.from(record(new Array(length-1).fill(0)))));
 });
 test('source boundary vectors cover all three distinct sensor layouts',()=>{
   const x1=candidates.getPulsarCIdentity(87,1),p50=candidates.getPulsarCIdentity(87,68),p55=candidates.getPulsarCIdentity(87,101);
@@ -186,4 +187,311 @@ test('a competing session cannot open or close the established owner',async()=>{
 });
 test('read confirmation is required before opening or sending',async()=>{
   const d=new Mouse(),s=createPulsarCSession(d,{timeoutMs:20});await assert.rejects(s.connect(),/confirmation/i);assert.equal(d.opens,0);assert.equal(d.sent.length,0);await s.disconnect();
+});
+
+// cMouse vendor lt/Bi/Ui/zs declarations supply the exact addresses and pairs.
+// The official language table uses the 3950 LOD table for both X1 and 3950.
+const rippleValue=state=>state.settingGroups?.find(group=>group.id==='rippleControl')?.fields.find(field=>field.key==='enabled')?.current;
+const controls=[
+  {name:'LOD',address:10,set:(s,value)=>s.setLiftOffDistance(value,yes),value:0.7,current:state=>state.liftOffDistance?.current},
+  {name:'ripple',address:177,set:(s,value)=>s.setSettingGroup('rippleControl',{enabled:value},yes),value:1,current:rippleValue},
+];
+test('LOD and ripple source wire vectors admit only the two reviewed scalar locations',()=>{
+  assert.deepEqual([...codec.encodePulsarCRead(10,2)],[8,0,0,10,2,0,0,0,0,0,0,0,0,0,0,57]);
+  assert.deepEqual([...codec.encodePulsarCRead(177,2)],[8,0,0,177,2,0,0,0,0,0,0,0,0,0,0,146]);
+  for(const [mm,code] of [[0.7,3],[1,1],[2,2]])assert.deepEqual([...codec.encodePulsarCWrite(10,codec.encodePulsarCScalar(code))],[7,0,0,10,2,code,85-code,0,0,0,0,0,0,0,0,229],`LOD ${mm} mm`);
+  for(const code of [0,1])assert.deepEqual([...codec.encodePulsarCWrite(177,codec.encodePulsarCScalar(code))],[7,0,0,177,2,code,85-code,0,0,0,0,0,0,0,0,62]);
+  for(const address of [10,177]){
+    assert.throws(()=>codec.encodePulsarCWrite(address,Uint8Array.of(1,85)),/checksum/);
+    assert.throws(()=>codec.encodePulsarCWrite(address,Uint8Array.of(85)),/location/);
+  }
+});
+for(const sensor of ['pulsar x1','3950'])for(const type of [3,5])test(`${sensor} ${type===3?'wired':'receiver'} LOD uses exact mm codes and preserves every other byte`,async()=>{
+  const {d,s,state}=await connected(sensor,{type});try{
+    assert.deepEqual(state.liftOffDistance,{current:1,options:[0.7,1,2]});assert.equal(rippleValue(state),0);
+    for(const [mm,code] of [[0.7,3],[2,2],[1,1]]){
+      const before=d.memory.slice(),result=await s.setLiftOffDistance(mm,yes),q=d.writes().at(-1);
+      assert.equal(result.liftOffDistance.current,mm);assert.equal((q[2]<<8)+q[3],10);assert.equal(q[4],2);assert.deepEqual(q.slice(5,7),[code,85-code]);
+      before.set([code,85-code],10);assert.deepEqual(d.memory,before);assert.equal(result.telemetry.dpiY,1600);assert.equal(rippleValue(result),0);
+    }
+    assert.equal(d.writes().length,3);
+  }finally{await s.disconnect();}
+});
+for(const sensor of ['pulsar x1','3950'])for(const type of [3,5])test(`${sensor} ${type===3?'wired':'receiver'} ripple toggles exactly one checked pair`,async()=>{
+  const {d,s}=await connected(sensor,{type});try{
+    for(const enabled of [1,0]){
+      const before=d.memory.slice(),result=await s.setSettingGroup('rippleControl',{enabled},yes),q=d.writes().at(-1);
+      assert.equal(rippleValue(result),enabled);assert.equal((q[2]<<8)+q[3],177);assert.equal(q[4],2);assert.deepEqual(q.slice(5,7),[enabled,85-enabled]);
+      before.set([enabled,85-enabled],177);assert.deepEqual(d.memory,before);assert.equal(result.liftOffDistance.current,1);
+    }
+  }finally{await s.disconnect();}
+});
+test('3955 stays excluded despite valid LOD and ripple pairs; unrelated DPI remains editable',async()=>{
+  const {d,s,state}=await connected('3955');try{
+    assert.equal(state.liftOffDistance,undefined);assert.equal(rippleValue(state),undefined);
+    const sent=d.sent.length;await assert.rejects(s.setLiftOffDistance(0.7,yes),/unavailable/);await assert.rejects(s.setSettingGroup('rippleControl',{enabled:1},yes),/unavailable/);assert.equal(d.sent.length,sent);
+    assert.equal((await s.setDpi(901,yes)).dpi.current,901);assert.deepEqual([...d.memory.slice(10,12)],[1,84]);assert.deepEqual([...d.memory.slice(177,179)],[0,85]);
+  }finally{await s.disconnect();}
+});
+for(const sensor of ['pulsar x1','3950'])for(const control of controls)for(const bad of ['unknown code','invalid checksum'])test(`${sensor} ${control.name} ${bad} hides only its control and preserves raw pairs`,async()=>{
+  const d=new Mouse(sensor),raw=bad==='invalid checksum'?[1,85]:control.name==='LOD'?[4,81]:[2,83];d.memory.set(raw,control.address);
+  const s=sessionFor(d);try{
+    const state=await s.connect();assert.equal(control.current(state),undefined);
+    assert.notEqual(control.name==='LOD'?rippleValue(state):state.liftOffDistance,undefined);
+    const sent=d.sent.length;await assert.rejects(control.set(s,control.value),/unavailable/);assert.equal(d.sent.length,sent);
+    await s.setDpi(1200,yes);assert.deepEqual([...d.memory.slice(control.address,control.address+2)],raw);
+  }finally{await s.disconnect();}
+});
+test('unsupported optional control row withholds ripple while the core LOD stays readable',async()=>{
+  const {d,s,state}=await connected('pulsar x1',{noControls:true});try{
+    assert.equal(rippleValue(state),undefined);assert.equal(state.liftOffDistance.current,1);
+    const sent=d.sent.length;await assert.rejects(s.setSettingGroup('rippleControl',{enabled:1},yes),/unavailable/);assert.equal(d.sent.length,sent);
+    assert.equal((await s.setLiftOffDistance(0.7,yes)).liftOffDistance.current,0.7);assert.equal(d.writes().length,1);
+  }finally{await s.disconnect();}
+});
+test('LOD and ripple validate complete input and consent before I/O',async()=>{
+  const {d,s}=await connected();try{
+    for(const invoke of [()=>s.setLiftOffDistance(0,yes),()=>s.setLiftOffDistance(3,yes),()=>s.setLiftOffDistance(NaN,yes),()=>s.setLiftOffDistance(0.7),
+      ()=>s.setSettingGroup('rippleControl',{enabled:2},yes),()=>s.setSettingGroup('rippleControl',{enabled:true},yes),()=>s.setSettingGroup('rippleControl',{enabled:1,extra:0},yes),
+      ()=>s.setSettingGroup('rippleControl',{},yes),()=>s.setSettingGroup('another',{enabled:1},yes),()=>s.setSettingGroup('rippleControl',{enabled:1})]){
+      const sent=d.sent.length;await assert.rejects(invoke());assert.equal(d.sent.length,sent);
+    }
+    assert.equal((await s.read()).liftOffDistance.current,1);
+  }finally{await s.disconnect();}
+});
+for(const control of controls)test(`${control.name} captures input before its queued transaction`,async()=>{
+  const {d,s}=await connected();try{
+    const values={enabled:1};const pending=control.name==='LOD'?s.setLiftOffDistance(0.7,yes):s.setSettingGroup('rippleControl',values,yes);values.enabled=0;
+    assert.equal(control.current(await pending),control.value);assert.equal(d.writes().length,1);
+  }finally{await s.disconnect();}
+});
+for(const control of controls)test(`${control.name} no-op rereads complete settings and issues no SET`,async()=>{
+  const {d,s,state}=await connected();try{
+    const sent=d.sent.length;assert.equal(control.current(await control.set(s,control.current(state))),control.current(state));
+    assert.ok(d.sent.length>sent);assert.equal(d.writes().length,0);
+  }finally{await s.disconnect();}
+});
+for(const control of controls)test(`${control.name} no-op rejects a stale other control before SET`,async()=>{
+  const {d,s,state}=await connected();d.memory.set([1,84],171);
+  try{await assert.rejects(control.set(s,control.current(state)),/changed|stale/);assert.equal(d.writes().length,0);}finally{await s.disconnect();}
+});
+for(const control of controls)test(`${control.name} change since display rejects before SET`,async()=>{
+  const {d,s}=await connected();d.memory.set(control.name==='LOD'?[2,83]:[1,84],control.address);
+  try{await assert.rejects(control.set(s,control.value),/changed|stale/);assert.equal(d.writes().length,0);}finally{await s.disconnect();}
+});
+for(const control of controls)test(`${control.name} queued after another write cannot adopt its new snapshot`,async()=>{
+  const {d,s}=await connected();try{
+    const results=await Promise.allSettled([s.setDpi(1200,yes),control.set(s,control.value)]);
+    assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.equal(d.writes().length,1);
+  }finally{await s.disconnect();}
+});
+for(const control of controls)for(const failure of ['ignored SET','other field drift','identity drift'])test(`${control.name} ${failure} rejects readback without success publication or retry`,async()=>{
+  const {d,s}=await connected();let publications=0;s.addEventListener('statechange',()=>publications++);
+  if(failure==='ignored SET')d.ignoreWrite=true;
+  else d.afterWrite=()=>{if(failure==='identity drift')d.mid=2;else d.memory[9]^=1;};
+  try{await assert.rejects(control.set(s,control.value),/readback|changed/);assert.equal(d.writes().length,1);assert.equal(publications,0);}finally{await s.disconnect();}
+});
+
+// Original model declarations, not the generic six-slot shared-brand layout.
+function populateButtons(d){
+  for(const [slot,type,parameter] of [[0,1,0x0100],[1,1,0x0200],[2,1,0x0400],[3,1,0x0800],[4,1,0x1000],[5,2,0x0100],[6,10,0x0018]])d.memory.set(record([type,parameter>>8,parameter&255]),96+slot*4);
+  d.memory.set(record([6]),183);
+}
+for(const [mid,ids] of [[1,[1,2,3,4,5,6]],[68,[1,2,3,4,5]],[101,[1,2,3,4,5]],[111,[1,2,3,4,5,7]]])test(`cMouse MID ${mid} exposes precisely the original physical button slots`,async()=>{
+  const d=new Mouse();d.mid=mid;populateButtons(d);const s=sessionFor(d);
+  try{
+    const state=await s.connect();assert.deepEqual(state.buttonActions.buttons.map(row=>row.id),ids);assert.equal(state.buttonActions.actions.length,11);
+    assert.deepEqual(state.buttonActions.buttons[0].options,['mouse:left']);
+    if(mid===111)assert.match(state.buttonActions.buttons.at(-1).current,/^raw:/);
+    const target=ids.at(-1),before=d.memory.slice();const next=await s.setButtonAction(target,'wheel:down',yes);
+    assert.equal(next.buttonActions.buttons.at(-1).current,'wheel:down');assert.equal(d.writes().length,1);
+    const address=96+(target-1)*4;before.set([11,2,0,72],address);assert.deepEqual(d.memory,before);
+    assert.equal(d.writes()[0][3],address);
+    for(const invalid of ids.includes(6)?[7]:[6]){const sent=d.sent.length;await assert.rejects(s.setButtonAction(invalid,'mouse:left',yes));assert.equal(d.sent.length,sent);}
+  }finally{await s.disconnect();}
+});
+test('button editing preserves opaque macro references and never rewrites macro storage',async()=>{
+  const d=new Mouse();populateButtons(d);d.memory.set(record([6,0x12,0x34]),112);const s=sessionFor(d);
+  try{const state=await s.connect();assert.equal(state.buttonActions.buttons[4].current,'raw:061234');const before=d.memory.slice();await s.setButtonAction(2,'mouse:back',yes);before.set(record([1,8,0]),100);assert.deepEqual(d.memory,before);assert.deepEqual(d.writes().map(q=>(q[2]<<8)+q[3]),[100]);}finally{await s.disconnect();}
+});
+test('left click must remain on an admitted physical button, including X5 slot exclusion',async()=>{
+  const d=new Mouse('3955');d.mid=111;populateButtons(d);d.memory.set(record([1,1,0]),116);const s=sessionFor(d);
+  try{
+    await s.connect();const sent=d.sent.length;await assert.rejects(s.setButtonAction(1,'disabled',yes),/left-click/);assert.equal(d.sent.length,sent);
+    await s.setButtonAction(2,'mouse:left',yes);const state=await s.setButtonAction(1,'disabled',yes);assert.equal(state.buttonActions.buttons[0].current,'disabled');assert.equal(state.buttonActions.buttons[1].current,'mouse:left');
+  }finally{await s.disconnect();}
+});
+for(const fault of ['checksum','unsupported'])test(`${fault} optional button reads withhold remapping but preserve DPI writes`,async()=>{
+  const d=new Mouse();populateButtons(d);
+  if(fault==='checksum')d.memory[99]^=1;
+  else d.transform=(r,q)=>q[0]===8&&q[3]===96?reply(q,[],1):r;
+  const s=sessionFor(d);try{const state=await s.connect();assert.equal(state.buttonActions,undefined);const sent=d.sent.length;await assert.rejects(s.setButtonAction(2,'mouse:back',yes));assert.equal(d.sent.length,sent);assert.equal((await s.setDpi(1200,yes)).dpi.current,1200);}finally{await s.disconnect();}
+});
+test('a stale button outside the edited DPI field blocks all settings writes',async()=>{
+  const d=new Mouse();populateButtons(d);const s=sessionFor(d);try{await s.connect();d.memory.set(record([1,16,0]),100);await assert.rejects(s.setDpi(1200,yes),/changed since display/);assert.equal(d.writes().length,0);}finally{await s.disconnect();}
+});
+test('button readback mismatch cannot publish an accepted assignment',async()=>{
+  const d=new Mouse();populateButtons(d);const s=sessionFor(d);try{await s.connect();let publications=0;s.addEventListener('statechange',()=>publications++);d.ignoreWrite=true;await assert.rejects(s.setButtonAction(2,'mouse:back',yes),/readback/);assert.equal(publications,0);assert.equal(d.writes().length,1);}finally{await s.disconnect();}
+});
+test('sleep values are public minutes and confirmed writes update both original scalar records',async()=>{
+  const d=new Mouse();populateButtons(d);const s=sessionFor(d);
+  try{
+    const state=await s.connect();assert.deepEqual(state.sleepTimeout.values,[1/6,0.5,1,5,10,30]);assert.equal(state.sleepTimeout.current,1);assert.equal(state.telemetry.sleepTimeoutSeconds,60);
+    const before=d.memory.slice();let publications=0;s.addEventListener('statechange',()=>publications++);
+    const next=await s.setSleepTimeout(0.5,yes);before.set([3,82],173);before.set([3,82],183);assert.deepEqual(d.memory,before);
+    assert.equal(next.sleepTimeout.current,0.5);assert.equal(next.telemetry.sleepTimeoutSeconds,30);assert.equal(publications,1);
+    const indexes=d.sent.map((q,i)=>q[0]===7?i:-1).filter(i=>i>=0);assert.deepEqual(indexes.map(i=>d.sent[i][3]),[173,183]);
+    assert.ok(d.sent.slice(indexes[0]+1,indexes[1]).some(q=>q[0]===8&&q[3]===183));
+    const sent=d.sent.length;for(const invalid of [0,2,3,6,31,NaN,Infinity])await assert.rejects(s.setSleepTimeout(invalid,yes));assert.equal(d.sent.length,sent);
+    await assert.rejects(s.setSleepTimeout(5));assert.equal(d.sent.length,sent);
+  }finally{await s.disconnect();}
+});
+for(const address of [173,183])test(`unknown coupled sleep field ${address} remains preserved and cannot authorize sleep writes`,async()=>{
+  const d=new Mouse();populateButtons(d);d.memory.set(record([255]),address);const s=sessionFor(d);
+  try{const state=await s.connect();assert.equal(state.sleepTimeout,undefined);const sent=d.sent.length;await assert.rejects(s.setSleepTimeout(5,yes),/unavailable/);assert.equal(d.sent.length,sent);const raw=d.memory.slice(address,address+2);await s.setDpi(1200,yes);assert.deepEqual(d.memory.slice(address,address+2),raw);}finally{await s.disconnect();}
+});
+test('unsupported performance query leaves known sleep telemetry readable without a setter',async()=>{
+  const d=new Mouse();populateButtons(d);d.transform=(r,q)=>q[0]===8&&q[3]===183?reply(q,[],1):r;const s=sessionFor(d);
+  try{const state=await s.connect();assert.equal(state.sleepTimeout,undefined);assert.equal(state.telemetry.sleepTimeoutSeconds,60);await s.setDpi(1200,yes);}finally{await s.disconnect();}
+});
+for(const step of [1,2])test(`sleep step ${step} readback failure never retries or publishes partial success`,async()=>{
+  const d=new Mouse();populateButtons(d);const s=sessionFor(d);
+  try{
+    await s.connect();let publications=0,writes=0;s.addEventListener('statechange',()=>publications++);
+    d.afterWrite=q=>{writes++;if(writes===step)d.memory.set([6,79],q[3]);};
+    await assert.rejects(s.setSleepTimeout(5,yes),/readback/);assert.equal(publications,0);assert.equal(d.writes().length,step);assert.equal(d.opened,false);
+    assert.equal(d.memory[173],step===1?6:30);assert.equal(d.memory[183],6);
+  }finally{await s.disconnect();}
+});
+test('sleep editing preserves different known performance timeout and checks it for drift',async()=>{
+  const d=new Mouse();populateButtons(d);d.memory.set([3,82],183);const s=sessionFor(d);
+  try{const state=await s.connect();assert.equal(state.sleepTimeout.current,1);await s.setSleepTimeout(1,yes);assert.deepEqual(d.writes().map(q=>q[3]),[183]);assert.equal(d.memory[173],6);assert.equal(d.memory[183],6);}finally{await s.disconnect();}
+});
+test('button admission tables cover every reviewed identity and reject unknown CID/MID',()=>{
+  for(const identity of candidates.PULSAR_C_IDENTITIES)assert.ok([5,6].includes(buttons.pulsarCButtonSlots(identity).length),JSON.stringify(identity));
+  assert.deepEqual(buttons.pulsarCButtonSlots({cid:88,mid:1}),[]);assert.deepEqual(buttons.pulsarCButtonSlots({cid:87,mid:137}),[]);
+});
+
+for(const sensor of ['pulsar x1','3950','3955'])test(`${sensor} complete X/Y edit changes only requested enabled records`,async()=>{
+  const {d,s,state}=await connected(sensor);try{
+    const stages=structuredClone(state.telemetry.dpiStages);stages[1].y=2400;
+    const before=d.memory.slice();const next=await s.setDpiTable(stages,yes);
+    const address=sensor==='3955'?6918:16,expected=sensor==='3955'?[31,3,95,9,0,203]:sensor==='pulsar x1'?[79,239,0,23]:[15,47,0,23];
+    before.set(expected,address);assert.deepEqual(d.memory,before);assert.equal(next.telemetry.dpiStages[1].x,800);assert.equal(next.telemetry.dpiStages[1].y,2400);
+    assert.equal(d.writes().length,1);assert.deepEqual(state.dpiTable.minStages,3);assert.deepEqual(state.dpiTable.maxStages,3);
+    const writes=d.writes().length;await s.setDpiTable(next.telemetry.dpiStages,yes);assert.equal(d.writes().length,writes);
+  }finally{await s.disconnect();}
+});
+test('X/Y table rejects stage-count changes and nonrepresentable sensor values before I/O',async()=>{
+  const {d,s,state}=await connected();try{
+    const sent=d.sent.length;
+    for(const stages of [[],[{x:800,y:800}],state.telemetry.dpiStages.map((row,i)=>i===1?{x:10010,y:800}:row),state.telemetry.dpiStages.map((row,i)=>i===1?{x:800,y:30150}:row)])await assert.rejects(s.setDpiTable(stages,yes));
+    await assert.rejects(s.setDpiTable(state.telemetry.dpiStages));assert.equal(d.sent.length,sent);
+  }finally{await s.disconnect();}
+});
+test('multi-stage X/Y operation captures its input and verifies each record before continuing',async()=>{
+  const {d,s,state}=await connected();try{
+    const stages=structuredClone(state.telemetry.dpiStages);stages[0]={x:600,y:700};stages[2]={x:1800,y:2000};
+    const result=s.setDpiTable(stages,yes);stages[0].x=99999;stages[2].y=99999;
+    const next=await result;assert.deepEqual(next.telemetry.dpiStages,[{x:600,y:700},{x:800,y:1600},{x:1800,y:2000}]);
+    assert.deepEqual(d.writes().map(q=>q[3]),[12,20]);const positions=d.sent.map((q,i)=>q[0]===7?i:-1).filter(i=>i>=0);
+    assert.ok(d.sent.slice(positions[0]+1,positions[1]).some(q=>q[0]===8&&q[3]===0));
+  }finally{await s.disconnect();}
+});
+test('X/Y tables reject a missing row before any transport operation',async()=>{
+  const {d,s,state}=await connected();try{
+    const stages=structuredClone(state.telemetry.dpiStages);delete stages[0];stages[1].x=900;
+    const sent=d.sent.length;await assert.rejects(s.setDpiTable(stages,yes),/Invalid Pulsar DPI stage/);
+    assert.equal(d.sent.length,sent);
+  }finally{await s.disconnect();}
+});
+test('a failed first X/Y stage prevents later writes and publishes no partial table',async()=>{
+  const {d,s,state}=await connected();try{
+    const stages=structuredClone(state.telemetry.dpiStages);stages[0].y=700;stages[2].x=2000;d.ignoreWrite=true;
+    let publications=0;s.addEventListener('statechange',()=>publications++);
+    await assert.rejects(s.setDpiTable(stages,yes),/readback/);assert.equal(d.writes().length,1);assert.equal(publications,0);
+  }finally{await s.disconnect();}
+});
+
+for (const operation of ['connect', 'read', 'write', 'no-op']) test('publication cancellation rejects '+operation+' after a state subscriber closes the session', async () => {
+  const device = new Mouse(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = sessionFor(device, {confirmRead: true, timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; current.cancel(); }, {once: true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read()
+      : current.setPollingRate(operation === 'no-op' ? state.pollingRate.current : state.pollingRate.current === 500 ? 1000 : 500, {confirm: true});
+    await assert.rejects(pending, /cancel|取消/i);
+    const stoppedAt = io; await assert.rejects(current.read(), /cancel|取消/i);
+    assert.equal(io, stoppedAt); assert.equal(published, 1); assert.equal(disconnected, 1);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+for(const sensor of ['pulsar x1','3950','3955'])test(`capture-once: Pulsar ${sensor} compares the encoded request instead of rereading caller axes`,async()=>{
+ const {d,s,state}=await connected(sensor);try{
+  const rows=structuredClone(state.telemetry.dpiStages),before=d.memory.slice();let xr=0,yr=0;
+  rows[0]={get x(){return ++xr===1?800:400;},get y(){return ++yr===1?800:400;}};
+  const next=await s.setDpiTable(rows,yes);assert.deepEqual(next.telemetry.dpiStages[0],{x:800,y:800});assert.equal(xr,1);assert.equal(yr,1);
+  const address=sensor==='3955'?6912:12,expected=sensor==='3955'?[31,3,31,3,0,17]:sensor==='3950'?[15,15,0,55]:[79,79,0,183];
+  before.set(expected,address);assert.deepEqual(d.memory,before);assert.equal(d.writes().length,1);
+ }finally{await s.disconnect();}
+});
+test('capture-once: Pulsar accessor exceptions reject the promise before I/O',async()=>{
+ const {d,s,state}=await connected();try{
+  const rows=structuredClone(state.telemetry.dpiStages),sent=d.sent.length,failure=new Error('caller axis failed');
+  rows[0]={get x(){throw failure;},y:400};let pending;assert.doesNotThrow(()=>{pending=s.setDpiTable(rows,yes);});await assert.rejects(pending,error=>error===failure);assert.equal(d.sent.length,sent);
+ }finally{await s.disconnect();}
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new Mouse(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = sessionFor(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('Pulsar cMouse observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('Pulsar cMouse observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setPollingRate(changed ? state.pollingRate.options.find(value => value !== state.pollingRate.current) : state.pollingRate.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
 });

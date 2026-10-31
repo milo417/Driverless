@@ -1,0 +1,1237 @@
+{
+  "date": "2026-10-21",
+  "status": "registered minimal read-only anonymous DEVICE_INFO3/1 adapter",
+  "vendorExecuted": false,
+  "hardwareIO": false,
+  "firmwareExecuted": false,
+  "externalFetch": false,
+  "webSource": {
+    "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+    "sha256": "927fe739f427ef7cec854a402a421738c765c421cd8c227fa450fae317d0812a"
+  },
+  "webSpans": [
+    {
+      "id": "model-names",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        356716,
+        357609
+      ],
+      "sha256": "e803adc669e49ca338fba26c278cff73df2993601ba359eebbed002c949b7b52",
+      "text": "const nc={1:\"Dark Mount\",2:\"Light Mount\",3:\"Dark Perk Ergo\",5:\"Dark Perk Sym\",7:\"Dongle\",16:\"IO Controller\",18:\"IO Controller Pro\",22:\"Light Loop IO LCD\",24:\"Light Mount TKL\",41:\"Light Mount TKL\",35:\"Dark Power Pro 14 IO 1300W\",36:\"Dark Power Pro 14 IO 1600W\",32768:\"Light Loop IO LCD 240mm Black\",32769:\"Light Loop IO LCD 240mm White\",32770:\"Light Loop IO LCD 360mm Black\",32771:\"Light Loop IO LCD 360mm White\",34816:\"Dark Rock Pro 6 IO LCD\",39936:\"Light Wings Pro IO\",39937:\"Light Wings Pro IO\",39938:\"Light Wings Pro IO\",39939:\"Light Wings Pro IO\",39940:\"Light Wings Pro IO\",39941:\"Light Wings Pro IO\",39942:\"Light Wings Pro IO\",39943:\"Light Wings Pro IO\",39944:\"Light Wings Pro IO\",39945:\"Light Wings Pro IO\",39946:\"Light Wings Pro IO\",39947:\"Light Wings Pro IO\",46080:\"IO Controller - black | One cord controller\",46081:\"IO Controller - White | One cord controller\",39:\"Dark Rock IO LCD\"}"
+    },
+    {
+      "id": "client-type",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        357610,
+        357711
+      ],
+      "sha256": "69deeb673121eed091046feb8581bf9d13abd1c5e0c4aaa40c705384df04d370",
+      "text": "var $r=(e=>(e[e.Unspecified=0]=\"Unspecified\",e[e.QControl=1]=\"QControl\",e[e.Web=2]=\"Web\",e))($r||{}),"
+    },
+    {
+      "id": "framing-enums",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        378319,
+        379475
+      ],
+      "sha256": "e07b2c38e85fe3c22179bf2610f140015691d18549e2c5f30b52728f73932cd0",
+      "text": "const Wl=64;var ri=(e=>(e[e.PAYLOAD_LENGTH=0]=\"PAYLOAD_LENGTH\",e[e.SEQUENCE_ID=1]=\"SEQUENCE_ID\",e[e.SESSION_ID=2]=\"SESSION_ID\",e[e.STATUS=3]=\"STATUS\",e[e.REQUEST_ID=4]=\"REQUEST_ID\",e[e.FEATURE_ID=5]=\"FEATURE_ID\",e[e.COMMAND_ID=6]=\"COMMAND_ID\",e[e.DATA=7]=\"DATA\",e[e.CHECK_SUM=Wl-2]=\"CHECK_SUM\",e))(ri||{}),_n=(e=>(e[e.PAYLOAD_LENGTH=1]=\"PAYLOAD_LENGTH\",e[e.SEQUENCE_ID=2]=\"SEQUENCE_ID\",e[e.SESSION_ID=3]=\"SESSION_ID\",e[e.STATUS=4]=\"STATUS\",e[e.REQUEST_ID=5]=\"REQUEST_ID\",e[e.FEATURE_ID=6]=\"FEATURE_ID\",e[e.COMMAND_ID=7]=\"COMMAND_ID\",e[e.DATA=8]=\"DATA\",e[e.CHECK_SUM=Wl-2]=\"CHECK_SUM\",e))(_n||{}),re=(e=>(e[e.SUCCESS=0]=\"SUCCESS\",e[e.INVALID_SESSION_ID=1]=\"INVALID_SESSION_ID\",e[e.INVALID_FEATURE_ID=2]=\"INVALID_FEATURE_ID\",e[e.INVALID_COMMAND_ID=3]=\"INVALID_COMMAND_ID\",e[e.INVALID_REQUEST_ID=4]=\"INVALID_REQUEST_ID\",e[e.INVALID_PARAMETER=5]=\"INVALID_PARAMETER\",e[e.TIMEOUT=6]=\"TIMEOUT\",e[e.BUSY=7]=\"BUSY\",e[e.NOT_AUTHORIZED=8]=\"NOT_AUTHORIZED\",e[e.NOT_ACTIVE=9]=\"NOT_ACTIVE\",e[e.INVALID_STATE=10]=\"INVALID_STATE\",e[e.INVALID_SIZE=11]=\"INVALID_SIZE\",e[e.INSUFFICIENT_RESOURCES=12]=\"INSUFFICIENT_RESOURCES\",e[e.NOT_SUPPORTED=13]=\"NOT_SUPPORTED\",e))(re||{}),"
+    },
+    {
+      "id": "root-commands",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        381539,
+        382123
+      ],
+      "sha256": "c80e66112c27a21384fbbfad5d6d81fd398336e24980591f245096231771a582",
+      "text": "wt=(e=>(e[e.OpenSession=1]=\"OpenSession\",e[e.CloseSession=2]=\"CloseSession\",e[e.KeepAlive=3]=\"KeepAlive\",e[e.GetSupportedFeatures=4]=\"GetSupportedFeatures\",e[e.GetQLinkVersion=5]=\"GetQLinkVersion\",e[e.GetActiveSessionInfo=6]=\"GetActiveSessionInfo\",e[e.RequestStateChange=7]=\"RequestStateChange\",e[e.SendStateChangeDecision=8]=\"SendStateChangeDecision\",e))(wt||{}),S2=(e=>(e[e.SessionStateChanged=1]=\"SessionStateChanged\",e[e.ActiveSessionChanged=2]=\"ActiveSessionChanged\",e[e.StateChangeRequested=3]=\"StateChangeRequested\",e[e.StateChangeDecision=4]=\"StateChangeDecision\",e))(S2||{}),"
+    },
+    {
+      "id": "model-factory",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        3007671,
+        3008197
+      ],
+      "sha256": "232d9ac29acd59303c9027ea6303bfe21fa36c5c50c6a1ecc806f0a283296114",
+      "text": "static create(A){const t=(A.vendorId&65535)<<16|A.productId&65535,i=ec.createProtocol(A.vendorId,A.productId,A.collections[0].outputReports?.[0]?.items?.[0]?.reportCount??64);switch(t){case 926875650:return new qs(A,i);case 926875658:return new MB(A,i);case 926875657:return new KB(A,i);case 926875649:return new Kn(A,i);case 926875651:return new Td(A,i);case 926875652:return new _h(A,i);case 926875653:return new Q5(A,i);case 926875654:return new TB(A,i);case 926875655:return new Vie(A,i);case 926875656:return new YB(A,i);"
+    },
+    {
+      "id": "hid-validator",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        1542538,
+        1542730
+      ],
+      "sha256": "a8563278cc74d59a0978de31193f2cc166a3926290f8db992d62c598c6b7ae8c",
+      "text": "static validate(A){return A&&A.collections&&A.collections.length>0?A.collections[0].usagePage===65280&&(A.collections[0].outputReports?.length>0||A.collections[0].featureReports?.length>0):!1}"
+    },
+    {
+      "id": "open-packet",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        2896405,
+        2897184
+      ],
+      "sha256": "cd1d9a11ada88ccb5c5d27d3e2c2ad77b8a4ff3416dbc5f1de8cee918c432a79",
+      "text": "class _te extends eA{constructor(A,t,i,r,...a){super(A,t),this.packetFactory=i,this.SessionId=r,a.length>0&&(this.clientType=a[0][0])}packetFactory;SessionId;clientType;createOutgoingPacket(){const A=Math.floor(Math.random()*9e4)+1e4,t=[...Pu(A)];return this.clientType!==void 0&&t.push(this.clientType),this.packetFactory.createTransmitPacket(this.SessionId,j.ROOT,wt.OpenSession,t)}parseIncomingPacket(A){if(A.status!==re.SUCCESS)throw new Error(`Wrong packet: ${re[A.status].toString()}`);return A.status===re.SUCCESS&&A.feature===j.ROOT&&A.command===wt.OpenSession?{CONNECTION_ID:A.data[3]<<24|A.data[2]<<16|A.data[1]<<8|A.data[0],SESSION_ID:A.data[4],SESSION_STATE:A.data[5]||0,SESSION_TIMEOUT:A.data[6]||0}:{CONNECTION_ID:0,SESSION_ID:0,SESSION_STATE:0,SESSION_TIMEOUT:0}}}"
+    },
+    {
+      "id": "close-keepalive-features",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        2897184,
+        2898633
+      ],
+      "sha256": "6d849edb6242426aec8e9f3ac7359b8cf3e2f19b2a10897936333dbcf3af8658",
+      "text": "class $te extends eA{constructor(A,t,i,r,...a){super(A,t),this.packetFactory=i,this.SessionId=r,this.row=a}packetFactory;SessionId;row;createOutgoingPacket(){return this.packetFactory.createTransmitPacket(this.SessionId,j.ROOT,wt.CloseSession,this.row)}parseIncomingPacket(A){if(A.status!==re.SUCCESS)throw new Error(`Wrong packet: ${re[A.status].toString()}`);return A.status===re.SUCCESS&&A.feature===j.ROOT&&A.command===wt.CloseSession?A.data[1]:0}}class ene extends eA{constructor(A,t,i,r,...a){super(A,t),this.packetFactory=i,this.SessionId=r,this.row=a}packetFactory;SessionId;row;createOutgoingPacket(){return this.packetFactory.createTransmitPacket(this.SessionId,j.ROOT,wt.KeepAlive,this.row)}parseIncomingPacket(A){return A.status===re.SUCCESS&&A.feature===j.ROOT&&A.command===wt.KeepAlive?A.data[1]:0}}class Ane extends eA{constructor(A,t,i,r,...a){super(A,t),this.packetFactory=i,this.SessionId=r,this.row=a}packetFactory;SessionId;row;createOutgoingPacket(){return this.packetFactory.createTransmitPacket(this.SessionId,j.ROOT,wt.GetSupportedFeatures,[...this.row])}_buildFeatureList(A){const t=[];for(let i=0;i<A[0];i++){const r=i*2;t.push({FeatureId:A[r+1],FeatureName:j[A[r+1]],version:A[r+2]})}return t}parseIncomingPacket(A){if(A.status!==re.SUCCESS)throw new Error(`Wrong packet: ${re[A.status].toString()}`);return A.status===re.SUCCESS&&A.feature===j.ROOT&&A.command===wt.GetSupportedFeatures?this._buildFeatureList(A.data):[]}}"
+    },
+    {
+      "id": "active-session-info",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        2900136,
+        2900611
+      ],
+      "sha256": "265fb19318c0e16aaa4ea426e5043d2017f7a6bfaf7ce2e906ecca3415600f2c",
+      "text": "class ane extends eA{constructor(A,t,i,r){super(A,t),this.packetFactory=i,this.SessionId=r}packetFactory;SessionId;createOutgoingPacket(){return this.packetFactory.createTransmitPacket(this.SessionId,j.ROOT,wt.GetActiveSessionInfo)}parseIncomingPacket(A){return A.status===re.SUCCESS&&A.feature===j.ROOT&&A.command===wt.GetActiveSessionInfo?{SessionID:A.data[0]||0,Timeout:A.data[1]||0,ClientType:A.data[2]||$r.Unspecified}:{SessionID:0,Timeout:0,ClientType:$r.Unspecified}}}"
+    },
+    {
+      "id": "session-lifecycle",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        1562777,
+        1565365
+      ],
+      "sha256": "94aa1b90dc612e07c80fa6261b0dca6dd08d2f1f35dfbb3d2c337f531c3912d1",
+      "text": "deviceInfo={ModelId:0,Revision:0,MCU_VERSIONS:[{id:0,major:0,middle:0,minor:0,title:\"0.0.0\"}]};QLinkVersion=\"0.0.0\";SessionId=0;SESSION_STATE=rA.Inactive;async _runCommand(A,t,...i){return this.isValid()&&(this.SessionId===0&&await this.OpenSession(),this.SessionId>0&&\"runCommand\"in this.protocol)?await this.protocol.runCommand(this,this.SessionId,A,t,...i):Promise.resolve(0)}_getCommandData(A,t,...i){return this.protocol.getCommandData(this,this.SessionId,A,t,...i)}async CloseSession(){return this.isValid()&&this.SessionId>0&&(this._sessionTimer&&(clearInterval(this._sessionTimer),this._sessionTimer=void 0),\"runCommand\"in this.protocol)?this.protocol.runCommand(this,this.SessionId,j.ROOT,wt.CloseSession,this.SessionId).then(()=>(this.SessionId=0,this.SESSION_STATE=rA.Inactive,this.disconnect(),this.stopKeepAlivePing(),Promise.resolve())):Promise.resolve()}async GetSupportedFeatures(A){if(this.isValid()&&\"runCommand\"in this.protocol){const t=await this.protocol.runCommand(this,this.SessionId,j.ROOT,wt.GetSupportedFeatures,A);for(const i of t)this.Features.includes(i.FeatureId)||this.Features.push(i.FeatureId),this.FeaturesVersion.find(r=>r.FeatureId==i.FeatureId)===void 0&&this.FeaturesVersion.push(i)}return this.FeaturesVersion}async KeepAlive(){return this.isValid()&&this.hidDevice&&this.hidDevice.opened?this.SessionId>0&&\"runCommand\"in this.protocol&&await this.protocol.runCommand(this,this.SessionId,j.ROOT,wt.KeepAlive):this.stopKeepAlivePing(),Promise.resolve(void 0)}SESSION_TIMEOUT=0;async OpenSession(){if(this.isValid()&&(this.SessionId===0||this.SessionId===void 0)&&\"runCommand\"in this.protocol){const A=await this.protocol.runCommand(this,0,j.ROOT,wt.OpenSession,[$r.Web]);return A.SESSION_ID>0&&A.SESSION_ID<255&&(this.SessionId=A.SESSION_ID,this.SESSION_STATE=A.SESSION_STATE,this.SESSION_TIMEOUT=A.SESSION_TIMEOUT),this.hasFeatureVersion(j.ROOT,2)?A.SESSION_TIMEOUT>0&&!this.isBootloader&&this.startKeepAlivePing(A.SESSION_TIMEOUT):A.SESSION_STATE===rA.Active&&A.SESSION_TIMEOUT>0&&!this.isBootloader&&this.startKeepAlivePing(A.SESSION_TIMEOUT),Promise.resolve(this.SessionId)}return Promise.resolve(0)}startKeepAlivePing(A){this._sessionTimer&&clearInterval(this._sessionTimer),this._sessionTimer=setInterval(()=>{this.KeepAlive().then()},A*1e3/2)}stopKeepAlivePing(){this._sessionTimer&&(clearInterval(this._sessionTimer),this._sessionTimer=void 0)}async RequestStateChange(A){return await this._runCommand(j.ROOT,wt.RequestStateChange,[A])}async SendStateChangeDecision(A,t){return await this._runCommand(j.ROOT,wt.SendStateChangeDecision,[A,t])}"
+    },
+    {
+      "id": "identity-get",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        2894158,
+        2895240
+      ],
+      "sha256": "70991b9056d38ae8334d58233e04f0038439695352458bb7c33373e0c339a04f",
+      "text": "class VS extends eA{constructor(A,t,i,r){super(A,t),this.packetFactory=i,this.SessionId=r}packetFactory;SessionId;createOutgoingPacket(){return this.packetFactory.createTransmitPacket(this.SessionId,j.DEVICE_INFO,ni.GetDeviceInfo,[])}_buildDeviceInfo(A){const t={ModelId:(A[1]<<8)+A[0],Revision:A[2],MCU_VERSIONS:[]};let i=0;for(let r=4;r<4+A[3]*PS;r=r+PS){const a=Number.isNaN(parseInt((A[r+3]||0).toString(16),10))?A[r+3]||0:parseInt((A[r+3]||0).toString(16),10),c=Number.isNaN(parseInt(`${parseInt(A[r+1].toString(16),10)}${parseInt(A[r+2].toString(16),10)}`))?parseInt(`${A[r+1]}${A[r+2]}`):parseInt(`${parseInt(A[r+1].toString(16),10)}${parseInt(A[r+2].toString(16),10)}`),d=Number.isNaN(parseInt(A[r].toString(16),10))?A[r]:parseInt(A[r].toString(16),10),u=`${a}.${c}.${d}`;t.MCU_VERSIONS.push({id:i,major:a,middle:c,minor:d,title:u}),i++}return t}parseIncomingPacket(A){if(A.status!==re.SUCCESS)throw new Error(`Wrong packet: ${re[A.status].toString()}`);return A.status===re.SUCCESS&&A.feature===j.DEVICE_INFO&&A.command===ni.GetDeviceInfo?this._buildDeviceInfo(A.data):{}}}"
+    },
+    {
+      "id": "noncancelling-timeout",
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        2889155,
+        2890004
+      ],
+      "sha256": "8bbabb49eb4b8994d4301ddbacb7a49b44e13b24f17ed5a94a7891b94c957527",
+      "text": "class V5{constructor(A=qte){this.timeOut=A}timeOut;queue=[];isProcessing=!1;isRunningCommand=!1;async enqueue(A){return new Promise((t,i)=>{const r=new zte(async()=>{try{const a=await this.executeWithTimeout(A,this.timeOut);t(a)}catch(a){i(a)}},()=>i(new Error(\"Discarded\")));this.queue.push(r),this.isProcessing||(this.isProcessing=!0,this.processNext())})}async processNext(){const A=this.queue.shift();if(A){this.isRunningCommand=!0;try{await A.execute()}finally{this.isRunningCommand=!1,this.queue.length>0?await this.processNext():this.isProcessing=!1}}else this.isProcessing=!1}async stop(){for(const A of this.queue)A.discard();for(this.queue=[];this.isRunningCommand;)await It(100);this.isProcessing=!1}async executeWithTimeout(A,t){const i=new Promise((r,a)=>setTimeout(()=>a(new Error(\"Execute timeout\")),t));return Promise.race([A(),i])}}"
+    }
+  ],
+  "firmware": [
+    {
+      "model": "ergo",
+      "sourcePath": ".mouselab-local/mainstream-drivers-20260911/gap-b/web/be-quiet-/3b07f0234b93-perk_ergo_v1.34.suit",
+      "sourceSha256": "d5e127b94069fc028763d15dc6441df3f289c4ac09ca7129c5946f9f8a61f865",
+      "radioPath": ".mouselab-local/strengthen-goal-20261021/bequiet-proof/3b07f0234b93-perk_ergo_v1.34-root_value_#radio_nested_value_#radio.bin",
+      "radioSha256": "dbe4515d74e24889430578149537071a0bb42cfae0a99895b4b26aee20219d78",
+      "radioBytes": 170964,
+      "radioByteRangeInOriginal": [
+        1517,
+        172481
+      ],
+      "embeddedReportDescriptor": {
+        "radioOffset": 146104,
+        "originalOffset": 147621,
+        "hex": "0600ff0901a101150026ff0075089540090181027508954009019102c0",
+        "sha256": "7dfd13f7cf4f3673547771c1f9b586af5cc2aaf4086e55d1e03b63143bb0a522",
+        "usagePage": 65280,
+        "usage": 1,
+        "inputReportId": 0,
+        "inputBytes": 64,
+        "outputReportId": 0,
+        "outputBytes": 64,
+        "capturedLive": false
+      },
+      "usbDescriptorTemplates": [
+        {
+          "radioOffset": 151560,
+          "originalOffset": 153077,
+          "hex": "12010002ef0201403f370300000400000000"
+        },
+        {
+          "radioOffset": 151580,
+          "originalOffset": 153097,
+          "hex": "12010002ef0201403f370300000400000000"
+        }
+      ],
+      "productString": {
+        "radioOffset": 151488,
+        "value": "be quiet! Dark Perk Ergo"
+      },
+      "deviceInfoInitializer": {
+        "radioOffset": 151788,
+        "originalOffset": 153305,
+        "hex": "0300020100003401"
+      }
+    },
+    {
+      "model": "sym",
+      "sourcePath": ".mouselab-local/mainstream-drivers-20260911/gap-b/web/be-quiet-/2d537c739da2-perk_sym_v1.34.suit",
+      "sourceSha256": "d995278b20903dfc1a89c2f92dcd3351d55d900db4997c1ab9ec30de8c23dfca",
+      "radioPath": ".mouselab-local/strengthen-goal-20261021/bequiet-proof/2d537c739da2-perk_sym_v1.34-root_value_#radio_nested_value_#radio.bin",
+      "radioSha256": "9e27c7fd5be64ef88345eda3a22927899ad9961cee8988ebf7ebdf1576e1e051",
+      "radioBytes": 170964,
+      "radioByteRangeInOriginal": [
+        1517,
+        172481
+      ],
+      "embeddedReportDescriptor": {
+        "radioOffset": 146104,
+        "originalOffset": 147621,
+        "hex": "0600ff0901a101150026ff0075089540090181027508954009019102c0",
+        "sha256": "7dfd13f7cf4f3673547771c1f9b586af5cc2aaf4086e55d1e03b63143bb0a522",
+        "usagePage": 65280,
+        "usage": 1,
+        "inputReportId": 0,
+        "inputBytes": 64,
+        "outputReportId": 0,
+        "outputBytes": 64,
+        "capturedLive": false
+      },
+      "usbDescriptorTemplates": [
+        {
+          "radioOffset": 151560,
+          "originalOffset": 153077,
+          "hex": "12010002ef0201403f370500000400000000"
+        },
+        {
+          "radioOffset": 151580,
+          "originalOffset": 153097,
+          "hex": "12010002ef0201403f370500000400000000"
+        }
+      ],
+      "productString": {
+        "radioOffset": 151488,
+        "value": "be quiet! Dark Perk Sym"
+      },
+      "deviceInfoInitializer": {
+        "radioOffset": 151788,
+        "originalOffset": 153305,
+        "hex": "0500020100003401"
+      }
+    }
+  ],
+  "nativeByteEvidence": [
+    {
+      "id": "vendor-mode-setter",
+      "radioByteRange": [
+        21400,
+        21720
+      ],
+      "addressRange": [
+        "0xe083398",
+        "0xe0834d8"
+      ],
+      "sha256": "2f938ea1ff2ea3630993b836e1b3c9faad9dfdcfb271c4135e041481d807fddc",
+      "hex": "444b454a10b545491a60454c454b464a0c601a604549464b464a474c1a600c6003780246013b84b0082b1bd8dfe803f025053b49575c646a1c0000241e23204602a90293adf80c40fff72eff002140f635401bf0b7fa204602a90294adf80c40fff722ff04b010bdc37881784078043204b0bde8104002f057be0024282321461a4620460094fff78bfe002140f635401bf098fa23462246214620460094fff77ffe04b010bde920fff734ff002140f635401bf087fa002004b0bde81040fff729bf8320fff752ff002140f635401bf079fa002004b0bde81040fff747bf0122164b1a7004b010bdd0f8010000ba04b0bde8104002f0e4be407804b0bde8104003f014be8178407804b0bde8104003f0f7bd00bfa86c0023852f080eac6c0023212c080ea06c00238d2f080ea46c00239c6c00237d2f080e892f080e76930023",
+      "historicalFinding": "First-byte command5 writes1 to RAM23009376; semantic trigger and exclusivity are not proven",
+      "finding": "Superseded and narrowed by modeFollowup: exact empty feature3 command1 stays a raw echo/feature2-skipped completion on the alternate path; see both-model exact spans."
+    },
+    {
+      "id": "upstream-mode-branch",
+      "radioByteRange": [
+        22306,
+        22334
+      ],
+      "addressRange": [
+        "0xe083722",
+        "0xe08373e"
+      ],
+      "sha256": "3d5fd220f0f215bdd7977daabe6dcefdb97d99e872c0ae0070f375fbfe7ecc59",
+      "hex": "3c4bbdf864101b78002b00f0768140293ff648af09a8fff77efb43e7",
+      "historicalFinding": "modeRAM23009376 zero routes through central QLink; nonzero forwards via082e38",
+      "finding": "Superseded and narrowed by modeFollowup: exact empty feature3 command1 stays a raw echo/feature2-skipped completion on the alternate path; see both-model exact spans."
+    },
+    {
+      "id": "upstream-direct-call",
+      "radioByteRange": [
+        23068,
+        23076
+      ],
+      "addressRange": [
+        "0xe083a1c",
+        "0xe083a24"
+      ],
+      "sha256": "4206c7e38522b6b44cc8f647542b1814d4e730829e9f7f7328886b3479c629a6",
+      "hex": "09a801f081f9d0e5",
+      "finding": "Direct path invokes084d24"
+    },
+    {
+      "id": "alternate-forwarding",
+      "radioByteRange": [
+        20024,
+        20128
+      ],
+      "addressRange": [
+        "0xe082e38",
+        "0xe082ea0"
+      ],
+      "sha256": "6a8c4c2898e6291feedeba207b8b42ef6201ba4362d1cbb4dcf021e4bccd16f0",
+      "hex": "0a46042330b5a3b0014611a81093adf884201cf07bffee460df1440cbce80f00aee80f00bce80f00aee80f00bce80f00aee80f009ce80f00002400258ee80f00074822462b4669461af042f9054822462b4610a91af03cf9002023b030bd00bf804d0023544f0023",
+      "historicalFinding": "Copies frame into type4 queue messages; downstream interpretation unproved",
+      "finding": "Superseded and narrowed by modeFollowup: exact empty feature3 command1 stays a raw echo/feature2-skipped completion on the alternate path; see both-model exact spans."
+    },
+    {
+      "id": "crc-validator",
+      "radioByteRange": [
+        27376,
+        27436
+      ],
+      "addressRange": [
+        "0xe084af0",
+        "0xe084b2c"
+      ],
+      "sha256": "b80d4cbc59ab437c242b899de70f65dbc5233732edbfcd54cdecad5929d44e17",
+      "hex": "30b5056883b015b18388402b02d0022003b030bd3e2229464ff6ff70adf80620fff770fa0df1060104462846fff7e2ff844214bf0620002003b030bd",
+      "finding": "Exactly64 bytes, CRCFFFF/A001 across62 bytes"
+    },
+    {
+      "id": "central-dispatch",
+      "radioByteRange": [
+        27940,
+        28292
+      ],
+      "addressRange": [
+        "0xe084d24",
+        "0xe084e84"
+      ],
+      "sha256": "d0e2ebdfd96537f3f27687240e7b69f9fd4747c37fd5da766efb7849e4854d6f",
+      "hex": "2de9f043514e054633680c4689b0002b48d001a80195adf80840fff7d7fe18b1012009b0bde8f083494b03ac93e8030084e80300214601a8fff7e6fe0028efd121463068fff782fe0028e9d1414b079006934ff40073059005aa30680df10301adf81c30fff778fe9df814301843c0b20028d5d19df80300dff8dc8088f8000000f064fa9df81630013b112b15d8dfe803f0114d49144541143d391414141414141435313d224ff400710a20fff73efe3060aee705a800f0b9fd4ff03d099df80310306805aafff749fe244fbdf81c50214630680397adf81090fff73bfe00289ed1204601a9fff7b7fe18b33d2d27d93d3dede705a802f08bfddee705a801f029f8dae705a803f0f7fbd6e705a801f081fcd2e705a803f08ffbcee705a803f05dfbcae705a801f07ffac6e705a800f081fec2e740210198fef766f93d2dd7d80023184688f800306be700bfe86f002360130a0ea46d002384930023a46f0023",
+      "finding": "Decodes session/header; touches matching session timer, then feature dispatch3→08634c"
+    },
+    {
+      "id": "reply-header",
+      "radioByteRange": [
+        26832,
+        27130
+      ],
+      "addressRange": [
+        "0xe0848d0",
+        "0xe0849fa"
+      ],
+      "sha256": "75e683d8a2b69af51867b184fe9a47808f188d5627a0963403c5da43c38ddd17",
+      "hex": "2de9f04f0646934636f8042bbbf80840931e04349bb2a4b2b4fbf3f985b0009103fb194189b2002918bf09f101091ffa89f904eb4901304689b20193fff7e4fb00286ed0dbf80420019bb9f1000f48d0002709f1ff31b846cde90292b9461f460191019ba742a3eb0901b1fa81f15ffa89f04fea51113d4628bf2546fff7a0fc8246a91c304689b2fff70afc304601225146fff745fc304601220099fff740fcb9f1000f22d0294609f10109a1b1bbf808204245a2eb080292b216d98a4228bf0a469246039b304603eb0801fff716fc0aeb08021ffa82f8029b651b9945acb2bfd1002005b0bde8f08ffee7012230469bf80010fff714fc012230469bf80110fff70efc012230469bf80210fff708fc9bf8031001223046fff702fc291f89b2c2e7082005b0bde8f08f",
+      "finding": "Serializes suppliedSID plus status/request/feature/command and body"
+    },
+    {
+      "id": "reply-framing",
+      "radioByteRange": [
+        27516,
+        27680
+      ],
+      "addressRange": [
+        "0xe084b7c",
+        "0xe084c20"
+      ],
+      "sha256": "86f1b9ae9451df6121ab0efd1f1dc21afd1c183b6a19daf898a09974884f6b78",
+      "hex": "002940d0f0b5054683b0a0b30b680c4693b38b88402b2fd103688bb383883d2b2ed83d21fff744fa002724682a790df1060106462046adf80670fff783ffbdf80600aa88296820441bf0bef8bdf80600aa88104480b23c2aadf8060014d9324620460df10601fff779ffbdf80630402b05d1002001e0fee7022003b0f0bdfee7032003b0f0bdfee7c2f13d02394620441bf0c1f8bdf80630aa883d339b1aadf80630dce7",
+      "finding": "Fixed64B length/padding/CRC"
+    },
+    {
+      "id": "session-timer-touch",
+      "radioByteRange": [
+        29296,
+        29348
+      ],
+      "addressRange": [
+        "0xe085270",
+        "0xe0852a4"
+      ],
+      "sha256": "8588332403624e40ade7bd9d035a4b6921bb6bf851e4c3c9a7468550f52449fd",
+      "hex": "0b4b9a78824208d09a7b82420dd09a7e824208bf022201d070470022002102eb420203eb8203996070470122f6e700bffc6f0023",
+      "finding": "Compares exact SID to slots1..3 and clears only matching timer; noactivegate"
+    },
+    {
+      "id": "session-allocation",
+      "radioByteRange": [
+        31128,
+        31568
+      ],
+      "addressRange": [
+        "0xe085998",
+        "0xe085b50"
+      ],
+      "sha256": "7f62fbeac1311077875923dd2f4a6abdc2fd5f128d0f6f48e1636757dc4f10ea",
+      "hex": "684d40682b7890f804e0022b0cd8664b1978002900f08480197b002900f0b380197e002900f0b38007220c2322812370e0e75e4b1878fff78dfb002860d10523606020812370d5e70025584a564b127803f12400d1b2656025811a78012a1fd00c339842f9d101232370c3e7002208250120042163681d705a709a70d87021812270bde8f88f4a4b40681b7873b90322082322812370ade7bde8f84ffff75cbe9a788a42dcd100232370a3e73d4b1b7803f0ff014bb33c4b00211a461578012d25d00131032902f10c02f7d100219a78914260d09a7b91425fd09a7e914208bf022187d101eb4101027003eb8103da780325827000225b6843702581227079e7002363602381237074e7274bdfe75578012dd6d101eb410103eb81029178d6e78c4616464ff0010b4ff0030a4ff00009204f0ceb4c014fea810803eb810181f803e08e7003f808b047f808a04744c7f804902f780cfa0bf19fb9154f3e70614403eb81035a7006715a780721427100225b6883712b7821810133dbb22b70227038e74a46ebe702264ff0010ccae703264ff0020cc6e70021a4e70121a2e700bf9c1b0a0e87930023fc6f0023849300238693002300700023",
+      "finding": "RootOpenSession allocates nonzeroIDs1..3; incomingSID0cannotmatchthose"
+    },
+    {
+      "id": "device-info-handler",
+      "radioByteRange": [
+        33612,
+        33820
+      ],
+      "addressRange": [
+        "0xe08634c",
+        "0xe08641c"
+      ],
+      "sha256": "48202750d4df84e2aa0c5323ad294a636057977d85ec079ea211b24c0348d484",
+      "hex": "70b5c3780446013b042b1ed8dfe803f01e0c28032f00294929480a7802701ab10131013019f0e8fc4ff0110e4ff0000c6668234d0fcd30607160b260f3602b783374a4f808e084f800c070bd0826002542681c4b03cb106051602681257070bd4368197810290dd90523037070bd4068134903780a789a4210d0002363602381237070bd0e4801700029f6d0194413f8012f8b4200f8012ff9d1eee70131013019f0d9fc0028e8d100f07ef901204ff496720549054b08601a60dee700080023ec07002314080023587400235c740023",
+      "finding": "Command1 copies8B from23000814 to response, setsstatus0; no session gate"
+    }
+  ],
+  "nativeAddressAssumption": "Corrected imagebase0e07e000 from eleven absolute event table entries and reset-vector startup at filef6a8; earlier 0e080000 disassembly labels were 0x2000 too high; file offsets/rawbytes unchanged",
+  "addressMappingProof": {
+    "base": "0x0e07e000",
+    "priorIncorrectBase": "0x0e080000",
+    "eventTableFileOffset": "0x5678",
+    "eventTargetFileOffsets": [
+      22370,
+      22334,
+      22306,
+      22268,
+      22256,
+      22248,
+      21958,
+      21958,
+      21958,
+      21958,
+      22180
+    ],
+    "resetVector": "0x0e08d6a9",
+    "resetFileOffset": "0xf6a8",
+    "startupPrefix": "002080f31488bff36f8f"
+  },
+  "closedGaps": [
+    "DirectErgo/Sym modelmapping",
+    "Embedded29BHIDreportdescriptor ff00:1 Input0/Output0 64B",
+    "Normalroute session0 DEVICE_INFO/GET1 response andCRC/headerpreservation",
+    "ExactSIDtimer-touch cannotrefreshnonzeroactiveSID fromSID0",
+    "Exact empty anonymous identity GET is harmless under reviewed alternate echo path on BOTH original Ergo/Sym images",
+    "Echo cannot pass strict8B identity validation; complete raw response comparison preserves unknown padding",
+    "Mode callback starts zero and actual setter installs BX LR before mode1"
+  ],
+  "nextBoundedWork": "Independent parent review and shared registry/metadata integration of information-only adapter; no configuration or negotiated-session expansion.",
+  "historicalStatus": "blocked; no runtime added",
+  "historicalRemainingBlockers": [
+    "ShortQLinklease has no proven nonce-specific recovery for lostOpenSession reply; no positive timeout/lease-start guarantee",
+    "Normalroute is conditional on RAM23009376==0; nonzero forwards frame throughanotherprocessor/queue with unprovedinterpretation",
+    "Flagsetter first-bytecommand5 established; no proof it isexclusive to firmwareupgrade, no provedexit/reset/ordinaryGETmodepredicate",
+    "No live descriptorcapture or hardwarevalidation"
+  ],
+  "remainingLimitations": [
+    "No live descriptor capture or hardware verification; conservative exact embedded-shape gate",
+    "Only source-reviewed direct Ergo/Sym1.34 identities; not full firmware image authentication",
+    "Negotiated QLink session cleanup/recovery remains unproven and is not used",
+    "Mode entry/exit transport semantics remain unknown; no mode changes or other commands admitted"
+  ],
+  "modeFollowup": {
+    "status": "Native exact anonymous DEVICE_INFO/1 mode-route blocker resolved narrowly; source-only proof stage",
+    "base": "0xe07e000",
+    "vendorExecuted": false,
+    "hardwareIO": false,
+    "firmwareExecuted": false,
+    "models": [
+      {
+        "model": "Ergo",
+        "originalPath": ".mouselab-local/mainstream-drivers-20260911/gap-b/web/be-quiet-/3b07f0234b93-perk_ergo_v1.34.suit",
+        "originalSha256": "d5e127b94069fc028763d15dc6441df3f289c4ac09ca7129c5946f9f8a61f865",
+        "radioPath": ".mouselab-local/strengthen-goal-20261021/bequiet-proof/3b07f0234b93-perk_ergo_v1.34-root_value_#radio_nested_value_#radio.bin",
+        "radioSha256": "dbe4515d74e24889430578149537071a0bb42cfae0a99895b4b26aee20219d78",
+        "radioBytes": 170964,
+        "radioOffsetInOriginal": 1517
+      },
+      {
+        "model": "Sym",
+        "originalPath": ".mouselab-local/mainstream-drivers-20260911/gap-b/web/be-quiet-/2d537c739da2-perk_sym_v1.34.suit",
+        "originalSha256": "d995278b20903dfc1a89c2f92dcd3351d55d900db4997c1ab9ec30de8c23dfca",
+        "radioPath": ".mouselab-local/strengthen-goal-20261021/bequiet-proof/2d537c739da2-perk_sym_v1.34-root_value_#radio_nested_value_#radio.bin",
+        "radioSha256": "9e27c7fd5be64ef88345eda3a22927899ad9961cee8988ebf7ebdf1576e1e051",
+        "radioBytes": 170964,
+        "radioOffsetInOriginal": 1517
+      }
+    ],
+    "nativeSpans": [
+      {
+        "id": "reset-startup",
+        "fileRange": [
+          63144,
+          63248
+        ],
+        "addressRange": [
+          "0xe08d6a8",
+          "0xe08d710"
+        ],
+        "hex": "002080f31488bff36f8f002080f30a8880f30b88104880f3088800200f4908700af04cff00200e490860bff34f8f00f01bf8402080f311880a484ff42061401880f30988eff314800221084380f31488bff36f8f00f0eef8a8e80023a193002394ed00e0a8cc0023",
+        "sha256": "b936625aff8ad26f36a316eb764922ac4a8db6784307e8c92993343393d58e4d",
+        "bothModelsIdentical": true,
+        "claim": "Corrected reset entry calls CRT"
+      },
+      {
+        "id": "crt-memory-init",
+        "fileRange": [
+          63708,
+          63764
+        ],
+        "addressRange": [
+          "0xe08d8dc",
+          "0xe08d914"
+        ],
+        "hex": "0b4a08b50b4b22f07f029a60bff34f8fbff36f8fd3f8882022f47002c3f888200ff0dcf911f050fa00f06af80ff026fa00e0070e00ed00e0",
+        "sha256": "f44ef7adf392901c5739e57c99d716c5fad1aa45101c69742411a22506a307e1",
+        "bothModelsIdentical": true,
+        "claim": "Calls BSS zero then initialized data copy"
+      },
+      {
+        "id": "bss-zero",
+        "fileRange": [
+          126128,
+          126160
+        ],
+        "addressRange": [
+          "0xe09ccb0",
+          "0xe09ccd0"
+        ],
+        "hex": "03f06fb803f046b808b50348034a0021121afff7f5ff08bdc0520023a4930023",
+        "sha256": "1e1c49ac3bd2aa2f56b628f41d1a392316b4fc3d5ed8b5d6ebcf636a8567728f",
+        "bothModelsIdentical": true,
+        "claim": "Zero RAM230052c0..230093a4, covering callback and mode"
+      },
+      {
+        "id": "data-copy",
+        "fileRange": [
+          134564,
+          134620
+        ],
+        "addressRange": [
+          "0xe09eda4",
+          "0xe09eddc"
+        ],
+        "hex": "074808b5074a0849121afdf781ffbde808400648064a0749121afdf779bf00bf00000023a8520023d8280a0e0000002300000023d8280a0e",
+        "sha256": "eb1858d15fa4130e9923300af6ce08aacf785d3fe30985909974c9a512dfcf24",
+        "bothModelsIdentical": true,
+        "claim": "Initial data copy ends230052a8, does not overwrite callback/mode"
+      },
+      {
+        "id": "usb-out-callback",
+        "fileRange": [
+          19844,
+          19896
+        ],
+        "addressRange": [
+          "0xe082d84",
+          "0xe082db8"
+        ],
+        "hex": "40290b4600d9704710b5032492b0114601a81a46adf8443000941cf0d1ff00220023694602481af0adf912b010bd00bf544f0023",
+        "sha256": "e60d4639381fa4f9ccd8e3df0ecd5d87fd2202a4ab2f0f9c2e56b0552ab64cf3",
+        "bothModelsIdentical": true,
+        "claim": "Copies at most64B into main queue event3"
+      },
+      {
+        "id": "usb-in-completion",
+        "fileRange": [
+          19896,
+          20024
+        ],
+        "addressRange": [
+          "0xe082db8",
+          "0xe082e38"
+        ],
+        "hex": "1b4b834200d0704700b5a3b000220023694618481af016fa20bbee4605230df1440c1093bee80f00ace80f00bee80f00ace80f00bee80f00ace80f009ee80f008ce80f00002300220b4810a91af080f90a4b1b681bb1402269460020984723b05df804fb4022002168461cf0b6ffd4e7c0010a0e804d0023544f00239c6c0023",
+        "sha256": "e01def5f8ed66a413c9cd22e026089460ffc7990ab61f9822285e91736f737ce",
+        "bothModelsIdentical": true,
+        "claim": "Same object only; dequeue64B, enqueue type5, optional callback"
+      },
+      {
+        "id": "alternate-forward",
+        "fileRange": [
+          20024,
+          20128
+        ],
+        "addressRange": [
+          "0xe082e38",
+          "0xe082ea0"
+        ],
+        "hex": "0a46042330b5a3b0014611a81093adf884201cf07bffee460df1440cbce80f00aee80f00bce80f00aee80f00bce80f00aee80f009ce80f00002400258ee80f00074822462b4669461af042f9054822462b4610a91af03cf9002023b030bd00bf804d0023544f0023",
+        "sha256": "6a8c4c2898e6291feedeba207b8b42ef6201ba4362d1cbb4dcf021e4bccd16f0",
+        "bothModelsIdentical": true,
+        "claim": "Copy64B into completion queue23004d80 plus event4 main queue23004f54"
+      },
+      {
+        "id": "callback-noops",
+        "fileRange": [
+          20348,
+          20368
+        ],
+        "addressRange": [
+          "0xe082f7c",
+          "0xe082f90"
+        ],
+        "hex": "704700bf18467047704700bf704700bf704700bf",
+        "sha256": "0b19b9799e230a12f5d01481975d3396670f40b248e2db8e27970b2a44df2c5c",
+        "bothModelsIdentical": true,
+        "claim": "BX LR target used by actual mode setter"
+      },
+      {
+        "id": "callback-neighbor-accessors",
+        "fileRange": [
+          19456,
+          19480
+        ],
+        "addressRange": [
+          "0xe082c00",
+          "0xe082c18"
+        ],
+        "hex": "014b1a60704700bf986c0023014b1868704700bf986c0023",
+        "sha256": "006b1289920928987f042514db786d8a9fb9e5d7a45574982026f3ea64659bd5",
+        "bothModelsIdentical": true,
+        "claim": "Adjacent23006c98 getter/setter access offset0, not callback+4"
+      },
+      {
+        "id": "mode-set-dispatch",
+        "fileRange": [
+          21400,
+          21720
+        ],
+        "addressRange": [
+          "0xe083398",
+          "0xe0834d8"
+        ],
+        "hex": "444b454a10b545491a60454c454b464a0c601a604549464b464a474c1a600c6003780246013b84b0082b1bd8dfe803f025053b49575c646a1c0000241e23204602a90293adf80c40fff72eff002140f635401bf0b7fa204602a90294adf80c40fff722ff04b010bdc37881784078043204b0bde8104002f057be0024282321461a4620460094fff78bfe002140f635401bf098fa23462246214620460094fff77ffe04b010bde920fff734ff002140f635401bf087fa002004b0bde81040fff729bf8320fff752ff002140f635401bf079fa002004b0bde81040fff747bf0122164b1a7004b010bdd0f8010000ba04b0bde8104002f0e4be407804b0bde8104003f014be8178407804b0bde8104003f0f7bd00bfa86c0023852f080eac6c0023212c080ea06c00238d2f080ea46c00239c6c00237d2f080e892f080e76930023",
+        "sha256": "2f938ea1ff2ea3630993b836e1b3c9faad9dfdcfb271c4135e041481d807fddc",
+        "bothModelsIdentical": true,
+        "claim": "Unconditionally initializes callbacks to noops, then command5 sets mode1"
+      },
+      {
+        "id": "usb-hid-init-bind",
+        "fileRange": [
+          21720,
+          21794
+        ],
+        "addressRange": [
+          "0xe0834d8",
+          "0xe083522"
+        ],
+        "hex": "1d222de9f04fadb0af4badf82420af4a0df16808089293e8070088e80700ac4cac4d08af04f1180954f8086b2b4637f8022b58f8041b30460df0e6fd30460df0f7fd4c4505f12405eed1",
+        "sha256": "79913da5582245c07b11a4c8725212ee7497ccbc4477d44e265e5ed8d3fcdc3a",
+        "bothModelsIdentical": true,
+        "claim": "Three object/descriptor/callback tables; third is vendor channel"
+      },
+      {
+        "id": "event-table",
+        "fileRange": [
+          22136,
+          22180
+        ],
+        "addressRange": [
+          "0xe083678",
+          "0xe0836a4"
+        ],
+        "hex": "6337080e3f37080e2337080efd36080ef136080ee936080ec735080ec735080ec735080ec735080ea536080e",
+        "sha256": "a86c29e039bd677adeeaf0e898573896d199895e795ff4b305e402d23758fc49",
+        "bothModelsIdentical": true,
+        "claim": "Eleven absolute targets independently fix runtime base"
+      },
+      {
+        "id": "mode-set-dispatch-caller",
+        "fileRange": [
+          22248,
+          22256
+        ],
+        "addressRange": [
+          "0xe0836e8",
+          "0xe0836f0"
+        ],
+        "hex": "09a8fff755fe6ae7",
+        "sha256": "678fa2f7dd97ec5997970be46ed49b860f04354e257759fe7ac6c35a1fea5abc",
+        "bothModelsIdentical": true,
+        "claim": "Event6 invokes first-byte dispatcher"
+      },
+      {
+        "id": "event5-postprocessing",
+        "fileRange": [
+          22256,
+          22268
+        ],
+        "addressRange": [
+          "0xe0836f0",
+          "0xe0836fc"
+        ],
+        "hex": "bdf8641009a801f0c5fb64e7",
+        "sha256": "d18218b8f965437b202a864372bad959b8ea3b7d86e633f3613fc3576f0e4aeb",
+        "bothModelsIdentical": true,
+        "claim": "Event5 invokes feature2-only completion processor"
+      },
+      {
+        "id": "event4-usb-send",
+        "fileRange": [
+          22268,
+          22306
+        ],
+        "addressRange": [
+          "0xe0836fc",
+          "0xe083722"
+        ],
+        "hex": "4022002142481cf046fbbdf864a009a952463f481cf018fb52463d4904ab3d480df0e6fc51e7",
+        "sha256": "f4d9a89b60285c44702e74bcd58c9248dce99867c08f2f4b362eec22c0d5b082",
+        "bothModelsIdentical": true,
+        "claim": "Raw payload copy then generic HID report submit; no opcode dispatch"
+      },
+      {
+        "id": "mode-branch",
+        "fileRange": [
+          22306,
+          22334
+        ],
+        "addressRange": [
+          "0xe083722",
+          "0xe08373e"
+        ],
+        "hex": "3c4bbdf864101b78002b00f0768140293ff648af09a8fff77efb43e7",
+        "sha256": "3d5fd220f0f215bdd7977daabe6dcefdb97d99e872c0ae0070f375fbfe7ecc59",
+        "bothModelsIdentical": true,
+        "claim": "Mode0 central QLink; mode!=0 forwards64B"
+      },
+      {
+        "id": "main-queue-object-mode-literals",
+        "fileRange": [
+          22532,
+          22560
+        ],
+        "addressRange": [
+          "0xe083804",
+          "0xe083820"
+        ],
+        "hex": "544f00231c500023cc6b0023c0010a0e769300230c6c0023d8010a0e",
+        "sha256": "9570abeef411e0a4d610574231d9b0dcfff6d058104b103fd93654908e0e20e9",
+        "bothModelsIdentical": true,
+        "claim": "Main queue23004f54; HIDobject0e0a01c0; mode23009376"
+      },
+      {
+        "id": "normal-dispatch-call",
+        "fileRange": [
+          23068,
+          23076
+        ],
+        "addressRange": [
+          "0xe083a1c",
+          "0xe083a24"
+        ],
+        "hex": "09a801f081f9d0e5",
+        "sha256": "4206c7e38522b6b44cc8f647542b1814d4e730829e9f7f7328886b3479c629a6",
+        "bothModelsIdentical": true,
+        "claim": "Mode0 invokes central dispatcher"
+      },
+      {
+        "id": "feature2-only-completion",
+        "fileRange": [
+          28292,
+          28328
+        ],
+        "addressRange": [
+          "0xe084e84",
+          "0xe084ea8"
+        ],
+        "hex": "08b54379022b01d0002008bd037980791bb100f0bdfe002008bd00f0a5ff002008bd00bf",
+        "sha256": "4304114ff9d59a3fd09566f5ef1eaa573e603be2b977ba6b4bcc08db325e0a00",
+        "bothModelsIdentical": true,
+        "claim": "packet[5]!=2 returns0; DEVICE_INFO3 cannot enter DFU callbacks"
+      },
+      {
+        "id": "reply-header",
+        "fileRange": [
+          26832,
+          27130
+        ],
+        "addressRange": [
+          "0xe0848d0",
+          "0xe0849fa"
+        ],
+        "hex": "2de9f04f0646934636f8042bbbf80840931e04349bb2a4b2b4fbf3f985b0009103fb194189b2002918bf09f101091ffa89f904eb4901304689b20193fff7e4fb00286ed0dbf80420019bb9f1000f48d0002709f1ff31b846cde90292b9461f460191019ba742a3eb0901b1fa81f15ffa89f04fea51113d4628bf2546fff7a0fc8246a91c304689b2fff70afc304601225146fff745fc304601220099fff740fcb9f1000f22d0294609f10109a1b1bbf808204245a2eb080292b216d98a4228bf0a469246039b304603eb0801fff716fc0aeb08021ffa82f8029b651b9945acb2bfd1002005b0bde8f08ffee7012230469bf80010fff714fc012230469bf80110fff70efc012230469bf80210fff708fc9bf8031001223046fff702fc291f89b2c2e7082005b0bde8f08f",
+        "sha256": "75e683d8a2b69af51867b184fe9a47808f188d5627a0963403c5da43c38ddd17",
+        "bothModelsIdentical": true,
+        "claim": "Header response association"
+      },
+      {
+        "id": "crc-validator",
+        "fileRange": [
+          27376,
+          27436
+        ],
+        "addressRange": [
+          "0xe084af0",
+          "0xe084b2c"
+        ],
+        "hex": "30b5056883b015b18388402b02d0022003b030bd3e2229464ff6ff70adf80620fff770fa0df1060104462846fff7e2ff844214bf0620002003b030bd",
+        "sha256": "b80d4cbc59ab437c242b899de70f65dbc5233732edbfcd54cdecad5929d44e17",
+        "bothModelsIdentical": true,
+        "claim": "64B CRC validator"
+      },
+      {
+        "id": "reply-frame",
+        "fileRange": [
+          27516,
+          27680
+        ],
+        "addressRange": [
+          "0xe084b7c",
+          "0xe084c20"
+        ],
+        "hex": "002940d0f0b5054683b0a0b30b680c4693b38b88402b2fd103688bb383883d2b2ed83d21fff744fa002724682a790df1060106462046adf80670fff783ffbdf80600aa88296820441bf0bef8bdf80600aa88104480b23c2aadf8060014d9324620460df10601fff779ffbdf80630402b05d1002001e0fee7022003b0f0bdfee7032003b0f0bdfee7c2f13d02394620441bf0c1f8bdf80630aa883d339b1aadf80630dce7",
+        "sha256": "86f1b9ae9451df6121ab0efd1f1dc21afd1c183b6a19daf898a09974884f6b78",
+        "bothModelsIdentical": true,
+        "claim": "64B response framing"
+      },
+      {
+        "id": "central-dispatch",
+        "fileRange": [
+          27940,
+          28292
+        ],
+        "addressRange": [
+          "0xe084d24",
+          "0xe084e84"
+        ],
+        "hex": "2de9f043514e054633680c4689b0002b48d001a80195adf80840fff7d7fe18b1012009b0bde8f083494b03ac93e8030084e80300214601a8fff7e6fe0028efd121463068fff782fe0028e9d1414b079006934ff40073059005aa30680df10301adf81c30fff778fe9df814301843c0b20028d5d19df80300dff8dc8088f8000000f064fa9df81630013b112b15d8dfe803f0114d49144541143d391414141414141435313d224ff400710a20fff73efe3060aee705a800f0b9fd4ff03d099df80310306805aafff749fe244fbdf81c50214630680397adf81090fff73bfe00289ed1204601a9fff7b7fe18b33d2d27d93d3dede705a802f08bfddee705a801f029f8dae705a803f0f7fbd6e705a801f081fcd2e705a803f08ffbcee705a803f05dfbcae705a801f07ffac6e705a800f081fec2e740210198fef766f93d2dd7d80023184688f800306be700bfe86f002360130a0ea46d002384930023a46f0023",
+        "sha256": "d0e2ebdfd96537f3f27687240e7b69f9fd4747c37fd5da766efb7849e4854d6f",
+        "bothModelsIdentical": true,
+        "claim": "Session0/feature3 handler route"
+      },
+      {
+        "id": "session-timer-touch",
+        "fileRange": [
+          29296,
+          29348
+        ],
+        "addressRange": [
+          "0xe085270",
+          "0xe0852a4"
+        ],
+        "hex": "0b4b9a78824208d09a7b82420dd09a7e824208bf022201d070470022002102eb420203eb8203996070470122f6e700bffc6f0023",
+        "sha256": "8588332403624e40ade7bd9d035a4b6921bb6bf851e4c3c9a7468550f52449fd",
+        "bothModelsIdentical": true,
+        "claim": "Only matching SID slot timer cleared"
+      },
+      {
+        "id": "device-info-handler",
+        "fileRange": [
+          33612,
+          33820
+        ],
+        "addressRange": [
+          "0xe08634c",
+          "0xe08641c"
+        ],
+        "hex": "70b5c3780446013b042b1ed8dfe803f01e0c28032f00294929480a7802701ab10131013019f0e8fc4ff0110e4ff0000c6668234d0fcd30607160b260f3602b783374a4f808e084f800c070bd0826002542681c4b03cb106051602681257070bd4368197810290dd90523037070bd4068134903780a789a4210d0002363602381237070bd0e4801700029f6d0194413f8012f8b4200f8012ff9d1eee70131013019f0d9fc0028e8d100f07ef901204ff496720549054b08601a60dee700080023ec07002314080023587400235c740023",
+        "sha256": "48202750d4df84e2aa0c5323ad294a636057977d85ec079ea211b24c0348d484",
+        "bothModelsIdentical": true,
+        "claim": "Command1 copies exactly8B from23000814"
+      },
+      {
+        "id": "usb-report-init",
+        "fileRange": [
+          77236,
+          77312
+        ],
+        "addressRange": [
+          "0xe090db4",
+          "0xe090e00"
+        ],
+        "hex": "30b404694068056804f11000d0e8af0fc00718d4a3b1586890b195f8200008b1986868b1a87940b90020a160110ae26063602a74697430bc704758690028f3d16ff01500f7e76ff07700f4e7",
+        "sha256": "614a4f882b579bcf4765abd96ffab3ef12ee00f41f0fcc444ed688154d2ef734",
+        "bothModelsIdentical": true,
+        "claim": "Stores descriptor and callback pointers in state"
+      },
+      {
+        "id": "usb-report-submit",
+        "fileRange": [
+          77424,
+          77568
+        ],
+        "addressRange": [
+          "0xe090e70",
+          "0xe090f00"
+        ],
+        "hex": "13462de9f0470a4606691946436877685d6882b006f11000d0e8af0fc00733d54ff000084ff00009d8682b695b681b6893f814a0cde90089fdf7f2f8044600b32846214684f818a0fff70cfe054628b9bb6953b1284602b0bde8f0872046fdf7f3f8284602b0bde8f0874ff0ff324ff0ff3306f114000cf06bfc284602b0bde8f0876ff00b05e5e76ff00c05e2e700bf",
+        "sha256": "adae7cc7ac585977c795a13e52b0d647923e1d2f092c5c3a96fb256a80307ee2",
+        "bothModelsIdentical": true,
+        "claim": "Allocates output buffer and submits by IN endpoint; no payload opcode switch"
+      },
+      {
+        "id": "usb-buffer-wrap",
+        "fileRange": [
+          65672,
+          65720
+        ],
+        "addressRange": [
+          "0xe08e088",
+          "0xe08e0b8"
+        ],
+        "hex": "816a8968fff772bf70b50d461646dde904230021fff76aff044630b1324629460c3000f057f801236372204670bd00bf",
+        "sha256": "bd13aa8f3025169e2a19fbba199a21ca0a8b0a1635282fa5b62b7b2ab5fde47d",
+        "bothModelsIdentical": true,
+        "claim": "Wraps payload in buffer without interpreting it"
+      },
+      {
+        "id": "usb-buffer-fields",
+        "fileRange": [
+          65884,
+          65904
+        ],
+        "addressRange": [
+          "0xe08e15c",
+          "0xe08e170"
+        ],
+        "hex": "002392b262f30f0362f31f43c0e9013101607047",
+        "sha256": "ec2d8531e467292c8f3fd21d518c1b60d2278f1b78e32e72dfbcfcb85ec91bc5",
+        "bothModelsIdentical": true,
+        "claim": "Buffer pointer/length metadata"
+      },
+      {
+        "id": "usb-report-enqueue",
+        "fileRange": [
+          76500,
+          76548
+        ],
+        "addressRange": [
+          "0xe090ad4",
+          "0xe090b04"
+        ],
+        "hex": "70b591f918300c46002b0546466807dbc4f81a502146b069bde8704000f098bd3046fef7c9f90028f2d04ff0ff3070bd",
+        "sha256": "f37fcc1c605897f6725342f4c9c215dadfbaa3efd61bc9c1392603f2d9ebc413",
+        "bothModelsIdentical": true,
+        "claim": "Submits buffer into endpoint backend"
+      },
+      {
+        "id": "usb-endpoint-backend",
+        "fileRange": [
+          79396,
+          79496
+        ],
+        "addressRange": [
+          "0xe091624",
+          "0xe091688"
+        ],
+        "hex": "70b5044686680d46f36b98472369a033d3e8af3f9b071fd52b7eebb103f00f02180658bf1346216948bf02f1100351f82310a1b191f82030db0710d56b7e2a466ff300036b7620467368984705462046336c9847284670bd4ff0ff35f7e76ff01205f4e7",
+        "sha256": "ea169f822319bfa8f312323c6d8d7b1ba7a147ff5484215facd107c6a68001da",
+        "bothModelsIdentical": true,
+        "claim": "Endpoint selection and transfer submit"
+      },
+      {
+        "id": "usb-endpoint-completion",
+        "fileRange": [
+          77108,
+          77236
+        ],
+        "addressRange": [
+          "0xe090d34",
+          "0xe090db4"
+        ],
+        "hex": "2de9f0470c46066905467368d0f804801968237e91f8220037699842d7f8049008d00a7d9a421ad021464046bde8f047fff7cebed9f81ca0baf1000ff1d01ab93046e268218ad04707f12c000cf002ff2b695b681968237e0a7d9a42e4d1d9f818303bb13046984721464046bde8f047fff7aebe07f114000cf0c8fcd4e700bf",
+        "sha256": "e2f67b98941a67c649ba7f09a12d7532d906d7678ee86e2990768f0fbd5e9107",
+        "bothModelsIdentical": true,
+        "claim": "OUTcalls callbacks+28; INcalls callbacks+24"
+      },
+      {
+        "id": "generic-report-submit",
+        "fileRange": [
+          78060,
+          78088
+        ],
+        "addressRange": [
+          "0xe0910ec",
+          "0xe091108"
+        ],
+        "hex": "70b5856814466e681d460a46a1b2b0471db1002818bf00242c6070bd",
+        "sha256": "393715cdceef24d231e32543b216343b6673804b21c70f252bd925f914b2b05e",
+        "bothModelsIdentical": true,
+        "claim": "Object+8 API, slot+4 invokes report-submit"
+      },
+      {
+        "id": "report-descriptor-table",
+        "fileRange": [
+          144212,
+          144224
+        ],
+        "addressRange": [
+          "0xe0a1354",
+          "0xe0a1360"
+        ],
+        "hex": "3c1b0a0ed81a0a0eb81a0a0e",
+        "sha256": "1375dbc01112df008f263712dca1657dc1ae904fc7fffbb33556549874bcd820",
+        "bothModelsIdentical": true,
+        "claim": "Third descriptor is vendor descriptor0e0a1ab8"
+      },
+      {
+        "id": "vendor-callback-table",
+        "fileRange": [
+          146036,
+          146072
+        ],
+        "addressRange": [
+          "0xe0a1a74",
+          "0xe0a1a98"
+        ],
+        "hex": "f92b080efd2b080e812f080e012c080e0d2c080e192c080eb92d080e852d080e00000000",
+        "sha256": "68ac3f47f57f6a64a331f635dcc1eb71c54eb2d849910836472ac541d81596cc",
+        "bothModelsIdentical": true,
+        "claim": "INcompletion+24=082db9; OUT+28=082d85"
+      },
+      {
+        "id": "hid-object-table",
+        "fileRange": [
+          146308,
+          146332
+        ],
+        "addressRange": [
+          "0xe0a1b84",
+          "0xe0a1b9c"
+        ],
+        "hex": "f0010a0e01000000d8010a0e01000000c0010a0e01000000",
+        "sha256": "05266cd9e7c7f9196884eeab7b67404d56ac8334c56c4932ae7449f79036c5d5",
+        "bothModelsIdentical": true,
+        "claim": "Third HID object0e0a01c0"
+      },
+      {
+        "id": "vendor-hid-object",
+        "fileRange": [
+          139712,
+          139736
+        ],
+        "addressRange": [
+          "0xe0a01c0",
+          "0xe0a01d8"
+        ],
+        "hex": "fc1f0a0e38200a0ed0200a0eb94c00233c89002300000000",
+        "sha256": "4811166f3008ae5c3cb7fe01978473de3d1fad200404db2a181517d229174ac9",
+        "bothModelsIdentical": true,
+        "claim": "Object+8 points USB HID API"
+      },
+      {
+        "id": "usb-hid-api",
+        "fileRange": [
+          147664,
+          147688
+        ],
+        "addressRange": [
+          "0xe0a20d0",
+          "0xe0a20e8"
+        ],
+        "hex": "00000000710e090eb50d090ee8200a0e684d002300000000",
+        "sha256": "4f342ac1f038c717ca7a39f7b24d82505634e4f593642d5e1b98469df8bf5842",
+        "bothModelsIdentical": true,
+        "claim": "API+4 points report-submit090e71"
+      },
+      {
+        "id": "vendor-descriptor",
+        "fileRange": [
+          146104,
+          146133
+        ],
+        "addressRange": [
+          "0xe0a1ab8",
+          "0xe0a1ad5"
+        ],
+        "hex": "0600ff0901a101150026ff0075089540090181027508954009019102c0",
+        "sha256": "7dfd13f7cf4f3673547771c1f9b586af5cc2aaf4086e55d1e03b63143bb0a522",
+        "bothModelsIdentical": true,
+        "claim": "Exact29B ff00:1 input0/output0 64B"
+      },
+      {
+        "id": "queue64-initializer",
+        "fileRange": [
+          169560,
+          169584
+        ],
+        "addressRange": [
+          "0xe0a7658",
+          "0xe0a7670"
+        ],
+        "hex": "804d0023804d0023000000004000000010000000a8480123",
+        "sha256": "9f8c48d95ca0a31e6710596235758450cac8e1fddb6cc7436bd506b9c221152d",
+        "bothModelsIdentical": true,
+        "claim": "Completion queue element size64"
+      },
+      {
+        "id": "queue72-initializer",
+        "fileRange": [
+          170028,
+          170052
+        ],
+        "addressRange": [
+          "0xe0a782c",
+          "0xe0a7844"
+        ],
+        "hex": "544f0023544f0023000000004800000020000000084f0123",
+        "sha256": "73c7f836d458322008fc9852003122c0236adbbf21cc3c0c07a1cfa428e74b84",
+        "bothModelsIdentical": true,
+        "claim": "Main queue element size72"
+      }
+    ],
+    "webSource": {
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "sha256": "927fe739f427ef7cec854a402a421738c765c421cd8c227fa450fae317d0812a"
+    },
+    "webSpans": [
+      {
+        "id": "framing-enums",
+        "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+        "fileRange": [
+          378319,
+          379475
+        ],
+        "sha256": "e07b2c38e85fe3c22179bf2610f140015691d18549e2c5f30b52728f73932cd0",
+        "text": "const Wl=64;var ri=(e=>(e[e.PAYLOAD_LENGTH=0]=\"PAYLOAD_LENGTH\",e[e.SEQUENCE_ID=1]=\"SEQUENCE_ID\",e[e.SESSION_ID=2]=\"SESSION_ID\",e[e.STATUS=3]=\"STATUS\",e[e.REQUEST_ID=4]=\"REQUEST_ID\",e[e.FEATURE_ID=5]=\"FEATURE_ID\",e[e.COMMAND_ID=6]=\"COMMAND_ID\",e[e.DATA=7]=\"DATA\",e[e.CHECK_SUM=Wl-2]=\"CHECK_SUM\",e))(ri||{}),_n=(e=>(e[e.PAYLOAD_LENGTH=1]=\"PAYLOAD_LENGTH\",e[e.SEQUENCE_ID=2]=\"SEQUENCE_ID\",e[e.SESSION_ID=3]=\"SESSION_ID\",e[e.STATUS=4]=\"STATUS\",e[e.REQUEST_ID=5]=\"REQUEST_ID\",e[e.FEATURE_ID=6]=\"FEATURE_ID\",e[e.COMMAND_ID=7]=\"COMMAND_ID\",e[e.DATA=8]=\"DATA\",e[e.CHECK_SUM=Wl-2]=\"CHECK_SUM\",e))(_n||{}),re=(e=>(e[e.SUCCESS=0]=\"SUCCESS\",e[e.INVALID_SESSION_ID=1]=\"INVALID_SESSION_ID\",e[e.INVALID_FEATURE_ID=2]=\"INVALID_FEATURE_ID\",e[e.INVALID_COMMAND_ID=3]=\"INVALID_COMMAND_ID\",e[e.INVALID_REQUEST_ID=4]=\"INVALID_REQUEST_ID\",e[e.INVALID_PARAMETER=5]=\"INVALID_PARAMETER\",e[e.TIMEOUT=6]=\"TIMEOUT\",e[e.BUSY=7]=\"BUSY\",e[e.NOT_AUTHORIZED=8]=\"NOT_AUTHORIZED\",e[e.NOT_ACTIVE=9]=\"NOT_ACTIVE\",e[e.INVALID_STATE=10]=\"INVALID_STATE\",e[e.INVALID_SIZE=11]=\"INVALID_SIZE\",e[e.INSUFFICIENT_RESOURCES=12]=\"INSUFFICIENT_RESOURCES\",e[e.NOT_SUPPORTED=13]=\"NOT_SUPPORTED\",e))(re||{}),"
+      },
+      {
+        "id": "feature-command-enums",
+        "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+        "fileRange": [
+          379475,
+          380379
+        ],
+        "sha256": "9f2ae32c1e593d78516949ff36355a178f3caf6c10b110b716744ebfbff265a6",
+        "text": "j=(e=>(e[e.ROOT=1]=\"ROOT\",e[e.DFU=2]=\"DFU\",e[e.DEVICE_INFO=3]=\"DEVICE_INFO\",e[e.STORAGE=4]=\"STORAGE\",e[e.HUB=5]=\"HUB\",e[e.USB_DEVICE=6]=\"USB_DEVICE\",e[e.KEYBOARD=7]=\"KEYBOARD\",e[e.MOUSE=8]=\"MOUSE\",e[e.BATTERY=9]=\"BATTERY\",e[e.PAIRING=10]=\"PAIRING\",e[e.LIGHTINGS=16]=\"LIGHTINGS\",e[e.BINDINGS=17]=\"BINDINGS\",e[e.MACROS=18]=\"MACROS\",e[e.NUMPAD_MODULE=32]=\"NUMPAD_MODULE\",e[e.MEDIA_DOCK_MODULE=33]=\"MEDIA_DOCK_MODULE\",e[e.SENSORS=48]=\"SENSORS\",e[e.CONTROLS=49]=\"CONTROLS\",e[e.ARGB_DEVICE=50]=\"ARGB_DEVICE\",e[e.DISPLAY_UNIT=51]=\"DISPLAY_UNIT\",e[e.KEY_VALUE_STORAGE=52]=\"KEY_VALUE_STORAGE\",e[e.ONE_CORD_DEVICE=53]=\"ONE_CORD_DEVICE\",e[e.STANDALONE_DISPLAY=64]=\"STANDALONE_DISPLAY\",e))(j||{}),ni=(e=>(e[e.GetDeviceInfo=1]=\"GetDeviceInfo\",e[e.GetSerialNumber=2]=\"GetSerialNumber\",e[e.SetSerialNumber=3]=\"SetSerialNumber\",e[e.ResetSerialNumber=4]=\"ResetSerialNumber\",e[e.FactoryReset=5]=\"FactoryReset\",e))(ni||{}),"
+      },
+      {
+        "id": "packet-construction",
+        "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+        "fileRange": [
+          2890004,
+          2892669
+        ],
+        "sha256": "ae5b42e3712bd146984fe7bf0d8d087f3cca74cadb7c7eef5875a6f1d0ef1eaa",
+        "text": "class Oa{constructor(A,t=Wl,i=[]){this.PACKET_SIZE=t,this._buf=new Uint8Array(this.PACKET_SIZE),this._buf.set(A),this._payload=i,this.PACKET_SIZE>254?(this.maxPayloadSize=t-10+(this.sequenceId===0?0:4),this._data=this._buf.slice(this.sequenceId>0?4:_n.DATA,this.length+2)):(this.maxPayloadSize=t-9+(this.sequenceId===0?0:4),this._data=this._buf.slice(this.sequenceId>0?3:ri.DATA,this.length+1))}PACKET_SIZE;_buf;_data;_payload;maxPayloadSize=0;static create(A,t,i,r,a,c=Wl,d=0,u=1){const p=new Uint8Array(c);let h=c-9+(d===0?0:4);return c>254?(h=c-10+(d===0?0:4),p[_n.PAYLOAD_LENGTH-1]=(a?.length||0)+6-(d===0?0:4)&255,p[_n.PAYLOAD_LENGTH]=(a?.length||0)+6-(d===0?0:4)>>8&255,p[_n.SEQUENCE_ID]=u>1?d+((u-1===d?0:1)<<7):0,p[_n.SESSION_ID]=A,d===0&&(p[_n.STATUS]=re.SUCCESS,p[_n.REQUEST_ID]=t,p[_n.FEATURE_ID]=i,p[_n.COMMAND_ID]=r),a?.length&&h>=a?.length&&p.set(a,d===0?_n.DATA:4)):(p[ri.PAYLOAD_LENGTH]=(a?.length||0)+6,p[ri.SEQUENCE_ID]=u>1?d+((u-1===d?0:1)<<7):0,p[ri.SESSION_ID]=A,d===0&&(p[ri.STATUS]=re.SUCCESS,p[ri.REQUEST_ID]=t,p[ri.FEATURE_ID]=i,p[ri.COMMAND_ID]=r),a?.length&&h>=a?.length&&p.set(a,d===0?ri.DATA:3)),p.set(un(ju(p.slice(0,c-2))),c-2),new Oa(p,c,a)}set data(A){this._data=A}static fromBuffer(A,t=Wl){if(A.length>t&&A[ri.PAYLOAD_LENGTH]>A.length)throw new Error(\"Invalid buffer\");return new Oa(A,t)}get buffer(){return this._buf.slice()}get payload(){return this._payload.slice()}get sessionId(){return this.PACKET_SIZE>254?this._buf[_n.SESSION_ID]:this._buf[ri.SESSION_ID]}get requestId(){return this.PACKET_SIZE>254?this._buf[_n.REQUEST_ID]:this._buf[ri.REQUEST_ID]}get isNotification(){return this.requestId===0&&this.sequenceId===0}get sequenceId(){return this.PACKET_SIZE>254?this._buf[_n.SEQUENCE_ID]&127:this._buf[ri.SEQUENCE_ID]&127}get hasMoreFrame(){return this.PACKET_SIZE>254?this._buf[_n.SEQUENCE_ID]>>7:this._buf[ri.SEQUENCE_ID]>>7}get length(){return this.PACKET_SIZE>254?(this._buf[_n.PAYLOAD_LENGTH]<<8)+this._buf[_n.PAYLOAD_LENGTH-1]:this._buf[ri.PAYLOAD_LENGTH]}get command(){return this.PACKET_SIZE>254?this._buf[_n.COMMAND_ID]:this._buf[ri.COMMAND_ID]}get feature(){return this.PACKET_SIZE>254?this._buf[_n.FEATURE_ID]:this._buf[ri.FEATURE_ID]}get status(){return this.PACKET_SIZE>254?this._buf[_n.STATUS]:this._buf[ri.STATUS]}get data(){return this._data}}class dh{constructor(A=Wl){this.PACKET_SIZE=A}PACKET_SIZE;id=1;nextPacketId(){return this.id=(this.id+1)%256,this.id===0&&(this.id=1),this.id}createTransmitPacket(A,t,i,r){const a=r?new Uint8Array(r):new Uint8Array([]);return Oa.create(A,this.nextPacketId(),t,i,a,this.PACKET_SIZE)}fromBuffer(A){return Oa.fromBuffer(A.slice(0,this.PACKET_SIZE),this.PACKET_SIZE)}}"
+      },
+      {
+        "id": "identity-request",
+        "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+        "fileRange": [
+          2894158,
+          2895240
+        ],
+        "sha256": "70991b9056d38ae8334d58233e04f0038439695352458bb7c33373e0c339a04f",
+        "text": "class VS extends eA{constructor(A,t,i,r){super(A,t),this.packetFactory=i,this.SessionId=r}packetFactory;SessionId;createOutgoingPacket(){return this.packetFactory.createTransmitPacket(this.SessionId,j.DEVICE_INFO,ni.GetDeviceInfo,[])}_buildDeviceInfo(A){const t={ModelId:(A[1]<<8)+A[0],Revision:A[2],MCU_VERSIONS:[]};let i=0;for(let r=4;r<4+A[3]*PS;r=r+PS){const a=Number.isNaN(parseInt((A[r+3]||0).toString(16),10))?A[r+3]||0:parseInt((A[r+3]||0).toString(16),10),c=Number.isNaN(parseInt(`${parseInt(A[r+1].toString(16),10)}${parseInt(A[r+2].toString(16),10)}`))?parseInt(`${A[r+1]}${A[r+2]}`):parseInt(`${parseInt(A[r+1].toString(16),10)}${parseInt(A[r+2].toString(16),10)}`),d=Number.isNaN(parseInt(A[r].toString(16),10))?A[r]:parseInt(A[r].toString(16),10),u=`${a}.${c}.${d}`;t.MCU_VERSIONS.push({id:i,major:a,middle:c,minor:d,title:u}),i++}return t}parseIncomingPacket(A){if(A.status!==re.SUCCESS)throw new Error(`Wrong packet: ${re[A.status].toString()}`);return A.status===re.SUCCESS&&A.feature===j.DEVICE_INFO&&A.command===ni.GetDeviceInfo?this._buildDeviceInfo(A.data):{}}}"
+      }
+    ],
+    "rawLiteralRefs": {
+      "0x23006c9c": [
+        20020,
+        21704
+      ],
+      "0x23009376": [
+        21716,
+        22548
+      ],
+      "0x23004d80": [
+        20012,
+        20120,
+        126632,
+        169560,
+        169564
+      ],
+      "0x23004f54": [
+        19892,
+        20016,
+        20124,
+        20740,
+        20996,
+        21160,
+        21248,
+        21340,
+        21388,
+        22532,
+        23188,
+        170028,
+        170032
+      ],
+      "0xe0a01c0": [
+        20008,
+        22544,
+        139204,
+        146324,
+        167904
+      ]
+    },
+    "symDifferentByteOffsets": [
+      9512,
+      10884,
+      10976,
+      151508,
+      151509,
+      151510,
+      151511,
+      151570,
+      151590,
+      151684,
+      151788
+    ],
+    "callbackAliasReview": "BSS starts zero; actual mode setter installs BX LR before flag; exact callback literal references only at4e34 and54c8; neighbor6c98 accessors use offset0. Bounded static xrefs, not formal arbitrary-pointer whole-program alias proof.",
+    "modeEntryUnknown": "Event6 caller is proved. A production transport origin for event6, complete entry/exit lifecycle, and firmware-upgrade exclusivity remain unknown; none is required to switch modes because no switch is proposed.",
+    "admissionBoundary": "Only exact64B empty session0 feature3 command1 GET; strictCRC/session/request/feature/command plus exact8B expected model/revision/MCU/version identity twice. Echo has zero identity bytes and must reject. No OpenSession, CloseSession, KeepAlive, settingsGETs, writes, or mode switches. Descriptor must match actual vendor-only shape. No claim live descriptor/hardware observed."
+  },
+  "implementation": {
+    "adapterId": "bequiet-info",
+    "exports": [
+      "matchBequietInfoAdapter",
+      "createBequietInfoSession"
+    ],
+    "allowedOperation": {
+      "sessionId": 0,
+      "feature": 3,
+      "command": 1,
+      "payloadBytes": 0,
+      "replyIdentityBytes": 8
+    },
+    "sourceReviewedModels": [
+      {
+        "vendorId": 14143,
+        "productId": 3,
+        "firmware": "1.34.0"
+      },
+      {
+        "vendorId": 14143,
+        "productId": 5,
+        "firmware": "1.34.0"
+      }
+    ],
+    "registeredByThisTask": true,
+    "hardwareVerified": false,
+    "syntheticTests": 44,
+    "targetedTypes": "passed",
+    "targetedLint": "passed",
+    "files": [
+      {
+        "path": "lib/protocols/bequiet-info-codec.ts",
+        "sha256": "ddb71f86286a1fdf54e1fa6281bfe1a7f902fdc324c98891bd2337a0687de7cc"
+      },
+      {
+        "path": "lib/protocols/bequiet-info-session.ts",
+        "sha256": "bb21b22e3d6d8731cddd7d57e83f2df2616b04f28dda4e6b4e977b75520ce366"
+      },
+      {
+        "path": "tests/helpers/bequiet-info-device.mjs",
+        "sha256": "96e16e2597a40d468eec37f95668dc03e3a20049de103272965e40de1a90e4a7"
+      },
+      {
+        "path": "tests/hid-bequiet-info.test.mjs",
+        "sha256": "d95f7cb4826f5206fa51a5a67c3cf3b40111d7327134a4d7b610f281eb573c48"
+      }
+    ],
+    "descriptorItemGate": "exact one item per Input0/Output0 report, size8 count64",
+    "parentIntegration": {
+      "tests": 182,
+      "passed": 182,
+      "log": ".mouselab-local/strengthen-goal-20261021/integration-wave9-tests.log",
+      "note": "Before stricter descriptor-item gate; dedicated44 tests rerun after narrowing."
+    },
+    "independentNativeReview": {
+      "path": ".mouselab-local/strengthen-goal-20261021/bequiet-mode-review",
+      "result": "No exact anonymous info-query mode-route blocker; independent CRC-valid echo rejection sweep over510 model/request combinations."
+    }
+  }
+}

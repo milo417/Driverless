@@ -1,37 +1,19 @@
-import type {HidApi,HidCollection,HidDevice,HidReport} from '../hid';
+import { matchAulaAdapter } from './aula-match';
+export { matchAulaAdapter } from './aula-match';
+import type { HidApi, HidDevice } from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
 import {createHidCloser} from './hid-close';
 import {decodeEepromResponse,encodeEepromRead,encodeEepromSimple,updateEepromScalar} from './eeprom16-codec';
-import {AULA_PIDS,AULA_SLEEP_SECONDS,AULA_ADDRESSES,aulaPollingOptions,decodeAulaIdentity,decodeAulaSetting,encodeAulaIdentityRead,encodeAulaSetting,validAulaSetting,type AulaIdentity,type AulaSetting} from './aula-codec';
+import { AULA_SLEEP_SECONDS, AULA_ADDRESSES, AULA_DPI_LIMITS, aulaPollingOptions, decodeAulaDpi, decodeAulaIdentity, decodeAulaSetting, encodeAulaActiveDpiStage, encodeAulaDpiStage, encodeAulaIdentityRead, encodeAulaSetting, validAulaSetting, type AulaDpiState, type AulaIdentity, type AulaSetting } from './aula-codec';
 
 type Device=HidDevice&EventTarget&{opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>};
-type Snapshot={identity:AulaIdentity;profile?:number;bytes:Uint8Array;known:Uint8Array;values:Partial<Record<AulaSetting,number>>};
+type Snapshot={identity:AulaIdentity;profile?:number;bytes:Uint8Array;known:Uint8Array;values:Partial<Record<AulaSetting,number>>;dpi?:AulaDpiState;dpiIssue?:string};
 const owners=new WeakMap<object,symbol>();
 const settings=Object.keys(AULA_ADDRESSES) as AulaSetting[];
 class AulaConflict extends Error {}
 class OptionalRead extends Error {}
-function reportBytes(report:HidReport):number{
-  if(!Array.isArray(report.items)||!report.items.length)return -1;
-  return report.items.reduce((bits,item)=>Number.isInteger(item.reportSize)&&Number.isInteger(item.reportCount)&&item.reportSize>0&&item.reportCount>0?bits+item.reportSize*item.reportCount:NaN,0)/8;
-}
-export function matchAulaAdapter(device:HidDevice):RuntimeAdapterMatch|null{
-  if(!device||device.vendorId!==0x3554||!AULA_PIDS.some(pid=>pid===device.productId)||!Array.isArray(device.collections))return null;
-  const queue:{node:HidCollection;protectedParent:boolean}[]=device.collections.map(node=>({node,protectedParent:false}));
-  let seen=0,input=0,output=0,valid=0;
-  while(queue.length){
-    const {node,protectedParent}=queue.shift()!;
-    if(++seen>64||!node||!Array.isArray(node.children)||!Array.isArray(node.inputReports)||!Array.isArray(node.outputReports))return null;
-    const ins=node.inputReports.filter(r=>r?.reportId===8),outs=node.outputReports.filter(r=>r?.reportId===8);input+=ins.length;output+=outs.length;
-    if(!protectedParent&&node.usagePage===0xff02&&node.usage===2&&ins.length===1&&outs.length===1&&reportBytes(ins[0])===16&&reportBytes(outs[0])===16)valid++;
-    queue.push(...node.children.map(child=>({node:child,protectedParent:protectedParent||node.usagePage<0xff00})));
-  }
-  if(valid!==1||input!==1||output!==1)return null;
-  return {adapterId:'aula-native-eeprom',model:'AULA native configuration endpoint',vendorId:device.vendorId,productId:device.productId,connection:'unknown',
-    discovery:'protocol-handshake',hardwareVerified:false,writeMode:'read-only',evidence:['AULA HUB native index-npIkQlTa.js SHA256 0b97fd16dc42ad77da883c318af8924318aeebd759270c944518c8afe7278090',
-      'AULA Mouse-Btys7r-O.js SHA256 68674b3b52da0c9c1de7b24f1c7918e7bdac1dfa51cb077c408e7926cb1fbce6']};
-}
 function same(a:Snapshot,b:Snapshot):boolean{
-  return JSON.stringify(a.identity)===JSON.stringify(b.identity)&&a.profile===b.profile&&a.bytes.every((byte,i)=>!a.known[i]||!b.known[i]||byte===b.bytes[i]);
+  return JSON.stringify(a.identity)===JSON.stringify(b.identity)&&a.profile===b.profile&&a.known.every((known,i)=>known===b.known[i])&&a.bytes.every((byte,i)=>!a.known[i]||byte===b.bytes[i]);
 }
 class Session extends EventTarget implements MouseSession{
   private token=Symbol('aula');private owned=false;private opening?:Promise<void>;private closer?:()=>Promise<void>;
@@ -54,6 +36,10 @@ class Session extends EventTarget implements MouseSession{
     try{p.resolve(decodeEepromResponse(e.data,p.request));}
     catch(error){p.reject(p.optional?new OptionalRead(String(error)):error instanceof Error?error:new Error(String(error)));}
   };
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('AULA device closed before publication.');
+  }
   private check():void{
     if(this.failure)throw this.failure;
     if(this.options.confirmRead!==true)throw new Error('Confirm AULA reads before connecting.');
@@ -121,7 +107,9 @@ class Session extends EventTarget implements MouseSession{
     if(values['polling-rate']!==undefined&&!aulaPollingOptions(this.match.productId,identity).includes(values['polling-rate'])){
       delete values['polling-rate'];this.fieldIssues.set('polling-rate','AULA current rate is outside the native endpoint and type options.');
     }
-    return {identity,profile,bytes,known,values};
+    let dpi:AulaDpiState|undefined,dpiIssue:string|undefined;
+    try{dpi=decodeAulaDpi(bytes,known,this.match.productId,identity);}catch(error){dpiIssue=String(error);}
+    return {identity,profile,bytes,known,values,dpi,dpiIssue};
   }
   private async snapshot():Promise<Snapshot>{
     const first=await this.sample(),last=await this.sample();
@@ -141,13 +129,20 @@ class Session extends EventTarget implements MouseSession{
     if(v['polling-rate']!==undefined){state.telemetry!.pollingRateHz=v['polling-rate'];
       if(v['sensor-mode']!==undefined)state.pollingRate={current:v['polling-rate'],options:aulaPollingOptions(this.match.productId,snapshot.identity)};
     }
+    if(snapshot.dpi){
+      const {stages,active}=snapshot.dpi,stageIds=stages.map((_,index)=>index+1),current=stages[active];
+      state.dpi={current,min:AULA_DPI_LIMITS.min,max:AULA_DPI_LIMITS.max,step:AULA_DPI_LIMITS.step,editableStages:stageIds};
+      state.activeDpiStage={current:active+1,options:stageIds};
+      Object.assign(state.telemetry!,{dpiX:current,dpiY:current,dpiStages:stages.map(value=>({x:value,y:value})),activeStage:active+1});
+    }
     const groups:NonNullable<DeviceRuntimeState['settingGroups']>=[];
     if(v.ripple!==undefined)groups.push({id:'aula-ripple',label:{zh:'波纹抑制',en:'Ripple control'},section:'performance',fields:[{key:'enabled',label:{zh:'启用',en:'Enabled'},kind:'boolean',current:v.ripple}]});
     if(v.sleep!==undefined)groups.push({id:'aula-sleep',label:{zh:'休眠时间',en:'Sleep timeout'},section:'power',replaces:'sleepTimeout',fields:[{key:'seconds',label:{zh:'闲置时间',en:'Idle time'},kind:'number',current:v.sleep,options:[...AULA_SLEEP_SECONDS],unit:'s'}]});
     if(groups.length)state.settingGroups=groups;
     const issues:NonNullable<DeviceRuntimeState['featureIssues']>=[...this.fieldIssues].map(([setting,message])=>({feature:setting==='sleep'?'power':['polling-rate','sensor-mode'].includes(setting)?'polling-rate':'sensor',message}));
-    if(this.profileIssue)issues.push({feature:'profile',message:this.profileIssue});if(issues.length)state.featureIssues=issues;
-    this.displayed=structuredClone(snapshot);this.refreshRequired=false;this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return state;
+    if(this.profileIssue)issues.push({feature:'profile',message:this.profileIssue});
+    if(snapshot.dpiIssue)issues.push({feature:'dpi',message:snapshot.dpiIssue});if(issues.length)state.featureIssues=issues;
+    this.displayed=structuredClone(snapshot);this.refreshRequired=false;this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.checkOpen();return state;
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
     if(this.owned||this.device.opened||owners.has(this.device))throw new Error('AULA device is already open.');
@@ -190,7 +185,29 @@ class Session extends EventTarget implements MouseSession{
     if(!field||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,field))return Promise.reject(new Error('Invalid AULA setting group.'));
     return this.set(id==='aula-ripple'?'ripple':'sleep',values[field],consent);
   }
-  setDpi():Promise<DeviceRuntimeState>{return Promise.reject(new Error('AULA DPI editing is not implemented.'));}
+  private editDpi(build:(dpi:AulaDpiState)=>Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    let shown:Snapshot;
+    try{
+      this.check();if(consent?.confirm!==true)throw new Error('Confirm AULA writes before applying.');
+      if(!this.displayed?.dpi||this.displayed.profile===undefined||this.refreshRequired)throw new Error('Refresh the complete reviewed AULA DPI configuration and profile before editing.');
+      build(this.displayed.dpi);shown=structuredClone(this.displayed);
+    }catch(error){return Promise.reject(error);}
+    return this.enqueue(async()=>{
+      if(!this.displayed||this.refreshRequired||!same(shown,this.displayed))throw new AulaConflict('AULA settings changed since the DPI edit was requested. Refresh settings.');
+      const before=await this.snapshot();
+      if(!before.dpi||!same(shown,before))throw new AulaConflict('AULA DPI preflight changed or complete readback is unavailable. Refresh settings.');
+      const packet=build(before.dpi),expected=structuredClone(before),address=(packet[2]<<8)|packet[3];
+      expected.bytes.set(packet.slice(5,5+packet[4]),address);
+      if(same(before,expected))return this.publish(before);
+      await this.command(packet);
+      const after=await this.snapshot();
+      if(!after.dpi||!same(expected,after))throw new AulaConflict('AULA independent DPI readback did not confirm the write and all preserved bytes. No SET was repeated; refresh to inspect the result.');
+      return this.publish(after);
+    });
+  }
+  setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi(dpi=>encodeAulaDpiStage(dpi.active,value,dpi.count),consent);}
+  setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi(dpi=>encodeAulaDpiStage(stage-1,value,dpi.count),consent);}
+  setActiveDpiStage(stage:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.editDpi(dpi=>encodeAulaActiveDpiStage(stage-1,dpi.count),consent);}
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     if(!this.displayed||!aulaPollingOptions(this.match.productId,this.displayed.identity).includes(value))return Promise.reject(new Error('Unsupported AULA endpoint polling rate.'));
     return this.edit([{setting:'sensor-mode',value:value>=1000?1:0},{setting:'polling-rate',value}],consent);

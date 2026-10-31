@@ -1,0 +1,155 @@
+{
+  "status": "PASS-no-new-blocking-finding",
+  "validationAssertions": 30,
+  "checks": [
+    "review input unchanged lib/protocols/steelseries-rival600-codec.ts",
+    "review input unchanged lib/protocols/steelseries-rival600-session.ts",
+    "review input unchanged tests/helpers/steelseries-rival600-device.mjs",
+    "review input unchanged tests/hid-steelseries-rival600-codec.test.mjs",
+    "review input unchanged tests/hid-steelseries-rival600-session.test.mjs",
+    "review input unchanged docs/reverse-engineering/steelseries-rival600-20261021.md",
+    "review input unchanged research/artifacts/steelseries-rival600-20261021.json",
+    "review input unchanged lib/protocols/registry.ts",
+    "review input unchanged lib/protocols/adapter-metadata.ts",
+    "review input unchanged lib/protocols/hid-close.ts",
+    "review input unchanged scripts/research/harness-families.mjs",
+    "review input unchanged scripts/driver-coverage.mjs",
+    "review input unchanged research/generated/driver-coverage.json",
+    "review input unchanged .mouselab-local/strengthen-goal-20261021/rival600-native/REPORT.md",
+    "review input unchanged .mouselab-local/strengthen-goal-20261021/rival600-independent/REPORT.md",
+    "review input unchanged .mouselab-local/strengthen-goal-20261021/rival600-independent/independent-result.json",
+    "released implementation exact lib/protocols/steelseries-rival600-codec.ts",
+    "released implementation exact lib/protocols/steelseries-rival600-session.ts",
+    "released implementation exact tests/helpers/steelseries-rival600-device.mjs",
+    "released implementation exact tests/hid-steelseries-rival600-codec.test.mjs",
+    "released implementation exact tests/hid-steelseries-rival600-session.test.mjs",
+    "dedicated-tests.tap pass/fail/skip totals",
+    "dedicated-tests.tap no failing TAP case",
+    "replay.tap pass/fail/skip totals",
+    "replay.tap no failing TAP case",
+    "generated one exact local adapter entry",
+    "generated entry declares no echo/overlap limit",
+    "generated entry excludes DPI and writes",
+    "own harness tests listed",
+    "document acknowledges ambiguous matching delayed responses"
+  ],
+  "dedicatedTests": {
+    "pass": 56,
+    "fail": 0,
+    "skip": 0
+  },
+  "independentReplay": {
+    "pass": 9,
+    "fail": 0,
+    "skip": 0
+  },
+  "confirmedNewFindings": [],
+  "knownFormatLimitReproduced": "Stable exchanged active/poll one-byte bodies can pass two rounds; already explicitly documented, no live stale-response claim.",
+  "scopeLimits": [
+    "No hardware/browser or full UI run. Parent handles integration/UI checks.",
+    "No full-project suite, lint or typecheck rerun during this read-only review.",
+    "Source-only safety proof reviewed/pinned, not rerun or vendor-executed.",
+    "Generated exact adapter manifest row inspected; label-only catalog row not assigned a guessed identity."
+  ],
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Independent review of Rival600 runtime/shared integration, before this archive append",
+  "parentReproduced": {
+    "validationAssertions": 30,
+    "independentReplayPass": 9,
+    "fail": 0,
+    "skip": 0
+  },
+  "reviewedInputPins": [
+    {
+      "path": "lib/protocols/steelseries-rival600-codec.ts",
+      "bytes": 2341,
+      "sha256": "90c642a57cd1f8e94f6239dbf3b93798b37e2bf7b6fd726987f9fd937e53cdb8"
+    },
+    {
+      "path": "lib/protocols/steelseries-rival600-session.ts",
+      "bytes": 11776,
+      "sha256": "fdd1dcd0a17a5e99218231c5badb90cda232dd4c50cd477c81abcd5e96c69aa8"
+    },
+    {
+      "path": "tests/helpers/steelseries-rival600-device.mjs",
+      "bytes": 2021,
+      "sha256": "985ae5fc6e2db2f909ba1f120d9002e218743105818eaceaf78181d2422a5a66"
+    },
+    {
+      "path": "tests/hid-steelseries-rival600-codec.test.mjs",
+      "bytes": 3268,
+      "sha256": "b5a63288839476c6dd9f99d0b91c578927d268fc8894b3e735b16f47d2628f24"
+    },
+    {
+      "path": "tests/hid-steelseries-rival600-session.test.mjs",
+      "bytes": 14530,
+      "sha256": "a300348741f7d3d442868099fb7b444147e21cd798b52f21062a2713ab4d4a2e"
+    },
+    {
+      "path": "docs/reverse-engineering/steelseries-rival600-20261021.md",
+      "bytes": 11449,
+      "sha256": "9a828a95f3cd427dbabfa66890471f2e05502121c6d7775a733fe608a0ec3d8c"
+    },
+    {
+      "path": "research/artifacts/steelseries-rival600-20261021.json",
+      "bytes": 61651,
+      "sha256": "82f21526ff15c2971b6aaa2e2a04a520b970d39fa705d1f5f327f9fa889cab2d"
+    },
+    {
+      "path": "lib/protocols/registry.ts",
+      "bytes": 11121,
+      "sha256": "4bb7939eced6436b61ebe5a5b2d331c552552e5edf309a62175f0ee28cb999b7"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "bytes": 51526,
+      "sha256": "75641261e18e7c0f6c26837cc811411be32623a65c2d90a9192fa33b79c08928"
+    },
+    {
+      "path": "lib/protocols/hid-close.ts",
+      "bytes": 1950,
+      "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8"
+    },
+    {
+      "path": "scripts/research/harness-families.mjs",
+      "bytes": 25103,
+      "sha256": "6fb938691c339cdd30b0aed7c87d1fb11fb709753220070ed0cbb91708506638"
+    },
+    {
+      "path": "scripts/driver-coverage.mjs",
+      "bytes": 42165,
+      "sha256": "2f88afeb9bbe72977fbfb683516ae7a8e469781acdd8735c814193e4e043f072"
+    },
+    {
+      "path": "research/generated/driver-coverage.json",
+      "bytes": 3333729,
+      "sha256": "46eef446c7675111779c8c5f020e277bb885019dd2f226c47354d26c0b2d43b2"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival600-native/REPORT.md",
+      "bytes": 12463,
+      "sha256": "05dca5f11c2c79cb03740e02a3ea92d77f6740df6ed94823bf93fdd4921b3035"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival600-independent/REPORT.md",
+      "bytes": 10298,
+      "sha256": "45725e7b5c3afeb4330f82d2b4791617f58b2f657dbe930ee67803fbcb58f5be"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival600-independent/independent-result.json",
+      "bytes": 65102,
+      "sha256": "48d9a737d04dfdf6a6c7e50e98d15596bbe3058db16b04fa9337ed9549a9eaa2"
+    }
+  ],
+  "localEvidenceHashes": {
+    "report.md": "cf9bbd5f3956ee3cfaea6509b6f1ecfbe98458ee65e82f1b73b27bbc28d8e85b",
+    "verify-review.py": "f53c1659539f64d2eef37e7f5d3371107a6c09b42cd237ddb2a6b3dbf8efe5d3",
+    "replay.test.mjs": "ee238807d8e8c7b7b76ca69f397894dcbf14748c2b54b687eedb34b7f2f19fb4",
+    "result.json": "bb8c8a7680a6e04a11f6ba075c3fdfeab199f723da19169a6f286a662d2abf4c",
+    "delivery-manifest.json": "3ae2d976d75d421eb02dc3db59e4edcd6b9ce3c1ec7cd59a33e24e710441c270",
+    "parent-replay.tap": "caffa1ca06893425f6f2d2225a36a14dba89ca12b9f1c8d2876264176ecfdb51"
+  },
+  "hardwareIO": false,
+  "browserE2E": false
+}

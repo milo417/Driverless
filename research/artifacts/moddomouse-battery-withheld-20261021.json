@@ -1,0 +1,74 @@
+{
+  "status": "WITHHOLD runtime battery telemetry; source checks PASS",
+  "sourceChecks": 121,
+  "sourceSpans": 26,
+  "sourcePins": {
+    "battery": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/5073523ebf966d7d-battery.js",
+      "sha256": "5073523ebf966d7d8053e0c7b078078c100a1ddd7575ca9a9ec0a56281a04c18"
+    },
+    "main": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/3f923ae93c354a59-main.js",
+      "sha256": "3f923ae93c354a592cfa6e02378f5f56515f3e10627df7da8d15445e9118624f"
+    },
+    "firmware": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/31b2bdcd3cbca730-firmware.js",
+      "sha256": "31b2bdcd3cbca73077e6d455ffc0dbdd1fccce9084519f42a6881e33f44afe82"
+    },
+    "html": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/5a391277c44abdb1-index.html",
+      "sha256": "5a391277c44abdb1ab4104ae73ad0e380774f5a9f1b8c490f340bc00d7ce03a5"
+    },
+    "releases": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/97407427bbd015de-releases",
+      "sha256": "97407427bbd015de77f49adf1830c3c9b04e773fc7028c59556c783e85534b4c"
+    },
+    "firmwareReleases": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/2ba33ca0557f1bb5-releases",
+      "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d"
+    },
+    "arduinoHeader": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/extracted/f69dfe3a6052b44b/moddoMOUSE-Arduino-main/src/moddoMOUSE.h",
+      "sha256": "89a6c97868d00efaadfbb52b385c27c8e68fdedf0550c0fcec0ee9ef92091cf1"
+    },
+    "arduinoCpp": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/extracted/f69dfe3a6052b44b/moddoMOUSE-Arduino-main/src/moddoMOUSE.cpp",
+      "sha256": "dcf25218e623e11825a366f3a3e838fb6861bfc7f1319712157b6e393bb4c885"
+    },
+    "arduinoRegs": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/extracted/f69dfe3a6052b44b/moddoMOUSE-Arduino-main/src/moddomouseRegs.h",
+      "sha256": "b3b20cf281a63170268031386a72f26bad80da085023ebed4361130b5c6c7b4b"
+    },
+    "acquisition": {
+      "path": "output/reviews/oem-expansion-20260912/moddomouse/SOURCES.json",
+      "sha256": "5e483064ac8025b3d08222bad2e65bd66f92abcc2f0c3c0045f6b308ee1d2c30"
+    },
+    "session": {
+      "path": "lib/protocols/moddomouse-native-session.ts",
+      "sha256": "17208ef9fa497cf855fb4d5fde1089ccc58c5c81ccc9654c1ad26df9bd10ff12"
+    },
+    "codec": {
+      "path": "lib/protocols/moddomouse-codec.ts",
+      "sha256": "9f52c8481cad39c715e20d8a90d23a715c02c0ab989591ff022af4d155f125f4"
+    }
+  },
+  "productionChanges": false,
+  "vendorExecution": false,
+  "firmwareExecution": false,
+  "hardwareExecution": false,
+  "command": "node .mouselab-local/strengthen-goal-20261021/moddomouse-battery-admission/verify.mjs",
+  "artifacts": {
+    "REPORT.md": "e7262c860aeca98d957d1fcf9315c8db34058a98ee77adb26936a3f5f7bb0c9e",
+    "byte-check.json": "2ba6ee7d8546aceb951fd95fe753f01d5c3fc681629ca2b434698325a4671378",
+    "producer-search.json": "ea187866d94b48f9eb3409cd62bd9a1a44c346ccb597f2e078ce6eab998cdbf5",
+    "result.json": "48301e0c1dd8dc29687ced8d4e343e0017b0b43754ad4e0d04e2c15758187dc4",
+    "spans.json": "c93ea6a1a7526af53491d84336fd76694493f376620a2636ae153dd1419a3bba",
+    "verifier-semicolon-error.log": "b0b05723f5c7fdc4d10c39274ce1743cc612b1a9c8c66b76910cf16773dc49f6",
+    "verifier-spacing-error.log": "64d2fa07e6a69d0111b19d0a365857acfd463535b4e89b55de2da0b3bb486716",
+    "verify.log": "9a27962f95d93594ef2b5644cd14c922acc10b3bdc828000ad5e1463d871624d",
+    "verify.mjs": "268929df8f3fa22f2e2ba56b4a48018ff7bb5f6c0a7284c16461da387cfad9fd"
+  },
+  "date": "2026-10-21",
+  "parentReproduced": true,
+  "releaseSha256": "fd8051df0995161bc6a1778b20918dc6307840b91749865e800a74f494c065ea"
+}

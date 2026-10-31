@@ -1,20 +1,19 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {build} from 'vite';
-import {readFile,writeFile,mkdtemp} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,mkdtemp} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {createRequire} from 'node:module';
+import {JSDOM,VirtualConsole} from 'jsdom';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const out=join(root,'output/reviews/pro-library-handoff-20260911/config-change-pro/parallel-pro/keychron');
-const require=createRequire(join(out,'dom-deps/package.json'));
-const {JSDOM,VirtualConsole}=require('jsdom');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
  test('actual Nape React setting controls preserve drafts and verify writes in an isolated DOM',async()=>{
+  await mkdir(out,{recursive:true});
   const run=await mkdtemp(join(out,'dom-run-'));
   const evidence={environment:'jsdom 26.1.0',realBrowser:false,realHid:false,layoutVerified:false,
     excludedUiDependency:'Unexercised hardware-macros component replaced with a fail-closed fixture; no registry or macro UI coverage',
@@ -48,7 +47,7 @@ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     Object.assign(window,{fetch:block,WebSocket:block,XMLHttpRequest:block});
     window.eval(bundle);
     const evaluate=expression=>window.eval(expression);
-    const until=async(expression)=>{for(let i=0;i<120;i++){if(evaluate(expression))return;await delay(25);}throw new Error(`DOM condition not reached: ${expression}`);};
+    const until=async(condition)=>{for(let i=0;i<120;i++){if(typeof condition==='function'?condition():evaluate(condition))return;await delay(25);}throw new Error(`DOM condition not reached: ${condition}`);};
     const snapshot=()=>JSON.parse(JSON.stringify(window.napeUI.snapshot()));
     const select=(label,value)=>{
       const item=[...window.document.querySelectorAll('label')].find(x=>x.textContent===label);
@@ -64,43 +63,54 @@ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
       assert.ok(button,`Save exists: ${label}`);return button;
     };
     const clickSave=label=>{const button=saveButton(label);assert.equal(button.disabled,false,`Save is enabled: ${label}`);button.click();};
+    const selectReady=async(label,value)=>{
+      // Session confirmation precedes React committing the released busy state.
+      await until(()=>{
+        const item=[...window.document.querySelectorAll('label')].find(x=>x.textContent===label);
+        const control=item&&window.document.getElementById(item.htmlFor);
+        return control?.tagName==='SELECT'&&!control.disabled;
+      });
+      select(label,value);await until(()=>!saveButton(label).disabled);
+    };
     const reset=async options=>{await window.napeUI.reset(options??{});await until("!!document.querySelector('[data-section=buttons] select')");};
     await until("window.napeUiReady===true && !!document.querySelector('[data-section=buttons] select')");
     assert.equal(snapshot().mutations.length,0);assert.equal(saveButton('Button 03 action').disabled,true);
     record('render shows observed settings and performs no writes');
-    select('Button 03 action',213);await until("window.napeUI.snapshot().drafts.includes('group:nape-button-03')");
+    await selectReady('Button 03 action',213);await until("window.napeUI.snapshot().drafts.includes('group:nape-button-03')");
     assert.equal(snapshot().mutations.length,0);clickSave('Button 03 action');
     await until("window.napeUI.snapshot().events.some(x=>x.type==='confirmed')");
     let snap=snapshot();assert.equal(snap.memory.keymaps[0][0],213);assert.equal(snap.mutations.length,1);assert.equal(snap.drafts.length,0);
     record('button edit stays local until Save and clears only after GET verification',{packet:snap.mutations[0]});
-    await reset({receiver:true});select('Knob clockwise',220);await delay(0);clickSave('Knob clockwise');
+    await reset({receiver:true});await selectReady('Knob clockwise',220);clickSave('Knob clockwise');
     await until("window.napeUI.snapshot().memory.encoders[0][1]===220 && window.napeUI.snapshot().events.some(x=>x.type==='confirmed')");
     record('receiver clockwise action follows the actual command dispatcher',{packet:snapshot().mutations[0]});
-    select('Right',219);await delay(0);clickSave('Right');
+    await selectReady('Right',219);clickSave('Right');
     await until('window.napeUI.snapshot().memory.gestures[3]===219 && window.napeUI.snapshot().drafts.length===0');
     snap=snapshot();assert.equal(snap.memory.gestures[0],0x1204);record('gesture edit preserves opaque saved action',{packet:snap.mutations[1]});
-    await reset();select('Button 03 action',213);await window.napeUI.switchLayer(2);
+    await reset();await selectReady('Button 03 action',213);await window.napeUI.switchLayer(2);
     await until("document.querySelector('[data-section=buttons]').textContent.includes('Configuration changed')");
     assert.equal(saveButton('Button 03 action').disabled,true);assert.ok(snapshot().drafts.includes('group:nape-button-03'));
     assert.equal(snapshot().memory.keymaps[1][0],211);record('layer switch retains and blocks a draft for another layer');
     await reset({drop:'buttons'});
     assert.equal([...window.document.querySelectorAll('label')].some(x=>x.textContent==='Button 03 action'),false);
     assert.match(window.document.querySelector('[data-section=buttons]').textContent,/Some settings could not be read/);
-    select('Knob clockwise',220);await delay(0);clickSave('Knob clockwise');
+    await selectReady('Knob clockwise',220);clickSave('Knob clockwise');
     await until("window.napeUI.snapshot().events.some(x=>x.type==='confirmed')");
     assert.equal(snapshot().memory.encoders[0][1],220);record('failed button reads leave independent encoder UI operational');
-    await reset();select('Button 03 action',213);await delay(0);window.napeUI.ignoreWrites();clickSave('Button 03 action');
-    await until('window.napeUI.snapshot().errors.length===1');snap=snapshot();
+    await reset();await selectReady('Button 03 action',213);window.napeUI.ignoreWrites();clickSave('Button 03 action');
+    await until("window.napeUI.snapshot().errors.length===1 && document.querySelector('[role=alert]').textContent===window.napeUI.snapshot().errors[0]");snap=snapshot();
     assert.equal(snap.memory.keymaps[0][0],211);assert.equal(snap.events.filter(x=>x.type==='confirmed').length,0);
     assert.ok(snap.drafts.includes('group:nape-button-03'));record('ACK without stored change reports failure and retains draft',{error:snap.errors[0]});
-    await reset();select('Button 03 action',213);await delay(0);window.napeUI.loseMappingReadback();clickSave('Button 03 action');
-    await until('window.napeUI.snapshot().errors.length===1');snap=snapshot();
+    await reset();await selectReady('Button 03 action',213);window.napeUI.loseMappingReadback();clickSave('Button 03 action');
+    // The fixture records the error before React commits the demoted controls.
+    // Wait for the visible failure and removal, then retain the exact assertions.
+    await until("window.napeUI.snapshot().errors.length===1 && document.querySelector('[role=alert]').textContent===window.napeUI.snapshot().errors[0] && ![...document.querySelectorAll('label')].some(x=>x.textContent==='Button 03 action')");snap=snapshot();
     assert.equal(snap.mutations.length,1);assert.equal(snap.events.filter(x=>x.type==='confirmed').length,0);
     assert.equal([...window.document.querySelectorAll('label')].some(x=>x.textContent==='Button 03 action'),false);
     assert.equal(snap.memory.keymaps[0][0],213);record('uncertain write is never confirmed or automatically replayed',{error:snap.errors[0]});
     await window.napeUI.refresh();await until("!![...document.querySelectorAll('label')].find(x=>x.textContent==='Button 03 action')");
     assert.equal(snapshot().mutations.length,1);record('explicit refresh restores readable controls without another SET');
-    await reset();select('Button 03 action',213);await delay(0);
+    await reset();await selectReady('Button 03 action',213);
     await writeFile(join(run,'unified-ui-dom.html'),dom.serialize());
     assert.equal(evidence.console.filter(x=>x.type==='jsdomError').length,0);
     evidence.passed=true;

@@ -1,7 +1,7 @@
 "use client";
-import {useCallback, useEffect, useRef, useState} from 'react';
-import {api, downloadJson, type HidDevice} from '@/lib/hid';
-import {createProtocolRecorder, captureDescriptor, vendorReportIds} from '@/lib/protocol-capture.mjs';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {api, downloadJson, type HidDevice} from '@/lib/hid-client';
+import {createProtocolRecorder, captureDescriptor, captureVendorFeatureUsages, vendorReportIds} from '@/lib/protocol-capture.mjs';
 import {createCaptureDraftStore} from '@/lib/protocol-capture-draft.mjs';
 import {captureSchema, CAPTURE_MAX_BODY} from '@/shared/protocol-capture-schema.mjs';
 import type {z} from 'zod';
@@ -16,6 +16,13 @@ export function ProtocolCapturePanel({device}: {device?:HidDevice}) {
   const [capture,setCapture]=useState<Capture | null>(null);
   const [active,setActive]=useState(false),[label,setLabel]=useState(''),[consent,setConsent]=useState(false);
   const [input,setInput]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+  const channels=useMemo(()=>{
+    if(!device)return null;
+    try {const descriptor=captureDescriptor(device);
+      return {output:vendorReportIds(descriptor,'output'),feature:vendorReportIds(descriptor,'feature',captureVendorFeatureUsages(device)),input:vendorReportIds(descriptor,'input')};
+    }catch{return null;}
+  },[device]);
+  const canRecord=Boolean(channels&&(channels.output.length||channels.feature.length||(input&&channels.input.length)));
   const captureRef=useRef<Capture | null>(null), uploadLock=useRef(false),importVersion=useRef(0);
   const draftStore=useRef<ReturnType<typeof createCaptureDraftStore> | null>(null);
   const [draftWarning,setDraftWarning]=useState('');
@@ -55,7 +62,7 @@ export function ProtocolCapturePanel({device}: {device?:HidDevice}) {
     return ()=>clearInterval(timer);
   },[active,stash,stopAndStash]);
   function start(){
-    if(!device||busy||recorder.current?.active)return;
+    if(!device||busy||recorder.current?.active||!canRecord)return;
     importVersion.current++;
     try {const ids=input?vendorReportIds(captureDescriptor(device),'input'):[];
       recorder.current=createProtocolRecorder(device,{sourceOrigin:location.origin,inputReportIds:ids});
@@ -82,6 +89,7 @@ export function ProtocolCapturePanel({device}: {device?:HidDevice}) {
   async function upload(){
     const submitted=captureRef.current;
     if(!submitted||!consent||active||uploadLock.current)return;
+    importVersion.current++;
     uploadLock.current=true;setBusy(true);setMessage('');
     try {const result=await api<{captureId:string}>('/protocol-captures',{method:'POST',body:JSON.stringify({consent:true,consentVersion:'protocol-capture-v1',capture:submitted})});
       if(captureRef.current===submitted)setMessage(`已提交录制 ${result.captureId}，仅管理员可查看。`);
@@ -92,7 +100,8 @@ export function ProtocolCapturePanel({device}: {device?:HidDevice}) {
     <p>记录你主动在当前页面执行的配置操作，不包含正常鼠标移动和键盘输入。最后一份录制草稿保存在当前标签页的会话存储中，刷新后以已停止状态恢复，不会自动重录或提交。停止后可以导出，或检查完整内容后提交。</p>
     {device&&<><label>操作标签<input maxLength={120} value={label} placeholder="例如 DPI 1600 → 1700 → 1600" onChange={event=>{setLabel(event.target.value);try{recorder.current?.setLabel(event.target.value);}catch{setMessage('标签不能包含控制字符');}}}/></label>
     <label><input type="checkbox" checked={input} disabled={active||busy} onChange={event=>setInput(event.target.checked)}/>记录厂商专用输入响应（不包括标准鼠标和键盘报告）</label>
-    <div className="device-technical__actions"><button type="button" className="mc-button" disabled={busy} onClick={active?stop:start}>{active?'停止录制':'开始录制'}</button>{active&&<span role="status">正在录制，最多 5 分钟 / 256 帧</span>}</div></>}
+    {!canRecord&&<p role="status">{channels?.input.length?'此接口仅提供可选的厂商输入响应。勾选上方选项后才能开始录制；仍可导入或导出录制。':'此接口没有可安全录制的厂商配置报告，无法开始录制。仍可导入或导出录制。'}</p>}
+    <div className="device-technical__actions"><button type="button" className="mc-button" disabled={busy||(!active&&!canRecord)} onClick={active?stop:start}>{active?'停止录制':'开始录制'}</button>{active&&<span role="status">正在录制，最多 5 分钟 / 256 帧</span>}</div></>}
     <button type="button" className="mc-button" disabled={busy} onClick={clear}>清除录制</button>
     <label>导入官方网页录制<input type="file" accept=".json,application/json" disabled={active||busy} onChange={event=>{void importFile(event.target.files?.[0]);event.target.value='';}}/></label>
     <a href="/research/driverless-capture.js" download>下载官方网页录制脚本</a>

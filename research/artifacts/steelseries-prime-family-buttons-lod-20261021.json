@@ -1,0 +1,629 @@
+{
+  "date": "2026-10-21",
+  "status": "source follow-up; no button or LOD writer admitted for Prime or Prime+",
+  "buttons": {
+    "kind": "original-static-buttons-qualification",
+    "checksPassed": 47,
+    "checks": [
+      "host (define num-remap-buttons 5)",
+      "host (define num-firmware-remap-buttons 6)",
+      "host (field key_codes bytearray (size 4))",
+      "host [0x00 0x5B]",
+      "host [48 0 0 0 0]",
+      "host (field command uint8 (constant 0xDB))",
+      "host (api-read HID (chunk HIDFEATURE 643 payload))",
+      ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111662/firmware-prime-v1.0.15+4244c08.bin fullhash",
+      "prime host exactinclude",
+      "prime version in original image",
+      "prime GETDB getter is native stub, SET5b is own nativecopy",
+      "prime GETDC also stub; separate wheelsetter",
+      "prime SAVE59 nativebinding",
+      "prime 0x80062d4 sets replylength0, returns0; never reads mapping",
+      "prime 0x8008ae4 copies request+1 exactly30 bytes; response length30 only",
+      "prime button storage literal",
+      "prime 0x8008ac4 copies only10wheel bytes; response length10 only",
+      "prime wheel storage literal",
+      "prime bottomrecord6 lies in 30byte copy; wheels outside",
+      "prime 0x800675e function0 returned;1..8 branch before parameter paths",
+      "prime 0x80067aa mouse bit=(1<<(function-1)); no parameter reads",
+      "prime 0x80066e8 mouse1..5 press edge returns without param reads",
+      "prime mouseaction parameter record pointer untouched",
+      "prime 0x80091c2 Feature capacity642",
+      "prime 0x80091cc Feature response pointer only+644",
+      "prime 0x80091e2 Featurecommand DB masks to5b",
+      "prime 0x8008792 USBGET returns existingfeaturebuffer+644",
+      ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111660/firmware-prime-plus-v1.0.16+c4f2004.bin fullhash",
+      "plus host exactinclude",
+      "plus version in original image",
+      "plus GETDB getter is native stub, SET5b is own nativecopy",
+      "plus GETDC also stub; separate wheelsetter",
+      "plus SAVE59 nativebinding",
+      "plus 0x8007544 sets replylength0, returns0; never reads mapping",
+      "plus 0x800b690 copies request+1 exactly30 bytes; response length30 only",
+      "plus button storage literal",
+      "plus 0x800b670 copies only10wheel bytes; response length10 only",
+      "plus wheel storage literal",
+      "plus bottomrecord6 lies in 30byte copy; wheels outside",
+      "plus 0x8007a9e function0 returned;1..8 branch before parameter paths",
+      "plus 0x8007aea mouse bit=(1<<(function-1)); no parameter reads",
+      "plus 0x8007a28 mouse1..5 press edge returns without param reads",
+      "plus mouseaction parameter record pointer untouched",
+      "plus 0x800c0ae Feature capacity642",
+      "plus 0x800c0b8 Feature response pointer only+644",
+      "plus 0x800c0c8 Featurecommand DB masks to5b",
+      "plus 0x800a012 USBGET returns existingfeaturebuffer+644"
+    ],
+    "sources": [
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_base.scm",
+        "bytes": 33749,
+        "sha256": "a6518e136709ef8c2c73248882c63ab9b912de94482f6a08b4f8f0c4c4646cf4"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111662/firmware-prime-v1.0.15+4244c08.bin",
+        "bytes": 47104,
+        "sha256": "205faae43e6a0109167c1f301b5825ab55bc2aa14d0d2f508001dfc92e264662"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111662/version.json",
+        "bytes": 71,
+        "sha256": "467fe794b4b82b9c6afccfdf9d69d4d7e1e6add4465d11391bb6ed4213ff49e9"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime.scm",
+        "bytes": 967,
+        "sha256": "77f0c8f38f0a0d5e8ad007143cae4532a846cf473be2ede9e764c6aed7c79657"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111660/firmware-prime-plus-v1.0.16+c4f2004.bin",
+        "bytes": 47104,
+        "sha256": "9a31a6952db2895fb5cd4b355db54ecd8031c13dfc94043f7d6a9448d0bda815"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111660/version.json",
+        "bytes": 76,
+        "sha256": "82822b6e2ae3e68b212d0539c5f7b4e05708c7fb3cc0014df85efe56db918ee0"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_plus.scm",
+        "bytes": 5588,
+        "sha256": "83508f89f1bc96d4b9e67d48caf92d7dd794660a9de75f5fa9c61d82c1de97c9"
+      }
+    ],
+    "models": [
+      {
+        "model": "prime",
+        "vid": 4152,
+        "pid": 6190,
+        "firmware": "1.0.15+4244c08",
+        "imageBase": "0x8005400",
+        "commandTableOffset": "0x6d1c",
+        "recordCount": 25,
+        "buttonGet": "0x80062d4",
+        "buttonSet": "0x8008ae4",
+        "wheelSet": "0x8008ac4",
+        "buttonMappingRam": "0x20001cb6",
+        "wheelMappingRam": "0x20001cd4",
+        "mouseActionInterpreter": "0x800675e",
+        "spans": [
+          {
+            "name": "button-get-stub",
+            "address": "0x80062d4",
+            "endExclusive": "0x80062da",
+            "fileOffset": 3796,
+            "bytes": 6,
+            "hex": "002018607047",
+            "sha256": "9b41f2f450e71cb4482b26a284ceae91c2b09407178a7ca90691a6a7b2c4d80b",
+            "listing": "prime-button-get-stub.asm"
+          },
+          {
+            "name": "button-set",
+            "address": "0x8008ae4",
+            "endExclusive": "0x8008b08",
+            "fileOffset": 14052,
+            "bytes": 36,
+            "hex": "10b50749421c1d3052f8044b824241f8044bf9d1128801200a801e221a6010bdb61c0020",
+            "sha256": "1ca91ee720d2281729d0d0c0f45e0c51031680310418073b6a6c9bd4ee41a70d",
+            "listing": "prime-button-set.asm"
+          },
+          {
+            "name": "wheel-set",
+            "address": "0x8008ac4",
+            "endExclusive": "0x8008ae4",
+            "fileOffset": 14020,
+            "bytes": 32,
+            "hex": "10b5044654f8010f044a616803c22189012011800a221a6010bd00bfd41c0020",
+            "sha256": "58e67467caf3b3cb97a9e041c75a2d47f0782681e94aaf023b33b08487ec887f",
+            "listing": "prime-wheel-set.asm"
+          },
+          {
+            "name": "mouse-action",
+            "address": "0x800675e",
+            "endExclusive": "0x80067c2",
+            "fileOffset": 4958,
+            "bytes": 100,
+            "hex": "70b402780446342a0b462bd006d81ab1082a1bd9332a21d070bc7047612a24d0622a32d0512af7d10125411c0534083311f8012b3ab1d0081e5c02f0070205fa02f232431a548c42f2d1e5e70121013a01fa02f2196811431960dde7ca6a013ada62d9e7",
+            "sha256": "43ec24e6aa893e5c8c12a956d7ed3d002ee28739b78c5acb7c2c012c5e3ce574",
+            "listing": "prime-mouse-action.asm"
+          },
+          {
+            "name": "press-edge",
+            "address": "0x80066e8",
+            "endExclusive": "0x8006718",
+            "fileOffset": 4840,
+            "bytes": 48,
+            "hex": "10b41478322c17d005d8302c17d0312c0ed010bc7047712c15d0722c1cd0622cf7d191780029f4d11946104610bc97e7",
+            "sha256": "f231f894c62785ce97c6a29463f4bd36c40e3124c8de3ddc6c55f09c8435df3d",
+            "listing": "prime-press-edge.asm"
+          },
+          {
+            "name": "release-edge",
+            "address": "0x8006678",
+            "endExclusive": "0x80066a8",
+            "fileOffset": 4728,
+            "bytes": 48,
+            "hex": "30b40b780546622b0c4627d004d8333b012b14d930bc7047712b15d0722bf9d18b78012bf6d192f864303d2bf2d84878",
+            "sha256": "dba46e02cfa7672a4b80e897adf1e6d9540e13d06d4d729ca77fe5be5a7a735b",
+            "listing": "prime-release-edge.asm"
+          },
+          {
+            "name": "save",
+            "address": "0x8007a20",
+            "endExclusive": "0x8007a2a",
+            "fileOffset": 9760,
+            "bytes": 10,
+            "hex": "08b5fff7c9ff012008bd",
+            "sha256": "1afb5897bc7996ca143da065be15ae846f63754c9f4a4a8c1af183ea60716f96",
+            "listing": "prime-save.asm"
+          },
+          {
+            "name": "feature-and-normal-dispatch",
+            "address": "0x80091aa",
+            "endExclusive": "0x8009218",
+            "fileOffset": 15786,
+            "bytes": 110,
+            "hex": "40260021324613a802f08dfe97f8f4341296002b00f0148340f28223d4f8bc28129302f5217200214ff00c089048924f90f8f46007f5bc7e06f07f0c08fb01f313f80e90e14540f0fd8216f0800f3b4414bfd3f87c61d3f88061294612ab8748b047003018bf0120002840f0f382",
+            "sha256": "0a89994f2c89a51438cd28c8afeaba7bc85eaca4f13530329aa445eb1e1b358a",
+            "listing": "prime-feature-and-normal-dispatch.asm"
+          },
+          {
+            "name": "dispatch-complete",
+            "address": "0x80097ea",
+            "endExclusive": "0x8009824",
+            "fileOffset": 17386,
+            "bytes": 58,
+            "hex": "13aaf0e4013119297ff4f8ac0023c0f8f8340ce50022a24bc3f8f824129a002a3ff405ad93f8f434002b7ff400ad402213a98120fef7affbf9e4",
+            "sha256": "aae8506d63a4322fd737ce5ac19c72f52078dddbab6715edfb5a0db7332b7786",
+            "listing": "prime-dispatch-complete.asm"
+          },
+          {
+            "name": "USB-feature-SET-and-GET",
+            "address": "0x8008750",
+            "endExclusive": "0x80087a4",
+            "fileOffset": 13136,
+            "bytes": 84,
+            "hex": "40f28223ea889a421ed8012381f819356b881b0ad81e4342434181f81a350323c6f80821c6f8f431c6f80c213046fef77fffd3e71306d1d540f28223ea889a42ccd801f52171cee73046fff7f5fc0224204670bd",
+            "sha256": "2a3a0cbfbcc79adacda3dc739345968ea6a76f832bbc389d97261b89d4ee6c6e",
+            "listing": "prime-USB-feature-SET-and-GET.asm"
+          },
+          {
+            "name": "storage-runtime-pointers",
+            "address": "0x8008ed4",
+            "endExclusive": "0x8008ee8",
+            "fileOffset": 15060,
+            "bytes": 20,
+            "hex": "854b03f14502c3f83d209a1ce26403f120022265",
+            "sha256": "e37957ca20e33d5250212427e29bed6581f2109355ef80f3c2a909e572affa96",
+            "listing": "prime-storage-runtime-pointers.asm"
+          },
+          {
+            "name": "save-worker",
+            "address": "0x80079b8",
+            "endExclusive": "0x8007a20",
+            "fileOffset": 9656,
+            "bytes": 104,
+            "hex": "f8b5154c94f8423113b900242046f8bd40f20120fff7d8ff05460028f5d04ff4ae610e48fdf712fe0d4e94f8424130607cb140f20120fdf7f5fd0028e6d0094d4168af6941f2c453a6f5ae52e868b847dce72c46dae700bf10030020b41c00207432002000000020",
+            "sha256": "3b13facb985bdbf23116129162272e602effe24b1b71b1ca08aee0133a0deb51",
+            "listing": "prime-save-worker.asm"
+          }
+        ]
+      },
+      {
+        "model": "plus",
+        "vid": 4152,
+        "pid": 6188,
+        "firmware": "1.0.16+c4f2004",
+        "imageBase": "0x8005400",
+        "commandTableOffset": "0x9e78",
+        "recordCount": 38,
+        "buttonGet": "0x8007544",
+        "buttonSet": "0x800b690",
+        "wheelSet": "0x800b670",
+        "buttonMappingRam": "0x2000253a",
+        "wheelMappingRam": "0x20002558",
+        "mouseActionInterpreter": "0x8007a9e",
+        "spans": [
+          {
+            "name": "button-get-stub",
+            "address": "0x8007544",
+            "endExclusive": "0x800754a",
+            "fileOffset": 8516,
+            "bytes": 6,
+            "hex": "002018607047",
+            "sha256": "9b41f2f450e71cb4482b26a284ceae91c2b09407178a7ca90691a6a7b2c4d80b",
+            "listing": "plus-button-get-stub.asm"
+          },
+          {
+            "name": "button-set",
+            "address": "0x800b690",
+            "endExclusive": "0x800b6b4",
+            "fileOffset": 25232,
+            "bytes": 36,
+            "hex": "10b50749421c1d3052f8044b824241f8044bf9d1128801200a801e221a6010bd3a250020",
+            "sha256": "9393d014fdc6954b26b5e90c1d52eea2aa030f2ca0bdbf23f50efb58a1d9e9ed",
+            "listing": "plus-button-set.asm"
+          },
+          {
+            "name": "wheel-set",
+            "address": "0x800b670",
+            "endExclusive": "0x800b690",
+            "fileOffset": 25200,
+            "bytes": 32,
+            "hex": "10b5044654f8010f044a616803c22189012011800a221a6010bd00bf58250020",
+            "sha256": "8b7d3994c90801984880bf87ef2dd00c8ad41b2e32f14666b907334b92eaef02",
+            "listing": "plus-wheel-set.asm"
+          },
+          {
+            "name": "mouse-action",
+            "address": "0x8007a9e",
+            "endExclusive": "0x8007b02",
+            "fileOffset": 9886,
+            "bytes": 100,
+            "hex": "70b402780446342a0b462bd006d81ab1082a1bd9332a21d070bc7047612a24d0622a32d0512af7d10125411c0534083311f8012b3ab1d0081e5c02f0070205fa02f232431a548c42f2d1e5e70121013a01fa02f2196811431960dde7ca6a013ada62d9e7",
+            "sha256": "43ec24e6aa893e5c8c12a956d7ed3d002ee28739b78c5acb7c2c012c5e3ce574",
+            "listing": "plus-mouse-action.asm"
+          },
+          {
+            "name": "press-edge",
+            "address": "0x8007a28",
+            "endExclusive": "0x8007a58",
+            "fileOffset": 9768,
+            "bytes": 48,
+            "hex": "10b41478322c17d005d8302c17d0312c0ed010bc7047712c15d0722c1cd0622cf7d191780029f4d11946104610bc97e7",
+            "sha256": "f231f894c62785ce97c6a29463f4bd36c40e3124c8de3ddc6c55f09c8435df3d",
+            "listing": "plus-press-edge.asm"
+          },
+          {
+            "name": "release-edge",
+            "address": "0x80079b8",
+            "endExclusive": "0x80079e8",
+            "fileOffset": 9656,
+            "bytes": 48,
+            "hex": "30b40b780546622b0c4628d004d8333b012b14d930bc7047712b15d0722bf9d18b78012bf6d192f864303d2bf2d84878",
+            "sha256": "6914d89a1ac35a1623bd6388a87942f4aa9c12ebcb6036c03758e0d2563f7d2a",
+            "listing": "plus-release-edge.asm"
+          },
+          {
+            "name": "save",
+            "address": "0x800956c",
+            "endExclusive": "0x8009576",
+            "fileOffset": 16748,
+            "bytes": 10,
+            "hex": "08b5fff713ff012008bd",
+            "sha256": "03863dd7c3403a0ae24b9765245dc686841e1b11a58fcc4dd704685d503841dd",
+            "listing": "plus-save.asm"
+          },
+          {
+            "name": "feature-and-normal-dispatch",
+            "address": "0x800c090",
+            "endExclusive": "0x800c0fe",
+            "fileOffset": 27792,
+            "bytes": 110,
+            "hex": "d4f8ec669eb3402700213a4617a802f0e5fe94f8e8361497002b00f08d8240f28223d5f8b02e149302f5217200234ff00c0894f8e802384f00f07f0c07f5477e08fb03f111f80e90e14540f08882000640f174823944d1f8207314ab31462f48b847003018bf0120002840f08082",
+            "sha256": "ca71d4ddbb23ba60d7c3020864ce58ed2eefcef53c80ab7d46ae9052bd52dbe0",
+            "listing": "plus-feature-and-normal-dispatch.asm"
+          },
+          {
+            "name": "dispatch-complete",
+            "address": "0x800c5c8",
+            "endExclusive": "0x800c622",
+            "fileOffset": 29128,
+            "bytes": 90,
+            "hex": "17aa77e56e49d5f8880088421ebfc5f88810012185f88c100c216a4801fb0303d3f824737de50133262b7ff46dad0023c4f8ec367fe50023c4f8ec36149b002b3ff479ad94f8e836002b7ff474ad402217a98120fdf79efb6de5",
+            "sha256": "8f059ec54be10f7ce6138d9cac66416252b8d489e55fb2532dbf9700d9cb7fdd",
+            "listing": "plus-dispatch-complete.asm"
+          },
+          {
+            "name": "USB-feature-SET-and-GET",
+            "address": "0x8009fd0",
+            "endExclusive": "0x800a024",
+            "fileOffset": 19408,
+            "bytes": 84,
+            "hex": "40f28223ea889a421ed8012381f819356b881b0ad81e4342434181f81a350323c6f80821c6f8f431c6f80c213046fff713f8d3e71306d1d540f28223ea889a42ccd801f52171cee73046fff7a3ff0224204670bd",
+            "sha256": "3837eda17468a713fb27fb8c1551008b38b70e044eaa5725450119cbff4693a2",
+            "listing": "plus-USB-feature-SET-and-GET.asm"
+          },
+          {
+            "name": "save-worker",
+            "address": "0x8009398",
+            "endExclusive": "0x80093ee",
+            "fileOffset": 16280,
+            "bytes": 86,
+            "hex": "f8b5154c94f8383313b900242046f8bd40f20120fff7d8ff05460028f5d04ff4ae610e48fcf7bafc0d4e94f8384330607cb140f20120fcf753fd0028e6d0094d4168ef6941f2c453a6f5ae522869b847dce72c46dae7",
+            "sha256": "de121b8e937dd02d602c22b469d19ab1183dba763f9e0bb2cf440b461cdfedcd",
+            "listing": "plus-save-worker.asm"
+          }
+        ]
+      }
+    ],
+    "qualified": {
+      "setter": "5b copies exactlysix5byte buttonrecords;does not reset bottomor targetparameters;wheel5c separate",
+      "mouseFunctions1through5": "native interpreter consumes onlyfunction and ORs1<<(function-1);parameters are inactive on these actions",
+      "normalSetReply": "64zero bytes because normal responsebuffer cleared;internal nonzero30/10 does not resizepacket or prove acceptance",
+      "save": "existing59 still calls native configuration save worker;ACK not persistenceproof"
+    },
+    "blocker": {
+      "hostReadAPI": "DB via Feature643hostsize declared",
+      "actualNativeDB": "GET5b binding is length0 return0 stub on eachoriginal image;Feature dispatcher uses same table",
+      "get40bytes": "not established; do not infer Mini40byteGET or fabricate zero/defaultrecords",
+      "alternativeFSRoute": "Host prime_base.scm559..625 declares FS0201,85 normal pull then83 Feature chunks; live versus saved association, chunk/CRC and unsaved SET visibility not qualified in this bounded investigation",
+      "preservingWriter": "cannot capture independent current bottomrecord,targetparameters,otherbuttonrecords orwheelbaseline;not admitted"
+    },
+    "noHardwareIO": true,
+    "noVendorOrFirmwareExecution": true,
+    "noProductionEdits": true
+  },
+  "primePlusLod": {
+    "kind": "prime-plus-original-static-lod",
+    "checksPassed": 38,
+    "checks": [
+      "fullhash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111660/firmware-prime-plus-v1.0.16+c4f2004.bin",
+      "host (field setting uint8 (range 0 7))",
+      "host (field enable uint8 (values 0 1))",
+      "host (field command uint8 (constant 0xE3))",
+      "host (field command uint8 (constant 0xEB))",
+      "proximity layout (field liftoff_enable uint8)",
+      "proximity layout (field distance_setting uint8)",
+      "proximity layout (field threshold_lo uint8)",
+      "proximity layout (field threshold_hi uint8)",
+      "own63 table getter/setter",
+      "own6b table getter/setter",
+      "63 range0..7 stores only config+3a and directly returns, no apply call",
+      "E3 reads selector and sets reply length1",
+      "6b normalizes nonzero stores only config+39 and replylen0",
+      "EB reads enable and sets reply length1",
+      "same live config pointer 0x8007320",
+      "same live config pointer 0x8007334",
+      "same live config pointer 0x8007270",
+      "same live config pointer 0x8007284",
+      "eight ordinal threshold table offsets",
+      "level 0 thresholdcodes",
+      "level 1 thresholdcodes",
+      "level 2 thresholdcodes",
+      "level 3 thresholdcodes",
+      "level 4 thresholdcodes",
+      "level 5 thresholdcodes",
+      "level 6 thresholdcodes",
+      "level 7 thresholdcodes",
+      "thresholdlo/hi native writes registers0d/0c",
+      "direct callsites9c06/9c48/c05c",
+      "fullhash .mouselab-local/strengthen-goal-20261021/rival-sensei-units/original/resources/app.asar",
+      "original ASAR byte-exact plus-ui-module87090.js",
+      "original ASAR byte-exact plus-ui-base74843.js",
+      "original ASAR byte-exact plus-ui-settings.html",
+      "original ASAR byte-exact plus-ui-deviceConfig.html",
+      "original ordinal8range",
+      "original low/high labels",
+      "original enable mode disables slider"
+    ],
+    "sources": [
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111660/firmware-prime-plus-v1.0.16+c4f2004.bin",
+        "bytes": 47104,
+        "sha256": "9a31a6952db2895fb5cd4b355db54ecd8031c13dfc94043f7d6a9448d0bda815"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_plus.scm",
+        "bytes": 5588,
+        "sha256": "83508f89f1bc96d4b9e67d48caf92d7dd794660a9de75f5fa9c61d82c1de97c9"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_base.scm",
+        "bytes": 33749,
+        "sha256": "a6518e136709ef8c2c73248882c63ab9b912de94482f6a08b4f8f0c4c4646cf4"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival-sensei-units/original/resources/app.asar",
+        "bytes": 116607208,
+        "sha256": "0b23b633e49c3b4cf2afb0bac9d12c2d8abb8631bab8b33fbb4d19b24a3ccd66"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-family-buttons-native/plus-ui-module87090.js",
+        "bytes": 347,
+        "sha256": "1060db6fa4d21a9671314a0ac9d9c087c0d8d32e3f5171fbe8ddcb9c287bd49d"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-family-buttons-native/plus-ui-base74843.js",
+        "bytes": 3235,
+        "sha256": "90038cb3f609dca29e4a371ed341a09f81b576a54e21c9b26aa46acc35a9107f"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-family-buttons-native/plus-ui-settings.html",
+        "bytes": 5054,
+        "sha256": "e9612cccbf73b076f76eb0bb6f28786faeb2bcb1e084cfb6f1c53bdfab943afc"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-family-buttons-native/plus-ui-deviceConfig.html",
+        "bytes": 316506,
+        "sha256": "ae0c86ad860abfff9c6745bd239a6809bd2686a7fd2cf683fc7464d3eb133a1d"
+      }
+    ],
+    "spans": [
+      {
+        "name": "lod-set63-exact",
+        "address": "0x8007310",
+        "endExclusive": "0x8007324",
+        "fileOffset": 7952,
+        "hex": "43780120072b9cbf014a82f83a30704738250020",
+        "sha256": "229087ffcd03cc948eabe015f663c932c23872f817b5211e69f5f26cdbd00efe",
+        "listing": "plus-lod-set63-exact.asm"
+      },
+      {
+        "name": "lod-gete3-exact",
+        "address": "0x8007324",
+        "endExclusive": "0x8007338",
+        "fileOffset": 7972,
+        "hex": "0120034991f83a1011701860704700bf38250020",
+        "sha256": "1633372cce72752c4c486325de3eea2074ad01626a50985f4858e1e9e92c6552",
+        "listing": "plus-lod-gete3-exact.asm"
+      },
+      {
+        "name": "lod-set6b-exact",
+        "address": "0x8007258",
+        "endExclusive": "0x8007274",
+        "fileOffset": 7768,
+        "hex": "42780549003218bf012281f83920002201201a60704700bf38250020",
+        "sha256": "daefecea605e6043ba9da47d9a22c1c82acaa24b9a162571b86f29ce8e90824f",
+        "listing": "plus-lod-set6b-exact.asm"
+      },
+      {
+        "name": "lod-geteb-exact",
+        "address": "0x8007274",
+        "endExclusive": "0x8007288",
+        "fileOffset": 7796,
+        "hex": "0120034991f8391011701860704700bf38250020",
+        "sha256": "41e2ed7d275f67eb01820d45436099d2db7365f2c5c0eaff0faa193d433123ad",
+        "listing": "plus-lod-geteb-exact.asm"
+      },
+      {
+        "name": "lod-threshold-selection",
+        "address": "0x8009b1c",
+        "endExclusive": "0x8009ba8",
+        "fileOffset": 18204,
+        "hex": "10b5214b93f83a20072a0bd8dfe802f004191e23282d3237762283f83c20742283f83b2093f83c4093f83b100d20fcf7c7f921460c20fcf7c3f9bde810400220d4e7712283f83c206f22e9e76d2283f83c206b22e4e76a2283f83c206822dfe7662283f83c206422dae7642283f83c206222d5e7622283f83c206022d0e7602283f83c205e22cbe738250020",
+        "sha256": "058f8a517b6e2d08e377fce55a59aafd1ed81580385d9e97bd824c6507a64d77",
+        "listing": "plus-lod-threshold-selection.asm"
+      },
+      {
+        "name": "lod-menu-setting-applies",
+        "address": "0x8009c38",
+        "endExclusive": "0x8009c68",
+        "fileOffset": 18488,
+        "hex": "08b5084b93f83a2082420ad083f83a00fff768ff0123044a82f83b31034a82f87a3208bd3825002000000020500a0020",
+        "sha256": "a1348de370eda21e0bb6c2ba72d1cb15b4255fca8cc0ff364969a159e25455c4",
+        "listing": "plus-lod-menu-setting-applies.asm"
+      },
+      {
+        "name": "lod-event-handler-applies",
+        "address": "0x8009ba8",
+        "endExclusive": "0x8009c20",
+        "fileOffset": 18344,
+        "hex": "f7b502ab03e90600019b032b04d1fcf7affb012003b0f0bd022b2dd10125174ffdf7bffc97f82b30154e07eb4303154c988dc6f8884086f87a5286f88c50fdf753fd97f8bb01fcf753fa0023a4f5ae7404f59571ca1804332c2b5570fad1fff789ff094b1a88a4f856219a78074b9a70002386f87932cce7",
+        "sha256": "85074afd01d9ea503f4b89ce04c698d982ac5d6e6cd67c356966d0ba4a9eda44",
+        "listing": "plus-lod-event-handler-applies.asm"
+      },
+      {
+        "name": "lod-startup-or-reinit-applies",
+        "address": "0x800bffc",
+        "endExclusive": "0x800c090",
+        "fileOffset": 27644,
+        "hex": "336c40f2dc50984700210846f9f768ff336c4ff42f7098470d210320f9f760ff2c211120f9f75cff00210720f9f758ff00210820f9f754ff64210920f9f750ff0220fdf763fd95f889321020013385f88932f9f727ff18b995f88932042bcfd9fdf75efd0520f9f71dff40f27d320023a4f8a428ff2284f8a608c4f8a038022084f8a73884f8a83884f8a92884f8aa38fdf73cfd",
+        "sha256": "f7ed81dcfd61855b144a3c3eb2b7845cef671a295cd362a640aedeb8004068a3",
+        "listing": "plus-lod-startup-or-reinit-applies.asm"
+      },
+      {
+        "name": "lod-enable-use",
+        "address": "0x800c180",
+        "endExclusive": "0x800c1d4",
+        "fileOffset": 28032,
+        "hex": "0022a4f8ac28064a92f8392012e000bf0010024000080140000c0140e00a002038250020000000205cef0008301e0020f623002022b194f8aa280ab10b9a4ab9bdf84820d21abdf84a30adf848205b1aadf84a30",
+        "sha256": "72d0c3d8064706fd0293c7ac31f0cbbcb9e2c71c1d029d1bc07d4e36cbbc5390",
+        "listing": "plus-lod-enable-use.asm"
+      },
+      {
+        "name": "lod-save-worker",
+        "address": "0x8009398",
+        "endExclusive": "0x80093ee",
+        "fileOffset": 16280,
+        "hex": "f8b5154c94f8383313b900242046f8bd40f20120fff7d8ff05460028f5d04ff4ae610e48fcf7bafc0d4e94f8384330607cb140f20120fcf753fd0028e6d0094d4168ef6941f2c453a6f5ae522869b847dce72c46dae7",
+        "sha256": "de121b8e937dd02d602c22b469d19ab1183dba763f9e0bb2cf440b461cdfedcd",
+        "listing": "plus-lod-save-worker.asm"
+      },
+      {
+        "name": "lod-save59",
+        "address": "0x800956c",
+        "endExclusive": "0x8009576",
+        "fileOffset": 16748,
+        "hex": "08b5fff713ff012008bd",
+        "sha256": "03863dd7c3403a0ae24b9765245dc686841e1b11a58fcc4dd704685d503841dd",
+        "listing": "plus-lod-save59.asm"
+      }
+    ],
+    "thresholdCodes": [
+      {
+        "setting": 0,
+        "lowCode": 116,
+        "highCode": 118
+      },
+      {
+        "setting": 1,
+        "lowCode": 111,
+        "highCode": 113
+      },
+      {
+        "setting": 2,
+        "lowCode": 107,
+        "highCode": 109
+      },
+      {
+        "setting": 3,
+        "lowCode": 104,
+        "highCode": 106
+      },
+      {
+        "setting": 4,
+        "lowCode": 100,
+        "highCode": 102
+      },
+      {
+        "setting": 5,
+        "lowCode": 98,
+        "highCode": 100
+      },
+      {
+        "setting": 6,
+        "lowCode": 96,
+        "highCode": 98
+      },
+      {
+        "setting": 7,
+        "lowCode": 94,
+        "highCode": 96
+      }
+    ],
+    "directApplyCallsites": [
+      "0x8009c06",
+      "0x8009c48",
+      "0x800c05c"
+    ],
+    "conclusions": {
+      "telemetry": "E3 and EB are real independent one-byte live RAM getters; normal wire response fixed64 without echo; require strict sequential request isolation and repeated full snapshots",
+      "units": "eight ordinal Low-to-High settings0..7, enable0/1; no millimetre calibration established",
+      "preservingSet": "63 stores only selector if<=7;6b stores boolean enable; surrounding config fields unchanged by these handlers",
+      "physicalApplyBlocker": "63 does not call threshold writer9b1c; other event/menu/reinit paths do. No qualified host63→physical-threshold application chain or readback of applied sensor registers was established. Do not equate E3 selector readback with physical application",
+      "save": "59 calls whole configuration saveworker; worker checks stateflag before proceeding. ACK alone not persistence or physical acceptance; FS0201 alternative read not qualified here"
+    },
+    "noHardwareIO": true,
+    "noVendorExecution": true,
+    "noProductionEdits": true
+  },
+  "verification": {
+    "buttonsStaticChecks": 47,
+    "primePlusLodStaticChecks": 38,
+    "parentReproduced": true,
+    "python": "/Users/milo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  },
+  "hardwareIO": false,
+  "vendorExecution": false,
+  "productionControlsChanged": false
+}

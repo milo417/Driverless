@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-21",
+  "status": "implemented, integrated and independently reviewed; synthetic verification passed",
+  "hardwareVerified": false,
+  "productIds": [
+    "3367:1964",
+    "3367:1980"
+  ],
+  "physicalButtons": [
+    "Left",
+    "Right",
+    "Middle",
+    "Forward",
+    "Back"
+  ],
+  "keyCount": 94,
+  "modifierMask": 15,
+  "nativeRecord": {
+    "bodyOffset": 55,
+    "stride": 7,
+    "type": 2,
+    "modifiers": 1,
+    "usageLeWord": 2,
+    "zeroReservedWord": 4,
+    "opaquePreservedByte": 6
+  },
+  "snapshotBytes": 1024,
+  "originals": {
+    "OP1 V1.12": "128478d3df9fba11971972aa8beeb8a80592dc31da04546feca6138737127069",
+    "XM2 v2 V1.07": "57b6f1d00eef03b82cf0df1034dac94db2e4e4dd4f4752d15e5a43a9c53f9195"
+  },
+  "sourceReviews": {
+    "endgame-keyboard-admission": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-keyboard-admission/release.json",
+      "sha256": "42ea055e731b6f6fc9efb88f80549a42a34a43458c4879d14dd0e76773fe0b2e"
+    },
+    "endgame-keyboard-keymap": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-keyboard-keymap/release.json",
+      "sha256": "17600a7c575d5ad93795e2b1e90eba0bdc9b6f5853b383c4ba0060e8971a5f5f"
+    },
+    "endgame-keyboard-independent": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-keyboard-independent/release.json",
+      "sha256": "2c2cc9a41105451b0df71abf48ffd71167797ab8681923a5b47d3f5dcdb288e2"
+    },
+    "endgame-keyboard-implementation": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-keyboard-implementation/release.json",
+      "sha256": "27f7088e987b2d3a775c63c3bc6429b1328c67a1e526fc0d64ccd5b47e5a8447"
+    },
+    "endgame-keyboard-runtime-independent": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-keyboard-runtime-independent/release.json",
+      "sha256": "c16a03de1940e5c8a721cc0702b01227021c973c980c0d56d549c5d8be9a798e"
+    }
+  },
+  "validation": {
+    "sharedUiCommandsDrafts": {
+      "tests": 49,
+      "pass": 49,
+      "fail": 0,
+      "skipped": 0
+    },
+    "independentOriginalReplay": {
+      "recordAssertions": 279,
+      "recordSpanSelections": 81,
+      "keymapAssertions": 596,
+      "keymapSpanSelections": 200,
+      "parentReproduced": true
+    },
+    "parentIntegration": {
+      "tests": 69,
+      "pass": 69,
+      "fail": 0,
+      "skipped": 0
+    },
+    "implementationTargeted": {
+      "tests": 163,
+      "pass": 163,
+      "notes": "Before final test-only direct codec accessor case; no runtime changes followed"
+    },
+    "finalKeyboardFile": {
+      "tests": 8,
+      "pass": 8
+    },
+    "typescript": "passed",
+    "targetedLint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "independentRuntime": {
+      "registeredSessionCases": 43,
+      "literalCodecPlacements": 15040,
+      "actualMountedReactScenarios": 6,
+      "parentReproduced": true,
+      "materialFindings": 0
+    }
+  },
+  "sourcePins": {
+    "lib/protocols/endgame-codec.ts": "8294e7b1067701dbc286138dc87214753922925afbee28e2341ba265333719c9",
+    "lib/protocols/endgame-session.ts": "9d2ee651e4beb2a6aa2f9b2a0437796e174df1af615d8f5f33640ce866fd6f2b",
+    "lib/protocols/runtime.ts": "b30ef505d7fad507e75bf546e277e7facb7d9c3f8d36799010231636112d08e5",
+    "components/mouse-controls/hardware-settings.tsx": "7a42202293e9359c2d0b8ca8048c836a33406aeee0605222c24668ada4ef7241",
+    "tests/hid-endgame-keyboard.test.mjs": "44dc3a7646b3ce9d1f45734c656183da7bf9085a48f330df755226b46fba87ec",
+    "tests/hardware-settings-ui.test.mjs": "a01e1c58e3e209a1b7d99c334ff497ea2957b56cb97fe36d6af5bc05f63c40d1"
+  },
+  "bounds": [
+    "No hardware, emitted-key or persistence verification",
+    "No other Endgame PID or auxiliary/wheel editing",
+    "Unknown current mappings remain opaque",
+    "Native left/right modifier variants collapse to four categories",
+    "Punctuation labels use US orientation; active keyboard layout determines symbols",
+    "Last-primary guard is application policy",
+    "Postdates whole-project verification wave9"
+  ]
+}

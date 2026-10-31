@@ -1,0 +1,73 @@
+{
+  "source": ".mouselab-local/pulsar-ninjutso-write-support/pulsar-vmouse.js",
+  "sourceSha256": "a27c8ce5976e7a4e7b386caf9f32035f8134d3e6c7bbbca941c926c78ba190bc",
+  "derived": "lighting-slice/lighting-excerpt.js",
+  "derivedSha256": "3ec853deef893a80bbfee283633a35b65efb678160f5a1ccb594cc56e1148d0c",
+  "derivation": "Exact Acorn MethodDefinition source ranges wrapped in an inert analysis class. Original identifiers and bodies preserved; no vendor JavaScript executed.",
+  "methods": [
+    {
+      "name": "buildPacket",
+      "start": 88527,
+      "end": 88703,
+      "sha256": "55c766a97db7f1901f4066997a775b04154f2b20bfb857ff8664a40921c18314",
+      "utf8ByteStart": 88565,
+      "utf8ByteEnd": 88741
+    },
+    {
+      "name": "sendFeatureCommand",
+      "start": 88703,
+      "end": 89100,
+      "sha256": "f5b7fa2de4ece21c349a5478f671746093af15cf800d866c916386cae74721ba",
+      "utf8ByteStart": 88741,
+      "utf8ByteEnd": 89138
+    },
+    {
+      "name": "readCommand",
+      "start": 89100,
+      "end": 89681,
+      "sha256": "6a261ca79c88bf348a3e62581fae46b8f4ec2faae2a4aabc482dec781e920f0f",
+      "utf8ByteStart": 89138,
+      "utf8ByteEnd": 89719
+    },
+    {
+      "name": "writeCommand",
+      "start": 90283,
+      "end": 90594,
+      "sha256": "1d9b9df82b92abfb921e661fb1a6f8e00fa7855103950c5f6076bfaee9614df3",
+      "utf8ByteStart": 90321,
+      "utf8ByteEnd": 90632
+    },
+    {
+      "name": "readDongleLed",
+      "start": 98169,
+      "end": 98318,
+      "sha256": "f7d7c9e89a077a9d96b51d343aa42a18cc0337b6dbebfaa6b73fe2565e41eefa",
+      "utf8ByteStart": 98207,
+      "utf8ByteEnd": 98356
+    },
+    {
+      "name": "writeDongleLed",
+      "start": 98318,
+      "end": 98404,
+      "sha256": "f0328de4b040198c680ae1298dda3d67d7546c28eb60ce881993ea86b379c108",
+      "utf8ByteStart": 98356,
+      "utf8ByteEnd": 98442
+    },
+    {
+      "name": "readMouseLedControl",
+      "start": 98404,
+      "end": 98564,
+      "sha256": "e4843cb3c4e72eec92b3fe6dec8b96feb5218ce2adc47f900315b85a7ce70141",
+      "utf8ByteStart": 98442,
+      "utf8ByteEnd": 98602
+    },
+    {
+      "name": "writeMouseLedControl",
+      "start": 98564,
+      "end": 98696,
+      "sha256": "e7cd8901db424fea0383ba4ad900771c8fb00147893d5a93573fa4ea4f4897a5",
+      "utf8ByteStart": 98602,
+      "utf8ByteEnd": 98734
+    }
+  ]
+}

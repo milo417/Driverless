@@ -1,10 +1,12 @@
-import type {HidApi,HidDevice,HidReport} from '../hid';
+import { matchEndgameProfileAdapter } from './endgame-profile-match';
+export { matchEndgameProfileAdapter } from './endgame-profile-match';
+import type { HidApi, HidDevice } from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
 import type {DeviceKeyboardBinding} from './settings-types';
 import {createHidCloser} from './hid-close';
 import {canApplyHardwareCommand} from './hardware-commands';
-import {ENDGAME_PROFILE_SOURCE,endgameProfileCandidate,type EndgameProfileCandidate} from './endgame-profile-candidates';
-import {ENDGAME_PROFILE_PAGE_SIZES,ENDGAME_PROFILE_READ_ORDER,EndgameProfileResponseError,changeEndgameProfile,decodeEndgameProfileFeature,decodeEndgameProfilePages,encodeEndgameProfileCommand,encodeEndgameProfileHandshake,encodeEndgameProfileQuery,encodeEndgameProfileSave,sameEndgameProfilePages,type EndgameProfileChange,type EndgameProfilePage,type EndgameProfilePages,type EndgameProfileSnapshot} from './endgame-profile-codec';
+import { endgameProfileCandidate, type EndgameProfileCandidate } from './endgame-profile-candidates';
+import {ENDGAME_PROFILE_PAGE_SIZES,ENDGAME_PROFILE_READ_ORDER,EndgameProfileResponseError,changeEndgameProfileLinkedTable,changeEndgameProfile,decodeEndgameProfileFeature,decodeEndgameProfilePages,encodeEndgameProfileCommand,encodeEndgameProfileHandshake,encodeEndgameProfileQuery,encodeEndgameProfileSave,sameEndgameProfilePages,type EndgameProfileChange,type EndgameProfilePage,type EndgameProfilePages,type EndgameProfileSnapshot} from './endgame-profile-codec';
 import {endgameProfileAction,endgameProfileState} from './endgame-profile-state';
 
 interface FeatureDevice extends HidDevice {
@@ -16,29 +18,6 @@ interface FeatureDevice extends HidDevice {
 }
 const owners = new WeakMap<HidDevice,object>();
 const errorOf = (error:unknown) => error instanceof Error ? error : new Error(String(error));
-
-function reportBytes(report:HidReport):number {
-  if (!report || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (!item || !Number.isInteger(item.reportSize) || !Number.isInteger(item.reportCount) || item.reportSize < 1 || item.reportSize > 32 || item.reportCount < 1 || item.reportCount > 512) return -1;
-    bits += item.reportSize*item.reportCount;
-  }
-  return bits/8;
-}
-export function matchEndgameProfileAdapter(device:HidDevice):RuntimeAdapterMatch | null {
-  if (!device || device.vendorId !== 0x3367 || !Array.isArray(device.collections) || !device.collections.length || device.collections.length > 32) return null;
-  const candidate = endgameProfileCandidate(device.productId);
-  if (!candidate) return null;
-  let reports = 0, channels = 0;
-  for (const collection of device.collections) {
-    if (!collection || !Array.isArray(collection.featureReports)) return null;
-    const matching = collection.featureReports.filter(report => report?.reportId === 0);
-    reports += matching.length;
-    if (collection.usagePage === 0xffa1 && collection.usage === 0xa5 && matching.length === 1 && reportBytes(matching[0]) === 64) channels++;
-  }
-  return reports === 1 && channels === 1 ? {adapterId:'endgame-profile-config',vendorId:device.vendorId,productId:device.productId,model:candidate.model,connection:'wired',hardwareVerified:false,writeMode:'experimental-device',evidence:[ENDGAME_PROFILE_SOURCE]} : null;
-}
 
 class Session extends EventTarget implements MouseSession {
   private readonly token = {};
@@ -67,6 +46,10 @@ class Session extends EventTarget implements MouseSession {
   private onUnplug = (event:Event):void => {
     if ((event as Event & {device:HidDevice}).device === this.device) this.end(new Error('Endgame device disconnected.'));
   };
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('Endgame profile device closed before publication.');
+  }
   private check():void {
     if (this.failure) throw this.failure;
     if (this.options.confirmRead !== true) throw new Error('Explicit confirmation is required for Endgame profile reads.');
@@ -144,7 +127,7 @@ class Session extends EventTarget implements MouseSession {
     const state = endgameProfileState(snapshot,this.candidate,this.firmware);
     if (this.firmwareIssue) state.featureIssues = [...(state.featureIssues ?? []),{feature:'profile',message:this.firmwareIssue}];
     this.snapshot = structuredClone(snapshot);this.state = structuredClone(state);
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));
+    this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.checkOpen();
     return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState> {
@@ -189,6 +172,28 @@ class Session extends EventTarget implements MouseSession {
   setDpi(value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {
     if (!this.state?.dpi || !this.snapshot) return Promise.reject(new Error('The active Endgame DPI is not editable.'));
     return this.change({kind:'dpi',stage:this.snapshot.activeStage+1,value},consent);
+  }
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState> {
+    // Capture private display state before consent or any table accessor can reenter.
+    const displayed=this.snapshot?structuredClone(this.snapshot):undefined;
+    let expected:EndgameProfilePages;
+    try{
+      if(consent?.confirm!==true)throw new Error('Explicit confirmation is required for Endgame table writes.');
+      if(!displayed)throw this.failure??new Error('Read the Endgame profile before writing its table.');
+      expected=changeEndgameProfileLinkedTable(displayed,this.candidate,stages);
+    }catch(error){return Promise.reject(error);}
+    return this.enqueue(async()=>{
+      if(!this.snapshot||!sameEndgameProfilePages(displayed.pages,this.snapshot.pages))throw new Error('Endgame profile changed since this table edit was requested. Refresh before editing.');
+      const before=await this.stableSnapshot();
+      if(!sameEndgameProfilePages(before.pages,displayed.pages))throw new Error('Endgame profile changed since this table was displayed. Refresh before editing.');
+      if(sameEndgameProfilePages(before.pages,expected))return this.publish(before);
+      try{
+        for(const packet of encodeEndgameProfileSave(expected))await this.exchange(packet,()=>true);
+        const after=await this.stableSnapshot();
+        if(!sameEndgameProfilePages(after.pages,expected))throw new Error('Endgame full-profile table readback mismatch.');
+        return this.publish(after);
+      }catch(error){throw new Error(`Endgame table write may have partially applied. Reconnect to read the device. ${errorOf(error).message}`);}
+    });
   }
   setDpiStage(stage:number,value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({kind:'dpi',stage,value},consent);}
   setPollingRate(value:number,consent:{confirm:true}):Promise<DeviceRuntimeState> {return this.change({kind:'rate',value},consent);}

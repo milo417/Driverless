@@ -1,0 +1,1631 @@
+{
+  "date": "2026-10-21",
+  "model": "SteelSeries Aerox 9 Wireless WE",
+  "adapterId": "steelseries-aerox9-wireless-we",
+  "scope": "Own1876 normal mouse USB registered read-only runtime; no physical verification",
+  "usb": {
+    "vendorId": 4152,
+    "productId": 6262,
+    "interface": 3,
+    "usagePage": 65472,
+    "usage": 1,
+    "reportId": 0,
+    "inputBytes": 64,
+    "outputBytes": 64,
+    "featureBytes": 512,
+    "excluded": [
+      "1874 receiver",
+      "1875 receiver boot",
+      "1877 mouse boot",
+      "ordinary185A",
+      "Bluetooth",
+      "other identities"
+    ]
+  },
+  "firmware": {
+    "version": "1.5.2",
+    "build": "28c47573221ea5ea90866248f873b1a1aef68bc1",
+    "sha256": "e9ddf4ba46c94698d95ee2f36ed847ea65b532a0ebcfb317f988b28d9ce9cba0",
+    "imageAuthentication": false
+  },
+  "sourceAdmission": {
+    "decision": {
+      "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-source-admission-decision.json",
+      "sha256": "7affab2ee398448c42176f41bef06275c56fd4cbdc43553cfed080f0b48e1c37"
+    },
+    "decisionContents": {
+      "at": "2026-10-21T17:40:37.391866+00:00",
+      "sourceDecision": "Own1038:1876 Aerox9 Wireless WE mouse normal64 read-only source admitted for private implementation; runtime acceptance separate",
+      "firmware": "1.5.2",
+      "build": "28c47573221ea5ea90866248f873b1a1aef68bc1",
+      "sourceSha256": "e9ddf4ba46c94698d95ee2f36ed847ea65b532a0ebcfb317f988b28d9ce9cba0",
+      "releases": {
+        "host": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/release.json",
+          "sha256": "4669670b924a37d2fe5fe89a593ef3489f84ac6fa0b72f6fef8c69d16b989ee8"
+        },
+        "parentNative": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/release.json",
+          "sha256": "cda8e4c183e1ac0f741345961f1f3a69b6d4732b0b550c21d533e837909c2f9e"
+        },
+        "nativeIndependent": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/release.json",
+          "sha256": "70833e4ad2e14fe78b8666cdddfa0ef9941b94ad4a57ed504666b258377f4b7f"
+        },
+        "usbIndependent": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-usb-independent/release.json",
+          "sha256": "691bfc3ca8da037b9f4847f679aee6c229bb918aedcc45ea5c17e4ba325dd6c0"
+        }
+      },
+      "parentActualReplays": {
+        "host": {
+          "static": 122,
+          "literal": 516,
+          "spans": 26,
+          "pairs": 180,
+          "reDecrypt": true
+        },
+        "parentNative": {
+          "static": 155,
+          "literal": 1541,
+          "spans": 33,
+          "baseMinimalProvenanceExplicit": true
+        },
+        "nativeIndependent": {
+          "static": 142,
+          "literal": 1603,
+          "spans": 29,
+          "sharedMinimalScaffoldNotIndependentDiscovery": true
+        },
+        "usbIndependent": {
+          "checks": 294,
+          "instructionAnchors": 151,
+          "dataAnchors": 65,
+          "spans": 60,
+          "literalCountPredicates": 65
+        }
+      },
+      "conditions": [
+        "Exact own1876 sole childlessFFC0/1 ID0 Input64/Output64/Feature512; noFeatureI/O; exclude1874/1875receiver,1877boot,ordinary185A/othermodels/Bluetooth.",
+        "Only full64 zero-padded GET90/0,90/1,AB,AD,AC0..4,AE,92; own93 samples and is excluded; allsettings/init/mode/reset/SAVE disabled.",
+        "Own noecho version6/build41 includingNUL; full64inputs, logicalprefixcomparison only; opaque persistenttails retained. Two13queryrounds with exactidentity bookends and independentAC/AD+AE; volatilebattery excluded from settings equality.",
+        "Own180raw/CPI pairs100..18000, nominalpoll0..3=>1000/500/250/125; unknownrawpreserved without UI/SCMfallback.",
+        "Owncache200041f0 low7codes1..21 plus ownhost5*(level-1); highbit chargingflag; unknownlow0/22..127 omitbothderivedfields. raw94=95%chargingtrue; code1notuniversalinitialstate.",
+        "BSS20003600..9718initiallyzeros cache; init81ce8c samplesonce81ccd0 then seedsTWO signedslots41f4/f6; host visibility of preinit0unproved. No freshsampling/cacheageclaim.",
+        "Ownnormalhost initial1000ms/spacing10ms/post100; separateboot1msnotapplicable. No vendorinitialization or safephysicaltiming guarantee.",
+        "Own normalbackend event2 installs8199e8 callback1fad1 forcing64; alternate8199d4 differs; commonnumericmodeinitializer does not proveallmodesactive. Missingreplytimesout withoutinit/modewrites.",
+        "Native successfulshortterminal0..63canretainrequesttail despiteapplicationstatic64copy; fullsoftware64doesnotprovephysicalactualcount. Coreerror/newSETUP/callbackclear limits retained.",
+        "All20writersrejectzeroI/O; reportedlabels notfullimageauthentication; nofreshness/atomicity/physicalverification claim."
+      ],
+      "runtimeApplied": false,
+      "registered": false,
+      "hardwareVerified": false
+    },
+    "proofs": {
+      "host": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/release.json",
+          "sha256": "4669670b924a37d2fe5fe89a593ef3489f84ac6fa0b72f6fef8c69d16b989ee8"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/REPORT.md",
+          "sha256": "8076fc789605df88aba1eafc080991d0ec7d19226643348b6a89eb13268f05ca"
+        },
+        "releaseContents": {
+          "status": "PASS",
+          "scope": "original Aerox 9 Wireless WE own normal mouse host-source qualification only",
+          "staticChecks": 122,
+          "literalCases": 516,
+          "rawSpans": 26,
+          "explicitNominalPairs": 180,
+          "artifacts": {
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/REPORT.md": "8076fc789605df88aba1eafc080991d0ec7d19226643348b6a89eb13268f05ca",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/aerox_9_wireless_shared.scm": "b6b714b425c6d3af5b37b69ed7cfd68b6f87e1c67bdb6cc2bf2c69faaf0650e8",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/aerox_9_wireless_we_mouse.scm": "8932f30bf62ddb374c60bf76cfe4a605590843565e072c37b60952ec1dbc7b2c",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/aerox_9_wireless_we_shared.scm": "13fc149b57d7ff8f328189557b6f341b719b82a98b7aa7cb248415c61ec779de",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/capture.py": "282b5c9116fc5b25a8f82a5944907e0fbc30f52453d7b750530b79a8e2d5fee6",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/common_lighting.scm": "7e28859570b822809313cba54f1ff00494094cd205bee33d74815a672d9f8907",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/decrypt-own.py": "d54d22c839a4d0e05237125cb11b762bec527591a32bf71e5b8ce3038a783136",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/decryption-result.json": "b28e4022c9cc5f24a5d88ebb29b20b1dcc7095b42af051ff37832450199d5cab",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/evidence.json": "d1c620520f8ecbb873f8da68591129d6d64f9fd195858f0a71ff1d0412780410",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/freeze.py": "9223e9f5c2e49bdcfc2536107dcf6f90d2dc2225c241f1a37224b5220589e103",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/module-30580.js": "948aad6675395bc8a92cc830b2d3a500f696ba316be4ce67d7ba3744c1c9b15d",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/module-31287.js": "5a86b95b88d0b67b4a78fc958ee7ae4893f282ef4209f04365674b1be9900c89",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/module-42928.js": "7450e4d28d11d7a20b31e6b43d652169b2a5c01793035cbf16e3977b1692127e",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/module-47623.js": "915049ce17642c379aa32a6756d917323eafab4f069d512f5c910969fd2f33c1",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/module-48230.js": "d1fd7e9f69fb9f9f574c2b52cd8e920aa3c22c108cd128317e07f31d12b3e63f",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/module-70772.js": "7025ef42f6210cf9e6d459fac9f1b25594a8c637a974e532459557d7a5710d8e",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/module-71131.js": "c5ec6b9200a19da0132525d6c73ed0e0a78dfa557c567af315e7cfbe35b6d9a9",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/module-78485.js": "daeadf16e0a6aa034ec5284be861157a34bfa369a4c069b521e35787098774a9",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/multi-zone-write-device-interface.scm": "8bfaf576aa9a5d3776ff4520480e7d0fc2273927bd254efa88e7c64e5d9e9e0e",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/nominal-map.json": "04099fbc708e9108aa36056298c4f33033dd48accdda1b6f23c7a1d2862c2b20",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/prism-sync-boilerplate.scm": "d24b2ccaff6a3a12877fa7995dc0adccd5c46681f31604d06d8ec693aa4c0a33",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/result.json": "58762675ed4e0be213ac5aacb9ebe384fcbbf74d1bb848094f99010ac7be5ff5",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/settings.html": "a1ce4c954b1eef767241ca3edfe0b72caf56232b9bb5dc8f03fadc710358bc86",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/00-own-settings-template.bin": "a1ce4c954b1eef767241ca3edfe0b72caf56232b9bb5dc8f03fadc710358bc86",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/01-module-71131.bin": "c5ec6b9200a19da0132525d6c73ed0e0a78dfa557c567af315e7cfbe35b6d9a9",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/02-module-47623.bin": "915049ce17642c379aa32a6756d917323eafab4f069d512f5c910969fd2f33c1",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/03-module-31287.bin": "5a86b95b88d0b67b4a78fc958ee7ae4893f282ef4209f04365674b1be9900c89",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/04-module-70772.bin": "7025ef42f6210cf9e6d459fac9f1b25594a8c637a974e532459557d7a5710d8e",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/05-module-48230.bin": "d1fd7e9f69fb9f9f574c2b52cd8e920aa3c22c108cd128317e07f31d12b3e63f",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/06-module-42928.bin": "7450e4d28d11d7a20b31e6b43d652169b2a5c01793035cbf16e3977b1692127e",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/07-module-78485.bin": "daeadf16e0a6aa034ec5284be861157a34bfa369a4c069b521e35787098774a9",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/08-module-30580.bin": "948aad6675395bc8a92cc830b2d3a500f696ba316be4ce67d7ba3744c1c9b15d",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/09-own-normal-and-boot-pids.bin": "1c68ee49fb8fec19f4041152f2512f5318d7da0ef2ff356691c8fe31893a576f",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/10-own-normal-includes-mask.bin": "dc732dbaa4c7cde52dd02505eb949da9a6d72098590258cfb919e734aa3fca3c",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/11-own-normal-version-noecho.bin": "1327385cd5ca4835432536d9eca1cc474fbf5a78c4246139ae3ab679cd243964",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/12-separate-bootloader-scope.bin": "059088a550dca1700ea8ae2f7ae3ec5c3cb811f0e1680dd18d00efca4e407961",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/13-own-shared-include-version.bin": "639fa11bd36d504f4f9284a26fbcf55246997e734c065d2430a6241e45973290",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/14-base-includes-normal-pacing.bin": "ee252d5e9434d6938eba49a0a24792cf238dd57d2a35a5029b3920b967b9534f",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/15-vendor-shutdown-driver-side-effects.bin": "359c68a3a558f5c2ac6486952f7112fcfa66b3c555122e7851d9ed833a45692b",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/16-sync-battery-and-pair-rewrites.bin": "58e3f6d5943ce515abf2421e3d19a7ebb7c6ac1468834f1adf1dbfa69542fb54",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/17-polling-schema-reset.bin": "dac4dcb02550c811dc38d507ad103d1496d7833a582785b73b9369797274fcbd",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/18-five-slot-cpi-save.bin": "57e7f967041666318a0fa9dfb74fcd79352688d91fed680d268c5557356ecd8b",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/19-battery-read.bin": "6f65c8e3d71e346757586ef64fc7988ecbbc4b8483985da92274ca39f3e3e574",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/20-explicit-cpi-map.bin": "3b3eb013584c44c72a8ba175f8060477d72e74bb33f59ce5d4fc48a372fb9583",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/21-standard-overridden-pacing.bin": "5cea7bb5cfde6264a7e6f8eae4553d6fe4b3e6a2e2c12c2280c37a51c1b2b798",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/22-vendor-hidconfig-init.bin": "add03f810a1ee13e091c6c8083b89e31495a5fbece92af9b1f0a3bafc1a37237",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/23-standard-overridden-post-deploy.bin": "c84168723624dd0ac980c678f6c1775507884d746d9f77af866d78d4c899d52b",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/24-firmware-build-string.bin": "7cd73f63c3678def995635e70987fff32c1ef1a1e2c3d58cc9a61ea2d8cc38b9",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/spans/25-firmware-version-string.bin": "8b8e805732c84112e013b68f5c9e51a6137a6cf65b46b793b5bacd12e01920ef",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/standard-boilerplate.scm": "a3f44979282a049636928501bf457b1651b8e6a9095d26abb4a2c98fcd6ba536",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/truemove-air.scm": "49b202d2272f3d9eb1613ce1901df68551d60b7b9bae74a0f64e9b51f48cff19",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/verify-release.py": "325deabda9afb1df96dcff088ca451814e9ab340c9b531f761f9d27051c2aec9",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/verify.py": "d748eab9527fc9cab3090ff8cb139be31bdc42a3bf01edf22a3669d0f0d24d44",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/wireless-device-boilerplate.scm": "c1acddc7d4a330a65ff85314377f48df012de34e46180608e4f88a57d3593c3c"
+          },
+          "originalSources": {
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/steelpatcher/ggpatcher/descriptor.py": "5cfa02bbad7199a70a3932f7c89db4d65e9d71ae428aed7151941d8abcd50993",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/SteelSeriesEngine.exe": "57edf7615097fe9ce0a6f9ec1f2e1325513c706be7fe8219df7d7d0b6dcfc2ff",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/aerox_9_wireless_shared.edevice": "afc48e80cfcf2f2ae94f2d8cb5f80aaccbbb9c37c4f23933cec837e0f8924ff7",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/aerox_9_wireless_we_mouse.edevice": "e49ded4c4e387ed073c4615a4885ef6fa8c13b43de9db4b844ac9cb7f9ce8262",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/aerox_9_wireless_we_shared.edevice": "34ed5505a6a99fbb8c37f3919fd935abe3291c4e5fb2b95fa434fc50561fb033",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/common_lighting.edevice": "d162c1fe9ac17faf777eef4b5441f9375ab9f81b6038c1b1af3596ebf24e2011",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/multi-zone-write-device-interface.edevice": "924eb759b8bd789fdc7aaaa731874f303edb35658413610a0182dd48e4435d82",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/prism-sync-boilerplate.edevice": "a819cebc5392bb09b370a78c9263489f5fae435b33dc175abd3914e9062a871f",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/standard-boilerplate.edevice": "4d6cf12eff36d2f9a79bf6113fe903bbfbf2347da61fa7e4267f2a5f77af6f3c",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/truemove-air.edevice": "afff9304bfb47f0e43e770f686928b556ac23efbc572c175e5756579e98dc447",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/wireless-device-boilerplate.edevice": "175917880a4399c42ab8aa2162b5b957abf9e88c0faaeefb3f482a7df3187114",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111734/firmware-aerox-9-wireless-we-mouse-1.5.2.padded_bin": "e9ddf4ba46c94698d95ee2f36ed847ea65b532a0ebcfb317f988b28d9ce9cba0",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111734/version.json": "c060c6ccfb767daff19ee0e8afe4bb6c178a01c4e489ef70efc547b906759c48",
+            ".mouselab-local/strengthen-goal-20261021/rival-sensei-units/original/resources/app.asar": "0b23b633e49c3b4cf2afb0bac9d12c2d8abb8631bab8b33fbb4d19b24a3ccd66"
+          },
+          "vendorCodeExecuted": false,
+          "firmwareExecutedOrEmulated": false,
+          "hardwareVerified": false
+        }
+      },
+      "parentNative": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/release.json",
+          "sha256": "cda8e4c183e1ac0f741345961f1f3a69b6d4732b0b550c21d533e837909c2f9e"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/REPORT.md",
+          "sha256": "6f4410cd90094368419ae7a87cec86fa3a3efefb9cc8034dc751c00e9261a2e3"
+        },
+        "releaseContents": {
+          "at": "2026-10-21T17:11:58.215498+00:00",
+          "scope": "ownWE selected native GET/cache source, not complete source/runtime admission",
+          "inputs": [
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111734/firmware-aerox-9-wireless-we-mouse-1.5.2.padded_bin",
+              "bytes": 159744,
+              "sha256": "e9ddf4ba46c94698d95ee2f36ed847ea65b532a0ebcfb317f988b28d9ce9cba0"
+            },
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111734/version.json",
+              "bytes": 82,
+              "sha256": "c060c6ccfb767daff19ee0e8afe4bb6c178a01c4e489ef70efc547b906759c48"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/steelseries-next-own-source-triage/release.json",
+              "bytes": 29646,
+              "sha256": "3a06ab1bf6e69b822321dfa52c7de9685e3b4257297dd0fee745c304554d797c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/steelseries-next-own-source-triage/verify_we.py",
+              "bytes": 4861,
+              "sha256": "94d9e1860197a4aab64dea745d9f85e42577455cc21fe96ffb01733330d26d3d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/steelseries-next-own-source-triage/nav.py",
+              "bytes": 1024,
+              "sha256": "b21294142549bf4a520e47ef0ff2f94dd4d949180951f0f05093255f35d13726"
+            }
+          ],
+          "artifacts": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/REPORT.md",
+              "bytes": 4631,
+              "sha256": "6f4410cd90094368419ae7a87cec86fa3a3efefb9cc8034dc751c00e9261a2e3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/nav.py",
+              "bytes": 1024,
+              "sha256": "b21294142549bf4a520e47ef0ff2f94dd4d949180951f0f05093255f35d13726"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/result.json",
+              "bytes": 56754,
+              "sha256": "6c26a849a7f5d04e758ba9a09e3cb6031d72c613c0fdb2822a46bde298c80183"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/supplement-evidence.json",
+              "bytes": 3814,
+              "sha256": "1e1f7b2740534b313b508413ba86733ffa87e263ceb6dd20dba4073d41395a10"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/verify-base.py",
+              "bytes": 4861,
+              "sha256": "94d9e1860197a4aab64dea745d9f85e42577455cc21fe96ffb01733330d26d3d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/verify.log",
+              "bytes": 100,
+              "sha256": "5f788489907051f5e86c66aeb76a96fca3792dbc82e5a1eb4aef24d5bd5974b7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/verify.py",
+              "bytes": 6002,
+              "sha256": "f835375479a1458251d909c3922214a2503e8c6df77fbeeaa160b03a3c4ccee4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-evidence.json",
+              "bytes": 7963,
+              "sha256": "0e81219e1d29a96ffbb38cf6d5be5a7d8a56947423e8010e79bf4bb01b92130f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-result.json",
+              "bytes": 2263,
+              "sha256": "1a750ea9e8b5165af3bc28d36fbeb5b9940f525f5e4956e49ceb8d2c1d00f786"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/AB.asm",
+              "bytes": 446,
+              "sha256": "99763b8c6fe2c0560e81cde44c98d9551825ca12a5218c506f58c041a09e91f8"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/AB.bin",
+              "bytes": 36,
+              "sha256": "ff7be6d34eccd0e7fde7de9e62fe03d208a81678db522e3e509571e4c28f09ea"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/AC.asm",
+              "bytes": 975,
+              "sha256": "26089627595f6eaa2fc5d95805d64130b5795282987c2d1c95a48feb7281d163"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/AC.bin",
+              "bytes": 72,
+              "sha256": "f9df85a14941e81ea76fd6806235982f8e8ddb3b57e6619cc9fe61029c348bfa"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/AD.asm",
+              "bytes": 1170,
+              "sha256": "58bf0dbe86b77993a3c53e041d21dc252dddbbc25a1ef7e2a1e6abc05e1287f4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/AD.bin",
+              "bytes": 108,
+              "sha256": "50776068bbc610988d19d6bda54cc53c8c81ad6cb65b19026a2c8600fa8f29bf"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/AE.asm",
+              "bytes": 446,
+              "sha256": "6f14a459616a09927a19321808f28b02e485ee625625ba83f50f219e1a3408f1"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/AE.bin",
+              "bytes": 36,
+              "sha256": "9c35afc44b490b93ca9f419e13eef526ceebf1db54b0ce25b5f13fe386cbaf32"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/RAM-zero.asm",
+              "bytes": 241,
+              "sha256": "202c94f4936cde865bec71686f292cfc6cbceec7aca68772e1bd3c8e782b43d9"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/RAM-zero.bin",
+              "bytes": 16,
+              "sha256": "9b992ee6e518ade6aeccbcc2f9595e3383491ddd472d229742a9aba1ea9f673f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/accessor.asm",
+              "bytes": 138,
+              "sha256": "81e37af41ff2d06eab84b782a0e5fd612b4ef553aaef8590dcb8824b49504a7c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/accessor.bin",
+              "bytes": 8,
+              "sha256": "a60303c3d0a3a49480196cdefe91bca1d6f30eb3ed5eb4284721d195072a343d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/battery-background.asm",
+              "bytes": 4600,
+              "sha256": "3de8b8e22e25e2f2691b6b616f99f69015f9da5d233d1fecdfd9a2df5391a11d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/battery-background.bin",
+              "bytes": 300,
+              "sha256": "ab559076464ce1ade07346268cf4ee1f18bacdb82927e1418df3c4990d5e6a42"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/battery-helpers.asm",
+              "bytes": 532,
+              "sha256": "30444c7fbf3914f60d3cbb5a270b27998811df467fc3462dd89351cc9dbd0202"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/battery-helpers.bin",
+              "bytes": 40,
+              "sha256": "353f9a0bd1f6bb84c54e4078f82a637e19437787996c20aeb99d6e0259b4fce6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/battery-init.asm",
+              "bytes": 2178,
+              "sha256": "73825f419abcdbd0e36f46b0dce419c77876049f09f7948a97ad68a68931c5a7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/battery-init.bin",
+              "bytes": 144,
+              "sha256": "8b74e11a5c367489815cbef8abbc9e747906cfc9a3ffdc72f051efe1bfc1dca0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/battery-table.asm",
+              "bytes": 1494,
+              "sha256": "82cbca95f31a93d5b20be4aa9cf05a67b202151647e65b8522536bc2eba8f533"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/battery-table.bin",
+              "bytes": 84,
+              "sha256": "7cb219643b96e6a840dae4d24e8af94d3b4d4f38448169e2170c636e1d1b4f34"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/cached-battery.asm",
+              "bytes": 512,
+              "sha256": "94322cb30a5f0450ad950e96bc87775f867c318ed06d8210383fbff9816ae7bf"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/cached-battery.bin",
+              "bytes": 36,
+              "sha256": "df3fa7d05addba7ce9f54aede03f8f6f6b2f18ca129509f0b870c106bc6cbab5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/candidate-device.asm",
+              "bytes": 337,
+              "sha256": "5a2d3feb30ebbb4185058584c615de7959749ca06ebc12a40b5fa12861306f2c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/candidate-device.bin",
+              "bytes": 18,
+              "sha256": "70f02db9e3824789af6a616f15236793413b0d0219750bd28245843f474e0db7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/candidate-report.asm",
+              "bytes": 643,
+              "sha256": "b758ead2042bc764e60b9da044006fc9fd474218c994f65a392b35e87951aeac"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/candidate-report.bin",
+              "bytes": 37,
+              "sha256": "fad7c367a9e8a978001df0df9e11dc15b8cdc0304005d50092b682e305881128"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/copy-trampoline.asm",
+              "bytes": 115,
+              "sha256": "3f1f848b5b7abd5436b26e5dbc79edb8b0d148c32c28251414abd241e7688983"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/copy-trampoline.bin",
+              "bytes": 8,
+              "sha256": "30c65049dc26bd583e4a1be20d6ac1611140cc889483619ffcae8b59ef86de69"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/dispatcher.asm",
+              "bytes": 1584,
+              "sha256": "bf40f636a017a6083a3723cd3883c291c8e3295ac3f079a0daf1e0159583d3e9"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/dispatcher.bin",
+              "bytes": 96,
+              "sha256": "cc8bde107fccb632c1b49cedc0d04c8fcaab737e67150993b799c39468117556"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/identity-build.asm",
+              "bytes": 1168,
+              "sha256": "2ccf29dd0c7a35d239cbbb5c93883ac2897726bfbabefbb36b041c64b2a81b74"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/identity-build.bin",
+              "bytes": 64,
+              "sha256": "980d78c54fbcd081fbde262601da1f8d66ec688dec043d52c628968a9fb450f7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/identity-get.asm",
+              "bytes": 1188,
+              "sha256": "dbe1ab017025460a8535700659608c2f2e1b81cdeabb65fbd1fa891ced3aa868"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/identity-get.bin",
+              "bytes": 80,
+              "sha256": "b966e5ae262a3a97e9f22dc475cd9197d3331cab0b5348d42ec89c152d1a4a3b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/identity-version.asm",
+              "bytes": 1092,
+              "sha256": "5853d8ddd0f778e6d3d1e15d71251d3f1be58127f71c328e3d487f899fc3ec05"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/identity-version.bin",
+              "bytes": 64,
+              "sha256": "7fa3fdadafe1a9d10cd9a1f68fd93e4c14c67173305900d907487e5efe051eae"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/main-copy.asm",
+              "bytes": 1871,
+              "sha256": "9c90d189f4b18e2a6c440f6a0a27dc35d07ce848cc7b3632a68ea8325b50e9b8"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/main-copy.bin",
+              "bytes": 160,
+              "sha256": "fb6842872262a7b684577cf9b17d769f31e56381e953c7e277636dc6370076c4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/main-init.asm",
+              "bytes": 473,
+              "sha256": "67f588582c82eee964a12a98125f002b288e2cf92f1b2c440e305b3d9a58f830"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/main-init.bin",
+              "bytes": 40,
+              "sha256": "3b7f3d2b4445bec764593336e1e01654ea32bbd1f992f461d8e96b127bf505df"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/own-table.asm",
+              "bytes": 441,
+              "sha256": "2c0fde8dc5a738c7fd149c671035c407a8f3791326fa06055661aaa408a25abe"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/own-table.bin",
+              "bytes": 492,
+              "sha256": "6657c50ec5959866fd2b6695b75e6f1899283ee2d251db497be4662f08d682a2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/ram-copy.asm",
+              "bytes": 395,
+              "sha256": "319461c5f0329fba7c6409286ae6af1b5070a73e9e3ae52e0666e42066cddc7d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/ram-copy.bin",
+              "bytes": 28,
+              "sha256": "5db49e3e7f968b3c8dce559d8e60c4e7d049dc87fb91901a529d8d553d4fd274"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-bridge.asm",
+              "bytes": 230,
+              "sha256": "e70486728a9f108bcf97f82ced543a561c58eda837b93196e5ab3650ed028061"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-bridge.bin",
+              "bytes": 16,
+              "sha256": "6d812bcc813592654294a4465cbeedd0ddbf197d2ec47519012918e9de901154"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-builder.asm",
+              "bytes": 884,
+              "sha256": "df67022af4415a3e7928d40859a7abf6dd55fc09fca9d2e55d8741ca799d7864"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-builder.bin",
+              "bytes": 52,
+              "sha256": "02dc6d6bd078727411c7c7d6b9db865d3cfe34fc965147770881e73ae15a1442"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-copy-trampoline.asm",
+              "bytes": 115,
+              "sha256": "320cbdae60c133cfbd975bdd6ff45db4e222bafa35ffb8a90fcc8ae76dd50a58"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-copy-trampoline.bin",
+              "bytes": 8,
+              "sha256": "30c65049dc26bd583e4a1be20d6ac1611140cc889483619ffcae8b59ef86de69"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-install.asm",
+              "bytes": 179,
+              "sha256": "bf839d6bcf9d1eb4b4e4afd9aae28de6eadb8c4e1e91abbdfe8c75a79b714c04"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-install.bin",
+              "bytes": 12,
+              "sha256": "c11084154b15c71f5437ae89ce213926ada2f35a54aa1ef4ed6b8e20b55c6eec"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-slot.asm",
+              "bytes": 408,
+              "sha256": "979acddf8737130901426064508aa3853eb64b7bed7f773c7be27b8033a8f546"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reply-slot.bin",
+              "bytes": 24,
+              "sha256": "a9c6af58390383b0e4927597634107b7f192d8a4c2ce09da6b1dd4983afee09b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reset.asm",
+              "bytes": 634,
+              "sha256": "95a77f3e5e97a15e289533471dbbf8db36383f674679add83cc549070c3b3aba"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/reset.bin",
+              "bytes": 40,
+              "sha256": "c5308b963ea91b55337b009fc846f34fc785a3394e409c218800fac8c4665267"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/startup-BSS.asm",
+              "bytes": 1341,
+              "sha256": "1e81ece323f8fca6ec96480030d80e6d349b8a2d9b3bfd94f26f2481fe6433a9"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/startup-BSS.bin",
+              "bytes": 116,
+              "sha256": "c372e1ecd2e5debefde7606123891ad519953b26819571e828aea4da49a2fdbe"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/strlen.asm",
+              "bytes": 242,
+              "sha256": "057f1eb933022aa76353eba430d849eaec43a1b3fd33199e726cb62cb21700be"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/strlen.bin",
+              "bytes": 16,
+              "sha256": "c0c3db0df44bb4ee3d99315dedec65280495b2bbedd50455938c114e3fdd180d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/upper-init.asm",
+              "bytes": 941,
+              "sha256": "74e221282e4684eb2562e6191ed78f457ac8e39ce51b1d6f105356b73e202544"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/upper-init.bin",
+              "bytes": 80,
+              "sha256": "c657c0c1bca6b14d223432335efc94a4d7a77cabf0ceb0b8438b53dedf8e0e9d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/vector.asm",
+              "bytes": 1,
+              "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/vector.bin",
+              "bytes": 8,
+              "sha256": "83a2e0120f58a280f69cbbaafb0659d6af8b75f9ae93d9732926f96e997ae908"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/zero-trampoline.asm",
+              "bytes": 115,
+              "sha256": "c2c1eeca988ea3d32c4213439af1db3e7caa48fcf08ebd70d526d70ce0650a72"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/we-spans/zero-trampoline.bin",
+              "bytes": 8,
+              "sha256": "0588671ffdcd752e777064faf4ee5ad671470695c71eeefa7d66759fb76a5cc6"
+            }
+          ]
+        }
+      },
+      "nativeIndependent": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/release.json",
+          "sha256": "70833e4ad2e14fe78b8666cdddfa0ef9941b94ad4a57ed504666b258377f4b7f"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/REPORT.md",
+          "sha256": "423744bc072d0cd1e32af10f66a386f524241a55176f264564853e97e8967970"
+        },
+        "releaseContents": {
+          "status": "PASS",
+          "scope": "independent own WE native GET/reply/cache review; no runtime admission",
+          "result": {
+            "status": "PASS",
+            "staticChecks": 142,
+            "instructionAnchors": 77,
+            "literalArithmeticChecks": 1603,
+            "ownThresholdTable": [
+              [
+                1,
+                0,
+                13280
+              ],
+              [
+                2,
+                0,
+                13606
+              ],
+              [
+                3,
+                0,
+                13658
+              ],
+              [
+                4,
+                0,
+                13768
+              ],
+              [
+                5,
+                0,
+                13842
+              ],
+              [
+                6,
+                0,
+                13913
+              ],
+              [
+                7,
+                0,
+                13961
+              ],
+              [
+                8,
+                0,
+                14003
+              ],
+              [
+                9,
+                0,
+                14049
+              ],
+              [
+                10,
+                0,
+                14101
+              ],
+              [
+                11,
+                0,
+                14169
+              ],
+              [
+                12,
+                0,
+                14266
+              ],
+              [
+                13,
+                0,
+                14395
+              ],
+              [
+                14,
+                0,
+                14525
+              ],
+              [
+                15,
+                0,
+                14631
+              ],
+              [
+                16,
+                0,
+                14736
+              ],
+              [
+                17,
+                0,
+                14855
+              ],
+              [
+                18,
+                0,
+                15001
+              ],
+              [
+                19,
+                0,
+                15133
+              ],
+              [
+                20,
+                0,
+                15281
+              ],
+              [
+                21,
+                0,
+                32767
+              ]
+            ],
+            "rawSpans": 29,
+            "getTable": [
+              [
+                0,
+                129045,
+                129045
+              ],
+              [
+                1,
+                129045,
+                122005
+              ],
+              [
+                2,
+                129045,
+                128489
+              ],
+              [
+                3,
+                128733,
+                128585
+              ],
+              [
+                4,
+                128877,
+                129045
+              ],
+              [
+                7,
+                8503517,
+                8503553
+              ],
+              [
+                9,
+                123305,
+                129045
+              ],
+              [
+                6,
+                126477,
+                126513
+              ],
+              [
+                16,
+                131113,
+                129045
+              ],
+              [
+                17,
+                116557,
+                116429
+              ],
+              [
+                32,
+                121121,
+                121073
+              ],
+              [
+                33,
+                129045,
+                121737
+              ],
+              [
+                34,
+                129045,
+                121801
+              ],
+              [
+                35,
+                121253,
+                121181
+              ],
+              [
+                36,
+                129045,
+                121637
+              ],
+              [
+                37,
+                129045,
+                121693
+              ],
+              [
+                38,
+                121389,
+                121325
+              ],
+              [
+                39,
+                121521,
+                121465
+              ],
+              [
+                41,
+                8495413,
+                8495373
+              ],
+              [
+                42,
+                8494685,
+                8494645
+              ],
+              [
+                43,
+                8495337,
+                8495273
+              ],
+              [
+                44,
+                8494917,
+                8494857
+              ],
+              [
+                45,
+                8495165,
+                8495093
+              ],
+              [
+                46,
+                8495057,
+                8494989
+              ],
+              [
+                47,
+                8494813,
+                8494773
+              ],
+              [
+                40,
+                8495605,
+                8495457
+              ],
+              [
+                10,
+                129045,
+                8495497
+              ],
+              [
+                48,
+                8510249,
+                8510265
+              ],
+              [
+                49,
+                8510301,
+                8510321
+              ],
+              [
+                50,
+                8510357,
+                8510377
+              ],
+              [
+                57,
+                129045,
+                8510413
+              ],
+              [
+                58,
+                122077,
+                122029
+              ],
+              [
+                59,
+                122125,
+                122161
+              ],
+              [
+                60,
+                122205,
+                129045
+              ],
+              [
+                63,
+                122321,
+                122357
+              ],
+              [
+                18,
+                8507249,
+                129045
+              ],
+              [
+                19,
+                8507285,
+                129045
+              ],
+              [
+                8,
+                129045,
+                116213
+              ],
+              [
+                54,
+                129045,
+                123025
+              ],
+              [
+                55,
+                129045,
+                123065
+              ],
+              [
+                56,
+                129045,
+                123105
+              ]
+            ],
+            "admitted": false,
+            "hardwareIO": false,
+            "firmwareExecutedOrEmulated": false
+          },
+          "inputs": [
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111734/firmware-aerox-9-wireless-we-mouse-1.5.2.padded_bin",
+              "size": 159744,
+              "sha256": "e9ddf4ba46c94698d95ee2f36ed847ea65b532a0ebcfb317f988b28d9ce9cba0"
+            },
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111734/version.json",
+              "size": 82,
+              "sha256": "c060c6ccfb767daff19ee0e8afe4bb6c178a01c4e489ef70efc547b906759c48"
+            }
+          ],
+          "comparisonAndProvenancePins": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/release.json",
+              "size": 17960,
+              "sha256": "cda8e4c183e1ac0f741345961f1f3a69b6d4732b0b550c21d533e837909c2f9e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/REPORT.md",
+              "size": 4631,
+              "sha256": "6f4410cd90094368419ae7a87cec86fa3a3efefb9cc8034dc751c00e9261a2e3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/steelseries-next-own-source-triage/release.json",
+              "size": 29646,
+              "sha256": "3a06ab1bf6e69b822321dfa52c7de9685e3b4257297dd0fee745c304554d797c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/steelseries-next-own-source-triage/verify_we.py",
+              "size": 4861,
+              "sha256": "94d9e1860197a4aab64dea745d9f85e42577455cc21fe96ffb01733330d26d3d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/steelseries-next-own-source-triage/nav.py",
+              "size": 1024,
+              "sha256": "b21294142549bf4a520e47ef0ff2f94dd4d949180951f0f05093255f35d13726"
+            }
+          ],
+          "artifacts": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/REPORT.md",
+              "size": 10219,
+              "sha256": "423744bc072d0cd1e32af10f66a386f524241a55176f264564853e97e8967970"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/evidence.json",
+              "size": 10870,
+              "sha256": "57894d1130506398e05f2fccb7369481150d36bd0397e99135c03e97cc088df7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/nav.py",
+              "size": 1024,
+              "sha256": "b21294142549bf4a520e47ef0ff2f94dd4d949180951f0f05093255f35d13726"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/result.json",
+              "size": 3243,
+              "sha256": "67e7d82f685d51982ab6b1d41a6ccb422c6e82ed5865af1a6a88433ee02abefa"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/AB.asm",
+              "size": 446,
+              "sha256": "99763b8c6fe2c0560e81cde44c98d9551825ca12a5218c506f58c041a09e91f8"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/AB.bin",
+              "size": 36,
+              "sha256": "ff7be6d34eccd0e7fde7de9e62fe03d208a81678db522e3e509571e4c28f09ea"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/AC.asm",
+              "size": 975,
+              "sha256": "26089627595f6eaa2fc5d95805d64130b5795282987c2d1c95a48feb7281d163"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/AC.bin",
+              "size": 72,
+              "sha256": "f9df85a14941e81ea76fd6806235982f8e8ddb3b57e6619cc9fe61029c348bfa"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/AD.asm",
+              "size": 1170,
+              "sha256": "58bf0dbe86b77993a3c53e041d21dc252dddbbc25a1ef7e2a1e6abc05e1287f4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/AD.bin",
+              "size": 108,
+              "sha256": "50776068bbc610988d19d6bda54cc53c8c81ad6cb65b19026a2c8600fa8f29bf"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/AE.asm",
+              "size": 446,
+              "sha256": "6f14a459616a09927a19321808f28b02e485ee625625ba83f50f219e1a3408f1"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/AE.bin",
+              "size": 36,
+              "sha256": "9c35afc44b490b93ca9f419e13eef526ceebf1db54b0ce25b5f13fe386cbaf32"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/accessor.asm",
+              "size": 138,
+              "sha256": "81e37af41ff2d06eab84b782a0e5fd612b4ef553aaef8590dcb8824b49504a7c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/accessor.bin",
+              "size": 8,
+              "sha256": "a60303c3d0a3a49480196cdefe91bca1d6f30eb3ed5eb4284721d195072a343d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/battery-background.asm",
+              "size": 4600,
+              "sha256": "3de8b8e22e25e2f2691b6b616f99f69015f9da5d233d1fecdfd9a2df5391a11d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/battery-background.bin",
+              "size": 300,
+              "sha256": "ab559076464ce1ade07346268cf4ee1f18bacdb82927e1418df3c4990d5e6a42"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/battery-bithelpers.asm",
+              "size": 693,
+              "sha256": "942975b40d6ac5b4f23c64c6f8bf873016bc82fc14c933793bc8274c7a9e5fdf"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/battery-bithelpers.bin",
+              "size": 52,
+              "sha256": "7ba0bcd9b1d198b98d3dc089aabcea695aefddfe76faeb6754ea55d2e47090bc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/battery-init.asm",
+              "size": 2178,
+              "sha256": "73825f419abcdbd0e36f46b0dce419c77876049f09f7948a97ad68a68931c5a7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/battery-init.bin",
+              "size": 144,
+              "sha256": "8b74e11a5c367489815cbef8abbc9e747906cfc9a3ffdc72f051efe1bfc1dca0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/cached-battery.asm",
+              "size": 512,
+              "sha256": "94322cb30a5f0450ad950e96bc87775f867c318ed06d8210383fbff9816ae7bf"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/cached-battery.bin",
+              "size": 36,
+              "sha256": "df3fa7d05addba7ce9f54aede03f8f6f6b2f18ca129509f0b870c106bc6cbab5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/copy-trampolines.asm",
+              "size": 230,
+              "sha256": "b7759a8ef9f29075ac5107a223157e6ce680d7d2ac28560aed4cf13b80dab528"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/copy-trampolines.bin",
+              "size": 16,
+              "sha256": "f1edfd3f4d23feac5a0fe41b96ba331910f25c034fd15fba78e57c5f494b95fc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/dispatcher.asm",
+              "size": 1584,
+              "sha256": "bf40f636a017a6083a3723cd3883c291c8e3295ac3f079a0daf1e0159583d3e9"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/dispatcher.bin",
+              "size": 96,
+              "sha256": "cc8bde107fccb632c1b49cedc0d04c8fcaab737e67150993b799c39468117556"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/excluded-sampling93.asm",
+              "size": 725,
+              "sha256": "3d050d8b2cd662a31b78bd04313e6535b482316bdf8982a143c4a287a33e8d32"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/excluded-sampling93.bin",
+              "size": 56,
+              "sha256": "71f65b1030b6cd0067dea476675d7527f28f013e3c5e02e57a3daf515b59373b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/identity-build.asm",
+              "size": 1168,
+              "sha256": "2ccf29dd0c7a35d239cbbb5c93883ac2897726bfbabefbb36b041c64b2a81b74"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/identity-build.bin",
+              "size": 64,
+              "sha256": "980d78c54fbcd081fbde262601da1f8d66ec688dec043d52c628968a9fb450f7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/identity-get.asm",
+              "size": 1188,
+              "sha256": "dbe1ab017025460a8535700659608c2f2e1b81cdeabb65fbd1fa891ced3aa868"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/identity-get.bin",
+              "size": 80,
+              "sha256": "b966e5ae262a3a97e9f22dc475cd9197d3331cab0b5348d42ec89c152d1a4a3b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/identity-version.asm",
+              "size": 1092,
+              "sha256": "5853d8ddd0f778e6d3d1e15d71251d3f1be58127f71c328e3d487f899fc3ec05"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/identity-version.bin",
+              "size": 64,
+              "sha256": "7fa3fdadafe1a9d10cd9a1f68fd93e4c14c67173305900d907487e5efe051eae"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/main-copy.asm",
+              "size": 1871,
+              "sha256": "9c90d189f4b18e2a6c440f6a0a27dc35d07ce848cc7b3632a68ea8325b50e9b8"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/main-copy.bin",
+              "size": 160,
+              "sha256": "fb6842872262a7b684577cf9b17d769f31e56381e953c7e277636dc6370076c4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/own-table.asm",
+              "size": 441,
+              "sha256": "2c0fde8dc5a738c7fd149c671035c407a8f3791326fa06055661aaa408a25abe"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/own-table.bin",
+              "size": 492,
+              "sha256": "6657c50ec5959866fd2b6695b75e6f1899283ee2d251db497be4662f08d682a2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/own-threshold-table.asm",
+              "size": 1494,
+              "sha256": "82cbca95f31a93d5b20be4aa9cf05a67b202151647e65b8522536bc2eba8f533"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/own-threshold-table.bin",
+              "size": 84,
+              "sha256": "7cb219643b96e6a840dae4d24e8af94d3b4d4f38448169e2170c636e1d1b4f34"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/ram-copy-zero.asm",
+              "size": 636,
+              "sha256": "ae7d3c2cb96a93ca4cd833365afad329e5607b6108ff45bdb8a4d638099dd6a6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/ram-copy-zero.bin",
+              "size": 44,
+              "sha256": "81294ee2968bc3030dbe8a3ef235c0f8587c6ef003fde5602d0f9be811a487d0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-bridge.asm",
+              "size": 230,
+              "sha256": "e70486728a9f108bcf97f82ced543a561c58eda837b93196e5ab3650ed028061"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-bridge.bin",
+              "size": 16,
+              "sha256": "6d812bcc813592654294a4465cbeedd0ddbf197d2ec47519012918e9de901154"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-builder.asm",
+              "size": 884,
+              "sha256": "df67022af4415a3e7928d40859a7abf6dd55fc09fca9d2e55d8741ca799d7864"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-builder.bin",
+              "size": 52,
+              "sha256": "02dc6d6bd078727411c7c7d6b9db865d3cfe34fc965147770881e73ae15a1442"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-copy-trampoline.asm",
+              "size": 115,
+              "sha256": "320cbdae60c133cfbd975bdd6ff45db4e222bafa35ffb8a90fcc8ae76dd50a58"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-copy-trampoline.bin",
+              "size": 8,
+              "sha256": "30c65049dc26bd583e4a1be20d6ac1611140cc889483619ffcae8b59ef86de69"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-install.asm",
+              "size": 179,
+              "sha256": "bf839d6bcf9d1eb4b4e4afd9aae28de6eadb8c4e1e91abbdfe8c75a79b714c04"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-install.bin",
+              "size": 12,
+              "sha256": "c11084154b15c71f5437ae89ce213926ada2f35a54aa1ef4ed6b8e20b55c6eec"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-slot.asm",
+              "size": 408,
+              "sha256": "979acddf8737130901426064508aa3853eb64b7bed7f773c7be27b8033a8f546"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reply-slot.bin",
+              "size": 24,
+              "sha256": "a9c6af58390383b0e4927597634107b7f192d8a4c2ce09da6b1dd4983afee09b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reset.asm",
+              "size": 634,
+              "sha256": "95a77f3e5e97a15e289533471dbbf8db36383f674679add83cc549070c3b3aba"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/reset.bin",
+              "size": 40,
+              "sha256": "c5308b963ea91b55337b009fc846f34fc785a3394e409c218800fac8c4665267"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/startup-install-init.asm",
+              "size": 745,
+              "sha256": "c1de930220362c7090e48eec172f19e599d8cbea72e282bfb996c1545a8811f8"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/startup-install-init.bin",
+              "size": 68,
+              "sha256": "e60e4b774eaa5289ad801dbb9c812358e245e890ef7abe7fd22c6bf4775d08fd"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/startup-zero.asm",
+              "size": 1341,
+              "sha256": "1e81ece323f8fca6ec96480030d80e6d349b8a2d9b3bfd94f26f2481fe6433a9"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/startup-zero.bin",
+              "size": 116,
+              "sha256": "c372e1ecd2e5debefde7606123891ad519953b26819571e828aea4da49a2fdbe"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/strlen.asm",
+              "size": 242,
+              "sha256": "057f1eb933022aa76353eba430d849eaec43a1b3fd33199e726cb62cb21700be"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/strlen.bin",
+              "size": 16,
+              "sha256": "c0c3db0df44bb4ee3d99315dedec65280495b2bbedd50455938c114e3fdd180d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/vector.asm",
+              "size": 1,
+              "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/spans/vector.bin",
+              "size": 8,
+              "sha256": "83a2e0120f58a280f69cbbaafb0659d6af8b75f9ae93d9732926f96e997ae908"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/verify.log",
+              "size": 92,
+              "sha256": "f2ffa8d7bdd0d2c9fe0e7c3dd89157121cd8fca78848862ddf5d9e1efa496cdf"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-independent/verify.py",
+              "size": 9209,
+              "sha256": "34b9abcfc793ca3896d050336f18d34b15264a87b30b2e59119cc86a77a1f111"
+            }
+          ],
+          "parentVerifierExecutedOrImported": false,
+          "productionEdits": false,
+          "hardwareIO": false,
+          "firmwareExecutedOrEmulated": false
+        }
+      },
+      "usbIndependent": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-usb-independent/release.json",
+          "sha256": "691bfc3ca8da037b9f4847f679aee6c229bb918aedcc45ea5c17e4ba325dd6c0"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-usb-independent/REPORT.md",
+          "sha256": "ac012ab48bd1de4e2279fbd9475527f4027e3e5804f21d78b56f9523a3fb48cb"
+        },
+        "releaseContents": {
+          "verdict": "No demonstrated new blocker in bounded own1876 normal full64 USB route; separate host/native/runtime gates remain",
+          "checks": 294,
+          "instructionAnchors": 151,
+          "dataAnchors": 65,
+          "rawSpans": 60,
+          "literalCountPredicates": 65,
+          "sourcePins": {
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111734/firmware-aerox-9-wireless-we-mouse-1.5.2.padded_bin": "e9ddf4ba46c94698d95ee2f36ed847ea65b532a0ebcfb317f988b28d9ce9cba0",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-native-parent/release.json": "cda8e4c183e1ac0f741345961f1f3a69b6d4732b0b550c21d533e837909c2f9e",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/release.json": "4669670b924a37d2fe5fe89a593ef3489f84ac6fa0b72f6fef8c69d16b989ee8",
+            ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/aerox_9_wireless_we_mouse.scm": "8932f30bf62ddb374c60bf76cfe4a605590843565e072c37b60952ec1dbc7b2c"
+          },
+          "artifacts": {
+            "REPORT.md": "ac012ab48bd1de4e2279fbd9475527f4027e3e5804f21d78b56f9523a3fb48cb",
+            "evidence.json": "03078cdb8d8ec27cab4c4b9faa49c160ed70bbc762c73f7246d68f3cf58c14e0",
+            "freeze.py": "8849634a990b22e6768ae8b48b4fc9e2520e5f62c847f5dac210f164d56b6a17",
+            "nav.py": "dbec48b8719e600c3f76b7fb03f520a0ffb71aaa798058a8b90ce33c8eb89bc4",
+            "prepare-proof.py": "223c7159bc645c1eac8282792428389a7c47175f6e10b53f7d97df1e5d398588",
+            "result.json": "9b9ad6fc0e2d8ec71f09c2801a9a56f3d2b324e474221f51890a17ef305fada7",
+            "spans/HALactualcount.bin": "10379f1afc9bfe6f7272a3d8aa99053a4319fc487a6778a0923feed0bb38175a",
+            "spans/HALactualcount.txt": "dfdb65b60e8c5f67d4f23d97683e0ddc1a03db1ed3451f43be00533a13a3f85a",
+            "spans/HALcapacityinit.bin": "a20fca92b38143ce0644e2430d5bfa8eac295f1aa3469a37c7c25a2238c5f1d8",
+            "spans/HALcapacityinit.txt": "173b638cb58f613d077948f104f19485f11a848d7f70b2cf7e1abcbe14b654a1",
+            "spans/HALoverrun.bin": "f5fe55b24d2c49e7980416ea60ea7e9910598f56459889789828f3b2a39adc3e",
+            "spans/HALoverrun.txt": "65f2db7eab40e151c3774583710f21b676b398b7b3de2caef6458ba7bf41fdfc",
+            "spans/HALpacket.bin": "720bc45190dceabc0ce94263152dbe43ad10d6cbda54d0b1980b2c00d6dcb8f3",
+            "spans/HALpacket.txt": "81b5c5d161e28e9844b3f8451e49399d857905d5bb2c823b4225c3915789cbae",
+            "spans/HALqueue.bin": "915974f860241e2b6e22899e6134737d016de9d6613af9c7d13b17ff41617217",
+            "spans/HALqueue.txt": "94e40cc74e02e3ed4166ddb1396ea07c4b2bea6a384b9bc96e2a0997dd671cfa",
+            "spans/HALsuccessEND.bin": "1fc61bb8c2ab63dbaf54d40938c09390e2c5235fa6fb74c1a0776cca1c581229",
+            "spans/HALsuccessEND.txt": "d3ba232db8f9b3575cd7a26b4423fef8bf244d547b2ceae22b2d1777c8186353",
+            "spans/HIDdescriptor.bin": "0eedf1978b7b204689369bbabf07097f86228858867b7c80884b52dcf081d793",
+            "spans/HIDdescriptor.txt": "ed4876945c5498689e58eebdce699ffa1fae076ce5441faa36894b09bbefcb1d",
+            "spans/HIDfallback.bin": "043e32e585d2e68ecaca0e5fade5e4bf4081a2d91d7ffe88402c143ab60026f3",
+            "spans/HIDfallback.txt": "88ef4d5722da8a17c5f9b8cbe502a228721763c4a39ad1ae908aa6a4aacaaeb2",
+            "spans/HIDwrapper.bin": "837365457225165b6a5fbe69be90eab598155dedbdaea147992590c29fbf44b9",
+            "spans/HIDwrapper.txt": "6796508b5de7278684ba9ed9f8d1ea8305926645224a49602b5a64dc8372b13a",
+            "spans/RAMcopy.bin": "5db49e3e7f968b3c8dce559d8e60c4e7d049dc87fb91901a529d8d553d4fd274",
+            "spans/RAMcopy.txt": "9530686298c2e8e15d9b68b5e780777f629059559bc11e6b17d7f9cc64b8b48a",
+            "spans/SET_REPORT.bin": "38fca699c09eeab34a34e671be298a36af3e59b548c4c71ccd0e54ca399b7c5d",
+            "spans/SET_REPORT.txt": "7c9d953e37d9197263b1925d730b71cb1b2fcbfa8e09e6c6c9e287bc77739574",
+            "spans/USBbackendinit.bin": "30cf50dcf72ba5491e390db115e383866b30ab61cf11e273b4f76d8ff1fc4279",
+            "spans/USBbackendinit.txt": "8cb5e85b66d1c24867b5ee514a0d7b174d170e257ff33d0b0fc0beec3edcc291",
+            "spans/USBlifecycle.bin": "e6ef7c22882bd33470ba289e90e8cef18744af89c66f86d07a199db06f141c85",
+            "spans/USBlifecycle.txt": "d669918057d038a55598850a08ef88e97e55e7954072e5318bd3e860d39f15b2",
+            "spans/USBsetup.bin": "5682e4940b4976feee32c8c8ea15899f8261334f2c465178a444c114aa692507",
+            "spans/USBsetup.txt": "15a3b48bad209a0d8ea815047734cb48934974e1cad25d40f9b4d6a693859d4d",
+            "spans/appreceive.bin": "d3167919cbcaf321d903b68f4f8baa91ae8f1ae9b1c272b0d57e65dd7ef8be97",
+            "spans/appreceive.txt": "848c7eecaec76a9e82b1107a220482fd85f602e78f9c031146ea73e9987cceb4",
+            "spans/bridge.bin": "6d812bcc813592654294a4465cbeedd0ddbf197d2ec47519012918e9de901154",
+            "spans/bridge.txt": "5bc331e88a97b206a2946ce84b8523f264a733d9fd4a15208c625295bcc0620a",
+            "spans/bridgeinstall.bin": "c11084154b15c71f5437ae89ce213926ada2f35a54aa1ef4ed6b8e20b55c6eec",
+            "spans/bridgeinstall.txt": "29e02c2d10192c8f749e1aece64ec34d650d656ad6bd7c3c61282143e50f6be9",
+            "spans/callbackinstall.bin": "4f2b2955c0ef43240a5e358aac4d99a86593e274b56028e70d02c708ea5ebabd",
+            "spans/callbackinstall.txt": "e0083692da36ef96906558eb139b20f36d6e133faf43d76e4a6d8d73f8195cc5",
+            "spans/callbackrecords.bin": "ecf6ae4b29f7cd8be5fcd9f2d320fbd3a4c60647a51a3d136fdaf4ae7adc5b73",
+            "spans/callbackrecords.txt": "74b5263b2c3f60278c3b360250f7eac53e36650c5ca2ec90f1687b1eba0afc3a",
+            "spans/classregister.bin": "d0b1d17e580e8087214823514a59fee4924eb6f2833fc209a182072d3512c3dc",
+            "spans/classregister.txt": "822550b2372e501dc4c4060a52ca3b0993e6caa9d61f6ec99ae71ba5897d508a",
+            "spans/classtable.bin": "9f4eb95dea4f03f9f372b4436deb616e1f3e633d6c52559f8cd6ced5db6a33a4",
+            "spans/classtable.txt": "d856a1b74f689c9bea6ab347e5b42120fa372603a507b981ef998147135f3edb",
+            "spans/completion.bin": "9029ef2ebd6a0c10171f7aa0dab42a223ae1b00f1bb083b2fe3e2769a11db45c",
+            "spans/completion.txt": "4826322aa8db0985627dc49d5dc2ad428db5ebb0c9251851e521e7d8097b1626",
+            "spans/configurationGET.bin": "5408225da18d27d04e8da8e0f51c6a7bd1c4c0974b3c4acd9558d551fd61963d",
+            "spans/configurationGET.txt": "ce9a1a0b8322c3aa594f421a0337d11c327965731cf7846317dae01d28458448",
+            "spans/configurationtemplate.bin": "532b552fa28ab3fcf0184db6f9c4e725bd5af8eef5a30f8be5a9c55f5a916be3",
+            "spans/configurationtemplate.txt": "49cbaeb99f74bd3dbed9f9a9751f6475788f3560f3892735001b36d86004a1cc",
+            "spans/copytrampoline.bin": "30c65049dc26bd583e4a1be20d6ac1611140cc889483619ffcae8b59ef86de69",
+            "spans/copytrampoline.txt": "00df71fa31ee290bc7f152fba88db84d46ed7cbbbc6c2fab6a0d1f330b148790",
+            "spans/corecallback.bin": "c8f99fd37db0c6c09224d035e635ea968e4d5a4949dda2a8f5fd281652af0676",
+            "spans/corecallback.txt": "e6b04b670c94d79110a5c4be555703d34d3e2680058977f22879a436cc62f30c",
+            "spans/descriptorgetters.bin": "2221e39fb4e11d3c2411882e0ee11b18556aacb7c356c75d18305f6b81836558",
+            "spans/descriptorgetters.txt": "20b884f40bb6f463cedc9fbea7ac2368d18bc54c527687dbbc07c2464473acd5",
+            "spans/device.bin": "2edb07216ba45ed5503559a09ec3758132ea72926c2ac5e2e04aa83537a5ec19",
+            "spans/device.txt": "7f2864453c956110d368ea74f8327d9a6620c286ac96a5a4c5d0b51acb52eba9",
+            "spans/deviceGET.bin": "11035fad7276edff9251bab929ecfb68d97b73c387b9360645b7ef5d97f1d9f3",
+            "spans/deviceGET.txt": "d53eaf734649dcec00d7dec10145fd0bc5a26ac37d3f0799b79a191c43743ac8",
+            "spans/forcesend64.bin": "6ea347129c34662626fc02c8e7d04440c1d156950c445da00522c4c00c708590",
+            "spans/forcesend64.txt": "02e948f0ce3353c280a185ffeb6f70c8ae1e2494d71134ef54a0b64096e8a652",
+            "spans/interfaceGET.bin": "62f9529de18d011faf28e46b57c46f9197590390cb0697e05e44d0aeac3285b2",
+            "spans/interfaceGET.txt": "a53196c304cbca8ad5041fcb6b23f5dc72c008d849203f8a338a32bd8b002c56",
+            "spans/interfacefinder.bin": "624c70491dfdd87a044e74d6fed214243befe4858a5ccf7b4e3020e26d038808",
+            "spans/interfacefinder.txt": "252dfe1985e49370bb4cb29848ad06cef41ded438685d88015eb1275601019b9",
+            "spans/lifecycleTBB.bin": "e6bc102069a19e227f888dbda47bcad9255751c80a7052f28df478995cae4bd8",
+            "spans/lifecycleTBB.txt": "965a75f7f21e49c891f708315d6c1dff99293b2838bf31208b9816a6c84619d0",
+            "spans/main.bin": "fb6842872262a7b684577cf9b17d769f31e56381e953c7e277636dc6370076c4",
+            "spans/main.txt": "c172d1cd310a72cee641781a78c080000469087bcd1e010424c1eda47961b576",
+            "spans/mainentry.bin": "c657c0c1bca6b14d223432335efc94a4d7a77cabf0ceb0b8438b53dedf8e0e9d",
+            "spans/mainentry.txt": "902b0b61e99a7bff478fa0c7afc4b941512391b29ca1012c7f1e41a75ae10815",
+            "spans/mode.bin": "e88fbc4c0d06fa264a879fbdba2591a64f09199004dbf52c928331308e9b79bc",
+            "spans/mode.txt": "702a1de6c500fa72e30a9e380f3d5b2e910399ea0307ab76f1a1e4d58ab1df6c",
+            "spans/mode0entry.bin": "cfa41ca48fcc94e9fbf16e0486a08ceec78c11f7a8fb59a96ab1565b54ce04a0",
+            "spans/mode0entry.txt": "50d28785e5d918428bf5deb8d7d2e5616db7228c87602892e8b3f0d7a5a5224e",
+            "spans/mode1entry.bin": "b2e1960d51bd48d47f11338f19c23ece2cb82cd835a84510ad20867c10007452",
+            "spans/mode1entry.txt": "d1b084c162ed5c1eb685eedd8ea840ad1f26206964f8ad38630e2ef93d25e8b3",
+            "spans/mode2entry.bin": "94fa98c71f817354874a561ad78ef711e603876f3c6336a5e543dbe898fccbfa",
+            "spans/mode2entry.txt": "466a733f38962d76c821ccc52bfcb48db9b90dd9f3273fa591982928e335d133",
+            "spans/modegetter.bin": "921f233740489349e309d237df7589625963d86d75b3a9343817bba7e0229803",
+            "spans/modegetter.txt": "d731d189b096c20d40018d284e8e9f3a593fe233904efe16695227b9e60e9bb8",
+            "spans/normal_event.bin": "bff16bf9f99a9cac48832fd6933f4603ec7ea2f6da64b126bfb4847bf651ac78",
+            "spans/normal_event.txt": "74a6e3a913043e451daebdfe594cad7614bb3457966792c2a7dcac71d3c8fc84",
+            "spans/normalclass.bin": "11017ac4d6dbad61ca325142203a59fb425040451bfa57f679dd715cbb435ee3",
+            "spans/normalclass.txt": "6800ec2c8262ec45ae7c2953d0f4db08ae594a0baea15fd5a664274caf03ed78",
+            "spans/normaldescinitializer.bin": "ac2f5a66301f17b01bb55322313e9a3f1e300acd2d2555fc891922bbb7873998",
+            "spans/normaldescinitializer.txt": "877298c4557e5638bf2aa6fe66f778ddba17d472b19bb70e66a03b0cc491dd47",
+            "spans/normalheaderreport.bin": "cc00f9f714acd8626535363cf818f15967757c29deac000f74658c876740adac",
+            "spans/normalheaderreport.txt": "812923cec7808d703ff50d5511b634d4350fb76b50d1e6ee7320bcdd8ca7cec7",
+            "spans/normalregister.bin": "02593bca392872b6e92698fd88cb5ab3c1c7410c15d9a1db7f41764d9f5ec1ab",
+            "spans/normalregister.txt": "21d417de9335c780fc8e7eb76f39c4ef0432dd7aa1b24a38aa346086670fad1e",
+            "spans/normalreplyinstall.bin": "4a58bd436c516134fc687f3ded6d3ad72a174bffdd3f180f29f5196fdbf2c5ce",
+            "spans/normalreplyinstall.txt": "b59b44f21cdd2068d5566cf7cdeb954a2a853522f2202c4e8b1f5d5a9facd65b",
+            "spans/normalsend.bin": "55e5fb46d14667d54d53fe6db9b3a0159384a162123ab07209eb50769ae56a18",
+            "spans/normalsend.txt": "1c51f14b2d816cadceaa963aa078b486f6d2b23763f41ab205a6e146491aa61c",
+            "spans/pairgetter.bin": "36b095f7632643c220fbd7f43359221fca4b40f180e795d6c3b1a2b0f50e5098",
+            "spans/pairgetter.txt": "fb64a43cd1bd5b5942fb7f79e9a0936fa267726e2f313bafd0f1634e400345b9",
+            "spans/registeredhead.bin": "71ec6f7c9a2f9b9f87100f68b49603c2bf17408aa8ee5415afed0a3163e20b27",
+            "spans/registeredhead.txt": "13d34dbf5d2dec6d4c5b753fc01e354e2fabcdbcbf71fdf53d1719a512c11ad3",
+            "spans/replybuilder.bin": "02dc6d6bd078727411c7c7d6b9db865d3cfe34fc965147770881e73ae15a1442",
+            "spans/replybuilder.txt": "50ecf41b0f897f97817e7fd867814b844ebc775b4c55ad6bd972991a2928b7c6",
+            "spans/replyslot.bin": "a9c6af58390383b0e4927597634107b7f192d8a4c2ce09da6b1dd4983afee09b",
+            "spans/replyslot.txt": "13c6727a24a606e309357f30f3ec059c8a6ffd528549c3aaffb2f170e5471432",
+            "spans/requestsnapshot.bin": "cc8bde107fccb632c1b49cedc0d04c8fcaab737e67150993b799c39468117556",
+            "spans/requestsnapshot.txt": "10f156d362f8eb40eb2c1605b213fdec33f9f142d1387230b977cf1c2d88844c",
+            "spans/reset.bin": "c5308b963ea91b55337b009fc846f34fc785a3394e409c218800fac8c4665267",
+            "spans/reset.txt": "1056873f146f05dc6cf2729be1ad4f4bf4d1c6825631b626d75ef20d9970a275",
+            "spans/startup.bin": "52b4f8d9f05e4166382e62949e19dec0eac2e93a40beb3cc68cac51319ad0bf2",
+            "spans/startup.txt": "7bcf8f0f7bc63d0b74ad13062c2f193814e7730b7f6e6976bb6c73f91ff05181",
+            "spans/syncclass.bin": "2c2af257d28c5a14eb000569ab699d237cc545138f9c11954fc5f3701b890225",
+            "spans/syncclass.txt": "3f777be3d89376399ae02174a5be5b7d92ea816e30a92c6a1e0c64de0419944e",
+            "spans/syncdescriptorinit.bin": "6c9d5115780b9b7af6d9a5d5fa3da9dff06dc80267f7f68b12ddca20c48d668c",
+            "spans/syncdescriptorinit.txt": "0dcdaa5bc7145f3ce3a48f03678f2ce77fca51bc4b3c978395d4305fea6e0ac1",
+            "spans/syncregister.bin": "cc8662204f6a456fb660a1854a7336fb5ebd43f53af2d9606f425c866446c2c8",
+            "spans/syncregister.txt": "391d8cec7197bc2709ee441c25deed1bb4063a9b7c0d12905886fb704f11f472",
+            "spans/tablecopy.bin": "76b91ddac72f5eb78fd0a0bbc3f1807879757f98cc123d6336a22a14dc0acdc9",
+            "spans/tablecopy.txt": "224b58ef32f9ecf8529ef89f2f9e6474fb467ab6592cbbd16b35863061d6397d",
+            "spans/upperqueue.bin": "4b1a43080ab46f703e757c9ca7fd9539bed706b1167b99c821e8251c02839701",
+            "spans/upperqueue.txt": "46958a67d0dd38836c19a2c33a1a3b7e0a051e2e8ba7108cdbb7b3e4fe389b95",
+            "spans/vectors.bin": "83a2e0120f58a280f69cbbaafb0659d6af8b75f9ae93d9732926f96e997ae908",
+            "spans/vectors.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+            "verify-release.py": "1cbde09877eeeee3eb4e9c9ad39f0047d2a3a1c0ffd99de3db64128b9af22e92",
+            "verify.log": "7fc9a62e26dcd92dc5d208dce74a1c6048d758af87f5700451e618458b58d7fe",
+            "verify.py": "0fba26a87427960dfefcd8edb0c7e6cf336b12b3ee837c0a0a6e38565dce8a6d"
+          },
+          "hardwareIO": false,
+          "firmwareOrVendorExecutedOrEmulated": false,
+          "productionChanges": false,
+          "authorVerifierUsedAsOracle": false
+        }
+      }
+    }
+  },
+  "nativeBinding": {
+    "configRam": "20003f70",
+    "table": "2d428",
+    "replyBuilder": "81a864",
+    "batteryCache": "200041f0",
+    "initialSampleCount": 1,
+    "initialRingSlotsSeeded": 2,
+    "bssCacheInitiallyZero": true,
+    "cacheZeroHostObservableBeforeInit": "not established",
+    "get93Excluded": "samples; outside pure cached reads"
+  },
+  "implementation": {
+    "registered": true,
+    "stageRelease": {
+      "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-runtime-staged/release.json",
+      "sha256": "9d6d43f25a6fc705eaf8cb60f1c930c6954b0cf385310eadd8c4a7de82bd3046"
+    },
+    "appliedReceipt": {
+      "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-runtime-staged/applied.json",
+      "sha256": "dd5c35ade983210072050be60a28c120e4fd25e7c51226658ac1385f72ea98c8"
+    },
+    "files": {
+      "tests/hid-steelseries-aerox9-wireless-we-codec.test.mjs": "45ba4b4a7f64a6b181f1c2afbad4a43da7243ecce1e3142b4944cf950d43a30b",
+      "tests/hid-steelseries-aerox9-wireless-we-session.test.mjs": "4972bb7937fb875a4e828fb0b786551834d68ea744dba9b040e26edca99f75e4",
+      "tests/hid-steelseries-aerox9-wireless-we-battery.test.mjs": "49c1c1b6127a158c38a0e483aa137c017b675c2f283b888ca2dd139996fc30b9",
+      "lib/protocols/steelseries-aerox9-wireless-we-session.ts": "86d15fc91bb5cea85e46179c8083899684cc624ab53c897f97decc7909f637c5",
+      "lib/protocols/steelseries-aerox9-wireless-we-codec.ts": "0d0cc2559c5bd275b472a0892cd9534b370761285adb0108f52940c31e2b2a73",
+      "tests/helpers/steelseries-aerox9-wireless-we-device.mjs": "058ef299e7f94cdcaadb70e6735c17eed96172f9fe0d6ff7b8a08ce4e99d51c2"
+    },
+    "postApplicationTests": {
+      "protocolPassed": 95,
+      "catalogIntegrationPassed": 53,
+      "typecheck": "PASS",
+      "lintErrors": 0,
+      "lintWarnings": 0,
+      "logs": [
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-parent-tests.log",
+          "sha256": "dbaa78cb9781fc23ce8677941a9d49c1f7c72af1bd61b5092c385e433e810259"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-parent-integration.log",
+          "sha256": "a1b66e286ce7ca3bf1b5289c7e5b521e7e5831d45ab192032904bd7fd47e4271"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-parent-types.log",
+          "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-parent-lint.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "independentRuntime": {
+      "stageRelease": {
+        "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-runtime-independent/release.json",
+        "sha256": "38e21dc209d406b0c48cc72053fcc11e4f6d7b56059f94424b90746f7f246699"
+      },
+      "registeredRelease": {
+        "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-runtime-independent/registered-release.json",
+        "sha256": "e23cb35019d468a5d8881615574355427402120853cf0d28b69a0038fe504b69"
+      },
+      "registeredReleaseContents": {
+        "status": "PASS registered synthetic runtime/UI replay; physical hardware unverified",
+        "productionPins": {
+          "lib/protocols/steelseries-aerox9-wireless-we-codec.ts": "0d0cc2559c5bd275b472a0892cd9534b370761285adb0108f52940c31e2b2a73",
+          "lib/protocols/steelseries-aerox9-wireless-we-session.ts": "86d15fc91bb5cea85e46179c8083899684cc624ab53c897f97decc7909f637c5",
+          "lib/protocols/registry.ts": "6443909500eac1e330c9240223697c56509432c0865bdaf6dec285294bb8d876",
+          "lib/protocols/adapter-metadata.ts": "eab95961fd26d1418b020f6b9c2e759c49405de64f4a949ae32d116f710d76c4",
+          "components/mouse-controls/hardware-controls.tsx": "a168dda3c108700a56bdda90110243caa98173c30d6a2ffbfabbbe037dffc042",
+          "components/hardware-session.tsx": "8f5fa17c5b2210054e613890b2d37afe2670ccf76d5de9c9c55dc1013baa05df",
+          "lib/i18n.tsx": "16f4000039c8b1e8dba53b01effe75593e7341186146f0239486e0c154f0e8d5"
+        },
+        "productionSnapshotPins": {
+          "lib/protocols/steelseries-aerox9-wireless-we-codec.ts": "0d0cc2559c5bd275b472a0892cd9534b370761285adb0108f52940c31e2b2a73",
+          "lib/protocols/steelseries-aerox9-wireless-we-session.ts": "86d15fc91bb5cea85e46179c8083899684cc624ab53c897f97decc7909f637c5",
+          "lib/protocols/registry.ts": "6443909500eac1e330c9240223697c56509432c0865bdaf6dec285294bb8d876",
+          "lib/protocols/adapter-metadata.ts": "eab95961fd26d1418b020f6b9c2e759c49405de64f4a949ae32d116f710d76c4",
+          "components/mouse-controls/hardware-controls.tsx": "a168dda3c108700a56bdda90110243caa98173c30d6a2ffbfabbbe037dffc042",
+          "components/hardware-session.tsx": "8f5fa17c5b2210054e613890b2d37afe2670ccf76d5de9c9c55dc1013baa05df",
+          "lib/i18n.tsx": "16f4000039c8b1e8dba53b01effe75593e7341186146f0239486e0c154f0e8d5"
+        },
+        "sourcePins": {
+          ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/nominal-map.json": "04099fbc708e9108aa36056298c4f33033dd48accdda1b6f23c7a1d2862c2b20",
+          ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/aerox_9_wireless_we_mouse.scm": "8932f30bf62ddb374c60bf76cfe4a605590843565e072c37b60952ec1dbc7b2c",
+          ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/aerox_9_wireless_we_shared.scm": "13fc149b57d7ff8f328189557b6f341b719b82a98b7aa7cb248415c61ec779de",
+          ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/aerox_9_wireless_shared.scm": "b6b714b425c6d3af5b37b69ed7cfd68b6f87e1c67bdb6cc2bf2c69faaf0650e8",
+          ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-host/standard-boilerplate.scm": "a3f44979282a049636928501bf457b1651b8e6a9095d26abb4a2c98fcd6ba536",
+          ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/aerox_9_wireless_we_dongle.scm": "b83b4c3c5e8baf7831436af8e61d058b56f6b91c55a617e5b35bb57c7bb93321",
+          ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111734/version.json": "c060c6ccfb767daff19ee0e8afe4bb6c178a01c4e489ef70efc547b906759c48",
+          ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111734/firmware-aerox-9-wireless-we-mouse-1.5.2.padded_bin": "e9ddf4ba46c94698d95ee2f36ed847ea65b532a0ebcfb317f988b28d9ce9cba0"
+        },
+        "privatePins": {
+          "replay.mjs": "71bfefcc83bb5aa05259ea47855148da1c2901e6c744662b16bf1c623ae0431d",
+          "result-registered.json": "57643e60ac8cb381f47615fbd17951fdd9a84bf5f352d925e4e485cd3d2ddd62",
+          "REGISTERED-REPORT.md": "536161b4d05d125b3824ddf59d1e18d48479194fbbf1cb4d071c1db224fcdb5e",
+          "freeze-registered.py": "613af054d89689ca4dfb4b2ce004aa69c997b2dc103abc38de8eafea554b44fb",
+          "verify-registered-release.py": "6efabd1969bb23681ac91b3057fc71c7e06c6312fb83c3d7059ef297206bae11"
+        },
+        "stagePins": {
+          "stageRelease": "9d6d43f25a6fc705eaf8cb60f1c930c6954b0cf385310eadd8c4a7de82bd3046",
+          "applied": "dd5c35ade983210072050be60a28c120e4fd25e7c51226658ac1385f72ea98c8",
+          "originalStageRelease": "38e21dc209d406b0c48cc72053fcc11e4f6d7b56059f94424b90746f7f246699"
+        },
+        "observations": 1065,
+        "domMounts": 15,
+        "hardwareIO": false,
+        "vendorOrFirmwareExecuted": false,
+        "productionChangedByReplay": false
+      },
+      "parentReplay": {
+        "result": {
+          "status": "PASS",
+          "observations": 1065,
+          "domMounts": 15,
+          "candidate": "registered-production",
+          "sourceDictionaryPairs": 180
+        },
+        "log": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-parent-replay.log",
+          "sha256": "e38540ccf4dba31bc683a704c69e89737b3e82726a48662e8244f56396da0b42"
+        },
+        "resultPin": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox9-we-mouse-runtime-parent-replay/result-registered.json",
+          "sha256": "57643e60ac8cb381f47615fbd17951fdd9a84bf5f352d925e4e485cd3d2ddd62"
+        }
+      }
+    }
+  },
+  "readOnlyConditions": [
+    "Exact own1876 sole childlessFFC0/1 ID0 Input64/Output64/Feature512; noFeatureI/O; exclude1874/1875receiver,1877boot,ordinary185A/othermodels/Bluetooth.",
+    "Only full64 zero-padded GET90/0,90/1,AB,AD,AC0..4,AE,92; own93 samples and is excluded; allsettings/init/mode/reset/SAVE disabled.",
+    "Own noecho version6/build41 includingNUL; full64inputs, logicalprefixcomparison only; opaque persistenttails retained. Two13queryrounds with exactidentity bookends and independentAC/AD+AE; volatilebattery excluded from settings equality.",
+    "Own180raw/CPI pairs100..18000, nominalpoll0..3=>1000/500/250/125; unknownrawpreserved without UI/SCMfallback.",
+    "Owncache200041f0 low7codes1..21 plus ownhost5*(level-1); highbit chargingflag; unknownlow0/22..127 omitbothderivedfields. raw94=95%chargingtrue; code1notuniversalinitialstate.",
+    "BSS20003600..9718initiallyzeros cache; init81ce8c samplesonce81ccd0 then seedsTWO signedslots41f4/f6; host visibility of preinit0unproved. No freshsampling/cacheageclaim.",
+    "Ownnormalhost initial1000ms/spacing10ms/post100; separateboot1msnotapplicable. No vendorinitialization or safephysicaltiming guarantee.",
+    "Own normalbackend event2 installs8199e8 callback1fad1 forcing64; alternate8199d4 differs; commonnumericmodeinitializer does not proveallmodesactive. Missingreplytimesout withoutinit/modewrites.",
+    "Native successfulshortterminal0..63canretainrequesttail despiteapplicationstatic64copy; fullsoftware64doesnotprovephysicalactualcount. Coreerror/newSETUP/callbackclear limits retained.",
+    "All20writersrejectzeroI/O; reportedlabels notfullimageauthentication; nofreshness/atomicity/physicalverification claim."
+  ],
+  "normalPacing": {
+    "initialMs": 1000,
+    "spacingMs": 10,
+    "physicalMinimumClaim": false
+  },
+  "fullVerificationStatus": "Applied after successful full13 snapshot; own targeted and independent registered checks recorded separately",
+  "hardwareVerified": false,
+  "vendorCodeExecuted": false,
+  "firmwareExecutedOrEmulated": false
+}

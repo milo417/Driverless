@@ -3,6 +3,7 @@ import test, {after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
 import React from 'react';
+import {descriptor as roccatDescriptor} from './helpers/roccat-native-device.mjs';
 import {LOCAL_ADAPTERS} from '../scripts/driver-coverage.mjs';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {createServer} from 'vite';
@@ -19,12 +20,22 @@ function descriptor(adapter) {
   const collection = {usagePage:0xffff, usage:0, inputReports:[], outputReports:[], featureReports:[], children:[]};
   if (adapter.adapterId.startsWith('logitech-hidpp20-')) Object.assign(collection, {usagePage:0xff00, usage:2, inputReports:[report(17,19)], outputReports:[report(17,19)]});
   if (adapter.adapterId === 'corsair-nxp-config') Object.assign(collection,{usagePage:0xffc2,usage:4,featureReports:[report(0,64)]});
+  if (adapter.adapterId === 'glorious-v2pro-info') collection.featureReports=[report(0,64)];
+  if (adapter.adapterId === 'dell-ms3220-info') Object.assign(collection,{usagePage:0xff01,usage:1,featureReports:[report(8,31)]});
+  if (adapter.adapterId === 'moddomouse-config') Object.assign(collection,{usagePage:0xff,usage:1,featureReports:[report(2,11),report(3,23),report(10,128),report(13,15)]});
+  if (['sony-inzone-info','bequiet-info'].includes(adapter.adapterId)) Object.assign(collection,{usagePage:0xff00,usage:1,inputReports:[report(0,64)],outputReports:[report(0,64)]});
+  if(adapter.adapterId==='steelseries-rival600')Object.assign(collection,{usagePage:0xffc0,usage:1,inputReports:[report(0,32)],outputReports:[report(0,32)],featureReports:[report(0,578)]});
+  if(['steelseries-prime-wireless','steelseries-aerox9-wireless','steelseries-aerox3-wireless-gen2','steelseries-aerox5-wireless','steelseries-aerox3-wireless','steelseries-prime-mini-wireless','steelseries-aerox3-wireless-dle','steelseries-aerox9-wireless-we','steelseries-aerox5-wireless-destiny2','steelseries-aerox5-wireless-diablo4','steelseries-rival5-destiny2'].includes(adapter.adapterId))Object.assign(collection,{usagePage:0xffc0,usage:1,inputReports:[report(0,64)],outputReports:[report(0,64)],featureReports:[report(0,512)]});
+  if (adapter.adapterId === 'wallhack-info') Object.assign(collection,{usagePage:0xff1c,usage:0x92,inputReports:[report(4,63)],outputReports:[report(4,63)]});
   if (adapter.adapterId === 'rapoo-vt-config') Object.assign(collection,{usagePage:0xff00,usage:0x0e,outputReports:[report(6,64)],featureReports:[report(8,64)]});
   if (adapter.adapterId === 'asus-wired-config') Object.assign(collection,{usagePage:0xff01,usage:1,inputReports:[report(0,64)],outputReports:[report(0,64)]});
-  if (adapter.adapterId === 'roccat-kone-emp-config') Object.assign(collection,{usagePage:0xff00,usage:1,featureReports:[report(4,2),report(5,2),report(6,40)]});
+  if (adapter.adapterId === 'roccat-kone-emp-config') Object.assign(collection,roccatDescriptor());
   if (adapter.adapterId === 'valkyrie-m5-config') Object.assign(collection,{usagePage:0xffff,usage:2,featureReports:[report(0,64)]});
   if (adapter.adapterId === 'scyrox-config') Object.assign(collection,{usagePage:0xff02,usage:2,inputReports:[report(8,16)],outputReports:[report(8,16)]});
   if (adapter.adapterId === 'darmoshark-config') Object.assign(collection,{usagePage:0xff0a,usage:1,inputReports:[report(0,64)],outputReports:[report(0,64)]});
+  if (adapter.adapterId === 'incott-gseries-config') Object.assign(collection,{usagePage:0xff05,usage:1,featureReports:[report(9,8)]});
+  if (adapter.adapterId === 'pwnage-stormbreaker-v2') collection.featureReports=[report(0,64)];
+  if (adapter.adapterId === 'aula-native-eeprom') Object.assign(collection,{usagePage:0xff02,usage:2,inputReports:[report(8,16)],outputReports:[report(8,16)]});
   if (adapter.adapterId === 'mchose-mhub-config') Object.assign(collection,{usagePage:0xff01,usage:1,featureReports:[report(0x11,20),report(0x12,64)]});
   if (adapter.adapterId === 'pulsar-cmouse-config') Object.assign(collection,{usagePage:0xff02,usage:2,inputReports:[report(8,16)],outputReports:[report(8,16)]});
   if (['compx-page-config','koone-wired-config','koone-receiver-config'].includes(adapter.adapterId)) collection.featureReports = [report(0,64)];
@@ -38,6 +49,13 @@ function descriptor(adapter) {
   if (adapter.adapterId==='keychron-m6-config') Object.assign(collection,{usagePage:0xffc1,usage:1,inputReports:[report(0xb4,63),report(0xb6,20)],outputReports:[report(0xb3,63),report(0xb5,20)]});
   if (adapter.adapterId==='gwolves-htx-config') Object.assign(collection,{usagePage:0xff02,usage:2,inputReports:[report(8,16)],outputReports:[report(8,16)]});
   if (adapter.adapterId==='steelseries-rival3') Object.assign(collection,{usagePage:0xffc0,usage:1,inputReports:[report(0,32)],outputReports:[report(0,32)],featureReports:[report(0,514)]});
+  if (['steelseries-aerox3','steelseries-prime-mini','steelseries-rival3-gen2','steelseries-aerox5'].includes(adapter.adapterId)) Object.assign(collection,{usagePage:0xffc0,usage:1,inputReports:[report(0,64)],outputReports:[report(0,64)],featureReports:[report(0,514)]});
+  if (['steelseries-rival5','steelseries-prime-wired'].includes(adapter.adapterId)) Object.assign(collection,{usagePage:0xffc0,usage:1,inputReports:[report(0,64)],outputReports:[report(0,64)],featureReports:[report(0,adapter.adapterId==='steelseries-rival5'?512:642)]});
+  if (['steelseries-prime-plus','steelseries-rival310','steelseries-sensei310','steelseries-sensei-ten'].includes(adapter.adapterId)) Object.assign(collection,{usagePage:0xffc0,usage:1,inputReports:[report(0,64)],outputReports:[report(0,64)],featureReports:[report(0,adapter.adapterId==='steelseries-prime-plus'?642:262)]});
+  if (adapter.adapterId==='gwolves-htm-readback') return {vendorId:adapter.vendorId,productId:adapter.productId,collections:[
+    {...collection,usagePage:0xff00,usage:1,featureReports:[report(5,5)]},
+    {...collection,usagePage:0xff00,usage:1,featureReports:[report(6,519)]},
+  ]};
   if (adapter.adapterId==='keychron-nape-pro') Object.assign(collection,{usagePage:0xff60,usage:0x61,inputReports:[report(0,32)],outputReports:[report(0,32)]});
   if (adapter.adapterId==='zaunkoenig-m2k-m3k-config') Object.assign(collection,{usagePage:0xff00,usage:1,featureReports:[report(2,48),report(3,4)]});
   if (adapter.adapterId==='ksnake-x11-config') Object.assign(collection,{usagePage:0xff01,usage:0x10,inputReports:[report(0,64)],outputReports:[report(0,64)]});

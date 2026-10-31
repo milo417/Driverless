@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-21",
+  "status": "fixed, independently reviewed and parent reproduced",
+  "behavior": "Publish completed native SQLite backup with atomic no-overwrite hard link",
+  "sourcePins": {
+    "server/backup.mjs": "ad445f5bb7c4ff697b15807e0e3e73f1960246ab7835af0a1a5c286354052441",
+    "server/backup.test.mjs": "c21adbf9f7b54193acc3b6b9805949fda9692663a38512b73bc65950cc8a098d"
+  },
+  "validation": {
+    "correctedBaseline": {
+      "pass": 2,
+      "fail": 2
+    },
+    "regression": {
+      "pass": 4,
+      "fail": 0
+    },
+    "independentScenarios": 10,
+    "independentSubprocesses": 11,
+    "parentReproduced": true,
+    "independentPinsChecked": 8
+  },
+  "evidence": {
+    "backup-target-race": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/backup-target-race/release.json",
+      "sha256": "97c2bfff378db82e17ebd41bcff9213286af6c66dd1cf0970a46fcfc2ef51b30"
+    },
+    "backup-target-race-independent": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/backup-target-race-independent/release.json",
+      "sha256": "0027fa2b2788ee75ce4b2e595b464cf7975f32d988a57938c671e2e2ad1bf0aa"
+    }
+  },
+  "boundaries": [
+    "Disposable SQLite databases only; no production DB access",
+    "Native backup with filesystem fault/scheduling hooks",
+    "Hard links required; unsupported publication fails",
+    "No crash durability or abrupt-termination cleanup guarantee"
+  ]
+}

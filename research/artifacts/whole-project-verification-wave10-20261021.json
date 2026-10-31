@@ -1,0 +1,55 @@
+{
+  "kind": "whole-project-verify-with-isolated-real-postgresql",
+  "startedAt": "2026-10-21T14:48:22.714Z",
+  "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+  "steps": [
+    {
+      "name": "version",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "initdb",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "start",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "integration",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "stop",
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "passed": true,
+  "stopped": true,
+  "removed": true,
+  "manifestFiles": 1251,
+  "changedFiles": [],
+  "manifestUnchanged": true,
+  "finishedAt": "2026-10-21T15:04:13.726Z",
+  "testCounts": {
+    "tests": 8432,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "pass": 8432
+  },
+  "offlinePythonTests": 35,
+  "lint": {
+    "errors": 0,
+    "existingWarnings": 18,
+    "exitCode": 0
+  },
+  "scope": "Frozen project through Endgame keyboard, click and sensor controls, SQLite backup publication and API archive spawn failure fixes. Subsequent Moddomouse keyboard/sleep, Prime Wireless battery and SQLite startup race changes excluded.",
+  "sourceManifestSha256": "57ec91d8158f7d79295d8b2fdfcee0268788a8631b0f691f9076cee4c1bd013a",
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/full-verify-wave10"
+}

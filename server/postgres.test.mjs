@@ -84,3 +84,45 @@ test('PostgreSQL real database: migrations, report races, atomic reviews and cat
     finally { await cleanup.end(); }
   }
 });
+
+test('PostgreSQL real database: identical concurrent report retries have one creation result', {skip:!process.env.TEST_DATABASE_URL,timeout:30000}, async () => {
+  const schema = `mouselab_test_${crypto.randomUUID().replaceAll('-','')}`;
+  const DB = await openPostgres(process.env.TEST_DATABASE_URL,{schema,max:8});
+  const origin = 'https://mouselab.test';
+  let reads = 0, release;
+  const gate = new Promise(resolve => {release=resolve;});
+  const observed = {...DB,prepare(sql) {
+    const wrap = statement => ({...statement,bind(...values) {return wrap(statement.bind(...values));},async first() {
+      const row = await statement.first();
+      // Both requests must observe the absent UUID before either INSERT batch.
+      if (sql.startsWith('SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=') && reads<2) {
+        reads++; if (reads===2) release(); await gate;
+      }
+      return row;
+    }});
+    return wrap(DB.prepare(sql));
+  }};
+  const input = {schemaVersion:1,consentVersion:'device-report-v1',consent:true,submissionId:crypto.randomUUID(),
+    device:{...structuredClone(DEMO_DEVICE),vendorId:4660,productId:5678,productName:'Synthetic retry fixture'},
+    context:{model:'Synthetic model',connection:'wired',firmware:'1.0',notes:''}};
+  const env = {DB:observed,PUBLIC_ORIGIN:origin,RATE_LIMIT_SALT:'test-only-idempotency-salt'};
+  const submit = () => handleApi(new Request(origin+'/api/v1/reports',{method:'POST',
+    headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(input)}),env);
+  try {
+    const responses = await Promise.all([submit(),submit()]);
+    const results = await Promise.all(responses.map(async response => ({status:response.status,...await response.json()})));
+    assert.equal(reads,2);
+    assert.deepEqual(results.map(result=>result.status).sort(),[200,201]);
+    assert.deepEqual(results.map(result=>result.duplicate).sort(),[false,true]);
+    assert.equal(results[0].fingerprint,results[1].fingerprint);
+    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM reports').first()).count,1);
+    assert.equal((await DB.prepare('SELECT COUNT(*) AS count FROM devices').first()).count,1);
+    assert.equal((await DB.prepare('SELECT reports_count FROM devices').first()).reports_count,1);
+  } finally {
+    await DB.close();
+    const cleanup = new pg.Client({connectionString:process.env.TEST_DATABASE_URL});
+    await cleanup.connect();
+    try {await cleanup.query(`DROP SCHEMA "${schema}" CASCADE`);}
+    finally {await cleanup.end();}
+  }
+});

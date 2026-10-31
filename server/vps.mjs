@@ -7,6 +7,7 @@ import { handleApi } from './api.mjs';
 import { openConfiguredDatabase } from './database.mjs';
 import { importCompatibility } from './compatibility.mjs';
 import { CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
+import { resolveSitePath } from '../shared/site-routes.mjs';
 
 const root=resolve(fileURLToPath(new URL('../dist-vps/',import.meta.url)));
 if(!process.env.ADMIN_TOKEN || process.env.ADMIN_TOKEN.length<32) throw new Error('Set ADMIN_TOKEN to a random secret of at least 32 characters.');
@@ -53,14 +54,25 @@ const server=createServer({requestTimeout:20000,headersTimeout:10000},async(req,
     }
     if(process.env.API_ONLY==='1'){res.writeHead(404,securityHeaders);res.end('Not found');return;}
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,securityHeaders);res.end();return;}
-    const decoded=decodeURIComponent(url.pathname);
+    let decoded;
+    try { decoded=decodeURIComponent(url.pathname); }
+    catch { res.writeHead(400,securityHeaders);res.end('Invalid request path');return; }
     if(decoded.includes('\0')||decoded.split('/').some(p=>p.startsWith('.'))){res.writeHead(404,securityHeaders);res.end('Not found');return;}
     let filename=resolve(root,`.${decoded}`);
     if(filename!==root&&!filename.startsWith(`${root}/`)){res.writeHead(404,securityHeaders);res.end('Not found');return;}
-    try{if(!(await stat(filename)).isFile())filename=resolve(root,'index.html');}
-    catch{if(!extname(decoded))filename=resolve(root,'index.html');else{res.writeHead(404,securityHeaders);res.end('Not found');return;}}
+    const route=resolveSitePath(url.pathname);
+    let status=200;
+    if(route.kind!=='not-found') filename=resolve(root,'index.html');
+    else {
+      let exists=false;
+      try { exists=(await stat(filename)).isFile(); } catch {}
+      if(!exists) {
+        if(!extname(decoded)||decoded.startsWith('/docs/')) {filename=resolve(root,'index.html');status=404;}
+        else {res.writeHead(404,securityHeaders);res.end('Not found');return;}
+      }
+    }
     const content=await readFile(filename);
-    res.writeHead(200,{...securityHeaders,'Content-Type':types[extname(filename)]||'application/octet-stream','Cache-Control':filename.includes('/assets/')?'public, max-age=31536000, immutable':'no-cache'});
+    res.writeHead(status,{...securityHeaders,'Content-Type':types[extname(filename)]||'application/octet-stream','Cache-Control':filename.includes('/assets/')?'public, max-age=31536000, immutable':'no-cache'});
     res.end(req.method==='HEAD'?undefined:content);
   } catch(e){console.error('Request failed',e.name);if(!res.headersSent)res.writeHead(500,{'Content-Type':'application/json',...securityHeaders});res.end(JSON.stringify({error:'服务器暂时不可用。'}));}
 });

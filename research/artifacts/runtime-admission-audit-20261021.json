@@ -1,0 +1,945 @@
+{
+  "schemaVersion": 1,
+  "kind": "read-only-runtime-admission-audit",
+  "createdAt": "2026-10-21T07:26:55.794778+00:00",
+  "sourceSnapshotCounts": {
+    "registeredDrivers": 35,
+    "adapterIds": 41,
+    "contractWriteMethods": 20,
+    "unregisteredSessionSources": 22,
+    "scannedTestFiles": 208
+  },
+  "assessedMouseSessionSources": 21,
+  "exclusions": [
+    {
+      "path": "lib/protocols/via-session.ts",
+      "reason": "Keyboard runtime; outside mouse registry"
+    },
+    {
+      "scope": "AULA and Keychron M6",
+      "reason": "Registered work owned by other agents; not audited here"
+    }
+  ],
+  "scope": "Source session and original evidence triage, not a hardware acceptance audit. Snapshot classification is historical if concurrent parent integration changes registry.",
+  "rankedNextWork": [
+    {
+      "priority": 1,
+      "id": "glorious-v2pro",
+      "readiness": "closest-read-only-admission"
+    },
+    {
+      "priority": 2,
+      "id": "moddomouse",
+      "readiness": "high-value-direct-feature-followup"
+    },
+    {
+      "priority": 3,
+      "id": "inzone-r01",
+      "readiness": "high-value-read-only-first"
+    },
+    {
+      "priority": 4,
+      "id": "wallhack-m001",
+      "readiness": "high-value-read-only-first"
+    },
+    {
+      "priority": 5,
+      "id": "bequiet-r01-experimental",
+      "readiness": "high-value-source-research-first"
+    }
+  ],
+  "importantFinding": {
+    "id": "glorious-firmware-reply-discriminator",
+    "observation": "Original request opcode81 is proven. Original firmware parser checks statusa1 and bytes6..9 only; it does not prove response[5]==81. Battery response[5]==83 is explicitly checked. Do not label strict firmware81 response gating as native-proven without another source.",
+    "evidence": {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+      "bytes": 2686776,
+      "sha256": "9de8428785a7a0aee5aa965a782d41c891152411cb47051fa386ac802149bb75",
+      "spans": [
+        {
+          "startLine": 56656,
+          "endLine": 56702,
+          "byteStart": 2050609,
+          "byteEndExclusive": 2051816,
+          "sha256": "610e3e58bf12c01b836f2aee613c70dbae8fde2efb1d85850ceb1747343ad4b2"
+        },
+        {
+          "startLine": 57116,
+          "endLine": 57123,
+          "byteStart": 2069397,
+          "byteEndExclusive": 2069760,
+          "sha256": "7ad459954cfa53112c5254679e0bcb1f2dafdffea312a0e0591a2d1995751f0d"
+        }
+      ],
+      "kind": "original retained vendor text read only as data"
+    }
+  },
+  "families": [
+    {
+      "id": "arbiterstudio-r01",
+      "name": "Arbiter Studio Akitsu",
+      "sessionSource": "lib/protocols/arbiterstudio-r01-session.ts",
+      "sessionSha256": "eafda22b830dc7cbdbd944717fa03a37e4938d60e6dd9b9a4f720cd4578d2823",
+      "snapshotSha256": "eafda22b830dc7cbdbd944717fa03a37e4938d60e6dd9b9a4f720cd4578d2823",
+      "identityGate": "Source models:373e:0009/000a TD006;373e:0066/0067 Medium3950; caller chooses model, protocol and profile. No live identity admission.",
+      "descriptorGate": "Source selection input report4/feature item count64; Feature0 requests64. Caller-supplied reply hidIndex0/1 and length64/65 remain framing hypotheses.",
+      "transport": "Pure offline beginRead/completeRead replay; no HID handle or exchange provider.",
+      "identityAndReadback": "Selected source parsers, request token is offline-only; scalar wire echo/correlation missing; Small new/legacy threshold needs observed version.",
+      "userControlFit": "Would fit stages/rate/LOD/sensor controls after real framing/identity; current write templates are offline.",
+      "missingAdmissionPieces": [
+        "Resolve actual descriptor/report normalization",
+        "Prove live model/firmware/profile and Small layout discriminator",
+        "Prove scalar response association and full preserving readback",
+        "Implement real owned transport and MouseSession"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/arbiterstudio-r01.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-arbiterstudio-r01-synthetic.test.mjs"
+      ]
+    },
+    {
+      "id": "bequiet-r01-experimental",
+      "name": "be quiet! Dark Perk Ergo/Sym",
+      "sessionSource": "lib/protocols/bequiet-r01-experimental-session.ts",
+      "sessionSha256": "e362fb57e79db843ad8d5ed43873365c907ce51236ead7d10823a04511f25b54",
+      "snapshotSha256": "e362fb57e79db843ad8d5ed43873365c907ce51236ead7d10823a04511f25b54",
+      "identityGate": "Original factory373f:0003 Ergo and0005 Sym;0007 HUB and0004/0006/0008 updater excluded. Injected session only receives established numeric protocolSessionId.",
+      "descriptorGate": "Source first collection pageff00; Output0/Input64 single-frame contract. Actual full descriptor, usage and capability admission not supplied.",
+      "transport": "Injected exchange(reportId,request,AbortSignal); CRC16 and session/request/feature/command matching; no handshake or keepalive.",
+      "identityAndReadback": "Separate GET/patch/SET/GET compares modified ordinary payload; no complete all-settings atomic image. Source getConfig cache deliberately not used.",
+      "userControlFit": "Core DPI, polling and sensor/sleep settings fit existing controls; power-management/rate dependency needs explicit capability groups.",
+      "missingAdmissionPieces": [
+        "Recover source QLink open-session/feature negotiation/keepalive/close",
+        "Establish direct interface descriptor and model/firmware gate",
+        "Wrap real owned transport; reject HUB forwarding",
+        "Map five-stage known layout without substituting defaults; qualify save as unproven"
+      ],
+      "readiness": "high-value-source-research-first",
+      "priority": 5,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/bequiet-r01-iocenter.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-bequiet-r01-session.test.mjs"
+      ]
+    },
+    {
+      "id": "coolermaster-mm710",
+      "name": "Cooler Master MM710",
+      "sessionSource": "lib/protocols/coolermaster-mm710-session.ts",
+      "sessionSha256": "f7fa11e988c26eb25462e86cbcb95a5eb1d3cf541b0ed1e42aad9408c0514644",
+      "snapshotSha256": "f7fa11e988c26eb25462e86cbcb95a5eb1d3cf541b0ed1e42aad9408c0514644",
+      "identityGate": "Original native selector2516:007b interface1; constructor0100 constant is not queried firmware.",
+      "descriptorGate": "64 application bytes/65 native buffers proven; real usage page, Report ID and full descriptor not established.",
+      "transport": "Injected exchange and close only; no HID adapter.",
+      "identityAndReadback": "Two full profile/performance/order/poll/buttons cycles; each SET has independent complete readback and preserved raw bytes.",
+      "userControlFit": "Strong fit for full seven-slot X/Y editor using nonuniform100/200 grids; active stage, rate and raw response code.",
+      "missingAdmissionPieces": [
+        "Obtain exact descriptor and read firmware gate",
+        "Resolve initialization42/43 and required41 prelude lifecycle",
+        "Qualify save41/50 sequence and failure recovery",
+        "Adapt MouseSession and stable logical slot identities"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/parallel-coolermaster-masterplus-r01.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-coolermaster-mm710.test.mjs"
+      ]
+    },
+    {
+      "id": "dareu-common",
+      "name": "Dareu common logical button records",
+      "sessionSource": "lib/protocols/dareu-common-session.ts",
+      "sessionSha256": "057df592b770aba256177fdeafcace1c588c327797a951c649788b450470a3da",
+      "snapshotSha256": "057df592b770aba256177fdeafcace1c588c327797a951c649788b450470a3da",
+      "identityGate": "Synthetic deviceType0,fwType0/1/2,pid,firmware,target,wirelessFlag,epoch; no source-qualified USB model gate.",
+      "descriptorGate": "Common layer has no HID frame; separate A918X native read construction does not supply common Tg/Jm response binding.",
+      "transport": "Synthetic exchange of logical values and tags, not wire bytes; write always rejects.",
+      "identityAndReadback": "Two complete chosen key/layer tables bracket identity/profile; correlation and freshness are host metadata.",
+      "userControlFit": "Logical mouse/disabled record preview only; physical keys, wheel direction and full wire lower layer unresolved.",
+      "missingAdmissionPieces": [
+        "Prove exact Tg/Jm family and physical key set",
+        "Establish full response/framing and transport",
+        "Resolve A918/A918X label/receiver relationship independently",
+        "No reuse of blocked historic method derivations"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/dareu-r01-common-and-a918x.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-dareu-common.test.mjs"
+      ]
+    },
+    {
+      "id": "dell-dpem-163",
+      "name": "Dell DPeM1.6.3 read observer",
+      "sessionSource": "lib/protocols/dell-dpem-163-session.ts",
+      "sessionSha256": "833dce9f76ec0ba03430d6a82c2bc39f0fd08487956d0174e7dcc6b7da6b70d6",
+      "snapshotSha256": "833dce9f76ec0ba03430d6a82c2bc39f0fd08487956d0174e7dcc6b7da6b70d6",
+      "identityGate": "413c:250e MS3220 wired or413c:250c MS5120W Bluetooth; endpointKey and connectionId supplied externally.",
+      "descriptorGate": "Full native reports wired8/32bytes or Bluetooth12/16bytes, including prefix; actual collection/usage and browser normalization absent.",
+      "transport": "Injected sendFeatureQuery + receiveFeatureReport(seed), no HID ownership/open/close adapter.",
+      "identityAndReadback": "Full identity before/after; Bluetooth DPI queried twice if capability bit2; freshness/cache exclusion explicitly unproven. Wired plugin exposes no DPI.",
+      "userControlFit": "Read-only firmware/identity and limited Bluetooth DPI telemetry; no write baseline or editable controls.",
+      "missingAdmissionPieces": [
+        "Prove collection/report descriptor and physical transport",
+        "Verify native seeded Feature read semantics on browser API",
+        "Separate live freshness from cached source state",
+        "Implement read-only MouseSession; no writer based on this observer"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [],
+      "existingTestReferences": [
+        "tests/hid-dell-dpem-163-provenance.test.mjs",
+        "tests/hid-dell-dpem-163.test.mjs"
+      ]
+    },
+    {
+      "id": "gearhub-ch585",
+      "name": "Attack Shark R2 CH5853016",
+      "sessionSource": "lib/protocols/gearhub-ch585-session.ts",
+      "sessionSha256": "4a4ca2f0bf7316322327d4fa4b6ad30db539e074258a94f4572dc34677b96714",
+      "snapshotSha256": "4a4ca2f0bf7316322327d4fa4b6ad30db539e074258a94f4572dc34677b96714",
+      "identityGate": "Synthetic tuple3151:5043 ffff:2; exact internal3016; caller supplies synthetic firmware pin, fixture1234 is invented.",
+      "descriptorGate": "Explicit payload64/report65 representation; real device report normalization not admitted.",
+      "transport": "Synthetic-only per-exchange token/sequence/epoch/profile metadata and shared lease.",
+      "identityAndReadback": "66 GETs compare all8 profiles/scalars/matrices with identity/profile bookends; headerless key matrices lack proven wire profile association.",
+      "userControlFit": "DPI XY/colors,11 ordinary scalar settings and mouse remaps are engineered offline, but semantic ranges and real correlation missing.",
+      "missingAdmissionPieces": [
+        "Replace synthetic correlation with source-backed real reply isolation",
+        "Qualify firmware and descriptor",
+        "Determine real settling timing and active count semantics",
+        "Provide owned real transport/MouseSession before any registry"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/gearhub-ch585-r02.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-gearhub-ch585-r02.test.mjs"
+      ]
+    },
+    {
+      "id": "gearhub-pan1080",
+      "name": "Attack Shark R2 Pan1080",
+      "sessionSource": "lib/protocols/gearhub-pan1080-session.ts",
+      "sessionSha256": "bc771c74686be315a3601fbb8ba601e12b453b93731341c0a23e03f38a694e1b",
+      "snapshotSha256": "bc771c74686be315a3601fbb8ba601e12b453b93731341c0a23e03f38a694e1b",
+      "identityGate": "3151:4026 ffff:2 USB synthetic tuple; internal1893/3009 original R2;2285 conflict quarantined.",
+      "descriptorGate": "64-byte application payload only; actual report prefix/descriptor and settle boundaries unqualified.",
+      "transport": "Synthetic-only read/write/settle provider; source field is contract, not sandbox.",
+      "identityAndReadback": "44 GETs for8 profile DPI/key images, identity/version/options repeated; real key matrix profile echo absent.",
+      "userControlFit": "Full stored XY stage/color and safe mouse remap controls possible after physical transport; no invented receiver reuse.",
+      "missingAdmissionPieces": [
+        "Prove descriptor/normalization and firmware range",
+        "Prove correct profile for headerless keys",
+        "Define real settle timing/connection ownership",
+        "Map stored profiles in UI explicitly"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/expansion-gearhub-pan1080-r01.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-gearhub-pan1080.test.mjs"
+      ]
+    },
+    {
+      "id": "glorious-v2pro",
+      "name": "Glorious V2Pro cable information",
+      "sessionSource": "lib/protocols/glorious-v2pro-session.ts",
+      "sessionSha256": "e2729a27eb012db2789e0830c55513e38fccdc3013fc706ce80ee5e6e03ea187",
+      "snapshotSha256": "e2729a27eb012db2789e0830c55513e38fccdc3013fc706ce80ee5e6e03ea187",
+      "identityGate": "Eleven exact258a cable PIDs2011/2012/2013/2015/2017/2018/2019/201a/201b/201c/201d;2014, receivers and bootloaders excluded.",
+      "descriptorGate": "Unique Feature0 atffff:0, total512bits; descriptor pinned across lifetime.",
+      "transport": "Actual WebHID Feature send/receive, MouseSession factory/matcher, consent and shared HID closer already implemented.",
+      "identityAndReadback": "Firmware\u2192battery\u2192firmware; status/length checked, firmware equality; battery opcode83 checked. Original firmware parser does not prove response opcode81.",
+      "userControlFit": "Read-only firmware/battery with limitation text; configuration controls intentionally absent.",
+      "missingAdmissionPieces": [
+        "Resolve or explicitly document firmware reply discriminator uncertainty",
+        "Add no-success on battery-as-firmware response according to proven semantics",
+        "Formal registry/metadata/catalog/harness integration and read-only UI checks",
+        "Physical acceptance remains unobserved; do not promote config writes"
+      ],
+      "readiness": "closest-read-only-admission",
+      "priority": 1,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/glorious-core-round2.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-glorious-v2pro-info.test.mjs"
+      ]
+    },
+    {
+      "id": "havit-gamingmouse-v323",
+      "name": "HAVIT Gaming Mouse3.2.23",
+      "sessionSource": "lib/protocols/havit-gamingmouse-v323-session.ts",
+      "sessionSha256": "778e5f0a563138cbe27b8f0de08ffe79e7bbe08727280d652643e0bc23a104a8",
+      "snapshotSha256": "778e5f0a563138cbe27b8f0de08ffe79e7bbe08727280d652643e0bc23a104a8",
+      "identityGate": "Caller-supplied USB VID/PID/internalId; M1CH585 inheritance proven but full factory binding missing; other retail models unqualified.",
+      "descriptorGate": "Synthetic reportId/count64 and explicit prefix format; native RPC/WebHID wrappers differ for report0.",
+      "transport": "Synthetic sendRead/receiveRead with tickets; no real HID transport.",
+      "identityAndReadback": "40 GETs cover identity,params,profile,rate and8 DPI/key profiles; most response header association only synthetic.",
+      "userControlFit": "Read-only raw X/Y and unknown enums; no DPI physical unit conversion or product gate.",
+      "missingAdmissionPieces": [
+        "Complete exact model factory and descriptors",
+        "Prove actual response command/profile association",
+        "Qualify DPI units and firmware/layout",
+        "Real read-only transport before UI telemetry"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/havit-r01-static-readonly.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-havit-gamingmouse-v323.test.mjs"
+      ]
+    },
+    {
+      "id": "inzone-r01",
+      "name": "Sony INZONE Mouse-A/FNATIC",
+      "sessionSource": "lib/protocols/inzone-r01-session.ts",
+      "sessionSha256": "0668eb92e3ac3a8145aee4f31f08515c1da405d8f74293a7df0a7b88b0101ac8",
+      "snapshotSha256": "0668eb92e3ac3a8145aee4f31f08515c1da405d8f74293a7df0a7b88b0101ac8",
+      "identityGate": "054c:0fae USB,0faf receiver; device info returnsVID/PID,three firmware fields,currentProfile,SKU;SKU1 FNATIC.",
+      "descriptorGate": "Output0 and64-byte reports source-proven; enumerator only1collection/1input/1output, no usage/interface descriptor.",
+      "transport": "Injected send/onReport/onDisconnect; robust header/ACK matching, no browser HID wrapper or descriptor guard.",
+      "identityAndReadback": "Identity/current profile/settings GET; preview SET followed by independent10-byte settings comparison; persistence explicitly unverified.",
+      "userControlFit": "Read-only firmware/battery/current-profile settings first; preview scalar DPI/rate/LOD/motion/RGB could follow separate admission. No DPI-stage list.",
+      "missingAdmissionPieces": [
+        "Resolve exact descriptor and native usage-field values",
+        "Pin returned model/firmware and profile context in MouseSession",
+        "Keep wired selected high rates distinct from1000Hz actual fallback",
+        "Implement owned real transport; preview/save semantics remain separate"
+      ],
+      "readiness": "high-value-read-only-first",
+      "priority": 3,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/inzone-r01.md"
+      ],
+      "existingTestReferences": []
+    },
+    {
+      "id": "lenovo-lac-profile-review",
+      "name": "Lenovo Legion Accessory Central images",
+      "sessionSource": "lib/protocols/lenovo-lac-profile-review-session.ts",
+      "sessionSha256": "7133c1c991a1a2ce1c9fab8ba648134c471b85e7492ae9263cafe0b9006a7bdc",
+      "snapshotSha256": "7133c1c991a1a2ce1c9fab8ba648134c471b85e7492ae9263cafe0b9006a7bdc",
+      "identityGate": "Caller selects exact source-bound M300/M300s/M500 model images; native17ef PIDs60e4/6132/60d4 are source candidates, not session gates.",
+      "descriptorGate": "None: offline logical image lengths differ from native261/622byte allocation and runtime HID padding.",
+      "transport": "Injected image-reader callback, not transport; scopeoffline-image-review and canWritefalse.",
+      "identityAndReadback": "Reload/compare covers full image; no independently proven current hardware GET, firmware, report association or fragmentation.",
+      "userControlFit": "Useful offline profile inspection only; not live settings. Wireless sync may use host DB/defaults and auto-send.",
+      "missingAdmissionPieces": [
+        "Prove side-effect-free fresh complete GET",
+        "Resolve physical descriptor/fragments/report identity",
+        "Avoid DB cache and automatic send_profile paths",
+        "New live adapter required, not direct registration"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/lenovo-lac-r01.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-lenovo-lac-profile-image.test.mjs"
+      ]
+    },
+    {
+      "id": "microsoft-intellimouse",
+      "name": "Microsoft Classic/Pro IntelliMouse",
+      "sessionSource": "lib/protocols/microsoft-intellimouse-session.ts",
+      "sessionSha256": "8fb5e6725c1479050a8f7a27a1fb78d186fc63bc862dff5613bba1aa96629743",
+      "snapshotSha256": "8fb5e6725c1479050a8f7a27a1fb78d186fc63bc862dff5613bba1aa96629743",
+      "identityGate": "045e:0823/model5043 Classic or082a/model5046 Pro; source build14.41.137.0-x64; firmwareTag is synthetic.",
+      "descriptorGate": "Native Feature24 send and GetInputReport27 read. Classic32/32 native bytes;Pro73/41; source collection selectors are not USB report descriptors.",
+      "transport": "Synthetic-only sendFeatureReport + getInputReport; WebHID inputreport events do not establish native control GetInputReport equivalence.",
+      "identityAndReadback": "Two complete query sets and preserving readback per edit; supplied endpoint/configuration identity only.",
+      "userControlFit": "DPI/stages plus Pro shiftDPI/tail light/LOD/snap/rate fit UI after real transport proof.",
+      "missingAdmissionPieces": [
+        "Resolve browser ability to reproduce HidD_GetInputReport control-read semantics",
+        "Prove actual descriptor and firmware identity",
+        "Create physical owned transport and MouseSession",
+        "Do not silently substitute Feature GET or interrupt input"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/expansion-microsoft-intellimouse.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-microsoft-intellimouse.test.mjs"
+      ]
+    },
+    {
+      "id": "moddomouse-accel",
+      "name": "moddoMOUSE acceleration read-only",
+      "sessionSource": "lib/protocols/moddomouse-accel-session.ts",
+      "sessionSha256": "3ede25ec6cec4e1fb245f70379a006e00bb9273173c8b3a0da42fe09e30e2a92",
+      "snapshotSha256": "3ede25ec6cec4e1fb245f70379a006e00bb9273173c8b3a0da42fe09e30e2a92",
+      "identityGate": "Injected2fe3 page00ff usage1/2 and generation; identity Feature3 must show present categorya001/a002; sleeping rejected; no PID/board gate.",
+      "descriptorGate": "Source Feature15 payload25/GET26 with report prefix and identity23/24; actual full descriptor unqualified.",
+      "transport": "Injected Feature reads3/15 only, no SET; transport object claimed for lifetime.",
+      "identityAndReadback": "Read3\u219215\u21923; verifyUnchanged compares full identity and raw float bits; no firmware version grants writes.",
+      "userControlFit": "Specialized raw curve telemetry/preview needs new UI; generic settings cannot representopaque float bits/curve semantics.",
+      "missingAdmissionPieces": [
+        "Establish actual interface descriptor and common broker with ordinary session",
+        "Qualify read-only physical Feature15 behavior",
+        "Design dedicated curve inspection UI",
+        "Acceleration writes remain blocked for every firmware"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/moddomouse-acceleration-r02.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-moddomouse-accel-r02.test.mjs"
+      ]
+    },
+    {
+      "id": "moddomouse",
+      "name": "moddoMOUSE ordinary configuration",
+      "sessionSource": "lib/protocols/moddomouse-session.ts",
+      "sessionSha256": "a788666930b90ed0e4f5590d90e9a5e8581cf8557f035224b86cd8e0a7cbbdb0",
+      "snapshotSha256": "a788666930b90ed0e4f5590d90e9a5e8581cf8557f035224b86cd8e0a7cbbdb0",
+      "identityGate": "Original filter2fe3 page00ff usage1/2; udev0001/0002 access hints not full interface mapping. Feature3 requiresa001 mouse/a002 receiver categories; writer gate23bytes and major1.x.",
+      "descriptorGate": "Source Feature2 payload11,3 identity23,13 mapping15,10 expansion128; GET includes report prefix. No actual descriptor currently gates session.",
+      "transport": "Injected readFeature/writeFeature only; no WebHID open/close, physical generation broker or disconnect routing.",
+      "identityAndReadback": "Identity bookends plus full config/click/expansion before each edit and independent full GET after; preservation is strong for injected source.",
+      "userControlFit": "DPI XY,rate,LOD,angle and5mouse/keyboard bindings fit current controls; expansion mapping needs explicit board UI.",
+      "missingAdmissionPieces": [
+        "Implement exact observed root usage/report-length matching, preserving USB candidate connection as unknown",
+        "Build an owned physical handle broker with cancellation/disconnect and common close handling",
+        "Distinguish conservative 1.x writer policy from source-established universal firmware compatibility",
+        "Preserve all 11 configuration bytes and full identity/click/expansion bookends with independent GET readback"
+      ],
+      "readiness": "high-value-direct-feature-followup",
+      "priority": 2,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/expansion-moddomouse-r01.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-moddomouse-r01.test.mjs"
+      ],
+      "restrictedAdmissionReview": {
+        "scope": "Parent proposal:2fe3:0001/0002 candidates;root00ff usage1/2;Feature2 payload11,3 payload23,10 payload128,13 payload15;categorya001/a002,awake,complete observed1.x identity;ordinary configuration only.",
+        "originalContradictionFound": false,
+        "qualification": "No original-source contradiction blocks this narrower experimental adapter. PID connection roles are unknown. Strict23-byte identity is narrower than optional-tail source acceptance. Version1.x policy is not proof of every1.x firmware layout. Native UI explicitly labels lift values1/2 in mm and polling in Hz.",
+        "sleepGuard": "firmware.js constant bit0x01 and lines250\u2013251 decode deep sleep; reject it rather than accept cached receiver state.",
+        "keepalive": "sendConnectionPing in main.js is telemetry HTTP; it is not an HID keepalive prerequisite."
+      }
+    },
+    {
+      "id": "orbital-dms",
+      "name": "Orbital Pathfinder/Ghost DMS",
+      "sessionSource": "lib/protocols/orbital-dms-session.ts",
+      "sessionSha256": "6cff4c2728d50ff874be5d39801d5d05bb806df90f6e09346a41e89f2434ee86",
+      "snapshotSha256": "6cff4c2728d50ff874be5d39801d5d05bb806df90f6e09346a41e89f2434ee86",
+      "identityGate": "1915:0747/0746 V1 and080c/080b V2 body/receiver;ff0a:1 source tuple; synthetic firmwareTag.",
+      "descriptorGate": "Source Output0/Input64; no exact physical descriptor or wire freshness proof.",
+      "transport": "Synthetic-only output/send and subscribe; no browser owned transport.",
+      "identityAndReadback": "Full base/system/button/light reads and profile bookends; V2 receiver local pairedVID/PID checked; V1 receiver writes disabled.",
+      "userControlFit": "Core DPI/stages/rate/sensors fit; stored platform differences and local receiver controls need explicit identity.",
+      "missingAdmissionPieces": [
+        "Real firmware query and descriptors",
+        "Qualify route/response/checksum and no-nonce freshness",
+        "Physical handle ownership and timeout drain adapter",
+        "Do not inherit receiver admission from body or platform"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/expansion-orbital-dms.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-orbital-dms.test.mjs"
+      ]
+    },
+    {
+      "id": "realforce-r01",
+      "name": "REALFORCE M01U/M02U",
+      "sessionSource": "lib/protocols/realforce-r01-session.ts",
+      "sessionSha256": "5c2ac68177ce21d6d42ab5fe14edba9c749966f5f725b9e0e2383b3b8489a68b",
+      "snapshotSha256": "5c2ac68177ce21d6d42ab5fe14edba9c749966f5f725b9e0e2383b3b8489a68b",
+      "identityGate": "Source XML0853:014c M01U and0158 M02U interface03; caller model andfirmwareCompareHex choose layout.",
+      "descriptorGate": "Windows65-byte logical envelope00 AA AA, response00 55 55;mac buffer starts12 AA AA; actual report binding unresolved.",
+      "transport": "Transcript-only offline replay; no transport callback.",
+      "identityAndReadback": "Separate-GET replay confirms chosen field; firmware threshold0103 is caller input, not live observation.",
+      "userControlFit": "DPI/LOD/rate (M02U only) possible after complete live identity and fullsettings decoder; profile parser alone insufficient.",
+      "missingAdmissionPieces": [
+        "Resolve actual HID/IOControl route and descriptor",
+        "Read true firmware/model instead of supplied compare string",
+        "Keep Windows/mac framing separate",
+        "Implement real transport/MouseSession; persistent save intentionally disabled"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/realforce-r01.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-realforce-r01.test.mjs"
+      ]
+    },
+    {
+      "id": "redragon-native",
+      "name": "Redragon M814Pro/M816STD native",
+      "sessionSource": "lib/protocols/redragon-native-session.ts",
+      "sessionSha256": "717df9f34058fdb35fb44b0d7ed98bf688691eaac4a3e6d1f392432fd6f0fc53",
+      "snapshotSha256": "717df9f34058fdb35fb44b0d7ed98bf688691eaac4a3e6d1f392432fd6f0fc53",
+      "identityGate": "3554 mousef55e(MID7)/f511(MID26), receiverf55d/f55f orf5d5;CID23. Instance/firmware identity supplied as fixture metadata.",
+      "descriptorGate": "Native buffer includesReport8/17bytes; no complete real descriptor/report association in synthetic session.",
+      "transport": "Synthetic peer kindhost-identity/read/write with host owner/sequence/context; no HID adapter.",
+      "identityAndReadback": "Two full memory reads, nativeprofileGET and perwrite independent bytes; host-identity step not actual proven firmware GET.",
+      "userControlFit": "Stored config scalar edits could fit but raw codes, profile identity and actual transport need admission.",
+      "missingAdmissionPieces": [
+        "Replace host-identity fixture with real model/firmware queries",
+        "Prove descriptor and physical interface",
+        "Keep two native families distinct",
+        "Implement real session lifecycle and UI semantic limits"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/redragon-native-r02.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-redragon-native-r02.test.mjs"
+      ]
+    },
+    {
+      "id": "sharkoon-light2-200",
+      "name": "Sharkoon Light2 200",
+      "sessionSource": "lib/protocols/sharkoon-light2-200-session.ts",
+      "sessionSha256": "387389c2a3cf3e7a241a69783acdc32de377154e59b5e5ba2377257b698da3e6",
+      "snapshotSha256": "387389c2a3cf3e7a241a69783acdc32de377154e59b5e5ba2377257b698da3e6",
+      "identityGate": "Synthetic2ea8:2203 ff00;usage accepts anyuint16, suppliedcollectionKey.",
+      "descriptorGate": "Synthetic Input/Output64 with2partconfiguration; no exact usage or actual transport framing proven.",
+      "transport": "Synthetic-only exchange with hostrequestId/endpoint metadata.",
+      "identityAndReadback": "Two independent complete reports +version; opaque DPI/Y/color interpretation unresolved.",
+      "userControlFit": "Raw read-only image only; exposing editableDPI or semanticbuttons would invent conversions.",
+      "missingAdmissionPieces": [
+        "Resolve exact usage/report descriptors",
+        "Prove fresh part association on physical input",
+        "Resolve DPI units/Y/color/returnedbutton semantics",
+        "Add real read-only MouseSession first"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/sharkoon-r01.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-sharkoon-light2-200.test.mjs"
+      ]
+    },
+    {
+      "id": "sharkoon-sgm30w",
+      "name": "Sharkoon SGM30W",
+      "sessionSource": "lib/protocols/sharkoon-sgm30w-session.ts",
+      "sessionSha256": "84f7c1557a5c756717b7d1da2ffe430a103387205fef9d30ba6cd6a4e9fda648",
+      "snapshotSha256": "84f7c1557a5c756717b7d1da2ffe430a103387205fef9d30ba6cd6a4e9fda648",
+      "identityGate": "Synthetic260d:1190 body/1191 receiver;ff02:2, suppliedcollectionKey; receiveractive checked.",
+      "descriptorGate": "Synthetic Input/Output17,193-byte image segmentedGET; physicalreport/descriptor identity not established.",
+      "transport": "Synthetic-only exchange and localrequestId; no HID handle.",
+      "identityAndReadback": "Identity/firmware/profile +193image two fullpasses; only command association proven on source wire, no nonce.",
+      "userControlFit": "Read-only DPI/rate/rawbutton telemetry possible after descriptor and firmware gate.",
+      "missingAdmissionPieces": [
+        "Prove physical descriptor/normalization and response association",
+        "Qualify exact firmware andreceiverpairedidentity",
+        "Implement real ownership/close/cancel",
+        "Do not promote 2stable syntheticpasses to hardware freshness"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/sharkoon-r01.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-sharkoon-sgm30w.test.mjs"
+      ]
+    },
+    {
+      "id": "teevolution-controlhub",
+      "name": "Teevolution/Fantech ControlHub",
+      "sessionSource": "lib/protocols/teevolution-controlhub-session.ts",
+      "sessionSha256": "40cfaf0a820afabaa6a5bebe1c799b39b1b26e6fce1ca5af12193b0d50107293",
+      "snapshotSha256": "40cfaf0a820afabaa6a5bebe1c799b39b1b26e6fce1ca5af12193b0d50107293",
+      "identityGate": "Injectedmodel table:Terra3554 wiredf5bb/f522 receiverf520/f523,CID14 MIDs2/3/5/6; other model rows exactsourcebound. Batchcallerannotation notfirmwaregate.",
+      "descriptorGate": "Report8 body16/chunks<=10 from source; physicaldescriptor andinput checksum/nonce contract missing.",
+      "transport": "Injected exchange+quiesce, no realHID.",
+      "identityAndReadback": "Two matching0x0000..0x1affimages with repeatedmodel/fw/profile/radio checks; perchunkprecheck/write/readback; large extent is source-derived.",
+      "userControlFit": "DPI XY/rate/sensors/buttons/macros strongly engineered but storage8slots differs UI4stages, complete 6912-byte memory range has no hardware qualification.",
+      "missingAdmissionPieces": [
+        "Resolve exact Terra/Fantechmodel descriptors/firmware/connection",
+        "Resolve physical4stageactivationlimit before generic8slotUI",
+        "Prove complete allowed memory extent and timed realchunkreads",
+        "Implement ownedrealtransport; do not reuse injectedquiesce guarantee as hardware proof"
+      ],
+      "readiness": "blocked",
+      "priority": null,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/expansion-teevolution-controlhub.md",
+        "docs/reverse-engineering/expansion-fantech-controlhub.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-fantech-controlhub.test.mjs",
+        "tests/hid-teevolution-controlhub.test.mjs"
+      ]
+    },
+    {
+      "id": "wallhack-m001",
+      "name": "WALLHACK M-001",
+      "sessionSource": "lib/protocols/wallhack-m001-session.ts",
+      "sessionSha256": "9a0380b3c7049bc0e3656ef3910065249bbd4ba0f5d6561f31882ff468a60bba",
+      "snapshotSha256": "9a0380b3c7049bc0e3656ef3910065249bbd4ba0f5d6561f31882ff468a60bba",
+      "identityGate": "Original3879:1110 ff1c:92; excludesdemo0807/keyboard0806;identitymatrix8 and3chipversions;only57/40/53 experimentalwriteeligible.",
+      "descriptorGate": "Source Report4 payload63; actual Input length/interfacegeneration/body-vsreceiver descriptors unproven.",
+      "transport": "Injected exchange/settle; noHIDopen or physicallease broker.",
+      "identityAndReadback": "Fullbasic/version/profile/DPI/settings/keys/knobs with identitybookends; independentfullreadback afterA1/A5orA8/A2 and500ms.",
+      "userControlFit": "Read-onlyfirst coreDPI/polling/sensor telemetry; distinguish storedcustom knobvalue from activeeffectiveDPI. Writablemode recovery is larger problem.",
+      "missingAdmissionPieces": [
+        "Prove realdescriptor/transport correlation andconnection identity",
+        "Make physicalknob/state semantics explicit in controls",
+        "Source-backed cleanup/recovery for interruptedA1 fastmode beforewrites",
+        "Wrap boundedread-only MouseSession first; noimplicitmacroallocator"
+      ],
+      "readiness": "high-value-read-only-first",
+      "priority": 4,
+      "hardwareAcceptance": "not established",
+      "registeredByThisAudit": false,
+      "evidenceDocuments": [
+        "docs/reverse-engineering/expansion-wallhack-r01.md",
+        "docs/reverse-engineering/wallhack-m001-macros-r02.md"
+      ],
+      "existingTestReferences": [
+        "tests/hid-wallhack-macros-r02.test.mjs",
+        "tests/hid-wallhack-r01.test.mjs"
+      ]
+    }
+  ],
+  "sampledOriginalEvidence": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+      "bytes": 2686776,
+      "sha256": "9de8428785a7a0aee5aa965a782d41c891152411cb47051fa386ac802149bb75",
+      "spans": [
+        {
+          "startLine": 56656,
+          "endLine": 56702,
+          "byteStart": 2050609,
+          "byteEndExclusive": 2051816,
+          "sha256": "610e3e58bf12c01b836f2aee613c70dbae8fde2efb1d85850ceb1747343ad4b2"
+        },
+        {
+          "startLine": 57116,
+          "endLine": 57123,
+          "byteStart": 2069397,
+          "byteEndExclusive": 2069760,
+          "sha256": "7ad459954cfa53112c5254679e0bcb1f2dafdffea312a0e0591a2d1995751f0d"
+        }
+      ],
+      "kind": "original retained vendor text read only as data"
+    },
+    {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/3f923ae93c354a59-main.js",
+      "bytes": 69317,
+      "sha256": "3f923ae93c354a592cfa6e02378f5f56515f3e10627df7da8d15445e9118624f",
+      "spans": [
+        {
+          "startLine": 991,
+          "endLine": 1003,
+          "byteStart": 37147,
+          "byteEndExclusive": 37700,
+          "sha256": "2565890ddcc9845499120a62173d1515502d7460336498b9e63a6af6c80be5d0"
+        },
+        {
+          "startLine": 1161,
+          "endLine": 1192,
+          "byteStart": 43243,
+          "byteEndExclusive": 44563,
+          "sha256": "935938a6966aa682a52cd865836dd416087f08536b85a461250e51a7653049aa"
+        },
+        {
+          "startLine": 745,
+          "endLine": 758,
+          "byteStart": 27213,
+          "byteEndExclusive": 27600,
+          "sha256": "24db8db0b9107baf36b49adbf2fa2cad289c2fd4aa34f35bdfc95f8ceae86b8d"
+        },
+        {
+          "startLine": 653,
+          "endLine": 727,
+          "byteStart": 23830,
+          "byteEndExclusive": 26887,
+          "sha256": "0ed0765734421227364d5cd4fcf800ceffbb64bdd08432554742ca54355fd939"
+        },
+        {
+          "startLine": 580,
+          "endLine": 604,
+          "byteStart": 20793,
+          "byteEndExclusive": 21888,
+          "sha256": "1ed392e35ae2e0e78ce07d9a1b1200cd9ae6de77b49aaf21ddc8d52ce13b67e1"
+        }
+      ],
+      "kind": "original retained vendor text read only as data"
+    },
+    {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/31b2bdcd3cbca730-firmware.js",
+      "bytes": 40188,
+      "sha256": "31b2bdcd3cbca73077e6d455ffc0dbdd1fccce9084519f42a6881e33f44afe82",
+      "spans": [
+        {
+          "startLine": 154,
+          "endLine": 198,
+          "byteStart": 5572,
+          "byteEndExclusive": 7763,
+          "sha256": "db2364d20ac84fe8d3feece8ea55725396a831c05f4f08aa2bb1c35590cba145"
+        },
+        {
+          "startLine": 10,
+          "endLine": 13,
+          "byteStart": 401,
+          "byteEndExclusive": 508,
+          "sha256": "27acfed4fcf9cefb3068f3797cdfbb13e5b055f312917d7c24c49c40bf1e765e"
+        },
+        {
+          "startLine": 248,
+          "endLine": 252,
+          "byteStart": 10539,
+          "byteEndExclusive": 10868,
+          "sha256": "e28f09c6f8de66b04d241ef3f74a38ba90b3548a3b668d597457125a7d341a65"
+        }
+      ],
+      "kind": "original retained vendor text read only as data"
+    },
+    {
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "bytes": 3649407,
+      "sha256": "927fe739f427ef7cec854a402a421738c765c421cd8c227fa450fae317d0812a",
+      "spans": [
+        {
+          "id": "web-direct-identities",
+          "byteStart": 3007059,
+          "byteEndExclusive": 3008419,
+          "sha256": "a994eb138831944084e85dd2957d05ba43e60e5cf46fb9cc01bb20c6245610b2"
+        },
+        {
+          "id": "web-hid-transport",
+          "byteStart": 1540761,
+          "byteEndExclusive": 1543451,
+          "sha256": "6c97a8f444fccc2138d6ded80cb2f4be67a8ca82aada5f96b3a3b1b9a3d4a0db"
+        },
+        {
+          "id": "web-packet",
+          "byteStart": 2889019,
+          "byteEndExclusive": 2896819,
+          "sha256": "eb5175a7f23661a05644f3eadf877fc4b57354e9db66a5c3413df0a39fe32862"
+        }
+      ],
+      "sourceIndex": "output/reviews/brand-parallel-20260912/pro/bequiet-r01/SOURCE_EVIDENCE.json",
+      "kind": "original retained vendor text read only as data"
+    },
+    {
+      "path": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "bytes": 1823199,
+      "sha256": "08a7f4f6e49b3cc3179ad3d096ae51b4c01c134d5aaa14836ca3197ef8116e86",
+      "spans": [
+        {
+          "id": "class-zo",
+          "byteStart": 88381,
+          "byteEndExclusive": 88817,
+          "sha256": "c4ccb229c6e22a46bc52997f85d2d0d1cc6ca83574eb0f86e66c94e74b38fc98"
+        },
+        {
+          "id": "class-Al",
+          "byteStart": 125295,
+          "byteEndExclusive": 125951,
+          "sha256": "b14a4ca35c089af10fa275d3bcdffa0e9d1a7ab60f7ffb5ffd8acfac22746b55"
+        },
+        {
+          "id": "interface-predicate",
+          "byteStart": 396400,
+          "byteEndExclusive": 396730,
+          "sha256": "4b0932f1772e5ee1b5c6ba15e21d8ba38fcc26f4005bb3c3049e4f3e7ab78fc6"
+        }
+      ],
+      "sourceIndex": "output/reviews/brand-parallel-20260912/pro/inzone-r01/SOURCE_EVIDENCE.json",
+      "kind": "original retained vendor text read only as data"
+    },
+    {
+      "path": ".mouselab-local/oem-expansion-20260912/wallhack/web/75fd0ef8964b-index-CoWlRbk1.js",
+      "bytes": 1409996,
+      "sha256": "9e35366bfa2c0649d2699982cf2945c9c0f3b71ac0b967cd53e6b1e3b2d795ee",
+      "spans": [
+        {
+          "id": "mouse-selector",
+          "byteStart": 536494,
+          "byteEndExclusive": 536631,
+          "sha256": "bfaed409b5cb85a0b757aa158b0d0b7837c18be15ac088add52ee245d388eebf"
+        }
+      ],
+      "kind": "original retained vendor text read only as data"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "RUNTIME-SURFACE.md",
+      "sha256": "cfcd0716f2f5c7d25c75575249f730961c8fff5e829e6b33a7b9da688332e2d5"
+    },
+    {
+      "path": "research/generated/runtime-surface.json",
+      "sha256": "cde6ad5f1db2abafb278c06fc7bd98e3069b931b892eb815e3a0d32d70959475"
+    },
+    {
+      "path": "docs/reverse-engineering/arbiterstudio-r01.md",
+      "sha256": "d9904b94c993025806cbfc0eed8e2828fc853f6d3763028949bafae349341f44"
+    },
+    {
+      "path": "docs/reverse-engineering/bequiet-r01-iocenter.md",
+      "sha256": "f654ec3dec86df9edbefcf8dea5aea479ac044d9e6273e7e953896f73b2ef266"
+    },
+    {
+      "path": "docs/reverse-engineering/dareu-r01-common-and-a918x.md",
+      "sha256": "ab2fe98d1f6a6f68ec8afbe161302c268cb339c11b6e18cb7b1a3c3d75b17304"
+    },
+    {
+      "path": "docs/reverse-engineering/expansion-fantech-controlhub.md",
+      "sha256": "b283e69a150cbf172a1b53e55df5989e9820db642e7d9f2fa33124d861097f25"
+    },
+    {
+      "path": "docs/reverse-engineering/expansion-gearhub-pan1080-r01.md",
+      "sha256": "519cdce2cbce07cf98da11996f9ecf96d7476b9d1e138a14dc66179ee981fa82"
+    },
+    {
+      "path": "docs/reverse-engineering/expansion-microsoft-intellimouse.md",
+      "sha256": "b596da1345c357b2400a95a2ac391bac6840cdbc901af356e9ed647e60140fdf"
+    },
+    {
+      "path": "docs/reverse-engineering/expansion-moddomouse-r01.md",
+      "sha256": "36f90dab1891df85757801ce80bf3f9980c5de83339b192d84c8c0f809a75b80"
+    },
+    {
+      "path": "docs/reverse-engineering/expansion-orbital-dms.md",
+      "sha256": "ece10591a531e599d3a5c9b5f4aadac35f30596144256cbd59fa21fa1ffc3788"
+    },
+    {
+      "path": "docs/reverse-engineering/expansion-teevolution-controlhub.md",
+      "sha256": "1ba424f833a4d6c3fecf2ab5fa68afcb836ecf6cfea8044131b3953ae11eebde"
+    },
+    {
+      "path": "docs/reverse-engineering/expansion-wallhack-r01.md",
+      "sha256": "beff015d3403a6ccaed52870bcc53950fe1fbd8bb72bdd15fa000f33f1e3a224"
+    },
+    {
+      "path": "docs/reverse-engineering/gearhub-ch585-r02.md",
+      "sha256": "1ad76e4c18ad68bc134ad27e44e12a7080cbf7130e3ec4993c90a12008ad1012"
+    },
+    {
+      "path": "docs/reverse-engineering/glorious-core-round2.md",
+      "sha256": "b7a5044db376f6a60970b35cb684986cd748c3af768dd4ce9a21ed9a0acd97e3"
+    },
+    {
+      "path": "docs/reverse-engineering/havit-r01-static-readonly.md",
+      "sha256": "045f79ea9ed37d13580467831dd024b1f54a07ef2d8587214fe4e3eb82d105d4"
+    },
+    {
+      "path": "docs/reverse-engineering/inzone-r01.md",
+      "sha256": "ccceffd59a48fe8aa0a217241f59fc2a009090dedb0a590bcbfceae8c5354db8"
+    },
+    {
+      "path": "docs/reverse-engineering/lenovo-lac-r01.md",
+      "sha256": "25f0dd908d86f43705612b6cd36db2a94bbe50a46e5596e72efa9b7414142baf"
+    },
+    {
+      "path": "docs/reverse-engineering/moddomouse-acceleration-r02.md",
+      "sha256": "4c463da6ded6d96a8dd4f297c00199aade543e5faba86b8077712c9d14b9aac1"
+    },
+    {
+      "path": "docs/reverse-engineering/parallel-coolermaster-masterplus-r01.md",
+      "sha256": "4170f0da8478334dc6fb213fb6bebbd8be1ccf6baea07d48284aeb0ac8811538"
+    },
+    {
+      "path": "docs/reverse-engineering/realforce-r01.md",
+      "sha256": "88ea5940e9206d63d82d76c063ab78c56f774838cd197e439d44025de151b3d9"
+    },
+    {
+      "path": "docs/reverse-engineering/redragon-native-r02.md",
+      "sha256": "af2d3e0263a6c5ebd73ecbdd4352cadceb15aa5f9502be454025105bbe5a8f09"
+    },
+    {
+      "path": "docs/reverse-engineering/sharkoon-r01.md",
+      "sha256": "717c9a78ddf58a020b6c112deb2e0af09f5aff6806f8bba0965950d1d465c63b"
+    },
+    {
+      "path": "docs/reverse-engineering/wallhack-m001-macros-r02.md",
+      "sha256": "7a32fa430f56a9efc1ed6baa8585c4c88d7792ab1465e5800320da5c33b2b875"
+    }
+  ],
+  "safety": {
+    "vendorCodeExecuted": false,
+    "hardwareAccessed": false,
+    "runtimePromotions": 0,
+    "sourceFilesModified": false
+  },
+  "limitations": [
+    "No full reanalysis of every original vendor binary",
+    "Existing test references denote source-literal links; this audit did not rerun those tests",
+    "Synthetic metadata does not establish wire transaction IDs, firmware compatibility or freshness",
+    "No candidate is hardware accepted by this report"
+  ]
+}

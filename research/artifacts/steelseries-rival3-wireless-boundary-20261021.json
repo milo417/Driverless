@@ -1,0 +1,1140 @@
+{
+  "schemaVersion": 1,
+  "scope": "ordinary-rival3-wireless-source-admission-boundary",
+  "date": "2026-10-21",
+  "status": "not-admitted-selected-radio-peer-identity-and-queue-association-incomplete",
+  "identity": {
+    "vendorId": "1038",
+    "productId": "1830",
+    "excluded": [
+      "boot1831",
+      "Bluetooth",
+      "wirelessGen2",
+      "wiredRival3"
+    ],
+    "control": {
+      "interface": 3,
+      "usagePage": "ffc0",
+      "usage": 1,
+      "input": {
+        "reportId": 0,
+        "bytes": 64
+      },
+      "output": {
+        "reportId": 0,
+        "bytes": 64
+      },
+      "featureAdvertisedBytes": 514
+    }
+  },
+  "phases": [
+    {
+      "name": "rival3-wireless-native",
+      "checks": 343,
+      "parentReproduced": true,
+      "sources": [
+        {
+          "key": "mouse",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111664/firmware-rival-3-wireless-mouse-v1.04.bin",
+          "bytes": 73728,
+          "sha256": "dafe67c1216f8ca4bd6da1ad6c03a4647285f760cd0976a69204615cf640968d"
+        },
+        {
+          "key": "nordic",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111664/nordic-dongle-firmware-rival-3-wireless-v1.04.bin",
+          "bytes": 36864,
+          "sha256": "f883eca942633d058c2e3f913cfb362e49ba378ef4bb97232efb452757d41afc"
+        },
+        {
+          "key": "holtek",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111664/holtek-dongle-firmware-rival-3-wireless-v1.04.bin",
+          "bytes": 16384,
+          "sha256": "8e20cf31036b217b2de87bb9e3c0f6300625f1aed32181fbf09c449a53f97860"
+        },
+        {
+          "key": "version",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111664/version.json",
+          "bytes": 78,
+          "sha256": "1c3fe9d3a16afce327ba7bb67707b17780059d9e74931d816ac3d77a15d9d91e"
+        },
+        {
+          "key": "host",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-3-wireless.scm",
+          "bytes": 43120,
+          "sha256": "0ff50b71602254dc37593891c29c7d8aab8d8bbc15829fd234e671defb80578e"
+        },
+        {
+          "key": "hostEncrypted",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/rival-3-wireless.edevice",
+          "bytes": 58603,
+          "sha256": "0569e810df2ce9c3fb636bab88c377acdc27e1844a6892a7b52531625dc87ff1"
+        },
+        {
+          "key": "unitsEncrypted",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/truemove-air.edevice",
+          "bytes": 7810,
+          "sha256": "afff9304bfb47f0e43e770f686928b556ac23efbc572c175e5756579e98dc447"
+        },
+        {
+          "key": "units",
+          "path": ".mouselab-local/strengthen-goal-20261021/rival3-wireless-native/truemove-air.scm",
+          "bytes": 5607,
+          "sha256": "49b202d2272f3d9eb1613ce1901df68551d60b7b9bae74a0f64e9b51f48cff19"
+        },
+        {
+          "key": "engine",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/SteelSeriesEngine.exe",
+          "bytes": 16510008,
+          "sha256": "57edf7615097fe9ce0a6f9ec1f2e1325513c706be7fe8219df7d7d0b6dcfc2ff"
+        },
+        {
+          "key": "unpacker",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/steelpatcher/ggpatcher/descriptor.py",
+          "bytes": 21275,
+          "sha256": "5cfa02bbad7199a70a3932f7c89db4d65e9d71ae428aed7151941d8abcd50993"
+        }
+      ],
+      "nativeSpans": [
+        {
+          "image": "mouse",
+          "name": "vector",
+          "fileRange": [
+            0,
+            64
+          ],
+          "vaRange": [
+            "0x19000",
+            "0x19040"
+          ],
+          "sha256": "e67856289a13aaa4615e7b6df6b7980fa060fc2eca93ebfcc1a98d8c0d515e40"
+        },
+        {
+          "image": "mouse",
+          "name": "reset",
+          "fileRange": [
+            50464,
+            50504
+          ],
+          "vaRange": [
+            "0x25520",
+            "0x25548"
+          ],
+          "sha256": "656f11faae14bb62866bc927a28d5512219e982eadd4a40b80393efd71b77648"
+        },
+        {
+          "image": "mouse",
+          "name": "own-name",
+          "fileRange": [
+            70472,
+            70501
+          ],
+          "vaRange": [
+            "0x2a348",
+            "0x2a365"
+          ],
+          "sha256": "6fbad6b30b2be5eafc83d9b57fd2a094a66fa02f7fb5ee5c3d9126f0ffc9c62f"
+        },
+        {
+          "image": "mouse",
+          "name": "command-table",
+          "fileRange": [
+            71508,
+            72048
+          ],
+          "vaRange": [
+            "0x2a754",
+            "0x2a970"
+          ],
+          "sha256": "b0440c222d4a92f948cf4ea99b0a6a7733b7292310efcb75118d5b20302f21ad"
+        },
+        {
+          "image": "mouse",
+          "name": "command-router",
+          "fileRange": [
+            21372,
+            21460
+          ],
+          "vaRange": [
+            "0x1e37c",
+            "0x1e3d4"
+          ],
+          "sha256": "04812d500ded8b3a4eb61090e08c749c104b6bddf9a6bd1cc81293fe4df5b8f1"
+        },
+        {
+          "image": "mouse",
+          "name": "firmware-get90",
+          "fileRange": [
+            33768,
+            33778
+          ],
+          "vaRange": [
+            "0x213e8",
+            "0x213f2"
+          ],
+          "sha256": "6167ef2415355b96ada1f7a8a3280b1344f11be3b929586bf9e153fdd477e35a"
+        },
+        {
+          "image": "mouse",
+          "name": "dpi-getA0",
+          "fileRange": [
+            9458,
+            9524
+          ],
+          "vaRange": [
+            "0x1b4f2",
+            "0x1b534"
+          ],
+          "sha256": "0d77f865918b36fce5530457603d522c2489ff370b94eb645d5fdbbae0a47d18"
+        },
+        {
+          "image": "mouse",
+          "name": "active-get96",
+          "fileRange": [
+            33644,
+            33664
+          ],
+          "vaRange": [
+            "0x2136c",
+            "0x21380"
+          ],
+          "sha256": "b03001ca318edc86471ec19e9fe1e5a412ce35e9c0c10000910dcafff3249f1a"
+        },
+        {
+          "image": "mouse",
+          "name": "dpi-slot-get95",
+          "fileRange": [
+            33664,
+            33696
+          ],
+          "vaRange": [
+            "0x21380",
+            "0x213a0"
+          ],
+          "sha256": "eb66b55d7d50afbd855ceda9dd1590cb85fd65b57a709aba3163360267d4b1c8"
+        },
+        {
+          "image": "mouse",
+          "name": "poll-get97",
+          "fileRange": [
+            34380,
+            34394
+          ],
+          "vaRange": [
+            "0x2164c",
+            "0x2165a"
+          ],
+          "sha256": "29da81ce00e796169ba73e40cd35cd9217d5f380b5c9684f727559b13085f553"
+        },
+        {
+          "image": "mouse",
+          "name": "poll-effective-get",
+          "fileRange": [
+            27344,
+            27376
+          ],
+          "vaRange": [
+            "0x1fad0",
+            "0x1faf0"
+          ],
+          "sha256": "7ab43b7651a5a048538daba7ff0b90122df7382c259e469817766544c4623ccd"
+        },
+        {
+          "image": "mouse",
+          "name": "poll-period-dispatch",
+          "fileRange": [
+            27260,
+            27316
+          ],
+          "vaRange": [
+            "0x1fa7c",
+            "0x1fab4"
+          ],
+          "sha256": "fbe3ad97a2c7dc87b3cca11f1b389ac91a2834a362239c721cffd80eeea93f7e"
+        },
+        {
+          "image": "mouse",
+          "name": "power-GET-AB-side-effect",
+          "fileRange": [
+            10570,
+            10676
+          ],
+          "vaRange": [
+            "0x1b94a",
+            "0x1b9b4"
+          ],
+          "sha256": "abf7cb18f7032ee652b58a07ce248fd3b414cb5b30606aead2735aa9b8f01e1f"
+        },
+        {
+          "image": "mouse",
+          "name": "pairing-GET-AF-init",
+          "fileRange": [
+            10478,
+            10544
+          ],
+          "vaRange": [
+            "0x1b8ee",
+            "0x1b930"
+          ],
+          "sha256": "0fb54d0da23126063712776c9af0c5f091d086c5483e1c3dd631b9c9e17f2c65"
+        },
+        {
+          "image": "mouse",
+          "name": "pairing-init",
+          "fileRange": [
+            35078,
+            35312
+          ],
+          "vaRange": [
+            "0x21906",
+            "0x219f0"
+          ],
+          "sha256": "08e88cbe2ccf196b7e31e99b4c2b2123e442c7fdc0a35c3e094ff1ab61fe7ea9"
+        },
+        {
+          "image": "mouse",
+          "name": "serial-GET-A3",
+          "fileRange": [
+            33860,
+            33916
+          ],
+          "vaRange": [
+            "0x21444",
+            "0x2147c"
+          ],
+          "sha256": "06237b1cb397f2de769535d24c3f4f171728c5b1073a1b19a0a1adbef701f9b9"
+        },
+        {
+          "image": "nordic",
+          "name": "vector",
+          "fileRange": [
+            0,
+            64
+          ],
+          "vaRange": [
+            "0xb000",
+            "0xb040"
+          ],
+          "sha256": "a125dd3bbfd7fb135f93a4b2f423998ad4fa8cc27670219637a9f9acb62199ce"
+        },
+        {
+          "image": "nordic",
+          "name": "reset",
+          "fileRange": [
+            868,
+            908
+          ],
+          "vaRange": [
+            "0xb364",
+            "0xb38c"
+          ],
+          "sha256": "e0f2c5eb67ab0046542f4653a918944ae29ed39195428e3871824152399716f9"
+        },
+        {
+          "image": "nordic",
+          "name": "command-table",
+          "fileRange": [
+            35700,
+            36000
+          ],
+          "vaRange": [
+            "0x13b74",
+            "0x13ca0"
+          ],
+          "sha256": "b39465569d4a8211aa07036010a693cfefacdbc1fad4ea0f98e0c0e9015429ed"
+        },
+        {
+          "image": "nordic",
+          "name": "firmware-getD0",
+          "fileRange": [
+            8876,
+            8886
+          ],
+          "vaRange": [
+            "0xd2ac",
+            "0xd2b6"
+          ],
+          "sha256": "6167ef2415355b96ada1f7a8a3280b1344f11be3b929586bf9e153fdd477e35a"
+        },
+        {
+          "image": "nordic",
+          "name": "online-getE8",
+          "fileRange": [
+            8856,
+            8872
+          ],
+          "vaRange": [
+            "0xd298",
+            "0xd2a8"
+          ],
+          "sha256": "05b751d255f0e3e746d0a5d644a6e1d6755ee5ba111edf91702872b90e2bffb6"
+        },
+        {
+          "image": "nordic",
+          "name": "status-writer",
+          "fileRange": [
+            10558,
+            10656
+          ],
+          "vaRange": [
+            "0xd93e",
+            "0xd9a0"
+          ],
+          "sha256": "c500e7875011a577d47c03f65eb168c246096b214f69c249209167198c324a9b"
+        },
+        {
+          "image": "nordic",
+          "name": "status-event-caller",
+          "fileRange": [
+            23772,
+            23864
+          ],
+          "vaRange": [
+            "0x10cdc",
+            "0x10d38"
+          ],
+          "sha256": "bab3d8fc03e83b36788fe6fefff66fd449c8243db8083a73b90443f20ad89ac0"
+        },
+        {
+          "image": "nordic",
+          "name": "local-or-forward-routing",
+          "fileRange": [
+            8304,
+            8436
+          ],
+          "vaRange": [
+            "0xd070",
+            "0xd0f4"
+          ],
+          "sha256": "b297668b42597e10876fe91f9046abfc991d77bfdca57afd91ad949793e6fe15"
+        },
+        {
+          "image": "nordic",
+          "name": "radio-reply-queue-to-output",
+          "fileRange": [
+            8436,
+            8490
+          ],
+          "vaRange": [
+            "0xd0f4",
+            "0xd12a"
+          ],
+          "sha256": "0b6350d6c772745ebdd3a97c94eb12a436e35e474d153c2fb23b6b5db8f6a327"
+        },
+        {
+          "image": "nordic",
+          "name": "local-read-dispatch",
+          "fileRange": [
+            8690,
+            8840
+          ],
+          "vaRange": [
+            "0xd1f2",
+            "0xd288"
+          ],
+          "sha256": "ce2f0385b7151ae1e766a416557a50e314e3c296ac02a669cc8753d99b47cbc9"
+        },
+        {
+          "image": "nordic",
+          "name": "output-SPI-envelope",
+          "fileRange": [
+            14184,
+            14258
+          ],
+          "vaRange": [
+            "0xe768",
+            "0xe7b2"
+          ],
+          "sha256": "a66cea88321baeac85ec85f778655304a6062aa8a8460bd3dd3e6dd1d5d50bd5"
+        },
+        {
+          "image": "nordic",
+          "name": "poll-getD7",
+          "fileRange": [
+            6472,
+            6488
+          ],
+          "vaRange": [
+            "0xc948",
+            "0xc958"
+          ],
+          "sha256": "db16bddc0281d94396b6747c044907a223961c97770ff5d48f9b91aa9b7dd7af"
+        },
+        {
+          "image": "nordic",
+          "name": "pairing-GET-EF-init",
+          "fileRange": [
+            6716,
+            6752
+          ],
+          "vaRange": [
+            "0xca3c",
+            "0xca60"
+          ],
+          "sha256": "57f2acf416aa3276a2f91503194f72e58f8d8e25b7514bf36013378ac036c44c"
+        },
+        {
+          "image": "nordic",
+          "name": "pairing-init",
+          "fileRange": [
+            12016,
+            12236
+          ],
+          "vaRange": [
+            "0xdef0",
+            "0xdfcc"
+          ],
+          "sha256": "9753251a2334540b0d089b06003495853976557965a14184069db9cd067f56d7"
+        },
+        {
+          "image": "holtek",
+          "name": "vector",
+          "fileRange": [
+            0,
+            64
+          ],
+          "vaRange": [
+            "0x8000",
+            "0x8040"
+          ],
+          "sha256": "9cd307b24f76526c0f4dc8436ace2675a38d45728811a15596a5953f0d22281d"
+        },
+        {
+          "image": "holtek",
+          "name": "reset",
+          "fileRange": [
+            14804,
+            14864
+          ],
+          "vaRange": [
+            "0xb9d4",
+            "0xba10"
+          ],
+          "sha256": "7c50aedfd7209596b8cc1c91bfdcc6a41abab3c7774ad4cf931c3600acc8d8ec"
+        },
+        {
+          "image": "holtek",
+          "name": "reset-literals",
+          "fileRange": [
+            14972,
+            15004
+          ],
+          "vaRange": [
+            "0xba7c",
+            "0xba9c"
+          ],
+          "sha256": "39c9f4fa87bd0573021c5ec46d406b27fadc7b20eba0ad8d63be73c898406c31"
+        },
+        {
+          "image": "holtek",
+          "name": "descriptor-object-binding",
+          "fileRange": [
+            6532,
+            6584
+          ],
+          "vaRange": [
+            "0x9984",
+            "0x99b8"
+          ],
+          "sha256": "c4823488a34a77f5353f5aaae4b9e6287f579cd09e232ac0f2c0911c769589e0"
+        },
+        {
+          "image": "holtek",
+          "name": "report-descriptor-binding",
+          "fileRange": [
+            3236,
+            3492
+          ],
+          "vaRange": [
+            "0x8ca4",
+            "0x8da4"
+          ],
+          "sha256": "58577dc595622f17d6c527b48d1fad044883fce44a19f9d27ff1ec5d2b060a46"
+        },
+        {
+          "image": "holtek",
+          "name": "USB-device",
+          "fileRange": [
+            15900,
+            15918
+          ],
+          "vaRange": [
+            "0xbe1c",
+            "0xbe2e"
+          ],
+          "sha256": "6f1a8fec055b779246ee17a7186639504f93e946da1c9ec3235fb7c769328fd7"
+        },
+        {
+          "image": "holtek",
+          "name": "USB-config",
+          "fileRange": [
+            15920,
+            16029
+          ],
+          "vaRange": [
+            "0xbe30",
+            "0xbe9d"
+          ],
+          "sha256": "1d65e20a4e70801cd0cab77526326166499403613b265fd6188ae8d37001cf1a"
+        },
+        {
+          "image": "holtek",
+          "name": "mouse-report",
+          "fileRange": [
+            15652,
+            15732
+          ],
+          "vaRange": [
+            "0xbd24",
+            "0xbd74"
+          ],
+          "sha256": "be91f4fca39af067a92423980b6395ad2dffc3e4e0140f553c3eb7c39c2c7f4d"
+        },
+        {
+          "image": "holtek",
+          "name": "keyboard-consumer-report",
+          "fileRange": [
+            15732,
+            15826
+          ],
+          "vaRange": [
+            "0xbd74",
+            "0xbdd2"
+          ],
+          "sha256": "bdf04e1224d870475420ed22f9d97f430e9d78df307912251a443510ccfa1ae1"
+        },
+        {
+          "image": "holtek",
+          "name": "sync-report",
+          "fileRange": [
+            15828,
+            15858
+          ],
+          "vaRange": [
+            "0xbdd4",
+            "0xbdf2"
+          ],
+          "sha256": "21d7b085f15a4e0dbe0f7600f598da1369220c2a198473326b4999ec6459a5c9"
+        },
+        {
+          "image": "holtek",
+          "name": "control-report",
+          "fileRange": [
+            15860,
+            15897
+          ],
+          "vaRange": [
+            "0xbdf4",
+            "0xbe19"
+          ],
+          "sha256": "36f0f8589f0873e7dc962d533f7da142a8511050a6a72991bc66e75f1249849c"
+        },
+        {
+          "image": "holtek",
+          "name": "command-demux",
+          "fileRange": [
+            572,
+            728
+          ],
+          "vaRange": [
+            "0x823c",
+            "0x82d8"
+          ],
+          "sha256": "fb488ac5095c4b37b4de198eaaea91082c21261f23d587ee881bb856133edb8f"
+        },
+        {
+          "image": "holtek",
+          "name": "normal-vs-feature-buffer",
+          "fileRange": [
+            728,
+            812
+          ],
+          "vaRange": [
+            "0x82d8",
+            "0x832c"
+          ],
+          "sha256": "d09c33118b9e3f4fcf927b94c52ee2ed0e2d71909d62c0b7c6c1afc35c109e5e"
+        },
+        {
+          "image": "holtek",
+          "name": "normal-output-producer",
+          "fileRange": [
+            2992,
+            3056
+          ],
+          "vaRange": [
+            "0x8bb0",
+            "0x8bf0"
+          ],
+          "sha256": "bd03e9242e9b0a363bd7dd0cd08f20e9bbd4b873d07960d73aa5acb21ddb724d"
+        }
+      ],
+      "localEvidence": ".mouselab-local/strengthen-goal-20261021/rival3-wireless-native",
+      "evidenceHashes": {
+        "report.md": "9b2d19f89dc12f56e9f33a1c2fe20da8cac11dad0c2b307bf593bee4b6773d90",
+        "verify.py": "46b670c7c07dcbda32f3195185b1e09c317018b97f1859f7fde7e1bff0071624",
+        "evidence.json": "4073fcdd764d8e000f3774088aba6d8200e0f353f39b1b8c7dcd75da099b3abd",
+        "result.json": "67298d5d5666d222378ce002e0c9a7e9cd51773a6f20cbf61b38667ca355cade"
+      }
+    },
+    {
+      "name": "rival3-wireless-routing",
+      "checks": 223,
+      "parentReproduced": true,
+      "sources": [
+        {
+          "key": "mouse",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111664/firmware-rival-3-wireless-mouse-v1.04.bin",
+          "bytes": 73728,
+          "sha256": "dafe67c1216f8ca4bd6da1ad6c03a4647285f760cd0976a69204615cf640968d"
+        },
+        {
+          "key": "nordic",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111664/nordic-dongle-firmware-rival-3-wireless-v1.04.bin",
+          "bytes": 36864,
+          "sha256": "f883eca942633d058c2e3f913cfb362e49ba378ef4bb97232efb452757d41afc"
+        },
+        {
+          "key": "holtek",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111664/holtek-dongle-firmware-rival-3-wireless-v1.04.bin",
+          "bytes": 16384,
+          "sha256": "8e20cf31036b217b2de87bb9e3c0f6300625f1aed32181fbf09c449a53f97860"
+        },
+        {
+          "key": "own-host-scm",
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-3-wireless.scm",
+          "bytes": 43120,
+          "sha256": "0ff50b71602254dc37593891c29c7d8aab8d8bbc15829fd234e671defb80578e"
+        }
+      ],
+      "nativeSpans": [
+        {
+          "source": "holtek",
+          "name": "hid-class-request-dispatch",
+          "base": 32768,
+          "start": 35876,
+          "end": 36004,
+          "file_start": 3108,
+          "file_end": 3236,
+          "bytes": 128,
+          "sha256": "80d0ea5e8fbaf1f8655d991a2dc37971d035914d451acaef7d2b85eba0620501"
+        },
+        {
+          "source": "holtek",
+          "name": "control-set-report-buffer",
+          "base": 32768,
+          "start": 36572,
+          "end": 36728,
+          "file_start": 3804,
+          "file_end": 3960,
+          "bytes": 156,
+          "sha256": "78cae799671b9b5445170aed465b30177e9153e5dbda5d6fd5153b8a871e4eea"
+        },
+        {
+          "source": "holtek",
+          "name": "control-completion",
+          "base": 32768,
+          "start": 36812,
+          "end": 36860,
+          "file_start": 4044,
+          "file_end": 4092,
+          "bytes": 48,
+          "sha256": "7d795f9c8e992aeff474e096be0fe7a1dca93b40afeb67f745577acc602e48e6"
+        },
+        {
+          "source": "holtek",
+          "name": "normal-feature-copy",
+          "base": 32768,
+          "start": 33496,
+          "end": 33580,
+          "file_start": 728,
+          "file_end": 812,
+          "bytes": 84,
+          "sha256": "d09c33118b9e3f4fcf927b94c52ee2ed0e2d71909d62c0b7c6c1afc35c109e5e"
+        },
+        {
+          "source": "holtek",
+          "name": "internal-command-demux",
+          "base": 32768,
+          "start": 33340,
+          "end": 33496,
+          "file_start": 572,
+          "file_end": 728,
+          "bytes": 156,
+          "sha256": "fb488ac5095c4b37b4de198eaaea91082c21261f23d587ee881bb856133edb8f"
+        },
+        {
+          "source": "holtek",
+          "name": "spi-get3-raw-command",
+          "base": 32768,
+          "start": 33936,
+          "end": 34192,
+          "file_start": 1168,
+          "file_end": 1424,
+          "bytes": 256,
+          "sha256": "95aaf8c059bdf7a4e7be7833a2fcd3d4ae3defd8404dde277057d963e195c8d3"
+        },
+        {
+          "source": "holtek",
+          "name": "spi-set4-reassemble",
+          "base": 32768,
+          "start": 34236,
+          "end": 34540,
+          "file_start": 1468,
+          "file_end": 1772,
+          "bytes": 304,
+          "sha256": "ecd36e7627da321eb26b4adf25782315a02b25c6945da5d42da15cc52a42774c"
+        },
+        {
+          "source": "holtek",
+          "name": "spi-service-header-chunk-length",
+          "base": 32768,
+          "start": 46320,
+          "end": 46592,
+          "file_start": 13552,
+          "file_end": 13824,
+          "bytes": 272,
+          "sha256": "f28a21673fb2252a5109a8abbf1b4dc492d4a90528f82caa4b68f7427744552c"
+        },
+        {
+          "source": "holtek",
+          "name": "internal-set9-noop",
+          "base": 32768,
+          "start": 34736,
+          "end": 34760,
+          "file_start": 1968,
+          "file_end": 1992,
+          "bytes": 24,
+          "sha256": "fee5872dbcf9592f59dd3ed6e7df00d71a56429bafa3e32a0baa9ff66ec8f468"
+        },
+        {
+          "source": "holtek",
+          "name": "usb-endpoint4-producer",
+          "base": 32768,
+          "start": 35760,
+          "end": 35824,
+          "file_start": 2992,
+          "file_end": 3056,
+          "bytes": 64,
+          "sha256": "bd03e9242e9b0a363bd7dd0cd08f20e9bbd4b873d07960d73aa5acb21ddb724d"
+        },
+        {
+          "source": "holtek",
+          "name": "usb-pma-send",
+          "base": 32768,
+          "start": 45224,
+          "end": 45400,
+          "file_start": 12456,
+          "file_end": 12632,
+          "bytes": 176,
+          "sha256": "90fdf25875ce802d2e63aeee9dbc01cf30bb9c549765c4af761303cbea19f566"
+        },
+        {
+          "source": "holtek",
+          "name": "usb-pma-copy",
+          "base": 32768,
+          "start": 45648,
+          "end": 45692,
+          "file_start": 12880,
+          "file_end": 12924,
+          "bytes": 44,
+          "sha256": "6935c091ea00a6ae9ad74835deb821a1bd9c3b3ee1871757abfe6594875c2cbe"
+        },
+        {
+          "source": "holtek",
+          "name": "internal-command-table",
+          "base": 32768,
+          "start": 49004,
+          "end": 49092,
+          "file_start": 16236,
+          "file_end": 16324,
+          "bytes": 88,
+          "sha256": "d4b3d514bff60b1fa9dcb3cd8ad2c4c54ed87e56a713cb2b59edc4e26ee560a0"
+        },
+        {
+          "source": "nordic",
+          "name": "spi-status-get1",
+          "base": 45056,
+          "start": 59108,
+          "end": 59240,
+          "file_start": 14052,
+          "file_end": 14184,
+          "bytes": 132,
+          "sha256": "9d3824ac6d938debc3180c347fc0ca79b18d1aa6385988698b246ee3bc962a92"
+        },
+        {
+          "source": "nordic",
+          "name": "usb-command-fetch-target-split",
+          "base": 45056,
+          "start": 53330,
+          "end": 53492,
+          "file_start": 8274,
+          "file_end": 8436,
+          "bytes": 162,
+          "sha256": "30d8e776cce6456c72d58746d5328c56c3b60578880eb473053109fbe4b61df7"
+        },
+        {
+          "source": "nordic",
+          "name": "radio-reply-usb-dequeue",
+          "base": 45056,
+          "start": 53492,
+          "end": 53546,
+          "file_start": 8436,
+          "file_end": 8490,
+          "bytes": 54,
+          "sha256": "0b6350d6c772745ebdd3a97c94eb12a436e35e474d153c2fb23b6b5db8f6a327"
+        },
+        {
+          "source": "nordic",
+          "name": "radio-command-fragment-send",
+          "base": 45056,
+          "start": 53588,
+          "end": 53694,
+          "file_start": 8532,
+          "file_end": 8638,
+          "bytes": 106,
+          "sha256": "c477f71f346488091c41aa4c81fc09c9b00f3799a846c83e83c0082b0420b2b4"
+        },
+        {
+          "source": "nordic",
+          "name": "local-dispatch-zero-pad64",
+          "base": 45056,
+          "start": 53746,
+          "end": 53896,
+          "file_start": 8690,
+          "file_end": 8840,
+          "bytes": 150,
+          "sha256": "ce2f0385b7151ae1e766a416557a50e314e3c296ac02a669cc8753d99b47cbc9"
+        },
+        {
+          "source": "nordic",
+          "name": "local-fw-and-online-getters",
+          "base": 45056,
+          "start": 53912,
+          "end": 53942,
+          "file_start": 8856,
+          "file_end": 8886,
+          "bytes": 30,
+          "sha256": "f55068bf0b99a702885cb36986a283deac13dcebe114b7f4e1ef86eb2112fc12"
+        },
+        {
+          "source": "nordic",
+          "name": "spi-set4-endpoint-and-set9",
+          "base": 45056,
+          "start": 59240,
+          "end": 59368,
+          "file_start": 14184,
+          "file_end": 14312,
+          "bytes": 128,
+          "sha256": "906f15ebb270064920c4a7f650c814428c1a9d76d04d0dc15e50e38626751f39"
+        },
+        {
+          "source": "nordic",
+          "name": "spi-payload-chunks",
+          "base": 45056,
+          "start": 59812,
+          "end": 59896,
+          "file_start": 14756,
+          "file_end": 14840,
+          "bytes": 84,
+          "sha256": "34359c1cfd1860652f6028c8d7c1e61b9ecd7d30551a326abd1d29360e0eb30f"
+        },
+        {
+          "source": "nordic",
+          "name": "rf-command-queue-select",
+          "base": 45056,
+          "start": 76100,
+          "end": 76416,
+          "file_start": 31044,
+          "file_end": 31360,
+          "bytes": 316,
+          "sha256": "8bf858d565ae7ec362b3d2f309bb80dadc0ad6cd1b68546d931fb8561f3951ab"
+        },
+        {
+          "source": "nordic",
+          "name": "rf-command-entry",
+          "base": 45056,
+          "start": 79744,
+          "end": 79808,
+          "file_start": 34688,
+          "file_end": 34752,
+          "bytes": 64,
+          "sha256": "3f5a3f809f66a17717c56acde00cc67f9f66b905eaaf215d2e7183c25fc87733"
+        },
+        {
+          "source": "nordic",
+          "name": "rf-body-unpack-common-usb-queue",
+          "base": 45056,
+          "start": 55402,
+          "end": 55612,
+          "file_start": 10346,
+          "file_end": 10556,
+          "bytes": 210,
+          "sha256": "6933917deaae994ce3810cb001c81dcc274f061504d6f0def01c2753ae829500"
+        },
+        {
+          "source": "nordic",
+          "name": "rf-caller-mode-selection",
+          "base": 45056,
+          "start": 69456,
+          "end": 69752,
+          "file_start": 24400,
+          "file_end": 24696,
+          "bytes": 296,
+          "sha256": "c41bfb4fd2d76efea918e57d2d35b5bc5fab95b741400dd56e6ac0fb502c34f3"
+        },
+        {
+          "source": "nordic",
+          "name": "rf-queue-consumer-different-message-branch",
+          "base": 45056,
+          "start": 79964,
+          "end": 80184,
+          "file_start": 34908,
+          "file_end": 35128,
+          "bytes": 220,
+          "sha256": "1c16f0641800747d1f05a04a761ba60ef7bb020c8c66266390c36a3922d7b6d3"
+        },
+        {
+          "source": "nordic",
+          "name": "command-table",
+          "base": 45056,
+          "start": 80756,
+          "end": 81056,
+          "file_start": 35700,
+          "file_end": 36000,
+          "bytes": 300,
+          "sha256": "b39465569d4a8211aa07036010a693cfefacdbc1fad4ea0f98e0c0e9015429ed"
+        },
+        {
+          "source": "nordic",
+          "name": "ring-write",
+          "base": 45056,
+          "start": 46296,
+          "end": 46396,
+          "file_start": 1240,
+          "file_end": 1340,
+          "bytes": 100,
+          "sha256": "6c7cf04589f849fbfb4af4f71c2367ba030aa125673c0bbcc5254347fd0fa130"
+        },
+        {
+          "source": "nordic",
+          "name": "ring-read",
+          "base": 45056,
+          "start": 46396,
+          "end": 46496,
+          "file_start": 1340,
+          "file_end": 1440,
+          "bytes": 100,
+          "sha256": "f8515f1cddec44cb7bb00b700899494a8ba5e27a55f3e5be1742bdb3a3e2c909"
+        },
+        {
+          "source": "mouse",
+          "name": "own-command-dispatch",
+          "base": 102400,
+          "start": 123772,
+          "end": 123860,
+          "file_start": 21372,
+          "file_end": 21460,
+          "bytes": 88,
+          "sha256": "04812d500ded8b3a4eb61090e08c749c104b6bddf9a6bd1cc81293fe4df5b8f1"
+        },
+        {
+          "source": "mouse",
+          "name": "own-rf-request-append-and-schedule",
+          "base": 102400,
+          "start": 121132,
+          "end": 121264,
+          "file_start": 18732,
+          "file_end": 18864,
+          "bytes": 132,
+          "sha256": "c4c224005d1abb12735771c9c9d7baaf7ed9b10d00a3400c83d99f7c7aeb444f"
+        },
+        {
+          "source": "mouse",
+          "name": "own-rf-caller",
+          "base": 102400,
+          "start": 162008,
+          "end": 162304,
+          "file_start": 59608,
+          "file_end": 59904,
+          "bytes": 296,
+          "sha256": "42c28af943e58d78c315984561d8c6fdef72dcc55171f74fff5ce2411e4bd500"
+        },
+        {
+          "source": "mouse",
+          "name": "own-getter-body-to-radio-fifo",
+          "base": 102400,
+          "start": 129548,
+          "end": 129660,
+          "file_start": 27148,
+          "file_end": 27260,
+          "bytes": 112,
+          "sha256": "de14eb79a13ed8cd12e069ab6b0e1c1855646c281978ab71159991809aa41aa1"
+        },
+        {
+          "source": "mouse",
+          "name": "own-radio16-sensor-prefix-reply-tail",
+          "base": 102400,
+          "start": 132980,
+          "end": 133276,
+          "file_start": 30580,
+          "file_end": 30876,
+          "bytes": 296,
+          "sha256": "f4186abeb977881941c2f077154182efc7b9c615ca3af207964ef198a8dd025c"
+        },
+        {
+          "source": "mouse",
+          "name": "own-radio-fifo-write",
+          "base": 102400,
+          "start": 130460,
+          "end": 130536,
+          "file_start": 28060,
+          "file_end": 28136,
+          "bytes": 76,
+          "sha256": "d4974e1c93790cd74a1b99c91a953671dfe4741ba7fad683694525d8c06bd138"
+        },
+        {
+          "source": "mouse",
+          "name": "own-radio-fifo-read",
+          "base": 102400,
+          "start": 130536,
+          "end": 130612,
+          "file_start": 28136,
+          "file_end": 28212,
+          "bytes": 76,
+          "sha256": "af58e06d6744f1ba5fb931819d05b81690c79991f9f13271505abb8546800c36"
+        }
+      ],
+      "localEvidence": ".mouselab-local/strengthen-goal-20261021/rival3-wireless-routing",
+      "evidenceHashes": {
+        "report.md": "018059489293313eb4c95d4c4ec3d4e6d976f11b2f719c4d7b72c572512e33a4",
+        "verify.py": "b58968c621838555df7825c9baee68c7eecfe81d8f7c32a8736e2887031c1362",
+        "evidence.json": "85f101f7b2726c53423f6269b830f3143e7781a5f6ef9db4f96aef98410cddc9",
+        "result.json": "0a698dce6e8db9daba1bbc7355c08264cf311193964f3f01181141bc82245b8e"
+      }
+    }
+  ],
+  "closed": [
+    "Own USB and complete control/sync report layouts",
+    "Normal Output0 -> Holtek SET_REPORT -> internal SPI GET03 -> Nordic local/forward target split",
+    "Nordic local D0/E8 -> zero-padded64B body -> SPI SET04 -> Holtek endpoint4 -> USB Input0 IN84",
+    "Application-level mouse request and reply FIFOs and radio payload tail extraction",
+    "Own TrueMove Air explicit180 nominal CPI table, raw0=100; unknown code fallback excluded"
+  ],
+  "blocked": [
+    "Selected radio route current exact mouse identity and mode/index association",
+    "Queue purge/inhibition and response association across peer/mode changes",
+    "Full polling timebase/power-state interpretation",
+    "AF/EF potential pairing initialization and AB power-GET timeout mutation; excluded"
+  ],
+  "firmware": {
+    "receiverD0": "1.04",
+    "mouse90": "1.04",
+    "scope": "Distinct component queries with identical01 04 bodies and no echo; receiver revision is not mouse identity or complete image authentication."
+  },
+  "hardwareVerified": false,
+  "hardwareIO": false,
+  "vendorExecuted": false,
+  "firmwareExecuted": false,
+  "runtimeImplemented": false,
+  "report": "docs/reverse-engineering/steelseries-rival3-wireless-boundary-20261021.md"
+}

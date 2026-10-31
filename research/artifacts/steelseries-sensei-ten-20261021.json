@@ -1,0 +1,681 @@
+{
+  "date": "2026-10-21",
+  "adapterId": "steelseries-sensei-ten",
+  "status": "original-source-qualified minimal read-only runtime; independent synthetic targeted checks pass",
+  "hardwareVerified": false,
+  "writeMode": "read-only",
+  "exports": {
+    "candidate": "SENSEI_TEN",
+    "matcher": "matchSteelSeriesSenseiTenAdapter",
+    "factory": "createSteelSeriesSenseiTenSession",
+    "rawAccessor": "getRawSnapshot: cloned last validated observation; no fresh I/O"
+  },
+  "admission": {
+    "vendorId": "0x1038",
+    "productId": "0x1832",
+    "connection": "wired",
+    "usagePage": "0xffc0",
+    "usage": 1,
+    "topLevelCollections": 1,
+    "children": 0,
+    "reportId": 0,
+    "inputBytes": 64,
+    "outputBytes": 64,
+    "featureBytes": 262,
+    "reportLists": "each exactly one report, exactly one item, reportSize8, exact reportCount",
+    "reportedFirmware": "0.11",
+    "packageVersion": "0.11.0.0",
+    "revisionLimit": "two-byte minor-major only; cannot authenticate image or distinguish same-revision builds",
+    "excluded": [
+      "1833 bootloader",
+      "1834 Neon Rider",
+      "1835 Neon Rider bootloader",
+      "all other USB identities",
+      "different descriptors/field shapes",
+      "receiver/update modes"
+    ]
+  },
+  "requests": {
+    "reportId": 0,
+    "payloadBytes": 64,
+    "allowlist": [
+      "90 00",
+      "d5 00",
+      "d4 00"
+    ],
+    "selectorOffset": 1,
+    "zeroPadAfter": 1,
+    "spacingMs": 30,
+    "cycle": [
+      "90",
+      "d5",
+      "d4",
+      "90"
+    ],
+    "independentCycles": 2,
+    "responseBytes": 64,
+    "opcodeEcho": false,
+    "nonce": false,
+    "crc": false,
+    "correlationLimit": "single owned pending request plus distinct valid response shapes; no native request ID",
+    "zeroTailOffsets": {
+      "firmware": 2,
+      "dpi": 12,
+      "polling": 1
+    }
+  },
+  "getters": {
+    "firmware": "08002ec8: 0b00",
+    "dpi": "08002d70: mask u8, active1based u8, 5 LE16 words from current RAM",
+    "polling": "08002d4c: current code from RAM",
+    "activeD6": "08002d3a independently proven but not sent; D5 includes active"
+  },
+  "nominalUnits": {
+    "dpi": "factor1..360 => factor*50; current only when active bit enabled; zero/unknown omitted with limitation",
+    "polling": {
+      "1": 1000,
+      "2": 500,
+      "3": 250,
+      "4": 125
+    },
+    "measurement": false,
+    "unknownFallback": false,
+    "disabledZeroEquivalence": false,
+    "rawMaskPolicy": "all mask bits retained; GET applies no SET normalization",
+    "stageProjection": "only interpretable enabled prefix masks1/3/7/15/31; all five slots remain raw"
+  },
+  "terminalInputs": [
+    "AA55F0 64-byte native CPI notification",
+    "AA55FF 64-byte button notification",
+    "duplicate or idle own input",
+    "wrong own report ID",
+    "wrong length/padding/query shape",
+    "changed nominal firmware",
+    "inconsistent full snapshots",
+    "timeout/cancel/send failure/unplug/identity or descriptor drift"
+  ],
+  "blocked": [
+    "FF nominal GET enables notifications and has no normal response",
+    "D6 redundant one-byte GET",
+    "all SET",
+    "SAVE59 conditional storage path",
+    "setup",
+    "sensor unlock/upload",
+    "firmware",
+    "reset",
+    "arbitrary commands/addresses",
+    "all Feature transfers"
+  ],
+  "native": {
+    "runtimeBase": "0x08002000",
+    "sources": [
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111666/firmware-sensei-ten-0.11.bin",
+        "size": 24576,
+        "sha256": "343c47e65c5ea2498f332a5307f47d02665a944d9dfdf1078a54a71445e8196d"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111666/secondary-firmware-sensei-ten-1.bin",
+        "size": 4094,
+        "sha256": "ebf20b62c790d0bd9f504f0ede02b275c6608a8f21f924030919012f68e3e012"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111666/version.json",
+        "size": 70,
+        "sha256": "02ba03b916c994417c2ea1ba75150e6a901f1ed31328054cbca37126262f6df8"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/sensei-ten.scm",
+        "size": 9689,
+        "sha256": "37a0a2073294dc9773cbd3a3f878319866c3091e8277474b04474b5baff57384"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-310.scm",
+        "size": 21318,
+        "sha256": "1aa9bfa8235adc766bc94ce667f3f6c0fc1a15ecba5a97e296bf5e29fff67889"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111668/firmware-sensei-ten-0.11.bin",
+        "size": 24576,
+        "sha256": "67ed689262e7b997765b563488c7cbc07bfc5a5a9d1bc71ce783a8a296eeba43"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111668/version.json",
+        "size": 86,
+        "sha256": "2af9dc682ef3971dd38aaf01c5bbca66700719f747d8f0c5b5d25b048b4c9a78"
+      }
+    ],
+    "rawSpans": [
+      {
+        "name": "vector",
+        "file_start": "0x0",
+        "file_end_exclusive": "0x40",
+        "va_start": "0x8002000",
+        "hex": "00280020197000087f5a00087d5a00087b5a0008795a0008775a000800000000000000000000000000000000735a0008755a000800000000715a00085d5a0008",
+        "sha256": "53f1431a7741af459a847a4c4286820b0fb2082d99bf206b2a7654936c76dc5d"
+      },
+      {
+        "name": "startup",
+        "file_start": "0x5018",
+        "file_end_exclusive": "0x5064",
+        "va_start": "0x8007018",
+        "hex": "72b6002103e00c4b5b58435004310b480b4b42189a42f6d30a4a02e0002342f8043b094b9a42f9d3fef72afd00f056f8fef7a4fd70470000907500082c010020080300200803002074120020",
+        "sha256": "5601b5c400da795ab28fccf6958eea4ee6390b6872dc56310a1d7f9ca55b9a57"
+      },
+      {
+        "name": "device-descriptor-getter",
+        "file_start": "0xf40",
+        "file_end_exclusive": "0xf4c",
+        "va_start": "0x8002f40",
+        "hex": "122301480b807047a4010020",
+        "sha256": "cc4f886b8c152d122a76f8e28909a06806e89b0223b897d71a7d69e0249016ed"
+      },
+      {
+        "name": "config-descriptor-getter",
+        "file_start": "0xc98",
+        "file_end_exclusive": "0xca4",
+        "va_start": "0x8002c98",
+        "hex": "6d2303800048704730010020",
+        "sha256": "6000b2315305587c9a5d12ad168bfa9f92d70aa1a7435f4bf87e081787779a68"
+      },
+      {
+        "name": "manufacturer-getter",
+        "file_start": "0xf0c",
+        "file_end_exclusive": "0xf20",
+        "va_start": "0x8002f0c",
+        "hex": "08b50248fff761fd014808bd4d750008ac070020",
+        "sha256": "0a510403d3bfd9c42306ab8eb4a000a8330d0fd81e1559cee7526d9982dfa925"
+      },
+      {
+        "name": "strings",
+        "file_start": "0x554d",
+        "file_end_exclusive": "0x5570",
+        "va_start": "0x800754d",
+        "hex": "537465656c53657269657300537465656c5365726965732053656e7365692054656e00",
+        "sha256": "71b3aee3a25a8240bcaa27278598f9afb6087f01701edf44d294a0ecf6e176bd"
+      },
+      {
+        "name": "usb-config",
+        "file_start": "0x5594",
+        "file_end_exclusive": "0x5601",
+        "va_start": "0x8007594",
+        "hex": "09026d00040100a0640904000001030000000921110100012225000705810340000109040100010301020009211101000122620007058203090001090402000103000000092111010001224c000705830309000109040300010300000009211101000122150007058403400001",
+        "sha256": "55eca01a63f3055e57b75c5d2f14b67e9ea3da21c6c3f2c0fed5cc0215baf102"
+      },
+      {
+        "name": "usb-device",
+        "file_start": "0x5608",
+        "file_end_exclusive": "0x561a",
+        "va_start": "0x8007608",
+        "hex": "1201100100000040381032180b0001020001",
+        "sha256": "5c780fad06562b3a6d2bccb968a8d9c035065779e05e4dfc7da3aea0037a33db"
+      },
+      {
+        "name": "usb-callback-tables",
+        "file_start": "0x561c",
+        "file_end_exclusive": "0x5674",
+        "va_start": "0x800761c",
+        "hex": "412f0008352f00080d2f0008212f0008f92e0008e52e0008d12e0008d9360008b533000823410008452c0008512c0008812c00087d2c0008000000000000000000000000992c0008992c0008992c0008752c0008854a0008",
+        "sha256": "db73aa039cae1931524cadce5ce4cb1f64fdabe6acd45d667e4b7b4b72bfd9cc"
+      },
+      {
+        "name": "report-interface3",
+        "file_start": "0x567c",
+        "file_end_exclusive": "0x5691",
+        "va_start": "0x800767c",
+        "hex": "06c1ff0901a10109f0150026ff00750895408102c0",
+        "sha256": "39fbd42dd32d40159ce2a63243177302a66d36a7cc132ec389d5d8c7abc70d4d"
+      },
+      {
+        "name": "report-interface2",
+        "file_start": "0x5694",
+        "file_end_exclusive": "0x56e0",
+        "va_start": "0x8007694",
+        "hex": "05010906a1018501050719e029e715002501750195088102750895018101050719002aff00150026ff00750895068100c0050c0901a1018502050c19002aff0f150026ff0f751095028100c0",
+        "sha256": "495602ab6fab2d40b3db766f6ad55b599a2e8b5eb258389875584512d27f81ce"
+      },
+      {
+        "name": "report-interface1",
+        "file_start": "0x56e0",
+        "file_end_exclusive": "0x5742",
+        "va_start": "0x80076e0",
+        "hex": "05010902a1010901a100a1020509190129081500250195087501810205010930093116018026ff7f75109502810609381581257f750895018106c0a102050c0a38021581257f750895018106c0a10206c1ff150026ff00750809f095028102c0c0c0",
+        "sha256": "c37f36c2eb23fd3a1232978daddce463552c590f87bafb39a9decdeebab1ff6f"
+      },
+      {
+        "name": "report-interface0",
+        "file_start": "0x5744",
+        "file_end_exclusive": "0x5769",
+        "va_start": "0x8007744",
+        "hex": "06c0ff0901a10106c1ff150026ff00750809f09540810209f19540910209f2960601b102c0",
+        "sha256": "c79f995cc9ac752ede783c14b8e1f7fde2d906b2982783fdebad1b52d1c2aaff"
+      },
+      {
+        "name": "hid-map-and-command-tables",
+        "file_start": "0x519c",
+        "file_end_exclusive": "0x53ac",
+        "va_start": "0x800719c",
+        "hex": "42010020e0020020092500005b0100207c020020096200007401002030020020094c00008d010020180200200915000001000000dd48000800000000030000000d4c000801000000050000004540000800000000070000003d2e00080100000008000000212e00080100000009000000112e00080100000010000000b12e0008010000001a000000252d00080000000031000000c52c00080100000033000000a72c00080100000040000000953100080100000053000000c93c00080000000055000000093c000800000000540000005d2d000801000000590000006d3a00080000000056000000dd3b0008000000005a000000514b0008010000005b000000294b000801000000600000000d2d00080100000061000000c94600080100000070000000a52c0008010000007e000000b94b00080000000003000000254c000801000000050000007d3a00080000000007000000b53800080100000009000000b92e00080100000010000000c92e00080100000011000000652e0008010000001200000033380008010000001a0000002b2d0008000000001b000000dd2c00080000000020000000f54b00080100000053000000d12d00080000000055000000712d000800000000540000004d2d000801000000560000003b2d0008010000007c00000075390008000000007d000000ed2c0008010000007e000000794b0008000000007f000000fd2c000801000000",
+        "sha256": "e0c4ba594b45c06b06a4936fdb901bebc20c65f712d95e4638c6f5888b924da4"
+      },
+      {
+        "name": "fw-get",
+        "file_start": "0xec8",
+        "file_end_exclusive": "0xed0",
+        "va_start": "0x8002ec8",
+        "hex": "0b2302200b807047",
+        "sha256": "43b26823ea017f87618124cfb63a51afb782959abe1ba0f61343249e830f6346"
+      },
+      {
+        "name": "active-poll-get-set",
+        "file_start": "0xd3a",
+        "file_end_exclusive": "0xd70",
+        "va_start": "0x8002d3a",
+        "hex": "034b012093f8593501330b70704724030020024b012093f865350b7070472403002043785a1e032a9cbf014a82f86535704724030020",
+        "sha256": "efb770ce922ef03395cff116bc0665cf2510e6a4dde6d3d5de6275280f149054"
+      },
+      {
+        "name": "dpi-get-all",
+        "file_start": "0xd70",
+        "file_end_exclusive": "0xdd0",
+        "va_start": "0x8002d70",
+        "hex": "164b0c2093f864250a7093f8592501324a70b3f85a258a70b3f85a25120aca70b3f85c250a71b3f85c25120a4a71b3f85e258a71b3f85e25120aca71b3f860250a72b3f86025120a4a72b3f862258a72b3f862351b0acb72704700bf24030020",
+        "sha256": "6768662f62b6dbcfab6acfe742634954fb9a8a56bac95c9556337195a4a3b23d"
+      },
+      {
+        "name": "dpi-get-slot",
+        "file_start": "0xdd0",
+        "file_end_exclusive": "0xe10",
+        "va_start": "0x8002dd0",
+        "hex": "4078c8b10d4b93f85825824213d393f864250138c0b2024102f0010218300a7003eb4000b0f82a354b70b0f82a3503201b0a8b7070470020704700bf24030020",
+        "sha256": "7cc10870f543f2d73a0b5c02b0378807c5b1cf0f230f3ca751b31701c7427b34"
+      },
+      {
+        "name": "reply-wrapper",
+        "file_start": "0x2a38",
+        "file_end_exclusive": "0x2a84",
+        "va_start": "0x8004a38",
+        "hex": "70b50c460546114652b10e4b0422d3f8d41b036801f584712046bde8704018474022094802f06efb2b68402206492046984730b1bde87040402203498120fff7c7ba70bd240300207c0f0020",
+        "sha256": "1b21ba07bb5c0c5d1f813df0c7e5dc8c15d6043ff10d1c938394b3725efebf44"
+      },
+      {
+        "name": "command-routing",
+        "file_start": "0x2a84",
+        "file_end_exclusive": "0x2b28",
+        "va_start": "0x8004a84",
+        "hex": "2de9f0410d46014611f8016b234b16f0800f06f07f0718d100204ff00c0c03f130040cfb00f212f804e0be4508d1134493f8382012b3bde8f0415b6b0846184701301628edd1bde8f08100224ff00c0c03f59c700cfb02f414f800e0be4509d1234493f840314bb120442a46bde8f04104309fe70132122aecd1e4e7084c94f8983c002bdfd140f2051204f6994084f8986c02f036fb84f89e5dd4e79c71000824030020",
+        "sha256": "94e2cae3895e0bdc894a9270679285984f0869009f2f9770ea4ee77c4ac12a83"
+      },
+      {
+        "name": "queued-command-dispatch",
+        "file_start": "0x467c",
+        "file_end_exclusive": "0x46c4",
+        "va_start": "0x800667c",
+        "hex": "9af8983c03f0ff04f3b140f20512af4910a800f07afd220604f07f014ff0000300f1a2830c27aa4a02f1300407fb03f010f804c08c4540f092830244536b10a8984700238af8983c",
+        "sha256": "6b59525066bea01ef5c322e202313db026e88f160636b1709ad0294f4d4c68bc"
+      },
+      {
+        "name": "queued-get-dispatch",
+        "file_start": "0x4de4",
+        "file_end_exclusive": "0x4e0a",
+        "va_start": "0x8006de4",
+        "hex": "0c24864804fb03f2175c8f4207d1104410a99af89e2d0430fdf71cfe5de40133122befd159e4",
+        "sha256": "7fc88c338f54238f69727ff13881ead60daad6149b9bcb8eb2143ceb3e1a3bdb"
+      },
+      {
+        "name": "get-dispatch-table-literal",
+        "file_start": "0x5000",
+        "file_end_exclusive": "0x5004",
+        "va_start": "0x8007000",
+        "hex": "d4720008",
+        "sha256": "c6d00ba8bdef03e001b898728a59caccb20330c4ee5b56fe391af0adb27afc6d"
+      },
+      {
+        "name": "hid-class-set-get-report",
+        "file_start": "0x2122",
+        "file_end_exclusive": "0x21ba",
+        "va_start": "0x8004122",
+        "hex": "38b50b461c78054614f06004d0f8181248d0202c0ed15a78013a0a2a3cd8dfe802f034170b3b3b3b3b3b1b1206009b78c1f81032002433e0012201f504712846fff7d1fff6e75b881b0ac1f81432f1e7012201f50571f2e7da88b2f5837fe9d801205b8881f81c021b0ad81e4342434181f81d320323c5f80821c5f8f431c5f80c212846fff7e7fed4e7da88b2f5837fd0d801f58471d2e7",
+        "sha256": "828878be2b06b6f060887d94465ac3103ea23d1b4d20eda0f6a6dd76570517dc"
+      },
+      {
+        "name": "hid-complete-report-callback",
+        "file_start": "0xc50",
+        "file_end_exclusive": "0xc74",
+        "va_start": "0x8002c50",
+        "hex": "10b5d0f8184294f81c324bb1d0f81c3294f81d121b6820469847002384f81c32002010bd",
+        "sha256": "54393218cd8ba3d281dfddc787f620b20d1fe012e49259928933797e1ad00c52"
+      },
+      {
+        "name": "notification-enable-nominal-get-ff",
+        "file_start": "0xcfc",
+        "file_end_exclusive": "0xd0c",
+        "va_start": "0x8002cfc",
+        "hex": "0122024b002083f82d26704724030020",
+        "sha256": "073301920f680a35cfe8799a0f5a153a49b8ba11a0a1d38bddf554f2a0beed54"
+      },
+      {
+        "name": "notification-mask-trigger",
+        "file_start": "0x49b4",
+        "file_end_exclusive": "0x49c8",
+        "va_start": "0x80069b4",
+        "hex": "0123c24a84f8dd3e82f8e93094f82d36002b4ad0",
+        "sha256": "baa8bc41a6b2e3703515fa50be8d9ca930a87e2312f395892a6819fd5f28939b"
+      },
+      {
+        "name": "dpi-defaults",
+        "file_start": "0xf4c",
+        "file_end_exclusive": "0x1034",
+        "va_start": "0x8002f4c",
+        "hex": "70b5384c4ff48472002104f2245004f0eff802223021062384f82b250322a4f8243584f830250123042284f84915a4f86015402184f8263584f8352531200522a4f86215c4f8d03540f21f1184f8e0354ff6017384f83a2584f84e0584f8582532200822a4f86415a4f8e8354ff480714ff0ff3384f85305a4f85a25a4f86615102242f210714ff60370c4f8ec355123a4f85c25c4f8741518224ff00111a4f88c05ff25552084f83f3545f2ff564e23a4f85e25c4f8801584f8915584f89305a4f8966584f8985584f89b05c4f8dc1584f8ea2584f8403544f65133a4f8443570bd00bf24030020",
+        "sha256": "759d78fa3208a917d8650d6ddbdfe1928f6320bb91a07c5212a37b7b5f8a7044"
+      },
+      {
+        "name": "dpi-set-all",
+        "file_start": "0x1c08",
+        "file_end_exclusive": "0x1cc8",
+        "va_start": "0x8003c08",
+        "hex": "f8b543782d4c03f01f0343f0010384f864358278054694f858652ab1b2429cbf02f1ff3284f859250122d1b2b14212d243fa02f010f0010f02f10102f5d10a46012707fa02f00132d2b2b24223ea0003f7d384f8643594f8643594f859251341db0704d4013984f85915fff71bff2a79eb7803eb0223a4f85a35aa796b7903eb0223a4f85c352a7aeb7903eb0223a4f85e35aa7a6b7a03eb0223a4f860352a7beb7a03eb0223a4f8623594f8593504eb4304b4f85a05bde8f8406be724030020",
+        "sha256": "30167e7faae80ac6305e60a8c5d0b8366bc8472b82c2cd5389c00401ea5d2a6e"
+      },
+      {
+        "name": "dpi-set-active",
+        "file_start": "0x1bdc",
+        "file_end_exclusive": "0x1c08",
+        "va_start": "0x8003bdc",
+        "hex": "08b54378013bdbb2042b0bd8064a82f8593502eb4303b3f85a05fff7d1ffbde8084055e708bd00bf24030020",
+        "sha256": "7ebfaa1dc32f6b24fd65b4720c80e6f5564d5e6183ced6404448fe383eb1bcf5"
+      },
+      {
+        "name": "dpi-sensor-registers",
+        "file_start": "0x1b9c",
+        "file_end_exclusive": "0x1bdc",
+        "va_start": "0x8003b9c",
+        "hex": "0e4b10b593f82c260446b2b193f859250d2003eb4203b3f85a35642b2cbf04210021fef761ff210a0f20fef75dffe1b20e20bde81040fef757bf10bd24030020",
+        "sha256": "6ec81da6a10aa55daa4bfbabeee2c245ca7fe3f50af70b9c3863eccbf6927f24"
+      },
+      {
+        "name": "save",
+        "file_start": "0x1a34",
+        "file_end_exclusive": "0x1a7c",
+        "va_start": "0x8003a34",
+        "hex": "7fb5042003a9fff751ff9df80c3063b1059bb3f5847f08d3054b4ff4847200930021044b0420fff771ff07b05df804fb793b000848080020024b1b78012b00d1dee770470c010020",
+        "sha256": "724ab15037ffc35dad9e0d66e182765b37c49f4c24418503722607140c41fa24"
+      },
+      {
+        "name": "systick-config",
+        "file_start": "0x2e70",
+        "file_end_exclusive": "0x2e94",
+        "va_start": "0x8004e70",
+        "hex": "4ff47a73b5fbf3f3013bb3f1807f37d34ff0ff30264a136843f00403136006b0bde87040",
+        "sha256": "907f48b7e61844183c27de7710fa4d461df4f7b069e307cd9070cdc7b1891db4"
+      },
+      {
+        "name": "systick-register-write",
+        "file_start": "0x2ef0",
+        "file_end_exclusive": "0x2f04",
+        "va_start": "0x8004ef0",
+        "hex": "0b4a53600d4b83f823600023936007231360bde7",
+        "sha256": "320b475360a3f17333ab9d4f074658a0e96b5a1bf2620b52964e32d772c75b94"
+      },
+      {
+        "name": "systick-literal",
+        "file_start": "0x2f20",
+        "file_end_exclusive": "0x2f24",
+        "va_start": "0x8004f20",
+        "hex": "10e000e0",
+        "sha256": "9eb9cc15aa7a118b02b07d036287fb69a88850ccd63a021f1549effcce92cdc5"
+      },
+      {
+        "name": "systick-handler",
+        "file_start": "0x3a5c",
+        "file_end_exclusive": "0x3a70",
+        "va_start": "0x8005a5c",
+        "hex": "034ad2f82c340133c2f82c34704700bf24030020",
+        "sha256": "dbac6b920ddab7cbe3289398f22598b0584e7f14f22cf2a858848ebf62dca496"
+      },
+      {
+        "name": "poll-reload-startup",
+        "file_start": "0x4340",
+        "file_end_exclusive": "0x4366",
+        "va_start": "0x8006340",
+        "hex": "94f86525042a00f21f81012312b1013a9340dbb24ff010084ff48015012084f8fc3d00f080fe",
+        "sha256": "1a17574f6ce71796f6f7182c5c7e3f67d2e8b82d5cd425cf68c21e1ac3456f99"
+      },
+      {
+        "name": "poll-reload-loop",
+        "file_start": "0x4c9a",
+        "file_end_exclusive": "0x4cb4",
+        "va_start": "0x8006c9a",
+        "hex": "94f86525042a00f2a781012312b1013a9340dbb284f8fc3dfff7",
+        "sha256": "6109348359e08cffda480f77ba531a981522b1083860a73b469253124436f9df"
+      },
+      {
+        "name": "one-tick-processing-gate",
+        "file_start": "0x46f8",
+        "file_end_exclusive": "0x4710",
+        "va_start": "0x80066f8",
+        "hex": "daf8003eab4200f04f840023daf8a02dcaf8005e556a5362",
+        "sha256": "4ae417e7dc85bb2c0672d1e253a5eede435cc356324618e2b40316a5a245cf31"
+      },
+      {
+        "name": "poll-countdown",
+        "file_start": "0x4f9a",
+        "file_end_exclusive": "0x4fae",
+        "va_start": "0x8006f9a",
+        "hex": "013b82f8fc3d1c4b93f8fc3d002b7ff448aa77e5",
+        "sha256": "f8df2a0117d5889d4b130569596fc44d4ef3d03be2ff1453c86f9eb1522191ee"
+      },
+      {
+        "name": "unsolicited-ff",
+        "file_start": "0x490e",
+        "file_end_exclusive": "0x493c",
+        "va_start": "0x800690e",
+        "hex": "9af82d368bb3bbf1000f2ed045f2aa53adf84030ff238df843408df84230109b4022caf89d3e0f498120fdf766fb",
+        "sha256": "70fa3a37eb5a4ea38578ab2990957d251ca5885c77b61e51a2f80cabec27edda"
+      },
+      {
+        "name": "physical-cpi-button-trigger",
+        "file_start": "0x4978",
+        "file_end_exclusive": "0x49c8",
+        "va_start": "0x8006978",
+        "hex": "9af81c35002b6ad09af859359af858059af864150133dbb2834228bf002341fa03f2d507f6d5c74c84f8593504eb4303b3f85a05fdf7f6f8fdf77cf80123c24a84f8dd3e82f8e93094f82d36002b4ad0",
+        "sha256": "a52d5008ca6fd6b52b1d99c5f95afd18505ab187cc60370a4292989efbba819d"
+      },
+      {
+        "name": "unsolicited-f0",
+        "file_start": "0x49c8",
+        "file_end_exclusive": "0x4a54",
+        "va_start": "0x80069c8",
+        "hex": "b4f85a55b4f85c05b4f85e25b4f86095b4f8623594f85985d4f8d44b5ffa85fe5ffa80fcd7b25ffa89f65ffa83fa2d0a000a120a4fea19291b0a94f81f120029fbd1aa24ab4981f89d4e552481f89e4ef02481f8a40e81f8a62e81f89f4e81f8a08e81f8a1ee81f8a25e81f8a3ce81f8a57e81f8a76e81f8a89e81f8a9ae81f8aa3e402201f69d618120fdf7",
+        "sha256": "3dcac0cafc414a058fa3cdf7a377de0f52843c7058a5eff93f4e7fb4622f0c02"
+      },
+      {
+        "name": "main-loop-firmware-startup",
+        "file_start": "0x440e",
+        "file_end_exclusive": "0x442a",
+        "va_start": "0x800640e",
+        "hex": "40f0bd804ff4847210a9664800f0b4fefcf735fefcf733fefef775fa",
+        "sha256": "4b479c15a937f1b8ca81a5c1535951baf8a2fac6248b9f082ae01cfced012013"
+      }
+    ],
+    "fullInterfaceReports": [
+      {
+        "interface": 0,
+        "fileOffset": "0x5744",
+        "sha256": "c79f995cc9ac752ede783c14b8e1f7fde2d906b2982783fdebad1b52d1c2aaff",
+        "roots": [
+          {
+            "usagePage": 65472,
+            "usage": 1,
+            "children": [],
+            "reports": {
+              "input:0": 512,
+              "output:0": 512,
+              "feature:0": 2096
+            }
+          }
+        ]
+      },
+      {
+        "interface": 1,
+        "fileOffset": "0x56e0",
+        "sha256": "c37f36c2eb23fd3a1232978daddce463552c590f87bafb39a9decdeebab1ff6f",
+        "roots": [
+          {
+            "usagePage": 1,
+            "usage": 2,
+            "children": [
+              {
+                "usagePage": 1,
+                "usage": 1,
+                "children": [
+                  {
+                    "usagePage": 1,
+                    "usage": null,
+                    "children": [],
+                    "reports": {}
+                  },
+                  {
+                    "usagePage": 1,
+                    "usage": null,
+                    "children": [],
+                    "reports": {}
+                  },
+                  {
+                    "usagePage": 12,
+                    "usage": null,
+                    "children": [],
+                    "reports": {}
+                  }
+                ],
+                "reports": {}
+              }
+            ],
+            "reports": {
+              "input:0": 72
+            }
+          }
+        ]
+      },
+      {
+        "interface": 2,
+        "fileOffset": "0x5694",
+        "sha256": "495602ab6fab2d40b3db766f6ad55b599a2e8b5eb258389875584512d27f81ce",
+        "roots": [
+          {
+            "usagePage": 1,
+            "usage": 6,
+            "children": [],
+            "reports": {
+              "input:1": 64
+            }
+          },
+          {
+            "usagePage": 12,
+            "usage": 1,
+            "children": [],
+            "reports": {
+              "input:2": 32
+            }
+          }
+        ]
+      },
+      {
+        "interface": 3,
+        "fileOffset": "0x567c",
+        "sha256": "39fbd42dd32d40159ce2a63243177302a66d36a7cc132ec389d5d8c7abc70d4d",
+        "roots": [
+          {
+            "usagePage": 65473,
+            "usage": 1,
+            "children": [],
+            "reports": {
+              "input:0": 512
+            }
+          }
+        ]
+      }
+    ],
+    "scope": "ordinary Sensei Ten 1038:1832, GG118 firmware 0.11; NOT Neon Rider, updater, receiver, or image authentication"
+  },
+  "validation": {
+    "nativeCommand": "python3 .mouselab-local/strengthen-goal-20261021/sensei-ten-native/verify.py",
+    "nativeChecks": 351,
+    "nativeSources": 7,
+    "nativeSpans": 44,
+    "targetedCommand": "node --test tests/hid-steelseries-sensei-ten-codec.test.mjs tests/hid-steelseries-sensei-ten.test.mjs",
+    "targetedPass": 62,
+    "targetedFail": 0,
+    "targetedSkip": 0,
+    "typecheck": "npm run check:types",
+    "lint": "scoped ESLint on both modules/helper/two tests",
+    "hardwareIO": false,
+    "vendorCodeExecuted": false,
+    "liveBrowserDescriptorCaptured": false
+  },
+  "fingerprints": [
+    {
+      "path": "lib/protocols/steelseries-sensei-ten-codec.ts",
+      "sha256": "42fd06b7e0d313bb3453ff0a6a6807b8d9c58f46666a21d5325fcdcc92c07b21"
+    },
+    {
+      "path": "lib/protocols/steelseries-sensei-ten-session.ts",
+      "sha256": "559045963633c8b0dd8cf1ee8757cc71ece754320421fdb4af74392e9e85f352"
+    },
+    {
+      "path": "tests/helpers/steelseries-sensei-ten-device.mjs",
+      "sha256": "582b0b1e00e66eea0f4630a25472c75ae2a533b181bd89b674308c96fe9bfb85"
+    },
+    {
+      "path": "tests/hid-steelseries-sensei-ten-codec.test.mjs",
+      "sha256": "f164e97846fd6c4beef87843e2072b4abee9105882da46220ce4ab5b18f4a632"
+    },
+    {
+      "path": "tests/hid-steelseries-sensei-ten.test.mjs",
+      "sha256": "6aa084998aa171266e5332e6eb4a1f3d7c49ce31b8f715f3fe5dc545c63c8870"
+    },
+    {
+      "path": "docs/reverse-engineering/steelseries-sensei-ten-20261021.md",
+      "sha256": "986f8322b663a415414d6d352a9aaeb6d89968f8bdfd5fc4cfe2eabd7c5c4b55"
+    }
+  ],
+  "parentIntegration": {
+    "status": "registered-targeted-verified",
+    "integrationCases": {
+      "catalogAndHarness": 53,
+      "runtimeSurface": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "typecheckExitCode": 0,
+    "sharedLintExitCode": 0,
+    "hardwareIO": false,
+    "postdatesWholeSuiteWave5": true,
+    "logs": {
+      "catalog": ".mouselab-local/strengthen-goal-20261021/integration-wave13-tests.log",
+      "surface": ".mouselab-local/strengthen-goal-20261021/integration-wave13-surface-tests.log",
+      "types": ".mouselab-local/strengthen-goal-20261021/integration-wave13-types.log",
+      "lint": ".mouselab-local/strengthen-goal-20261021/integration-wave13-lint.log"
+    },
+    "sharedFileHashes": {
+      "lib/protocols/registry.ts": "9b3def0fcaa864b91ab9613eaf08f5cf29ed736339a23f9bd55682e08a66d86b",
+      "lib/protocols/adapter-metadata.ts": "2826b7faab789fc6c62ad5ea0c364f094eb902dd6e3497f74a87adab9eff93d6",
+      "scripts/driver-coverage.mjs": "4e16f8521138f33569c5c43ec84638715325e99d6ac92780ac6667223ce5ff02",
+      "scripts/research/harness-families.mjs": "9c824df0424dd7778ff0cc2dae4cf945b4e5d0d410baa75169c8eff04b2d7397",
+      "tests/adapter-coverage-parity.test.mjs": "639df16357305ddba40b1fefed8c745d8413ebf6e42dda1eef68b8409aa19bbb",
+      "tests/catalog-support.test.mjs": "e02a8bb09095f233c2509bf303e1cd21d908404f47b18887fd0ecf0af214810a"
+    },
+    "uiArtifact": "research/artifacts/steelseries-sensei-ten-aerox5-ui-20261021.json",
+    "uiCases": 6,
+    "sourceVerificationReproduced": true
+  },
+  "independentReview": {
+    "artifact": "research/artifacts/steelseries-sensei-ten-aerox5-independent-20261021.json",
+    "confirmedFindings": 0,
+    "originalChecks": 111,
+    "sourcePins": 13,
+    "syntheticLeafCases": 25,
+    "parentOriginalChecksReproduced": true
+  }
+}

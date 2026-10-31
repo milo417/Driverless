@@ -80,3 +80,17 @@ test('classic references to empty, opaque or unread macros remain visible and ca
     }finally{await s.disconnect();}
   }
 });
+
+
+for(const dialect of ['lamzu','wlmouse'])for(const kind of ['content','binding'])for(const unchanged of [false,true])test('CompX classic observed handle '+dialect+' '+kind+' '+(unchanged?'no-op':'write'),async()=>{
+  const {d,s}=setup(dialect);
+  const apply=()=>kind==='content'?s.setMacro(2,events,{confirm:true}):s.setMacroBinding(5,{slot:1,mode:'repeat',repeat:2},{confirm:true});
+  try{
+    await s.connect();if(unchanged)await apply();const writes=d.writes.length;let published=0,disconnected=0;
+    d.close=async()=>{d.closes++;d.opened=false;};
+    s.addEventListener('statechange',()=>{published++;void d.close();},{once:true});s.addEventListener('disconnect',()=>disconnected++);
+    await assert.rejects(apply(),/closed before publication/);assert.equal(published,1);assert.equal(disconnected,1);
+    if(unchanged)assert.equal(d.writes.length,writes);else assert.ok(d.writes.length>writes);
+    const sent=d.sends.length;await assert.rejects(s.read(),/closed before publication/);assert.equal(d.sends.length,sent);
+  }finally{await s.disconnect();assert.equal(d.opened,false);assert.equal(d.closes,1);}
+});

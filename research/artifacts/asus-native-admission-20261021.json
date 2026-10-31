@@ -1,0 +1,342 @@
+{
+  "date": "2026-10-21",
+  "source": ".mouselab-local/strengthen-goal-20261021/asus-native-admission/mousehal/x86/AacMouseHal_x86.dll",
+  "sha256": "0a555a4b2671fad15d90d5b43c11636882f3677428c9821f5fc150caee4d15bc",
+  "bytes": 3315552,
+  "imageBase": "0x10000000",
+  "sections": [
+    {
+      "rva": 4096,
+      "virtualBytes": 2645755,
+      "fileBytes": 2646016,
+      "fileOffset": 1024
+    },
+    {
+      "rva": 2650112,
+      "virtualBytes": 519562,
+      "fileBytes": 519680,
+      "fileOffset": 2647040
+    },
+    {
+      "rva": 3170304,
+      "virtualBytes": 78212,
+      "fileBytes": 24064,
+      "fileOffset": 3166720
+    },
+    {
+      "rva": 3252224,
+      "virtualBytes": 1480,
+      "fileBytes": 1536,
+      "fileOffset": 3190784
+    },
+    {
+      "rva": 3256320,
+      "virtualBytes": 110704,
+      "fileBytes": 111104,
+      "fileOffset": 3192320
+    }
+  ],
+  "tableBase": "0x10306ef8",
+  "tableStrideBytes": 40,
+  "fieldOrder": [
+    "vendorId",
+    "productId",
+    "primaryUsage",
+    "primaryUsagePage",
+    "secondaryUsage",
+    "secondaryUsagePage",
+    "nativeModelTagUnknown",
+    "unknown",
+    "optionalFlag",
+    "optionalFlag"
+  ],
+  "targetRows": [
+    {
+      "label": "0b05:18cd original enumeration row",
+      "start": "0x10306f98",
+      "endExclusive": "0x10306fc0",
+      "fileOffset": 3170712,
+      "bytes": 40,
+      "sha256": "7dfb213e66e8671cc3a8502053cdc7320e953a7797749979a6d704c95a95ec21",
+      "hex": "050b0000cd1800000100000001ff0000000000000000000002000000000000000000000000000000",
+      "words": [
+        2821,
+        6349,
+        1,
+        65281,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "0b05:1877 original enumeration row",
+      "start": "0x10307060",
+      "endExclusive": "0x10307088",
+      "fileOffset": 3170912,
+      "bytes": 40,
+      "sha256": "23a432720f04da44434a68693110d3f055dd60b005c16471aa02c608e6dd274d",
+      "hex": "050b0000771800000100000001ff0000000000000000000003000000000000000000000000000000",
+      "words": [
+        2821,
+        6263,
+        1,
+        65281,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "0b05:195c original enumeration row",
+      "start": "0x10307290",
+      "endExclusive": "0x103072b8",
+      "fileOffset": 3171472,
+      "bytes": 40,
+      "sha256": "aa86c1c8814a17e6df6936fe7f80b79d4bff1f6228688d6e800ce8851f17c73a",
+      "hex": "050b00005c1900000100000001ff0000000000000000000002000000000000000000000000000000",
+      "words": [
+        2821,
+        6492,
+        1,
+        65281,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "vtable": {
+    "label": "HidControl original vtable",
+    "start": "0x102d36d4",
+    "endExclusive": "0x102d3704",
+    "fileOffset": 2960084,
+    "bytes": 48,
+    "sha256": "96a2edbd5fc4310ea26bc971f13ae6dc311dc5dfadb63a3fe46fcddc09f746e4",
+    "hex": "40411c1030a51b10e0ad1b1050ab1b1050a61b10f0a81b1020aa1b1070b01b1050b21b1060b11b10b0b31b10c0b41b10",
+    "entries": [
+      270287168,
+      270247216,
+      270249440,
+      270248784,
+      270247504,
+      270248176,
+      270248480,
+      270250096,
+      270250576,
+      270250336,
+      270250928,
+      270251200
+    ]
+  },
+  "callAndConstructionSpans": [
+    {
+      "label": "constructor installs HidControl vtable",
+      "start": "0x101b9a5d",
+      "endExclusive": "0x101b9a66",
+      "fileOffset": 1805917,
+      "bytes": 9,
+      "sha256": "750ded229bd3f22caec14e155d6ea15214980771eea66d62e8c96372d07f8405",
+      "hex": "8b45f0c700d4362d10"
+    },
+    {
+      "label": "native caller passes table10306ef8 and mode0/1 to factory101cb590",
+      "start": "0x100b8787",
+      "endExclusive": "0x100b87c7",
+      "fileOffset": 752519,
+      "bytes": 64,
+      "sha256": "26526c0f2c109341a17db21e67aad01f9be8e9fb6a5958288ebbbc16caf2f187",
+      "hex": "6a0068f86e30108d85d0fdffff50e8f62d110083c40cc745fc000000006a0c8d8da0fdffffe8ff29fdff6a0168f86e30108d8da0fdffff51e8cc2d110083c40c"
+    },
+    {
+      "label": "enumerator forwards discovered ReportID into HidControl constructor",
+      "start": "0x101b88d0",
+      "endExclusive": "0x101b8906",
+      "fileOffset": 1801424,
+      "bytes": 54,
+      "sha256": "47e54bedfb8568518c8467d9b2075a1fff7c36cd84ee65b803a9aedc0f3d68f1",
+      "hex": "8d4de4e818b600008a50180fb6c25083ec188bf48965a88b4dd0518d4de4e8fdb5000083c044508bcee8f2e7e5ff8b4dc8e82a110000"
+    }
+  ],
+  "nativeFunctions": [
+    {
+      "entry": "0x101b8690",
+      "ranges": [
+        {
+          "label": "FUN_101b8690",
+          "start": "0x101b8690",
+          "endExclusive": "0x101b8a8a",
+          "fileOffset": 1800848,
+          "bytes": 1018,
+          "sha256": "a8bb81556241f044f85360939c96b5e3f99dbf988934fd0d34d8bf33fe46dbf4",
+          "hex": null
+        }
+      ]
+    },
+    {
+      "entry": "0x101bf890",
+      "ranges": [
+        {
+          "label": "FUN_101bf890",
+          "start": "0x101bf890",
+          "endExclusive": "0x101bfdf0",
+          "fileOffset": 1830032,
+          "bytes": 1376,
+          "sha256": "195ac59010637a201bc64d8d35ee7ac866657f4b1d50fbdf8754c658df0227b2",
+          "hex": null
+        }
+      ]
+    },
+    {
+      "entry": "0x101cb590",
+      "ranges": [
+        {
+          "label": "FUN_101cb590",
+          "start": "0x101cb590",
+          "endExclusive": "0x101cb8c9",
+          "fileOffset": 1878416,
+          "bytes": 825,
+          "sha256": "5abbbf3f69d7baaa1ba09595e447edd8349626b42a639383f83d7c210793a7e7",
+          "hex": null
+        }
+      ]
+    },
+    {
+      "entry": "0x101cc9f0",
+      "ranges": [
+        {
+          "label": "FUN_101cc9f0",
+          "start": "0x101cc9f0",
+          "endExclusive": "0x101cca17",
+          "fileOffset": 1883632,
+          "bytes": 39,
+          "sha256": "2f5ae8aa9391781a0e17893f7559df058dede8fcb52507fae4cd70e68fdae20b",
+          "hex": "558bec51894dfc8b4dfc83c110e80e6effff8b45fc8b4d088988740c00008b45fc8be55dc20400"
+        }
+      ]
+    },
+    {
+      "entry": "0x101b9a30",
+      "ranges": [
+        {
+          "label": "FUN_101b9a30",
+          "start": "0x101b9a30",
+          "endExclusive": "0x101b9af7",
+          "fileOffset": 1805872,
+          "bytes": 199,
+          "sha256": "057f88a7f7883868898dd29839546c133cc75fd898c9f404d664b445b5824bac",
+          "hex": null
+        }
+      ]
+    },
+    {
+      "entry": "0x101bed60",
+      "ranges": [
+        {
+          "label": "FUN_101bed60",
+          "start": "0x101bed60",
+          "endExclusive": "0x101bf015",
+          "fileOffset": 1827168,
+          "bytes": 693,
+          "sha256": "9cf12adec50760fc242d48b12f517d3d7d3566d15cb3faac180a728ae7d93d05",
+          "hex": null
+        }
+      ]
+    },
+    {
+      "entry": "0x101ba530",
+      "ranges": [
+        {
+          "label": "FUN_101ba530",
+          "start": "0x101ba530",
+          "endExclusive": "0x101ba642",
+          "fileOffset": 1808688,
+          "bytes": 274,
+          "sha256": "35035bd901e6b8dd6d523ac8ff6026a7218a61975b8dbe792d75eed911c7a90c",
+          "hex": null
+        }
+      ]
+    },
+    {
+      "entry": "0x101bab50",
+      "ranges": [
+        {
+          "label": "FUN_101bab50",
+          "start": "0x101bab50",
+          "endExclusive": "0x101badd7",
+          "fileOffset": 1810256,
+          "bytes": 647,
+          "sha256": "b0a319ab9af3efca271580950f1a18d9a7fee54d969a505a7a4c9b6b75ecc9c7",
+          "hex": null
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "targetCapsPredicate": "All three exact wired identities require top-level caps Usage1/PageFF01 on primary route.",
+    "transport": "HidControl +4 WriteFile: 65-byte zeroed buffer, caps-derived ReportID in byte0, 64-byte payload at1. +0C ReadFile:65 bytes, callback discards first byte and receives64.",
+    "reportId": "Derived dynamically by HidP button/value caps helper; no constant0 claim.",
+    "runtimeMismatch": "Existing Gladius1877/18cd gate accepts any vendor usage despite original FF01/1 predicate. Parent owns product correction.",
+    "limits": [
+      "No full descriptor bytes for these targets.",
+      "No actual OS/browser enumeration or HID transfer.",
+      "Native loop does not establish request freshness, report-ID validation on receive, SAVE completion or power-cycle persistence."
+    ]
+  },
+  "executed": {
+    "vendor": false,
+    "firmware": false,
+    "hardware": false,
+    "browser": false,
+    "reaClosed": true
+  },
+  "runtimeRepair": {
+    "scope": "Narrow all three primary wired candidates to original FF01/1; live ID0 and 64-byte payload scope retained",
+    "tests": {
+      "baseline": {
+        "tests": 3,
+        "pass": 1,
+        "fail": 2
+      },
+      "fixedAsusSuites": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "skip": 0
+      }
+    },
+    "files": [
+      {
+        "path": "lib/protocols/asus-candidates.ts",
+        "sha256": "f0af843a49aa493485c0494197d8c6da07f4e6b0cc8518965ecf47d891ce6035"
+      },
+      {
+        "path": "lib/protocols/asus-session.ts",
+        "sha256": "ce0c54020dac2c24e415bad011cbc35c3075a9f5bdec9b4b66ae66afebc09eda"
+      },
+      {
+        "path": "tests/hid-asus.test.mjs",
+        "sha256": "c48bdec3cb164dda936af95f3850a580ae226769a0693f4f5fd0119226a9bf24"
+      },
+      {
+        "path": "tests/hid-asus-native-admission.test.mjs",
+        "sha256": "a907e6dbcbba1c36f04adedf47d9091a7de2146d9eb63799cbba6ebf1ac9fd8c"
+      }
+    ],
+    "verifier": ".mouselab-local/strengthen-goal-20261021/asus-native-admission/verify-transport.py",
+    "logs": [
+      ".mouselab-local/strengthen-goal-20261021/asus-native-admission/matcher-baseline-tests.log",
+      ".mouselab-local/strengthen-goal-20261021/asus-native-admission/matcher-tests.log"
+    ],
+    "hardwareVerified": false
+  }
+}

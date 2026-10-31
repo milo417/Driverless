@@ -1,0 +1,293 @@
+{
+  "date": "2026-10-21",
+  "status": "static native experimental contract; no hardware capture or I/O",
+  "scope": {
+    "vendorId": 4152,
+    "productId": 6190,
+    "firmware": "1.0.15+4244c08",
+    "excludedVariants": [
+      6186,
+      6230
+    ],
+    "variantStatus": "Own R6/Neo Noir static reviews completed; runtime admission withheld under receive-boundary supplement"
+  },
+  "source": {
+    "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111662/firmware-prime-v1.0.15+4244c08.bin",
+    "sha256": "205faae43e6a0109167c1f301b5825ab55bc2aa14d0d2f508001dfc92e264662",
+    "bytes": 47104,
+    "runtimeBase": "0x8005400"
+  },
+  "hostDescriptors": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime.scm",
+      "sha256": "77f0c8f38f0a0d5e8ad007143cae4532a846cf473be2ede9e764c6aed7c79657"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_base.scm",
+      "sha256": "a6518e136709ef8c2c73248882c63ab9b912de94482f6a08b4f8f0c4c4646cf4"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_r6.scm",
+      "sha256": "e3d67a3fbfc445b255f06d79d65bc82e565ddcee2783cfda7a2ac8120e14bc4b"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_neo_noir.scm",
+      "sha256": "3d5cc1270df8c602aa23af4c7b988e4b021987fd638ab37965959eceaa4219f4"
+    }
+  ],
+  "usb": {
+    "deviceDescriptorOffset": "0x7088",
+    "controlReportDescriptorOffset": "0x7298",
+    "controlReportDescriptorHex": "06c0ff0901a10106c1ff150026ff00750809f09540810209f19540910209f2968202b102c0",
+    "interface": 0,
+    "inputEndpoint": "0x81",
+    "reportId": 0,
+    "inputBytes": 64,
+    "outputBytes": 64,
+    "featureBytes": 642
+  },
+  "commands": {
+    "03": {
+      "get": "0x8008d54",
+      "set": "0x8008d34"
+    },
+    "05": {
+      "get": "0x8008648",
+      "set": "0x80085d4"
+    },
+    "08": {
+      "get": "0x80062d4",
+      "set": "0x80085a4"
+    },
+    "01": {
+      "get": "0x8007b90",
+      "set": "0x8007b90"
+    },
+    "10": {
+      "get": "0x8008d7c",
+      "set": "0x80062d4"
+    },
+    "7f": {
+      "get": "0x80063ac",
+      "set": "0x8008cce"
+    },
+    "54": {
+      "get": "0x80062d4",
+      "set": "0x800628c"
+    },
+    "11": {
+      "get": "0x80062d4",
+      "set": "0x80062b0"
+    },
+    "12": {
+      "get": "0x80062d4",
+      "set": "0x80062a0"
+    },
+    "58": {
+      "get": "0x8008b2c",
+      "set": "0x8008c54"
+    },
+    "57": {
+      "get": "0x800627c",
+      "set": "0x8006260"
+    },
+    "53": {
+      "get": "0x800622c",
+      "set": "0x8006528"
+    },
+    "61": {
+      "get": "0x8006188",
+      "set": "0x80064c0"
+    },
+    "1b": {
+      "get": "0x8006164",
+      "set": "0x80062d4"
+    },
+    "66": {
+      "get": "0x8006178",
+      "set": "0x8006498"
+    },
+    "59": {
+      "get": "0x80062d4",
+      "set": "0x8007a20"
+    },
+    "5b": {
+      "get": "0x80062d4",
+      "set": "0x8008ae4"
+    },
+    "5c": {
+      "get": "0x80062d4",
+      "set": "0x8008ac4"
+    },
+    "5d": {
+      "get": "0x800621c",
+      "set": "0x8006204"
+    },
+    "5e": {
+      "get": "0x8008a84",
+      "set": "0x8008a34"
+    },
+    "5f": {
+      "get": "0x80061ec",
+      "set": "0x80061d4"
+    },
+    "60": {
+      "get": "0x8008a14",
+      "set": "0x80089f4"
+    },
+    "62": {
+      "get": "0x8008990",
+      "set": "0x8008934"
+    },
+    "70": {
+      "get": "0x80062d4",
+      "set": "0x80062d0"
+    },
+    "6a": {
+      "get": "0x80062d4",
+      "set": "0x8006464"
+    }
+  },
+  "nativeExcerpts": [
+    {
+      "name": "dpi-get",
+      "address": "0x8006188",
+      "fileOffset": "0xd88",
+      "bytes": "114991f82a00107091f82b005070888d9070888d000ad070c88d1071c88d000a5071088e9071088e000ad071488e1072488e000a5072888e9072898e0120090ad1720c221a607047b41c0020",
+      "sha256": "8e3160059ee06e279330a20df4cc79d162ed61e7049b473f0713c98ee7f789c8"
+    },
+    {
+      "name": "dpi-set",
+      "address": "0x80064c0",
+      "fileOffset": "0x10c0",
+      "bytes": "10b51c4643785a1e042a164a98bf82f82a3081788b4288bf82f82b100179c37803eb012393858379417901eb0321d185037ac17901eb03211186837a417a01eb03215186037bc17a01eb032192f82b30918602eb4302908dfff782ff00230120236010bdb41c0020",
+      "sha256": "06471a38ba4650006f9df8883f7c5261d379504a3a296d189eeecfbaf9a8e854"
+    },
+    {
+      "name": "poll-get-set",
+      "address": "0x8006204",
+      "fileOffset": "0xe04",
+      "bytes": "437801205a1e032a9cbf024a82f83630704700bfb41c0020024b012093f8363013707047b41c0020",
+      "sha256": "569e382bf2a1e4ddd1e1798b484f1336288dc6a976e904424db7ad8a419baea8"
+    },
+    {
+      "name": "active-get",
+      "address": "0x8006178",
+      "fileOffset": "0xd78",
+      "bytes": "024b012093f82b3013707047b41c0020",
+      "sha256": "22ea8313aca16d1f47d339f3ec82eba7dfd2faa49764a196401ce749abd5f417"
+    },
+    {
+      "name": "active-set",
+      "address": "0x8006498",
+      "fileOffset": "0x1098",
+      "bytes": "002108b542781960064b93f82a10914206d983f82b2003eb4203988dfff7b4ff012008bdb41c0020",
+      "sha256": "2db31e023ef037962f780b766ff1868c1361d7b23fd816949ebddbb485614b33"
+    },
+    {
+      "name": "slot-get",
+      "address": "0x800622c",
+      "fileOffset": "0xe2c",
+      "bytes": "10b54078042811d8094991f82a40844294bf002401241430147001eb4001888850708988090a917003221a60012010bdb41c0020",
+      "sha256": "f83a97436835ed67abf36386ff46ce0dd0e29c6c6ddbd4b4a96f1d313cb4643a"
+    },
+    {
+      "name": "firmware-get",
+      "address": "0x8008d7c",
+      "fileOffset": "0x397c",
+      "bytes": "10b51046044940221c4603f0f8f840230120236010bd00bfb3c30008",
+      "sha256": "924d767defb889f4226e394fd3de6d95d219cac4519b71c51f0d42030c8ab6de"
+    },
+    {
+      "name": "save",
+      "address": "0x8007a20",
+      "fileOffset": "0x2620",
+      "bytes": "08b5fff7c9ff012008bd",
+      "sha256": "1afb5897bc7996ca143da065be15ae846f63754c9f4a4a8c1af183ea60716f96"
+    },
+    {
+      "name": "dispatch",
+      "address": "0x80091aa",
+      "fileOffset": "0x3daa",
+      "bytes": "40260021324613a802f08dfe97f8f4341296002b00f0148340f28223d4f8bc28129302f5217200214ff00c089048924f90f8f46007f5bc7e06f07f0c08fb01f313f80e90e14540f0fd8216f0800f3b4414bfd3f87c61d3f88061294612ab8748b047003018bf0120002840f0f382",
+      "sha256": "0a89994f2c89a51438cd28c8afeaba7bc85eaca4f13530329aa445eb1e1b358a"
+    },
+    {
+      "name": "input-send",
+      "address": "0x80097fe",
+      "fileOffset": "0x43fe",
+      "bytes": "0022a24bc3f8f824129a002a3ff405ad93f8f434002b7ff400ad402213a98120fef7affbf9e4",
+      "sha256": "cce6b67d057fce2caa325d5d6f488fe2ce1d71180f27a7a0ab87d9040ab48af0"
+    }
+  ],
+  "framing": {
+    "request": "opcode at payload[0]; no API report-ID placeholder",
+    "reply": "no opcode echo; getter writes payload[0] directly; normal endpoint always 64 bytes",
+    "dpi": "count at0, active at1, five uint16 little-endian slots at2..11",
+    "slot": "enabled at0, raw LE16 at1..2",
+    "polling": "selector at0, 1=1000 2=500 3=250 4=125",
+    "active": "zero based index at0",
+    "firmware": "ASCII at0, NUL zero padding",
+    "sets": {
+      "61": "no input reply (length set to0)",
+      "66": "no input reply (length set to0)",
+      "5d": "zero64 input reply, no acceptance field",
+      "59": "zero64 input reply, no persistence proof"
+    }
+  },
+  "limitations": [
+    "No hardware or vendor executable run",
+    "No captured timing or actual persistence/power cycle",
+    "No response transaction identifier; strictly serialized requests and independent cross checks",
+    "Variant firmware not enabled",
+    "Conditional zero-count native completion can republish historical request bytes; full software framing and response checks do not prove fresh native delivery. See receiveBoundaryFollowUp."
+  ],
+  "linkedTableInputSnapshotFollowUp": {
+    "artifact": "research/artifacts/steelseries-table-input-snapshot-20261021.json",
+    "tests": 32,
+    "pass": 32,
+    "codecTests": 35,
+    "codecPass": 35,
+    "scope": "Capture getter-backed X/Y inputs once; UI plain rows unchanged"
+  },
+  "runtime_firmware_refresh_20261021": {
+    "authority": "existing-model-specific-original-firmware-qualification; runtime-boundary-repair",
+    "native_qualification_changed": false,
+    "hardware_observed": false,
+    "original_or_firmware_executed": false,
+    "request_prefix": [
+      144,
+      0
+    ],
+    "request_payload_bytes": 64,
+    "response_bytes": 64,
+    "identity": "existing exact full version/build constant with this model own decoder; not image authentication",
+    "per_configuration_cycle": "full firmware GET -> complete existing settings reads -> full firmware GET; raw frames equal",
+    "stable_snapshot_cycles": 2,
+    "firmware_gets_per_stable_snapshot": 4,
+    "write_windows": [
+      "fresh preSET/stale-display preflight",
+      "independent postSET/preSAVE",
+      "independent postSAVE"
+    ],
+    "raw_preservation": "all previously included model-specific raw fields remain in complete snapshot clones",
+    "new_test": "tests/hid-steelseries-firmware-refresh.test.mjs",
+    "new_test_count_all_families": 123,
+    "negative_control": "PrimePlus already implemented this behavior and remains unchanged",
+    "existing_family_validation": "338 cases:336 initial passes; two exact command-offset assertions updated for expanded cycles and passed targeted rerun",
+    "limits": [
+      "No real firmware change without disconnect demonstrated",
+      "No flash image authentication or atomic identity guarantee",
+      "AfterSAVE identity mismatch cannot undo already-issued SET/SAVE; it rejects completion/publication"
+    ],
+    "local_evidence": ".mouselab-local/strengthen-goal-20261021/steelseries-firmware-refresh/"
+  },
+  "receiveBoundaryFollowUp": {
+    "artifact": "research/artifacts/steelseries-prime-receive-boundary-20261021.json",
+    "ordinaryOwnChecks": 169,
+    "parentActuallyReplayed": true,
+    "qualificationReopened": true,
+    "runtimeChanged": false,
+    "physicalFailureReproduced": false
+  }
+}

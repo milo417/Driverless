@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "date": "2026-10-21",
+  "source": {
+    "path": ".mouselab-local/pipelines/brand-round2-20260908/glorious/core-2.1.21-source/out/main/index.js",
+    "bytes": 2686776,
+    "sha256": "9de8428785a7a0aee5aa965a782d41c891152411cb47051fa386ac802149bb75"
+  },
+  "authority": "original-retained-CORE-2.1.21.4-static",
+  "hardwareObserved": false,
+  "vendorCodeExecuted": false,
+  "models": [
+    {
+      "name": "ModelOWireless",
+      "vid": 9610,
+      "pid": 8209,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "ModelOWireless",
+        "line": 14431,
+        "startByte": 726158,
+        "endByte": 729703,
+        "sha256": "f9a03d845247cffbd07b0c7d34d934a8ffa9aa79ceb3e7782d5247c6862faa83"
+      }
+    },
+    {
+      "name": "ModelDWireless",
+      "vid": 9610,
+      "pid": 8210,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "ModelDWireless",
+        "line": 13083,
+        "startByte": 674222,
+        "endByte": 677488,
+        "sha256": "94596bcf757ede1b4c9da5b0e6a959bef184888eb24bad2a548e8823b7c67844"
+      }
+    },
+    {
+      "name": "ModelOMinusWireless",
+      "vid": 9610,
+      "pid": 8211,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "ModelOMinusWireless",
+        "line": 14071,
+        "startByte": 713186,
+        "endByte": 716484,
+        "sha256": "68662a943dac95798836e4601ef92557fcbd211511e5791193d06902d7f15f11"
+      }
+    },
+    {
+      "name": "ModelOProWireless",
+      "vid": 9610,
+      "pid": 8213,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "ModelOProWireless",
+        "line": 14214,
+        "startByte": 718279,
+        "endByte": 721534,
+        "sha256": "d4a1fdf80d86021c6899fc4d380728192267eaf6bfa22d4e45c0e4c4c9faa46d"
+      }
+    },
+    {
+      "name": "ModelDProWireless",
+      "vid": 9610,
+      "pid": 8215,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "ModelDProWireless",
+        "line": 19750,
+        "startByte": 905892,
+        "endByte": 909146,
+        "sha256": "4e3af9bc6d496988da9f03b3ef7ccbcd232ab6a7fb0bf381ad413e16a5b3abcd"
+      }
+    },
+    {
+      "name": "SeriesOneProWireless",
+      "vid": 9610,
+      "pid": 8216,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "SeriesOneProWireless",
+        "line": 15288,
+        "startByte": 756671,
+        "endByte": 759975,
+        "sha256": "843113ca6013716e6ec1bce75eb9e8e981a303bf3bd38e3092fc4c101fd87c39"
+      }
+    },
+    {
+      "name": "ModelO2ProWireless",
+      "vid": 9610,
+      "pid": 8217,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "ModelO2ProWireless",
+        "line": 14914,
+        "startByte": 743254,
+        "endByte": 746886,
+        "sha256": "0f23e6121620777d268e40061acd0aa9dfee9007accc0e762a749e11106f3773"
+      }
+    },
+    {
+      "name": "ModelD2ProWireless",
+      "vid": 9610,
+      "pid": 8218,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "ModelD2ProWireless",
+        "line": 13456,
+        "startByte": 687601,
+        "endByte": 691233,
+        "sha256": "4adb673651bd84166cadf1aaf1b2e71b33bb527eb765496ad8bd292bee7dcf3b"
+      }
+    },
+    {
+      "name": "ModelO2Pro4k8kWireless",
+      "vid": 9610,
+      "pid": 8219,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "ModelO2Pro4k8kWireless",
+        "line": 14802,
+        "startByte": 739548,
+        "endByte": 743246,
+        "sha256": "38b68c6ae0d605a603a3f73cfc7614819d7b55590472b3cf62fa0e5b2db4cc5a"
+      }
+    },
+    {
+      "name": "ModelD2Pro4k8kWireless",
+      "vid": 9610,
+      "pid": 8220,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "ModelD2Pro4k8kWireless",
+        "line": 13345,
+        "startByte": 683943,
+        "endByte": 687593,
+        "sha256": "7e48ca1f2ddbdeef56aceaab21029626cb1a82c5b35a8c6642f8b19dd2378d17"
+      }
+    },
+    {
+      "name": "SeriesTwoProWireless",
+      "vid": 9610,
+      "pid": 8221,
+      "connection": "USB",
+      "usagePage": 65535,
+      "usage": 0,
+      "anchor": {
+        "name": "SeriesTwoProWireless",
+        "line": 15445,
+        "startByte": 762243,
+        "endByte": 766218,
+        "sha256": "21e859b0327e9eceab04f3fe28e34be9342cb2a7fa0a5c18c8dcec54d31d2be5"
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "name": "PrepareReadFWVersionBuffer",
+      "line": 56656,
+      "startByte": 2050609,
+      "endByte": 2050835,
+      "sha256": "ff0f33d4e4397800a4083fdb64187d80529276b2301ca5371387ee7e7b3033c3"
+    },
+    {
+      "name": "ParseFWVersionResponse",
+      "line": 56665,
+      "startByte": 2050836,
+      "endByte": 2051198,
+      "sha256": "2444afddf0c8643688ba0ce8ebf2dd3370daeb02043403742b2d08b13a7747ca"
+    },
+    {
+      "name": "PrepareBatteryStatsBuffer",
+      "line": 56676,
+      "startByte": 2051199,
+      "endByte": 2051374,
+      "sha256": "1bb8fde4baf5b917987457fe9706c429a21d6403714a7f80c7f84562f53694bf"
+    },
+    {
+      "name": "ParseBatteryResponse",
+      "line": 56685,
+      "startByte": 2051375,
+      "endByte": 2051729,
+      "sha256": "3c7c85448ea8f398fd553129e1ed1f743eaa64f9a32f09e91c6f73d6df35830c"
+    },
+    {
+      "name": "REPORT_ID$4",
+      "line": 56980,
+      "startByte": 2064020,
+      "endByte": 2064035,
+      "sha256": "a1d729892b1aaacdf04aa48ec958d0404b6bc7b9c2d28b0bf0681e750cebff4e"
+    },
+    {
+      "name": "DeviceProductIdHandlerMap",
+      "line": 71430,
+      "startByte": 2604354,
+      "endByte": 2610244,
+      "sha256": "11d06b868812cf80425c70ffcc84356ee038c782f1626a83341018277142de24"
+    },
+    {
+      "name": "MouseV2ProDeviceHandler.sendReportToDevice",
+      "line": 57062,
+      "startByte": 2067284,
+      "endByte": 2068182,
+      "sha256": "9b05eae89499f18641f083908475ba59a688637fa6d0d42ea8fcc3e584fa644f"
+    },
+    {
+      "name": "MouseV2ProDeviceHandler.getReportFromDevice",
+      "line": 57084,
+      "startByte": 2068185,
+      "endByte": 2068911,
+      "sha256": "b92f53f411affadde971795fbd5d9271d8ca9f7bf63b798e3827043af5ab0532"
+    },
+    {
+      "name": "MouseV2ProDeviceHandler.GetFWVersionFromDevice",
+      "line": 57116,
+      "startByte": 2069399,
+      "endByte": 2069701,
+      "sha256": "939cd3ef7a1a2fe7d3fe3e33f66cd7d4394ced6081bce30e29d1dc23db4a7d25"
+    },
+    {
+      "name": "MouseV2ProDeviceHandler.getBatteryStats",
+      "line": 57176,
+      "startByte": 2071653,
+      "endByte": 2072051,
+      "sha256": "eae367fac7fd707cf02057ace69c7071b4ed2ff1b485fce517dc1322f281d071"
+    }
+  ],
+  "contract": {
+    "reportId": 0,
+    "usagePage": 65535,
+    "usage": 0,
+    "browserFeatureGateBytes": 64,
+    "nativeReadLength": 65,
+    "nativeRequestLength": 7,
+    "browserRequestLength": 6,
+    "firmwareRequestHex": "00 00 02 03 00 81",
+    "batteryRequestHex": "00 00 02 02 00 83",
+    "firmware": "status A1 and version bytes6..9; original parser does not establish reply opcode echo",
+    "battery": "status A1, reply byte5=83, charging byte6, percentage byte7; preserve zero rather than vendor default substitution",
+    "runtime": "serialized firmware/battery/firmware; reject known battery83 for firmware; no writes"
+  },
+  "limitations": [
+    "exact USB/descriptor identity does not attest firmware or hardware",
+    "firmware reply opcode/correlation remains unproven; repeated values cannot prove freshness",
+    "unknown battery response does not invalidate valid firmware read; transport errors remain terminal",
+    "no DPI/polling/settings/macro/firmware operations",
+    "receiver, bootloader, ambiguous2014 and Classic excluded"
+  ]
+}

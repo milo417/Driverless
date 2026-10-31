@@ -1,0 +1,2360 @@
+{
+  "date": "2026-10-14",
+  "scope": "bounded static REA mining of ONE WLmouse mouse-main image; no network, HID, target execution, patch or flashing",
+  "sourceFiles": [
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/wlmouse/5641e46fc396-index-BhCidSvN.js",
+      "sha256": "6b1d32de072bb9edd20f564330ccf501d56593379cbbf71334f111723c21a315",
+      "bytes": 1872171
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/wlmouse/37dba241e23b-env-models-NW0q84IA.json",
+      "sha256": "e2bb98a9108b0a1a2cbbb6e52a1422ef108d93f5d53fb0621937811b0a9b196f",
+      "bytes": 29537
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/wlmouse/9056cf9d3a3d-WL_BEAST_G_8K_Mouse_54L15_App_v0.00.02.17_20260609-BuyB9Qag.hex",
+      "sha256": "4598f4a28850e861c0dbf6e914eccc54785c21a1ca271421e6d83ec7abdf103e",
+      "bytes": 322779
+    }
+  ],
+  "officialHistoricalURLs": {
+    "bundle": "https://gm.wlmouse.gg/static/js/index-BhCidSvN.js",
+    "config": "https://gm.wlmouse.gg/static/json/env-models-NW0q84IA.json",
+    "firmware": "https://gm.wlmouse.gg/static/hex/WL_BEAST_G_8K_Mouse_54L15_App_v0.00.02.17_20260609-BuyB9Qag.hex"
+  },
+  "acquisitionEvidence": {
+    "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web-crawl.log",
+    "lines": [
+      101,
+      272,
+      297
+    ]
+  },
+  "modelRecord": {
+    "ModelEN": "BEAST G",
+    "ModelCN": "BEAST G",
+    "PollingRateWired": "125;250;500;1000;2000;4000;8000",
+    "PollingRateWireless": "125;250;500;1000;2000;4000;8000",
+    "WebSiteUrlCN": "https://chn.wlmouse.com/",
+    "WebSiteUrlEN": "https://wlmouse.com/",
+    "UIFolder": "WL_G",
+    "GoldenDongleNames": "",
+    "GoldenDonglePIDs": "",
+    "DefaultDPIColors": "ffff0000;ff0000ff;ff00ff00;ffff00ff;ffffff00;ffffffff",
+    "KeyPosition": "110,50,110,100,110,150,195,5,245,5",
+    "DefaultSleepTime": "1",
+    "VIDWired": "36A7",
+    "PIDWired": "A861",
+    "VIDWireless": "36A7",
+    "PIDWireless": "A882",
+    "VIDWireless4K8K": "36A7",
+    "PIDWireless4K8K": "A860",
+    "LightEnablePID": "A860",
+    "LightDeviceID": "1",
+    "LightEffects": "4,5",
+    "CoreVersion": "1.0.0.0",
+    "IsNewProtocol": "1",
+    "IsSensorModelCmd": "0",
+    "DPIMax": "30000",
+    "LOD": "0.7;1;2",
+    "HyperModeEnable": "1",
+    "AngleTuneEnable": "1",
+    "CombineKeyEnable": "1",
+    "DPIXYEnable": "1",
+    "SleepTimeEnable": "1",
+    "SleepTimeGrade": "",
+    "DPIIndicatorEnable": "0",
+    "KeyBindingSeq": "01;04;05;02;03",
+    "ReceiverKeyBindingSeq": "",
+    "ReceiverKeyBindingDeviceID": "01",
+    "DPIMaxStageNum": "6",
+    "_1KDongle": "A882",
+    "_1KDongleIDVDVID": "373E",
+    "_1KDongleIDVDPID": "0065",
+    "_4KDongle": "",
+    "_8KDongle": "A860",
+    "_1KDonglePollingRate": "125;250;500;1000",
+    "_4KDonglePollingRate": "125;500;1000;2000;4000",
+    "_8KDonglePollingRate": "125;250;500;1000;2000;4000;8000",
+    "FWFolder": "WL_G",
+    "UpdateTipsEN": "1.UpdateTips01\n2.UpdateTips02",
+    "UpdateTipsZH": "1.\u66f4\u65b0\u8bf4\u660e01\n2.\u66f4\u65b0\u8bf4\u660e02",
+    "UpdateTipsJP": "1.UpdateTips01\n2.UpdateTips02",
+    "UpdateTipsKR": "1.UpdateTips01\n2.UpdateTips02",
+    "DeviceBLVID": "36A7",
+    "DeviceBLPID": "B861",
+    "DeviceFWFile_00": "WL_BEAST_G_8K_Mouse_305_App_v0.00.02.17_20260609.hex",
+    "DeviceFWFile_01": "WL_BEAST_G_8K_Mouse_54L15_App_v0.00.02.17_20260609.hex",
+    "ReceiverOneMcuMultiHex": "0",
+    "Receiver4K8KBLVID": "36A7",
+    "Receiver4K8KBLPID": "B860",
+    "Receiver4K8KFWFile_00": "WL_BEAST_G_8K_Dongle_305_App_v0.00.02.17_20260609.hex",
+    "Receiver4K8KFWFile_01": "WL_BEAST_G_8K_Dongle_54L05_App_v0.00.02.17_20260609.hex",
+    "Receiver1KBLVID": "",
+    "Receiver1KBLPID": "",
+    "Receiver1KFWFile_00": "",
+    "Receiver1KFWFile_01": ""
+  },
+  "bundleFirmwareMap": "../public/Config/fwfiles/WL_G/WL_BEAST_G_8K_Mouse_54L15_App_v0.00.02.17_20260609.hex -> sW -> new URL(../hex/...BuyB9Qag.hex, import.meta.url)",
+  "hexValidation": {
+    "status": "valid",
+    "records": 7175,
+    "dataRecords": 7172,
+    "recordTypeCounts": {
+      "4": 2,
+      "0": 7172,
+      "1": 1
+    },
+    "recordLengthAndChecksumValid": true,
+    "EOFCount": 1,
+    "EOFLastRecord": true,
+    "startAddressRecords": [],
+    "populatedBytes": 114748,
+    "spanBytes": 114748,
+    "minAddress": "0x21000",
+    "endExclusive": "0x3d03c",
+    "rangeCount": 1,
+    "ranges": [
+      {
+        "start": "0x21000",
+        "endExclusive": "0x3d03c",
+        "bytes": 114748
+      }
+    ],
+    "holeCount": 0,
+    "holeBytes": 0,
+    "holes": [],
+    "repeatedDataBytes": 0,
+    "canonicalSparseAddressMapSha256": "187e4e69558acb83e5771a8c01d824ffc0f258710673a8557cc166bf670aa91a",
+    "contiguousDecodedPayloadSha256": "ebca1c95fad2eee739b66135f941a62ade364e72f465bc7e2f10f270384a93a3",
+    "overlapConflictCount": 0,
+    "sourceSha256Rechecked": true
+  },
+  "decodedImage": {
+    "base": "0x21000",
+    "endExclusive": "0x3d03c",
+    "bytes": 114748,
+    "sha256": "ebca1c95fad2eee739b66135f941a62ade364e72f465bc7e2f10f270384a93a3",
+    "headerBytesBeforeVectors": 2048,
+    "vectorAddress": "0x21800",
+    "initialSP": "0x2000ffc0",
+    "resetThumb": "0x2c719",
+    "vectorWords": [
+      "0x2000ffc0",
+      "0x2c719",
+      "0x35c83",
+      "0x2c705",
+      "0x2c705",
+      "0x2c705",
+      "0x2c705",
+      "0x2c705",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x2c881",
+      "0x2c705",
+      "0x0",
+      "0x2c815",
+      "0x2c705"
+    ]
+  },
+  "sourceMethods": [
+    {
+      "method": "getMotionSync",
+      "sourcePath": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/wlmouse/5641e46fc396-index-BhCidSvN.js",
+      "startUtf8Byte": 1540710,
+      "endUtf8Byte": 1541049,
+      "sliceSha256": "c3c26adb7dad4487a56fbea3bf855a38460c9137ae8b73cd8e5bc177d271a715",
+      "originalSlice": "Ae(this,\"getMotionSync\",t=>Ue(this,null,function*(){var n=this;let r=new Uint8Array(64),o=new Uint8Array(64);r[2]=2,r[3]=2,r[4]=1,r[5]=137,n.isNewProtocol?r[6]=t:r[6]=0,yield n.setReport(r),yield n.mySleep(n.commonDelay);let i=yield n.getReport(o);return i=yield n.retrySetGet(r,i),n.isNewProtocol?i[8-n.hidIndex]==1:i[7-n.hidIndex]==1}));"
+    },
+    {
+      "method": "setMotionSync",
+      "sourcePath": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/wlmouse/5641e46fc396-index-BhCidSvN.js",
+      "startUtf8Byte": 1541049,
+      "endUtf8Byte": 1541338,
+      "sliceSha256": "f71dad78bebb732ad6a0fd29b6d8a399934a7deb35cce801bfe3ec31dfe4f7ed",
+      "originalSlice": "Ae(this,\"setMotionSync\",(t,n)=>Ue(this,null,function*(){var r=this;let o=new Uint8Array(64),i=new Uint8Array(64);o[2]=2,o[3]=2,o[4]=1,o[5]=9,r.isNewProtocol?(o[6]=t,o[7]=n):o[6]=n,yield r.setReport(o),yield r.mySleep(r.commonDelay);let a=yield r.getReport(i);a=yield r.retrySetGet(o,a)}));"
+    }
+  ],
+  "wrappers": [
+    {
+      "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-54l15-decoded.bin",
+      "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-54l15-analysis.elf",
+      "inputSha256": "ebca1c95fad2eee739b66135f941a62ade364e72f465bc7e2f10f270384a93a3",
+      "outputSha256": "c109be61e9ed4e51c7b335db914f856dd435e0eaab5edd6000bb9fe360b75dfd",
+      "payloadBytes": 114748,
+      "payloadFileOffset": 4096,
+      "runtimeBase": "0x21000",
+      "entry": "0x2c719",
+      "architecture": "ARM little-endian Thumb, caller-supplied",
+      "sourcePayloadUnchanged": true,
+      "sourceSymbolsRecovered": false,
+      "vectorDerivedSymbols": 1,
+      "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/cortex-m33-metadata.o",
+      "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+      "limitations": [
+        "Derived analysis container, not original firmware format",
+        "RAM and peripheral memory are not mapped",
+        "Entry/vector symbols are analyst annotations",
+        "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+      ],
+      "entryRole": "original vector reset entry",
+      "originalSourceResetThumb": "0x2c719",
+      "symbolWarning": "The helper symbol observed_entry in the candidate wrapper is an analyst seed, not a recovered source entry."
+    },
+    {
+      "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-54l15-decoded.bin",
+      "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-settings-candidate.elf",
+      "inputSha256": "ebca1c95fad2eee739b66135f941a62ade364e72f465bc7e2f10f270384a93a3",
+      "outputSha256": "fb4762778ae80aa9988dcfe5cbbda41a2aabaf0e78c2c2ca0ee86509fc043ea9",
+      "payloadBytes": 114748,
+      "payloadFileOffset": 4096,
+      "runtimeBase": "0x21000",
+      "entry": "0x323d5",
+      "architecture": "ARM little-endian Thumb, caller-supplied",
+      "sourcePayloadUnchanged": true,
+      "sourceSymbolsRecovered": false,
+      "vectorDerivedSymbols": 1,
+      "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/cortex-m33-metadata.o",
+      "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+      "limitations": [
+        "Derived analysis container, not original firmware format",
+        "RAM and peripheral memory are not mapped",
+        "Entry/vector symbols are analyst annotations",
+        "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+      ],
+      "entryRole": "analyst-selected candidate procedure seed; NOT source reset entry",
+      "originalSourceResetThumb": "0x2c719",
+      "symbolWarning": "The helper symbol observed_entry in the candidate wrapper is an analyst seed, not a recovered source entry."
+    }
+  ],
+  "nativeEvidence": [
+    {
+      "evidenceId": "ev_899725ee567a044a37ed68a2c38e31bb5e6df147ccf90a0cef511495db3fad28",
+      "subject": {
+        "name": "beast-g-54l15-analysis.elf",
+        "digest": {
+          "sha256": "c109be61e9ed4e51c7b335db914f856dd435e0eaab5edd6000bb9fe360b75dfd"
+        },
+        "format": "elf",
+        "architecture": "arm",
+        "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-54l15-analysis.elf"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "elf",
+          "architecture": "arm",
+          "available_architectures": [
+            "arm"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "ARM:LE:32:v8-m",
+          "compiler_spec_id": "language-default",
+          "language_selection": "configured-v1",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5"
+      },
+      "procedure": {
+        "address": "0x2c718",
+        "name": "observed_entry",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x2c718",
+              "end": "0x2c773"
+            }
+          ],
+          "total_bytes": 92,
+          "span_bytes": 92,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined observed_entry()",
+        "locals": []
+      },
+      "pseudocode": "\n/* WARNING: Control flow encountered bad instruction data */\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid observed_entry(void)\n\n{\n  char cVar1;\n  bool bVar2;\n  char cVar3;\n  char cVar4;\n  undefined4 uVar5;\n  undefined4 extraout_s1;\n  undefined8 extraout_d4;\n  undefined8 unaff_d14;\n  undefined8 uVar6;\n  \n  bVar2 = (bool)isCurrentModePrivileged();\n  if (bVar2) {\n    setThreadModePrivileged(1);\n    bVar2 = (bool)isThreadMode();\n    if (bVar2) {\n      cVar3 = isUsingMainStack();\n      setStackMode(cVar3 == '\\x01');\n    }\n  }\n  InstructionSynchronizationBarrier(0xf);\n  setMainStackPointerLimit(0);\n  setProcStackPointerLimit(0);\n  bVar2 = (bool)isCurrentModePrivileged();\n  if (bVar2) {\n    setMainStackPointer(0x2000ffc0);\n  }\n  FUN_0002e198(0x2000ffc0);\n  _DAT_e000ed94 = 0;\n  DataSynchronizationBarrier(0xf);\n  FUN_0002c79c();\n  bVar2 = (bool)isCurrentModePrivileged();\n  if (bVar2) {\n    setBasePriority(0x60);\n  }\n  bVar2 = (bool)isCurrentModePrivileged();\n  if (bVar2) {\n    setProcessStackPointer(0x2000f080);\n  }\n  cVar3 = isThreadModePrivileged();\n  cVar1 = isUsingMainStack();\n  bVar2 = (bool)isCurrentModePrivileged();\n  if (bVar2) {\n    setThreadModePrivileged(cVar3 == '\\x01');\n    bVar2 = (bool)isThreadMode();\n    if (bVar2) {\n      cVar4 = isUsingMainStack();\n      setStackMode(cVar4 == '\\x01');\n    }\n  }\n  InstructionSynchronizationBarrier(0xf);\n  uVar5 = FUN_0002c934((cVar1 != '\\x01') << 1 | cVar3 != '\\x01' | 2);\n  uVar6 = CONCAT44(extraout_s1,uVar5);\n  VectorAdd(uVar6,uVar6,1,1);\n  vcx3(5,2,unaff_d14,extraout_d4,uVar6,0,0x40,0);\n                    /* WARNING: Bad instruction - Truncating control flow here */\n  halt_baddata();\n}\n\n",
+      "assembly": [
+        "0x2c718: movs r0, #0x0",
+        "0x2c71a: msr control, r0",
+        "0x2c71e: isb 0xf",
+        "0x2c722: movs r0, #0x0",
+        "0x2c724: msr msplim, r0",
+        "0x2c728: msr psplim, r0",
+        "0x2c72c: ldr r0, [0x0002c76c]",
+        "0x2c72e: msr msp, r0",
+        "0x2c732: bl 0x0002e198",
+        "0x2c736: movs r0, #0x0",
+        "0x2c738: ldr r1, [0x0002c770]",
+        "0x2c73a: str r0, [r1,#0x0]",
+        "0x2c73c: dsb 0xf",
+        "0x2c740: bl 0x0002c79c",
+        "0x2c744: movs r0, #0x60",
+        "0x2c746: msr basepri, r0",
+        "0x2c74a: ldr r0, [0x0002c774]",
+        "0x2c74c: mov.w r1, #0x800",
+        "0x2c750: adds r0, r0, r1",
+        "0x2c752: msr psp, r0",
+        "0x2c756: mrs r0, control",
+        "0x2c75a: movs r1, #0x2",
+        "0x2c75c: orrs r0, r1",
+        "0x2c75e: msr control, r0",
+        "0x2c762: isb 0xf",
+        "0x2c766: bl 0x0002c934",
+        "0x2c76a: movs r0, r0",
+        "0x2c76c: vaddl.u8 q9, d0, d0",
+        "0x2c770: vcx3 p5, d14, d4, d0, 0x2"
+      ],
+      "callers": [],
+      "callees": [
+        {
+          "address": "0x2c79c",
+          "name": "FUN_0002c79c"
+        },
+        {
+          "address": "0x2c934",
+          "name": "FUN_0002c934"
+        },
+        {
+          "address": "0x2e198",
+          "name": "FUN_0002e198"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported.",
+        "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+        "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+        "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+      ],
+      "localEvidence": ".mouselab-local/firmware-mining-20261014/wlmouse/rea-v8m/function-0x2c718.json"
+    },
+    {
+      "evidenceId": "ev_f790fc98ebe76e96658fa4387639b63a0c387a9b38d9ef72bc4b34902b37ee23",
+      "subject": {
+        "name": "beast-g-54l15-analysis.elf",
+        "digest": {
+          "sha256": "c109be61e9ed4e51c7b335db914f856dd435e0eaab5edd6000bb9fe360b75dfd"
+        },
+        "format": "elf",
+        "architecture": "arm",
+        "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-54l15-analysis.elf"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "elf",
+          "architecture": "arm",
+          "available_architectures": [
+            "arm"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "ARM:LE:32:v8-m",
+          "compiler_spec_id": "language-default",
+          "language_selection": "configured-v1",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5"
+      },
+      "procedure": {
+        "address": "0x2c934",
+        "name": "FUN_0002c934",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x2c934",
+              "end": "0x2c967"
+            }
+          ],
+          "total_bytes": 52,
+          "span_bytes": 52,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined FUN_0002c934()",
+        "locals": []
+      },
+      "pseudocode": "\n/* WARNING: Control flow encountered bad instruction data */\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid FUN_0002c934(void)\n\n{\n  _DAT_e000ed08 = &DAT_00021800;\n  DataSynchronizationBarrier(0xf);\n  InstructionSynchronizationBarrier(0xf);\n  _DAT_e000ed88 = _DAT_e000ed88 & 0xff0fffff;\n  FUN_000306dc();\n  FUN_00031908();\n  FUN_0002c9f0();\n  FUN_0003075c();\n                    /* WARNING: Bad instruction - Truncating control flow here */\n  halt_baddata();\n}\n\n",
+      "assembly": [
+        "0x2c934: ldr r2, [0x0002c964]",
+        "0x2c936: push {r3,lr}",
+        "0x2c938: ldr r3, [0x0002c968]",
+        "0x2c93a: bic r2, r2, #0x7f",
+        "0x2c93e: str r2, [r3,#0x8]",
+        "0x2c940: dsb 0xf",
+        "0x2c944: isb 0xf",
+        "0x2c948: ldr.w r2, [r3,#0x88]",
+        "0x2c94c: bic r2, r2, #0xf00000",
+        "0x2c950: str.w r2, [r3,#0x88]",
+        "0x2c954: bl 0x000306dc",
+        "0x2c958: bl 0x00031908",
+        "0x2c95c: bl 0x0002c9f0",
+        "0x2c960: bl 0x0003075c",
+        "0x2c964: adds r0, r0, r0",
+        "0x2c966: movs r2, r0"
+      ],
+      "callers": [
+        {
+          "address": "0x2c718",
+          "name": "observed_entry",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x2c718",
+                "end": "0x2c773"
+              }
+            ],
+            "total_bytes": 92,
+            "span_bytes": 92,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        }
+      ],
+      "callees": [
+        {
+          "address": "0x2c9f0",
+          "name": "FUN_0002c9f0"
+        },
+        {
+          "address": "0x306dc",
+          "name": "FUN_000306dc"
+        },
+        {
+          "address": "0x3075c",
+          "name": "FUN_0003075c"
+        },
+        {
+          "address": "0x31908",
+          "name": "FUN_00031908"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported.",
+        "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+        "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+        "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+      ],
+      "localEvidence": ".mouselab-local/firmware-mining-20261014/wlmouse/rea-v8m/function-0x2c934.json"
+    },
+    {
+      "evidenceId": "ev_c89322a3f456311fb5260044f7758f0b2b657c87836dc1dacbc31a520c3e05d0",
+      "subject": {
+        "name": "beast-g-54l15-analysis.elf",
+        "digest": {
+          "sha256": "c109be61e9ed4e51c7b335db914f856dd435e0eaab5edd6000bb9fe360b75dfd"
+        },
+        "format": "elf",
+        "architecture": "arm",
+        "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-54l15-analysis.elf"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "elf",
+          "architecture": "arm",
+          "available_architectures": [
+            "arm"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "ARM:LE:32:v8-m",
+          "compiler_spec_id": "language-default",
+          "language_selection": "configured-v1",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5"
+      },
+      "procedure": {
+        "address": "0x31908",
+        "name": "FUN_00031908",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x31908",
+              "end": "0x31925"
+            }
+          ],
+          "total_bytes": 30,
+          "span_bytes": 30,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined FUN_00031908()",
+        "locals": []
+      },
+      "pseudocode": "\nvoid FUN_00031908(void)\n\n{\n  undefined4 in_r3;\n  \n  thunk_FUN_0003898c(0x20002420,&DAT_0003be24,0x1144);\n  thunk_FUN_0003898c(0x20000000,&LAB_00039a04,0x2420,in_r3);\n  return;\n}\n\n",
+      "assembly": [
+        "0x31908: ldr r0, [0x00031928]",
+        "0x3190a: push {r3,lr}",
+        "0x3190c: ldr r2, [0x0003192c]",
+        "0x3190e: ldr r1, [0x00031930]",
+        "0x31910: subs r2, r2, r0",
+        "0x31912: bl 0x00036980",
+        "0x31916: pop.w {r3,lr}",
+        "0x3191a: ldr r0, [0x00031934]",
+        "0x3191c: ldr r2, [0x00031938]",
+        "0x3191e: ldr r1, [0x0003193c]",
+        "0x31920: subs r2, r2, r0",
+        "0x31922: b.w 0x00036980"
+      ],
+      "callers": [
+        {
+          "address": "0x2c934",
+          "name": "FUN_0002c934",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x2c934",
+                "end": "0x2c967"
+              }
+            ],
+            "total_bytes": 52,
+            "span_bytes": 52,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        }
+      ],
+      "callees": [
+        {
+          "address": "0x36980",
+          "name": "thunk_FUN_0003898c"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0x31922 to 0x36980 thunk_FUN_0003898c (external=false, thunk=true, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported.",
+        "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+        "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+        "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "Ghidra Listing reports a terminal call at 0x31922 to 0x36980 thunk_FUN_0003898c (external=false, thunk=true, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation."
+      ],
+      "localEvidence": ".mouselab-local/firmware-mining-20261014/wlmouse/rea-v8m/function-0x31908.json"
+    },
+    {
+      "evidenceId": "ev_d4c98dc6a82295991fdbbf06c9646f638912607ec671fa662a80957041d4da61",
+      "subject": {
+        "name": "beast-g-54l15-analysis.elf",
+        "digest": {
+          "sha256": "c109be61e9ed4e51c7b335db914f856dd435e0eaab5edd6000bb9fe360b75dfd"
+        },
+        "format": "elf",
+        "architecture": "arm",
+        "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-54l15-analysis.elf"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "elf",
+          "architecture": "arm",
+          "available_architectures": [
+            "arm"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "ARM:LE:32:v8-m",
+          "compiler_spec_id": "language-default",
+          "language_selection": "configured-v1",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5"
+      },
+      "procedure": {
+        "address": "0x32130",
+        "name": "FUN_00032130",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x32130",
+              "end": "0x321f3"
+            }
+          ],
+          "total_bytes": 196,
+          "span_bytes": 196,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined FUN_00032130()",
+        "locals": [
+          {
+            "description": "undefined1 local_9 @ Stack[-0x9]:1",
+            "provenance": "ghidra-function-database"
+          }
+        ]
+      },
+      "pseudocode": "\nundefined1 FUN_00032130(undefined4 param_1,uint3 param_2)\n\n{\n  undefined4 extraout_r2;\n  char cVar1;\n  undefined4 uStack_c;\n  \n  cVar1 = '=';\n  uStack_c = (uint)param_2;\n  FUN_000372b6();\n  do {\n    FUN_000368fe(0x3c0);\n    cVar1 = cVar1 + -1;\n    FUN_00026794(0x6c,(int)&uStack_c + 3);\n    if (cVar1 == '\\0') {\n      FUN_00026724(0x7f,0x14);\n      FUN_00026724(0x6c,0);\n      FUN_00026724(0x7f,0);\n      return 0;\n    }\n  } while (uStack_c._3_1_ != -0x80);\n  FUN_00026724(0x22,0,extraout_r2,0x80,param_1);\n  FUN_00026724(0x55,0);\n  FUN_00026724(0x7f,7);\n  FUN_00026724(0x40);\n  FUN_00026724(0x7f,0);\n  FUN_00026724(0x68,1);\n  FUN_00026794(2,(int)&uStack_c + 3);\n  FUN_00026794(3,(int)&uStack_c + 3);\n  FUN_00026794(4,(int)&uStack_c + 3);\n  FUN_00026794(5,(int)&uStack_c + 3);\n  FUN_00026794(6,(int)&uStack_c + 3);\n  FUN_00026724(0x5b,0x40);\n  FUN_00026794(0x15,&DAT_20009867);\n  return 1;\n}\n\n",
+      "assembly": [
+        "0x32130: movs r3, #0x0",
+        "0x32132: push {r0,r1,r4,lr}",
+        "0x32134: movs r4, #0x3d",
+        "0x32136: strb.w r3, [sp,#0x7]",
+        "0x3213a: bl 0x000372b6",
+        "0x3213e: mov.w r0, #0x3c0",
+        "0x32142: bl 0x000368fe",
+        "0x32146: subs r4, #0x1",
+        "0x32148: movs r0, #0x6c",
+        "0x3214a: add.w r1, sp, #0x7",
+        "0x3214e: bl 0x00026794",
+        "0x32152: ands r4, r4, #0xff",
+        "0x32156: bne 0x00032176",
+        "0x32158: movs r1, #0x14",
+        "0x3215a: movs r0, #0x7f",
+        "0x3215c: bl 0x00026724",
+        "0x32160: mov r1, r4",
+        "0x32162: movs r0, #0x6c",
+        "0x32164: bl 0x00026724",
+        "0x32168: mov r1, r4",
+        "0x3216a: movs r0, #0x7f",
+        "0x3216c: bl 0x00026724",
+        "0x32170: mov r0, r4",
+        "0x32172: add sp, #0x8",
+        "0x32174: pop {r4,pc}",
+        "0x32176: ldrb.w r3, [sp,#0x7]",
+        "0x3217a: cmp r3, #0x80",
+        "0x3217c: bne 0x0003213e",
+        "0x3217e: movs r1, #0x0",
+        "0x32180: movs r0, #0x22",
+        "0x32182: bl 0x00026724",
+        "0x32186: movs r1, #0x0",
+        "0x32188: movs r0, #0x55",
+        "0x3218a: bl 0x00026724",
+        "0x3218e: movs r1, #0x7",
+        "0x32190: movs r0, #0x7f",
+        "0x32192: bl 0x00026724",
+        "0x32196: movs r1, #0x40",
+        "0x32198: mov r0, r1",
+        "0x3219a: bl 0x00026724",
+        "0x3219e: movs r1, #0x0",
+        "0x321a0: movs r0, #0x7f",
+        "0x321a2: bl 0x00026724",
+        "0x321a6: movs r1, #0x1",
+        "0x321a8: movs r0, #0x68",
+        "0x321aa: bl 0x00026724",
+        "0x321ae: add.w r1, sp, #0x7",
+        "0x321b2: movs r0, #0x2",
+        "0x321b4: bl 0x00026794",
+        "0x321b8: add.w r1, sp, #0x7",
+        "0x321bc: movs r0, #0x3",
+        "0x321be: bl 0x00026794",
+        "0x321c2: add.w r1, sp, #0x7",
+        "0x321c6: movs r0, #0x4",
+        "0x321c8: bl 0x00026794",
+        "0x321cc: add.w r1, sp, #0x7",
+        "0x321d0: movs r0, #0x5",
+        "0x321d2: bl 0x00026794",
+        "0x321d6: add.w r1, sp, #0x7",
+        "0x321da: movs r0, #0x6",
+        "0x321dc: bl 0x00026794",
+        "0x321e0: movs r1, #0x40",
+        "0x321e2: movs r0, #0x5b",
+        "0x321e4: bl 0x00026724",
+        "0x321e8: movs r0, #0x15",
+        "0x321ea: ldr r1, [0x000321f4]",
+        "0x321ec: bl 0x00026794",
+        "0x321f0: movs r0, #0x1",
+        "0x321f2: b 0x00032172"
+      ],
+      "callers": [
+        {
+          "address": "0x321f8",
+          "name": "FUN_000321f8",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x321f8",
+                "end": "0x32247"
+              }
+            ],
+            "total_bytes": 80,
+            "span_bytes": 80,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x32348",
+          "name": "FUN_00032348",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x32348",
+                "end": "0x323a5"
+              }
+            ],
+            "total_bytes": 94,
+            "span_bytes": 94,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        }
+      ],
+      "callees": [
+        {
+          "address": "0x26724",
+          "name": "FUN_00026724"
+        },
+        {
+          "address": "0x26794",
+          "name": "FUN_00026794"
+        },
+        {
+          "address": "0x368fe",
+          "name": "FUN_000368fe"
+        },
+        {
+          "address": "0x372b6",
+          "name": "FUN_000372b6"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported.",
+        "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+        "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+        "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+      ],
+      "localEvidence": ".mouselab-local/firmware-mining-20261014/wlmouse/rea-v8m/function-0x32130.json"
+    },
+    {
+      "evidenceId": "ev_6ad9ad548333466fa3d0d4fe5d68f0a86ba0f3e82eb6878562cdf8177f6bd09d",
+      "subject": {
+        "name": "beast-g-54l15-analysis.elf",
+        "digest": {
+          "sha256": "c109be61e9ed4e51c7b335db914f856dd435e0eaab5edd6000bb9fe360b75dfd"
+        },
+        "format": "elf",
+        "architecture": "arm",
+        "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-54l15-analysis.elf"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "elf",
+          "architecture": "arm",
+          "available_architectures": [
+            "arm"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "ARM:LE:32:v8-m",
+          "compiler_spec_id": "language-default",
+          "language_selection": "configured-v1",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5"
+      },
+      "procedure": {
+        "address": "0x26724",
+        "name": "FUN_00026724",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x26724",
+              "end": "0x2678b"
+            }
+          ],
+          "total_bytes": 104,
+          "span_bytes": 104,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined FUN_00026724()",
+        "locals": []
+      },
+      "pseudocode": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nbool FUN_00026724(byte param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4)\n\n{\n  bool bVar1;\n  int iVar2;\n  \n  bVar1 = false;\n  if (_DAT_20004f5c != 0) {\n    FUN_000265a0(0);\n    DAT_200087e1 = param_1 | 0x80;\n    DAT_200087e2 = param_2;\n    FUN_00035080(0x43);\n    thunk_FUN_000368fe(1);\n    iVar2 = FUN_00026504(&DAT_200087e1,1,0,0,param_4);\n    if (iVar2 == 0) {\n      iVar2 = FUN_00026504(&DAT_200087e2,1,0,0,param_4);\n    }\n    thunk_FUN_000368fe(2);\n    FUN_00035068(0x43);\n    thunk_FUN_000368fe(10);\n    FUN_000265a0(1);\n    bVar1 = iVar2 == 0;\n  }\n  return bVar1;\n}\n\n",
+      "assembly": [
+        "0x26724: push {r3,r4,r5,r6,r7,lr}",
+        "0x26726: mov r5, r0",
+        "0x26728: mov r7, r1",
+        "0x2672a: ldr r3, [0x0002678c]",
+        "0x2672c: lda r0, r3",
+        "0x26730: cbz r0, 0x0002678a",
+        "0x26732: ldr r6, [0x00026790]",
+        "0x26734: movs r0, #0x0",
+        "0x26736: bl 0x000265a0",
+        "0x2673a: orn r5, r5, #0x7f",
+        "0x2673e: movs r0, #0x43",
+        "0x26740: strb r5, [r6,#0x0]",
+        "0x26742: strb r7, [r6,#0x1]",
+        "0x26744: bl 0x00035080",
+        "0x26748: movs r0, #0x1",
+        "0x2674a: bl 0x00035098",
+        "0x2674e: movs r3, #0x0",
+        "0x26750: movs r1, #0x1",
+        "0x26752: mov r2, r3",
+        "0x26754: mov r0, r6",
+        "0x26756: bl 0x00026504",
+        "0x2675a: mov r4, r0",
+        "0x2675c: cbnz r0, 0x0002676c",
+        "0x2675e: movs r1, #0x1",
+        "0x26760: mov r3, r0",
+        "0x26762: mov r2, r0",
+        "0x26764: adds r0, r6, r1",
+        "0x26766: bl 0x00026504",
+        "0x2676a: mov r4, r0",
+        "0x2676c: movs r0, #0x2",
+        "0x2676e: bl 0x00035098",
+        "0x26772: movs r0, #0x43",
+        "0x26774: bl 0x00035068",
+        "0x26778: movs r0, #0xa",
+        "0x2677a: bl 0x00035098",
+        "0x2677e: movs r0, #0x1",
+        "0x26780: bl 0x000265a0",
+        "0x26784: clz r0, r4",
+        "0x26788: lsrs r0, r0, #0x5",
+        "0x2678a: pop {r3,r4,r5,r6,r7,pc}"
+      ],
+      "callers": [
+        {
+          "address": "0x32130",
+          "name": "FUN_00032130",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x32130",
+                "end": "0x321f3"
+              }
+            ],
+            "total_bytes": 196,
+            "span_bytes": 196,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x32640",
+          "name": "FUN_00032640",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x32640",
+                "end": "0x32673"
+              }
+            ],
+            "total_bytes": 52,
+            "span_bytes": 52,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x3267c",
+          "name": "FUN_0003267c",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x3267c",
+                "end": "0x326cd"
+              }
+            ],
+            "total_bytes": 82,
+            "span_bytes": 82,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x32b40",
+          "name": "FUN_00032b40",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x32b40",
+                "end": "0x32c55"
+              }
+            ],
+            "total_bytes": 278,
+            "span_bytes": 278,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x32d54",
+          "name": "FUN_00032d54",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x32d54",
+                "end": "0x32d8d"
+              }
+            ],
+            "total_bytes": 58,
+            "span_bytes": 58,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x32da0",
+          "name": "FUN_00032da0",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x32da0",
+                "end": "0x32e51"
+              }
+            ],
+            "total_bytes": 178,
+            "span_bytes": 178,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x372b6",
+          "name": "FUN_000372b6",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x372b6",
+                "end": "0x37703"
+              }
+            ],
+            "total_bytes": 1102,
+            "span_bytes": 1102,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x37704",
+          "name": "FUN_00037704",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x37704",
+                "end": "0x377bd"
+              }
+            ],
+            "total_bytes": 186,
+            "span_bytes": 186,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x377be",
+          "name": "FUN_000377be",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x377be",
+                "end": "0x37887"
+              }
+            ],
+            "total_bytes": 202,
+            "span_bytes": 202,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x37888",
+          "name": "FUN_00037888",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x37888",
+                "end": "0x37951"
+              }
+            ],
+            "total_bytes": 202,
+            "span_bytes": 202,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x37952",
+          "name": "FUN_00037952",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x37952",
+                "end": "0x37a07"
+              }
+            ],
+            "total_bytes": 182,
+            "span_bytes": 182,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x37a28",
+          "name": "FUN_00037a28",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x37a28",
+                "end": "0x37d25"
+              }
+            ],
+            "total_bytes": 766,
+            "span_bytes": 766,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x37d26",
+          "name": "FUN_00037d26",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x37d26",
+                "end": "0x38023"
+              }
+            ],
+            "total_bytes": 766,
+            "span_bytes": 766,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        {
+          "address": "0x38066",
+          "name": "FUN_00038066",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x38066",
+                "end": "0x3865b"
+              }
+            ],
+            "total_bytes": 1526,
+            "span_bytes": 1526,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        }
+      ],
+      "callees": [
+        {
+          "address": "0x26504",
+          "name": "FUN_00026504"
+        },
+        {
+          "address": "0x265a0",
+          "name": "FUN_000265a0"
+        },
+        {
+          "address": "0x35068",
+          "name": "FUN_00035068"
+        },
+        {
+          "address": "0x35080",
+          "name": "FUN_00035080"
+        },
+        {
+          "address": "0x35098",
+          "name": "thunk_FUN_000368fe"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported.",
+        "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+        "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+        "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+      ],
+      "localEvidence": ".mouselab-local/firmware-mining-20261014/wlmouse/rea-v8m/function-0x26724.json"
+    },
+    {
+      "evidenceId": "ev_941795516e0d19c7e700d91bbd3469edf60a6fece190f2d5b47ca61ef3fcf900",
+      "subject": {
+        "name": "beast-g-54l15-analysis.elf",
+        "digest": {
+          "sha256": "c109be61e9ed4e51c7b335db914f856dd435e0eaab5edd6000bb9fe360b75dfd"
+        },
+        "format": "elf",
+        "architecture": "arm",
+        "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-54l15-analysis.elf"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "elf",
+          "architecture": "arm",
+          "available_architectures": [
+            "arm"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "ARM:LE:32:v8-m",
+          "compiler_spec_id": "language-default",
+          "language_selection": "configured-v1",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5"
+      },
+      "procedure": {
+        "address": "0x372b6",
+        "name": "FUN_000372b6",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x372b6",
+              "end": "0x37703"
+            }
+          ],
+          "total_bytes": 1102,
+          "span_bytes": 1102,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined FUN_000372b6()",
+        "locals": []
+      },
+      "pseudocode": "\nvoid FUN_000372b6(void)\n\n{\n  undefined4 extraout_r2;\n  undefined4 in_r3;\n  \n  FUN_00026724(0x7f,7);\n  FUN_00026724(0x40,0x41);\n  FUN_00026724(0x7f,0);\n  FUN_00026724(0x40,0x80);\n  FUN_00026724(0x7f,0xe);\n  FUN_00026724(0x55,0xd);\n  FUN_00026724(0x56,0x1b);\n  FUN_00026724(0x57,0xe8);\n  FUN_00026724(0x58,0xd5);\n  FUN_00026724(0x7f,0x14);\n  FUN_00026724(0x42,0xbc);\n  FUN_00026724(0x43,0x74);\n  FUN_00026724(0x4b,0x20);\n  FUN_00026724(0x4d,0);\n  FUN_00026724(0x53,0xe);\n  FUN_00026724(0x7f,5);\n  FUN_00026724(0x44,4);\n  FUN_00026724(0x4d,6);\n  FUN_00026724(0x51,0x40);\n  FUN_00026724(0x53,0x40);\n  FUN_00026724(0x55,0xca);\n  FUN_00026724(0x5a,0xe8);\n  FUN_00026724(0x5b,0xea);\n  FUN_00026724(0x61,0x31);\n  FUN_00026724(0x62,100);\n  FUN_00026724(0x6d,0xb8);\n  FUN_00026724(0x6e,0xf);\n  FUN_00026724(0x70,2);\n  FUN_00026724(0x4a,0x2a);\n  FUN_00026724(0x60,0x26);\n  FUN_00026724(0x7f,6);\n  FUN_00026724(0x6d,0x70);\n  FUN_00026724(0x6e,0x60);\n  FUN_00026724(0x6f,4);\n  FUN_00026724(0x53,2);\n  FUN_00026724(0x55,0x11);\n  FUN_00026724(0x7a,1);\n  FUN_00026724(0x7d,0x51);\n  FUN_00026724(0x7f,7);\n  FUN_00026724(0x41,0x10);\n  FUN_00026724(0x42,0x32);\n  FUN_00026724(0x43,0);\n  FUN_00026724(0x7f,8);\n  FUN_00026724(0x71,0x4f);\n  FUN_00026724(0x7f,9);\n  FUN_00026724(0x62,0x1f);\n  FUN_00026724(99,0x1f);\n  FUN_00026724(0x65,3);\n  FUN_00026724(0x66,3);\n  FUN_00026724(0x67,0x1f);\n  FUN_00026724(0x68,0x1f);\n  FUN_00026724(0x69,3);\n  FUN_00026724(0x6a,3);\n  FUN_00026724(0x6c,0x1f);\n  FUN_00026724(0x6d,0x1f);\n  FUN_00026724(0x51,4);\n  FUN_00026724(0x53,0x20);\n  FUN_00026724(0x54,0x20);\n  FUN_00026724(0x71,0xc);\n  FUN_00026724(0x72,7);\n  FUN_00026724(0x73,7);\n  FUN_00026724(0x7f,10);\n  FUN_00026724(0x4a,0x14);\n  FUN_00026724(0x4c,0x14);\n  FUN_00026724(0x55,0x19);\n  FUN_00026724(0x7f,0x14);\n  FUN_00026724(0x4b,0x30);\n  FUN_00026724(0x4c,3);\n  FUN_00026724(0x61,0xb);\n  FUN_00026724(0x62,10);\n  FUN_00026724(99,2);\n  FUN_00026724(0x7f,0x15);\n  FUN_00026724(0x4c,2);\n  FUN_00026724(0x56,2);\n  FUN_00026724(0x41,0x91);\n  FUN_00026724(0x4d,10);\n  FUN_00026724(0x7f,0xc);\n  FUN_00026724(0x4a,0x10);\n  FUN_00026724(0x4b,0xc);\n  FUN_00026724(0x4c,0x40);\n  FUN_00026724(0x41,0x25);\n  FUN_00026724(0x55,0x18);\n  FUN_00026724(0x56,0x14);\n  FUN_00026724(0x49,10);\n  FUN_00026724(0x42,0);\n  FUN_00026724(0x43,0x2d);\n  FUN_00026724(0x44,0xc);\n  FUN_00026724(0x54,0x1a);\n  FUN_00026724(0x5a,0xd);\n  FUN_00026724(0x5f,0x1e);\n  FUN_00026724(0x5b,5);\n  FUN_00026724(0x5e,0xf);\n  FUN_00026724(0x7f,0xd);\n  FUN_00026724(0x48,0xdd);\n  FUN_00026724(0x4f,3);\n  FUN_00026724(0x52,0x49);\n  FUN_00026724(0x51,0);\n  FUN_00026724(0x54,0x5b);\n  FUN_00026724(0x53,0);\n  FUN_00026724(0x56,100);\n  FUN_00026724(0x55,0);\n  FUN_00026724(0x58,0xa5);\n  FUN_00026724(0x57,2);\n  FUN_00026724(0x5a,0x29);\n  FUN_00026724(0x5b,0x47);\n  FUN_00026724(0x5c,0x81);\n  FUN_00026724(0x5d,0x40);\n  FUN_00026724(0x71,0xdc);\n  FUN_00026724(0x70,7);\n  FUN_00026724(0x73,0);\n  FUN_00026724(0x72,8);\n  FUN_00026724(0x75,0xdc);\n  FUN_00026724(0x74,7);\n  FUN_00026724(0x77,0);\n  FUN_00026724(0x76,8);\n  FUN_00026724(0x7f,0x10);\n  FUN_00026724(0x4c,0xd0);\n  FUN_00026724(0x7f,0);\n  FUN_00026724(0x4f,99);\n  FUN_00026724(0x4e,0);\n  FUN_00026724(0x52,99);\n  FUN_00026724(0x51,0);\n  FUN_00026724(0x54);\n  FUN_00026724(0x5a,0x10);\n  FUN_00026724(0x77,0x4f);\n  FUN_00026724(0x47,1);\n  FUN_00026724(0x5b,0x40);\n  FUN_00026724(100,0x60);\n  FUN_00026724(0x65,6);\n  FUN_00026724(0x66,0x13);\n  FUN_00026724(0x67,0xf);\n  FUN_00026724(0x78,1);\n  FUN_00026724(0x79,0x9c);\n  FUN_00026724(0x40,0);\n  FUN_00026724(0x55,2);\n  FUN_00026724(0x23,0x70);\n  FUN_00026724(0x22,1,extraout_r2,in_r3);\n  return;\n}\n\n",
+      "assembly": [
+        "0x372b6: push {r3,lr}",
+        "0x372b8: movs r1, #0x7",
+        "0x372ba: movs r0, #0x7f",
+        "0x372bc: bl 0x00026724",
+        "0x372c0: movs r1, #0x41",
+        "0x372c2: movs r0, #0x40",
+        "0x372c4: bl 0x00026724",
+        "0x372c8: movs r1, #0x0",
+        "0x372ca: movs r0, #0x7f",
+        "0x372cc: bl 0x00026724",
+        "0x372d0: movs r1, #0x80",
+        "0x372d2: movs r0, #0x40",
+        "0x372d4: bl 0x00026724",
+        "0x372d8: movs r1, #0xe",
+        "0x372da: movs r0, #0x7f",
+        "0x372dc: bl 0x00026724",
+        "0x372e0: movs r1, #0xd",
+        "0x372e2: movs r0, #0x55",
+        "0x372e4: bl 0x00026724",
+        "0x372e8: movs r1, #0x1b",
+        "0x372ea: movs r0, #0x56",
+        "0x372ec: bl 0x00026724",
+        "0x372f0: movs r1, #0xe8",
+        "0x372f2: movs r0, #0x57",
+        "0x372f4: bl 0x00026724",
+        "0x372f8: movs r1, #0xd5",
+        "0x372fa: movs r0, #0x58",
+        "0x372fc: bl 0x00026724",
+        "0x37300: movs r1, #0x14",
+        "0x37302: movs r0, #0x7f",
+        "0x37304: bl 0x00026724",
+        "0x37308: movs r1, #0xbc",
+        "0x3730a: movs r0, #0x42",
+        "0x3730c: bl 0x00026724",
+        "0x37310: movs r1, #0x74",
+        "0x37312: movs r0, #0x43",
+        "0x37314: bl 0x00026724",
+        "0x37318: movs r1, #0x20",
+        "0x3731a: movs r0, #0x4b",
+        "0x3731c: bl 0x00026724",
+        "0x37320: movs r1, #0x0",
+        "0x37322: movs r0, #0x4d",
+        "0x37324: bl 0x00026724",
+        "0x37328: movs r1, #0xe",
+        "0x3732a: movs r0, #0x53",
+        "0x3732c: bl 0x00026724",
+        "0x37330: movs r1, #0x5",
+        "0x37332: movs r0, #0x7f",
+        "0x37334: bl 0x00026724",
+        "0x37338: movs r1, #0x4",
+        "0x3733a: movs r0, #0x44",
+        "0x3733c: bl 0x00026724",
+        "0x37340: movs r1, #0x6",
+        "0x37342: movs r0, #0x4d",
+        "0x37344: bl 0x00026724",
+        "0x37348: movs r1, #0x40",
+        "0x3734a: movs r0, #0x51",
+        "0x3734c: bl 0x00026724",
+        "0x37350: movs r1, #0x40",
+        "0x37352: movs r0, #0x53",
+        "0x37354: bl 0x00026724",
+        "0x37358: movs r1, #0xca",
+        "0x3735a: movs r0, #0x55",
+        "0x3735c: bl 0x00026724",
+        "0x37360: movs r1, #0xe8",
+        "0x37362: movs r0, #0x5a",
+        "0x37364: bl 0x00026724",
+        "0x37368: movs r1, #0xea",
+        "0x3736a: movs r0, #0x5b",
+        "0x3736c: bl 0x00026724",
+        "0x37370: movs r1, #0x31",
+        "0x37372: movs r0, #0x61",
+        "0x37374: bl 0x00026724",
+        "0x37378: movs r1, #0x64",
+        "0x3737a: movs r0, #0x62",
+        "0x3737c: bl 0x00026724",
+        "0x37380: movs r1, #0xb8",
+        "0x37382: movs r0, #0x6d",
+        "0x37384: bl 0x00026724",
+        "0x37388: movs r1, #0xf",
+        "0x3738a: movs r0, #0x6e",
+        "0x3738c: bl 0x00026724",
+        "0x37390: movs r1, #0x2",
+        "0x37392: movs r0, #0x70",
+        "0x37394: bl 0x00026724",
+        "0x37398: movs r1, #0x2a",
+        "0x3739a: movs r0, #0x4a",
+        "0x3739c: bl 0x00026724",
+        "0x373a0: movs r1, #0x26",
+        "0x373a2: movs r0, #0x60",
+        "0x373a4: bl 0x00026724",
+        "0x373a8: movs r1, #0x6",
+        "0x373aa: movs r0, #0x7f",
+        "0x373ac: bl 0x00026724",
+        "0x373b0: movs r1, #0x70",
+        "0x373b2: movs r0, #0x6d",
+        "0x373b4: bl 0x00026724",
+        "0x373b8: movs r1, #0x60",
+        "0x373ba: movs r0, #0x6e",
+        "0x373bc: bl 0x00026724",
+        "0x373c0: movs r1, #0x4",
+        "0x373c2: movs r0, #0x6f",
+        "0x373c4: bl 0x00026724",
+        "0x373c8: movs r1, #0x2",
+        "0x373ca: movs r0, #0x53",
+        "0x373cc: bl 0x00026724",
+        "0x373d0: movs r1, #0x11",
+        "0x373d2: movs r0, #0x55",
+        "0x373d4: bl 0x00026724",
+        "0x373d8: movs r1, #0x1",
+        "0x373da: movs r0, #0x7a",
+        "0x373dc: bl 0x00026724",
+        "0x373e0: movs r1, #0x51",
+        "0x373e2: movs r0, #0x7d",
+        "0x373e4: bl 0x00026724",
+        "0x373e8: movs r1, #0x7",
+        "0x373ea: movs r0, #0x7f",
+        "0x373ec: bl 0x00026724",
+        "0x373f0: movs r1, #0x10",
+        "0x373f2: movs r0, #0x41",
+        "0x373f4: bl 0x00026724",
+        "0x373f8: movs r1, #0x32",
+        "0x373fa: movs r0, #0x42",
+        "0x373fc: bl 0x00026724",
+        "0x37400: movs r1, #0x0",
+        "0x37402: movs r0, #0x43",
+        "0x37404: bl 0x00026724",
+        "0x37408: movs r1, #0x8",
+        "0x3740a: movs r0, #0x7f",
+        "0x3740c: bl 0x00026724",
+        "0x37410: movs r1, #0x4f",
+        "0x37412: movs r0, #0x71",
+        "0x37414: bl 0x00026724",
+        "0x37418: movs r1, #0x9",
+        "0x3741a: movs r0, #0x7f",
+        "0x3741c: bl 0x00026724",
+        "0x37420: movs r1, #0x1f",
+        "0x37422: movs r0, #0x62",
+        "0x37424: bl 0x00026724",
+        "0x37428: movs r1, #0x1f",
+        "0x3742a: movs r0, #0x63",
+        "0x3742c: bl 0x00026724",
+        "0x37430: movs r1, #0x3",
+        "0x37432: movs r0, #0x65",
+        "0x37434: bl 0x00026724",
+        "0x37438: movs r1, #0x3",
+        "0x3743a: movs r0, #0x66",
+        "0x3743c: bl 0x00026724",
+        "0x37440: movs r1, #0x1f",
+        "0x37442: movs r0, #0x67",
+        "0x37444: bl 0x00026724",
+        "0x37448: movs r1, #0x1f",
+        "0x3744a: movs r0, #0x68",
+        "0x3744c: bl 0x00026724",
+        "0x37450: movs r1, #0x3",
+        "0x37452: movs r0, #0x69",
+        "0x37454: bl 0x00026724",
+        "0x37458: movs r1, #0x3",
+        "0x3745a: movs r0, #0x6a",
+        "0x3745c: bl 0x00026724",
+        "0x37460: movs r1, #0x1f",
+        "0x37462: movs r0, #0x6c",
+        "0x37464: bl 0x00026724",
+        "0x37468: movs r1, #0x1f",
+        "0x3746a: movs r0, #0x6d",
+        "0x3746c: bl 0x00026724",
+        "0x37470: movs r1, #0x4",
+        "0x37472: movs r0, #0x51",
+        "0x37474: bl 0x00026724",
+        "0x37478: movs r1, #0x20",
+        "0x3747a: movs r0, #0x53",
+        "0x3747c: bl 0x00026724",
+        "0x37480: movs r1, #0x20",
+        "0x37482: movs r0, #0x54",
+        "0x37484: bl 0x00026724",
+        "0x37488: movs r1, #0xc",
+        "0x3748a: movs r0, #0x71",
+        "0x3748c: bl 0x00026724",
+        "0x37490: movs r1, #0x7",
+        "0x37492: movs r0, #0x72",
+        "0x37494: bl 0x00026724",
+        "0x37498: movs r1, #0x7",
+        "0x3749a: movs r0, #0x73",
+        "0x3749c: bl 0x00026724",
+        "0x374a0: movs r1, #0xa",
+        "0x374a2: movs r0, #0x7f",
+        "0x374a4: bl 0x00026724",
+        "0x374a8: movs r1, #0x14",
+        "0x374aa: movs r0, #0x4a",
+        "0x374ac: bl 0x00026724",
+        "0x374b0: movs r1, #0x14",
+        "0x374b2: movs r0, #0x4c",
+        "0x374b4: bl 0x00026724",
+        "0x374b8: movs r1, #0x19",
+        "0x374ba: movs r0, #0x55",
+        "0x374bc: bl 0x00026724",
+        "0x374c0: movs r1, #0x14",
+        "0x374c2: movs r0, #0x7f",
+        "0x374c4: bl 0x00026724",
+        "0x374c8: movs r1, #0x30",
+        "0x374ca: movs r0, #0x4b",
+        "0x374cc: bl 0x00026724",
+        "0x374d0: movs r1, #0x3",
+        "0x374d2: movs r0, #0x4c",
+        "0x374d4: bl 0x00026724",
+        "0x374d8: movs r1, #0xb",
+        "0x374da: movs r0, #0x61",
+        "0x374dc: bl 0x00026724",
+        "0x374e0: movs r1, #0xa",
+        "0x374e2: movs r0, #0x62",
+        "0x374e4: bl 0x00026724",
+        "0x374e8: movs r1, #0x2",
+        "0x374ea: movs r0, #0x63",
+        "0x374ec: bl 0x00026724",
+        "0x374f0: movs r1, #0x15",
+        "0x374f2: movs r0, #0x7f",
+        "0x374f4: bl 0x00026724",
+        "0x374f8: movs r1, #0x2",
+        "0x374fa: movs r0, #0x4c",
+        "0x374fc: bl 0x00026724",
+        "0x37500: movs r1, #0x2",
+        "0x37502: movs r0, #0x56",
+        "0x37504: bl 0x00026724",
+        "0x37508: movs r1, #0x91",
+        "0x3750a: movs r0, #0x41",
+        "0x3750c: bl 0x00026724",
+        "0x37510: movs r1, #0xa",
+        "0x37512: movs r0, #0x4d",
+        "0x37514: bl 0x00026724",
+        "0x37518: movs r1, #0xc",
+        "0x3751a: movs r0, #0x7f",
+        "0x3751c: bl 0x00026724",
+        "0x37520: movs r1, #0x10",
+        "0x37522: movs r0, #0x4a",
+        "0x37524: bl 0x00026724",
+        "0x37528: movs r1, #0xc",
+        "0x3752a: movs r0, #0x4b",
+        "0x3752c: bl 0x00026724",
+        "0x37530: movs r1, #0x40",
+        "0x37532: movs r0, #0x4c",
+        "0x37534: bl 0x00026724",
+        "0x37538: movs r1, #0x25",
+        "0x3753a: movs r0, #0x41",
+        "0x3753c: bl 0x00026724",
+        "0x37540: movs r1, #0x18",
+        "0x37542: movs r0, #0x55",
+        "0x37544: bl 0x00026724",
+        "0x37548: movs r1, #0x14",
+        "0x3754a: movs r0, #0x56",
+        "0x3754c: bl 0x00026724",
+        "0x37550: movs r1, #0xa",
+        "0x37552: movs r0, #0x49",
+        "0x37554: bl 0x00026724",
+        "0x37558: movs r1, #0x0",
+        "0x3755a: movs r0, #0x42",
+        "0x3755c: bl 0x00026724",
+        "0x37560: movs r1, #0x2d",
+        "0x37562: movs r0, #0x43",
+        "0x37564: bl 0x00026724",
+        "0x37568: movs r1, #0xc",
+        "0x3756a: movs r0, #0x44",
+        "0x3756c: bl 0x00026724",
+        "0x37570: movs r1, #0x1a",
+        "0x37572: movs r0, #0x54",
+        "0x37574: bl 0x00026724",
+        "0x37578: movs r1, #0xd",
+        "0x3757a: movs r0, #0x5a",
+        "0x3757c: bl 0x00026724",
+        "0x37580: movs r1, #0x1e",
+        "0x37582: movs r0, #0x5f",
+        "0x37584: bl 0x00026724",
+        "0x37588: movs r1, #0x5",
+        "0x3758a: movs r0, #0x5b",
+        "0x3758c: bl 0x00026724",
+        "0x37590: movs r1, #0xf",
+        "0x37592: movs r0, #0x5e",
+        "0x37594: bl 0x00026724",
+        "0x37598: movs r1, #0xd",
+        "0x3759a: movs r0, #0x7f",
+        "0x3759c: bl 0x00026724",
+        "0x375a0: movs r1, #0xdd",
+        "0x375a2: movs r0, #0x48",
+        "0x375a4: bl 0x00026724",
+        "0x375a8: movs r1, #0x3",
+        "0x375aa: movs r0, #0x4f",
+        "0x375ac: bl 0x00026724",
+        "0x375b0: movs r1, #0x49",
+        "0x375b2: movs r0, #0x52",
+        "0x375b4: bl 0x00026724",
+        "0x375b8: movs r1, #0x0",
+        "0x375ba: movs r0, #0x51",
+        "0x375bc: bl 0x00026724",
+        "0x375c0: movs r1, #0x5b",
+        "0x375c2: movs r0, #0x54",
+        "0x375c4: bl 0x00026724",
+        "0x375c8: movs r1, #0x0",
+        "0x375ca: movs r0, #0x53",
+        "0x375cc: bl 0x00026724",
+        "0x375d0: movs r1, #0x64",
+        "0x375d2: movs r0, #0x56",
+        "0x375d4: bl 0x00026724",
+        "0x375d8: movs r1, #0x0",
+        "0x375da: movs r0, #0x55",
+        "0x375dc: bl 0x00026724",
+        "0x375e0: movs r1, #0xa5",
+        "0x375e2: movs r0, #0x58",
+        "0x375e4: bl 0x00026724",
+        "0x375e8: movs r1, #0x2",
+        "0x375ea: movs r0, #0x57",
+        "0x375ec: bl 0x00026724",
+        "0x375f0: movs r1, #0x29",
+        "0x375f2: movs r0, #0x5a",
+        "0x375f4: bl 0x00026724",
+        "0x375f8: movs r1, #0x47",
+        "0x375fa: movs r0, #0x5b",
+        "0x375fc: bl 0x00026724",
+        "0x37600: movs r1, #0x81",
+        "0x37602: movs r0, #0x5c",
+        "0x37604: bl 0x00026724",
+        "0x37608: movs r1, #0x40",
+        "0x3760a: movs r0, #0x5d",
+        "0x3760c: bl 0x00026724",
+        "0x37610: movs r1, #0xdc",
+        "0x37612: movs r0, #0x71",
+        "0x37614: bl 0x00026724",
+        "0x37618: movs r1, #0x7",
+        "0x3761a: movs r0, #0x70",
+        "0x3761c: bl 0x00026724",
+        "0x37620: movs r1, #0x0",
+        "0x37622: movs r0, #0x73",
+        "0x37624: bl 0x00026724",
+        "0x37628: movs r1, #0x8",
+        "0x3762a: movs r0, #0x72",
+        "0x3762c: bl 0x00026724",
+        "0x37630: movs r1, #0xdc",
+        "0x37632: movs r0, #0x75",
+        "0x37634: bl 0x00026724",
+        "0x37638: movs r1, #0x7",
+        "0x3763a: movs r0, #0x74",
+        "0x3763c: bl 0x00026724",
+        "0x37640: movs r1, #0x0",
+        "0x37642: movs r0, #0x77",
+        "0x37644: bl 0x00026724",
+        "0x37648: movs r1, #0x8",
+        "0x3764a: movs r0, #0x76",
+        "0x3764c: bl 0x00026724",
+        "0x37650: movs r1, #0x10",
+        "0x37652: movs r0, #0x7f",
+        "0x37654: bl 0x00026724",
+        "0x37658: movs r1, #0xd0",
+        "0x3765a: movs r0, #0x4c",
+        "0x3765c: bl 0x00026724",
+        "0x37660: movs r1, #0x0",
+        "0x37662: movs r0, #0x7f",
+        "0x37664: bl 0x00026724",
+        "0x37668: movs r1, #0x63",
+        "0x3766a: movs r0, #0x4f",
+        "0x3766c: bl 0x00026724",
+        "0x37670: movs r1, #0x0",
+        "0x37672: movs r0, #0x4e",
+        "0x37674: bl 0x00026724",
+        "0x37678: movs r1, #0x63",
+        "0x3767a: movs r0, #0x52",
+        "0x3767c: bl 0x00026724",
+        "0x37680: movs r1, #0x0",
+        "0x37682: movs r0, #0x51",
+        "0x37684: bl 0x00026724",
+        "0x37688: movs r1, #0x54",
+        "0x3768a: mov r0, r1",
+        "0x3768c: bl 0x00026724",
+        "0x37690: movs r1, #0x10",
+        "0x37692: movs r0, #0x5a",
+        "0x37694: bl 0x00026724",
+        "0x37698: movs r1, #0x4f",
+        "0x3769a: movs r0, #0x77",
+        "0x3769c: bl 0x00026724",
+        "0x376a0: movs r1, #0x1",
+        "0x376a2: movs r0, #0x47",
+        "0x376a4: bl 0x00026724",
+        "0x376a8: movs r1, #0x40",
+        "0x376aa: movs r0, #0x5b",
+        "0x376ac: bl 0x00026724",
+        "0x376b0: movs r1, #0x60",
+        "0x376b2: movs r0, #0x64",
+        "0x376b4: bl 0x00026724",
+        "0x376b8: movs r1, #0x6",
+        "0x376ba: movs r0, #0x65",
+        "0x376bc: bl 0x00026724",
+        "0x376c0: movs r1, #0x13",
+        "0x376c2: movs r0, #0x66",
+        "0x376c4: bl 0x00026724",
+        "0x376c8: movs r1, #0xf",
+        "0x376ca: movs r0, #0x67",
+        "0x376cc: bl 0x00026724",
+        "0x376d0: movs r1, #0x1",
+        "0x376d2: movs r0, #0x78",
+        "0x376d4: bl 0x00026724",
+        "0x376d8: movs r1, #0x9c",
+        "0x376da: movs r0, #0x79",
+        "0x376dc: bl 0x00026724",
+        "0x376e0: movs r1, #0x0",
+        "0x376e2: movs r0, #0x40",
+        "0x376e4: bl 0x00026724",
+        "0x376e8: movs r1, #0x2",
+        "0x376ea: movs r0, #0x55",
+        "0x376ec: bl 0x00026724",
+        "0x376f0: movs r1, #0x70",
+        "0x376f2: movs r0, #0x23",
+        "0x376f4: bl 0x00026724",
+        "0x376f8: pop.w {r3,lr}",
+        "0x376fc: movs r1, #0x1",
+        "0x376fe: movs r0, #0x22",
+        "0x37700: b.w 0x00026724"
+      ],
+      "callers": [
+        {
+          "address": "0x32130",
+          "name": "FUN_00032130",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x32130",
+                "end": "0x321f3"
+              }
+            ],
+            "total_bytes": 196,
+            "span_bytes": 196,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        }
+      ],
+      "callees": [
+        {
+          "address": "0x26724",
+          "name": "FUN_00026724"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0x37700 to 0x26724 FUN_00026724 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported.",
+        "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+        "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+        "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "Ghidra Listing reports a terminal call at 0x37700 to 0x26724 FUN_00026724 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation."
+      ],
+      "localEvidence": ".mouselab-local/firmware-mining-20261014/wlmouse/rea-v8m/function-0x375a0.json"
+    },
+    {
+      "evidenceId": "ev_94479097ebf78451428e656f63676f2c1a5872ef3df8a7f3db6c570545429d00",
+      "subject": {
+        "name": "beast-g-settings-candidate.elf",
+        "digest": {
+          "sha256": "fb4762778ae80aa9988dcfe5cbbda41a2aabaf0e78c2c2ca0ee86509fc043ea9"
+        },
+        "format": "elf",
+        "architecture": "arm",
+        "local_path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/wlmouse/beast-g-settings-candidate.elf"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.2"
+      },
+      "analysisProfile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "elf",
+          "architecture": "arm",
+          "available_architectures": [
+            "arm"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "ARM:LE:32:v8-m",
+          "compiler_spec_id": "language-default",
+          "language_selection": "configured-v1",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "3d13b1c4fd23064ed90982efe22147f197491732684acab76deb47232e21aab5"
+      },
+      "procedure": {
+        "address": "0x323d4",
+        "name": "observed_entry",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x323d4",
+              "end": "0x32401"
+            },
+            {
+              "start": "0x32416",
+              "end": "0x32479"
+            },
+            {
+              "start": "0x32480",
+              "end": "0x325f5"
+            }
+          ],
+          "total_bytes": 520,
+          "span_bytes": 546,
+          "non_contiguous": true,
+          "contains_entry": true
+        },
+        "signature": "undefined observed_entry()",
+        "locals": [
+          {
+            "description": "undefined2 local_1c @ Stack[-0x1c]:2",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_20 @ Stack[-0x20]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_24 @ Stack[-0x24]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined1 local_25 @ Stack[-0x25]:1",
+            "provenance": "ghidra-function-database"
+          }
+        ]
+      },
+      "pseudocode": "\n/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */\n\nvoid observed_entry(uint param_1,undefined4 param_2,uint param_3,uint param_4)\n\n{\n  undefined4 uVar1;\n  undefined1 uVar2;\n  uint uVar3;\n  uint uVar4;\n  undefined4 uStack_28;\n  undefined4 local_24;\n  uint local_20;\n  uint local_1c;\n  \n  uStack_28 = param_1;\n  local_24 = param_2;\n  local_20 = param_3;\n  local_1c = param_4;\n  do {\n    FUN_000308e4(&DAT_20007cac,&local_24,0xffffffff,0xffffffff);\n    FUN_000372a8(&DAT_20007d64,1);\n    uVar2 = (undefined1)local_20;\n    switch(local_24) {\n    case 1:\n      uStack_28 = uStack_28 & 0xffffff;\n      FUN_00026794(0x5b,(int)&uStack_28 + 3);\n      if (((DAT_20009868 == '\\x01') || ((DAT_20009867 & 0xf7) != 0xb7)) || (uStack_28._3_1_ != '@'))\n      {\n        DAT_20009871 = 0;\n        goto switchD_000323fe_caseD_a;\n      }\n      break;\n    case 2:\n      _DAT_2000849a = (undefined2)local_20;\n      _DAT_20008498 = (undefined2)local_1c;\n      uVar3 = (local_20 & 0xffff) / 0x32 - 1;\n      uVar4 = (local_1c & 0xffff) / 0x32 - 1;\n      FUN_00026724(0x48,uVar3 & 0xff);\n      FUN_00026724(0x49,(uVar3 & 0xffff) >> 8);\n      FUN_00026724(0x4a,uVar4 & 0xff);\n      FUN_00026724(0x4b,(uVar4 & 0xffff) >> 8);\n      uVar3 = 1;\n      uVar1 = 0x47;\n      goto LAB_00032468;\n    case 3:\n      switch(local_20) {\n      case 1:\n        FUN_00037952();\n        break;\n      case 2:\n        FUN_00037888();\n        break;\n      case 3:\n        FUN_000377be();\n        break;\n      case 4:\n      case 5:\n        FUN_00037704();\n      }\n      break;\n    case 4:\n      DAT_2000986e = local_20 != 0;\n      if ((bool)DAT_2000986e) {\n        FUN_00026724(0x7f,0xd);\n        uVar2 = 0xdd;\n      }\n      else {\n        FUN_00026724(0x7f,0xd);\n        uVar2 = 0xdc;\n      }\n      uVar1 = 0x48;\n      goto LAB_000324c0;\n    case 5:\n      DAT_2000986d = uVar2;\n      if (-1 < (int)(local_20 << 0x18)) {\n        if ((local_20 & 0x7f) == 2) {\n          FUN_00026724(0x7f,0xc);\n          uVar2 = 10;\n        }\n        else {\n          FUN_00026724(0x7f,0xc);\n          uVar2 = 8;\n        }\n        uVar1 = 0x4e;\n        goto LAB_000324c0;\n      }\n      break;\n    case 6:\n      uVar1 = 0x56;\n      DAT_2000986c = local_20 != 0;\n      if ((bool)DAT_2000986c) {\n        uVar3 = 0x8d;\n      }\n      else {\n        uVar3 = 0xd;\n      }\n      goto LAB_00032468;\n    case 7:\n      uVar1 = 0x5a;\n      DAT_2000986b = local_20 != 0;\n      if ((bool)DAT_2000986b) {\n        uVar3 = 0x90;\n      }\n      else {\n        uVar3 = 0x10;\n      }\n      goto LAB_00032468;\n    case 8:\n      DAT_2000986a = uVar2;\n      FUN_00026724(0x7f,5);\n      FUN_00026724(0x78,0x80);\n      uVar1 = 0x77;\n      uVar2 = DAT_2000986a;\nLAB_000324c0:\n      FUN_00026724(uVar1,uVar2);\n      uVar3 = 0;\n      uVar1 = 0x7f;\n      goto LAB_00032468;\n    case 9:\n      DAT_20009869 = local_20 != 0;\n      uStack_28 = uStack_28 & 0xffffff;\n      if (local_20 == 0) {\n        FUN_00026794(0x40,(int)&uStack_28 + 3);\n        uVar3 = uStack_28 >> 0x18 | 0x80;\n        uStack_28 = CONCAT13((char)uVar3,(undefined3)uStack_28);\n      }\n      else {\n        FUN_00026794(0x40,(int)&uStack_28 + 3);\n        uStack_28 = uStack_28 & 0x7fffffff;\n        FUN_00026724(0x77,0x14);\n        FUN_00026724(0x78,1);\n        FUN_00026724(0x79,0xf);\n        FUN_00026724(0x7a,0x19);\n        FUN_00026724(0x7b,0x54);\n        FUN_00026724(0x7c,0x3f);\n        uVar3 = uStack_28 >> 0x18;\n      }\n      uVar1 = 0x40;\nLAB_00032468:\n      FUN_00026724(uVar1,uVar3);\n      break;\n    case 10:\nswitchD_000323fe_caseD_a:\n      FUN_00032348();\n    }\n    FUN_000372a8(&DAT_20007d64,0);\n  } while( true );\n}\n\n",
+      "assembly": [
+        "0x323d4: push {r0,r1,r2,r3,r4,r5,r6,r7,r8,lr}",
+        "0x323d8: movs r5, #0x0",
+        "0x323da: ldr r7, [0x000325f8]",
+        "0x323dc: ldr r6, [0x000325fc]",
+        "0x323de: mov.w r3, #0xffffffff",
+        "0x323e2: mov.w r2, #0xffffffff",
+        "0x323e6: add r1, sp,#0x4",
+        "0x323e8: mov r0, r7",
+        "0x323ea: bl 0x000308e4",
+        "0x323ee: movs r1, #0x1",
+        "0x323f0: mov r0, r6",
+        "0x323f2: bl 0x000372a8",
+        "0x323f6: ldr r3, [sp,#0x4]",
+        "0x323f8: subs r3, #0x1",
+        "0x323fa: cmp r3, #0x9",
+        "0x323fc: bhi 0x00032484",
+        "0x323fe: tbh [pc,r3]",
+        "0x32416: ldrh.w r2, [sp,#0x8]",
+        "0x3241a: ldr r3, [0x00032600]",
+        "0x3241c: ldrh.w r1, [sp,#0xc]",
+        "0x32420: strh r2, [r3,#0x0]",
+        "0x32422: ldr r2, [0x00032604]",
+        "0x32424: movs r0, #0x48",
+        "0x32426: strh r1, [r2,#0x0]",
+        "0x32428: ldrh r1, [r3,#0x0]",
+        "0x3242a: movs r3, #0x32",
+        "0x3242c: ldrh r4, [r2,#0x0]",
+        "0x3242e: uxth r1, r1",
+        "0x32430: udiv r1, r1, r3",
+        "0x32434: uxth r4, r4",
+        "0x32436: udiv r4, r4, r3",
+        "0x3243a: subs r1, #0x1",
+        "0x3243c: uxth.w r8, r1",
+        "0x32440: subs r4, #0x1",
+        "0x32442: uxtb r1, r1",
+        "0x32444: bl 0x00026724",
+        "0x32448: uxth r4, r4",
+        "0x3244a: lsr.w r1, r8, #0x8",
+        "0x3244e: movs r0, #0x49",
+        "0x32450: bl 0x00026724",
+        "0x32454: uxtb r1, r4",
+        "0x32456: movs r0, #0x4a",
+        "0x32458: bl 0x00026724",
+        "0x3245c: lsrs r1, r4, #0x8",
+        "0x3245e: movs r0, #0x4b",
+        "0x32460: bl 0x00026724",
+        "0x32464: movs r1, #0x1",
+        "0x32466: movs r0, #0x47",
+        "0x32468: bl 0x00026724",
+        "0x3246c: b 0x00032484",
+        "0x3246e: ldr r3, [sp,#0x8]",
+        "0x32470: subs r3, #0x1",
+        "0x32472: cmp r3, #0x4",
+        "0x32474: bhi 0x00032484",
+        "0x32476: tbb [pc,r3]",
+        "0x32480: bl 0x00037704",
+        "0x32484: movs r1, #0x0",
+        "0x32486: mov r0, r6",
+        "0x32488: bl 0x000372a8",
+        "0x3248c: b 0x000323de",
+        "0x3248e: bl 0x000377be",
+        "0x32492: b 0x00032484",
+        "0x32494: bl 0x00037888",
+        "0x32498: b 0x00032484",
+        "0x3249a: bl 0x00037952",
+        "0x3249e: b 0x00032484",
+        "0x324a0: ldr r4, [sp,#0x8]",
+        "0x324a2: ldr r3, [0x00032608]",
+        "0x324a4: cmp r4, #0x0",
+        "0x324a6: ite ne",
+        "0x324a8: mov.ne r2, #0x1",
+        "0x324aa: mov.eq r2, #0x0",
+        "0x324ac: mov.w r1, #0xd",
+        "0x324b0: mov.w r0, #0x7f",
+        "0x324b4: strb r2, [r3,#0x0]",
+        "0x324b6: beq 0x000324ca",
+        "0x324b8: bl 0x00026724",
+        "0x324bc: movs r1, #0xdd",
+        "0x324be: movs r0, #0x48",
+        "0x324c0: bl 0x00026724",
+        "0x324c4: movs r1, #0x0",
+        "0x324c6: movs r0, #0x7f",
+        "0x324c8: b 0x00032468",
+        "0x324ca: bl 0x00026724",
+        "0x324ce: movs r1, #0xdc",
+        "0x324d0: b 0x000324be",
+        "0x324d2: ldr r2, [sp,#0x8]",
+        "0x324d4: ldr r1, [0x0003260c]",
+        "0x324d6: uxtb r3, r2",
+        "0x324d8: lsls r2, r2, #0x18",
+        "0x324da: strb r3, [r1,#0x0]",
+        "0x324dc: bmi 0x00032484",
+        "0x324de: and r3, r3, #0x7f",
+        "0x324e2: cmp r3, #0x2",
+        "0x324e4: mov.w r1, #0xc",
+        "0x324e8: mov.w r0, #0x7f",
+        "0x324ec: bne 0x000324f8",
+        "0x324ee: bl 0x00026724",
+        "0x324f2: movs r1, #0xa",
+        "0x324f4: movs r0, #0x4e",
+        "0x324f6: b 0x000324c0",
+        "0x324f8: bl 0x00026724",
+        "0x324fc: movs r1, #0x8",
+        "0x324fe: b 0x000324f4",
+        "0x32500: ldr r3, [sp,#0x8]",
+        "0x32502: movs r0, #0x56",
+        "0x32504: cmp r3, #0x0",
+        "0x32506: ite ne",
+        "0x32508: mov.ne r2, #0x1",
+        "0x3250a: mov.eq r2, #0x0",
+        "0x3250c: ldr r3, [0x00032610]",
+        "0x3250e: ite ne",
+        "0x32510: mov.ne r1, #0x8d",
+        "0x32512: mov.eq r1, #0xd",
+        "0x32514: strb r2, [r3,#0x0]",
+        "0x32516: b 0x00032468",
+        "0x32518: ldr r3, [sp,#0x8]",
+        "0x3251a: movs r0, #0x5a",
+        "0x3251c: cmp r3, #0x0",
+        "0x3251e: ite ne",
+        "0x32520: mov.ne r2, #0x1",
+        "0x32522: mov.eq r2, #0x0",
+        "0x32524: ldr r3, [0x00032614]",
+        "0x32526: ite ne",
+        "0x32528: mov.ne r1, #0x90",
+        "0x3252a: mov.eq r1, #0x10",
+        "0x3252c: strb r2, [r3,#0x0]",
+        "0x3252e: b 0x00032468",
+        "0x32530: ldr r3, [sp,#0x8]",
+        "0x32532: ldr r4, [0x00032618]",
+        "0x32534: movs r1, #0x5",
+        "0x32536: movs r0, #0x7f",
+        "0x32538: strb r3, [r4,#0x0]",
+        "0x3253a: bl 0x00026724",
+        "0x3253e: movs r1, #0x80",
+        "0x32540: movs r0, #0x78",
+        "0x32542: bl 0x00026724",
+        "0x32546: movs r0, #0x77",
+        "0x32548: ldrb r1, [r4,#0x0]",
+        "0x3254a: b 0x000324c0",
+        "0x3254c: ldr r3, [sp,#0x8]",
+        "0x3254e: movs r0, #0x40",
+        "0x32550: cmp r3, #0x0",
+        "0x32552: ite ne",
+        "0x32554: mov.ne r2, #0x1",
+        "0x32556: mov.eq r2, #0x0",
+        "0x32558: ldr r3, [0x0003261c]",
+        "0x3255a: strb.w r5, [sp,#0x3]",
+        "0x3255e: add.w r1, sp, #0x3",
+        "0x32562: strb r2, [r3,#0x0]",
+        "0x32564: beq 0x000325ae",
+        "0x32566: bl 0x00026794",
+        "0x3256a: ldrb.w r3, [sp,#0x3]",
+        "0x3256e: movs r1, #0x14",
+        "0x32570: and r3, r3, #0x7f",
+        "0x32574: movs r0, #0x77",
+        "0x32576: strb.w r3, [sp,#0x3]",
+        "0x3257a: bl 0x00026724",
+        "0x3257e: movs r1, #0x1",
+        "0x32580: movs r0, #0x78",
+        "0x32582: bl 0x00026724",
+        "0x32586: movs r1, #0xf",
+        "0x32588: movs r0, #0x79",
+        "0x3258a: bl 0x00026724",
+        "0x3258e: movs r1, #0x19",
+        "0x32590: movs r0, #0x7a",
+        "0x32592: bl 0x00026724",
+        "0x32596: movs r1, #0x54",
+        "0x32598: movs r0, #0x7b",
+        "0x3259a: bl 0x00026724",
+        "0x3259e: movs r1, #0x3f",
+        "0x325a0: movs r0, #0x7c",
+        "0x325a2: bl 0x00026724",
+        "0x325a6: ldrb.w r1, [sp,#0x3]",
+        "0x325aa: movs r0, #0x40",
+        "0x325ac: b 0x00032468",
+        "0x325ae: bl 0x00026794",
+        "0x325b2: ldrb.w r1, [sp,#0x3]",
+        "0x325b6: orr r1, r1, #0x80",
+        "0x325ba: strb.w r1, [sp,#0x3]",
+        "0x325be: b 0x000325aa",
+        "0x325c0: movs r0, #0x5b",
+        "0x325c2: add.w r1, sp, #0x3",
+        "0x325c6: strb.w r5, [sp,#0x3]",
+        "0x325ca: bl 0x00026794",
+        "0x325ce: ldr r3, [0x00032620]",
+        "0x325d0: ldrb r3, [r3,#0x0]",
+        "0x325d2: cmp r3, #0x1",
+        "0x325d4: beq 0x000325ec",
+        "0x325d6: ldr r3, [0x00032624]",
+        "0x325d8: ldrb r3, [r3,#0x0]",
+        "0x325da: and r3, r3, #0xf7",
+        "0x325de: cmp r3, #0xb7",
+        "0x325e0: bne 0x000325ec",
+        "0x325e2: ldrb.w r3, [sp,#0x3]",
+        "0x325e6: cmp r3, #0x40",
+        "0x325e8: beq.w 0x00032484",
+        "0x325ec: ldr r3, [0x00032628]",
+        "0x325ee: strb r5, [r3,#0x0]",
+        "0x325f0: bl 0x00032348",
+        "0x325f4: b 0x00032484"
+      ],
+      "callers": [],
+      "callees": [
+        {
+          "address": "0x26724",
+          "name": "FUN_00026724"
+        },
+        {
+          "address": "0x26794",
+          "name": "FUN_00026794"
+        },
+        {
+          "address": "0x308e4",
+          "name": "FUN_000308e4"
+        },
+        {
+          "address": "0x32348",
+          "name": "FUN_00032348"
+        },
+        {
+          "address": "0x372a8",
+          "name": "FUN_000372a8"
+        },
+        {
+          "address": "0x37704",
+          "name": "FUN_00037704"
+        },
+        {
+          "address": "0x377be",
+          "name": "FUN_000377be"
+        },
+        {
+          "address": "0x37888",
+          "name": "FUN_00037888"
+        },
+        {
+          "address": "0x37952",
+          "name": "FUN_00037952"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported.",
+        "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+        "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+        "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted."
+      ],
+      "localEvidence": ".mouselab-local/firmware-mining-20261014/wlmouse/rea-settings-candidate/function-0x323d4.json"
+    }
+  ],
+  "findings": [
+    {
+      "confidence": "observed official source",
+      "statement": "BEAST G model config is WL_G / 36A7:A861 wired, A860 8K receiver and references the exact 54L15 mouse image. WJ006/WJ007 remain Chilkey, not WLmouse."
+    },
+    {
+      "confidence": "observed official SDK source",
+      "statement": "New protocol MotionSync GET/SET are group1 op89/09; profile at frame byte6, Boolean SET at byte7; frame bytes2/3 each2. Exact receive/dispatch path inside selected image is not yet recovered."
+    },
+    {
+      "confidence": "derived native control flow",
+      "statement": "Sensor-work queue consumer at0x323d4 receives a message from0x20007cac; case4 stores local_20!=0 at0x2000986e and writes bank0D/reg48 DD(on) or DC(off), then bank0. This native request kind is not assumed to be wire command09."
+    },
+    {
+      "confidence": "derived native control flow",
+      "statement": "DPI worker case2 stores two16bit values at0x2000849a/8498; derives value/50-1, writes48/49 for X and4A/4B for Y then47=1. These are internal sensor requests, not established wire opcodes."
+    },
+    {
+      "confidence": "derived native control flow",
+      "statement": "Sensor initialization0x32130 calls0x372b6, whose bank0D/reg48 default isDD. Writer0x26724 sends register|80 and value separately under control lines/gating. No actual bus traffic was performed."
+    }
+  ],
+  "unknowns": [
+    "Complete on-wire group1/09 receive/dispatcher/profile-storage path to internal queue kind4 remains unresolved; cannot claim end-to-end MotionSync command proof",
+    "Ghidra bad-instruction truncation in reset/startup path; complete startup reachability not established",
+    "Actual MCU silicon identity and sensor model; filename54L15 and M33-compatible vectors/instructions support an analysis configuration, not hardware identification",
+    "Actual device replies, persistence, bootloader authentication, flashing compatibility and physical sensor behavior",
+    "Internal queue kinds are not wire command IDs; other worker cases are not given exact UI names"
+  ],
+  "analysisConfiguration": {
+    "provider": "REA6.4.0 direct BinarySession + Ghidra12.1.2",
+    "languageId": "ARM:LE:32:v8-m",
+    "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+    "RAMMapped": false,
+    "candidateSeedWarning": "Address0x323d4 is selected from a concrete Thumb prologue and reg48 DC/DD literal lead, then analyzed independently. Original reset did not define this procedure automatically; candidate wrapper entry is not a runtime-entry claim."
+  }
+}

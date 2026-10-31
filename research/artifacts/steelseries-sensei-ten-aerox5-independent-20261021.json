@@ -1,0 +1,38 @@
+{
+  "status": "review-complete-no-confirmed-defect",
+  "findings": [],
+  "reviewedFiles": 18,
+  "sourceChecks": 111,
+  "sourcePins": 13,
+  "originalNativeSpans": 75,
+  "independentLeafCases": 25,
+  "nodeReportedTests": 26,
+  "pass": 26,
+  "fail": 0,
+  "skip": 0,
+  "parentExistingFullSuitesRerun": false,
+  "productionOrTestsPublicEdited": false,
+  "hardwareIO": false,
+  "vendorExecuted": false,
+  "firmwareExecuted": false,
+  "noPhysicalFreshnessOrImageAuthenticationClaim": true,
+  "runtimeSha256": {
+    "lib/protocols/steelseries-sensei-ten-codec.ts": "42fd06b7e0d313bb3453ff0a6a6807b8d9c58f46666a21d5325fcdcc92c07b21",
+    "lib/protocols/steelseries-sensei-ten-session.ts": "559045963633c8b0dd8cf1ee8757cc71ece754320421fdb4af74392e9e85f352",
+    "lib/protocols/steelseries-aerox5-codec.ts": "35fa65b2b7a9e0e1cd3d3dfb8cb6df9b8ec240a0e850f016442a4a1ee02aa096",
+    "lib/protocols/steelseries-aerox5-session.ts": "5e5aabd3f7545f24b840659ab508bc9baeb8e6223897c408699cfa4d4e27965c"
+  },
+  "evidenceSha256": {
+    "manifest.json": "8eb4c4fbfd4667e7447194ab90f6591307b2ed2eb9edc5395bef6a0c14884e81",
+    "verify-original.py": "7b75aa2f30023b173340fea64bd73f4343588a0d5f95ffc39dbc89fe9d97c490",
+    "source-result.json": "630e9e075095d28859cc4cfe3154dc712aa8b9b9f5f36cf9114c18f7ce4563b9",
+    "original-dpi-pairs.json": "dc63d2711e6b67eef11b2ca20cf3d4bd2d0002167d3e31abd47863f7d1a84ccb",
+    "replay.test.mjs": "8ac171e7d70c3dcf0581f6033df071000c09535fdc730417b1ab9fe68f3bf3a7",
+    "replay-result.json": "86f30b301078f65eb6195fb048d8003b8f488f40932be31b7d1db7fafe1e6724",
+    "replay.tap": "17423d1245e1f83b8a4c780be9666a9522ab8ef35c91189f652b0265505279ba",
+    "report.md": "01936cfbe289e4677bf3d0de9b137b22158933f35729cc4f3376dae74a2d9e28"
+  },
+  "parentOriginalChecksReproduced": 111,
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/readonly-steelseries-independent",
+  "scope": "Independent static source and synthetic lifecycle review; 25 leaf cases, Node counts26. No physical-device test."
+}

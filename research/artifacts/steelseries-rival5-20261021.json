@@ -1,0 +1,1909 @@
+{
+  "schema": 1,
+  "date": "2026-10-21",
+  "authority": "original-retained-vendor-firmware-static",
+  "hardware_observed": false,
+  "firmware_executed": false,
+  "sources": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111676/firmware-rival-5-v1.0.16+344d4866.bin",
+      "size": 38912,
+      "sha256": "45229dadbe832a79884e6df9380098b6eb3d499fcf336b4195ed8670772ca8df"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-5.scm",
+      "size": 24796,
+      "sha256": "8078155cd2b28420ea9797d062566dc2a957bed1db003df99e77a325a25c0f92"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111676/version.json",
+      "size": 75,
+      "sha256": "ca9422317902fb70f949b98719dbfa27c46639fdd5980f9bc56512581f667df4"
+    }
+  ],
+  "vendor_distribution": "https://engine.steelseriescdn.com/SteelSeriesGG118.0.0Setup.exe",
+  "base_address": "0x8005000",
+  "vector": {
+    "stack": "0x20004000",
+    "reset_thumb": "0x08005435"
+  },
+  "device_descriptor": {
+    "address": "0x0800d660",
+    "hex": "12 01 00 02 00 00 00 40 38 10 3c 18 00 01 01 02 00 01",
+    "vid": "1038",
+    "pid": "183c"
+  },
+  "configuration_descriptors": [
+    {
+      "address": "0x800d5b8",
+      "type": 2,
+      "hex": "09 02 6d 00 04 01 00 a0 64"
+    },
+    {
+      "address": "0x800d5c1",
+      "type": 4,
+      "hex": "09 04 00 00 01 03 00 00 00"
+    },
+    {
+      "address": "0x800d5ca",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 25 00"
+    },
+    {
+      "address": "0x800d5d3",
+      "type": 5,
+      "hex": "07 05 81 03 40 00 01"
+    },
+    {
+      "address": "0x800d5da",
+      "type": 4,
+      "hex": "09 04 01 00 01 03 01 02 00"
+    },
+    {
+      "address": "0x800d5e3",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 62 00"
+    },
+    {
+      "address": "0x800d5ec",
+      "type": 5,
+      "hex": "07 05 82 03 0c 00 01"
+    },
+    {
+      "address": "0x800d5f3",
+      "type": 4,
+      "hex": "09 04 02 00 01 03 00 00 00"
+    },
+    {
+      "address": "0x800d5fc",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 15 00"
+    },
+    {
+      "address": "0x800d605",
+      "type": 5,
+      "hex": "07 05 83 03 40 00 01"
+    },
+    {
+      "address": "0x800d60c",
+      "type": 4,
+      "hex": "09 04 03 00 01 03 00 00 00"
+    },
+    {
+      "address": "0x800d615",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 4c 00"
+    },
+    {
+      "address": "0x800d61e",
+      "type": 5,
+      "hex": "07 05 84 03 09 00 01"
+    }
+  ],
+  "control_report_descriptor": {
+    "address": "0x0800d490",
+    "length": 37,
+    "hex": "06 c0 ff 09 01 a1 01 06 c1 ff 15 00 26 ff 00 75 08 09 f0 95 40 81 02 09 f1 95 40 91 02 09 f2 96 00 02 b1 02 c0",
+    "items": [
+      {
+        "offset": 0,
+        "type": 1,
+        "tag": 0,
+        "value": 65472
+      },
+      {
+        "offset": 3,
+        "type": 2,
+        "tag": 0,
+        "value": 1
+      },
+      {
+        "offset": 5,
+        "type": 0,
+        "tag": 10,
+        "value": 1
+      },
+      {
+        "offset": 7,
+        "type": 1,
+        "tag": 0,
+        "value": 65473
+      },
+      {
+        "offset": 10,
+        "type": 1,
+        "tag": 1,
+        "value": 0
+      },
+      {
+        "offset": 12,
+        "type": 1,
+        "tag": 2,
+        "value": 255
+      },
+      {
+        "offset": 15,
+        "type": 1,
+        "tag": 7,
+        "value": 8
+      },
+      {
+        "offset": 17,
+        "type": 2,
+        "tag": 0,
+        "value": 240
+      },
+      {
+        "offset": 19,
+        "type": 1,
+        "tag": 9,
+        "value": 64
+      },
+      {
+        "offset": 21,
+        "type": 0,
+        "tag": 8,
+        "value": 2
+      },
+      {
+        "offset": 23,
+        "type": 2,
+        "tag": 0,
+        "value": 241
+      },
+      {
+        "offset": 25,
+        "type": 1,
+        "tag": 9,
+        "value": 64
+      },
+      {
+        "offset": 27,
+        "type": 0,
+        "tag": 9,
+        "value": 2
+      },
+      {
+        "offset": 29,
+        "type": 2,
+        "tag": 0,
+        "value": 242
+      },
+      {
+        "offset": 31,
+        "type": 1,
+        "tag": 9,
+        "value": 512
+      },
+      {
+        "offset": 34,
+        "type": 0,
+        "tag": 11,
+        "value": 2
+      },
+      {
+        "offset": 36,
+        "type": 0,
+        "tag": 12,
+        "value": 0
+      }
+    ],
+    "report_ids": [],
+    "usage_page": "0xffc0",
+    "usage": "0x0001",
+    "input_bytes": 64,
+    "output_bytes": 64,
+    "feature_bytes": 512,
+    "interface": 0,
+    "endpoint_in": "0x81"
+  },
+  "command_table": {
+    "address": "0x0800d32c",
+    "record_bytes": 12,
+    "rows": [
+      {
+        "command": 1,
+        "get": "0x80071f0",
+        "set": "0x80077e0"
+      },
+      {
+        "command": 6,
+        "get": "0x80071f0",
+        "set": "0x8007470"
+      },
+      {
+        "command": 7,
+        "get": "0x80077cc",
+        "set": "0x80077b8"
+      },
+      {
+        "command": 16,
+        "get": "0x800779c",
+        "set": "0x80071f0"
+      },
+      {
+        "command": 17,
+        "get": "0x80071f0",
+        "set": "0x8007678"
+      },
+      {
+        "command": 19,
+        "get": "0x80071f0",
+        "set": "0x800777c"
+      },
+      {
+        "command": 32,
+        "get": "0x8007524",
+        "set": "0x8007744"
+      },
+      {
+        "command": 33,
+        "get": "0x80071f0",
+        "set": "0x80074d4"
+      },
+      {
+        "command": 34,
+        "get": "0x80071f0",
+        "set": "0x8007494"
+      },
+      {
+        "command": 35,
+        "get": "0x8007394",
+        "set": "0x80075c0"
+      },
+      {
+        "command": 38,
+        "get": "0x80073c8",
+        "set": "0x8007408"
+      },
+      {
+        "command": 39,
+        "get": "0x80071f0",
+        "set": "0x8007454"
+      },
+      {
+        "command": 41,
+        "get": "0x8007254",
+        "set": "0x8007278"
+      },
+      {
+        "command": 42,
+        "get": "0x800729c",
+        "set": "0x80072d8"
+      },
+      {
+        "command": 43,
+        "get": "0x800721c",
+        "set": "0x8007234"
+      },
+      {
+        "command": 44,
+        "get": "0x8007310",
+        "set": "0x800770c"
+      },
+      {
+        "command": 45,
+        "get": "0x8007344",
+        "set": "0x80076c4"
+      },
+      {
+        "command": 46,
+        "get": "0x800737c",
+        "set": "0x8007698"
+      },
+      {
+        "command": 49,
+        "get": "0x80071f8",
+        "set": "0x8007638"
+      },
+      {
+        "command": 51,
+        "get": "0x8007478",
+        "set": "0x80071f0"
+      },
+      {
+        "command": 52,
+        "get": "0x8007618",
+        "set": "0x800759c"
+      },
+      {
+        "command": 53,
+        "get": "0x8007604",
+        "set": "0x8007588"
+      },
+      {
+        "command": 50,
+        "get": "0x8007576",
+        "set": "0x80071f0"
+      },
+      {
+        "command": 54,
+        "get": "0x80071f0",
+        "set": "0x8007560"
+      }
+    ]
+  },
+  "checked_instruction_bytes": {
+    "0x8007344": "080010b50849094b1400cb5c05220370074bcb5c4370074b0230c91805f03cfb07230120236010bd",
+    "0x8007310": "10b54478042c0dd8074b0848185c1b19844280414042087005481b181b784b7002231360012010bd",
+    "0x80076c4": "70b5140042780100531e042b0fd8807882420cd9084b094d03315a55084a9854084a9818052205f077f9fdf777ff00230120236070bd",
+    "0x800779c": "10b5080014000449402205f01bfa40230120236010bdc0461ad3",
+    "0x8007830": "00213c2203a8029105f07ef940230193",
+    "0x800787a": "8022524213430b7001aa7b6801319847",
+    "0x80078a4": "81210b48403302aafdf7faff"
+  },
+  "native_state": {
+    "base": "0x200014d0",
+    "polling_offset": "0x41c",
+    "codes_offset": "0x41d",
+    "active_offset": "0x422",
+    "count_offset": "0x423"
+  },
+  "read_contract": {
+    "90": "opcode + ASCII full version/build, zero padded to64",
+    "ab": "opcode + polling selector",
+    "ac": "request slot0..4; reply opcode, enabled, code",
+    "ad": "opcode, count, active, ALL five one-byte codes",
+    "ae": "opcode, active"
+  },
+  "write_contract": {
+    "2b": "selector1..4",
+    "2d": "count1..5, active<count, five codes (including disabled)",
+    "2e": "active<count",
+    "11": "save three profile records; ACK not power-cycle persistence proof"
+  },
+  "dpi_map": [
+    {
+      "code": 0,
+      "dpi": 100
+    },
+    {
+      "code": 2,
+      "dpi": 200
+    },
+    {
+      "code": 3,
+      "dpi": 300
+    },
+    {
+      "code": 4,
+      "dpi": 400
+    },
+    {
+      "code": 5,
+      "dpi": 500
+    },
+    {
+      "code": 6,
+      "dpi": 600
+    },
+    {
+      "code": 7,
+      "dpi": 700
+    },
+    {
+      "code": 9,
+      "dpi": 800
+    },
+    {
+      "code": 10,
+      "dpi": 900
+    },
+    {
+      "code": 11,
+      "dpi": 1000
+    },
+    {
+      "code": 12,
+      "dpi": 1100
+    },
+    {
+      "code": 13,
+      "dpi": 1200
+    },
+    {
+      "code": 14,
+      "dpi": 1300
+    },
+    {
+      "code": 16,
+      "dpi": 1400
+    },
+    {
+      "code": 17,
+      "dpi": 1500
+    },
+    {
+      "code": 18,
+      "dpi": 1600
+    },
+    {
+      "code": 19,
+      "dpi": 1700
+    },
+    {
+      "code": 20,
+      "dpi": 1800
+    },
+    {
+      "code": 22,
+      "dpi": 1900
+    },
+    {
+      "code": 23,
+      "dpi": 2000
+    },
+    {
+      "code": 24,
+      "dpi": 2100
+    },
+    {
+      "code": 25,
+      "dpi": 2200
+    },
+    {
+      "code": 26,
+      "dpi": 2300
+    },
+    {
+      "code": 27,
+      "dpi": 2400
+    },
+    {
+      "code": 29,
+      "dpi": 2500
+    },
+    {
+      "code": 30,
+      "dpi": 2600
+    },
+    {
+      "code": 31,
+      "dpi": 2700
+    },
+    {
+      "code": 32,
+      "dpi": 2800
+    },
+    {
+      "code": 33,
+      "dpi": 2900
+    },
+    {
+      "code": 35,
+      "dpi": 3000
+    },
+    {
+      "code": 37,
+      "dpi": 3100
+    },
+    {
+      "code": 38,
+      "dpi": 3200
+    },
+    {
+      "code": 39,
+      "dpi": 3300
+    },
+    {
+      "code": 40,
+      "dpi": 3400
+    },
+    {
+      "code": 41,
+      "dpi": 3500
+    },
+    {
+      "code": 42,
+      "dpi": 3600
+    },
+    {
+      "code": 44,
+      "dpi": 3700
+    },
+    {
+      "code": 45,
+      "dpi": 3800
+    },
+    {
+      "code": 46,
+      "dpi": 3900
+    },
+    {
+      "code": 47,
+      "dpi": 4000
+    },
+    {
+      "code": 48,
+      "dpi": 4100
+    },
+    {
+      "code": 50,
+      "dpi": 4200
+    },
+    {
+      "code": 51,
+      "dpi": 4300
+    },
+    {
+      "code": 52,
+      "dpi": 4400
+    },
+    {
+      "code": 53,
+      "dpi": 4500
+    },
+    {
+      "code": 54,
+      "dpi": 4600
+    },
+    {
+      "code": 56,
+      "dpi": 4700
+    },
+    {
+      "code": 57,
+      "dpi": 4800
+    },
+    {
+      "code": 58,
+      "dpi": 4900
+    },
+    {
+      "code": 59,
+      "dpi": 5000
+    },
+    {
+      "code": 60,
+      "dpi": 5100
+    },
+    {
+      "code": 62,
+      "dpi": 5200
+    },
+    {
+      "code": 63,
+      "dpi": 5300
+    },
+    {
+      "code": 64,
+      "dpi": 5400
+    },
+    {
+      "code": 65,
+      "dpi": 5500
+    },
+    {
+      "code": 66,
+      "dpi": 5600
+    },
+    {
+      "code": 68,
+      "dpi": 5700
+    },
+    {
+      "code": 69,
+      "dpi": 5800
+    },
+    {
+      "code": 70,
+      "dpi": 5900
+    },
+    {
+      "code": 71,
+      "dpi": 6000
+    },
+    {
+      "code": 72,
+      "dpi": 6100
+    },
+    {
+      "code": 74,
+      "dpi": 6200
+    },
+    {
+      "code": 75,
+      "dpi": 6300
+    },
+    {
+      "code": 76,
+      "dpi": 6400
+    },
+    {
+      "code": 77,
+      "dpi": 6500
+    },
+    {
+      "code": 78,
+      "dpi": 6600
+    },
+    {
+      "code": 80,
+      "dpi": 6700
+    },
+    {
+      "code": 81,
+      "dpi": 6800
+    },
+    {
+      "code": 82,
+      "dpi": 6900
+    },
+    {
+      "code": 83,
+      "dpi": 7000
+    },
+    {
+      "code": 84,
+      "dpi": 7100
+    },
+    {
+      "code": 86,
+      "dpi": 7200
+    },
+    {
+      "code": 87,
+      "dpi": 7300
+    },
+    {
+      "code": 88,
+      "dpi": 7400
+    },
+    {
+      "code": 89,
+      "dpi": 7500
+    },
+    {
+      "code": 90,
+      "dpi": 7600
+    },
+    {
+      "code": 92,
+      "dpi": 7700
+    },
+    {
+      "code": 93,
+      "dpi": 7800
+    },
+    {
+      "code": 94,
+      "dpi": 7900
+    },
+    {
+      "code": 95,
+      "dpi": 8000
+    },
+    {
+      "code": 96,
+      "dpi": 8100
+    },
+    {
+      "code": 98,
+      "dpi": 8200
+    },
+    {
+      "code": 99,
+      "dpi": 8300
+    },
+    {
+      "code": 100,
+      "dpi": 8400
+    },
+    {
+      "code": 101,
+      "dpi": 8500
+    },
+    {
+      "code": 102,
+      "dpi": 8600
+    },
+    {
+      "code": 104,
+      "dpi": 8700
+    },
+    {
+      "code": 105,
+      "dpi": 8800
+    },
+    {
+      "code": 106,
+      "dpi": 8900
+    },
+    {
+      "code": 107,
+      "dpi": 9000
+    },
+    {
+      "code": 108,
+      "dpi": 9100
+    },
+    {
+      "code": 110,
+      "dpi": 9200
+    },
+    {
+      "code": 111,
+      "dpi": 9300
+    },
+    {
+      "code": 112,
+      "dpi": 9400
+    },
+    {
+      "code": 113,
+      "dpi": 9500
+    },
+    {
+      "code": 114,
+      "dpi": 9600
+    },
+    {
+      "code": 116,
+      "dpi": 9700
+    },
+    {
+      "code": 117,
+      "dpi": 9800
+    },
+    {
+      "code": 118,
+      "dpi": 9900
+    },
+    {
+      "code": 119,
+      "dpi": 10000
+    },
+    {
+      "code": 120,
+      "dpi": 10100
+    },
+    {
+      "code": 122,
+      "dpi": 10200
+    },
+    {
+      "code": 123,
+      "dpi": 10300
+    },
+    {
+      "code": 124,
+      "dpi": 10400
+    },
+    {
+      "code": 125,
+      "dpi": 10500
+    },
+    {
+      "code": 126,
+      "dpi": 10600
+    },
+    {
+      "code": 128,
+      "dpi": 10700
+    },
+    {
+      "code": 129,
+      "dpi": 10800
+    },
+    {
+      "code": 130,
+      "dpi": 10900
+    },
+    {
+      "code": 131,
+      "dpi": 11000
+    },
+    {
+      "code": 132,
+      "dpi": 11100
+    },
+    {
+      "code": 134,
+      "dpi": 11200
+    },
+    {
+      "code": 135,
+      "dpi": 11300
+    },
+    {
+      "code": 136,
+      "dpi": 11400
+    },
+    {
+      "code": 137,
+      "dpi": 11500
+    },
+    {
+      "code": 138,
+      "dpi": 11600
+    },
+    {
+      "code": 140,
+      "dpi": 11700
+    },
+    {
+      "code": 141,
+      "dpi": 11800
+    },
+    {
+      "code": 142,
+      "dpi": 11900
+    },
+    {
+      "code": 143,
+      "dpi": 12000
+    },
+    {
+      "code": 144,
+      "dpi": 12100
+    },
+    {
+      "code": 146,
+      "dpi": 12200
+    },
+    {
+      "code": 147,
+      "dpi": 12300
+    },
+    {
+      "code": 148,
+      "dpi": 12400
+    },
+    {
+      "code": 149,
+      "dpi": 12500
+    },
+    {
+      "code": 150,
+      "dpi": 12600
+    },
+    {
+      "code": 152,
+      "dpi": 12700
+    },
+    {
+      "code": 153,
+      "dpi": 12800
+    },
+    {
+      "code": 154,
+      "dpi": 12900
+    },
+    {
+      "code": 155,
+      "dpi": 13000
+    },
+    {
+      "code": 156,
+      "dpi": 13100
+    },
+    {
+      "code": 158,
+      "dpi": 13200
+    },
+    {
+      "code": 159,
+      "dpi": 13300
+    },
+    {
+      "code": 160,
+      "dpi": 13400
+    },
+    {
+      "code": 161,
+      "dpi": 13500
+    },
+    {
+      "code": 162,
+      "dpi": 13600
+    },
+    {
+      "code": 164,
+      "dpi": 13700
+    },
+    {
+      "code": 165,
+      "dpi": 13800
+    },
+    {
+      "code": 166,
+      "dpi": 13900
+    },
+    {
+      "code": 167,
+      "dpi": 14000
+    },
+    {
+      "code": 168,
+      "dpi": 14100
+    },
+    {
+      "code": 170,
+      "dpi": 14200
+    },
+    {
+      "code": 171,
+      "dpi": 14300
+    },
+    {
+      "code": 172,
+      "dpi": 14400
+    },
+    {
+      "code": 173,
+      "dpi": 14500
+    },
+    {
+      "code": 174,
+      "dpi": 14600
+    },
+    {
+      "code": 176,
+      "dpi": 14700
+    },
+    {
+      "code": 177,
+      "dpi": 14800
+    },
+    {
+      "code": 178,
+      "dpi": 14900
+    },
+    {
+      "code": 179,
+      "dpi": 15000
+    },
+    {
+      "code": 180,
+      "dpi": 15100
+    },
+    {
+      "code": 181,
+      "dpi": 15200
+    },
+    {
+      "code": 182,
+      "dpi": 15300
+    },
+    {
+      "code": 183,
+      "dpi": 15400
+    },
+    {
+      "code": 184,
+      "dpi": 15500
+    },
+    {
+      "code": 185,
+      "dpi": 15600
+    },
+    {
+      "code": 186,
+      "dpi": 15700
+    },
+    {
+      "code": 187,
+      "dpi": 15800
+    },
+    {
+      "code": 188,
+      "dpi": 15900
+    },
+    {
+      "code": 189,
+      "dpi": 16000
+    },
+    {
+      "code": 191,
+      "dpi": 16100
+    },
+    {
+      "code": 192,
+      "dpi": 16200
+    },
+    {
+      "code": 194,
+      "dpi": 16300
+    },
+    {
+      "code": 195,
+      "dpi": 16400
+    },
+    {
+      "code": 196,
+      "dpi": 16500
+    },
+    {
+      "code": 197,
+      "dpi": 16600
+    },
+    {
+      "code": 198,
+      "dpi": 16700
+    },
+    {
+      "code": 199,
+      "dpi": 16800
+    },
+    {
+      "code": 201,
+      "dpi": 16900
+    },
+    {
+      "code": 202,
+      "dpi": 17000
+    },
+    {
+      "code": 203,
+      "dpi": 17100
+    },
+    {
+      "code": 204,
+      "dpi": 17200
+    },
+    {
+      "code": 205,
+      "dpi": 17300
+    },
+    {
+      "code": 207,
+      "dpi": 17400
+    },
+    {
+      "code": 208,
+      "dpi": 17500
+    },
+    {
+      "code": 209,
+      "dpi": 17600
+    },
+    {
+      "code": 210,
+      "dpi": 17700
+    },
+    {
+      "code": 211,
+      "dpi": 17800
+    },
+    {
+      "code": 213,
+      "dpi": 17900
+    },
+    {
+      "code": 214,
+      "dpi": 18000
+    }
+  ],
+  "fixtures": {
+    "kind": "statically constructed expected responses; not hardware captures",
+    "firmware_hex": "90 31 2e 30 2e 31 36 20 2b 33 34 34 64 34 38 36 36 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "dpi_hex": "ad 03 01 04 09 12 ff 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+  },
+  "verification": "original SHA/size/vector/startup, exact USB/control descriptors, full109-byte config walk, all24 command rows, native getter/setter/dispatch instruction bytes, version literal and all180 originalSCM DPI mappings",
+  "excluded": [
+    "bootloader183d",
+    "Destiny2 variant",
+    "other firmware builds",
+    "buttons",
+    "lighting",
+    "firmware update",
+    "hardware acceptance",
+    "power-cycle persistence"
+  ],
+  "linkedTableInputSnapshotFollowUp": {
+    "artifact": "research/artifacts/steelseries-table-input-snapshot-20261021.json",
+    "tests": 32,
+    "pass": 32,
+    "codecTests": 35,
+    "codecPass": 35,
+    "scope": "Capture getter-backed X/Y inputs once; UI plain rows unchanged"
+  },
+  "runtime_firmware_refresh_20261021": {
+    "authority": "existing-model-specific-original-firmware-qualification; runtime-boundary-repair",
+    "native_qualification_changed": false,
+    "hardware_observed": false,
+    "original_or_firmware_executed": false,
+    "request_prefix": [
+      144,
+      0
+    ],
+    "request_payload_bytes": 64,
+    "response_bytes": 64,
+    "identity": "existing exact full version/build constant with this model own decoder; not image authentication",
+    "per_configuration_cycle": "full firmware GET -> complete existing settings reads -> full firmware GET; raw frames equal",
+    "stable_snapshot_cycles": 2,
+    "firmware_gets_per_stable_snapshot": 4,
+    "write_windows": [
+      "fresh preSET/stale-display preflight",
+      "independent postSET/preSAVE",
+      "independent postSAVE"
+    ],
+    "raw_preservation": "all previously included model-specific raw fields remain in complete snapshot clones",
+    "new_test": "tests/hid-steelseries-firmware-refresh.test.mjs",
+    "new_test_count_all_families": 123,
+    "negative_control": "PrimePlus already implemented this behavior and remains unchanged",
+    "existing_family_validation": "338 cases:336 initial passes; two exact command-offset assertions updated for expanded cycles and passed targeted rerun",
+    "limits": [
+      "No real firmware change without disconnect demonstrated",
+      "No flash image authentication or atomic identity guarantee",
+      "AfterSAVE identity mismatch cannot undo already-issued SET/SAVE; it rejects completion/publication"
+    ],
+    "local_evidence": ".mouselab-local/strengthen-goal-20261021/steelseries-firmware-refresh/"
+  },
+  "button_mapping_contract": {
+    "authority": "independent original firmware + original GG118 UI static qualification",
+    "hardware_observed": false,
+    "firmware_executed": false,
+    "mapping": {
+      "get": 170,
+      "set": 42,
+      "wireBytes": 64,
+      "rawBytes": 55,
+      "physicalRecords": 9,
+      "wheelRecords": 2,
+      "recordBytes": 5,
+      "mappingRAM": "0x200018b5",
+      "wheelRAM": "0x200018e2",
+      "GETused": 56,
+      "GETpadding": 8,
+      "ACK": "2a00 +62zero, generic not semantic acceptance",
+      "save": "11 callsall3records;record1 schema+table in72Bpayloadwithchecksumat68,flashpage0800f000;notmappingonlysave"
+    },
+    "physical": [
+      {
+        "originalHotspot": "B1",
+        "nativeIndex": 0,
+        "gpio": "PB2",
+        "nativePortAddress": "0x48000400",
+        "nativePinMask": "0x4",
+        "nativeSwitchTarget": "0x8006682",
+        "defaultFunction": 1,
+        "defaultAux": "00000000"
+      },
+      {
+        "originalHotspot": "B2",
+        "nativeIndex": 1,
+        "gpio": "PB9",
+        "nativePortAddress": "0x48000400",
+        "nativePinMask": "0x200",
+        "nativeSwitchTarget": "0x80066c8",
+        "defaultFunction": 2,
+        "defaultAux": "00000000"
+      },
+      {
+        "originalHotspot": "B3",
+        "nativeIndex": 2,
+        "gpio": "PB8",
+        "nativePortAddress": "0x48000400",
+        "nativePinMask": "0x100",
+        "nativeSwitchTarget": "0x80066ce",
+        "defaultFunction": 3,
+        "defaultAux": "00000000"
+      },
+      {
+        "originalHotspot": "B4",
+        "nativeIndex": 3,
+        "gpio": "PA5",
+        "nativePortAddress": "0x48000000",
+        "nativePinMask": "0x20",
+        "nativeSwitchTarget": "0x80066d4",
+        "defaultFunction": 4,
+        "defaultAux": "00000000"
+      },
+      {
+        "originalHotspot": "B5",
+        "nativeIndex": 4,
+        "gpio": "PA4",
+        "nativePortAddress": "0x48000000",
+        "nativePinMask": "0x10",
+        "nativeSwitchTarget": "0x80066da",
+        "defaultFunction": 5,
+        "defaultAux": "00000000"
+      },
+      {
+        "originalHotspot": "B6",
+        "nativeIndex": 5,
+        "gpio": "PA10",
+        "nativePortAddress": "0x48000000",
+        "nativePinMask": "0x400",
+        "nativeSwitchTarget": "0x80066de",
+        "defaultFunction": 81,
+        "defaultAux": "3a000000"
+      },
+      {
+        "originalHotspot": "B7",
+        "nativeIndex": 6,
+        "gpio": "PB10",
+        "nativePortAddress": "0x48000400",
+        "nativePinMask": "0x400",
+        "nativeSwitchTarget": "0x80066e4",
+        "defaultFunction": 81,
+        "defaultAux": "3b000000"
+      },
+      {
+        "originalHotspot": "B8",
+        "nativeIndex": 7,
+        "gpio": "PB11",
+        "nativePortAddress": "0x48000400",
+        "nativePinMask": "0x800",
+        "nativeSwitchTarget": "0x80066ea",
+        "defaultFunction": 81,
+        "defaultAux": "3c000000"
+      },
+      {
+        "originalHotspot": "B9",
+        "nativeIndex": 8,
+        "gpio": "PA7",
+        "nativePortAddress": "0x48000000",
+        "nativePinMask": "0x80",
+        "nativeSwitchTarget": "0x80066f0",
+        "defaultFunction": 48,
+        "defaultAux": "00000000"
+      }
+    ],
+    "qualification": {
+      "first5actions1to5": "representable withfull55Bbaseline preserving allaux/otherphysical/wheel bytes;ownactualGET + nativeinterpreterproven",
+      "labelRule": "Use original numberedButton1..5/B1..B5;B4 rear-side andB5 front-side physicalposition supportedbyoriginalCSS+image;nativeHID4/5 doesnotguaranteeOSBack/Forwardbehavior",
+      "expanded9": "all9numberedslots proven, butthisboundedrecommendationexposesfirst5only;B6/7/8 keyboarddefaultsandB9CPIremainpreserved",
+      "GETpurity": "copiescurrentRAM toreply only; no mapping/flash/setter call",
+      "firmware": "only1038:183c exact1.0.16 +344d4866;Destiny2/bootloaderexcluded",
+      "saveLimit": "all3records rewritten;GET55doesnotobserveeveryunknownsavebyte;fullreadbackbefore/afterSAVEneeded;nohardware/powercycleclaim"
+    },
+    "native_spans": [
+      {
+        "name": "mappingGET",
+        "addressRange": [
+          "0x800729c",
+          "0x80072d8"
+        ],
+        "fileRange": [
+          8860,
+          8920
+        ],
+        "hex": "f8b52d270c001500094e0a4b3a00f118200005f095fb084b2f60f118e0190a2205f08efb2b6801200a332b60f8bdc046d0140020e503000012040000",
+        "sha256": "8fd657bb99ff92722499fa4ab8967ea013683f9b4769d8cc7d8d13c2fb7e869f",
+        "listing": "mappingGET.asm"
+      },
+      {
+        "name": "mappingSET",
+        "addressRange": [
+          "0x80072d8",
+          "0x8007310"
+        ],
+        "fileRange": [
+          8920,
+          8976
+        ],
+        "hex": "70b50400094e0a4b1500411c2d22f01805f078fb2100074b0a22f0182e3105f071fb002301202b6070bdc046d0140020e503000012040000",
+        "sha256": "2feb70064bb7089be6e11199b4b04ed896578986798c9b7b9ffbd04689e9cf35",
+        "listing": "mappingSET.asm"
+      },
+      {
+        "name": "copyhelper",
+        "addressRange": [
+          "0x800c9dc",
+          "0x800cb04"
+        ],
+        "fileRange": [
+          31196,
+          31492
+        ],
+        "hex": "f0b5c64600b50f2a41d903270d003e0005430c0003002e402f423dd11500103d2d09ac462d01a8468044256867681d605f60a568e7689d60df6010341f0010334745f2d165460f230c2401352d01491913404519144222d08c59ac5104369c1b032cf9d80324043b9b0801339b002240ed18c918561e002a06d00023cc5c1a00ec5401339642f9d104bc9046f0bd0500561e002af1d1f7e70500561eede71a00f6e7c046f0b5c64600b588420cd98b18984209d2531e002a03d0ca5cc254013bfbd204bc9046f0bd0f2a0bd80500561e002af6d00023cc5c1a00ec5401339642f9d1eee703270d003e0005430c0003002e402f422cd11500103d2d09ac462d01a846804425681f001d6065685d60a5689d60e5681034dd6010334745f2d165460f230c2401352d01",
+        "sha256": "626d5515b3fb76b679da775f10bc1bcf4a0e8c0f6b1ea9344a5565772ae9d4d0",
+        "listing": "copyhelper.asm"
+      },
+      {
+        "name": "dispatcher",
+        "addressRange": [
+          "0x8007824",
+          "0x80078e0"
+        ],
+        "fileRange": [
+          10276,
+          10464
+        ],
+        "hex": "f0b5294b93b01b68002b3fd000213c2203a8029105f07ef940230193234b02a91b78002b06d02248fef750f8802301009b0001937f2300221e481f4e05782b400c275743bc466446345dbf199c4227d16db2002d1cda8022524213430b7001aa7b6801319847019b0133019300230e4a1360019b002b09d00c4b1b78002b05d181210b48403302aafdf7faff13b0f0bd0b70002301aa4b70bb6898470223e4e70132182accd1e1e7541200205012002028190020500e00202cd30008",
+        "sha256": "6ea4a42eaa3d13397fd425f7b0d4e7852634372ff35534954a2e9b840faf06a5",
+        "listing": "dispatcher.asm"
+      },
+      {
+        "name": "physicalinitializer",
+        "addressRange": [
+          "0x8006384",
+          "0x80064fc"
+        ],
+        "fileRange": [
+          4996,
+          5372
+        ],
+        "hex": "f7b5f92705000026bf00454b454cf3583019042201a90436019306f01dfbbe42f3d1f826b60000223100200000f022f92378052b0ed13c4aa35da25c12021a433a4be35c1b041a43394be35c1b061343834202d00020fff7b3fffff71ffc354e336804220193344b01a9e018801906f0f3fa324b04369e42f2d100224421304800f0f8f8f9239b00e35c032b10d185232c4adb00a25ce35c12021a432a4be35c1b041a43294be35c1b061343834202d00120fff785ff09232b60254b6b60254bab600023eb60244d2b6804220193234b01a9e018401906f0bffa214b04359d42f2d1002228211f4800f0c4f81e4be35c022b0fd11d4a1e4ba25ce35c12021a431c4be35c1b041a431b4be35c1b061343834201d0fff746ff00f0ccf8f7bdc04600e80008d0140020e1030000e2030000e303000000f00008e413fff748f00008b4180020290400002a0400002b040000b5180020e218002000f800082c0cfff72cf80008fc1800202c040000550400005404000056040000",
+        "sha256": "1f81557da341f603e27ad2419d16f20095b89f6db97fc75d8cb5b3e3d44df73e",
+        "listing": "physicalinitializer.asm"
+      },
+      {
+        "name": "maininit",
+        "addressRange": [
+          "0x8006788",
+          "0x8006794"
+        ],
+        "fileRange": [
+          6024,
+          6036
+        ],
+        "hex": "fe2611a8fff7fafd00f08efc",
+        "sha256": "f556dc7e5277c8c0efb69f45f83d40d51fcb3ed67c63ce0b03aaddff3bb880c0",
+        "listing": "maininit.asm"
+      },
+      {
+        "name": "mainrawmapper",
+        "addressRange": [
+          "0x80068b0",
+          "0x80068e2"
+        ],
+        "fileRange": [
+          6320,
+          6370
+        ],
+        "hex": "0aad09a8fef762fe2800fff7d3fe674e069b2900f35c1faa013bdbb211a805f0e9fa013c1fa8fff719ffe4b22800fff7a7fb",
+        "sha256": "2781631d8a31f39b36188ce65743d8baa6ce737fdd77949149761e28412388c2",
+        "listing": "mainrawmapper.asm"
+      },
+      {
+        "name": "GPIO9bits",
+        "addressRange": [
+          "0x8006664",
+          "0x800670c"
+        ],
+        "fileRange": [
+          5732,
+          5900
+        ],
+        "hex": "70b5902605000024f605e0b20138072805d8fef747fd272a2d303235383b04211d4803f0b3f8414241411c48a300c018c9b205f095fea0402b68013418432860092ce2d10022164b19684b6a4a621bb2934205d013490024085f984218d10a802b7170bd80218900dae780214900d7e720213000d5e71021fbe78021c900f8e78021c900cce780210901c9e78021f0e70b801300e4e7c046000400488e0d0020141c0020b20d0020",
+        "sha256": "67dcf2c69da4298ff16b0a0a31a31837dec76ce75bf1613f49764829943d92f3",
+        "listing": "GPIO9bits.asm"
+      },
+      {
+        "name": "GPIOswitchhelper",
+        "addressRange": [
+          "0x8005108",
+          "0x800511c"
+        ],
+        "fileRange": [
+          264,
+          284
+        ],
+        "hex": "02b4714649084900095c49008e4402bc7047c046",
+        "sha256": "449fd8b30eaf0249a6f2d116e9d42615a71a9d6dbb0f9eb529da4cdc409afbe7",
+        "listing": "GPIOswitchhelper.asm"
+      },
+      {
+        "name": "mapper",
+        "addressRange": [
+          "0x800bea4",
+          "0x800c014"
+        ],
+        "fileRange": [
+          28324,
+          28692
+        ],
+        "hex": "f0b587b003931300002630331e701700d6620a680191110003690400994353400291190091439a4303000492019a0591103303ca03c300962568b54246d8019b1b795bb2002b64dda66820003b00320029000c30fff75fff39003000fff714ff3b00320029002000fff794ff01230093e068002802d0390000f060f900250126029b7b632368ab4249d8220034321178fb6a00295bd03549002b51d0e38e0133e3860023fb620b78002b4ed096239b00039803413625605f9bb2984203db0023e3860b701370009807b0f0bd0123b340029a1a4212d0052520007543636831005a190c303b00fff716ff636839005819fff7cafe0123009301369de7049a1342fad005207043636839001818fff7bcfef2e7002bacd0a36801355e1d95e73300ab40059a1a4209d005226a43636829009a1820003b00fff72dff00960135a1e7e386137001230b70abe74023b0e70121002b07d0117001ddf962b4e701235b42fb62b0e7014b1970ade7c046d0020020",
+        "sha256": "5d23af52c2b9243f81c3feeb4e2b5304d75de97210d96949e64c11cf2d746bad",
+        "listing": "mapper.asm"
+      },
+      {
+        "name": "mouseinterpreter",
+        "addressRange": [
+          "0x800bd2c",
+          "0x800bdba"
+        ],
+        "fileRange": [
+          27948,
+          28090
+        ],
+        "hex": "037870b50c00512b22d00cd8332b1bd004d8013bdab2072a0fd970bd342bfcd1cb6a013312e0612b20d0622bf5d18378012bf2d1fff7cbffefe701229a4013000a6813430b60e8e7cb6a013be362e4e7461c451d3078002804d021002022083100f052f90136b542f4d1d6e74378200000212830425c002a03d1611828310b70cbe79a42c9d001310429f3d1c5e7",
+        "sha256": "dfa1d2b6c802e52885fd05aefdcf42134c64ea7f3e1f76478350bb624c7bdfff",
+        "listing": "mouseinterpreter.asm"
+      },
+      {
+        "name": "press",
+        "addressRange": [
+          "0x800bdba",
+          "0x800be38"
+        ],
+        "fileRange": [
+          28090,
+          28216
+        ],
+        "hex": "10b50c0019001378622b31d006d8312b17d0322b19d0302b1ad010bd712b1bd0722bfad1886e0028f7d09378002bf4d164310b783d2bf0d85278c2540b78013308e00b7901330b71e7e70b79013bfae7012330310b70e0e700680028ddd0d3781279e1b212021a43012300f07af9d4e79378002bd1d11000fff762ffcde7",
+        "sha256": "ae8c296b13f42cdb2840484093c9f9971008a04a6240050976d7d7796c2e9ee3",
+        "listing": "press.asm"
+      },
+      {
+        "name": "release",
+        "addressRange": [
+          "0x800be38",
+          "0x800bea4"
+        ],
+        "fileRange": [
+          28216,
+          28324
+        ],
+        "hex": "10b50c0019001378622b28d003d8333b012b15d910bd712b15d0722bfad1886e0028f7d09378012bf4d10b00643319783d29efd8527842541a7801321a70e9e70023c386e6e7c0680028e3d0d3781279e1b212021a43002300f044f9dae79378022bd7d11000fff72cffd3e7",
+        "sha256": "36cf662d68860449b05dae5160a46fec4b77338eb165e473249444cc5e51237a",
+        "listing": "release.asm"
+      },
+      {
+        "name": "SAVE11",
+        "addressRange": [
+          "0x8007678",
+          "0x8007698"
+        ],
+        "fileRange": [
+          9848,
+          9880
+        ],
+        "hex": "10b500201400fef7c9fd0120fef7c6fd0220fef7c3fd00230120236010bd0000",
+        "sha256": "966eeb55a2de89f491c5baa8dd4e94ee8a6fabe5a9a864c9057ccd84c15d4e54",
+        "listing": "SAVE11.asm"
+      },
+      {
+        "name": "SAVErecords",
+        "addressRange": [
+          "0x8006214",
+          "0x8006328"
+        ],
+        "fileRange": [
+          4628,
+          4904
+        ],
+        "hex": "f0b589b0009002284ad8012300263b4a07938518ed020596069504f073fb03a905a803f0fdfb04f081fb039b013337d1009b334c012b35d0022b44d0f827bf0032003900200000f0cdf9e319020a5a70e055020c000e9a70d870f9239b0000279b080193009b002b3dd10422210004a806f0aafb04f046fb049e002332002900022004f089fb00280ad104f04ffb2b689e4205d1019b013704350434bb42e1d809b0f0bd32004421164800f09bf98523db00020ae054e3185a70020c000e9a70d8704823cbe7320028210f4800f08af90e4b020ae054e3185a70020c000e9a70d8702c23bbe7009b0422012b03d1f9239b00e118bbe7064bfbe7c0461d000100d0140020b4180020fc180020540400002c040000",
+        "sha256": "03cfcce91ba98fb24ca26d6c33e18599966cd7bc11ae50f35c1e008853499e5d",
+        "listing": "SAVErecords.asm"
+      },
+      {
+        "name": "defaultmapping",
+        "addressRange": [
+          "0x800d1ec",
+          "0x800d223"
+        ],
+        "fileRange": [
+          33260,
+          33315
+        ],
+        "hex": "01000000000200000000030000000004000000000500000000513a000000513b000000513c000000300000000031000000003200000000",
+        "sha256": "f2cb6101b1c5a2e39017e040e80ed73140a8082490028bf846da59dfbeb939d0",
+        "listing": "defaultmapping.asm"
+      }
+    ],
+    "original_ui": [
+      {
+        "archivePath": "render/166.js",
+        "archiveOffset": 9504494,
+        "bytes": 1399671,
+        "sha256": "67d376d40e1d6bd9c2bbc3db6d5053c4d87e6555d1a496b4107ebbb231a79edd"
+      },
+      {
+        "archivePath": "render/412.js",
+        "archiveOffset": 28491092,
+        "bytes": 9236749,
+        "sha256": "852b1178342d581148dd34172691f4f73d8843ee3f8538b26bc0de395a1ac04e"
+      },
+      {
+        "archivePath": "render/index.css",
+        "archiveOffset": 100267567,
+        "bytes": 12552279,
+        "sha256": "165bd56af228ac28b6b71e7beb0c05f86028e46098acef2f2fb13fe36418ab62"
+      },
+      {
+        "archivePath": "render/templates/rival_5/settings.html",
+        "archiveOffset": 116440445,
+        "bytes": 9246,
+        "sha256": "e6e8e02c0335bc326e9d162887452d15de6952d46486290645d66194b18f0eb9"
+      },
+      {
+        "archivePath": "render/166.js",
+        "moduleId": 38126,
+        "entryByteRange": [
+          496825,
+          505295
+        ],
+        "archiveByteOffset": 10001319,
+        "bytes": 8470,
+        "sha256": "c86a5e8f662e561fc99e685a917c276fb4bc98602bdb4b0dba96cf8a663c0657"
+      },
+      {
+        "archivePath": "render/166.js",
+        "moduleId": 86331,
+        "entryByteRange": [
+          1186451,
+          1187953
+        ],
+        "archiveByteOffset": 10690945,
+        "bytes": 1502,
+        "sha256": "5a4e8b5166cdde5034417ba7a221e7ef70c390277cf97c3eccbc0c0a3a794d85"
+      },
+      {
+        "archivePath": "render/412.js",
+        "moduleId": 6244,
+        "entryByteRange": [
+          26964,
+          27624
+        ],
+        "archiveByteOffset": 28518056,
+        "bytes": 660,
+        "sha256": "75ecff7d48d966cc604a8d92b5d3080cd965dc05d97d5ebfe4de3ebdc3096328"
+      },
+      {
+        "archivePath": "render/index.css",
+        "selection": "exact Rival5 CSS rules (not variants)",
+        "rules": 149,
+        "sha256": "b2c6c82b64318edc844080be462a6313d2b027e88f2b9cdd72785c09c2cbb469"
+      },
+      {
+        "archivePath": "render/efd03b6f21c70a446f93.png",
+        "archiveOffset": 94184012,
+        "bytes": 318251,
+        "sha256": "2529e77d630895d25191ed64547e2ac595fd8ca00c286f5d2de7edbd42541d79"
+      },
+      {
+        "archivePath": "render/64123346d90a305b539f.png",
+        "archiveOffset": 48542464,
+        "bytes": 78305,
+        "sha256": "871c83d9185fb2df20e7372afea95d4630ab1c14ede4f0a6f56859a100487571"
+      }
+    ],
+    "source_proof_script": ".mouselab-local/strengthen-goal-20261021/rival5-buttons-native/verify.py",
+    "runtime": {
+      "capability": "buttonActions",
+      "setter": "setButtonAction",
+      "editable_physical_slots": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "physical_labels": [
+        "Button B1",
+        "Button B2",
+        "Button B3",
+        "Button B4",
+        "Button B5"
+      ],
+      "actions": [
+        "left",
+        "right",
+        "middle",
+        "button4",
+        "button5"
+      ],
+      "action4_label": "Mouse button 4",
+      "action5_label": "Mouse button 5",
+      "unknown_current": "raw:xx with no editable options; target writer rejects unknown function",
+      "snapshot": "all55 observed mapping bytes in every stable read/preflight/expected/live and postSAVE snapshot, inside full fresh firmware gates",
+      "preservation": "onlytarget function byte changes; allaux/B6..B9/wheel bytes preserved",
+      "primary_policy": "retain at least one known primary action among editableB1..B5; unchanged state can be reread withoutSET",
+      "tests": "tests/hid-steelseries-rival5-buttons.test.mjs independent55Bfixture + codec/session cases; sharedfreshFWandtable regressions"
+    }
+  },
+  "independentButtonReview": {
+    "status": "independent-review-complete-no-concrete-blocker",
+    "nativeVerifier": {
+      "checksPassed": 99,
+      "staticChecks": 74,
+      "syntheticCases": 25,
+      "replay": "native/verify-local.py",
+      "outputRedirectOnly": true,
+      "originalVerifierSha256": "d01082393b11b507aec3048408fae65df580baab7ad9bbdf772032df714feeab"
+    },
+    "independentOwnImageChecks": {
+      "status": "pass",
+      "checks": [
+        "own-vector-stack/reset",
+        "own-dispatch-2A-getter-setter",
+        "0x800729e movs r7, #0x2d",
+        "0x80072ba movs r2, #0xa",
+        "0x80072c4 adds r3, #0xa",
+        "0x80072e2 adds r1, r0, #1",
+        "0x80072e4 movs r2, #0x2d",
+        "0x80072f0 movs r2, #0xa",
+        "0x80072f4 adds r1, #0x2e",
+        "GET-firstcopy-source",
+        "GET-secondcopy-source",
+        "SET-firstcopy-destination",
+        "SET-secondcopy-destination",
+        "45-plus10-contiguous-not40",
+        "0x800643a movs r3, #9",
+        "initializer-physical9-and-wheel-pointers",
+        "0x800bf7a movs r5, #5",
+        "mapper-five-byte-stride-multiply",
+        "default-layout11records-independent-from-current",
+        "held-basic-function-load-no-aux"
+      ],
+      "checksPassed": 20,
+      "firmwarePath": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111676/firmware-rival-5-v1.0.16+344d4866.bin",
+      "firmwareSha256": "45229dadbe832a79884e6df9380098b6eb3d499fcf336b4195ed8670772ca8df",
+      "layout": {
+        "bytes": 55,
+        "physicalRecords": 9,
+        "physicalBytes": 45,
+        "wheelRecords": 2,
+        "wheelBytes": 10,
+        "recordBytes": 5,
+        "first5EditableFunctionByteOffsets": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "B6through9ByteRange": [
+          25,
+          45
+        ],
+        "wheelByteRange": [
+          45,
+          55
+        ]
+      },
+      "spans": [
+        {
+          "name": "GET45plus10",
+          "addressRange": [
+            "0x800729c",
+            "0x80072d8"
+          ],
+          "fileRange": [
+            8860,
+            8920
+          ],
+          "sha256": "8fd657bb99ff92722499fa4ab8967ea013683f9b4769d8cc7d8d13c2fb7e869f",
+          "hex": "f8b52d270c001500094e0a4b3a00f118200005f095fb084b2f60f118e0190a2205f08efb2b6801200a332b60f8bdc046d0140020e503000012040000"
+        },
+        {
+          "name": "SET45plus10",
+          "addressRange": [
+            "0x80072d8",
+            "0x8007310"
+          ],
+          "fileRange": [
+            8920,
+            8976
+          ],
+          "sha256": "2feb70064bb7089be6e11199b4b04ed896578986798c9b7b9ffbd04689e9cf35",
+          "hex": "70b50400094e0a4b1500411c2d22f01805f078fb2100074b0a22f0182e3105f071fb002301202b6070bdc046d0140020e503000012040000"
+        },
+        {
+          "name": "physical9initializer",
+          "addressRange": [
+            "0x8006384",
+            "0x80064fc"
+          ],
+          "fileRange": [
+            4996,
+            5372
+          ],
+          "sha256": "1f81557da341f603e27ad2419d16f20095b89f6db97fc75d8cb5b3e3d44df73e",
+          "hex": "f7b5f92705000026bf00454b454cf3583019042201a90436019306f01dfbbe42f3d1f826b60000223100200000f022f92378052b0ed13c4aa35da25c12021a433a4be35c1b041a43394be35c1b061343834202d00020fff7b3fffff71ffc354e336804220193344b01a9e018801906f0f3fa324b04369e42f2d100224421304800f0f8f8f9239b00e35c032b10d185232c4adb00a25ce35c12021a432a4be35c1b041a43294be35c1b061343834202d00120fff785ff09232b60254b6b60254bab600023eb60244d2b6804220193234b01a9e018401906f0bffa214b04359d42f2d1002228211f4800f0c4f81e4be35c022b0fd11d4a1e4ba25ce35c12021a431c4be35c1b041a431b4be35c1b061343834201d0fff746ff00f0ccf8f7bdc04600e80008d0140020e1030000e2030000e303000000f00008e413fff748f00008b4180020290400002a0400002b040000b5180020e218002000f800082c0cfff72cf80008fc1800202c040000550400005404000056040000"
+        },
+        {
+          "name": "physical-five-byte-stride",
+          "addressRange": [
+            "0x800bf70",
+            "0x800bf9a"
+          ],
+          "fileRange": [
+            28528,
+            28570
+          ],
+          "sha256": "e45bafdd06eebe8f3b5056b49442e36bd06610236eb0ada4f46f46f3e1b3dcf8",
+          "hex": "0123b340029a1a4212d0052520007543636831005a190c303b00fff716ff636839005819fff7cafe0123"
+        },
+        {
+          "name": "basic-mousebits",
+          "addressRange": [
+            "0x800bd2c",
+            "0x800bd74"
+          ],
+          "fileRange": [
+            27948,
+            28020
+          ],
+          "sha256": "bc0ce0197657d5b7e491b2b5a708fbffe4dd7d93a9f32d647eb03bc6cca69019",
+          "hex": "037870b50c00512b22d00cd8332b1bd004d8013bdab2072a0fd970bd342bfcd1cb6a013312e0612b20d0622bf5d18378012bf2d1fff7cbffefe701229a4013000a6813430b60e8e7"
+        },
+        {
+          "name": "eleven-default-records",
+          "addressRange": [
+            "0x800d1ec",
+            "0x800d223"
+          ],
+          "fileRange": [
+            33260,
+            33315
+          ],
+          "sha256": "f2cb6101b1c5a2e39017e040e80ed73140a8082490028bf846da59dfbeb939d0",
+          "hex": "01000000000200000000030000000004000000000500000000513a000000513b000000513c000000300000000031000000003200000000"
+        }
+      ],
+      "interpretation": "Independent own-image raw/instruction checks; original defaults establish layout only, never a current setting fixture. No Gen2 source used. Native basic actions4/5 set HID mouse bits, not OS navigation guarantee.",
+      "hardwareIO": false,
+      "vendorCodeExecuted": false
+    },
+    "actualUiAndDispatch": {
+      "status": "pass",
+      "scenarios": [
+        {
+          "scenario": "known",
+          "command": {
+            "kind": "buttonAction",
+            "button": 2,
+            "actionId": "button4"
+          },
+          "preserved55ByteImage": true,
+          "writes": [
+            42,
+            17
+          ],
+          "published": 1,
+          "freshFirmwareGets": 12
+        },
+        {
+          "scenario": "B1",
+          "command": {
+            "kind": "buttonAction",
+            "button": 1,
+            "actionId": "right"
+          },
+          "preserved55ByteImage": true,
+          "writes": [
+            42,
+            17
+          ],
+          "published": 1,
+          "freshFirmwareGets": 12
+        },
+        {
+          "scenario": "B2",
+          "command": {
+            "kind": "buttonAction",
+            "button": 2,
+            "actionId": "button5"
+          },
+          "preserved55ByteImage": true,
+          "writes": [
+            42,
+            17
+          ],
+          "published": 1,
+          "freshFirmwareGets": 12
+        },
+        {
+          "scenario": "B3",
+          "command": {
+            "kind": "buttonAction",
+            "button": 3,
+            "actionId": "button4"
+          },
+          "preserved55ByteImage": true,
+          "writes": [
+            42,
+            17
+          ],
+          "published": 1,
+          "freshFirmwareGets": 12
+        },
+        {
+          "scenario": "B4",
+          "command": {
+            "kind": "buttonAction",
+            "button": 4,
+            "actionId": "middle"
+          },
+          "preserved55ByteImage": true,
+          "writes": [
+            42,
+            17
+          ],
+          "published": 1,
+          "freshFirmwareGets": 12
+        },
+        {
+          "scenario": "B5",
+          "command": {
+            "kind": "buttonAction",
+            "button": 5,
+            "actionId": "right"
+          },
+          "preserved55ByteImage": true,
+          "writes": [
+            42,
+            17
+          ],
+          "published": 1,
+          "freshFirmwareGets": 12
+        },
+        {
+          "scenario": "unknown-current",
+          "command": {
+            "kind": "buttonAction",
+            "button": 2,
+            "actionId": "button5"
+          },
+          "preserved55ByteImage": true,
+          "writes": [
+            42,
+            17
+          ],
+          "published": 1,
+          "freshFirmwareGets": 12
+        },
+        {
+          "scenario": "no-primary",
+          "command": {
+            "kind": "buttonAction",
+            "button": 4,
+            "actionId": "left"
+          },
+          "preserved55ByteImage": true,
+          "writes": [
+            42,
+            17
+          ],
+          "published": 1,
+          "freshFirmwareGets": 12
+        },
+        {
+          "scenario": "fw-mismatch",
+          "command": {
+            "kind": "buttonAction",
+            "button": 2,
+            "actionId": "button5"
+          },
+          "preserved55ByteImage": true,
+          "writes": [],
+          "published": 0,
+          "freshFirmwareGets": 1
+        }
+      ],
+      "sourceHashes": {
+        "lib/protocols/steelseries-rival5-codec.ts": "f78d28997a7e8a6fb89f2b8a55ed7c4fecd9cfc09c69d3fe78069cd9d2075423",
+        "lib/protocols/steelseries-rival5-session.ts": "9f0c0d546ad64fb0e88ddaa2e1090f3311be72d0b66fec5a7c256f1ac6ce35c6",
+        "tests/helpers/steelseries-rival5-device.mjs": "c82c602b859f655f2aa1d7ca4c269c928820d45722a803a411b021a13a040da8",
+        "components/mouse-controls/hardware-controls.tsx": "7ccab2ba08f39df989a519232283934e5f76011451d28e4611ee2c45fd142327",
+        "components/mouse-controls/hardware-settings.tsx": "04d7b072d66bb54277d7fd158a921510a446f929cf2975de0295e5e69c26b74c",
+        "lib/protocols/hardware-commands.ts": "1a1cf967f8799d6528778a60098bcb22cd49ef3ebcc4685744c1bcf857f3fe08"
+      },
+      "environment": "Actual HardwareControls + hardware-commands + applied Rival5 session, SSR and mounted React/jsdom, independent source-derived fixture.",
+      "hardwareIO": false,
+      "browserE2E": false,
+      "productionEdits": false
+    },
+    "limitations": [
+      "Source-derived synthetic fixture, no hardware/vendor/firmware execution, browser or E2E.",
+      "Native defaults prove layout only; write images derive from live55B fixture replies.",
+      "Mousebutton4/5 labels/action bits do not promise OS/application navigation semantics.",
+      "NativeSAVE writes multiple records; only exposed55Bmapping/coreconfiguration preservation was verified, not all flash or power-cyclepersistence."
+    ]
+  }
+}

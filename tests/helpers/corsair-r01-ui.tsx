@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react';
+import React,{useCallback,useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {HardwareControls} from '../../components/mouse-controls/hardware-controls';
 import {createCorsairSession} from '../../lib/protocols/corsair-session';
@@ -16,7 +16,9 @@ export function createCorsairR01Fixture(caseName:string){
   if(caseName==='sniper')device.active=0;
   if(caseName==='ignored')device.ignoreWrites=true;
   const session=createCorsairSession(device,{confirmRead:true,settleMs:0,timeoutMs:250,hidApi:corsairR01Api(device)});
-  return {device,session};
+  // The fixture explicitly models a third-party device change, outside React state.
+  const changeExternalConfiguration=()=>{device.stages[3].rgb[1]++;};
+  return {device,session,changeExternalConfiguration};
 }
 
 export function CorsairR01Fixture({caseName='normal'}:{caseName?:string}){
@@ -26,14 +28,14 @@ export function CorsairR01Fixture({caseName='normal'}:{caseName?:string}){
   const [working,setWorking]=useState(false),[stale,setStale]=useState(false),[error,setError]=useState('');
   const [trace,setTrace]=useState('');
   const readOnly=caseName==='read-only',busy=working||caseName==='busy';
-  const observe=()=>({synthetic:true,caseName,configuration:device.observed(),getCount:device.gets.length,writes:device.writes.map(packet=>Array.from(packet)),opened:device.opened});
+  const observe=useCallback(()=>({synthetic:true,caseName,configuration:device.observed(),getCount:device.gets.length,writes:device.writes.map(packet=>Array.from(packet)),opened:device.opened}),[caseName,device]);
   useEffect(()=>{
     let disposed=false;
     const host=window as Window&{corsairR01?:{observe:typeof observe}};
     host.corsairR01={observe};
     session.connect().then(next=>{if(!disposed){setState(next);setTrace(JSON.stringify(observe(),null,2));}},cause=>{if(!disposed)setError(String(cause));});
     return()=>{disposed=true;delete host.corsairR01;void session.disconnect();};
-  },[session]);
+  },[session,observe]);
   async function execute(operation:(session:MouseSession)=>Promise<DeviceRuntimeState>,refresh=false){
     if(busy||readOnly||stale&&!refresh)return undefined;
     setWorking(true);setError('');
@@ -45,7 +47,7 @@ export function CorsairR01Fixture({caseName='normal'}:{caseName?:string}){
     <h1>Corsair R01 隔离验收</h1>
     <p>仅内存模拟设备。无实机、无厂商程序、无板载保存。当前场景：{caseName}</p>
     <label>场景 <select aria-label="测试场景" value={caseName} onChange={event=>{window.location.search=`?case=${encodeURIComponent(event.target.value)}`;}}>{CORSAIR_R01_CASES.map(name=><option key={name}>{name}</option>)}</select></label>
-    <button disabled={!state||busy||readOnly} onClick={()=>{device.stages[3].rgb[1]++;setTrace(JSON.stringify(observe(),null,2));}}>模拟外部配置变化</button>
+    <button disabled={!state||busy||readOnly} onClick={()=>{fixture.changeExternalConfiguration();setTrace(JSON.stringify(observe(),null,2));}}>模拟外部配置变化</button>
     <button disabled={!state||busy||readOnly} onClick={()=>void execute(current=>current.read(),true)}>重新读取模拟设备</button>
     {error&&<p role="alert">{error}</p>}
     <HardwareControls state={state&&readOnly?{...state,writeMode:'read-only'}:state} connected={!!state} readbackStale={stale} busy={busy} initialTab="performance" dpiSessionId={`corsair-r01-${caseName}`}

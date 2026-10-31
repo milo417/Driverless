@@ -1,0 +1,2315 @@
+{
+  "schemaVersion": 1,
+  "scope": "rival650-own-wired-success-path-and-transfer-failure-boundary",
+  "date": "2026-10-21",
+  "status": "not-admitted-native-payload-failure-dispatch-boundary",
+  "identity": {
+    "vendorId": "1038",
+    "productId": "172b",
+    "modeWord": "20007fe0==1",
+    "excluded": [
+      "receiver1726",
+      "receiverBoot1727",
+      "mouseBoot172c"
+    ],
+    "interface": 0,
+    "usagePage": "ffc0",
+    "usage": 1,
+    "inputBytes": 64,
+    "outputBytes": 64,
+    "featureAdvertisedBytes": 262
+  },
+  "successPath": {
+    "intendedQueries": [
+      "90",
+      "95 01",
+      "95 02",
+      "96",
+      "97"
+    ],
+    "firmwareBodyHex": "2601",
+    "reportedFirmware": "1.26",
+    "reply": "Fixed64 zero-filled; no opcode/selector/target/nonce echo",
+    "nominalCpi": "100+100*raw for0..119 only, two slots",
+    "nominalPolling": {
+      "1": 1000,
+      "2": 500,
+      "3": 250,
+      "4": 125
+    }
+  },
+  "nativeEvidence": {
+    "status": "PASS-source-only-native-wired-candidate-no-runtime",
+    "checks": 137,
+    "checkLabels": [
+      "full original hash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/version.json",
+      "full original hash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/firmware-rival-650-wireless-1.26-B313.bin",
+      "full original hash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/st-firmware-rival-650-wireless-1.26-B313.bin",
+      "full original hash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/secondary-firmware-rival-650-wireless-1.24-B308.bin",
+      "full original hash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/version.json",
+      "full original hash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/firmware-rival-650-wireless-1.26-B313.bin",
+      "full original hash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/st-firmware-rival-650-wireless-1.26-B313.bin",
+      "full original hash .mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/secondary-firmware-rival-650-wireless-1.24-B308.bin",
+      "two packages exact corresponding binary firmware-rival-650-wireless-1.26-B313.bin",
+      "two packages exact corresponding binary st-firmware-rival-650-wireless-1.26-B313.bin",
+      "two packages exact corresponding binary secondary-firmware-rival-650-wireless-1.24-B308.bin",
+      "own ST vector",
+      "own Nordic vector",
+      "own Nordic default loop 0x182c4",
+      "own Nordic default loop 0x182c6",
+      "own Nordic default loop 0x182c8",
+      "own Nordic default loop 0x182ca",
+      "own Nordic default loop 0x182cc",
+      "own Nordic default loop 0x182ce",
+      "own Nordic default loop 0x182d0",
+      "own Nordic default loop 0x182d2",
+      "own Nordic default loop 0x182d4",
+      "own Nordic default loop 0x182d6",
+      "own ST default loop 0x8004a3e",
+      "own ST default loop 0x8004a40",
+      "own ST default loop 0x8004a42",
+      "own ST default loop 0x8004a44",
+      "own ST relocation literals",
+      "own Nordic relocation literals",
+      "own Nordic table source relocates toRAMb0",
+      "ST own dynamic device template1038:17ff bcd0126",
+      "st literal instruction 0x80045e2",
+      "st own literal 0x80045e2",
+      "st literal instruction 0x8004644",
+      "st own literal 0x8004644",
+      "config descriptor bounds 0",
+      "config descriptor bounds 9",
+      "config descriptor bounds 18",
+      "config descriptor bounds 27",
+      "config descriptor bounds 34",
+      "config descriptor bounds 43",
+      "config descriptor bounds 52",
+      "config descriptor bounds 59",
+      "config descriptor bounds 68",
+      "config descriptor bounds 77",
+      "config descriptor bounds 84",
+      "config descriptor bounds 93",
+      "config descriptor bounds 102",
+      "own full config109 four interfaces",
+      "own endpoint maxima",
+      "own report lengths",
+      "own report0 bounded relocation",
+      "own report1 bounded relocation",
+      "own report2 bounded relocation",
+      "own report3 bounded relocation",
+      "own normal descriptor exact single root64/64/F262",
+      "GET_DESCRIPTOR indexes own full report-object table",
+      "nordic literal instruction 0x13e64",
+      "nordic own literal 0x13e64",
+      "nordic literal instruction 0x134f0",
+      "nordic own literal 0x134f0",
+      "wired mode1 selects172b else172c",
+      "nordic direct call 0x13e8a",
+      "nordic direct call 0x134f2",
+      "nordic direct call 0x134fe",
+      "metadata internal SET8 builder",
+      "metadata commit internal SET6 builder",
+      "own ST metadata SET8 entry",
+      "own ST descriptor update SET6 entry",
+      "st literal instruction 0x800468e",
+      "st own literal 0x800468e",
+      "st literal instruction 0x80044f6",
+      "st own literal 0x80044f6",
+      "st literal instruction 0x80044f8",
+      "st own literal 0x80044f8",
+      "ST dynamicPID copies actual metadata+4 low/high todescriptor10/11",
+      "own class setup/EP0RxReady/normal callback entries",
+      "own SET_REPORT max262 includesnormal64",
+      "EP0 RxReady checks pending report flag",
+      "st direct call 0x80046fc",
+      "st literal instruction 0x8004706",
+      "st own literal 0x8004706",
+      "normal Output copiesexact64 andrecords64",
+      "own GET3 raw buffer entry",
+      "st literal instruction 0x80046c8",
+      "st own literal 0x80046c8",
+      "st direct call 0x80046ca",
+      "nordic direct call 0x14924",
+      "nordic direct call 0x14934",
+      "own SPI fetch helper opcode3",
+      "own command table getter 0x10",
+      "own command table getter 0x15",
+      "own command table getter 0x16",
+      "own command table getter 0x17",
+      "nordic direct call 0x163f6",
+      "nordic direct call 0x16400",
+      "wired dispatcher accepts onlytargetbit6zero",
+      "FW own bounded getter has no calls",
+      "FW only writes replyr1",
+      "CPI own bounded getter has no calls",
+      "CPI only writes replyr1",
+      "active own bounded getter has no calls",
+      "active only writes replyr1",
+      "poll own bounded getter has no calls",
+      "poll only writes replyr1",
+      "nordic literal instruction 0x15b5c",
+      "nordic own literal 0x15b5c",
+      "nordic literal instruction 0x15d5a",
+      "nordic own literal 0x15d5a",
+      "nordic literal instruction 0x15d74",
+      "nordic own literal 0x15d74",
+      "nordic literal instruction 0x15dac",
+      "nordic own literal 0x15dac",
+      "own FWmode1 only0126 else0001",
+      "wired busy gate fallthrough establishes r1zero",
+      "own bounded fill helper writes r1 across r0..r0+r2",
+      "wired response clear512",
+      "nordic direct call 0x14918",
+      "wired response fixed64 endpoint1",
+      "nordic direct call 0x14954",
+      "own ST SET4 response entry",
+      "st direct call 0x800479e",
+      "st direct call 0x80047d0",
+      "st direct call 0x80035e8",
+      "st direct call 0x80033d4",
+      "own internal ACK9 different from public SAVE",
+      "own internal ACK9 writesone transport flag; notnoop",
+      "st literal instruction 0x80044de",
+      "st own literal 0x80044de",
+      "st literal instruction 0x8004dee",
+      "st own literal 0x8004dee",
+      "own USBclass and normal callback binding at+38",
+      "own Nordic concrete SPI backend object",
+      "nordic direct call 0x15a4c",
+      "own SPI timeout sets native failure flag",
+      "nordic direct call 0x136a0",
+      "native error recovery AIRCR reset literals"
+    ],
+    "sourcePins": [
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/version.json",
+        "bytes": 87,
+        "sha256": "8371cf40370c1f297f29486a363c3a6a37285caee4485538b20b959b9092bd25"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/firmware-rival-650-wireless-1.26-B313.bin",
+        "bytes": 49152,
+        "sha256": "820233ed89f486e27477f3ed86b2024af2acfba213000de58ae0a5cd91070950"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/st-firmware-rival-650-wireless-1.26-B313.bin",
+        "bytes": 16384,
+        "sha256": "163b0c82ffeea73e1468a95de0a7accc79d0ce4d7e53f281ac2f0543ecdff14d"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/secondary-firmware-rival-650-wireless-1.24-B308.bin",
+        "bytes": 4094,
+        "sha256": "5ed8294c32dac12b2a5afe916c23fdd3627571cf6152347a9336cb965b2ee50a"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/version.json",
+        "bytes": 86,
+        "sha256": "5743058fcd355cf0d6d3d3060241483d1f09a3a7c954b02103dde1673b3ca79a"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/firmware-rival-650-wireless-1.26-B313.bin",
+        "bytes": 49152,
+        "sha256": "820233ed89f486e27477f3ed86b2024af2acfba213000de58ae0a5cd91070950"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/st-firmware-rival-650-wireless-1.26-B313.bin",
+        "bytes": 16384,
+        "sha256": "163b0c82ffeea73e1468a95de0a7accc79d0ce4d7e53f281ac2f0543ecdff14d"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/secondary-firmware-rival-650-wireless-1.24-B308.bin",
+        "bytes": 4094,
+        "sha256": "5ed8294c32dac12b2a5afe916c23fdd3627571cf6152347a9336cb965b2ee50a"
+      }
+    ],
+    "bases": {
+      "st": 134225920,
+      "nordic": 73728
+    },
+    "normalUsbLayouts": [
+      {
+        "index": 0,
+        "object": "0x80055e4",
+        "ram": "0x200002dc",
+        "rom": "0x80058cc",
+        "bytes": 37,
+        "parsed": {
+          "roots": [
+            [
+              65472,
+              1
+            ]
+          ],
+          "bits": {
+            "input:0": 512,
+            "output:0": 512,
+            "feature:0": 2096
+          }
+        },
+        "hex": "06c0ff0901a10106c1ff150026ff00750809f09540810209f19540910209f2960601b102c0",
+        "sha256": "c79f995cc9ac752ede783c14b8e1f7fde2d906b2982783fdebad1b52d1c2aaff"
+      },
+      {
+        "index": 1,
+        "object": "0x80055f0",
+        "ram": "0x20000278",
+        "rom": "0x8005868",
+        "bytes": 98,
+        "parsed": {
+          "roots": [
+            [
+              1,
+              2
+            ]
+          ],
+          "bits": {
+            "input:0": 72
+          }
+        },
+        "hex": "05010902a1010901a100a1020509190129081500250195087501810205010930093116018026ff7f75109502810609381581257f750895018106c0a102050c0a38021581257f750895018106c0a10206c1ff150026ff00750809f095028102c0c0c0",
+        "sha256": "c37f36c2eb23fd3a1232978daddce463552c590f87bafb39a9decdeebab1ff6f"
+      },
+      {
+        "index": 2,
+        "object": "0x80055fc",
+        "ram": "0x2000022c",
+        "rom": "0x800581c",
+        "bytes": 76,
+        "parsed": {
+          "roots": [
+            [
+              1,
+              6
+            ],
+            [
+              12,
+              1
+            ]
+          ],
+          "bits": {
+            "input:1": 64,
+            "input:2": 32
+          }
+        },
+        "hex": "05010906a1018501050719e029e715002501750195088102750895018101050719002aff00150026ff00750895068100c0050c0901a1018502050c19002aff0f150026ff0f751095028100c0",
+        "sha256": "495602ab6fab2d40b3db766f6ad55b599a2e8b5eb258389875584512d27f81ce"
+      },
+      {
+        "index": 3,
+        "object": "0x8005608",
+        "ram": "0x20000214",
+        "rom": "0x8005804",
+        "bytes": 21,
+        "parsed": {
+          "roots": [
+            [
+              65473,
+              1
+            ]
+          ],
+          "bits": {
+            "input:0": 64
+          }
+        },
+        "hex": "06c1ff0901a10109f0150026ff00750895088102c0",
+        "sha256": "066378e4ccde5d6814cc988de74197fb8f7919c89c389e4d51950e91b4d7c140"
+      }
+    ],
+    "stInternalCommandTable": [
+      [
+        1,
+        134235461,
+        134229025
+      ],
+      [
+        2,
+        134229025,
+        134235457
+      ],
+      [
+        3,
+        134235841,
+        134235453
+      ],
+      [
+        4,
+        134235449,
+        134236041
+      ],
+      [
+        8,
+        134235813,
+        134235785
+      ],
+      [
+        6,
+        134229025,
+        134235373
+      ],
+      [
+        126,
+        134229025,
+        134235433
+      ],
+      [
+        127,
+        134229025,
+        134235725
+      ],
+      [
+        7,
+        134235993,
+        134235957
+      ],
+      [
+        9,
+        134229025,
+        134235357
+      ]
+    ],
+    "nordicCommandTable": [
+      [
+        1,
+        94027,
+        88885,
+        0
+      ],
+      [
+        3,
+        90029,
+        90001,
+        1
+      ],
+      [
+        5,
+        90685,
+        90889,
+        1
+      ],
+      [
+        8,
+        94027,
+        90857,
+        1
+      ],
+      [
+        16,
+        88925,
+        94027,
+        0
+      ],
+      [
+        17,
+        89981,
+        94027,
+        0
+      ],
+      [
+        18,
+        90801,
+        94027,
+        0
+      ],
+      [
+        19,
+        89005,
+        88949,
+        0
+      ],
+      [
+        20,
+        89113,
+        89065,
+        0
+      ],
+      [
+        21,
+        89425,
+        90629,
+        1
+      ],
+      [
+        22,
+        89461,
+        90577,
+        0
+      ],
+      [
+        23,
+        89517,
+        89481,
+        1
+      ],
+      [
+        24,
+        94027,
+        90525,
+        0
+      ],
+      [
+        25,
+        89961,
+        89941,
+        1
+      ],
+      [
+        26,
+        89921,
+        89901,
+        1
+      ],
+      [
+        30,
+        89537,
+        90537,
+        1
+      ],
+      [
+        31,
+        89573,
+        89861,
+        1
+      ],
+      [
+        28,
+        89817,
+        90481,
+        1
+      ],
+      [
+        29,
+        88901,
+        94027,
+        1
+      ],
+      [
+        32,
+        89201,
+        89161,
+        1
+      ],
+      [
+        33,
+        90405,
+        90457,
+        0
+      ],
+      [
+        34,
+        94027,
+        90429,
+        0
+      ],
+      [
+        35,
+        90381,
+        94027,
+        0
+      ],
+      [
+        40,
+        90357,
+        94027,
+        0
+      ],
+      [
+        41,
+        89781,
+        90345,
+        0
+      ],
+      [
+        59,
+        94027,
+        90333,
+        0
+      ],
+      [
+        60,
+        94027,
+        90241,
+        0
+      ],
+      [
+        42,
+        89273,
+        94027,
+        0
+      ],
+      [
+        43,
+        89689,
+        89345,
+        1
+      ],
+      [
+        37,
+        90217,
+        90193,
+        0
+      ],
+      [
+        36,
+        90149,
+        90109,
+        0
+      ],
+      [
+        9,
+        94027,
+        89657,
+        1
+      ],
+      [
+        47,
+        90093,
+        90057,
+        0
+      ],
+      [
+        63,
+        89669,
+        94027,
+        0
+      ],
+      [
+        62,
+        94027,
+        89225,
+        0
+      ],
+      [
+        61,
+        89257,
+        89241,
+        0
+      ],
+      [
+        27,
+        94027,
+        89629,
+        1
+      ],
+      [
+        58,
+        94027,
+        88853,
+        0
+      ],
+      [
+        44,
+        94027,
+        89593,
+        0
+      ]
+    ],
+    "nativeSpans": [
+      {
+        "image": "st",
+        "name": "reset",
+        "VA": [
+          "0x80054c0",
+          "0x8005508"
+        ],
+        "fileRange": [
+          13504,
+          13576
+        ],
+        "hex": "002103e00b4b5b58435004310a480b4b42189a42f6d30a4a02e0002342f8043b084b9a42f9d3fdf731fc00f00ff8fff731fb70471c5700082c010020040300200403002078190020",
+        "sha256": "ebe6f88da944f2037712d3ab0d8d5a0e89c39bc70d09d9315d1695f1de641d8e"
+      },
+      {
+        "image": "st",
+        "name": "defaults",
+        "VA": [
+          "0x8004a38",
+          "0x8004a60"
+        ],
+        "fileRange": [
+          10808,
+          10848
+        ],
+        "hex": "704770477047fee7fee7fee7fee7044b9b681b0642bf8022024b1a70704700bf001002400a100240",
+        "sha256": "5ed4380037e406df4698ef275a633eb42642e5b660460ccf5e0b07a359964e14"
+      },
+      {
+        "image": "st",
+        "name": "descriptor-relocation",
+        "VA": [
+          "0x800571c",
+          "0x8005904"
+        ],
+        "fileRange": [
+          14108,
+          14596
+        ],
+        "hex": "e1450008d54500081d4800083148000809480008f5470008e1470008b34900088149000871480008ed450008f945000829460008254600080000000000000000000000004146000841460008414600081d460008e146000800a24a0412010002000000403810ff172601010203010400000000000403090409026d00040100a0640904000001030000000921110100012225000705810340000109040100010301020009211101000122620007058203090001090402000103000000092111010001224c00070583030900010904030001030000000921110100012215000705840340000800000006c1ff0901a10109f0150026ff00750895088102c000000005010906a1018501050719e029e715002501750195088102750895018101050719002aff00150026ff00750895068100c0050c0901a1018502050c19002aff0f150026ff0f751095028100c005010902a1010901a100a1020509190129081500250195087501810205010930093116018026ff7f75109502810609381581257f750895018106c0a102050c0a38021581257f750895018106c0a10206c1ff150026ff00750809f095028102c0c0c0000006c0ff0901a10106c1ff150026ff00750809f09540810209f19540910209f2960601b102c000000000000000000000000000000000000000",
+        "sha256": "82cc4825b22e9336f2ce4e55efad8118fe4dc1d5ca2bfa37811cd69f126ae9ef"
+      },
+      {
+        "image": "st",
+        "name": "report-objects",
+        "VA": [
+          "0x80055e4",
+          "0x8005614"
+        ],
+        "fileRange": [
+          13796,
+          13844
+        ],
+        "hex": "b6010020dc02002009250000cf0100207802002009620000e80100202c020020094c0000010200201402002009150000",
+        "sha256": "d014d59a7d884ec9871f9da4855c3e606770650b71ad744c90976cefcba6ad5f"
+      },
+      {
+        "image": "st",
+        "name": "internal-table",
+        "VA": [
+          "0x8005614",
+          "0x800568c"
+        ],
+        "fileRange": [
+          13844,
+          13964
+        ],
+        "hex": "0100000045450008212c000802000000212c00084145000803000000c14600083d45000804000000394500088947000808000000a54600088946000806000000212c0008ed4400087e000000212c0008294500087f000000212c00084d46000807000000594700083547000809000000212c0008dd440008",
+        "sha256": "dac29d942dfb6f9efa5834868677136950cd1ab7e6a1954ea1435889ce26e370"
+      },
+      {
+        "image": "st",
+        "name": "class-setup",
+        "VA": [
+          "0x8004870",
+          "0x8004980"
+        ],
+        "fileRange": [
+          10352,
+          10624
+        ],
+        "hex": "38b50b461c78054614f06004d0f8181248d0202c0ed15a78013a0a2a3cd8dfe802f034170b3b3b3b3b3b1b1206009b78c1f81032002433e0012201f504712846fef7a9fef6e75b881b0ac1f81432f1e7012201f50571f2e7da88b2f5837fe9d801205b8881f81c021b0ad81e4342434181f81d320323c5f80821c5f8f431c5f80c212846fff762f9d4e7da88b2f5837fd0d801f58471d2e72846fff7abf90224204638bd5a780a2a25d00b2a29d0062af6d19a88032a1cd85988090a22290bd10c20124900fb0211da884b7a4c689a4228bf1a462146b2e721290ad10c214a430a4881188458da880b7a9a4228bf1a46f0e72246eee7012201f50671fef74bfecee79b78c1f81832cae700bfe4550008",
+        "sha256": "404e4cfcefe6a96160eaa749e3923cbc4e6de747065bfb2fc9124d42689f6275"
+      },
+      {
+        "image": "st",
+        "name": "EP0-completion",
+        "VA": [
+          "0x80045f8",
+          "0x800461c"
+        ],
+        "fileRange": [
+          9720,
+          9756
+        ],
+        "hex": "10b5d0f8184294f81c324bb1d0f81c3294f81d121b6820469847002384f81c32002010bd",
+        "sha256": "54393218cd8ba3d281dfddc787f620b20d1fe012e49259928933797e1ad00c52"
+      },
+      {
+        "image": "st",
+        "name": "metadata-update",
+        "VA": [
+          "0x80044dc",
+          "0x8004528"
+        ],
+        "fileRange": [
+          9436,
+          9512
+        ],
+        "hex": "0122024b00201a70704700bf230300204ff40042084b00201a61084b084a59685b6891721b0ad372064b1a68064b1a604ff448725a607047000801400c010020880100208c03002050120020",
+        "sha256": "92e8194bc0da98860b16c42007382a5a009e47e04587e7eb29454b53a8319787"
+      },
+      {
+        "image": "st",
+        "name": "metadata-copy-and-GET3",
+        "VA": [
+          "0x8004688",
+          "0x80046e0"
+        ],
+        "fileRange": [
+          9864,
+          9952
+        ],
+        "hex": "08b5114602880448202a28bf202200f065ff002008bd00bf0c01002010b5044622880846202a28bf2022024900f056ff208810bd0c01002010b5044608462288034900f04bff0022024b20889a8210bd7c14002088010020",
+        "sha256": "62804790b747c535349dfffd4227372581cad169713eb701a0cc1d11b40244ba"
+      },
+      {
+        "image": "st",
+        "name": "normal-Output-copy",
+        "VA": [
+          "0x80046e0",
+          "0x8004734"
+        ],
+        "fileRange": [
+          9952,
+          10036
+        ],
+        "hex": "0f4b10b51a680f4b1a6001220e4b1a7049b14ff48374014622460c4800f032ff0b4b9c8210bd094b00f1400250f8041b904243f8041bf9d14022054b9a8210bd8c03002024030020220300207c14002088010020",
+        "sha256": "7a2767df2284f046462823ab9284b74c84f5d61024be21772a22f7221ae103cd"
+      },
+      {
+        "image": "st",
+        "name": "SPI-SET4-to-USB",
+        "VA": [
+          "0x8004788",
+          "0x80047e0"
+        ],
+        "fileRange": [
+          10120,
+          10208
+        ],
+        "hex": "70b5144cc37804f2333505eb8315114606460288284600f0e1fe72b694f80432032b13d1f17801f07f03042b0ed8d4f820221a4492f81e3243b90120338882f81e022a4604f10800fef7f6fe62b6002070bd00bf50120020",
+        "sha256": "c58dcbb312d79c0f74a0607a1a40d5c7fd942b0ba8424498bcae473f393e3514"
+      },
+      {
+        "image": "st",
+        "name": "SPI-demux",
+        "VA": [
+          "0x8004a60",
+          "0x8004aa8"
+        ],
+        "fileRange": [
+          10848,
+          10920
+        ],
+        "hex": "2de9f0414ff00c0c002485780c4b05f07f0703f1300e0cfb04f616f80e80b84508d115f0800f334414bf5b6b9b6bbde8f041184701340a2cedd1024bf7e700bfe4550008212c0008",
+        "sha256": "2555e94b4a827bfd4cf1c0d8f168de315f7bd6b3a9ce638389f961b36301e0a9"
+      },
+      {
+        "image": "st",
+        "name": "USB-transmit",
+        "VA": [
+          "0x80035c0",
+          "0x80035f0"
+        ],
+        "fileRange": [
+          5568,
+          5616
+        ],
+        "hex": "70b501f07f01d0f820524c012819036400260123c263466480f8293080f8281004f1280129442868fff7ddfe304670bd",
+        "sha256": "a31c484359f1b040cf47f39b9c8d67320db4e8d434ab608ec6c5427d46ded855"
+      },
+      {
+        "image": "st",
+        "name": "USB-PMA-copy",
+        "VA": [
+          "0x8003384",
+          "0x80033f6"
+        ],
+        "fileRange": [
+          4996,
+          5110
+        ],
+        "hex": "10b50024013300f580605b1000eb4202a34200d110bd31f8020b22f824000134f6e770b50e468a694978054601293369b07a66d19a421c469bbf00231446d21ab36188bfb261a3b210bbb28871692846fff7d6ffb5f8503032789bb2023303ebc20305eb4303c3f80044327835f8223023f4",
+        "sha256": "5a4fc633308dbbd4a742cf5a27e3c8a0064044f512a00269c8cdf3b95df051e3"
+      },
+      {
+        "image": "st",
+        "name": "copy-and-zero",
+        "VA": [
+          "0x8005554",
+          "0x800557a"
+        ],
+        "fileRange": [
+          13652,
+          13690
+        ],
+        "hex": "03460244934200d1704703f8011bf9e710b5431e0a44914200d110bd11f8014b03f8014ff7e7",
+        "sha256": "d3f7d558dcdee3664d00c7ff016d52c5f04b340f815dd6320c77cce00edf2461"
+      },
+      {
+        "image": "st",
+        "name": "core-class-callback-bind",
+        "VA": [
+          "0x8004dee",
+          "0x8004e10"
+        ],
+        "fileRange": [
+          11758,
+          11792
+        ],
+        "hex": "314982f8323082f8523082f8723082f8923082f8b230c4f814123831c4f81c1292f8",
+        "sha256": "a5309b6fae23000bfedeef022a42b6d48351d89b2962694b525af14bca75f60e"
+      },
+      {
+        "image": "st",
+        "name": "SPI-event-dispatch",
+        "VA": [
+          "0x80052d4",
+          "0x800532a"
+        ],
+        "fileRange": [
+          13012,
+          13098
+        ],
+        "hex": "337a43b34ff0000c96f8008086f808c0b8f1000fdfd0dff8c4e10eab9ee8030083e80300bdf83820002acbd090469df93a2086f800c0624504da724668491846fff7a4fb94f85030012b02d04046fef7c5fc08233b61",
+        "sha256": "f90cd2d1051ab71a538bdba124c7103be71cee8efbd728e4224ca2fc6bc1dee9"
+      },
+      {
+        "image": "nordic",
+        "name": "reset-defaults",
+        "VA": [
+          "0x1829c",
+          "0x182d8"
+        ],
+        "fileRange": [
+          25244,
+          25304
+        ],
+        "hex": "0649074a074b9b1a03dd043bc858d050fbdc00f05ff8f9f7dbff000040d701000000002050030020fee7fee7fee7fee7fee7fee7fee7fee7fee7fee7",
+        "sha256": "f077334540cb57a3d035e855688ae2e5093d7f2dfcbd34bba0bd51f8f97ffe54"
+      },
+      {
+        "image": "nordic",
+        "name": "command-table",
+        "VA": [
+          "0x1d7f0",
+          "0x1da60"
+        ],
+        "fileRange": [
+          47088,
+          47712
+        ],
+        "hex": "010000004b6f0100355b01000000000003000000ad5f0100915f010001000000050000003d6201000963010001000000080000004b6f0100e962010001000000100000005d5b01004b6f010000000000110000007d5f01004b6f01000000000012000000b16201004b6f01000000000013000000ad5b0100755b01000000000014000000195c0100e95b01000000000015000000515d0100056201000100000016000000755d0100d16101000000000017000000ad5d0100895d010001000000180000004b6f01009d6101000000000019000000695f0100555f0100010000001a000000415f01002d5f0100010000001e000000c15d0100a9610100010000001f000000e55d0100055f0100010000001c000000d95e010071610100010000001d000000455b01004b6f01000100000020000000715c0100495c01000100000021000000256101005961010000000000220000004b6f01003d61010000000000230000000d6101004b6f01000000000028000000f56001004b6f01000000000029000000b55e0100e9600100000000003b0000004b6f0100dd600100000000003c0000004b6f010081600100000000002a000000b95c01004b6f0100000000002b000000595e0100015d010001000000250000006960010051600100000000002400000025600100fd5f010000000000090000004b6f0100395e0100010000002f000000ed5f0100c95f0100000000003f000000455e01004b6f0100000000003e0000004b6f0100895c0100000000003d000000a95c0100995c0100000000001b0000004b6f01001d5e0100010000003a0000004b6f0100155b0100000000002c0000004b6f0100f95d010000000000",
+        "sha256": "07f4e15b7976b2ee780f21a1545705adb0ad27e2c7639c04f46dec2002757b97"
+      },
+      {
+        "image": "nordic",
+        "name": "lookup",
+        "VA": [
+          "0x15af0",
+          "0x15b14"
+        ],
+        "fileRange": [
+          15088,
+          15124
+        ],
+        "hex": "10b5074b00f03f0100221001c45c8c4201d1184410bd0132272af6d1002010bdb0000020",
+        "sha256": "c243695ea3da53e95e55eba28f24aaae4b1212bc5eb05174e23b3fd977010ca0"
+      },
+      {
+        "image": "nordic",
+        "name": "FW",
+        "VA": [
+          "0x15b5c",
+          "0x15b74"
+        ],
+        "fileRange": [
+          15196,
+          15220
+        ],
+        "hex": "044b1b68012b14bf01234ff493730b8002207047e07f0020",
+        "sha256": "b9f39308518d1f543164128e38fbe94bb941387a96b5488717c2eca9084d6d7f"
+      },
+      {
+        "image": "nordic",
+        "name": "CPI-active-poll",
+        "VA": [
+          "0x15d50",
+          "0x15dc0"
+        ],
+        "fileRange": [
+          15696,
+          15808
+        ],
+        "hex": "5378013bdbb2012b9fbf054a9b1841f2527201209abf9b5c0b700020704700bfb8160020034b93f8003101330b700120704700bf2008002053785a1fd2b2fa2a08d9012b38bf012341f25472024900208b5470470423f7e7b8160020034a41f254730120d35c0b70704700bfb8160020",
+        "sha256": "a0f4915cffd3d68c4c523638d2153b741ecd5a1b6f90c5ec67e3bfc8cbb0cb4f"
+      },
+      {
+        "image": "nordic",
+        "name": "wired-dispatch",
+        "VA": [
+          "0x163c8",
+          "0x16414"
+        ],
+        "fileRange": [
+          17352,
+          17428
+        ],
+        "hex": "73b5002305460078009316460193adf800108df80200fff787fb044630b90a4b2a4631466846984702b070bd684600f0a2fd0028f3d0684600f096fd08b16368eee7a368ece700bf4b6f0100",
+        "sha256": "3fcb901f8711ed9a00ca3df192091497a1b2769fb440a54a97751714ae411596"
+      },
+      {
+        "image": "nordic",
+        "name": "bit-selectors",
+        "VA": [
+          "0x16f30",
+          "0x16f4a"
+        ],
+        "fileRange": [
+          20272,
+          20298
+        ],
+        "hex": "8078c00970478078c0f380107047807880f04000c0f380107047",
+        "sha256": "1bd04caa6b53ea8ca1e74dc860d177bdb63c0d9c0b98618258c85f813aa9a4ea"
+      },
+      {
+        "image": "nordic",
+        "name": "wired-mode-PID",
+        "VA": [
+          "0x13e60",
+          "0x13e8e"
+        ],
+        "fileRange": [
+          7776,
+          7822
+        ],
+        "hex": "2de9f04f9a4b9b4d01221a721a689a46012a0cbf41f22b7341f22c73adf2dc4d10ac0746caf804300e46fff727fb",
+        "sha256": "34251e415676e291769ac019582473a3fb93534e1d43344cc1b53cc05a831a40"
+      },
+      {
+        "image": "nordic",
+        "name": "metadata-send",
+        "VA": [
+          "0x134dc",
+          "0x13510"
+        ],
+        "fileRange": [
+          5340,
+          5392
+        ],
+        "hex": "38b5094d094c2946204603f078fc294620462023064a03f001fe29462046bde8384003f0dfbd00bf9cd6010088d60100e07f0020",
+        "sha256": "4ddc698d45e30b111df24e5a5ab26892272adfd29b7e81ccbbeab920a6b01b2d"
+      },
+      {
+        "image": "nordic",
+        "name": "mode-entry",
+        "VA": [
+          "0x1370c",
+          "0x13810"
+        ],
+        "fileRange": [
+          5900,
+          6160
+        ],
+        "hex": "3e4d2e68012e60d12379002b5dd0237a002b5ad13749364803f059fb2e722b68364a34493248012b0cbf41f22b7341f22c736b60202303f0d9fc00274ff0a0462568fff7f3feeb1b092b2fd9d6f810351822c3f380230deb020000212372fef7f1fd00234ff47a728df814308df815308df81630b5fbf2f302fb1353b3f5fa7f03d994f80431632b0ad905a994f80501fff766ff059badf818301b0c8df81a304ff4807106a8fff7edf92f4694f88e3213b9237a002bc3d00e490d4803f08ffb4cf25030fef75afe64e723790c490d4823b100f03ffb00200db0f0bd01f0c8fbf9e700bf200800206c0300202c2e002088d601009cd6010018d60100e07f002004060020",
+        "sha256": "60649c4b0136bc0caac5e87706d01824b44504dd2256304e533c3635f11cbe62"
+      },
+      {
+        "image": "nordic",
+        "name": "wired-fetch-clear-dispatch-reply",
+        "VA": [
+          "0x148d6",
+          "0x14958"
+        ],
+        "fileRange": [
+          10454,
+          10584
+        ],
+        "hex": "02f03bfb9df858102a4b022903d1012283f88c2206e003294ff0000237d1012183f88c1283f88d22bdf85a80b8f1000f27d09df8591011f0020122d14ff40072b6a8fdf71afd434636aa1749184802f054fbbdf85a104ff40073b6aa36a801f048fd11498046114802f062fcb8f1000f07d0402300930122b6ab0b490c4802f06efb",
+        "sha256": "cde02113efdc48a6dc18985b2fd37dee2ed4e9426a81e0a497dbc9e6505635fd"
+      },
+      {
+        "image": "nordic",
+        "name": "SPI-GET3-SET4",
+        "VA": [
+          "0x16fd0",
+          "0x17088"
+        ],
+        "fileRange": [
+          20432,
+          20616
+        ],
+        "hex": "2de9f74304460025adf8003068461e460323884691468df802308df803500195fff794ff94e8090098472a466946082327692068b847a3682068984798e809009847054658b994e8090098473346276920684a462946b847a3682068984703b0bde8f0832de9f3410446bdf820608df8032000259846684604238df80230adf800600195fff767ff94e8090098472a466946276920680823b847e3680220984733462a46414627692068b847a3682068984702b0bde8f081",
+        "sha256": "0690829adc945e3a48df31f5f267e004c52dcdf7f0855659a335afafdbe76326"
+      },
+      {
+        "image": "nordic",
+        "name": "SPI-metadata-commit",
+        "VA": [
+          "0x170c0",
+          "0x1714c"
+        ],
+        "fileRange": [
+          20672,
+          20812
+        ],
+        "hex": "73b506230446002568468df80230adf800508df803500195fff725ff94e8090098472a466946266920680823b047a3682068984702b070bd2de9f743044600254ff00808684691461e46adf800308df802808df803500195fff705ff94e8090098472a466946276920684346b847e3680220984733462a46494627692068b847a3682068984703b0bde8f083",
+        "sha256": "6788c949a6728bf6cc422418f1bfd9b79a38bbcf1ed1569913a6381675e33bd1"
+      },
+      {
+        "image": "nordic",
+        "name": "SPI-ACK9",
+        "VA": [
+          "0x17206",
+          "0x17240"
+        ],
+        "fileRange": [
+          20998,
+          21056
+        ],
+        "hex": "73b509230446002568468df80230adf800508df803500195fff782fe94e8090098472a466946266920680823b047a3682068984702b070bd0000",
+        "sha256": "3d5f8395625822a6dc0cbc461d14f8de7a385f54332328efa5b9c52e46433c6a"
+      },
+      {
+        "image": "nordic",
+        "name": "receiver-mode-PID",
+        "VA": [
+          "0x14f7c",
+          "0x14fa6"
+        ],
+        "fileRange": [
+          12156,
+          12198
+        ],
+        "hex": "2de9f04f614b624d00221a721a68012a0cbf41f2267241f22772adf52d7d08ac5a6007460e46fef79bfa",
+        "sha256": "fa03d9cf101015ad1512c897f139ba7a86d5907942e4b4e4a032944a22607505"
+      },
+      {
+        "image": "nordic",
+        "name": "SPI-backend-object",
+        "VA": [
+          "0x1d688",
+          "0x1d6a4"
+        ],
+        "fileRange": [
+          46728,
+          46756
+        ],
+        "hex": "00300040775a0100935a010011250100095a010000000000a15a0100",
+        "sha256": "8273e36544a25ccd634663a2481cd8b05951e0de6341f97308dd5653beada5df"
+      },
+      {
+        "image": "nordic",
+        "name": "fill-helper",
+        "VA": [
+          "0x12350",
+          "0x12360"
+        ],
+        "fileRange": [
+          848,
+          864
+        ],
+        "hex": "02440346934200d1704703f8011bf9e7",
+        "sha256": "9b992ee6e518ade6aeccbcc2f9595e3383491ddd472d229742a9aba1ea9f673f"
+      },
+      {
+        "image": "nordic",
+        "name": "SPI-backend-transfer",
+        "VA": [
+          "0x15a08",
+          "0x15aa0"
+        ],
+        "fileRange": [
+          14856,
+          15008
+        ],
+        "hex": "2de9f34198464ff00053c0f82435044611480e4617460168104a1368012b07d005686d1a132df8d90023c371fff77efe0a480023036003680193019b3a46434631462046fff784fe4ff08053c4f8243502b0bde8f08100bf20080020006100404ff0a0434022c3f80c25002070474ff0a0430122c3f80c25002070474ff0a0434022c3f80825002070474ff0a0430122c3f8082500207047",
+        "sha256": "56acdf41bc86635f4743985d7eeeedf83ea6e7f6452e95f7720082bc424137ad"
+      },
+      {
+        "image": "nordic",
+        "name": "SPI-DMA-timeout",
+        "VA": [
+          "0x15734",
+          "0x15800"
+        ],
+        "fileRange": [
+          14132,
+          14336
+        ],
+        "hex": "064bc02283f806234022c3f880211a60034b0122c3f80423fdf770b800e100e0006000402de9f04fdff89cb0c5b09a461e46044688469146002704ab002e3fd0ff2e354628bfff25b8f1000f25d018462a4608eb0701019307f0fffe019bc4f84435c4f84855b9f1000f1bd009eb0702c4f83425c4f838550022c4f81821d4f818210392039a01222261dbf80000d4f8181161b1761b2f44d0e7c4f84485c4f84885e0e7c4f83495c4f83895e4e7dbf80020121a132aead901238bf88e328a46504645b0bde8f08f20080020",
+        "sha256": "8500540ba7e5bc2f1e97934edb1087e7c0ea96440436efe2a83d0bdcb7beb628"
+      },
+      {
+        "image": "nordic",
+        "name": "native-error-reset",
+        "VA": [
+          "0x12364",
+          "0x12388"
+        ],
+        "fileRange": [
+          868,
+          904
+        ],
+        "hex": "bff34f8f0549064bca6802f4e0621343cb60bff34f8f00bffde700bf00ed00e00400fa05",
+        "sha256": "e8360d84ce72d8af5f3d24df6e5f2bfaecc715a9328b1f1898ccb9f3bfcf9edb"
+      },
+      {
+        "image": "nordic",
+        "name": "native-failure-gate",
+        "VA": [
+          "0x13690",
+          "0x136a4"
+        ],
+        "fileRange": [
+          5776,
+          5796
+        ],
+        "hex": "f0b5574c8db0fff7a1fb94f88e320bb1fef760fe",
+        "sha256": "362be293f44c1e2808c7a5576e14114092c9823a59e7a5d1606a134eaf75e86d"
+      }
+    ],
+    "limits": [
+      "No original code/firmware execution, emulation, hardware or browser capture.",
+      "Only own wired target0 application GET90/95/96/97 body qualification; no receiver/RF model-binding conclusion.",
+      "Raw values only here; own host units are independently reviewed by another agent.",
+      "No nonce/echo; mode1FW26/01 is weak nominal1.26, not image authentication.",
+      "Lower SPI/USB driver has transport RAM/MMIO stores; this proof does not claim no memory side effects."
+    ]
+  },
+  "hostEvidence": {
+    "status": "source-only",
+    "sources": [
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/SteelSeriesEngine.exe",
+        "bytes": 16510008,
+        "sha256": "57edf7615097fe9ce0a6f9ec1f2e1325513c706be7fe8219df7d7d0b6dcfc2ff"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/steelpatcher/ggpatcher/descriptor.py",
+        "bytes": 21275,
+        "sha256": "5cfa02bbad7199a70a3932f7c89db4d65e9d71ae428aed7151941d8abcd50993"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/rival-650-wireless-mouse.edevice",
+        "bytes": 42227,
+        "sha256": "4bf9a8d4979bae1500683c5daf1daab97187893e685b2c5dec499317ea370de4"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival650-host-units/rival-650-wireless-mouse.scm",
+        "bytes": 31023,
+        "sha256": "76a0f4c7634e3955c89026de58c4b61d2010040795bed6b9320ee793b6e32dc6"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/rival-650-wireless-dongle.edevice",
+        "bytes": 2167,
+        "sha256": "7358c2fe21326a942e171ee8e5fc7b8fe90c0bb673613a3a097cff824e19ee09"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival650-host-units/rival-650-wireless-dongle.scm",
+        "bytes": 1447,
+        "sha256": "5b810041a73596fa71c42c35a67b826a6c3b03757b72a397a3f04fe3c8818e16"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/version.json",
+        "bytes": 87,
+        "sha256": "8371cf40370c1f297f29486a363c3a6a37285caee4485538b20b959b9092bd25"
+      },
+      {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/version.json",
+        "bytes": 86,
+        "sha256": "5743058fcd355cf0d6d3d3060241483d1f09a3a7c954b02103dde1673b3ca79a"
+      }
+    ],
+    "scmSpans": [
+      {
+        "source": "rival-650-wireless-mouse.scm",
+        "lines": [
+          1,
+          3
+        ],
+        "byteStart": 0,
+        "byteEndExclusive": 111,
+        "sha256": "28281dd15e44234ae20305a6f716b6084c9788b52ce2d457116b6b14227d348e",
+        "text": "(define rival-650-wireless-mouse-id 0x1038172B)\r\n(define rival-650-wireless-mouse-bootloader-id 0x1038172C)\r\n\r\n"
+      },
+      {
+        "source": "rival-650-wireless-mouse.scm",
+        "lines": [
+          76,
+          105
+        ],
+        "byteStart": 5571,
+        "byteEndExclusive": 6771,
+        "sha256": "0ff7966dfad31e5fd6907c6fea6838dc2a6d0ef1e6f578aa3cf6e2679199b4b3",
+        "text": "(device rival-650-wireless-mouse-id\r\n    (usage-page 0xffc0)\r\n    (usage 0x0001)\r\n\r\n    (include \"composite-zones-device\")\r\n    (include \"lighting-type-mouse\")\r\n    (include \"libsteel_lighting_engine\")\r\n    (include \"prism-sync-boilerplate\")\r\n\r\n    (define (get-pid-for-device-write) rival-650-wireless-mouse-id)\r\n    (define (get-main-product-id) rival-650-wireless-mouse-id)\r\n    (define (time-between-commands) 0)\r\n    (define (init-sleep-length) 1000)\r\n    (define (post-deploy-sleep-length) 1000)\r\n    (define (do-deploy-macros) #f)\r\n    (define (macro-data-size) 5120)\r\n\r\n    (define io-report-size 65)\r\n    (define number-of-zones 8)\r\n    (define write-mask 0x00)\r\n    (define read-mask 0x80)\r\n    (define (device-identifier-mask) 0x00)\r\n    (define (write-op-mask) (binary-or write-mask (device-identifier-mask)))\r\n    (define (read-op-mask) (binary-or read-mask (device-identifier-mask)))\r\n    (define (write-op op) (binary-or (write-op-mask) op))\r\n    (define (read-op op) (binary-or (read-op-mask) op))\r\n    (define (dongle-read-op-mask) (binary-or read-mask 0x40))\r\n    (define (dongle-read-op op) (binary-or (dongle-read-op-mask) op))\r\n\r\n    ; Copied from sonic-wireless usb_commands.h\r\n"
+      },
+      {
+        "source": "rival-650-wireless-mouse.scm",
+        "lines": [
+          108,
+          121
+        ],
+        "byteStart": 6841,
+        "byteEndExclusive": 7349,
+        "sha256": "602d98808148e9a01502eec2077aef6fb1caf258d79794a19b81c1bdab993af0",
+        "text": "    (define flash_buffer_load_op 0x05)\r\n    (define flash_erase_op 0x08)\r\n    (define firmware_version_op 0x10)\r\n    (define save_flash_op 0x09)\r\n    (define memory_share_command_op 0x11)\r\n    (define calculate_crc_op 0x12)\r\n    (define led_direct_op 0x13)\r\n    (define led_direct_status_op 0x14)\r\n    (define sensor_cpi_op 0x15)\r\n    (define cpi_level_op 0x16)\r\n    (define polling_rate_op 0x17)\r\n    (define reset_lighting_op 0x18)\r\n    (define button_mapping_op 0x19)\r\n    (define wheel_mapping_op 0x1A)\r\n"
+      },
+      {
+        "source": "rival-650-wireless-mouse.scm",
+        "lines": [
+          163,
+          170
+        ],
+        "byteStart": 8484,
+        "byteEndExclusive": 8895,
+        "sha256": "1471899a17f582664ce29dbef385226d0e64e0bb9602a98a5de67ca53332963e",
+        "text": "    (define (fw_version_supported) \"1.26.x.x\")\r\n    (define (fw_is_bcd) #t)\r\n    (define (nordic_size) 0xC000)\r\n    (define (st_file) (str \"firmware/\" (get-main-product-id) \"/st-firmware-rival-650-wireless-1.26-B313.bin\"))\r\n    (define (st_size) 0x4000)\r\n    (define (srom_file) (str \"firmware/\" (get-main-product-id) \"/secondary-firmware-rival-650-wireless-1.24-B308.bin\"))\r\n    (define (srom_size) 0x0FFE)\r\n\r\n"
+      },
+      {
+        "source": "rival-650-wireless-mouse.scm",
+        "lines": [
+          188,
+          249
+        ],
+        "byteStart": 9555,
+        "byteEndExclusive": 11769,
+        "sha256": "2ff7fbf288117dc9c1d7368a08382d2767db5f42b4a53a6995fd0d7515603f5c",
+        "text": "    (define (read_cpi_level_and_update_driver pid)\r\n        (set_active_cpi_level\r\n            (cdr (assoc \"level\" (cdar (json-to-alist (read-from-device pid \"{\\\"resolution_level\\\": []}\")))))))\r\n\r\n    (define (set_active_cpi_level level)\r\n        (raw-write-to-device (get-pid-for-device-write) SSE [ACTIVECPI 0x00 0x00 0x00 0x4 0x00 0x00 0x00 level 0x00 0x00 0x00]))\r\n\r\n    (define (get-connected-state)\r\n        (let ((rf_status_raw (json->lisp (read-from-device (get-pid-for-device-write) \"{\\\"rf_status\\\": []}\"))))\r\n            (if (rf_status:? rf_status_raw)\r\n                (!= (rf_status: (rf_status: rf_status_raw)) 0)\r\n                #f\r\n            )\r\n        )\r\n    )\r\n\r\n    (define (custom-init)\r\n        (block-commands (get-pid-for-device-write))\r\n\r\n        ;; wait until the sync interface is being read, then poll for state\r\n        ;; avoid having the connection state being out of sync\r\n        ;; fork here so we return from init first\r\n        (schedule 1000 (lambda (proc)\r\n            (when (get-connected-state)\r\n                (mouse_paired)))))\r\n\r\n    (define (on-system-resume)\r\n        (sleep 5000)\r\n        (custom-init))\r\n\r\n    (define orig_get_fw_version get_fw_version)\r\n\r\n    (define (get_fw_version)\r\n        (if (get-connected-state)\r\n            (orig_get_fw_version)\r\n            \"\"\r\n        )\r\n    )\r\n\r\n    (define (mouse_paired)\r\n        (unblock-commands (get-pid-for-device-write))\r\n        (read_cpi_level_and_update_driver (get-pid-for-device-write))\r\n        (device-event (get-main-product-id) PROCESSINCOREASYNC (lisp->json { forceDeployLastDeployed: 1 }))\r\n        (device-event (get-main-product-id) PROCESSINCOREASYNC (lisp->json { updateCachedProperties: 1 })))\r\n\r\n    (define (sync_settings_function) \"{}\")\r\n\r\n    (define (translate_sync_data payload)\r\n        (case (extract-byte payload 1)\r\n            ((29)\r\n                (let ((connected (== (extract-byte payload 2) 1)))\r\n                    (if connected\r\n                        (mouse_paired)\r\n                        (block-commands (get-pid-for-device-write))\r\n                    )\r\n                )\r\n            )\r\n        )\r\n        \"\"\r\n    )\r\n\r\n    (define (make_flash_write offset size data)\r\n"
+      },
+      {
+        "source": "rival-650-wireless-mouse.scm",
+        "lines": [
+          267,
+          280
+        ],
+        "byteStart": 12361,
+        "byteEndExclusive": 12842,
+        "sha256": "14aaec7ec4a625f5cd6633c96d6badd06469ecb0025370c524d3b5efa2a3b34c",
+        "text": "    (struct fw_version\r\n        (outgoing\r\n            (unaligned)\r\n            (field report_id uint8 (constant 0x00))\r\n            (field op_code uint8 (constant (read-op firmware_version_op))))\r\n        (incoming\r\n            (unaligned)\r\n            (field report_id uint8 (constant 0x00))\r\n            (field fw_minor uint8)\r\n            (field fw_major uint8)))\r\n    (api fw_version\r\n        (api-read HID (chunk HIDIO io-report-size payload)))\r\n\r\n    (struct save_to_flash\r\n"
+      },
+      {
+        "source": "rival-650-wireless-mouse.scm",
+        "lines": [
+          393,
+          426
+        ],
+        "byteStart": 16848,
+        "byteEndExclusive": 18115,
+        "sha256": "5b703cbe2e130148f66491f8259fa71a8794cfc5c4bbc7017c5b88e95f85cecc",
+        "text": "    (struct polling_rate\r\n        (unaligned)\r\n        (field report_id uint8 (constant 0x00))\r\n        (field op_code uint8 (constant (write-op polling_rate_op)))\r\n        (field level uint8 (values 0x01 0x02 0x03 0x04)))\r\n    (api polling_rate\r\n        (api-write HID (chunk HIDIO io-report-size payload)))\r\n\r\n    ;; resolution level (for reading, not writing)\r\n    (struct resolution_level\r\n        (outgoing\r\n            (field report_id uint8 (constant 0x00))\r\n            (field op_code uint8 (constant (read-op cpi_level_op))))\r\n        (incoming\r\n            (field report_id uint8)\r\n            (field level uint8)))\r\n    (api resolution_level\r\n        (api-read HID (chunk HIDIO io-report-size payload)))\r\n\r\n    ;; resolution for level 1\r\n    (struct resolution_1\r\n        (field report_id uint8 (constant 0x00))\r\n        (field op_code uint8 (constant (write-op sensor_cpi_op)))\r\n        (field level uint8 (constant 0x01))\r\n        (field resolution uint8))\r\n    (api resolution_1\r\n        (api-write HID (chunk HIDIO io-report-size payload)))\r\n\r\n    ;; resolution for level 2\r\n    (derived-struct resolution_2 resolution_1\r\n        (constant-replacement level 0x02))\r\n    (derived-api resolution_2 resolution_1)\r\n\r\n    ;; exact aim / mouse deceleration\r\n"
+      },
+      {
+        "source": "rival-650-wireless-mouse.scm",
+        "lines": [
+          585,
+          613
+        ],
+        "byteStart": 24572,
+        "byteEndExclusive": 25621,
+        "sha256": "4cb87776c49d9570b32cae4f6d824838ae1c7eb0844cd10ec8d72731e4af019f",
+        "text": "    (struct charge_status\r\n        (outgoing\r\n            (unaligned)\r\n            (field report_id uint8 (constant 0x00))\r\n            (field op_code uint8 (constant (read-op battery_voltage)))\r\n            (field response_format uint8 (constant 0x01)))\r\n        (incoming\r\n            (unaligned)\r\n            (field report_id uint8 (constant 0x00))\r\n            (field battery_level uint16)\r\n            (field charge_status uint8)))\r\n    (api charge_status\r\n        (api-read HID (chunk HIDIO io-report-size payload)))\r\n\r\n    (struct rf_status\r\n        (outgoing\r\n            (unaligned)\r\n            (field report_id uint8 (constant 0x00))\r\n            (field op_code uint8 (constant (dongle-read-op connection_status))))\r\n        (incoming\r\n            (unaligned)\r\n            (field report_id uint8 (constant 0x00))\r\n            (field rf_status uint8)))\r\n    ;; dummy out, only the dongle has this command\r\n    (api rf_status\r\n        (unblockable)\r\n        (api-read READCONST (chunk READCONST 65 [0x00 0x02])))\r\n\r\n    (struct power_mode\r\n"
+      },
+      {
+        "source": "rival-650-wireless-mouse.scm",
+        "lines": [
+          717,
+          741
+        ],
+        "byteStart": 30108,
+        "byteEndExclusive": 31023,
+        "sha256": "c2f9ea5f8ad00acd5ac39fe6b2e6960789b86d00034ecd5fac9ec77530204483",
+        "text": "(device rival-650-wireless-mouse-bootloader-id\r\n    (usage-page 0xffc0)\r\n    (usage 0x0001)\r\n\r\n    (define (get-pid-for-device-write) rival-650-wireless-mouse-bootloader-id)\r\n    (define (get-main-product-id) rival-650-wireless-mouse-id)\r\n    (define (time-between-commands) 10)\r\n    (define (init-sleep-length) 10)\r\n\r\n    (define (fw_version_supported) \"1.26.x.x\")\r\n    (define (get_fw_version) \"0.0.0.0\")\r\n    (define (nordic_size) 0xC000)\r\n    (define (st_file) (str \"firmware/\" (get-main-product-id) \"/st-firmware-rival-650-wireless-1.26-B313.bin\"))\r\n    (define (st_size) 0x4000)\r\n    (define (srom_file) (str \"firmware/\" (get-main-product-id) \"/secondary-firmware-rival-650-wireless-1.24-B308.bin\"))\r\n    (define (srom_size) 0x0FFE)\r\n\r\n    (define (get-connected-state) #t)\r\n\r\n    (rival-650-wireless-fw-update-struct-macro)\r\n    (rival-650-wireless-fw-update-api-macro)\r\n\r\n    (define (post_deploy) '())\r\n)\r\n"
+      },
+      {
+        "source": "rival-650-wireless-dongle.scm",
+        "lines": [
+          1,
+          19
+        ],
+        "byteStart": 0,
+        "byteEndExclusive": 528,
+        "sha256": "f639a6437b0c2ef30f165d5f4afcc9632b75bb0c92f09f64b066d3558c1e71cd",
+        "text": "(define rival-650-wireless-dongle-id 0x10381726)\r\n(define rival-650-wireless-dongle-bootloader-id 0x10381727)\r\n\r\n(device rival-650-wireless-dongle-id\r\n    (usage-page 0xffc0)\r\n    (usage 0x0001)\r\n\r\n    (sync-interface 0xffc1 0x0001 3)\r\n\r\n    (include \"rival-650-wireless-mouse\")\r\n\r\n    (define (get-pid-for-device-write) rival-650-wireless-dongle-id)\r\n    (define (get-main-product-id) rival-650-wireless-mouse-id)\r\n\r\n    (api rf_status\r\n        (unblockable)\r\n        (api-read HID (chunk HIDIO io-report-size payload)))\r\n)\r\n\r\n"
+      },
+      {
+        "source": "rival-650-wireless-dongle.scm",
+        "lines": [
+          22,
+          46
+        ],
+        "byteStart": 579,
+        "byteEndExclusive": 1447,
+        "sha256": "cf0e063e4844bae710f9a354d7b535990def12d0d306dcb1619fec77f08a31ad",
+        "text": "    (usage-page 0xffc0)\r\n    (usage 0x0001)\r\n\r\n    (define (get-pid-for-device-write) rival-650-wireless-dongle-bootloader-id)\r\n    (define (get-main-product-id) rival-650-wireless-mouse-id)\r\n    (define (time-between-commands) 10)\r\n    (define (init-sleep-length) 10)\r\n\r\n    (define (fw_version_supported) \"1.26.x.x\")\r\n    (define (get_fw_version) \"0.0.0.0\")\r\n    (define (nordic_size) 0xC000)\r\n    (define (st_file) (str \"firmware/\" (get-main-product-id) \"/st-firmware-rival-650-wireless-1.26-B313.bin\"))\r\n    (define (st_size) 0x4000)\r\n    (define (srom_file) (str \"firmware/\" (get-main-product-id) \"/secondary-firmware-rival-650-wireless-1.24-B308.bin\"))\r\n    (define (srom_size) 0x0FFE)\r\n\r\n    (define (get-connected-state) #f)\r\n\r\n    (rival-650-wireless-fw-update-struct-macro)\r\n    (rival-650-wireless-fw-update-api-macro)\r\n\r\n    (define (post_deploy) '())\r\n)\r\n"
+      }
+    ],
+    "host": {
+      "archive": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival-sensei-units/original/resources/app.asar",
+        "sha256": "0b23b633e49c3b4cf2afb0bac9d12c2d8abb8631bab8b33fbb4d19b24a3ccd66"
+      },
+      "spans": [
+        {
+          "path": "render/166.js",
+          "archiveOffset": 9504494,
+          "bytes": 1399671,
+          "sha256": "67d376d40e1d6bd9c2bbc3db6d5053c4d87e6555d1a496b4107ebbb231a79edd"
+        },
+        {
+          "path": "render/157.js",
+          "archiveOffset": 9410920,
+          "bytes": 14690,
+          "sha256": "ade3b323d607fe2767a793171bc8c2dbffc5d3560fbe18085de17444a2af95e8"
+        },
+        {
+          "path": "render/412.js",
+          "archiveOffset": 28491092,
+          "bytes": 9236749,
+          "sha256": "852b1178342d581148dd34172691f4f73d8843ee3f8538b26bc0de395a1ac04e"
+        },
+        {
+          "path": "render/templates/rival_650_wireless/settings.html",
+          "archiveOffset": 116463003,
+          "bytes": 6020,
+          "sha256": "4c98abad6bc6b998baa844e31769136120d7b498eccb984bb9d5070e353b785b"
+        },
+        {
+          "path": "render/deviceConfig.html",
+          "archiveOffset": 89474932,
+          "bytes": 316506,
+          "sha256": "ae0c86ad860abfff9c6745bd239a6809bd2686a7fd2cf683fc7464d3eb133a1d"
+        },
+        {
+          "path": "render/166.js",
+          "module": 93103,
+          "entryByteRange": [
+            1271478,
+            1272067
+          ],
+          "bytes": 589,
+          "sha256": "704781e431defd1f0bb7c54344c9e7b5f7bd12c52e350b405202f4c715263e74"
+        },
+        {
+          "path": "render/412.js",
+          "module": 93763,
+          "entryByteRange": [
+            9186941,
+            9187170
+          ],
+          "bytes": 229,
+          "sha256": "2a0f4e7bf8313ecc8184375c4effb3115b6477f113ab4a0cd2cbf59f3fc5c2be"
+        },
+        {
+          "path": "render/166.js",
+          "module": 67771,
+          "entryByteRange": [
+            900425,
+            900540
+          ],
+          "bytes": 115,
+          "sha256": "ac8af9155f87b97a360d3db94d3f64fa6e75f0ce12b171f6c5d945cdcfe4c0c3"
+        },
+        {
+          "path": "render/166.js",
+          "module": 83485,
+          "entryByteRange": [
+            1113145,
+            1120102
+          ],
+          "bytes": 6957,
+          "sha256": "c52a8c665cd17b200acd40618276b13ce90f21f0e770601aa59a0810399e34aa"
+        },
+        {
+          "path": "render/412.js",
+          "module": 25623,
+          "entryByteRange": [
+            100047,
+            100174
+          ],
+          "bytes": 127,
+          "sha256": "bde37bedefb41ec7fdb726939476e1e5d0fef6ed1cea33e98f39f454a540c522"
+        },
+        {
+          "path": "render/412.js",
+          "module": 38429,
+          "entryByteRange": [
+            175988,
+            176637
+          ],
+          "bytes": 649,
+          "sha256": "6d503461cd367f88223db9e35b15df6341cbdab3997f6a1be9d779fb5023356d"
+        },
+        {
+          "path": "render/166.js",
+          "module": 27271,
+          "entryByteRange": [
+            397764,
+            402715
+          ],
+          "bytes": 4951,
+          "sha256": "0e3ba8574befd2d4ac5dd92f42fe6ba52b38c84efd017339639d5b2cbe4520d2"
+        }
+      ]
+    },
+    "nominalDpi": [
+      {
+        "raw": 0,
+        "cpi": 100
+      },
+      {
+        "raw": 1,
+        "cpi": 200
+      },
+      {
+        "raw": 2,
+        "cpi": 300
+      },
+      {
+        "raw": 3,
+        "cpi": 400
+      },
+      {
+        "raw": 4,
+        "cpi": 500
+      },
+      {
+        "raw": 5,
+        "cpi": 600
+      },
+      {
+        "raw": 6,
+        "cpi": 700
+      },
+      {
+        "raw": 7,
+        "cpi": 800
+      },
+      {
+        "raw": 8,
+        "cpi": 900
+      },
+      {
+        "raw": 9,
+        "cpi": 1000
+      },
+      {
+        "raw": 10,
+        "cpi": 1100
+      },
+      {
+        "raw": 11,
+        "cpi": 1200
+      },
+      {
+        "raw": 12,
+        "cpi": 1300
+      },
+      {
+        "raw": 13,
+        "cpi": 1400
+      },
+      {
+        "raw": 14,
+        "cpi": 1500
+      },
+      {
+        "raw": 15,
+        "cpi": 1600
+      },
+      {
+        "raw": 16,
+        "cpi": 1700
+      },
+      {
+        "raw": 17,
+        "cpi": 1800
+      },
+      {
+        "raw": 18,
+        "cpi": 1900
+      },
+      {
+        "raw": 19,
+        "cpi": 2000
+      },
+      {
+        "raw": 20,
+        "cpi": 2100
+      },
+      {
+        "raw": 21,
+        "cpi": 2200
+      },
+      {
+        "raw": 22,
+        "cpi": 2300
+      },
+      {
+        "raw": 23,
+        "cpi": 2400
+      },
+      {
+        "raw": 24,
+        "cpi": 2500
+      },
+      {
+        "raw": 25,
+        "cpi": 2600
+      },
+      {
+        "raw": 26,
+        "cpi": 2700
+      },
+      {
+        "raw": 27,
+        "cpi": 2800
+      },
+      {
+        "raw": 28,
+        "cpi": 2900
+      },
+      {
+        "raw": 29,
+        "cpi": 3000
+      },
+      {
+        "raw": 30,
+        "cpi": 3100
+      },
+      {
+        "raw": 31,
+        "cpi": 3200
+      },
+      {
+        "raw": 32,
+        "cpi": 3300
+      },
+      {
+        "raw": 33,
+        "cpi": 3400
+      },
+      {
+        "raw": 34,
+        "cpi": 3500
+      },
+      {
+        "raw": 35,
+        "cpi": 3600
+      },
+      {
+        "raw": 36,
+        "cpi": 3700
+      },
+      {
+        "raw": 37,
+        "cpi": 3800
+      },
+      {
+        "raw": 38,
+        "cpi": 3900
+      },
+      {
+        "raw": 39,
+        "cpi": 4000
+      },
+      {
+        "raw": 40,
+        "cpi": 4100
+      },
+      {
+        "raw": 41,
+        "cpi": 4200
+      },
+      {
+        "raw": 42,
+        "cpi": 4300
+      },
+      {
+        "raw": 43,
+        "cpi": 4400
+      },
+      {
+        "raw": 44,
+        "cpi": 4500
+      },
+      {
+        "raw": 45,
+        "cpi": 4600
+      },
+      {
+        "raw": 46,
+        "cpi": 4700
+      },
+      {
+        "raw": 47,
+        "cpi": 4800
+      },
+      {
+        "raw": 48,
+        "cpi": 4900
+      },
+      {
+        "raw": 49,
+        "cpi": 5000
+      },
+      {
+        "raw": 50,
+        "cpi": 5100
+      },
+      {
+        "raw": 51,
+        "cpi": 5200
+      },
+      {
+        "raw": 52,
+        "cpi": 5300
+      },
+      {
+        "raw": 53,
+        "cpi": 5400
+      },
+      {
+        "raw": 54,
+        "cpi": 5500
+      },
+      {
+        "raw": 55,
+        "cpi": 5600
+      },
+      {
+        "raw": 56,
+        "cpi": 5700
+      },
+      {
+        "raw": 57,
+        "cpi": 5800
+      },
+      {
+        "raw": 58,
+        "cpi": 5900
+      },
+      {
+        "raw": 59,
+        "cpi": 6000
+      },
+      {
+        "raw": 60,
+        "cpi": 6100
+      },
+      {
+        "raw": 61,
+        "cpi": 6200
+      },
+      {
+        "raw": 62,
+        "cpi": 6300
+      },
+      {
+        "raw": 63,
+        "cpi": 6400
+      },
+      {
+        "raw": 64,
+        "cpi": 6500
+      },
+      {
+        "raw": 65,
+        "cpi": 6600
+      },
+      {
+        "raw": 66,
+        "cpi": 6700
+      },
+      {
+        "raw": 67,
+        "cpi": 6800
+      },
+      {
+        "raw": 68,
+        "cpi": 6900
+      },
+      {
+        "raw": 69,
+        "cpi": 7000
+      },
+      {
+        "raw": 70,
+        "cpi": 7100
+      },
+      {
+        "raw": 71,
+        "cpi": 7200
+      },
+      {
+        "raw": 72,
+        "cpi": 7300
+      },
+      {
+        "raw": 73,
+        "cpi": 7400
+      },
+      {
+        "raw": 74,
+        "cpi": 7500
+      },
+      {
+        "raw": 75,
+        "cpi": 7600
+      },
+      {
+        "raw": 76,
+        "cpi": 7700
+      },
+      {
+        "raw": 77,
+        "cpi": 7800
+      },
+      {
+        "raw": 78,
+        "cpi": 7900
+      },
+      {
+        "raw": 79,
+        "cpi": 8000
+      },
+      {
+        "raw": 80,
+        "cpi": 8100
+      },
+      {
+        "raw": 81,
+        "cpi": 8200
+      },
+      {
+        "raw": 82,
+        "cpi": 8300
+      },
+      {
+        "raw": 83,
+        "cpi": 8400
+      },
+      {
+        "raw": 84,
+        "cpi": 8500
+      },
+      {
+        "raw": 85,
+        "cpi": 8600
+      },
+      {
+        "raw": 86,
+        "cpi": 8700
+      },
+      {
+        "raw": 87,
+        "cpi": 8800
+      },
+      {
+        "raw": 88,
+        "cpi": 8900
+      },
+      {
+        "raw": 89,
+        "cpi": 9000
+      },
+      {
+        "raw": 90,
+        "cpi": 9100
+      },
+      {
+        "raw": 91,
+        "cpi": 9200
+      },
+      {
+        "raw": 92,
+        "cpi": 9300
+      },
+      {
+        "raw": 93,
+        "cpi": 9400
+      },
+      {
+        "raw": 94,
+        "cpi": 9500
+      },
+      {
+        "raw": 95,
+        "cpi": 9600
+      },
+      {
+        "raw": 96,
+        "cpi": 9700
+      },
+      {
+        "raw": 97,
+        "cpi": 9800
+      },
+      {
+        "raw": 98,
+        "cpi": 9900
+      },
+      {
+        "raw": 99,
+        "cpi": 10000
+      },
+      {
+        "raw": 100,
+        "cpi": 10100
+      },
+      {
+        "raw": 101,
+        "cpi": 10200
+      },
+      {
+        "raw": 102,
+        "cpi": 10300
+      },
+      {
+        "raw": 103,
+        "cpi": 10400
+      },
+      {
+        "raw": 104,
+        "cpi": 10500
+      },
+      {
+        "raw": 105,
+        "cpi": 10600
+      },
+      {
+        "raw": 106,
+        "cpi": 10700
+      },
+      {
+        "raw": 107,
+        "cpi": 10800
+      },
+      {
+        "raw": 108,
+        "cpi": 10900
+      },
+      {
+        "raw": 109,
+        "cpi": 11000
+      },
+      {
+        "raw": 110,
+        "cpi": 11100
+      },
+      {
+        "raw": 111,
+        "cpi": 11200
+      },
+      {
+        "raw": 112,
+        "cpi": 11300
+      },
+      {
+        "raw": 113,
+        "cpi": 11400
+      },
+      {
+        "raw": 114,
+        "cpi": 11500
+      },
+      {
+        "raw": 115,
+        "cpi": 11600
+      },
+      {
+        "raw": 116,
+        "cpi": 11700
+      },
+      {
+        "raw": 117,
+        "cpi": 11800
+      },
+      {
+        "raw": 118,
+        "cpi": 11900
+      },
+      {
+        "raw": 119,
+        "cpi": 12000
+      }
+    ],
+    "polling": [
+      {
+        "raw": 1,
+        "hz": 1000
+      },
+      {
+        "raw": 2,
+        "hz": 500
+      },
+      {
+        "raw": 3,
+        "hz": 250
+      },
+      {
+        "raw": 4,
+        "hz": 125
+      }
+    ],
+    "hardwareIO": false,
+    "vendorExecuted": false,
+    "productionEdits": false
+  },
+  "independentReview": {
+    "status": "PASS-independent-static-source-review",
+    "checks": 92,
+    "releasedSpanChecks": 38,
+    "checksPassed": [
+      "original:.mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/version.json",
+      "original:.mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/firmware-rival-650-wireless-1.26-B313.bin",
+      "original:.mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/st-firmware-rival-650-wireless-1.26-B313.bin",
+      "original:.mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111398/secondary-firmware-rival-650-wireless-1.24-B308.bin",
+      "original:.mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/version.json",
+      "original:.mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/firmware-rival-650-wireless-1.26-B313.bin",
+      "original:.mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/st-firmware-rival-650-wireless-1.26-B313.bin",
+      "original:.mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/secondary-firmware-rival-650-wireless-1.24-B308.bin",
+      "released immutable span:reset",
+      "released immutable span:defaults",
+      "released immutable span:descriptor-relocation",
+      "released immutable span:report-objects",
+      "released immutable span:internal-table",
+      "released immutable span:class-setup",
+      "released immutable span:EP0-completion",
+      "released immutable span:metadata-update",
+      "released immutable span:metadata-copy-and-GET3",
+      "released immutable span:normal-Output-copy",
+      "released immutable span:SPI-SET4-to-USB",
+      "released immutable span:SPI-demux",
+      "released immutable span:USB-transmit",
+      "released immutable span:USB-PMA-copy",
+      "released immutable span:copy-and-zero",
+      "released immutable span:core-class-callback-bind",
+      "released immutable span:SPI-event-dispatch",
+      "released immutable span:reset-defaults",
+      "released immutable span:command-table",
+      "released immutable span:lookup",
+      "released immutable span:FW",
+      "released immutable span:CPI-active-poll",
+      "released immutable span:wired-dispatch",
+      "released immutable span:bit-selectors",
+      "released immutable span:wired-mode-PID",
+      "released immutable span:metadata-send",
+      "released immutable span:mode-entry",
+      "released immutable span:wired-fetch-clear-dispatch-reply",
+      "released immutable span:SPI-GET3-SET4",
+      "released immutable span:SPI-metadata-commit",
+      "released immutable span:SPI-ACK9",
+      "released immutable span:receiver-mode-PID",
+      "released immutable span:SPI-backend-object",
+      "released immutable span:fill-helper",
+      "released immutable span:SPI-backend-transfer",
+      "released immutable span:SPI-DMA-timeout",
+      "released immutable span:native-error-reset",
+      "released immutable span:native-failure-gate",
+      "metadata mode1\u2192172b else172c",
+      "PID selection and FW gate read same modeword",
+      "FW mode1 writes0126 LE otherwise0001, returns2",
+      "ST SET6 reads metadata PIDword andwrites descriptor10/11",
+      "own37B normal childlessFFC0/1 single8bit I/O64 F262",
+      "GET_DESCRIPTOR own report-objecttable binding",
+      "normal Output copies64 body withoutprefix",
+      "SPI GET3 input destination iscaller sp+d8, pendinglength r8",
+      "dispatcher argument requestsp+d8, outputsp+2d8, capacity512",
+      "actual caller reaches wired dispatcher",
+      "wired targetbit6 inverted predicate",
+      "bit7 selects GET member",
+      "same actualdispatcher +4 GET or+8 SET dependingbit7",
+      "own GETtable:0x10",
+      "own GETtable:0x15",
+      "own GETtable:0x16",
+      "own GETtable:0x17",
+      "bounded FW onlywrites actualreply, nocalls",
+      "bounded slots onlywrites actualreply, nocalls",
+      "bounded active onlywrites actualreply, nocalls",
+      "bounded poll onlywrites actualreply, nocalls",
+      "slotselector1/2 boundedby subtract1u8<=1",
+      "slotwords actuallyone-byte profile+1752/53",
+      "active livebyte+1 storedasbyte;255wraps0",
+      "poll liveprofile+1754",
+      "fallthrough clears r1 viaANDS beforefill, busybranchskips",
+      "actual zero512 reply region starts+2d8",
+      "fill boundedbyte loop usesr1 fillvalue",
+      "normalresponsefixed64 endpoint1, notgetterlength/prefix",
+      "ST transmitgets originalpayloadcount/pointer",
+      "wiredfetch concrete statusbackend is15aa0 notunknownerrorreturn",
+      "statuswait peripheralREADY or20ticktimeout",
+      "both actualstatus paths return0, timeout performs15734recovery",
+      "GET3generic nonzero-status skip path exists butisnotreachable throughthisstatusbackend",
+      "DMA completionwait has20tick timeout",
+      "DMA timeoutsets nativefailureflag andreturns0 fromsamplednotreadyr1",
+      "DMA result passesunvalidated throughtransfer tail",
+      "GET3 payloadtransfer resultnotchecked beforedeselect",
+      "afterGET3 nofailureflag/length/r0check beforeunconditionaldispatch",
+      "USBmode persistent callerstackframe allocated4dc",
+      "requestprefixhas conditional9Bclear elsewhere, not512replyclear",
+      "globalb80nonzero branch bypassesrequestclear/reportbuilder",
+      "wiredloop returns to146ac, notnewstackallocation",
+      "oldopcode17 bit7zero dispatches actualpollsetter",
+      "pollsetter writes profile+1754 and returns0 (no normaldatareply)",
+      "outermodefailuregate canrequestAIRCR reset"
+    ],
+    "ownSpans": [
+      {
+        "image": "n",
+        "name": "actual-wired-input-dispatch",
+        "VA": [
+          "0x14908",
+          "0x14964"
+        ],
+        "fileRange": [
+          10504,
+          10596
+        ],
+        "hex": "9df8591011f0020122d14ff40072b6a8fdf71afd434636aa1749184802f054fbbdf85a104ff40073b6aa36a801f048fd11498046114802f062fcb8f1000f07d0402300930122b6ab0b490c4802f06efb002e3ff4a7ae013ef6b2a3e6",
+        "sha256": "95e267b01b71bc55b782f75693279ecd03fee27a2babd92401c835eecb3c85dc"
+      },
+      {
+        "image": "n",
+        "name": "GET3-payload-helper",
+        "VA": [
+          "0x16fd0",
+          "0x17034"
+        ],
+        "fileRange": [
+          20432,
+          20532
+        ],
+        "hex": "2de9f74304460025adf8003068461e460323884691468df802308df803500195fff794ff94e8090098472a466946082327692068b847a3682068984798e809009847054658b994e8090098473346276920684a462946b847a3682068984703b0bde8f083",
+        "sha256": "e52db9b206eda15e6c39ceb675f1769f7656c8f321eff8b39e57df6dbed78f91"
+      },
+      {
+        "image": "n",
+        "name": "concrete-status-alwayszero",
+        "VA": [
+          "0x15aa0",
+          "0x15acc"
+        ],
+        "fileRange": [
+          15008,
+          15052
+        ],
+        "hex": "08b5084b084918680a68012a07d01a68121a132af8d90022da71fff73bfe002008bd00bf2008002000610040",
+        "sha256": "ba9724c5794edde42cffa89b532b64fbd13fb6f2f6d1d5e2db323d88aedaee19"
+      },
+      {
+        "image": "n",
+        "name": "DMA-timeout-flag-return",
+        "VA": [
+          "0x15758",
+          "0x15800"
+        ],
+        "fileRange": [
+          14168,
+          14336
+        ],
+        "hex": "2de9f04fdff89cb0c5b09a461e46044688469146002704ab002e3fd0ff2e354628bfff25b8f1000f25d018462a4608eb0701019307f0fffe019bc4f84435c4f84855b9f1000f1bd009eb0702c4f83425c4f838550022c4f81821d4f818210392039a01222261dbf80000d4f8181161b1761b2f44d0e7c4f84485c4f84885e0e7c4f83495c4f83895e4e7dbf80020121a132aead901238bf88e328a46504645b0bde8f08f20080020",
+        "sha256": "ae3d7b3332018c430160098c4f0c7b08a10f584ff37be084734bf87d996a55af"
+      },
+      {
+        "image": "n",
+        "name": "transfer-result-notvalidated",
+        "VA": [
+          "0x15a08",
+          "0x15a68"
+        ],
+        "fileRange": [
+          14856,
+          14952
+        ],
+        "hex": "2de9f34198464ff00053c0f82435044611480e4617460168104a1368012b07d005686d1a132df8d90023c371fff77efe0a480023036003680193019b3a46434631462046fff784fe4ff08053c4f8243502b0bde8f08100bf2008002000610040",
+        "sha256": "d9fa73882f00431486e7e8f7e8add33dbbd394a23684fc44cb86eb4f6ca2584d"
+      },
+      {
+        "image": "n",
+        "name": "wired-GET-SET-selection",
+        "VA": [
+          "0x163c8",
+          "0x16414"
+        ],
+        "fileRange": [
+          17352,
+          17428
+        ],
+        "hex": "73b5002305460078009316460193adf800108df80200fff787fb044630b90a4b2a4631466846984702b070bd684600f0a2fd0028f3d0684600f096fd08b16368eee7a368ece700bf4b6f0100",
+        "sha256": "3fcb901f8711ed9a00ca3df192091497a1b2769fb440a54a97751714ae411596"
+      },
+      {
+        "image": "n",
+        "name": "pollsetter-and-getter",
+        "VA": [
+          "0x15d88",
+          "0x15dc0"
+        ],
+        "fileRange": [
+          15752,
+          15808
+        ],
+        "hex": "53785a1fd2b2fa2a08d9012b38bf012341f25472024900208b5470470423f7e7b8160020034a41f254730120d35c0b70704700bfb8160020",
+        "sha256": "1f661e3e485dcfbef3c93f3f45284b1ffcfa83ca752114323787dc0319484a92"
+      },
+      {
+        "image": "n",
+        "name": "conditional-inputprefix-clear",
+        "VA": [
+          "0x146ac",
+          "0x14722"
+        ],
+        "fileRange": [
+          9900,
+          10018
+        ],
+        "hex": "4d4b1b78002b7fd19df8593013f00c0f00f0c08316aa4949494802f043fc002e72d19df8593013f00c0f6dd10023369337938df8e0309df85c304348002b14bf4ff003084ff0090818ab36ae0093cdf808800196339b15aa28a904f0e1f838b1cdf80080334602223449354802f08cfc0023b693b793",
+        "sha256": "1f16a01419e76b92cd9e321b79b077762356700ddcd34c77fb178d4f7a64b4ee"
+      },
+      {
+        "image": "n",
+        "name": "persistent-stack-init",
+        "VA": [
+          "0x13e60",
+          "0x13eaa"
+        ],
+        "fileRange": [
+          7776,
+          7850
+        ],
+        "hex": "2de9f04f9a4b9b4d01221a721a689a46012a0cbf41f22b7341f22c73adf2dc4d10ac0746caf804300e46fff727fb20464ff40072394605f055f894e80f0085e80f00314620464ff40072",
+        "sha256": "43919e2aedf8e1d96629a67a6e037b4d1c32791744aed984a3967502d916f2a0"
+      },
+      {
+        "image": "n",
+        "name": "loop-backedge",
+        "VA": [
+          "0x14958",
+          "0x14970"
+        ],
+        "fileRange": [
+          10584,
+          10608
+        ],
+        "hex": "002e3ff4a7ae013ef6b2a3e60429bed00529bcd0fff7a8bb",
+        "sha256": "280f39767c1c643f763fcabe5a427223e678156c3dae9ce5c3f9c52469891f0e"
+      },
+      {
+        "image": "st",
+        "name": "ST-USB-response-transmit",
+        "VA": [
+          "0x8004788",
+          "0x80047e0"
+        ],
+        "fileRange": [
+          10120,
+          10208
+        ],
+        "hex": "70b5144cc37804f2333505eb8315114606460288284600f0e1fe72b694f80432032b13d1f17801f07f03042b0ed8d4f820221a4492f81e3243b90120338882f81e022a4604f10800fef7f6fe62b6002070bd00bf50120020",
+        "sha256": "c58dcbb312d79c0f74a0607a1a40d5c7fd942b0ba8424498bcae473f393e3514"
+      }
+    ],
+    "finding": "PayloadDMA timeout is not checked beforewired dispatch; concrete statuscallback alwaysreturns0. Conditional stale/partialrequest selectionrisk, nothardware replay proof.",
+    "nonFinding": "Generic statuscallback nonzero skip path isnotreachablethroughownbackend; do notclaim itastrigger.",
+    "hardwareIO": false,
+    "vendorExecuted": false,
+    "firmwareExecuted": false,
+    "firmwareEmulated": false
+  },
+  "validation": {
+    "nativeChecks": 137,
+    "nativePins": 8,
+    "nativeSpans": 38,
+    "hostChecks": 333,
+    "independentAssertions": 92,
+    "independentSpans": 11,
+    "conditionalModelTests": 12,
+    "parentReproducedAll": true
+  },
+  "finding": {
+    "established": "Payload DMA timeout returns without complete input assurance; actual caller dispatches reused request buffer without checking DMA failure, result or received byte count",
+    "conditionalConsequence": "If retained or partially overwritten bytes select old SET17, the wired dispatcher can execute its configuration store before host reply validation",
+    "ruledOut": "Generic nonzero statuscallback skip path is unreachable through own concrete callback, which alwaysreturns0",
+    "unproven": [
+      "Physical DMA fault/partial overwrite behavior",
+      "Complete feasible old-SET lifetime across native loop history",
+      "Frequency or new-value persistence",
+      "Hardware reproduction"
+    ],
+    "requestBuffer": "caller sp+d8",
+    "replyBuffer": "caller sp+2d8",
+    "dmaTimeout": "157ec..157f2",
+    "uncheckedDispatch": "14928..14934",
+    "setter17": "15d88"
+  },
+  "limits": [
+    "Source-qualified successful GET leaf purity is not universal failure-path safety",
+    "No hardware freshness/atomicity or firmware image authentication",
+    "No Feature/SAVE/init/recovery/SET/receiver commands admitted"
+  ],
+  "evidenceHashes": {
+    ".mouselab-local/strengthen-goal-20261021/rival650-independent/REPORT.md": "2a4b7ad5067970a4dff76f7300eea72a494d55423c346327622369eb496acf6a",
+    ".mouselab-local/strengthen-goal-20261021/rival650-independent/verify.py": "9351eaa0c99505195ddbadfdb4223f6a724294cdef0229c08a154b3a8ef295d0",
+    ".mouselab-local/strengthen-goal-20261021/rival650-host-units/REPORT.md": "777140b2fe2411e69e46d809b299408b52702f7fb32b7eae30ece3287044587e",
+    ".mouselab-local/strengthen-goal-20261021/rival650-host-units/verify.py": "a3e5f73c89bfdb7e6744168b22f25746ad72eca30a42e138f0b807c649a55074",
+    ".mouselab-local/strengthen-goal-20261021/rival650-source-review/REPORT.md": "c8107cdcfcfe98a85468cca082287709107d0fc04e19ec3d60780e378ecf2062",
+    ".mouselab-local/strengthen-goal-20261021/rival650-source-review/verify-independent.py": "d9d18f66f4489c4ec6156bd905ff872836f93f20c02d4f4ed932764776ed33e1",
+    ".mouselab-local/strengthen-goal-20261021/rival650-source-review/transport-failure-model.test.mjs": "9093ef591f72dd1d32e90a2e7368763d02e55901ab5915256ef97b9f9eb464a0",
+    ".mouselab-local/strengthen-goal-20261021/rival650-source-review/parent-model.tap": "64b809c5ba51a65d215043ea96de13f82ef17532b3ddbfa52140c8b9deef4001"
+  },
+  "hardwareIO": false,
+  "vendorCodeExecuted": false,
+  "firmwareExecuted": false,
+  "firmwareEmulated": false,
+  "report": "docs/reverse-engineering/steelseries-rival650-native-boundary-20261021.md",
+  "requestLifecycleSupplement": {
+    "status": "withheld unchanged; unconditional zero-prefix inference rejected; no feasible SET-shaped history established",
+    "release": {
+      "status": "frozen bounded lifecycle supplement; existing Rival650 withholding remains",
+      "sourceAndBaselinePins": {
+        ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/firmware-rival-650-wireless-1.26-B313.bin": "820233ed89f486e27477f3ed86b2024af2acfba213000de58ae0a5cd91070950",
+        ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/st-firmware-rival-650-wireless-1.26-B313.bin": "163b0c82ffeea73e1468a95de0a7accc79d0ce4d7e53f281ac2f0543ecdff14d",
+        ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111403/secondary-firmware-rival-650-wireless-1.24-B308.bin": "5ed8294c32dac12b2a5afe916c23fdd3627571cf6152347a9336cb965b2ee50a",
+        ".mouselab-local/strengthen-goal-20261021/rival650-source-review/REPORT.md": "c8107cdcfcfe98a85468cca082287709107d0fc04e19ec3d60780e378ecf2062",
+        ".mouselab-local/strengthen-goal-20261021/rival650-source-review/release.json": "dafbf350caa05a2ea3d170c55e0c8be229c1c726218b90901aa26fd9f3f8990b"
+      },
+      "artifacts": {
+        "PMA-copy.asm": "a538e27bf25c1de86cc04640f8cd928f65d2e998d7d2326fbff0be1377a5cc09",
+        "REPORT.md": "b37f091bcb4d63ee299519c045c142b7c1fced2348a119c8fe7e279ce6349076",
+        "capture-lifecycle.py": "8c16921b271a726e9fb86a03cf575d7e6891095521f2d5e7d81bfc0dcb3e7ed9",
+        "class-setup.asm": "60e90fe87c6a788c2115c711e56b565e3c0f3a0c8d2d3826aa3b229f1af096b9",
+        "core-binding.asm": "1f717368e197b15c1f7691278a4869415dddfe8997a6b994923b1b024aca2fad",
+        "ep0-complete.asm": "bfcbca43e0ade36e8823bedf7a0851840d34eb1876b53378b72ea90a2b2e5b9b",
+        "gate-control.asm": "fc7a23e42647a37f57721c62541ec1538a7ba01a2bd628effcd95152e37a27bf",
+        "gate-setters.asm": "450f6aa1167bf98e43af724367c39ec824ef1032b647ffe80425f17c76fa94b5",
+        "later-loop.asm": "574bb10dd98439c291974be7d105cb55a7a2c971f17011848da04b6445140a81",
+        "lifecycle-evidence.json": "632dd21cc7fef64642a85a8feb7e1021543fec450775c6145ebd47c43febb0d5",
+        "lifecycle-result.json": "7d80ba25aeb2b2e189804c8739171a2a6be7ae80cde1e6390e51b0b6a68b89de",
+        "lifecycle-spans/GET03-helper.asm": "5ce6122cdb9cc74a125172d5065065dd745d734a675276cce6229966b82d1fb6",
+        "lifecycle-spans/GET03-helper.bin": "e52db9b206eda15e6c39ceb675f1769f7656c8f321eff8b39e57df6dbed78f91",
+        "lifecycle-spans/conditional-cached-prefix-store.asm": "4fc9610e75aa705e47f690d99873f82de8d94bd1148e7b51e4cbf502388b5c6d",
+        "lifecycle-spans/conditional-cached-prefix-store.bin": "511d93155ae9f213301ccbc2539393ed85cb6fe7b6f024c37e0923438df93c17",
+        "lifecycle-spans/conditional-one-byte-clear.asm": "6bf1502dc3d0360a1534618606d569681d98b50cdb38f934dda1f979f5b83195",
+        "lifecycle-spans/conditional-one-byte-clear.bin": "84f70c03389cc1bbd7d9dfaa10442a61712e2ddb32a6635062720d883578c427",
+        "lifecycle-spans/gate-load-and-loop.asm": "66ebb1eeed6b1a06756121c2c57c317498588f594213271c1503b0e1bf6ac908",
+        "lifecycle-spans/gate-load-and-loop.bin": "585eb274655465c3677a599b73ef4de483bef03793b6b0a107b783f26318017d",
+        "lifecycle-spans/initial-inverse-gate.asm": "2472d4230e050c9141df8f6a5517365c2b1e0b7a9b241d46ed0b4c1e5d7aa048",
+        "lifecycle-spans/initial-inverse-gate.bin": "3b2dd87f02ccf78e26b6759833e2a8250102b9a1443acee71b08ea4eae4ab55f",
+        "lifecycle-spans/initial-zero-branch.asm": "1e968b825d92a9c4150b932ecad6720eb3a4187033b2d580a5540a145c6094a3",
+        "lifecycle-spans/initial-zero-branch.bin": "9bcb7dd161d6f56ad5278dfde7707e896b790250069f08195f94d768bea58359",
+        "lifecycle-spans/payload-DMA-timeout.asm": "6d4178d9090a522af52bded8856e64f984547833b463ae7c251ee287292f0f85",
+        "lifecycle-spans/payload-DMA-timeout.bin": "ae3d7b3332018c430160098c4f0c7b08a10f584ff37be084734bf87d996a55af",
+        "lifecycle-spans/post-store-peripheral-helper.asm": "800805867ed51176cab36fb310c417fac2ff64d2998dd665e95a1c476453c807",
+        "lifecycle-spans/post-store-peripheral-helper.bin": "895a701319587c884eaf5691d2188efabb9339ce2065d4ce7fda1abbcbcaa588",
+        "lifecycle-spans/prefix-pointer-helper.asm": "45b8ae06306795f52840f816bb702f5c20ad7b946f9dd166fbcca73de215583a",
+        "lifecycle-spans/prefix-pointer-helper.bin": "2d851124c09bda4710da7bff898617c386559deaca62920767861c2b804751f9",
+        "lifecycle-spans/return-to-fetch-and-dispatch.asm": "f14d1018a2bce310897a75c6a5f43eec17f5589d0f2d6eda1aa83cecec0245f0",
+        "lifecycle-spans/return-to-fetch-and-dispatch.bin": "d1f6413e924d8416467367f1f975ba83890c772cfb739f4e0aa41bb03d9abe26",
+        "lifecycle-spans/status-always-zero.asm": "a46fa57c8a7b4770a2bb73e81bb990259b44c31677afc6cc47e418e075bd4928",
+        "lifecycle-spans/status-always-zero.bin": "ba9724c5794edde42cffa89b532b64fbd13fb6f2f6d1d5e2db323d88aedaee19",
+        "lifecycle-spans/unchecked-transfer-tail.asm": "8ae1a1071d9375a2013f73c704ffae2c615a847716c8ad868b3f936a0a628e4a",
+        "lifecycle-spans/unchecked-transfer-tail.bin": "d9fa73882f00431486e7e8f7e8add33dbbd394a23684fc44cb86eb4f6ca2584d",
+        "lifecycle-spans/wired-member-selection.asm": "841a2cdc310fbb11b8c37cc5f4e5e0227e4e7a83151270a5177e9e2ca764675a",
+        "lifecycle-spans/wired-member-selection.bin": "3fcb901f8711ed9a00ca3df192091497a1b2769fb440a54a97751714ae411596",
+        "loop.asm": "078af7e125d03825c70860ee871aafc3213a27413e11dc21127824d103c5b5e0",
+        "metadata.asm": "89a123b69edc145aed0945e87903673aefd7fee3e265bcbaaf77f7eeb2e7e7df",
+        "nav.py": "ccf187e39e8e4b1ae68e79e1f98b80f7848ca6a70eba8d3c46dd7acfdf06f8fc",
+        "other-loop.asm": "099fff958459c6441f8862cf5a91d409b1329e517f11f91d0d51b0e80e527f90",
+        "output.asm": "4de2dede5a49b34ea8edbd435f9e757463513517d250ca52a7791c029a7a26a5",
+        "startup.asm": "da9be519a58bf3edd888509b7341675c3e2a69b4150d090337d462ff28d9dd4e",
+        "verify-lifecycle.log": "b805708e5abcd7c5353ec802a460d676ac40318363e3b1c5039067852ec40ec5",
+        "verify-lifecycle.py": "62cb1e2761096284ef7e21105598c09b87ce9d99afba8759f005dd162a08bbfa",
+        "wired-initialization.asm": "e2e3cc718be750ae0dcd4b1a1b9c4eac2ba04e7c367d32e9cc6a17c6898aca6f"
+      },
+      "staticChecks": 67,
+      "instructionAnchors": 41,
+      "ownSpans": 13,
+      "hardwareIO": false,
+      "vendorCodeExecuted": false,
+      "firmwareExecutedOrEmulated": false,
+      "productionChanged": false
+    },
+    "releasePath": ".mouselab-local/strengthen-goal-20261021/rival650-wired-usb-independent/release.json",
+    "releaseSha256": "b72d542a618fe08a6d202114402a38e29a6cdf1e32b790a415369c6bb9baed10",
+    "parentPinCount": 51,
+    "parentReplay": {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival650-wired-usb-parent-replay/parent-run.log",
+      "sha256": "b805708e5abcd7c5353ec802a460d676ac40318363e3b1c5039067852ec40ec5",
+      "passed": true,
+      "checks": 67,
+      "instructionAnchors": 41,
+      "rawSpans": 13
+    },
+    "postClearWriter": "14868 -> 13510 -> 16764; cached200011b8 low byte -> request[0] conditional on own control/peripheral predicates",
+    "unproven": "SET-shaped cached value, lifetime invariants, complete native history and physical payload-fault consequences"
+  }
+}

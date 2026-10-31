@@ -1,0 +1,971 @@
+{
+  "schemaVersion": 1,
+  "source": ".mouselab-local/strengthen-goal-20261021/roccat-native/original/data/KONE_EMP/firmware/KONE_EMP_V1.17.bin",
+  "size": 57008,
+  "sha256": "530a001ba2d3a78626473b5b06da4dd0cacd3db07ecfa1188d0e090871791a9e",
+  "loadBase": "0x2000",
+  "execution": "Static data parsing and Capstone disassembly only; no vendor code, firmware or HID execution.",
+  "vectors": {
+    "initialSP": "0x10001398",
+    "reset": "0x22b1"
+  },
+  "usbDevice": {
+    "fileOffset": "0x7514",
+    "virtualAddress": "0x9514",
+    "vendorId": 7805,
+    "productId": 11812,
+    "bcdDevice": 256,
+    "bytes": "12 01 00 02 00 00 00 40 7d 1e 24 2e 00 01 01 02 00 01"
+  },
+  "usbConfiguration": [
+    {
+      "fileOffset": "0x7526",
+      "type": 2,
+      "bytes": "09 02 3b 00 02 01 00 a0 fa"
+    },
+    {
+      "fileOffset": "0x752f",
+      "type": 4,
+      "bytes": "09 04 00 00 01 03 01 02 00"
+    },
+    {
+      "fileOffset": "0x7538",
+      "type": 33,
+      "bytes": "09 21 11 01 00 01 22 11 01"
+    },
+    {
+      "fileOffset": "0x7541",
+      "type": 5,
+      "bytes": "07 05 81 03 40 00 01"
+    },
+    {
+      "fileOffset": "0x7548",
+      "type": 4,
+      "bytes": "09 04 01 00 01 03 00 01 00"
+    },
+    {
+      "fileOffset": "0x7551",
+      "type": 33,
+      "bytes": "09 21 11 01 00 01 22 3f 00"
+    },
+    {
+      "fileOffset": "0x755a",
+      "type": 5,
+      "bytes": "07 05 82 03 40 00 01"
+    }
+  ],
+  "reportDescriptors": [
+    {
+      "fileOffset": "0x73be",
+      "virtualAddress": "0x93be",
+      "length": 273,
+      "sha256": "20c956fcaa6f85ab5cc4a1691702acf263060ee5d278d2babc930b19574e05e8",
+      "roots": [
+        {
+          "path": "0",
+          "fileOffset": "0x73c2",
+          "virtualAddress": "0x93c2",
+          "usagePage": 1,
+          "usage": 2,
+          "collectionType": 1,
+          "children": [
+            {
+              "path": "0.0",
+              "fileOffset": "0x73c8",
+              "virtualAddress": "0x93c8",
+              "usagePage": 1,
+              "usage": 1,
+              "collectionType": 0,
+              "children": [],
+              "input": {
+                "1": 56
+              },
+              "output": {},
+              "feature": {}
+            }
+          ],
+          "input": {},
+          "output": {},
+          "feature": {}
+        },
+        {
+          "path": "1",
+          "fileOffset": "0x740b",
+          "virtualAddress": "0x940b",
+          "usagePage": 12,
+          "usage": 1,
+          "collectionType": 1,
+          "children": [],
+          "input": {
+            "2": 16
+          },
+          "output": {},
+          "feature": {}
+        },
+        {
+          "path": "2",
+          "fileOffset": "0x7424",
+          "virtualAddress": "0x9424",
+          "usagePage": 1,
+          "usage": 128,
+          "collectionType": 1,
+          "children": [],
+          "input": {
+            "32": 8
+          },
+          "output": {},
+          "feature": {}
+        },
+        {
+          "path": "3",
+          "fileOffset": "0x7441",
+          "virtualAddress": "0x9441",
+          "usagePage": 10,
+          "usage": 0,
+          "collectionType": 1,
+          "children": [],
+          "input": {
+            "3": 32
+          },
+          "output": {},
+          "feature": {}
+        },
+        {
+          "path": "4",
+          "fileOffset": "0x7458",
+          "virtualAddress": "0x9458",
+          "usagePage": 11,
+          "usage": 0,
+          "collectionType": 1,
+          "children": [],
+          "input": {},
+          "output": {},
+          "feature": {
+            "4": 16,
+            "5": 24,
+            "6": 320,
+            "7": 560,
+            "8": 8200,
+            "9": 40,
+            "10": 232,
+            "12": 24,
+            "13": 8200,
+            "14": 16,
+            "15": 40,
+            "16": 120,
+            "17": 16,
+            "18": 56,
+            "26": 8200,
+            "27": 8200,
+            "28": 16
+          }
+        }
+      ],
+      "reports": [
+        {
+          "fileOffset": "0x73d8",
+          "path": "0.0",
+          "kind": "input",
+          "reportId": 1,
+          "sizeBits": 1,
+          "count": 5,
+          "bits": 5,
+          "flags": 2
+        },
+        {
+          "fileOffset": "0x73de",
+          "path": "0.0",
+          "kind": "input",
+          "reportId": 1,
+          "sizeBits": 3,
+          "count": 1,
+          "bits": 3,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x73f0",
+          "path": "0.0",
+          "kind": "input",
+          "reportId": 1,
+          "sizeBits": 16,
+          "count": 2,
+          "bits": 32,
+          "flags": 6
+        },
+        {
+          "fileOffset": "0x73fc",
+          "path": "0.0",
+          "kind": "input",
+          "reportId": 1,
+          "sizeBits": 8,
+          "count": 1,
+          "bits": 8,
+          "flags": 6
+        },
+        {
+          "fileOffset": "0x7403",
+          "path": "0.0",
+          "kind": "input",
+          "reportId": 1,
+          "sizeBits": 8,
+          "count": 1,
+          "bits": 8,
+          "flags": 6
+        },
+        {
+          "fileOffset": "0x741d",
+          "path": "1",
+          "kind": "input",
+          "reportId": 2,
+          "sizeBits": 16,
+          "count": 1,
+          "bits": 16,
+          "flags": 0
+        },
+        {
+          "fileOffset": "0x7434",
+          "path": "2",
+          "kind": "input",
+          "reportId": 32,
+          "sizeBits": 1,
+          "count": 3,
+          "bits": 3,
+          "flags": 2
+        },
+        {
+          "fileOffset": "0x743a",
+          "path": "2",
+          "kind": "input",
+          "reportId": 32,
+          "sizeBits": 1,
+          "count": 5,
+          "bits": 5,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x7451",
+          "path": "3",
+          "kind": "input",
+          "reportId": 3,
+          "sizeBits": 8,
+          "count": 4,
+          "bits": 32,
+          "flags": 0
+        },
+        {
+          "fileOffset": "0x7468",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 4,
+          "sizeBits": 8,
+          "count": 2,
+          "bits": 16,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x746e",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 5,
+          "sizeBits": 8,
+          "count": 3,
+          "bits": 24,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x7474",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 6,
+          "sizeBits": 8,
+          "count": 40,
+          "bits": 320,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x747a",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 7,
+          "sizeBits": 8,
+          "count": 70,
+          "bits": 560,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x7481",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 8,
+          "sizeBits": 8,
+          "count": 1025,
+          "bits": 8200,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x7487",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 9,
+          "sizeBits": 8,
+          "count": 5,
+          "bits": 40,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x748d",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 10,
+          "sizeBits": 8,
+          "count": 29,
+          "bits": 232,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x7493",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 12,
+          "sizeBits": 8,
+          "count": 3,
+          "bits": 24,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x749a",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 13,
+          "sizeBits": 8,
+          "count": 1025,
+          "bits": 8200,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x74a0",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 14,
+          "sizeBits": 8,
+          "count": 2,
+          "bits": 16,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x74a6",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 15,
+          "sizeBits": 8,
+          "count": 5,
+          "bits": 40,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x74ac",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 16,
+          "sizeBits": 8,
+          "count": 15,
+          "bits": 120,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x74b2",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 17,
+          "sizeBits": 8,
+          "count": 2,
+          "bits": 16,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x74b8",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 18,
+          "sizeBits": 8,
+          "count": 7,
+          "bits": 56,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x74bf",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 26,
+          "sizeBits": 8,
+          "count": 1025,
+          "bits": 8200,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x74c6",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 27,
+          "sizeBits": 8,
+          "count": 1025,
+          "bits": 8200,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x74cc",
+          "path": "4",
+          "kind": "feature",
+          "reportId": 28,
+          "sizeBits": 8,
+          "count": 2,
+          "bits": 16,
+          "flags": 1
+        }
+      ]
+    },
+    {
+      "fileOffset": "0x74d2",
+      "virtualAddress": "0x94d2",
+      "length": 63,
+      "sha256": "2567684c327111d44b14c1d189e70ca75dbabd6e4c08d10a8bd678e12e48fd6c",
+      "roots": [
+        {
+          "path": "0",
+          "fileOffset": "0x74d6",
+          "virtualAddress": "0x94d6",
+          "usagePage": 1,
+          "usage": 6,
+          "collectionType": 1,
+          "children": [],
+          "input": {
+            "0": 64
+          },
+          "output": {
+            "0": 8
+          },
+          "feature": {}
+        }
+      ],
+      "reports": [
+        {
+          "fileOffset": "0x74e6",
+          "path": "0",
+          "kind": "input",
+          "reportId": 0,
+          "sizeBits": 1,
+          "count": 8,
+          "bits": 8,
+          "flags": 2
+        },
+        {
+          "fileOffset": "0x74ec",
+          "path": "0",
+          "kind": "input",
+          "reportId": 0,
+          "sizeBits": 1,
+          "count": 8,
+          "bits": 8,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x74f8",
+          "path": "0",
+          "kind": "output",
+          "reportId": 0,
+          "sizeBits": 1,
+          "count": 5,
+          "bits": 5,
+          "flags": 2
+        },
+        {
+          "fileOffset": "0x74fe",
+          "path": "0",
+          "kind": "output",
+          "reportId": 0,
+          "sizeBits": 3,
+          "count": 1,
+          "bits": 3,
+          "flags": 1
+        },
+        {
+          "fileOffset": "0x750e",
+          "path": "0",
+          "kind": "input",
+          "reportId": 0,
+          "sizeBits": 8,
+          "count": 6,
+          "bits": 48,
+          "flags": 0
+        }
+      ]
+    }
+  ],
+  "getCases": {
+    "4": "0x37d0",
+    "5": "0x37de",
+    "6": "0x37ee",
+    "7": "0x380e",
+    "8": "0x3850",
+    "9": "0x383a"
+  },
+  "setCases": {
+    "4": "0x38ca",
+    "5": "0x38e6",
+    "6": "0x3906",
+    "7": "0x3924",
+    "8": "0x3956",
+    "9": "0x398e",
+    "10": "0x397c",
+    "11": "0x397c",
+    "12": "0x3a6c",
+    "13": "0x3aa6",
+    "14": "0x3a94",
+    "15": "0x3a92",
+    "16": "0x3a90",
+    "17": "0x3a8e",
+    "18": "0x3a8c",
+    "19": "0x397c",
+    "20": "0x397c",
+    "21": "0x397c",
+    "22": "0x397c",
+    "23": "0x397c",
+    "24": "0x397c",
+    "25": "0x397c",
+    "26": "0x3aa6",
+    "27": "0x3a8a"
+  },
+  "checks": [
+    "reset mapping and default handlers",
+    "descriptor pointers at retained literal pools",
+    "USB VID PID",
+    "configuration total length59",
+    "configuration entry 0",
+    "configuration entry 9",
+    "configuration entry 18",
+    "configuration entry 27",
+    "configuration entry 34",
+    "configuration entry 43",
+    "configuration entry 52",
+    "descriptor balanced 0x73be",
+    "descriptor balanced 0x74d2",
+    "source Feature root usage000b/0000",
+    "source Feature4 payload2 Feature5 payload3 Feature6 payload40",
+    "GET4/5/6 branch cases",
+    "SET4/5/6 branch cases"
+  ],
+  "checkCount": 17,
+  "archiveProvenance": {
+    "sourceUrl": "https://acpv.prod.turtlebeach.com/swarm1/download/driver/2/4023",
+    "name": "kone-emp_159-1.0624-1.0624-5089-v1.7z",
+    "version": "1.0624",
+    "bytes": 3191071,
+    "sha256": "3ab41601eb65fb6fa1f044700ff47f447c2891975799d8159ad87c549d061e2d",
+    "fetchedAt": "2026-09-11T05:03:42.356677+00:00",
+    "pid": "2E24",
+    "packageRole": "swarm1-mouse-module",
+    "official": true,
+    "retainedArchiveRehash": "passed",
+    "manifestSha256": "606565fc841f13cff853fd10310212b59c86628b4b3724f1d3a16f2d5713ba10"
+  },
+  "sources": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/roccat-native/original/data/KONE_EMP/firmware/KONE_EMP_V1.17.bin",
+      "size": 57008,
+      "sha256": "530a001ba2d3a78626473b5b06da4dd0cacd3db07ecfa1188d0e090871791a9e"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/roccat-native/original/data/KONE_EMP/firmware/firmware_upgrade.ini",
+      "size": 50,
+      "sha256": "51237620542b3e53611f1a7ef6e92f4995eca705b9ef13173a3e217badcaa1f4",
+      "fields": {
+        "name": "KONE_EMP",
+        "version": "117",
+        "auto_reset_version": "103"
+      }
+    }
+  ],
+  "spans": [
+    {
+      "name": "reset",
+      "startVA": "0x22b0",
+      "endVAExclusive": "0x22cc",
+      "startFile": "0x2b0",
+      "endFileExclusive": "0x2cc",
+      "sha256": "4c51eafb579a6da448863e0ab72b5f394ccf36a9dab81444718dd42a440c76e6",
+      "assembly": "reset.asm"
+    },
+    {
+      "name": "hid-get-hook",
+      "startVA": "0x22cc",
+      "endVAExclusive": "0x22f0",
+      "startFile": "0x2cc",
+      "endFileExclusive": "0x2f0",
+      "sha256": "a9f883d2a7820b2b469fcdea51e4f58f5c82de52ac0becfa21a168bb0a17c176",
+      "assembly": "hid-get-hook.asm"
+    },
+    {
+      "name": "hid-set-hook",
+      "startVA": "0x22f0",
+      "endVAExclusive": "0x2322",
+      "startFile": "0x2f0",
+      "endFileExclusive": "0x322",
+      "sha256": "c273e729e4e9485b24f36506e4bd3c12a81ac27652ba7724a48e64a37b6967de",
+      "assembly": "hid-set-hook.asm"
+    },
+    {
+      "name": "usb-descriptor-dispatch",
+      "startVA": "0x2c94",
+      "endVAExclusive": "0x2ce0",
+      "startFile": "0xc94",
+      "endFileExclusive": "0xce0",
+      "sha256": "b26d2925e9edda98ab7e91a5888757dbd96e2a6f491c9f68f6542e804e89fd49",
+      "assembly": "usb-descriptor-dispatch.asm"
+    },
+    {
+      "name": "usb-get-report-dispatch",
+      "startVA": "0x2fda",
+      "endVAExclusive": "0x303e",
+      "startFile": "0xfda",
+      "endFileExclusive": "0x103e",
+      "sha256": "70a32c3c41b44eaa0ccfac2af7d8035926f04e8db27ad60518b78742d422264c",
+      "assembly": "usb-get-report-dispatch.asm"
+    },
+    {
+      "name": "usb-set-report-buffer",
+      "startVA": "0x303e",
+      "endVAExclusive": "0x305e",
+      "startFile": "0x103e",
+      "endFileExclusive": "0x105e",
+      "sha256": "ac24dadef000c38be97e7e3bacf2ba6b39156950c36032a3d6f0a3a6a82c3d86",
+      "assembly": "usb-set-report-buffer.asm"
+    },
+    {
+      "name": "checksum-and-store41",
+      "startVA": "0x3182",
+      "endVAExclusive": "0x31d0",
+      "startFile": "0x1182",
+      "endFileExclusive": "0x11d0",
+      "sha256": "41bd131d4589f9738c2e1776c47940d910df548b30f9736b5a5f3b872085775d",
+      "assembly": "checksum-and-store41.asm"
+    },
+    {
+      "name": "checksum-helper",
+      "startVA": "0x31d0",
+      "endVAExclusive": "0x3220",
+      "startFile": "0x11d0",
+      "endFileExclusive": "0x1220",
+      "sha256": "c3d0a68b868a98f482ffdea44e506f1526f5c5b3ca2577a1b02768bb878bcaee",
+      "assembly": "checksum-helper.asm"
+    },
+    {
+      "name": "get-feature-dispatch",
+      "startVA": "0x377e",
+      "endVAExclusive": "0x37a8",
+      "startFile": "0x177e",
+      "endFileExclusive": "0x17a8",
+      "sha256": "0085036b1708293eeb64fc007cf730ffbe666cebd366e46e7e3428aa7f206b84",
+      "assembly": "get-feature-dispatch.asm"
+    },
+    {
+      "name": "get-feature4",
+      "startVA": "0x37d0",
+      "endVAExclusive": "0x37de",
+      "startFile": "0x17d0",
+      "endFileExclusive": "0x17de",
+      "sha256": "4418496183acdb7bb570a0afb7f5de7ddc186b5f392eb5d665981c6ff7b4718e",
+      "assembly": "get-feature4.asm"
+    },
+    {
+      "name": "get-feature5",
+      "startVA": "0x37de",
+      "endVAExclusive": "0x37ee",
+      "startFile": "0x17de",
+      "endFileExclusive": "0x17ee",
+      "sha256": "f542df683ac73bfbb9388a5c67b5224c04fc138715548f3602c449581133c588",
+      "assembly": "get-feature5.asm"
+    },
+    {
+      "name": "get-feature6",
+      "startVA": "0x37ee",
+      "endVAExclusive": "0x380e",
+      "startFile": "0x17ee",
+      "endFileExclusive": "0x180e",
+      "sha256": "aadc958e6cc2bd721cbb81cbdda4a524b6ffb27d6e8eab962a0926ab2a672521",
+      "assembly": "get-feature6.asm"
+    },
+    {
+      "name": "get-feature9-version",
+      "startVA": "0x383a",
+      "endVAExclusive": "0x3850",
+      "startFile": "0x183a",
+      "endFileExclusive": "0x1850",
+      "sha256": "815d79f2db31dbf176b98f6e7390029bdceb38e5fae3378080d1c52473985d49",
+      "assembly": "get-feature9-version.asm"
+    },
+    {
+      "name": "set-feature-dispatch",
+      "startVA": "0x3896",
+      "endVAExclusive": "0x38b2",
+      "startFile": "0x1896",
+      "endFileExclusive": "0x18b2",
+      "sha256": "1eb060f23027512f075847bfc3df96c9365f153e9028a35273338e32ef27a1e8",
+      "assembly": "set-feature-dispatch.asm"
+    },
+    {
+      "name": "set-feature4",
+      "startVA": "0x38ca",
+      "endVAExclusive": "0x38e6",
+      "startFile": "0x18ca",
+      "endFileExclusive": "0x18e6",
+      "sha256": "6e52fc921493446e8db99ab9ac7ccc70dd2305c023516eafda754e964c79c05e",
+      "assembly": "set-feature4.asm"
+    },
+    {
+      "name": "set-feature5",
+      "startVA": "0x38e6",
+      "endVAExclusive": "0x3906",
+      "startFile": "0x18e6",
+      "endFileExclusive": "0x1906",
+      "sha256": "8bb43b1b763a242f0e7778ef7374e49c76e2af050d5b3b4bc6ee79418316bae0",
+      "assembly": "set-feature5.asm"
+    },
+    {
+      "name": "set-feature6",
+      "startVA": "0x3906",
+      "endVAExclusive": "0x3924",
+      "startFile": "0x1906",
+      "endFileExclusive": "0x1924",
+      "sha256": "d0e618230839b1384e92b23c1a6c3da35c5605f7b811c997be33d824054d8356",
+      "assembly": "set-feature6.asm"
+    },
+    {
+      "name": "dpi-enable-mask-cycle",
+      "startVA": "0x4a16",
+      "endVAExclusive": "0x4ada",
+      "startFile": "0x2a16",
+      "endFileExclusive": "0x2ada",
+      "sha256": "fccf47add876f11fbde7ec4ecc22b809efb61a2037cd02ef6414f869a437fc3f",
+      "assembly": "dpi-enable-mask-cycle.asm"
+    },
+    {
+      "name": "settings-initialize",
+      "startVA": "0x70d6",
+      "endVAExclusive": "0x7130",
+      "startFile": "0x50d6",
+      "endFileExclusive": "0x5130",
+      "sha256": "a155421f5dda6c47338b71ebee936d5fb442da2042cd42865f56785b8f189078",
+      "assembly": "settings-initialize.asm"
+    },
+    {
+      "name": "settings-activate",
+      "startVA": "0x7206",
+      "endVAExclusive": "0x727e",
+      "startFile": "0x5206",
+      "endFileExclusive": "0x527e",
+      "sha256": "236d7076d5365f8e23e370affd80f83d9459f66070338b1dd9fa6d588664f85c",
+      "assembly": "settings-activate.asm"
+    },
+    {
+      "name": "sensor-x-dpi-write",
+      "startVA": "0x910e",
+      "endVAExclusive": "0x919a",
+      "startFile": "0x710e",
+      "endFileExclusive": "0x719a",
+      "sha256": "e2b98e373f006bb26bf9674f7e9a564598fec181adc4dbeab43353202b8accf2",
+      "assembly": "sensor-x-dpi-write.asm"
+    },
+    {
+      "name": "sensor-x-stage-select",
+      "startVA": "0x8bb6",
+      "endVAExclusive": "0x8c00",
+      "startFile": "0x6bb6",
+      "endFileExclusive": "0x6c00",
+      "sha256": "eecdc730251a30a7a9490c444e21451e4403b38a83696bc6ae9ddc5785e1c561",
+      "assembly": "sensor-x-stage-select.asm"
+    },
+    {
+      "name": "polling-code-application",
+      "startVA": "0x322c",
+      "endVAExclusive": "0x326e",
+      "startFile": "0x122c",
+      "endFileExclusive": "0x126e",
+      "sha256": "96f735c99bc8c00c5d4e12a934a95db50a7638f35ef53e14f642bb8e8556197b",
+      "assembly": "polling-code-application.asm"
+    },
+    {
+      "name": "default-settings-copy",
+      "startVA": "0x7130",
+      "endVAExclusive": "0x717e",
+      "startFile": "0x5130",
+      "endFileExclusive": "0x517e",
+      "sha256": "a3605dac3e74bdc7dd23fb1fa7bae8da165f66776dcba1263bc20710b425aca1",
+      "assembly": "default-settings-copy.asm"
+    },
+    {
+      "name": "profile-extra-byte-storage",
+      "startVA": "0x6fd0",
+      "endVAExclusive": "0x7036",
+      "startFile": "0x4fd0",
+      "endFileExclusive": "0x5036",
+      "sha256": "8e48c52b5dfd571c8b6ba3f75c5473244d122a2a2682c90dce5ebb94da00f938",
+      "assembly": "profile-extra-byte-storage.asm"
+    }
+  ],
+  "findings": [
+    {
+      "id": "original-descriptor",
+      "status": "proven-original-bytes",
+      "fact": "VID1e7d/PID2e24; interface0 report descriptor273B; sole Feature root is top-level usagePage11 usage0; IDs4/5/6/9 payload2/3/40/5. IDs8/13/26/27 each1025 payload.",
+      "anchors": [
+        "0x7514",
+        "0x7526",
+        "0x73be",
+        "0x7454"
+      ]
+    },
+    {
+      "id": "report5-native-four-bytes",
+      "status": "proven-original-instructions",
+      "fact": "GET5 constructs numbered [5,4,current-profile-byte,opaque-byte]; fourth byte retained with unknown semantic meaning.",
+      "anchors": [
+        "VA0x22cc",
+        "VA0x377e",
+        "VA0x37de"
+      ]
+    },
+    {
+      "id": "firmware-identity9",
+      "status": "proven-original-instructions",
+      "fact": "GET9 constructs numbered [9,6,0x75,dynamic-byte,6,1]. version117 matches retained upgrade INI. The dynamic byte meaning is unknown. USB bcdDevice0x0100 is not a firmware1.17 gate.",
+      "anchors": [
+        "VA0x383a",
+        "VA0x388c",
+        "0x7514"
+      ]
+    },
+    {
+      "id": "feature4-read-bank",
+      "status": "proven-original-instructions",
+      "fact": "SET4 stores native byte1 low nibble as the read profile, byte2 as request type and byte1 upper nibble separately. For type0x80 the >0x17 branch finishes with status1; GET6 uses stored read profile, while GET5 uses a separate active profile field. GET4 constructs [4,status,0].",
+      "anchors": [
+        "VA0x38ca",
+        "VA0x3b24",
+        "VA0x37d0",
+        "VA0x37ee"
+      ]
+    },
+    {
+      "id": "report6-store-checksum",
+      "status": "proven-original-instructions",
+      "fact": "SET6 copies41 numbered bytes into selected profile*41 RAM bank then recomputes bytes39/40 as little-endian sum of bytes0..38. GET6 copies41 bytes and regenerates this checksum. This proves checksum production, not rejection of a bad incoming checksum.",
+      "anchors": [
+        "VA0x3906",
+        "VA0x3182",
+        "VA0x31d0",
+        "VA0x37ee"
+      ]
+    },
+    {
+      "id": "enabled-dpi-mask",
+      "status": "proven-original-instructions",
+      "fact": "Settings native byte6 is consumed as five enabled-stage bits; cycling tests 1<<stage for stages0..4. Native byte17 is copied as active stage.",
+      "anchors": [
+        "VA0x4a16",
+        "VA0x4a44",
+        "VA0x4a9a",
+        "VA0x7206"
+      ]
+    },
+    {
+      "id": "stored-dpi-banks-and-axes",
+      "status": "partly-proven",
+      "fact": "Both five-byte arrays at native7..11 and12..16 are transported and preserved in the41B bank. Firmware sensor writes traced here consume native7..11. The second array is called Y by secondary libratbag; this firmware review does not establish independent Y hardware behavior or a coupling policy. Native DPI units/range are not independently established by this review.",
+      "anchors": [
+        "VA0x3182",
+        "VA0x7206",
+        "VA0x8bb6",
+        "VA0x918a"
+      ]
+    },
+    {
+      "id": "polling-opaque-bit",
+      "status": "proven-original-instructions",
+      "fact": "Native18 is split into low nibble and bit4; low nibble0/1/2/other selects8/4/2/1 scheduling intervals. Meaning and writability of bit4 are unresolved. Preserve or reject it; never clear it as though irrelevant.",
+      "anchors": [
+        "VA0x7250",
+        "VA0x322c"
+      ]
+    }
+  ],
+  "runtimeConflictsAtReview": [
+    {
+      "file": "lib/protocols/roccat-session.ts",
+      "fact": "The old usagePage<0xff00 rule rejects the original0b/0 root; a revised complete Feature-map gate must permit the original1025-byte reports rather than retain a1024-count ceiling."
+    },
+    {
+      "file": "lib/protocols/roccat-candidates.ts",
+      "fact": "The old Feature5 payload capacity2 contradicts original3."
+    },
+    {
+      "file": "lib/protocols/roccat-codec.ts",
+      "fact": "The old [5,3,profile] reply contradicts original [5,4,profile,opaque]."
+    }
+  ],
+  "webhidQualification": {
+    "localReport": ".mouselab-local/strengthen-goal-20261021/roccat-native/webhid-admission.md",
+    "policy": "Exact000b/0000 root is not always protected in pinned Chromium; surviving browser root/report bit totals must be checked. Protected siblings may be removed, and item segmentation may differ. No broad vendor-page exception.",
+    "chromiumRevision": "44a2fbaa05ff6ee65e502e566be4cb7224e92fe5",
+    "officialSource": "https://github.com/chromium/chromium/blob/44a2fbaa05ff6ee65e502e566be4cb7224e92fe5/services/device/public/cpp/hid/hid_report_utils.cc#L36-L67"
+  },
+  "limitations": [
+    "Static source evidence only: no device, firmware or vendor program was executed; no hardware or cross-OS browser acceptance is established.",
+    "The original updater filename and INI version identify this retained firmware, not every Kone EMP release.",
+    "Fourth GET5 byte and dynamic GET9 byte are opaque; no semantic defaults are assigned.",
+    "No new DPI table, Y-only control, polling bit4 write, profile-switch or firmware-write capability is established.",
+    "Synthetic tests establish software behavior against source-derived packets; physical WebHID operation remains unverified."
+  ],
+  "implementation": {
+    "status": "implemented-with-synthetic-validation",
+    "adapterId": "roccat-kone-emp-config",
+    "scope": "Only original top-level000b/0000 full Feature map and complete1.17 Feature9 identity; existing scalar/stage DPI, stage selection and polling scope retained. No new Y-only/table/bit4 controls.",
+    "snapshot": "GET9,GET5,SET4(read selector),GET4(ready),GET6,GET5,GET9; repeated twice. Complete settings41/profile4/identity6 retained and compared. Full firmware identity pinned for the owned session.",
+    "validation": [
+      {
+        "command": "node --test tests/hid-roccat.test.mjs tests/hid-roccat-native-contract.test.mjs",
+        "tests": 59,
+        "pass": 59,
+        "exitCode": 0
+      },
+      {
+        "command": "npx eslint lib/protocols/roccat-candidates.ts lib/protocols/roccat-codec.ts lib/protocols/roccat-session.ts tests/hid-roccat.test.mjs tests/hid-roccat-native-contract.test.mjs tests/helpers/roccat-native-device.mjs",
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "command": "npx tsc --noEmit --incremental false",
+        "exitCode": 0
+      }
+    ],
+    "cancellationRegression": {
+      "trigger": "Cancel queued from the last Feature9 completion, after transport check and before snapshot publication",
+      "before": "connect/read/write/no-op returned success after cancellation; connect/read/write could emit statechange after disconnect",
+      "after": "final state projection validates current ownership/connection before either publication or no-op return",
+      "tests": 4,
+      "baselineFail": 4,
+      "fixedPass": 4,
+      "rawBefore": ".mouselab-local/strengthen-goal-20261021/roccat-native/firmware/publication-cancel-before.jsonl",
+      "rawAfter": ".mouselab-local/strengthen-goal-20261021/roccat-native/firmware/publication-cancel-after.jsonl"
+    },
+    "sourceHashes": {
+      "lib/protocols/roccat-candidates.ts": "a594418cab6494f6616e9ce2a9ac2c881af78dbe0bae20e1c3319dbfd9c48e5a",
+      "lib/protocols/roccat-codec.ts": "d8db0b254ee840af48e243f3ee646a12aa82d322668d44766afcdb422b5bd2e1",
+      "lib/protocols/roccat-session.ts": "76e7a4536ec83b7a83599ec12d90833775aaf85634cd5966cc107296c320aaaf",
+      "tests/hid-roccat.test.mjs": "e5c21a760468fdc35453c31cb9834dd1700655c88a70b7a76295a542348efb28",
+      "tests/hid-roccat-native-contract.test.mjs": "d850953de5fcfd2ecdce0c32b3401f035da05b4680d8bfecd13452bf29016fba",
+      "tests/helpers/roccat-native-device.mjs": "6a474d5e145795d46ae8b5ea4dbdb0e40ef3068ce3958fc3ef0a2bab336961f1"
+    }
+  },
+  "reproduce": "/Users/milo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 .mouselab-local/strengthen-goal-20261021/roccat-native/firmware/verify-source.py"
+}

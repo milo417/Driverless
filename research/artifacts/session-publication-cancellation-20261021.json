@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-21",
+  "status": "integrated and verified",
+  "finding": "Synchronous statechange cancellation previously allowed already-terminated sessions to resolve connect/read/write/no-op successfully.",
+  "scope": "Nine session implementations introduced or expanded in this goal; three existing guarded sessions are negative controls.",
+  "baseline": {
+    "cases": 36,
+    "pass": 6,
+    "fail": 30,
+    "log": ".mouselab-local/strengthen-goal-20261021/publication-audit/regression-baseline.log"
+  },
+  "preparedOverlay": {
+    "cases": 36,
+    "pass": 36,
+    "fail": 0,
+    "log": ".mouselab-local/strengthen-goal-20261021/publication-audit/prepared-tests.log",
+    "loader": "Vite pre-load overlay serves prepared text at original module paths; production files were unchanged."
+  },
+  "files": [
+    {
+      "path": "lib/protocols/steelseries-prime-mini-session.ts",
+      "beforeSha256": "78312b63e28dda07b6b53709c7c5cf78e508d576d6c52858b66a3a553faab768",
+      "preparedSha256": "d51523ed59593e3eb9e1b6d51d3761424c80949faa3e9091db01590ee3122835",
+      "integratedSha256": "d51523ed59593e3eb9e1b6d51d3761424c80949faa3e9091db01590ee3122835"
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-wired-session.ts",
+      "beforeSha256": "82890269e962e5e773fc4ca0a24d69d8e17ca4abb7036d69f6461e3538b64fd9",
+      "preparedSha256": "e07b47326af01e2b389979d20431fc55e029d8f694a3f30bf2142662ce7c6c82",
+      "integratedSha256": "e07b47326af01e2b389979d20431fc55e029d8f694a3f30bf2142662ce7c6c82"
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-plus-session.ts",
+      "beforeSha256": "8f0d9a0a27a5015603d2193b7f535252383be99d47663ec05443aac6cfea2dc5",
+      "preparedSha256": "264a881251923333c8ec5ca6c35b4bd2f27e672e220ccb6b279a388521efd8b7",
+      "integratedSha256": "264a881251923333c8ec5ca6c35b4bd2f27e672e220ccb6b279a388521efd8b7"
+    },
+    {
+      "path": "lib/protocols/steelseries-rival3-gen2-session.ts",
+      "beforeSha256": "fbecef2522c4f9dbd297c496214e22caf23a16ca9fd634ab3d430567d76e7fa5",
+      "preparedSha256": "55bfe4c2e1ad22a1e5f552903396af7c0571e027ade4b0bf3b592f0350a28679",
+      "integratedSha256": "9d958e96f4b5bc980e4aa92856cf7ff8e48bd5fa98b431e255d9c110b0d0c6e6"
+    },
+    {
+      "path": "lib/protocols/steelseries-rival5-session.ts",
+      "beforeSha256": "3a0989b533458bcf3a4c89caf76a268545b8c2ac5ddb7b75afdff8ab0c32ead8",
+      "preparedSha256": "87587b4a3db4a481e46c2b5e702ddb5c50a3093e39afc4ce78a5138279bb531c",
+      "integratedSha256": "87587b4a3db4a481e46c2b5e702ddb5c50a3093e39afc4ce78a5138279bb531c"
+    },
+    {
+      "path": "lib/protocols/moddomouse-native-session.ts",
+      "beforeSha256": "ff04123e30ffbb9c2203acba718f46bd0e4c82477d8a835e80e83b0de9c6ab7b",
+      "preparedSha256": "6433ada8a98412ba4439ae9ba94581a0379217de851cf0b988463e7c5759fbc6",
+      "integratedSha256": "352d0002d391c336f63b29a45eff16aa66fcbc71a46e21c93a8c1bead1690b09"
+    },
+    {
+      "path": "lib/protocols/wallhack-info-session.ts",
+      "beforeSha256": "ed7f8a66f7ad314b0ca2351cdae1e4ea2c48293b653e8c85614bb29945ebe023",
+      "preparedSha256": "0b9907c346fd6ca09d03bf759b5e411e5d4e362e17ff6feae2579975538a12fe",
+      "integratedSha256": "0b9907c346fd6ca09d03bf759b5e411e5d4e362e17ff6feae2579975538a12fe"
+    },
+    {
+      "path": "lib/protocols/inzone-info-session.ts",
+      "beforeSha256": "5e978ab28bd2ec9e2c812bb59182d3b9ade1d7b941eb6e48310cac173261b70e",
+      "preparedSha256": "cc79682f727e062a8308e7e64dbf5de0c69ef1374fa14f5f6729cac8cfa0eebc",
+      "integratedSha256": "cc79682f727e062a8308e7e64dbf5de0c69ef1374fa14f5f6729cac8cfa0eebc"
+    },
+    {
+      "path": "lib/protocols/glorious-v2pro-session.ts",
+      "beforeSha256": "e2729a27eb012db2789e0830c55513e38fccdc3013fc706ce80ee5e6e03ea187",
+      "preparedSha256": "2a92f4639af263a5debac1517986de091ed34e257856b00b2c89a8a3e853deed",
+      "integratedSha256": "2a92f4639af263a5debac1517986de091ed34e257856b00b2c89a8a3e853deed"
+    }
+  ],
+  "hardwareIO": false,
+  "protocolChanges": false,
+  "integratedTests": {
+    "tests": 36,
+    "pass": 36,
+    "fail": 0,
+    "skip": 0,
+    "log": ".mouselab-local/strengthen-goal-20261021/publication-audit/integrated-tests.log"
+  },
+  "regression": "tests/hid-publication-cancel.test.mjs",
+  "scopeNote": "Gen2 and moddo integrated hashes also include separately documented button extensions; the cancellation fix itself adds only a post-publication liveness check."
+}

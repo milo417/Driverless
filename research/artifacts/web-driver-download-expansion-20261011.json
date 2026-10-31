@@ -1,0 +1,645 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-11T06:03:50.983427+00:00",
+  "scope": "Downloaded webpage-driver resources for offline inspection, not an installer or a verified runnable offline site. Manufacturer-linked, desktop-embedded and community projects remain distinguished by provenance.",
+  "counts": {
+    "files": 1524,
+    "uniqueContentHashes": 1423,
+    "bytes": 224161491,
+    "kinds": {
+      "html": 90,
+      "javascript": 1108,
+      "source-map": 55,
+      "css": 82,
+      "json": 89,
+      "wasm": 5,
+      "typescript": 95
+    },
+    "previousWebContentMatches": 126,
+    "excludedRecords": 495,
+    "hashMismatches": 0
+  },
+  "sourceGroups": [
+    {
+      "sourceGroup": "aj139-v2-mc",
+      "files": 12,
+      "bytes": 1017461,
+      "kinds": {
+        "html": 1,
+        "javascript": 10,
+        "css": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "aj199-t520",
+      "files": 15,
+      "bytes": 982448,
+      "kinds": {
+        "html": 1,
+        "javascript": 13,
+        "css": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ajazz",
+      "files": 2,
+      "bytes": 20610,
+      "kinds": {
+        "html": 2
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "ajazz-3950",
+      "files": 13,
+      "bytes": 1262759,
+      "kinds": {
+        "html": 1,
+        "javascript": 11,
+        "css": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ajazz-ai",
+      "files": 110,
+      "bytes": 3611213,
+      "kinds": {
+        "html": 1,
+        "javascript": 108,
+        "css": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ajazz-aj159v2",
+      "files": 220,
+      "bytes": 4654137,
+      "kinds": {
+        "html": 1,
+        "javascript": 214,
+        "css": 5
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ajazz-nearlink",
+      "files": 15,
+      "bytes": 1918791,
+      "kinds": {
+        "html": 1,
+        "javascript": 7,
+        "css": 7
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ajazz-official",
+      "files": 1,
+      "bytes": 23507,
+      "kinds": {
+        "html": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ajazz-t520pro",
+      "files": 3,
+      "bytes": 2960715,
+      "kinds": {
+        "html": 1,
+        "javascript": 1,
+        "css": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ajazz-yjx",
+      "files": 12,
+      "bytes": 883713,
+      "kinds": {
+        "html": 1,
+        "javascript": 10,
+        "css": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "atk",
+      "files": 117,
+      "bytes": 18150216,
+      "kinds": {
+        "html": 3,
+        "javascript": 47,
+        "json": 56,
+        "css": 10,
+        "wasm": 1
+      },
+      "branches": [
+        "native-gaps"
+      ]
+    },
+    {
+      "sourceGroup": "dareu",
+      "files": 38,
+      "bytes": 4552588,
+      "kinds": {
+        "html": 6,
+        "javascript": 30,
+        "json": 2
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "darmoshark",
+      "files": 6,
+      "bytes": 450277,
+      "kinds": {
+        "html": 6
+      },
+      "branches": [
+        "native-gaps"
+      ]
+    },
+    {
+      "sourceGroup": "eweadn-new",
+      "files": 207,
+      "bytes": 43776470,
+      "kinds": {
+        "html": 1,
+        "javascript": 59,
+        "source-map": 52,
+        "typescript": 95
+      },
+      "branches": [
+        "eweadn-dynamic",
+        "eweadn-recovered-mouse-sdk"
+      ]
+    },
+    {
+      "sourceGroup": "fantech",
+      "files": 8,
+      "bytes": 2220545,
+      "kinds": {
+        "html": 2,
+        "javascript": 6
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "gravastar",
+      "files": 23,
+      "bytes": 4543836,
+      "kinds": {
+        "html": 2,
+        "javascript": 21
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "hyperx",
+      "files": 1,
+      "bytes": 711068,
+      "kinds": {
+        "html": 1
+      },
+      "branches": [
+        "native-gaps"
+      ]
+    },
+    {
+      "sourceGroup": "ipi",
+      "files": 66,
+      "bytes": 15266943,
+      "kinds": {
+        "json": 2,
+        "html": 7,
+        "css": 9,
+        "javascript": 48
+      },
+      "branches": [
+        "web-supplement"
+      ]
+    },
+    {
+      "sourceGroup": "ipi-center",
+      "files": 19,
+      "bytes": 1680124,
+      "kinds": {
+        "html": 1,
+        "javascript": 17,
+        "css": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ipi-controlhub",
+      "files": 4,
+      "bytes": 2973118,
+      "kinds": {
+        "html": 1,
+        "javascript": 1,
+        "css": 2
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ipi-official",
+      "files": 1,
+      "bytes": 32723,
+      "kinds": {
+        "html": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "irok",
+      "files": 2,
+      "bytes": 55884,
+      "kinds": {
+        "html": 1,
+        "javascript": 1
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "lamzu",
+      "files": 51,
+      "bytes": 20275834,
+      "kinds": {
+        "html": 2,
+        "javascript": 26,
+        "json": 12,
+        "css": 11
+      },
+      "branches": [
+        "native-other"
+      ]
+    },
+    {
+      "sourceGroup": "mchose",
+      "files": 91,
+      "bytes": 14214064,
+      "kinds": {
+        "html": 2,
+        "javascript": 88,
+        "json": 1
+      },
+      "branches": [
+        "native-gaps"
+      ]
+    },
+    {
+      "sourceGroup": "motospeed",
+      "files": 2,
+      "bytes": 229419,
+      "kinds": {
+        "html": 2
+      },
+      "branches": [
+        "web-supplement"
+      ]
+    },
+    {
+      "sourceGroup": "mouse-lunafury",
+      "files": 10,
+      "bytes": 6939700,
+      "kinds": {
+        "html": 1,
+        "javascript": 3,
+        "source-map": 2,
+        "css": 4
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "mouseflash",
+      "files": 7,
+      "bytes": 96802,
+      "kinds": {
+        "html": 1,
+        "javascript": 5,
+        "css": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "nacodex",
+      "files": 15,
+      "bytes": 995983,
+      "kinds": {
+        "html": 1,
+        "javascript": 13,
+        "css": 1
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "ninjutso",
+      "files": 54,
+      "bytes": 5628120,
+      "kinds": {
+        "html": 4,
+        "json": 1,
+        "javascript": 32,
+        "css": 17
+      },
+      "branches": [
+        "native-gaps"
+      ]
+    },
+    {
+      "sourceGroup": "noir",
+      "files": 14,
+      "bytes": 934054,
+      "kinds": {
+        "html": 1,
+        "javascript": 13
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "pwnage",
+      "files": 30,
+      "bytes": 12247224,
+      "kinds": {
+        "html": 5,
+        "javascript": 13,
+        "wasm": 4,
+        "json": 7,
+        "css": 1
+      },
+      "branches": [
+        "native-other",
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "rawm",
+      "files": 26,
+      "bytes": 19791367,
+      "kinds": {
+        "html": 4,
+        "javascript": 18,
+        "json": 4
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "rexus",
+      "files": 53,
+      "bytes": 5311583,
+      "kinds": {
+        "html": 5,
+        "javascript": 44,
+        "css": 4
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "ryunix",
+      "files": 29,
+      "bytes": 5976980,
+      "kinds": {
+        "html": 3,
+        "javascript": 26
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "scyrox",
+      "files": 1,
+      "bytes": 226817,
+      "kinds": {
+        "html": 1
+      },
+      "branches": [
+        "native-gaps"
+      ]
+    },
+    {
+      "sourceGroup": "sprime",
+      "files": 14,
+      "bytes": 1618006,
+      "kinds": {
+        "html": 2,
+        "javascript": 12
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "teevolution",
+      "files": 12,
+      "bytes": 3966173,
+      "kinds": {
+        "html": 5,
+        "javascript": 5,
+        "json": 2
+      },
+      "branches": [
+        "web-discovery",
+        "web-supplement"
+      ]
+    },
+    {
+      "sourceGroup": "titan-elite",
+      "files": 14,
+      "bytes": 1207732,
+      "kinds": {
+        "html": 1,
+        "javascript": 13
+      },
+      "branches": [
+        "web-supplement"
+      ]
+    },
+    {
+      "sourceGroup": "umd",
+      "files": 16,
+      "bytes": 1416999,
+      "kinds": {
+        "html": 1,
+        "javascript": 12,
+        "css": 3
+      },
+      "branches": [
+        "extra-panels"
+      ]
+    },
+    {
+      "sourceGroup": "valkyrie",
+      "files": 125,
+      "bytes": 7136614,
+      "kinds": {
+        "html": 2,
+        "javascript": 123
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "vaxee",
+      "files": 61,
+      "bytes": 1038735,
+      "kinds": {
+        "html": 1,
+        "javascript": 57,
+        "json": 2,
+        "source-map": 1
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    },
+    {
+      "sourceGroup": "vgn",
+      "files": 2,
+      "bytes": 3116634,
+      "kinds": {
+        "html": 1,
+        "javascript": 1
+      },
+      "branches": [
+        "native-gaps"
+      ]
+    },
+    {
+      "sourceGroup": "vxe",
+      "files": 1,
+      "bytes": 1275,
+      "kinds": {
+        "html": 1
+      },
+      "branches": [
+        "native-gaps"
+      ]
+    },
+    {
+      "sourceGroup": "zaopin",
+      "files": 1,
+      "bytes": 42230,
+      "kinds": {
+        "html": 1
+      },
+      "branches": [
+        "web-discovery"
+      ]
+    }
+  ],
+  "archive": {
+    "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/driver-expansion-20261011/exports/web-driver-resources-20261011.zip",
+    "bytes": 56917414,
+    "sha256": "1b8a15070e1ac1d1d548dea5e4ab3265dfac04df829f3992923d8b4c3864064e",
+    "zipCrcVerified": true
+  },
+  "fullIndex": {
+    "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/driver-expansion-20261011/exports/web-download-index.json",
+    "sha256": "aa00f9b60072e0605f2e3980829f4907283fed22f2247bb721a14d5e6589c7d0"
+  },
+  "manifests": [
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/manifest.json",
+      "sha256": "5a7042ee3e188a4290f6cc0b3a7c9b3cf43b58961089bd9f9cff76fbbefed197"
+    },
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/extra-panels/manifest.json",
+      "sha256": "952a5e85d66fb2ac08b9f208111d1d49cccf060724f00b62548911433af8d1ce"
+    },
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/web-discovery/manifest.json",
+      "sha256": "961526696246ea0236f214ab4ddf6ad6077e8598889634d9c85a1b8a6e399606"
+    },
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/native-gaps/web-export-files.json",
+      "sha256": "2a32ea61febffebfe3ed93e927c3c8cbd4d30f55fc465ce4854797e08ebcbe1b"
+    },
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/native-gaps/manifest.json",
+      "sha256": "29d74f37328d25f27f0af38ed258efa7a874e4f9e026bb81216a69b4c3da52b2"
+    },
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/native-other/web-export-files.json",
+      "sha256": "d22e9d5236448a6e20398dd59c4339a136e1cc9e2f93f2ce7d91485e1ce4f011"
+    },
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/native-other/manifest.json",
+      "sha256": "414fb469ef515825837924763688ef600d316a3380a157135542d984bec1bb6c"
+    },
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/web-supplement/web-export-files.json",
+      "sha256": "664c1a4d795779c5bedcaa73aef6b50f76fb744ef6b92560c90580c1afeb8104"
+    },
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/web-supplement/manifest.json",
+      "sha256": "cddc8752b28b1cfc637f342c3d7d9eac81bbc8dd209d1b22916b6e07fafb6f45"
+    },
+    {
+      "path": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/index.json",
+      "sha256": "f4e44b03b458a7794183ad08bb61f0254fd87b24e0105222cf58df4d2c14c5dd"
+    }
+  ],
+  "nativePackages": {
+    "downloadedResponses": 23,
+    "uniqueContentHashes": 22,
+    "bytes": 664893475,
+    "sha256Verified": true,
+    "macOSNewInstallerDownloaded": false
+  },
+  "communitySourceRepos": {
+    "downloaded": 14,
+    "manifest": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/driver-expansion-20261011/open-source/manifest.json"
+  }
+}

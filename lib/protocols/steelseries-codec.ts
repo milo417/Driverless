@@ -52,8 +52,10 @@ export function encodeSteelSeriesDpiTable(config:SteelSeriesConfig,stages:readon
   if (!Array.isArray(stages) || stages.length<1 || stages.length>5 || table[3]>stages.length) throw new Error('Keep the active SteelSeries stage within the new table.');
   for (let index=0;index<stages.length;index++) {
     const stage=stages[index];
-    if (!stage || stage.x!==stage.y) throw new Error('SteelSeries Rival 3 requires linked DPI values.');
-    table[4+index]=steelSeriesDpiCode(stage.x);
+    if (!stage) throw new Error('SteelSeries Rival 3 requires linked DPI values.');
+    const {x,y}=stage;
+    if (x!==y) throw new Error('SteelSeries Rival 3 requires linked DPI values.');
+    table[4+index]=steelSeriesDpiCode(x);
   }
   table[2]=stages.length;
   const frame=Uint8Array.from(table);frame[0]=0x0b;

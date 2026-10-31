@@ -1,45 +1,19 @@
-import type {HidApi, HidCollection, HidDevice, HidReport} from '../hid';
-import type {DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch} from './runtime';
+import { type ScyroxAdapterMatch, matchScyroxAdapter } from './scyrox-match';
+export { type ScyroxAdapterMatch, matchScyroxAdapter } from './scyrox-match';
+import type { HidApi, HidDevice } from '../hid';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
 import type {DeviceKeyboardBinding,DeviceMacroBinding,DeviceMacroEvent,DeviceSettingGroup} from './settings-types';
 import {canApplyHardwareCommand,type HardwareCommand} from './hardware-commands';
 import {decodeScyroxMacro,encodeScyroxMacroBinding,encodeScyroxMacroEvents,encodeScyroxMacroWrite,scyroxMacroBinding,scyroxMacroCapabilities,scyroxMacroSnapshot} from './scyrox-macro-codec';
 import {createHidCloser} from './hid-close';
 import {decodeScyroxBattery, decodeScyroxFirmware, decodeScyroxInfoReply} from './scyrox-info-codec';
-import {SCYROX_CANDIDATES, SCYROX_SOURCE, SCYROX_CONFIG_SOURCE, SCYROX_SENSOR_SOURCE, SCYROX_SLEEP_CODES, findScyroxModel, scyroxLod, type ScyroxModel} from './scyrox-candidates';
+import { SCYROX_SLEEP_CODES, findScyroxModel, scyroxLod, type ScyroxModel } from './scyrox-candidates';
 import {decodeEepromProfileResponse, decodeEepromResponse, encodeEepromHandshake, encodeEepromRate, encodeEepromRead, encodeEepromSimple, updateEepromScalar} from './eeprom16-codec';
-import {SCYROX_ADDRESS as A, SCYROX_DPI_BRIGHTNESS_CODES, decodeScyroxSnapshot, encodeScyroxDpi, encodeScyroxDpiColor, encodeScyroxWrite, scyroxAngleTune, scyroxDpiColor, scyroxDpiEffect, scyroxDpiValid, scyroxDpiValues, scyroxScalar, scyroxSnapshotKey, scyroxStageCountOptions, type ScyroxSnapshot} from './scyrox-codec';
+import {SCYROX_ADDRESS as A, SCYROX_DPI_BRIGHTNESS_CODES, decodeScyroxSnapshot, encodeScyroxDpi, encodeScyroxDpiColor, encodeScyroxWrite, scyroxAngleTune, scyroxDpiColor, scyroxDpiEffect, captureScyroxDpiTable, scyroxDpiTableWritable, scyroxDpiValid, scyroxDpiValues, scyroxScalar, scyroxSnapshotKey, scyroxStageCountOptions, type ScyroxSnapshot} from './scyrox-codec';
 import {SCYROX_BUTTON_ACTIONS,SCYROX_MEDIA_ACTIONS,SCYROX_KEYBOARD_USAGES,SCYROX_KEYBOARD_MODIFIERS,encodeScyroxButtonRecord,encodeScyroxKeyboard,encodeScyroxMedia,encodeScyroxShortcutWrite,scyroxButtonCurrent,scyroxButtonKeepsLeft,scyroxButtonRecord,validScyroxKeyboard} from './scyrox-button-codec';
 
 interface OutputDevice extends HidDevice, EventTarget {opened: boolean; open(): Promise<void>; close(): Promise<void>; sendReport(id: number, data: BufferSource): Promise<void>}
 export interface ScyroxSessionOptions extends MouseSessionOptions {settleMs?: number}
-export interface ScyroxAdapterMatch extends RuntimeAdapterMatch {adapterId: 'scyrox-config'}
-function reportSize(report: HidReport): number {
-  if (!report || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (!item || !Number.isInteger(item.reportSize) || item.reportSize < 1 || item.reportSize > 32 || !Number.isInteger(item.reportCount) || item.reportCount < 1 || item.reportCount > 1024) return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
-}
-export function matchScyroxAdapter(device: HidDevice): ScyroxAdapterMatch | null {
-  const candidate = SCYROX_CANDIDATES.find(row => row.vendorId === device?.vendorId && row.productId === device?.productId);
-  if (!candidate || !Array.isArray(device.collections) || !device.collections.length) return null;
-  const queue: {node: HidCollection; depth: number; protectedAncestor: boolean}[] = device.collections.map(node => ({node, depth: 0, protectedAncestor: false}));
-  let count = 0, inputs = 0, outputs = 0, channels = 0;
-  while (queue.length) {
-    const {node, depth, protectedAncestor} = queue.shift()!;
-    if (++count > 64 || depth > 8 || !node || !Array.isArray(node.children) || !Array.isArray(node.inputReports) || !Array.isArray(node.outputReports) || !Number.isInteger(node.usagePage) || node.usagePage < 0 || node.usagePage > 65535) return null;
-    const ins = node.inputReports.filter(report => report?.reportId === 8), outs = node.outputReports.filter(report => report?.reportId === 8);
-    inputs += ins.length; outputs += outs.length;
-    // The Scyrox bundle tests the unique input/output report pair rather than
-    // a particular vendor usage page. Keep the vendor-only ancestry gate.
-    if (!protectedAncestor && node.usagePage >= 0xff00 && node.inputReports.length === 1 && node.outputReports.length === 1 && ins.length === 1 && outs.length === 1 && reportSize(ins[0]) === 16 && reportSize(outs[0]) === 16) channels++;
-    queue.push(...node.children.map(child => ({node: child, depth: depth + 1, protectedAncestor: protectedAncestor || node.usagePage < 0xff00})));
-  }
-  if (channels !== 1 || inputs !== 1 || outputs !== 1) return null;
-  return {...candidate, adapterId: 'scyrox-config', discovery: 'protocol-handshake', hardwareVerified: false, writeMode: 'read-only', evidence: [SCYROX_SOURCE, SCYROX_CONFIG_SOURCE, SCYROX_SENSOR_SOURCE]};
-}
 const owners = new WeakMap<object, symbol>();
 const errorOf = (error: unknown): Error => error instanceof Error ? error : new Error(String(error));
 const equal = (a: Uint8Array, b: Uint8Array): boolean => a.length === b.length && a.every((value, index) => value === b[index]);
@@ -72,6 +46,10 @@ class ScyroxSession extends EventTarget implements MouseSession {
       else p.resolve(decodeEepromResponse(e.data, p.request));
     } catch (error) {this.stop(errorOf(error));}
   };
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('Scyrox device closed before publication.');
+  }
   private check(): void {
     if (this.terminal) throw this.terminal;
     if (!this.consent) throw new Error('Confirm access before reading Scyrox settings.');
@@ -219,6 +197,7 @@ class ScyroxSession extends EventTarget implements MouseSession {
     const state: DeviceRuntimeState = {adapterId: this.match.adapterId, model: model.sensor === '3950' ? model.model : `${model.model} (MID ${this.mid})`, connection: this.match.connection,
       protocolVersion: `Scyrox EEPROM report 8 / PAW${model.sensor}`, settingsTarget: `CID 62 / MID ${this.mid} / ${snapshot.profile === null ? 'fixed profile' : `profile ${snapshot.profile}`}`, hardwareVerified: false, writeMode: 'experimental-device',
       dpi: {current: stages[snapshot.active].x, min: model.sensor === '3950' ? 50 : 1, max: model.maxDpi, step: model.sensor === '3950' ? 50 : 1, axes: 'xy', editableStages: stages.map((_, i) => i + 1), ...(values ? {values} : {})},
+      ...(scyroxDpiTableWritable(snapshot, model) ? {dpiTable: {min: model.sensor === '3950' ? 50 : 1, max: model.maxDpi, step: model.sensor === '3950' ? 50 : 1, axes: 'linked' as const, minStages: snapshot.count, maxStages: snapshot.count, ...(values ? {values} : {})}} : {}),
       pollingRate: {current: snapshot.rate, options: this.rates()}, activeDpiStage: {current: snapshot.active + 1, options: stages.map((_, i) => i + 1)},
       ...(lodValue !== undefined ? {liftOffDistance: {current: lodValue, options: lod.map(([mm]) => mm)}} : {}),
       ...(debounce !== undefined && debounce <= model.maxDebounce ? {debounce: {current: debounce, min: 0, max: model.maxDebounce, step: 1}} : {}),
@@ -241,7 +220,7 @@ class ScyroxSession extends EventTarget implements MouseSession {
     state.macros=scyroxMacroCapabilities(snapshot.macros,snapshot.config);
     state.telemetry!.buttonAssignments=Array.from({length:6},(_,index)=>{const row=scyroxButtonRecord(snapshot.config,index+1)!;return {id:index+1,type:row.type,data:Array.from(row.raw.slice(1,3))};});
     this.snapshot = structuredClone(snapshot); this.state = structuredClone(state); this.refreshRequired = false;
-    this.dispatchEvent(new CustomEvent('statechange', {detail: structuredClone(state)})); return structuredClone(state);
+    this.checkOpen();this.dispatchEvent(new CustomEvent('statechange', {detail: structuredClone(state)}));this.checkOpen(); return structuredClone(state);
   }
   connect(): Promise<DeviceRuntimeState> {return this.enqueue(async () => {if (!this.owned) await this.open(); return this.publish(await this.readSnapshot(true));});}
   read(): Promise<DeviceRuntimeState> {return this.enqueue(async () => this.publish(await this.readSnapshot(true)));}
@@ -291,21 +270,49 @@ class ScyroxSession extends EventTarget implements MouseSession {
       }
       const expected = decodeScyroxSnapshot(config, extended, before.profile, model, before.shortcuts, before.macros);
       if (scyroxSnapshotKey(expected) === shown) return this.publish(before);
-      let intermediate = before;
-      for (const {address, data} of writes) {
-        const previous = address >= A.dpi3955 ? intermediate.dpi.slice(address - A.dpi3955, address - A.dpi3955 + data.length) : intermediate.config.slice(address, address + data.length);
-        if (equal(previous, data)) continue;
-        await this.bounded(() => this.device.sendReport(8, encodeScyroxWrite(address, data))); await this.delay();
-        // An acknowledgement or echoed write never proves persistence.
-        const readback = await this.query(encodeEepromRead(address, data.length)); if (!equal(readback, data)) throw new Error('Scyrox did not retain the requested setting.');
-        const nextConfig = intermediate.config.slice(), nextExtended = model.sensor === '3955' ? intermediate.dpi.slice() : new Uint8Array();
-        if (address >= A.dpi3955) nextExtended.set(data, address - A.dpi3955); else nextConfig.set(data, address);
-        const expectedIntermediate = decodeScyroxSnapshot(nextConfig, nextExtended, before.profile, model, before.shortcuts, before.macros);
-        intermediate = await this.readSnapshot(); if (scyroxSnapshotKey(intermediate) !== scyroxSnapshotKey(expectedIntermediate)) throw new Error('Scyrox readback changed another setting or profile.');
-      }
-      if (scyroxSnapshotKey(intermediate) !== scyroxSnapshotKey(expected)) throw new Error('Scyrox readback differs from the requested change.'); return this.publish(intermediate);
+      return this.applyWrites(before, writes, expected, model);
     });
   }
+  private async applyWrites(before: ScyroxSnapshot, writes: {address: number; data: Uint8Array}[], expected: ScyroxSnapshot, model: ScyroxModel): Promise<DeviceRuntimeState> {
+    let intermediate = before;
+    for (const {address, data} of writes) {
+      const previous = address >= A.dpi3955 ? intermediate.dpi.slice(address - A.dpi3955, address - A.dpi3955 + data.length) : intermediate.config.slice(address, address + data.length);
+      if (equal(previous, data)) continue;
+      await this.bounded(() => this.device.sendReport(8, encodeScyroxWrite(address, data))); await this.delay();
+      // An acknowledgement or echoed write never proves persistence.
+      const readback = await this.query(encodeEepromRead(address, data.length)); if (!equal(readback, data)) throw new Error('Scyrox did not retain the requested setting.');
+      const nextConfig = intermediate.config.slice(), nextExtended = model.sensor === '3955' ? intermediate.dpi.slice() : new Uint8Array();
+      if (address >= A.dpi3955) nextExtended.set(data, address - A.dpi3955); else nextConfig.set(data, address);
+      const expectedIntermediate = decodeScyroxSnapshot(nextConfig, nextExtended, before.profile, model, before.shortcuts, before.macros);
+      intermediate = await this.readSnapshot(); if (scyroxSnapshotKey(intermediate) !== scyroxSnapshotKey(expectedIntermediate)) throw new Error('Scyrox readback changed another setting or profile.');
+    }
+    if (scyroxSnapshotKey(intermediate) !== scyroxSnapshotKey(expected)) throw new Error('Scyrox readback differs from the requested change.'); return this.publish(intermediate);
+  }
+  setDpiTable(stages: {x: number; y: number}[], consent?: {confirm: true}): Promise<DeviceRuntimeState> {
+    // Pin private display state before touching any caller-controlled property.
+    const snapshot = this.snapshot, model = this.model, shown = snapshot ? scyroxSnapshotKey(snapshot) : undefined, count = snapshot?.count;
+    let copied: {x: number; y: number}[];
+    try {
+      if (consent?.confirm !== true) throw new Error('Confirm the Scyrox setting change.');
+      if (!snapshot || !model || !shown || count === undefined || this.refreshRequired || !scyroxDpiTableWritable(snapshot, model)) throw new Error('Scyrox complete DPI table is outside the confirmed write scope.');
+      copied = captureScyroxDpiTable(stages, count, model);
+    } catch (error) {return Promise.reject(error);}
+    return this.enqueue(async () => {
+      if (this.refreshRequired || !this.snapshot || scyroxSnapshotKey(this.snapshot) !== shown) throw new StaleSettings('Refresh Scyrox settings before applying this queued edit.');
+      const before = await this.readSnapshot();
+      if (scyroxSnapshotKey(before) !== shown || before.count !== count || !scyroxDpiTableWritable(before, model)) throw new StaleSettings('Scyrox settings changed since they were displayed. Refresh before editing.');
+      const config = before.config.slice(), extended = model.sensor === '3955' ? before.dpi.slice() : new Uint8Array(), writes: {address: number; data: Uint8Array}[] = [];
+      copied.forEach(({x, y}, index) => {
+        // Preserve alternate valid raw encodings of semantically unchanged rows.
+        if (x === before.stages[index].x && y === before.stages[index].y) return;
+        const data = encodeScyroxDpi(x, y, model), wide = model.sensor === '3955', address = (wide ? A.dpi3955 : A.dpi) + index * data.length;
+        if (wide) extended.set(data, index * data.length); else config.set(data, address);
+        writes.push({address, data});
+      });
+      return this.applyWrites(before, writes, decodeScyroxSnapshot(config, extended, before.profile, model, before.shortcuts, before.macros), model);
+    });
+  }
+
   setDpi(value: number, consent: {confirm: true}): Promise<DeviceRuntimeState> {return this.edit('dpi', value, consent);}
   setDpiStage(stage: number, value: number, consent: {confirm: true}): Promise<DeviceRuntimeState> {return this.edit('dpi', value, consent, stage);}
   setActiveDpiStage(stage: number, consent: {confirm: true}): Promise<DeviceRuntimeState> {return this.edit('stage', stage, consent);}

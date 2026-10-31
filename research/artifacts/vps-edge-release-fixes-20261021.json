@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "scope": "VPS page routes, configured edge capture upload, and API release startup",
+  "hardwareIO": false,
+  "deployed": false,
+  "sourcePins": {
+    "shared/site-routes.mjs": "b00a8d011d35eb321855d9d9649bd9ea3509a228617e9fd120d438d79b63cfc0",
+    "lib/docs-routes.ts": "be0ef4a5a985c2a0fa247b44c7627d1df6b7610b9ad702fb5ec67ffdcee21783",
+    "server/vps.mjs": "c1257db1809bfb9264f91bb999898563ce35305da14121b06adebf190b88a22d",
+    "server/vps.test.mjs": "92b6d0d6b3f4ed12e3f4688ff1b4611bab8a3b364acd72020badb8ba6a557e60",
+    "vps/entry.tsx": "d3425819f1e4943e87c7bc0cd3f0e6b21bd13ead9d326398fd5b8b45938e55d6",
+    "vps/route-status.tsx": "36969970d8455321c20bda15adec7d6d6cba7f7ff325af0f9c2665e02cb4a944",
+    "tests/vps-routing.test.mjs": "689a1d3ed9bfe3884e28dcc31d9fb2a7672359274fc9d3346aaffff67fd501e9",
+    "worker/edge.ts": "7dcee0a571a316d86b3e72aa0e43f95d3b4e40671f16ff5020de141132cf705d",
+    "tests/edge-security.test.mjs": "e8eb7f24a442766a2ba48fc3e183024ba6d3db4437847b603491f5f316f9641e",
+    "Dockerfile": "202ef617b54329dec2161797f124a8bdfc244fe9a51c212d0d8884a4850536d7",
+    "scripts/build-api-release.mjs": "3029033164c9995a890ef398ae635ae1a4192d1622ef02bf448f7fa7c137582f",
+    "tests/deployment-package.test.mjs": "149089f6c9d49ebc770d4745b045a58792540a5c61f294e55dc345fabd8a021d"
+  },
+  "vpsRoutes": {
+    "tests": 11,
+    "pass": 11,
+    "independent": {
+      "routingFindings": [],
+      "httpCases": 65,
+      "reactEntryCases": 22,
+      "initialUnknownCasesWithoutLazyWorkspaceImport": 8,
+      "packagingFinding": {
+        "status": "confirmed in retained initial source; parent fixed during review",
+        "module": "lib/protocol-capture.mjs",
+        "independentMissingRelativeImportReproduction": true,
+        "parentFixAndNewRegressionReadOnlyReviewed": true,
+        "independentDockerEngineExecution": false
+      },
+      "productionFilesModifiedByReviewer": false,
+      "builtOutputModified": false,
+      "hardwareIO": false,
+      "fullSuiteRun": false,
+      "logs": [
+        "http.log",
+        "react.log",
+        "packaging.log",
+        "verify.log"
+      ]
+    },
+    "parentReproduction": {
+      "releaseHashes": 64,
+      "httpCases": 65,
+      "reactEntryCases": 22,
+      "allPass": true
+    }
+  },
+  "captureProxy": {
+    "implementation": {
+      "status": "capture-proxy-fixed-vps-docs-finding-parent-owned",
+      "files": {
+        "worker/edge.ts": {
+          "sha256": "7dcee0a571a316d86b3e72aa0e43f95d3b4e40671f16ff5020de141132cf705d",
+          "bytes": 7485
+        },
+        "tests/edge-security.test.mjs": {
+          "sha256": "e8eb7f24a442766a2ba48fc3e183024ba6d3db4437847b603491f5f316f9641e",
+          "bytes": 10732
+        }
+      },
+      "baselineNewMatrix": {
+        "passed": 6,
+        "failed": 4,
+        "log": "edge-before.tap"
+      },
+      "edgeMatrix": {
+        "passed": 10,
+        "failed": 0,
+        "log": "edge-after.tap"
+      },
+      "combinedEdgeVpsTests": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "log": "targeted.tap"
+      },
+      "types": "pass",
+      "lint": "pass",
+      "actualIsolatedOriginReplay": {
+        "bodyBytes": 84978,
+        "beforeStatus": 413,
+        "beforeForwards": 0,
+        "afterStatus": 201,
+        "afterForwards": 1,
+        "duplicateReadback": 200
+      },
+      "externalRequests": 0,
+      "deployed": false,
+      "vpsProductionEdited": false,
+      "reportSha256": "79989b9dad2c1ed9009d3d7bfa254b703978463accfab497bb3b378304888c3a"
+    },
+    "independent": {
+      "status": "independent-review-complete-no-blocking-regression",
+      "sourcePins": {
+        "worker/edge.ts": "7dcee0a571a316d86b3e72aa0e43f95d3b4e40671f16ff5020de141132cf705d",
+        "tests/edge-security.test.mjs": "e8eb7f24a442766a2ba48fc3e183024ba6d3db4437847b603491f5f316f9641e"
+      },
+      "verification": {
+        "independentProxyTests": "24/24 PASS",
+        "existingEdgeTests": "10/10 PASS",
+        "realProxyOriginRoundTrip": "85031 UTF8 bytes /201 /exact admin readback /duplicate200",
+        "externalRequests": 0,
+        "productionEdits": []
+      },
+      "artifacts": {
+        "REPORT.md": "916dc4436ce875488b2638900925abce84de8a255bd9b348ccbe5d2d33571ae8",
+        "existing-edge.log": "b33a085823b0a18b5dbdcbc18525a393c32b79df1f37bd43b8861f306c790968",
+        "origin-result.json": "7eeb9bcb75668715d14754c99a235fa602e4350710d53bffe42d0f11b379765d",
+        "origin.log": "7eeb9bcb75668715d14754c99a235fa602e4350710d53bffe42d0f11b379765d",
+        "origin.mjs": "b924cb8ac7c2bc1ea33c6eaf50739e29b4d925264d63abb84da9d43ada372e29",
+        "proxy.log": "2e9cdfc7c14fed2d210329c7dbf707093419b7d0f7269f0113fbe8733a89e0c9",
+        "proxy.test.mjs": "c3d1a1d08a2106cb59b5dac6a2cefc2b099fb9438ea866bde5b17ef27b378723",
+        "reviewed/tests/edge-security.test.mjs": "e8eb7f24a442766a2ba48fc3e183024ba6d3db4437847b603491f5f316f9641e",
+        "reviewed/worker/edge.ts": "7dcee0a571a316d86b3e72aa0e43f95d3b4e40671f16ff5020de141132cf705d",
+        "source-pins.json": "0cf2ed00e8f4ad219aebf7e89c30dd309fe56f8a11535bfa32c2eabdeabe915b"
+      }
+    },
+    "parentReproduction": {
+      "sourceHashes": 2,
+      "artifactHashes": 10,
+      "independentProxyTests": 24,
+      "existingEdgeTests": 10,
+      "actualLoopbackOrigin": "201, complete admin readback equal, duplicate200",
+      "utf8Bytes": 85031
+    }
+  },
+  "packaging": {
+    "regressionTests": 2,
+    "pass": 2,
+    "apiArchiveCreatedExtractedAndStarted": true,
+    "dockerRuntimeCopyClosureStarted": true,
+    "dockerEngineBuiltOrRun": false,
+    "temporaryDirectoriesRemoved": true,
+    "realOutputsPointerModified": false
+  },
+  "fullSuite": "wave7 predates these changes"
+}

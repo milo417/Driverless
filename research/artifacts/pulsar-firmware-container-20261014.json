@@ -1,0 +1,4203 @@
+{
+  "date": "2026-10-14",
+  "method": "REA-native updater analysis plus independent file parser; no target execution",
+  "summary": {
+    "pulsarSourceIdentities": 81,
+    "recognized": 81,
+    "valid": 81,
+    "failed": 0,
+    "images": 86
+  },
+  "sourceChain": {
+    "historicalSourceUrl": "https://bbb.pulsar.gg/",
+    "downloadUrl": "https://bbb-pulsar-cdn-huaadgambje7cub7.a02.azurefd.net/bbbpulsargg-cdn/PulsarHub/Pulsar_v1.31_setup.zip",
+    "manifest": {
+      "path": ".mouselab-local/driver-downloads-20260910/native-a/manifest.json",
+      "bytes": 104194,
+      "sha256": "361efedc792ee323c645a1d443a17f7d1ce1a4cda169f7bd03aa91850b94ccd2"
+    },
+    "archive": {
+      "path": ".mouselab-local/driver-downloads-20260910/library/packages/14d34512f317039e-Pulsar_v1.31_setup.zip",
+      "bytes": 52541101,
+      "sha256": "14d34512f317039e53b5eb287802061ebb5283dadf897f37c4c032adc7e547d3"
+    },
+    "installer": {
+      "path": ".mouselab-local/brand-acquisition-20260912/pulsar/outer/14d34512f317039e-Pulsar_v1.31_setup/f15b18c2f3af-Pulsar_v1.31_setup.exe",
+      "bytes": 53163352,
+      "sha256": "f15b18c2f3af0bb852db29c0ff085ff5916c646cf762e914b4ecde7f618f69c5"
+    },
+    "archiveEntryBytesIdentical": true,
+    "selectedFilesReextractedWithoutExecution": [
+      {
+        "original": {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/HIDUsb.dll",
+          "bytes": 159232,
+          "sha256": "4629f26b3d69aef37bdfffe44a0feef51421562e4897495e75dcfa00b014fe9b"
+        },
+        "freshExtraction": {
+          "path": ".mouselab-local/firmware-mining-round2-20261014/pulsar/reextracted/app/Sys64/HIDUsb.dll",
+          "bytes": 159232,
+          "sha256": "4629f26b3d69aef37bdfffe44a0feef51421562e4897495e75dcfa00b014fe9b"
+        },
+        "bytesIdentical": true
+      },
+      {
+        "original": {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5406-V2.25.bin",
+          "bytes": 62720,
+          "sha256": "8fb501ee7e8feecef859b49bb35905fa72e31fe450956bc3ef6cd456fbbf2437"
+        },
+        "freshExtraction": {
+          "path": ".mouselab-local/firmware-mining-round2-20261014/pulsar/reextracted/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5406-V2.25.bin",
+          "bytes": 62720,
+          "sha256": "8fb501ee7e8feecef859b49bb35905fa72e31fe450956bc3ef6cd456fbbf2437"
+        },
+        "bytesIdentical": true
+      },
+      {
+        "original": {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-17-V3.03.bin",
+          "bytes": 99104,
+          "sha256": "dca18624aaf41bd943fc83897064724028ffefe49753b91818abfcfb7e6630ac"
+        },
+        "freshExtraction": {
+          "path": ".mouselab-local/firmware-mining-round2-20261014/pulsar/reextracted/app/Sys64/bin/Pulsar-8K-Mouse-87-17-V3.03.bin",
+          "bytes": 99104,
+          "sha256": "dca18624aaf41bd943fc83897064724028ffefe49753b91818abfcfb7e6630ac"
+        },
+        "bytesIdentical": true
+      }
+    ]
+  },
+  "reaEvidence": {
+    "path": ".mouselab-local/firmware-mining-round2-20261014/pulsar/rea-hidusb-container.json",
+    "bytes": 133693,
+    "sha256": "70e85da93e0b5a092adc68d977b13d5a40eda6a163812785bf4409dc335bd489"
+  },
+  "reaEvidenceCount": 13,
+  "rows": [
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-17-V3.03.bin",
+        "bytes": 99104,
+        "sha256": "dca18624aaf41bd943fc83897064724028ffefe49753b91818abfcfb7e6630ac"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526bd",
+          "headerChecksumRecomputed": "0x555526bd",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            17
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3506&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3506&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "4483b05c69a7589580bf90de39440fbe0128415a9dd98d57dc1d7c605786774a",
+          "payloadEntropyBitsPerByte": 7.997847,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5608,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-11-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "fb635abf4c69712bc00aff4dedaf0da4f012cb6b278c3d25e155f24744b06ef0"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552653",
+          "headerChecksumRecomputed": "0x55552653",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            11
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-83-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "fe2622535e4b50cd613566becc61ef787fc2c8dc9e0c669dfb0fec45dca643bf"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552689",
+          "headerChecksumRecomputed": "0x55552689",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            83
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "63e64e35725079792bf5107ffdc7e93050e69ab1a55b020180999765520b7ea5",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5406-V2.25.bin",
+        "bytes": 62720,
+        "sha256": "8fb501ee7e8feecef859b49bb35905fa72e31fe450956bc3ef6cd456fbbf2437"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552432",
+          "headerChecksumRecomputed": "0x55552432",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 29584,
+          "endExclusive": 37776,
+          "nextImageOffset": 37776,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "CH32V305",
+          "typeCidMid": [
+            211,
+            87,
+            34
+          ],
+          "versionBytes": [
+            37,
+            2,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f40a&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f40a&col01",
+          "normalInputEndpoint": "vid_3710&pid_5406&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_5406&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "df39913b08970f194874f72769d9eb468246d64dfec413ad55c18dba4a003ca7",
+          "payloadEntropyBitsPerByte": 7.993033,
+          "payloadPrefixHex": "9200c7885bee1b3b291bb1964a2f466c2daf90f20c884373d90817915299356e",
+          "aligned16ByteBlocks": 1849,
+          "distinctAligned16ByteBlocks": 1777,
+          "packetCount32BytePayload": 925
+        },
+        {
+          "headerOffset": 37776,
+          "headerSize": 720,
+          "headerChecksum": "0x5555210a",
+          "headerChecksumRecomputed": "0x5555210a",
+          "payloadFileOffset": 45968,
+          "payloadBytes": 16752,
+          "endExclusive": 62720,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52820_8K",
+          "typeCidMid": [
+            211,
+            87,
+            34
+          ],
+          "versionBytes": [
+            37,
+            2,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3710&pid_5406&mi_01&col07",
+          "bootOutputEndpoint": "vid_3710&pid_5406&mi_01&col07",
+          "normalInputEndpoint": "vid_3710&pid_5406&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_5406&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 9,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "8ad7ef986fc50d8528b6d392b34a51cb49d06a1264d3d694f0ca8bbd4c37159e",
+          "payloadEntropyBitsPerByte": 7.983828,
+          "payloadPrefixHex": "f2857bf5589c62abc99011820bf7428967bbbe93d10d9c00186c58315a51e4fe",
+          "aligned16ByteBlocks": 1047,
+          "distinctAligned16ByteBlocks": 1019,
+          "packetCount32BytePayload": 524
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-24-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "afb30375162361ec5db3607fdf108c7f1478647e2c12a6ee4569ab7a6efff481"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526ea",
+          "headerChecksumRecomputed": "0x555526ea",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            24
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3509&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3509&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "7c3579678dff795b455f7f4a8def14fd077f8f56093357be80890fc427679110",
+          "payloadEntropyBitsPerByte": 7.997732,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-36-V3.03.bin",
+        "bytes": 139760,
+        "sha256": "d3c4ed504bdd31d70076bdebe1328469cc26d7d544d43aa1116b891377c8386a"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552274",
+          "headerChecksumRecomputed": "0x55552274",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 26048,
+          "endExclusive": 34240,
+          "nextImageOffset": 34240,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "CH32V305",
+          "typeCidMid": [
+            210,
+            87,
+            36
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f408&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f408&col01",
+          "normalInputEndpoint": "vid_3710&pid_7505&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7505&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "3728fd9d745c7c155392d54bfc7266b2924ffb2b18338ef9521c5e47b455d1a2",
+          "payloadEntropyBitsPerByte": 7.991841,
+          "payloadPrefixHex": "325bae9fdbe5a297fda4fa18c67acb482daf90f20c884373d90817915299356e",
+          "aligned16ByteBlocks": 1628,
+          "distinctAligned16ByteBlocks": 1569,
+          "packetCount32BytePayload": 814
+        },
+        {
+          "headerOffset": 34240,
+          "headerSize": 720,
+          "headerChecksum": "0x555521b8",
+          "headerChecksumRecomputed": "0x555521b8",
+          "payloadFileOffset": 42432,
+          "payloadBytes": 97328,
+          "endExclusive": 139760,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840_8K",
+          "typeCidMid": [
+            210,
+            87,
+            36
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3710&pid_7505&mi_01&col07",
+          "bootOutputEndpoint": "vid_3710&pid_7505&mi_01&col07",
+          "normalInputEndpoint": "vid_3710&pid_7505&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7505&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 9,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "0940b4fb716beb99382c4850a47ccf2d210fa33dadf4f0a91d906890fea4feea",
+          "payloadEntropyBitsPerByte": 7.997971,
+          "payloadPrefixHex": "ff2c9bea1de9eca2e3252fa7da6b49973610085e58d368e3729abcb8fb7c7105",
+          "aligned16ByteBlocks": 6083,
+          "distinctAligned16ByteBlocks": 6001,
+          "packetCount32BytePayload": 3042
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-05-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "f5cb500195a1ad671b5343e3c0ebb9706e7e7f3a620f3d5edb4f89968b9ba15b"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526d8",
+          "headerChecksumRecomputed": "0x555526d8",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            5
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.bin",
+        "bytes": 211584,
+        "sha256": "a13cc21fa977b3d269bd8cb9ab28f4e8d6e539c95ac797ed118ad14e87852a48"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555521fb",
+          "headerChecksumRecomputed": "0x555521fb",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 203392,
+          "endExclusive": 211584,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "CX52660",
+          "typeCidMid": [
+            211,
+            26,
+            2
+          ],
+          "versionBytes": [
+            7,
+            2,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f40c&mi_01&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f40c&mi_01&col02",
+          "normalInputEndpoint": "vid_3710&pid_5501&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_5501&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x7000",
+          "payloadSha256": "1a84b72709d18772fc45efea7c77a28b9686776029e8186b33917d4e51049f4a",
+          "payloadEntropyBitsPerByte": 6.987824,
+          "payloadPrefixHex": "ffffffffffffffffffffffffffffffffffffffffffff000cffffffffffffffff",
+          "aligned16ByteBlocks": 12712,
+          "distinctAligned16ByteBlocks": 12135,
+          "packetCount32BytePayload": 6356
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-66-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "f9990074fceb4d9a9bcde7ee71f7b17517f47c9b478d1ab32b924f75a253d23a"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555261c",
+          "headerChecksumRecomputed": "0x5555261c",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            66
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-47-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "0c1e0bcc5dcb414bfc78232a12ea43d8c9cfd66268c36ee88c7f284510e3537f"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555262f",
+          "headerChecksumRecomputed": "0x5555262f",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            47
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-53-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "47fc5584edbde9d70d0d69d2e6cbc5e5c2becc8c3bd7e2713bbad7956dfb7c09"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552629",
+          "headerChecksumRecomputed": "0x55552629",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            53
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5502-V2.08.bin",
+        "bytes": 226944,
+        "sha256": "5151e480fb4b894292669d2da5cdf4baad88412a936dcce20f378eed4a9600b2"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552284",
+          "headerChecksumRecomputed": "0x55552284",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 218752,
+          "endExclusive": 226944,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "CX52660",
+          "typeCidMid": [
+            211,
+            87,
+            48
+          ],
+          "versionBytes": [
+            8,
+            2,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f40c&mi_01&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f40c&mi_01&col02",
+          "normalInputEndpoint": "vid_3710&pid_5502&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_5502&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x7000",
+          "payloadSha256": "324a0863b3c8a629f58ed19dd421936e6ac9b8c7563e760a7773c54c993501cd",
+          "payloadEntropyBitsPerByte": 6.963133,
+          "payloadPrefixHex": "ffffffffffffffffffffffffffffffffffffffffffff000cffffffffffffffff",
+          "aligned16ByteBlocks": 13672,
+          "distinctAligned16ByteBlocks": 12944,
+          "packetCount32BytePayload": 6836
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-58-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "ae77ad9532a53490cdc7a3b88b91351329b8abbc766aba5f700e893764eb9795"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552624",
+          "headerChecksumRecomputed": "0x55552624",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            58
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-03-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "164a0ed1aca986253eeeb15ef63175828d98b4b830c9ce1b1ca8c5a762f1e213"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526da",
+          "headerChecksumRecomputed": "0x555526da",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            3
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-22-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "9c72d2670710c14a67d77978a94977794d2f99c433fa3e7504d6fbf94131bfe8"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555525f3",
+          "headerChecksumRecomputed": "0x555525f3",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            22
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3508&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3508&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "da36505793d49f4bad6b94d1ebf4f701f122ce2eb9c795bded853a7646273e25",
+          "payloadEntropyBitsPerByte": 7.997718,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-79-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "0992589c776c64d87ca4ec0088d5dd21ba1b79f5e8e32baf67f2520b367bf02e"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555268d",
+          "headerChecksumRecomputed": "0x5555268d",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            79
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "63e64e35725079792bf5107ffdc7e93050e69ab1a55b020180999765520b7ea5",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-85-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "68815c9c01e0f4ae58ebfa3aad1c52800250cf4ccc8334c702728a78e4933f8e"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552688",
+          "headerChecksumRecomputed": "0x55552688",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            85
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-55-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "63aaed88b60a263132a18c7a94034bf3d59b624b0459d7e8e4a4606d8d3525ac"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552627",
+          "headerChecksumRecomputed": "0x55552627",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            55
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-88-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "46564458d1e552836aafa836baf177a7d6935e7ced48be1307f080adca9f3acc"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552685",
+          "headerChecksumRecomputed": "0x55552685",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            88
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-41-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "5937ba320e12b9a35c59b882982a0787132ff162e08740fa621bacb0fe74bd87"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526b4",
+          "headerChecksumRecomputed": "0x555526b4",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            41
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-08-V3.03.bin",
+        "bytes": 99104,
+        "sha256": "ed19fb448eb720ce09c0197757ca639f8f177562115d9bbbbc18b94d4250e630"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552655",
+          "headerChecksumRecomputed": "0x55552655",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            8
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3415&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3415&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "a57e5209c28ecc91b126adf451acb0942ce75d8c77ae99fa4d5ef02d12dc6564",
+          "payloadEntropyBitsPerByte": 7.997834,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5608,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-60-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "6d989773d7c95d7ce2f0a296b8c098e46f2c959c9eb0a10e5f76ae61753e207a"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552622",
+          "headerChecksumRecomputed": "0x55552622",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            60
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-82-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "92727a791b9a97e2a591e01e872851aee39b7bff781ea34901f96df01918f772"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555268b",
+          "headerChecksumRecomputed": "0x5555268b",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            82
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-96-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "46f25885fd17090d8b3c8c05d04a98c0d92f6e1d8a293a1438f4baa536e50a39"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555267d",
+          "headerChecksumRecomputed": "0x5555267d",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            96
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-37-V3.03.bin",
+        "bytes": 99104,
+        "sha256": "dd9ea832aed5d12eccc22abc16097e42da8163ebe3eb96ad90f372c663b50918"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552638",
+          "headerChecksumRecomputed": "0x55552638",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            37
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3415&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3415&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "a57e5209c28ecc91b126adf451acb0942ce75d8c77ae99fa4d5ef02d12dc6564",
+          "payloadEntropyBitsPerByte": 7.997834,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5608,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-04-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "fc347107273e2a2858339d6c2947b2ef33e69f076d2195c8afedd9aaf8f2fb91"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526d9",
+          "headerChecksumRecomputed": "0x555526d9",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            4
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-10-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "a3102557275f333abdebf0be92d64e46b3e60a75efd5257c67668cc25c7db750"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526d3",
+          "headerChecksumRecomputed": "0x555526d3",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            10
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-40-V3.03.bin",
+        "bytes": 99104,
+        "sha256": "603d48d13fdd71adbe871375966b09108e8c068d0356cd96dd0602197350dd19"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552635",
+          "headerChecksumRecomputed": "0x55552635",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            40
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3415&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3415&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "a57e5209c28ecc91b126adf451acb0942ce75d8c77ae99fa4d5ef02d12dc6564",
+          "payloadEntropyBitsPerByte": 7.997834,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5608,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-09-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "26f6490afef46c621e6d246a9bebbb47ae51082175e5087325d4bf60c90d71ec"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526d4",
+          "headerChecksumRecomputed": "0x555526d4",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            9
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-52-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "02786a652582af433c404cc6d2fd4c7baa76ed4dbc8f628510987f7d6e12e219"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555262a",
+          "headerChecksumRecomputed": "0x5555262a",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            52
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-46-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "05693b436c6d49f87030a1c870ed62c7a326eb151b443ceccacccb03263a4ce9"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552630",
+          "headerChecksumRecomputed": "0x55552630",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            46
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-59-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "b98d3aad0dd22a5d5d5d2cbf20de7cbbfb51a7a06fc669cc36283d20ae1386b2"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552623",
+          "headerChecksumRecomputed": "0x55552623",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            59
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-02-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "0cc6a63550ca95074f92f07b2dfb15b8c2d049a81410ae2c38f4d44f19c2645d"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526db",
+          "headerChecksumRecomputed": "0x555526db",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            2
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-23-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "0acf03eb1373ea95f6c50c1c1a32da16e51ae0895fdbba4f2e3ca30ecf197e89"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526eb",
+          "headerChecksumRecomputed": "0x555526eb",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            23
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3509&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3509&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "7c3579678dff795b455f7f4a8def14fd077f8f56093357be80890fc427679110",
+          "payloadEntropyBitsPerByte": 7.997732,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-16-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "54c5d6497335c4c4fc4c3b3ae8148063421511cb5578470461521db2ec349433"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526cd",
+          "headerChecksumRecomputed": "0x555526cd",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            16
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-25-V3.03.bin",
+        "bytes": 99104,
+        "sha256": "0561658424a8affc7c1e8fe22df882633e0fc2a8a6e2ecbe66151bed20416d27"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552617",
+          "headerChecksumRecomputed": "0x55552617",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            25
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3510&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3510&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "9ac47f2dbd234dbb512b39acfe59fbee51e939c843c08e8e6c3b5129f060d2cd",
+          "payloadEntropyBitsPerByte": 7.997873,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5608,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-84-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "c7a6e8210c9b9764c22619ed8f80d02efc78a8c1ff282c285d2a87ff23759ff7"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552688",
+          "headerChecksumRecomputed": "0x55552688",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            84
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "63e64e35725079792bf5107ffdc7e93050e69ab1a55b020180999765520b7ea5",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-90-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "0f1f5632589349c030d689197a41fbbe08c9260ae6531fb3d3f9cf275a3d7dd6"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552683",
+          "headerChecksumRecomputed": "0x55552683",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            90
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-54-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "b42881625fa81d14361b61b66ad8cd1d68de37ea5daffd56e8501b2cb55cd51c"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552628",
+          "headerChecksumRecomputed": "0x55552628",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            54
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-89-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "06b2f2cadcd729a5e528b6d9752835b911ca32c1eecfefb5e953393a76333937"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552684",
+          "headerChecksumRecomputed": "0x55552684",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            89
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-61-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "3bc5378a73ff33fd8a8baf75006cdbc194edef114a4ba9ee7d513c6bc92772b6"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552621",
+          "headerChecksumRecomputed": "0x55552621",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            61
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-67-V3.03.bin",
+        "bytes": 139776,
+        "sha256": "b539b71f7c6faa2075ec28588bd2c6612867757b4a1f0749f8e4a8e5763e26eb"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555522c0",
+          "headerChecksumRecomputed": "0x555522c0",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 26064,
+          "endExclusive": 34256,
+          "nextImageOffset": 34256,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "CH32V305",
+          "typeCidMid": [
+            210,
+            87,
+            67
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f408&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f408&col01",
+          "normalInputEndpoint": "vid_3710&pid_7505&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7505&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "c65b3e14ce7fd28d7bd183e2a79d9d60481d0d71c17253fc742045e52d0a228b",
+          "payloadEntropyBitsPerByte": 7.992018,
+          "payloadPrefixHex": "0ce00cb395a31fdf74a928b48c969b9e2daf90f20c884373d90817915299356e",
+          "aligned16ByteBlocks": 1629,
+          "distinctAligned16ByteBlocks": 1571,
+          "packetCount32BytePayload": 815
+        },
+        {
+          "headerOffset": 34256,
+          "headerSize": 720,
+          "headerChecksum": "0x55552199",
+          "headerChecksumRecomputed": "0x55552199",
+          "payloadFileOffset": 42448,
+          "payloadBytes": 97328,
+          "endExclusive": 139776,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840_8K",
+          "typeCidMid": [
+            210,
+            87,
+            67
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3710&pid_7505&mi_01&col07",
+          "bootOutputEndpoint": "vid_3710&pid_7505&mi_01&col07",
+          "normalInputEndpoint": "vid_3710&pid_7505&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7505&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 9,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "0940b4fb716beb99382c4850a47ccf2d210fa33dadf4f0a91d906890fea4feea",
+          "payloadEntropyBitsPerByte": 7.997971,
+          "payloadPrefixHex": "ff2c9bea1de9eca2e3252fa7da6b49973610085e58d368e3729abcb8fb7c7105",
+          "aligned16ByteBlocks": 6083,
+          "distinctAligned16ByteBlocks": 6001,
+          "packetCount32BytePayload": 3042
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-81-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "da508c4d7bf451c3b0a8e7722b192357f844e7d8fbfc15a5d0144dae99f8013d"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555268b",
+          "headerChecksumRecomputed": "0x5555268b",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            81
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "63e64e35725079792bf5107ffdc7e93050e69ab1a55b020180999765520b7ea5",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-48-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "2c3acfe87a09578bac16ba6aba8cc437c41efeb277fc3b8fcf7f2eec07330507"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555262e",
+          "headerChecksumRecomputed": "0x5555262e",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            48
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-13-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "490fa6eddc2d13eb29b5da7a3e1887ad39679caf3bc11a5428f5ba51aa5df266"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526d0",
+          "headerChecksumRecomputed": "0x555526d0",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            13
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-95-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "d340882a4076c2b7ebece4ed408f13f54fca2ce45934be4be53a7a1c5eb5972d"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555267e",
+          "headerChecksumRecomputed": "0x5555267e",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            95
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-69-V3.04.bin",
+        "bytes": 140352,
+        "sha256": "c41ffbceaec45eaca82459cf963c378528817036790d446a6842e09a7b86d74b"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552291",
+          "headerChecksumRecomputed": "0x55552291",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 26064,
+          "endExclusive": 34256,
+          "nextImageOffset": 34256,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "CH32V305",
+          "typeCidMid": [
+            210,
+            87,
+            69
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f408&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f408&col01",
+          "normalInputEndpoint": "vid_3710&pid_7506&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7506&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "dde118f939c29733e98fc49c4fbd35b99f054abbe82a197affbea5574e7cde08",
+          "payloadEntropyBitsPerByte": 7.991903,
+          "payloadPrefixHex": "325bae9fdbe5a297fda4fa18c67acb482daf90f20c884373d90817915299356e",
+          "aligned16ByteBlocks": 1629,
+          "distinctAligned16ByteBlocks": 1570,
+          "packetCount32BytePayload": 815
+        },
+        {
+          "headerOffset": 34256,
+          "headerSize": 720,
+          "headerChecksum": "0x555520a7",
+          "headerChecksumRecomputed": "0x555520a7",
+          "payloadFileOffset": 42448,
+          "payloadBytes": 97904,
+          "endExclusive": 140352,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840_8K",
+          "typeCidMid": [
+            210,
+            87,
+            69
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3710&pid_7506&mi_01&col07",
+          "bootOutputEndpoint": "vid_3710&pid_7506&mi_01&col07",
+          "normalInputEndpoint": "vid_3710&pid_7506&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7506&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 9,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "998542e384b373c45fca45f033ace4693f73a2accebf2d1d35be78baf83d44fd",
+          "payloadEntropyBitsPerByte": 7.997831,
+          "payloadPrefixHex": "e1154e0337c8d799dfbd1d58cd530bdc3610085e58d368e3729abcb8fb7c7105",
+          "aligned16ByteBlocks": 6119,
+          "distinctAligned16ByteBlocks": 6041,
+          "packetCount32BytePayload": 3060
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-45-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "d5aa8d52de21e962ac0c9488a8be8942c12c2b1a5967921fb39f1b81da9b07c0"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552631",
+          "headerChecksumRecomputed": "0x55552631",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            45
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-51-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "21dfc702335a9f3d9757af8fd79d098d1ea601861ec492580619e51e7768be73"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555262b",
+          "headerChecksumRecomputed": "0x5555262b",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            51
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-18-V3.03.bin",
+        "bytes": 99104,
+        "sha256": "d73afe201ef7e15106d9612f838a86f07ff1df09b1b2a3ba4371302209dfe81a"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526bc",
+          "headerChecksumRecomputed": "0x555526bc",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            18
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3506&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3506&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "4483b05c69a7589580bf90de39440fbe0128415a9dd98d57dc1d7c605786774a",
+          "payloadEntropyBitsPerByte": 7.997847,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5608,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-70-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "a14db8cde9318abc00d7d188125337613727a3f7047143950052ecfcd5407372"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552696",
+          "headerChecksumRecomputed": "0x55552696",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            70
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "63e64e35725079792bf5107ffdc7e93050e69ab1a55b020180999765520b7ea5",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-64-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "6b853bc6c61e58c462fb752c0b4b334002292787ad17f478153f70a3b1477f12"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555261e",
+          "headerChecksumRecomputed": "0x5555261e",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            64
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-87-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "6fd53ae765be0523fc1a29f3f6c1bc5d2131714bb310fa7809cc9cd71a94fdc0"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552686",
+          "headerChecksumRecomputed": "0x55552686",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            87
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-07-V3.03.bin",
+        "bytes": 99104,
+        "sha256": "0952d2fde1783e23f00540ab33759242bbff4b25a5c4cb5234e2aa6f6a59aea5"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552656",
+          "headerChecksumRecomputed": "0x55552656",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            7
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3415&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3415&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "a57e5209c28ecc91b126adf451acb0942ce75d8c77ae99fa4d5ef02d12dc6564",
+          "payloadEntropyBitsPerByte": 7.997834,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5608,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-34-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "65d219fb94ca75fcc9c98a756c8b8fad0830272afd8dd25a5c1043714f9603b3"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555525dc",
+          "headerChecksumRecomputed": "0x555525dc",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            34
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3518&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3518&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "be047228c5f071e8394702f249562f5f45fd9cdd50c2f4b9302a2b015d974903",
+          "payloadEntropyBitsPerByte": 7.99771,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-26-V3.03.bin",
+        "bytes": 99104,
+        "sha256": "4c4f96addcd0e7badcf29f950cb7f5e25c0445044b51f44f1b3c03522f773ed5"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552616",
+          "headerChecksumRecomputed": "0x55552616",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            26
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3510&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3510&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "9ac47f2dbd234dbb512b39acfe59fbee51e939c843c08e8e6c3b5129f060d2cd",
+          "payloadEntropyBitsPerByte": 7.997873,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5608,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-15-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "8ce28c19cb9575c5510bd4b771202ab8cd0e9a184c87b168be384d233ab825f9"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526ce",
+          "headerChecksumRecomputed": "0x555526ce",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            15
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-01-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "7257bd353b89aefcb91a2e431a33083f7ed31089eeeb048ad1fc247cd82f70cc"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526dc",
+          "headerChecksumRecomputed": "0x555526dc",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            1
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-20-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "7e4afa8a585428b22458bf055c8b3209a09ef104f09eb04f0452ff7f9f539da3"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555525aa",
+          "headerChecksumRecomputed": "0x555525aa",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            20
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3507&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3507&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "68ace9cc15f6ac027c8b317a138f16a8e195b1971bc7727136f0e3c4f0797298",
+          "payloadEntropyBitsPerByte": 7.997712,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-43-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "8abbdbddbbbf88bcf4097ed83e9657ba054239396e2c18f4730a732a73aeb2a9"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526b2",
+          "headerChecksumRecomputed": "0x555526b2",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            43
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-62-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "f208777fa8210ff452cf2d5068b44b072028f815e7b9ef76ed25cd54b3fea855"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552620",
+          "headerChecksumRecomputed": "0x55552620",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            62
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-39-V3.04.bin",
+        "bytes": 99392,
+        "sha256": "dbfb485dd9c9069f989eba7d876891e6a3010760975e55bcd079e8a1dc4b1b43"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555253d",
+          "headerChecksumRecomputed": "0x5555253d",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91200,
+          "endExclusive": 99392,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            39
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7503&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7503&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "0830ebd1f8817516d0326fabb9293e2cf0a93d6de69fd1f6027dd7e18695a0b8",
+          "payloadEntropyBitsPerByte": 7.997537,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5700,
+          "distinctAligned16ByteBlocks": 5633,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-57-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "bbe529fa797657c8570a66baba8400cdc581fbaaf1d84ac67165564c999f5a3d"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552625",
+          "headerChecksumRecomputed": "0x55552625",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            57
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-27-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "b82819ced1a6f09e3a0c35773f61cea032967a55ab4e0ad7e45e39a4ed206d34"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526c1",
+          "headerChecksumRecomputed": "0x555526c1",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            27
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "63e64e35725079792bf5107ffdc7e93050e69ab1a55b020180999765520b7ea5",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-06-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "7778e52f61ec247b98890baf11394af89d3ab9b7416376278b88881938a0d26c"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526d7",
+          "headerChecksumRecomputed": "0x555526d7",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            6
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-80-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "e970c85b22d5b0042ca4c2c6e4732b342efc0c94a69e08d57d7083382ad22f62"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555268c",
+          "headerChecksumRecomputed": "0x5555268c",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            80
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "63e64e35725079792bf5107ffdc7e93050e69ab1a55b020180999765520b7ea5",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-49-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "be1bc9ba854ee031708fa31392871e8be6ddccd8de8875c3e32a5e2d72919f95"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555262d",
+          "headerChecksumRecomputed": "0x5555262d",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            49
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-12-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "960c7e46d00a8bbe5138fa36a155d79727477eb71de556df10d10d0c351e6235"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526d1",
+          "headerChecksumRecomputed": "0x555526d1",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            12
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-68-V3.04.bin",
+        "bytes": 140352,
+        "sha256": "eeb0ba423e083ec515d2f2297380befbbbca8743a1e8fd2962c1e4913b13fa0f"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552292",
+          "headerChecksumRecomputed": "0x55552292",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 26064,
+          "endExclusive": 34256,
+          "nextImageOffset": 34256,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "CH32V305",
+          "typeCidMid": [
+            210,
+            87,
+            68
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f408&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f408&col01",
+          "normalInputEndpoint": "vid_3710&pid_7506&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7506&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "dde118f939c29733e98fc49c4fbd35b99f054abbe82a197affbea5574e7cde08",
+          "payloadEntropyBitsPerByte": 7.991903,
+          "payloadPrefixHex": "325bae9fdbe5a297fda4fa18c67acb482daf90f20c884373d90817915299356e",
+          "aligned16ByteBlocks": 1629,
+          "distinctAligned16ByteBlocks": 1570,
+          "packetCount32BytePayload": 815
+        },
+        {
+          "headerOffset": 34256,
+          "headerSize": 720,
+          "headerChecksum": "0x555520a8",
+          "headerChecksumRecomputed": "0x555520a8",
+          "payloadFileOffset": 42448,
+          "payloadBytes": 97904,
+          "endExclusive": 140352,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840_8K",
+          "typeCidMid": [
+            210,
+            87,
+            68
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3710&pid_7506&mi_01&col07",
+          "bootOutputEndpoint": "vid_3710&pid_7506&mi_01&col07",
+          "normalInputEndpoint": "vid_3710&pid_7506&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7506&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 9,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "998542e384b373c45fca45f033ace4693f73a2accebf2d1d35be78baf83d44fd",
+          "payloadEntropyBitsPerByte": 7.997831,
+          "payloadPrefixHex": "e1154e0337c8d799dfbd1d58cd530bdc3610085e58d368e3729abcb8fb7c7105",
+          "aligned16ByteBlocks": 6119,
+          "distinctAligned16ByteBlocks": 6041,
+          "packetCount32BytePayload": 3060
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-71-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "56bb1dfdebb0622ed5a2ceeca2947d405a9325c9e390f50f67435d59cbdadf94"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555525b7",
+          "headerChecksumRecomputed": "0x555525b7",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            71
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3518&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3518&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "be047228c5f071e8394702f249562f5f45fd9cdd50c2f4b9302a2b015d974903",
+          "payloadEntropyBitsPerByte": 7.99771,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-50-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "858ae559998ba1fd3cb41057bec1152e79400e42c18c62465d52b1c13866ee40"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555262c",
+          "headerChecksumRecomputed": "0x5555262c",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            50
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-38-V3.03.bin",
+        "bytes": 99376,
+        "sha256": "31a0546bf53bccc5b0fb731c299b25899040daee2630d6a5a7589b35823c83d7"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552638",
+          "headerChecksumRecomputed": "0x55552638",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            38
+          ],
+          "versionBytes": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7501&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7501&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "0650d5528951155a06d8fb792b7f5789385316c2bb0d67bfc0aa2151b735df90",
+          "payloadEntropyBitsPerByte": 7.997932,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5625,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-65-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "316a7a060d48c4cdc1ac343435d516d113e640b3981b713debd04b8a40ca21bc"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555261d",
+          "headerChecksumRecomputed": "0x5555261d",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            65
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-44-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "653d4d282cd2c2a2c6b812db7de56088e49cc9c5f731901fefd09e62d9a91005"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526b1",
+          "headerChecksumRecomputed": "0x555526b1",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            44
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-21-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "16cf2d6e2802c6d4a983ab1a33dd7cfbba077da2e85101b55d9640b06b67a01f"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555525f4",
+          "headerChecksumRecomputed": "0x555525f4",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            21
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3508&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3508&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "da36505793d49f4bad6b94d1ebf4f701f122ce2eb9c795bded853a7646273e25",
+          "payloadEntropyBitsPerByte": 7.997718,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-86-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "8e412dce2e1079b65a836ea2282a046b4b5c12871bb03d48baa671e37b6f0638"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552686",
+          "headerChecksumRecomputed": "0x55552686",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            86
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3524&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "63e64e35725079792bf5107ffdc7e93050e69ab1a55b020180999765520b7ea5",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-14-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "380ebb43c96a10672e9656b8bc3052456a31825c15e59dd5572deb5553495939"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526cf",
+          "headerChecksumRecomputed": "0x555526cf",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            14
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-42-V3.05.bin",
+        "bytes": 99104,
+        "sha256": "83c13aecaaf2e033525927828fc95d9cfde86913cc083151a99f32fb813651d6"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555526b3",
+          "headerChecksumRecomputed": "0x555526b3",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            42
+          ],
+          "versionBytes": [
+            5,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3414&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "d14a535037c8db2611ba6fe3ef858a49697387b79fd278653184938c5c1a7eff",
+          "payloadEntropyBitsPerByte": 7.99772,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-19-V3.04.bin",
+        "bytes": 99104,
+        "sha256": "449b89d093cae51e5bd4978a4df0dc4cc3f46c577e8bd51a7a79fe0ccaef3997"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x555525ab",
+          "headerChecksumRecomputed": "0x555525ab",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 90912,
+          "endExclusive": 99104,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            19
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_3507&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_3507&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "68ace9cc15f6ac027c8b317a138f16a8e195b1971bc7727136f0e3c4f0797298",
+          "payloadEntropyBitsPerByte": 7.997712,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5682,
+          "distinctAligned16ByteBlocks": 5617,
+          "packetCount32BytePayload": 2841
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-63-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "b3a86aecd90b0e55dc1553e864b5ea5394330148ceb1748cc942eb6d785b108d"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x5555261f",
+          "headerChecksumRecomputed": "0x5555261f",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            63
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Mouse-87-56-V3.04.bin",
+        "bytes": 99376,
+        "sha256": "e77ccb83f553885775414037061e2d0f54b44b501d07f116eafcb5d2b39b8860"
+      },
+      "recognizedContainer": true,
+      "status": "valid-bounded-container",
+      "images": [
+        {
+          "headerOffset": 0,
+          "headerSize": 720,
+          "headerChecksum": "0x55552626",
+          "headerChecksumRecomputed": "0x55552626",
+          "payloadFileOffset": 8192,
+          "payloadBytes": 91184,
+          "endExclusive": 99376,
+          "nextImageOffset": 0,
+          "fileId": "ComUsbUpgradeFile",
+          "chipLabel": "NRF52840",
+          "typeCidMid": [
+            210,
+            87,
+            56
+          ],
+          "versionBytes": [
+            4,
+            3,
+            0,
+            0
+          ],
+          "bootInputEndpoint": "vid_3554&pid_f403&col01",
+          "bootOutputEndpoint": "vid_3554&pid_f403&col01",
+          "normalInputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "normalOutputEndpoint": "vid_3710&pid_7504&mi_01&col05",
+          "initialPacketLength": 49,
+          "dataPacketSelector": 6,
+          "addressFieldBigEndian": "0x0",
+          "payloadSha256": "24c20ff9c26920dfb90f4a89624bcb48f15174cf405950559023679a1f95bbc0",
+          "payloadEntropyBitsPerByte": 7.997564,
+          "payloadPrefixHex": "0be35afe405790c1c9cfde9a1d6709a39025d27a1a849f98f40fbad531688acd",
+          "aligned16ByteBlocks": 5699,
+          "distinctAligned16ByteBlocks": 5632,
+          "packetCount32BytePayload": 2850
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "A valid container does not establish device compatibility, image authenticity or bootloader acceptance.",
+    "High entropy and repeated blocks are observations, not proof of a particular encryption or compression algorithm.",
+    "The observed updater packetizer copies payload bytes unchanged; firmware instruction decoding remains unresolved for the selected opaque NRF52840 payload.",
+    "Only retained files were read; no device, vendor program, updater function or firmware was executed."
+  ],
+  "scope": "Pulsar ComUsbUpgradeFile container and original updater packetizer; opaque firmware instructions unresolved",
+  "findings": [
+    {
+      "claim": "Header byte sum complement",
+      "procedure": "0x180016be0",
+      "evidenceId": "ev_0de4ecb6578e5b13c83085fc094de341f02e4b1f3046b7ce43b2c29782a8f79d",
+      "assemblyEvidenceId": "ev_3d3e2d6ebab124c7317da867731540381ed7a3f5028eb2cbde5b8d6a388d7b00",
+      "formula": "LE32(header[0:4]) == (0x55555555 - sum(header[8:LE32(header[4:8])])) mod 2^32",
+      "limit": 8192,
+      "formulaAppliesWhen": "headerSize <= 8192",
+      "oversizedHeaderBehavior": "For headerSize > 8192, native routine skips sum calculation and compares first word against zero; this can return true. Independent validator strictly rejects oversized headers."
+    },
+    {
+      "claim": "Payload starts at fixed file offset 0x2000; header+8 is byte length; payload copied without transformation to 32-byte packet chunks",
+      "procedure": "0x180017640",
+      "evidenceId": "ev_5531fb4c650829df7199cb215ac11b94b016e03dc665c689fd06d2337856a1c5",
+      "assemblyEvidenceId": "ev_544f4d35868e7991b9604031d6312fa8812ede9a86b308929bcc156babb21c40"
+    },
+    {
+      "claim": "Merged images split by header+0x0c; each selected image copied as payloadLength+0x2000 bytes",
+      "procedure": "0x180016970",
+      "evidenceId": "ev_633c5ca4c4288e98939ddcd82dff4c0c05b0a0701c0656ebad7a71ee6feb57f1"
+    },
+    {
+      "claim": "Original update entry parses first image and optional second at header-provided offset before its worker thread",
+      "procedure": "0x180015da0",
+      "evidenceId": "ev_0bf5c77dea1e97f287ec7a8677102cdd69c5551c992379aec41b12f28e0148f5"
+    }
+  ],
+  "reaRecords": [
+    {
+      "id": "ev_0bf5c77dea1e97f287ec7a8677102cdd69c5551c992379aec41b12f28e0148f5",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "UsbUpgrade_Start"
+      }
+    },
+    {
+      "id": "ev_0de4ecb6578e5b13c83085fc094de341f02e4b1f3046b7ce43b2c29782a8f79d",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x180016be0"
+      }
+    },
+    {
+      "id": "ev_0eaad21413173a9b61ac92eadaa686f34a174350f5bab7fc1cf431b02429c73e",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x1800010a0"
+      }
+    },
+    {
+      "id": "ev_3d3e2d6ebab124c7317da867731540381ed7a3f5028eb2cbde5b8d6a388d7b00",
+      "operation": "procedure_assembly",
+      "parameters": {
+        "procedure": "0x180016be0"
+      }
+    },
+    {
+      "id": "ev_544f4d35868e7991b9604031d6312fa8812ede9a86b308929bcc156babb21c40",
+      "operation": "procedure_assembly",
+      "parameters": {
+        "procedure": "0x180017640"
+      }
+    },
+    {
+      "id": "ev_5531fb4c650829df7199cb215ac11b94b016e03dc665c689fd06d2337856a1c5",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x180017640"
+      }
+    },
+    {
+      "id": "ev_5e89b4214ea7df6c0eeaade7b7872d6a17e69ee58e7db747be642791d8c4cd9c",
+      "operation": "search_procedures",
+      "parameters": {
+        "case_sensitive": false,
+        "mode": "regex",
+        "pattern": "Upgrade|Bin|File|Crypt|AES|Decrypt"
+      }
+    },
+    {
+      "id": "ev_631d8621a7917bdd951e20981044ddc7d08eee099f293f5fd2e85beda7736437",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0x18001ead0"
+      }
+    },
+    {
+      "id": "ev_633c5ca4c4288e98939ddcd82dff4c0c05b0a0701c0656ebad7a71ee6feb57f1",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "UsbUpgrade_FileSplit"
+      }
+    },
+    {
+      "id": "ev_8792b413beb885947ec15da98914699ba8be175deba2d6425fd71cbbf8862905",
+      "operation": "resolve_containing_procedure",
+      "parameters": {
+        "address": "0x1800010ae"
+      }
+    },
+    {
+      "id": "ev_8d55397f3eacbba9f1e9fcc52115c45fbf62407a167d934c9c2e595c2246e533",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x180015990"
+      }
+    },
+    {
+      "id": "ev_bd7c3b29ada7de8ae9bf099b18b4e173911a5440800243944c7207a590c8992b",
+      "operation": "search_strings",
+      "parameters": {
+        "case_sensitive": false,
+        "mode": "literal",
+        "pattern": "ComUsbUpgradeFile"
+      }
+    },
+    {
+      "id": "ev_e766aa8cd61c87c07917cb1fc3d13fba068de47f2518cb58f89c12a99872dde5",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x180016cf0"
+      }
+    }
+  ],
+  "validator": {
+    "path": ".mouselab-local/firmware-mining-round2-20261014/pulsar/analyze_containers.py",
+    "sha256": "1b63e56dd2723c71a3002af0416d6840ce9bc82741ab5b9f54480febd4000f12"
+  }
+}

@@ -3,7 +3,7 @@ import test,{after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 
-const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}});
+const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 after(()=>vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/zaunkoenig-codec.ts');
 const {ZAUNKOENIG_CANDIDATES,getZaunkoenigCandidate,getZaunkoenigTransport}=await vite.ssrLoadModule('/lib/protocols/zaunkoenig-candidates.ts');
@@ -199,4 +199,36 @@ test('descriptor changes stop access and ownership survives late open and reject
   const late=new Device();let completeOpen;late.onOpen=()=>new Promise(resolve=>{completeOpen=()=>{late.opened=true;resolve();};});
   const opening=session(late,{timeoutMs:25});await assert.rejects(opening.connect(),/timed out/);await assert.rejects(session(late).connect(),/already open/);
   completeOpen();await tick();await opening.disconnect();assert.equal(late.opened,false);assert.equal(late.gets.length,0);assert.equal(late.sends.length,0);
+});
+
+// Synchronous publication callbacks may close the session before the method returns.
+for (const [publicationModel, publicationOptions] of [['Zaunkoenig', {}]]) for (const operation of ['connect', 'read', 'write', 'no-op']) test(`${publicationModel} publication cancellation wave5 ${operation}`, async () => {
+  const device = new Device(); Object.assign(device, publicationOptions);
+  const metrics = {io:0, closes:0, disconnects:0, published:0, cancelledAt:0};
+  const mutations = () => device.sends.length;
+  const edit = (s, state, changed) => s.setDpi(changed ? 1600 : state.dpi.current, {confirm:true});
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { metrics.io++; return original(...args); };
+  }
+  const close = device.close.bind(device); device.close = (...args) => { metrics.closes++; return close(...args); };
+  const s = session(device);
+  s.addEventListener('disconnect', () => metrics.disconnects++);
+  let state;
+  try {
+    if (operation !== 'connect') state = await s.connect();
+    const writesBefore = mutations();
+    s.addEventListener('statechange', event => { state ??= event.detail; metrics.published++; metrics.cancelledAt = metrics.io; s.cancel(); });
+    const pending = operation === 'connect' ? s.connect() : operation === 'read' ? s.read() : edit(s, state, operation === 'write');
+    await assert.rejects(pending, /cancel/i);
+    assert.equal(metrics.published, 1); assert.equal(metrics.disconnects, 1);
+    assert.equal(metrics.io, metrics.cancelledAt, 'No protocol I/O after publication cancellation');
+    if (operation === 'write') assert.ok(mutations() > writesBefore, 'Changed intent exercises native SET');
+    else assert.equal(mutations(), writesBefore, 'Connect/read/no-op do not issue setting writes');
+    const stoppedAt = metrics.io;
+    await assert.rejects(s.read(), /cancel/i); await assert.rejects(s.connect(), /cancel/i);
+    if (state) await assert.rejects(edit(s, state, true));
+    s.cancel(); await s.disconnect(); await s.disconnect();
+    assert.equal(metrics.io, stoppedAt); assert.equal(metrics.published, 1);
+    assert.equal(metrics.disconnects, 1); assert.equal(metrics.closes, 1); assert.equal(device.opened, false);
+  } finally { await s.disconnect(); }
 });

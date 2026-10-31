@@ -1,0 +1,2807 @@
+{
+  "date": "2026-10-21",
+  "model": "SteelSeries Aerox 5 Wireless Diablo IV",
+  "adapterId": "steelseries-aerox5-wireless-diablo4",
+  "scope": "Own1862 normal mouse USB registered read-only runtime; no physical verification",
+  "usb": {
+    "vendorId": 4152,
+    "productId": 6242,
+    "interface": 3,
+    "usagePage": 65472,
+    "usage": 1,
+    "reportId": 0,
+    "inputBytes": 64,
+    "outputBytes": 64,
+    "featureBytes": 512,
+    "excluded": [
+      "1860receiver",
+      "1861receiver",
+      "1863boot",
+      "ordinary1854",
+      "Destiny2185E",
+      "Bluetooth",
+      "other identities"
+    ]
+  },
+  "firmware": {
+    "version": "1.11.4",
+    "build": "47659821e519b8a32ec220d3d9e882142dfa0668",
+    "sha256": "b83c888306ee767ef792720f03d796070c0c5c923e92d253a738981ac3849f13",
+    "imageAuthentication": false,
+    "otherEdition32ByteDifferences": "Includes nonidentitycode/data; selectedspan/labelmatch is not wholeimage equivalence"
+  },
+  "sourceAdmission": {
+    "decision": {
+      "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-source-admission-decision.json",
+      "sha256": "136357677ddf697b0a4da906bde9084094f95171c8039e5058757ab56b254a36"
+    },
+    "decisionContents": {
+      "at": "2026-10-21T17:47:45.994392+00:00",
+      "sourceDecision": "Own1038:1862 Aerox 5 Wireless diablo_4 mouse normal64 read-only source admitted for private implementation; runtime acceptance separate",
+      "firmware": "1.11.4",
+      "build": "47659821e519b8a32ec220d3d9e882142dfa0668",
+      "sourceSha256": "b83c888306ee767ef792720f03d796070c0c5c923e92d253a738981ac3849f13",
+      "releases": {
+        "host": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-host/release.json",
+          "bytes": 5514,
+          "sha256": "de4de6e5557e74eda417933b96b262e8aff8ac15002c4978952357a72128df5a"
+        },
+        "parentNative": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/release.json",
+          "bytes": 15123,
+          "sha256": "b9870d36f692042e69e3f33327a222c08f96c7259d1ea6d6b9c531f15b793b74"
+        },
+        "nativeIndependent": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/release.json",
+          "bytes": 21909,
+          "sha256": "d51a587f5964c766d2f435d1f0c8ec79ae3d5233e768c34e599374350eff0eba"
+        },
+        "usbIndependent": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/release.json",
+          "bytes": 44308,
+          "sha256": "2797533008c6dde2587924ea8e40e52f45eb68758a60add15672b1555db0301b"
+        }
+      },
+      "receiverExclusionSource": {
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/aerox_5_wireless_diablo_4_dongle.scm",
+        "bytes": 13833,
+        "sha256": "7529e5f5666684d56e7778e75a1fb66c57ee32af33a47f53269eea6a17d32cde"
+      },
+      "parentActualReplays": {
+        "host": {
+          "static": 162,
+          "spans": 29,
+          "pairs": 180,
+          "reDecrypt": true
+        },
+        "parentNative": {
+          "static": 154,
+          "literal": 1541,
+          "spans": 32,
+          "derivedScaffoldExplicit": true
+        },
+        "nativeIndependent": {
+          "static": 160,
+          "anchors": 86,
+          "literal": 1603,
+          "spans": 30,
+          "derivedScaffoldExplicit": true
+        },
+        "usbIndependent": {
+          "checks": 327,
+          "instructionAnchors": 129,
+          "dataAnchors": 57,
+          "spans": 56,
+          "literalCountPredicates": 65,
+          "statusPredicates": 8
+        }
+      },
+      "conditions": [
+        "Exact own1862 sole childlessFFC0/1 ID0 Input64/Output64/Feature512; noFeatureI/O; exclude receiver['1860', '1861'], boot1863, ordinary1854 and other editions/Bluetooth.",
+        "Only full64 zero-padded GET90/0,90/1,AB,AD,AC0..4,AE,92; no0x13record and no behavior assigned to unreviewed GETs; allsettings/init/mode/reset/SAVE disabled.",
+        "Own noecho version7/build41 includingNUL; full64inputs, logicalprefixcomparison only; opaque persistenttails retained. Two13queryrounds with exactidentity bookends and independentAC/AD+AE; volatilebattery excluded from settings equality.",
+        "Own180raw/CPI pairs100..18000 selected by own host delegates, nominalpoll0..3=>1000/500/250/125; unknownrawpreserved without UI/SCMfallback.",
+        "Owncache2000419c low7codes1..21 plus ownhost5*(level-1); highbit chargingflag; unknownlow0/22..127 omitbothderivedfields. raw94=95%chargingtrue; code1notuniversalinitialstate.",
+        "BSS20003600..9410initiallyzeros cache; init81b4a8 samplesonce81b304 then seedsEIGHT signedslots41a0..41ae; host visibility of preinit0unproved. No freshsampling/cacheageclaim.",
+        "Ownnormalhost initial1000ms/spacing1ms/post100. No vendorinitialization or safephysicaltiming guarantee.",
+        "Own normalbackend event2 installs818398 callback1f739 forcing64; alternate818384 differs; commonnumericmodeinitializer does not proveallmodesactive. Missingreplytimesout withoutinit/modewrites.",
+        "Own USB class2d720 IF3EP84 header2d6ec report2d6f8, dynamicconfiguration callback and SET_REPORT static65 boundary verified. Native successfulshortterminal0..63canretainrequesttail despiteapplicationstatic64copy; fullsoftware64doesnotprovephysicalactualcount. Coreerror/newSETUP/callbackclear limits retained.",
+        "All20writersrejectzeroI/O; reportedlabels notfullimageauthentication; nofreshness/atomicity/physicalverification claim. Sharedlabels and selectedspan equality between Destiny and Diablo do not establish wholeimage equivalence;32differentbytes include nonidentity code/data."
+      ],
+      "runtimeApplied": false,
+      "registered": false,
+      "hardwareVerified": false
+    },
+    "proofs": {
+      "host": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-host/release.json",
+          "sha256": "de4de6e5557e74eda417933b96b262e8aff8ac15002c4978952357a72128df5a"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-host/REPORT.md",
+          "sha256": "d9c24de1bdf09b32c2403a776b235ee01661bf189ac5caca48e938d00523b2f8"
+        },
+        "releaseContents": {
+          "status": "exact1862 Diablo4 own host route/import/include qualification; native/runtime/hardware separate",
+          "sourcePins": {
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/aerox_5_wireless_diablo_4_mouse.edevice": "ff4f51cea1f38deb1280c78221f08a86dc1688be2d4ba3368f7bb5619614699a",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/aerox_5_wireless_diablo_4_shared.edevice": "fc5e363abd88f05a7a9e8a14b81f1015707c4874fa8fe364f42187fd30d0f8fd",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/aerox_5_wireless_shared.edevice": "0ed719765909b6bf74680083cec14891be05c3d54a15c041229af025f3ec7e38",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/aerox_3_wireless_shared.edevice": "5f7a89c5e4362ad34ee655336a2c242a50508d1c1c6bdf85d284427593a1cd51",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/truemove-air.edevice": "afff9304bfb47f0e43e770f686928b556ac23efbc572c175e5756579e98dc447",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/wireless-device-boilerplate.edevice": "175917880a4399c42ab8aa2162b5b957abf9e88c0faaeefb3f482a7df3187114",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/SteelSeriesEngine.exe": "57edf7615097fe9ce0a6f9ec1f2e1325513c706be7fe8219df7d7d0b6dcfc2ff",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/steelpatcher/ggpatcher/descriptor.py": "5cfa02bbad7199a70a3932f7c89db4d65e9d71ae428aed7151941d8abcd50993",
+            ".mouselab-local/strengthen-goal-20261021/rival-sensei-units/original/resources/app.asar": "0b23b633e49c3b4cf2afb0bac9d12c2d8abb8631bab8b33fbb4d19b24a3ccd66",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/version.json": "dbbf9bb399485dd4b2273530c8797ff3d3cae379604e05f96cdf08e5838834b3",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/firmware-aerox-5-wl-diablo-4-mouse-v1.11.4.padded_bin": "b83c888306ee767ef792720f03d796070c0c5c923e92d253a738981ac3849f13"
+          },
+          "files": {
+            "REPORT.md": "d9c24de1bdf09b32c2403a776b235ee01661bf189ac5caca48e938d00523b2f8",
+            "aerox_3_wireless_shared.scm": "6c9f13c8f1eab9ec7a9779aa50332c89819504fc2fa3c3b84ad4077424953bdd",
+            "aerox_5_wireless_diablo_4_mouse.scm": "22b312d52115d2121769220b0278cdb16f2f68f74e77dfeb20f6bc8530f76624",
+            "aerox_5_wireless_diablo_4_shared.scm": "0131f3e4f22d8c4a230a99a3b8daa806bd78faa7289ea7f30d0c6c3e69994805",
+            "aerox_5_wireless_shared.scm": "1de8418e2461147abda2a648558b8b1d83a3da5a588100cc9e11f2f6819be99f",
+            "capture.log": "23d4a20ea52dbbd6c83207dfab84d387c279d84e6c3ad1ddfc097bf3f5481258",
+            "capture.py": "f913f0cc92386869a907d28e3dce3d8a124a491fa1e86f3702358d03e926669d",
+            "decrypt-own.py": "098e84ae72de0aed9842f70c42ec882e558c8018e46f7bd6abe62aee71d615d3",
+            "decryption-result.json": "2a8e0bdaac43142e79f3ac3b5775e3316b42bd9dcc5ae2ef394ebccce3a4576a",
+            "decryption.log": "00282d24fdc85093ce015730c8ff7e994803f25c424894ddc1c19792399f3f89",
+            "deviceConfig.html": "ae0c86ad860abfff9c6745bd239a6809bd2686a7fd2cf683fc7464d3eb133a1d",
+            "evidence.json": "66a4d8f353c8213507ba7986f18fb8d55c6309cf3857996db4fc079193e54055",
+            "freeze.py": "d26b41d971faefdeed4d1cd2c04785c08359fc676fa47273600218d621f6a6ca",
+            "literal-battery-model.json": "c8c4b44bfbab03109cd7690abf0d3a3522ee521bed5263e5be0046d70cb23cb3",
+            "module-26680.js": "6577fd8debef91fe3d727031f9d1673811564b04d15a1d7f19ca316198b46170",
+            "module-42533.js": "1fd236d1a190ce0131cf859cc791ba1772bf46ea30283e1364b740d4bbe88ed3",
+            "module-42928.js": "7450e4d28d11d7a20b31e6b43d652169b2a5c01793035cbf16e3977b1692127e",
+            "module-47578.js": "52c6ce466f17b7ceaa5e6154485eabd85508cc1a76b92ef6d306ac33fb893d3a",
+            "module-48230.js": "d1fd7e9f69fb9f9f574c2b52cd8e920aa3c22c108cd128317e07f31d12b3e63f",
+            "module-84929.js": "1f02f971857f5294f1f61ccde55c9ae19a3e4680479d7eddade9c285f0f8e721",
+            "module-88515.js": "34f9c2c9c7ec8396575d7e2bde1a82572d8ab8d845afe373bf50a13bbb2e02cf",
+            "module-89892.js": "d1e266b17d5daedc9807c751ae01e1ad8a8ba34288ddc8417ee848d1f91e7dcf",
+            "module-94014.js": "f57f1305b695f79d4d58073b0b2957ea63229488a346c57a209aa89f6cd212da",
+            "module-96997.js": "2ba87b64aa5ff7efaee72495010fd63d62ca9e1d07b933b9dccab7f0fabebc76",
+            "nominal-map.json": "8a860ede41945bc6c86759d554eb4e64f0326a5f1f5c04b022e2322502cb6ddc",
+            "result.json": "67f6f54e2b4f3225031fcbdbacb2e9a4e2b372658e7b76a332a3e635bc1b2542",
+            "settings.html": "10b4efa8e46963140080c6207b71ffcd5d28c7f0cdc05a3e4c14f2c96f45283e",
+            "truemove-air.scm": "49b202d2272f3d9eb1613ce1901df68551d60b7b9bae74a0f64e9b51f48cff19",
+            "verify-release.py": "e2f769c4571429c8856e9a474183a651ca319d701c4362f660508919758d8bbf",
+            "verify.log": "16a39f4d0ee995a67cf2ffb05e7a54af162f463d9a2b9bf8082ac3a74a019f69",
+            "verify.py": "dbf7b0fa9ea4ca70117a016a6a28f5714262d83511f9bb6e988be52894243955",
+            "wireless-device-boilerplate.scm": "c1acddc7d4a330a65ff85314377f48df012de34e46180608e4f88a57d3593c3c"
+          },
+          "assertions": 162,
+          "sourceSpans": 29,
+          "explicitCpiPairs": 180,
+          "productionChanged": false,
+          "vendorCodeExecuted": false,
+          "firmwareExecutedOrEmulated": false,
+          "hardwareIO": false
+        }
+      },
+      "parentNative": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/release.json",
+          "sha256": "b9870d36f692042e69e3f33327a222c08f96c7259d1ea6d6b9c531f15b793b74"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/REPORT.md",
+          "sha256": "4a1aae9a77554e6e759699c9cc9bb35f1ec5ee704e4d6b9312e73417ad3d07f0"
+        },
+        "releaseContents": {
+          "scope": "Own1862 parent bounded native source proof; explicitly derived own185E replay, no whole-image equivalence",
+          "inputs": [
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/firmware-aerox-5-wl-diablo-4-mouse-v1.11.4.padded_bin",
+              "bytes": 159744,
+              "sha256": "b83c888306ee767ef792720f03d796070c0c5c923e92d253a738981ac3849f13"
+            },
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/version.json",
+              "bytes": 95,
+              "sha256": "dbbf9bb399485dd4b2273530c8797ff3d3cae379604e05f96cdf08e5838834b3"
+            }
+          ],
+          "derivedScaffold": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-destiny-native-parent/verify.py",
+              "bytes": 12719,
+              "sha256": "b96a405bb019a34fa4a562f2598f0b6e92b465b778a81187fe6a9eb9a68385aa"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-destiny-native-parent/release.json",
+              "bytes": 15139,
+              "sha256": "5fd66e8a61d144dff1978cab3d899969d03e70c860496acac6217553eef2426e"
+            }
+          ],
+          "artifacts": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/REPORT.md",
+              "bytes": 5725,
+              "sha256": "4a1aae9a77554e6e759699c9cc9bb35f1ec5ee704e4d6b9312e73417ad3d07f0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/evidence.json",
+              "bytes": 16740,
+              "sha256": "b0ba593112411ae1b3e0a6ee1e94542fc381cb6746ff7fd727f35bd372ff545e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/literal-arithmetic.json",
+              "bytes": 144,
+              "sha256": "af2475f81a87aae95fd72b3e5cc77a0275eb12aba719d15a16810d6ca0046e19"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/result.json",
+              "bytes": 5263,
+              "sha256": "97413d18d141beeb433008f5558f724d653a49ae17694bb2e56ac1e5459ad993"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1c240.txt",
+              "bytes": 1595,
+              "sha256": "8316cf93644d67509f61d61889c0b4da15a886a94189cd6d023ca7925c394ac4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1c338.txt",
+              "bytes": 1824,
+              "sha256": "ac08ddea958947bc4ba4f987dc32d299f53d6da7480a985673f65e5d5ab9f2f2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1c568.txt",
+              "bytes": 1746,
+              "sha256": "399e87534de76e1cc85e5fbb733189d69ebb1a5f1556b92d43db301293b19654"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1c5c4.txt",
+              "bytes": 275,
+              "sha256": "67e5bda116c8105a7e99105ca010295e14b35b8200a39e81890ebd4a555cd7d2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1c7ac.txt",
+              "bytes": 224,
+              "sha256": "9bdbab5726d32b5c148bf3ce00dce05830a539d4066187dfca8a2051be6c5838"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1e144.txt",
+              "bytes": 631,
+              "sha256": "c3105ab7d50c81f844cc02b46dad6f199d1337b619f34a05f22c352f2b96490a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1f490.txt",
+              "bytes": 478,
+              "sha256": "4d3f23230b94285ed7687161fee282c9b2a108c4a1d55c30bc823fe956990ee4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1f738.txt",
+              "bytes": 288,
+              "sha256": "5df1eb025677373a2c7950b25607ad39dee1660c91665c4adf96ab60020162fa"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1f7bc.txt",
+              "bytes": 761,
+              "sha256": "9e19cf50ad06e369e933041864be39db2de0cf486d73a5fb7a2eda470c6a9ff1"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/1fca0.txt",
+              "bytes": 1378,
+              "sha256": "c92e70a2e8bfcd72127f188fba0dfde463556cffaad61acd3c5aaebbd8a75cf0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/20003544.txt",
+              "bytes": 477,
+              "sha256": "52c989d89c0f994e3f65d7d3e46865db9c52f581c0baa19ffac737b5ea69cbdc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/20003560.txt",
+              "bytes": 300,
+              "sha256": "37502c673d8cc09004eb30253b2190c3b8d2692f26d10ead17f963fd7b9a2547"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/2990c.txt",
+              "bytes": 746,
+              "sha256": "0ab76cbd5efa7b8c55a2db8dd74d8ec5e0345cf4fc26147370c8da273ec6dd8c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/2d110.txt",
+              "bytes": 152,
+              "sha256": "8002e14acfa5b09fdf35509b9626f7cc487bb744e84081dfebf7ec1c7fae3781"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/2d118.txt",
+              "bytes": 151,
+              "sha256": "fd5f09b5fc409860910c96a528dd48f279d6ee45e4101d17ebc845fd141d564f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/2d274.txt",
+              "bytes": 1003,
+              "sha256": "993444fdd37c8e9a98e41bb5458e446c420d153f3c85e6b7ad55d85ed682f5f2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/2d5bc.txt",
+              "bytes": 1689,
+              "sha256": "62e6ffa3fe77cb864c88215d8aaa558d74a3d4573fec0821877380e99f4b740d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/2da54.txt",
+              "bytes": 2541,
+              "sha256": "f9aa2d627dfb2a450fec45750c0fd337da0699ac2c14c792dfcadbeead7f7a50"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/816210.txt",
+              "bytes": 173,
+              "sha256": "e31b47c0cafbd068111cc139b267ccdd6fc9fb584507c9b7afb3a3669a55d455"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/817e90.txt",
+              "bytes": 1559,
+              "sha256": "6955d646daa69bf6a43f25fa93a8f27671c8f1669015f96670320c907e1c1996"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/818304.txt",
+              "bytes": 1143,
+              "sha256": "ca83ed04315eaa47ecfe5f38b800d64e69ddcd9e311dce0d1358c42069112e21"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/818384.txt",
+              "bytes": 454,
+              "sha256": "8a74e48e667a01d1f151cd5fb91f091103d6981ac193dfd9af2a9aa915b9bd45"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/818894.txt",
+              "bytes": 1138,
+              "sha256": "2d3ee5474539a88894470499b141804db4264c97f00279c0493483238c0c6786"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/818920.txt",
+              "bytes": 537,
+              "sha256": "b225a7552e61b7115b0bd2c6da72650b15d38b38630940766dc61191efa460db"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/81898c.txt",
+              "bytes": 1405,
+              "sha256": "9b500365cb716ffa5289b11eb9f9988648fb860e7e6df9af1f455b7345641067"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/818a38.txt",
+              "bytes": 537,
+              "sha256": "812034d1830edc473926a407d14fa6c88e68a65c3e629badefd2beb757950f6e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/819080.txt",
+              "bytes": 307,
+              "sha256": "3c41e417861c7e4757c020d4449321f7a25402006edcee4171d987d626866320"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/819148.txt",
+              "bytes": 1031,
+              "sha256": "a5e389da63b6ffde682d167f4c756024bca555ba2fbfe9dd3f2296a43cd7e0ef"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/81b35c.txt",
+              "bytes": 4743,
+              "sha256": "e9148eeec296a9fa0924332679b03d5855ec761ffbf5a228a0096d967c0e3e06"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/81b4a8.txt",
+              "bytes": 2968,
+              "sha256": "54eb4e66ce32270b79ad2ceb79ca1fc65f774018baecf900b7be7ea5a73a5a32"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/81b594.txt",
+              "bytes": 828,
+              "sha256": "2ce50149bb05614c90cb3b41e6b6ac84dfa6e88e23f8abc5f45d1c8b2a3b80a6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/spans/81c310.txt",
+              "bytes": 688,
+              "sha256": "b904959fbe3afcfe57957dab1388e58e401aa4cc2cdaad462030e98a8e565fd5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/verify.log",
+              "bytes": 66,
+              "sha256": "d7a8078548d8e4439792a7ad3c10f5671f947de83f795cc186d86c72080958c2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-parent/verify.py",
+              "bytes": 12797,
+              "sha256": "f91344c3bf3fa7043da92ccdc8739b6d73fb193006a904fb8f78a7e3ff1a1be1"
+            }
+          ],
+          "result": {
+            "status": "PASS",
+            "assertions": 154,
+            "literalArithmetic": 1541,
+            "rawSpans": 32,
+            "checks": [
+              "exact own1862 original",
+              "own resetvector",
+              "reset RAM mapping",
+              "29918 ldr r0, [r1, r3]",
+              "2991a str r0, [r2, r3]",
+              "own relocation operands",
+              "1c342 bl #0x2d118",
+              "copy maps initialized RAM, notpriorcopyoffset",
+              "20003552 ldrb r4, [r1], #1",
+              "20003556 strb r4, [r3, #1]!",
+              "own file and flash mapping domains",
+              "own dispatch request/table",
+              "1c572 and r0, r5, #0x3f",
+              "1c57e cmp r3, #0x26",
+              "1c592 lsrs r2, r5, #7",
+              "1c594 ite ne",
+              "1c596 ldr r3, [r3, #4]",
+              "1c598 ldr r3, [r3, #8]",
+              "1c59c blx r3",
+              "own38 uniqueIDs",
+              "own GET90 distinctSET",
+              "own GETab distinctSET",
+              "own GETac distinctSET",
+              "own GETad distinctSET",
+              "own GETae distinctSET",
+              "own GET92 distinctSET",
+              "configaccessor constantRAM only",
+              "AB directcalls onlyaccessor+reply",
+              "AB no indirectcall",
+              "AB stores onlystackreply",
+              "AB definedbodylen",
+              "AC directcalls onlyaccessor+reply",
+              "AC no indirectcall",
+              "AC stores onlystackreply",
+              "AC definedbodylen",
+              "AD directcalls onlyaccessor+reply",
+              "AD no indirectcall",
+              "AD stores onlystackreply",
+              "AD definedbodylen",
+              "AE directcalls onlyaccessor+reply",
+              "AE no indirectcall",
+              "AE stores onlystackreply",
+              "AE definedbodylen",
+              "81889e cmp r4, #4",
+              "8188a4 strh.w r3, [sp, #5]",
+              "8188ba ldrb.w r3, [r0, #0x4f]",
+              "8188be cmp r3, r4",
+              "8188c0 ite ls",
+              "8188c2 movs r3, #0",
+              "8188c4 movs r3, #1",
+              "8188d0 ldrb.w r3, [r4, #0x49]",
+              "818930 ldrb.w r3, [r0, #0x4e]",
+              "818a48 ldrb.w r3, [r0, #0x50]",
+              "AD exact all7 fields fromraw instructions",
+              "own fixedversion source",
+              "own40hexbuild source",
+              "source pointers own",
+              "1fca2 movs r2, #0x40",
+              "1fcae movs r2, #0x40",
+              "1fcba ldrb r3, [r0, #1]",
+              "1fcbe cbz r3, #0x1fce4",
+              "1fcc0 cmp r3, #1",
+              "1fcc2 bne #0x1fcde",
+              "1fcde movs r0, #2",
+              "1fcce bl #0x81c310",
+              "1fcd2 adds r1, r0, #1",
+              "1fcd6 bl #0x1f49c",
+              "1fce8 bl #0x1fca0",
+              "FW only owncopy/strlen/replycalls",
+              "FW no explicitreplyopcode/store",
+              "installed replyslot sameRAM",
+              "installer ownbridge",
+              "1c7ae b.w #0x1f490",
+              "1c5c6 bl #0x819148",
+              "USB-backed table selected by owninstaller",
+              "817eac bl #0x819080",
+              "819082 movs r2, #0x14",
+              "table destination",
+              "normal vsalternate callbackdistinct",
+              "819148 cmp r1, #0x40",
+              "81914a bhi #0x819170",
+              "819150 ldr r3, [r5, #0xc]",
+              "819152 cbz r3, #0x81916c",
+              "819156 mov r2, r4",
+              "81915c bl #0x81c328",
+              "81916a bx r3",
+              "1f73a movs r1, #0x40",
+              "1f73c bl #0x1f7bc",
+              "1f7c8 movs r2, #0x40",
+              "1f7cc bl #0x2bd94",
+              "normal table/scratch/class",
+              "normal prefixcopy only, noclear",
+              "replymemcpy is owninitialized bytecopy",
+              "own native21 distinctlevels1..21",
+              "native signedthresholds strictlyincreasing",
+              "GET92/accessor samecache",
+              "cache accessor pure",
+              "92 onlyreplycall no ADCsample",
+              "92 leaf stores onlystack",
+              "81b5aa movs r1, #2",
+              "initial/background share owntable",
+              "initial/background write actualcache",
+              "81b4f6 movw r1, #0x33e0",
+              "81b4fa movs r3, #0",
+              "81b4fc b #0x81b50c",
+              "81b500 cmp r3, #0x15",
+              "81b506 beq #0x81b52c",
+              "81b508 ldrsh.w r1, [r1, #2]",
+              "81b50c cmp r2, r1",
+              "81b50e bge #0x81b4fe",
+              "81b512 ldrb.w r1, [r2, r3, lsl #2]",
+              "81b518 bl #0x1e158",
+              "81b52c movs r1, #0",
+              "81b3e0 ldrb.w r6, [r2, r3, lsl #2]",
+              "81b410 strb r3, [r5]",
+              "1e148 orr r3, r3, #0x80",
+              "1e150 and r3, r3, #0x7f",
+              "1e158 ldrsb.w r3, [r0]",
+              "1e15e ite lt",
+              "1e160 orr r1, r1, #0x80",
+              "1e164 and r1, r1, #0x7f",
+              "own table firstlevel1 belowfirstthreshold",
+              "own exactthreshold advancesrow",
+              "lastthreshold unknown0 notclamped21",
+              "normalshortreply preserveshistoricaltail",
+              "own BSS endpoints and zero trampoline",
+              "1c25a bl #0x2d110",
+              "1c28a bl #0x1c338",
+              "2000356a strb r1, [r3], #1",
+              "1c3a8 bl #0x818304",
+              "81830a bl #0x1c7ac",
+              "818340 bl #0x81b4a8",
+              "81b4b6 bl #0x81b304",
+              "81b4bc mov r3, r0",
+              "81b4c0 strh r3, [r5, #0xe]",
+              "81b4c4 strh r3, [r5]",
+              "81b4c6 strh r3, [r5, #2]",
+              "81b4c8 strh r3, [r5, #4]",
+              "81b4ca strh r3, [r5, #6]",
+              "81b4cc strh r3, [r5, #8]",
+              "81b4ce strh r3, [r5, #0xa]",
+              "81b4d0 strh r3, [r5, #0xc]",
+              "81b4e0 ldrsh r1, [r2, #2]!",
+              "81b4ee adds r3, #7",
+              "81b4f0 sbfx r2, r3, #3, #0x10",
+              "81b37e strh.w r0, [r2, r5, lsl #1]",
+              "81b384 cmp r3, #8",
+              "81b3ac sbfx r2, r3, #3, #0x10",
+              "one initial sampler call, not eight",
+              "own initial ring pointer",
+              "own cached initial storage in BSS, host observation unproven",
+              "own table absent0x13, no unreviewed GET behavior assigned",
+              "own exact21signedthresholds",
+              "own relocated final byte mapping"
+            ],
+            "verdict": "No new bounded GET/body/cache-source blocker; USB descriptor/control/completion separate and tails persist.",
+            "productionChanged": false,
+            "vendorCodeExecuted": false,
+            "firmwareExecutedOrEmulated": false,
+            "hardwareIO": false
+          },
+          "hardwareIO": false,
+          "runtimeApplied": false
+        }
+      },
+      "nativeIndependent": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/release.json",
+          "sha256": "d51a587f5964c766d2f435d1f0c8ec79ae3d5233e768c34e599374350eff0eba"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/REPORT.md",
+          "sha256": "ac6e629a587879ebbfc79888af27f838e42144d8485a91830c337357bc6f6a72"
+        },
+        "releaseContents": {
+          "status": "PASS",
+          "scope": "own Diablo4 original selected native GET/reply/cache proof; no runtime admission",
+          "result": {
+            "status": "PASS",
+            "staticChecks": 160,
+            "instructionAnchors": 86,
+            "rawSpans": 30,
+            "literalArithmeticChecks": 1603,
+            "ownTable": [
+              [
+                0,
+                128169,
+                128169
+              ],
+              [
+                1,
+                128169,
+                121957
+              ],
+              [
+                2,
+                128169,
+                127613
+              ],
+              [
+                3,
+                127857,
+                127709
+              ],
+              [
+                4,
+                128001,
+                128169
+              ],
+              [
+                7,
+                8496945,
+                8496981
+              ],
+              [
+                9,
+                123257,
+                128169
+              ],
+              [
+                16,
+                130233,
+                128169
+              ],
+              [
+                17,
+                116525,
+                116397
+              ],
+              [
+                32,
+                121073,
+                121025
+              ],
+              [
+                33,
+                128169,
+                121689
+              ],
+              [
+                34,
+                128169,
+                121753
+              ],
+              [
+                35,
+                121205,
+                121133
+              ],
+              [
+                36,
+                128169,
+                121589
+              ],
+              [
+                37,
+                128169,
+                121645
+              ],
+              [
+                38,
+                121341,
+                121277
+              ],
+              [
+                39,
+                121473,
+                121417
+              ],
+              [
+                41,
+                8489605,
+                8489565
+              ],
+              [
+                42,
+                8488925,
+                8488885
+              ],
+              [
+                43,
+                8489529,
+                8489465
+              ],
+              [
+                44,
+                8489109,
+                8489049
+              ],
+              [
+                45,
+                8489357,
+                8489285
+              ],
+              [
+                46,
+                8489249,
+                8489181
+              ],
+              [
+                47,
+                8489005,
+                8488965
+              ],
+              [
+                40,
+                8489689,
+                8489649
+              ],
+              [
+                48,
+                8503545,
+                8503561
+              ],
+              [
+                49,
+                8503597,
+                8503617
+              ],
+              [
+                50,
+                8503653,
+                8503673
+              ],
+              [
+                57,
+                128169,
+                8503709
+              ],
+              [
+                58,
+                122029,
+                121981
+              ],
+              [
+                59,
+                122077,
+                122113
+              ],
+              [
+                60,
+                122157,
+                128169
+              ],
+              [
+                63,
+                122273,
+                122309
+              ],
+              [
+                18,
+                8500641,
+                128169
+              ],
+              [
+                8,
+                128169,
+                116181
+              ],
+              [
+                54,
+                128169,
+                122977
+              ],
+              [
+                55,
+                128169,
+                123017
+              ],
+              [
+                56,
+                128169,
+                123057
+              ]
+            ],
+            "ownThresholdTable": [
+              [
+                1,
+                0,
+                13280
+              ],
+              [
+                2,
+                0,
+                13590
+              ],
+              [
+                3,
+                0,
+                13644
+              ],
+              [
+                4,
+                0,
+                13771
+              ],
+              [
+                5,
+                0,
+                13829
+              ],
+              [
+                6,
+                0,
+                13897
+              ],
+              [
+                7,
+                0,
+                13962
+              ],
+              [
+                8,
+                0,
+                14006
+              ],
+              [
+                9,
+                0,
+                14052
+              ],
+              [
+                10,
+                0,
+                14105
+              ],
+              [
+                11,
+                0,
+                14169
+              ],
+              [
+                12,
+                0,
+                14249
+              ],
+              [
+                13,
+                0,
+                14370
+              ],
+              [
+                14,
+                0,
+                14521
+              ],
+              [
+                15,
+                0,
+                14624
+              ],
+              [
+                16,
+                0,
+                14729
+              ],
+              [
+                17,
+                0,
+                14845
+              ],
+              [
+                18,
+                0,
+                14987
+              ],
+              [
+                19,
+                0,
+                15112
+              ],
+              [
+                20,
+                0,
+                15251
+              ],
+              [
+                21,
+                0,
+                32767
+              ]
+            ],
+            "runtimeAdmitted": false,
+            "hardwareIO": false,
+            "firmwareExecutedOrEmulated": false
+          },
+          "pairResult": {
+            "status": "PASS",
+            "fullOriginalDiffBytes": 32,
+            "equalBoundedNativeSpans": 30,
+            "wholeImageEquivalent": false,
+            "nonidentityDifferenceSemantics": "unproven",
+            "hardwareIO": false,
+            "firmwareExecutedOrEmulated": false
+          },
+          "inputs": [
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/firmware-aerox-5-wl-diablo-4-mouse-v1.11.4.padded_bin",
+              "size": 159744,
+              "sha256": "b83c888306ee767ef792720f03d796070c0c5c923e92d253a738981ac3849f13"
+            },
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/version.json",
+              "size": 95,
+              "sha256": "dbbf9bb399485dd4b2273530c8797ff3d3cae379604e05f96cdf08e5838834b3"
+            },
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111710/firmware-aerox-5-wl-destiny-2-mouse-v1.11.4.padded_bin",
+              "size": 159744,
+              "sha256": "da74d5866853b65ca5c0e5ab7c04716190d05ebf9f2a17ffabab94f7a5097bd1"
+            }
+          ],
+          "scaffoldProvenancePins": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-destiny-native-independent/release.json",
+              "size": 20086,
+              "sha256": "c331dde127f903fb2ec562ee07a0727e6022f8f311c3275d3294b7a6cb1eb39d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-destiny-native-independent/verify.py",
+              "size": 9831,
+              "sha256": "ebf50954aca20bd72fbc890472716b11b8c70c5d27212f8d47f97e17d8ab4702"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-destiny-native-independent/nav.py",
+              "size": 954,
+              "sha256": "f321504ff031ca4a44f8eabe4e8008f012e8561717a364d541948e68d1708241"
+            }
+          ],
+          "artifacts": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/REPORT.md",
+              "size": 12338,
+              "sha256": "ac6e629a587879ebbfc79888af27f838e42144d8485a91830c337357bc6f6a72"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/evidence.json",
+              "size": 11209,
+              "sha256": "a5530b8bbf117f644308ca6b359ee432a0f81834c0ea89eea932bf844787ad15"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/nav.py",
+              "size": 953,
+              "sha256": "984d43ea867f383e153a989146d000b1392d8a91f118888ee568aaa52df04c78"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/pair-context.json",
+              "size": 2462,
+              "sha256": "6d6246a8e514487fc23c2b59b2c6f77f04156ba98a2b44012e07eba9a65a1371"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/pair-diff.json",
+              "size": 3264,
+              "sha256": "ae74b73249adf446a14074248246797943190d04e9ca3e419d9acb7278f0e870"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/pair-result.json",
+              "size": 230,
+              "sha256": "8bd6471ed0dcb73f3384f8cec6b2afdc5cb3be9c3bda446392175f48ae872cfe"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/pair.log",
+              "size": 110,
+              "sha256": "db3b8254a4d7b8461f3559211a37c33aadf06d49951612cb8acfb81675f24d33"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/result.json",
+              "size": 3099,
+              "sha256": "fd30f02d18fe777893070a6738cde38daf03bc41492c00d656339c8869f496a0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/AB.asm",
+              "size": 446,
+              "sha256": "7803922cacf721201f2e6e7968e628f34aae03e145b32614e9aa2aa7df8609c2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/AB.bin",
+              "size": 36,
+              "sha256": "759d25b49303fd3b39fe473e700f3e1941b79c3d8271f04ec7e92c0b45b66fb7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/AC.asm",
+              "size": 975,
+              "sha256": "b835a272b70158673bb009a84e3cbead0cc0da7820c9f2a0d21f899cc9a0e164"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/AC.bin",
+              "size": 72,
+              "sha256": "debf5104a4c0a7a1712994442559b41f5b7a5a712e1e2f460f59458bdf47d255"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/AD.asm",
+              "size": 1170,
+              "sha256": "a4922524b5b107fef1f8e242b19d7ac696b88b875b25f0ee8f7192c5c26ca68a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/AD.bin",
+              "size": 108,
+              "sha256": "8dd337ee2c3f04b29e73672a14a15a43eda568207f18de3bda8baf8b7de47e04"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/AE.asm",
+              "size": 446,
+              "sha256": "7742ccb693e7fc04ba5221c663faf463aa625591b479f4ff9cfea3b065f2690a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/AE.bin",
+              "size": 36,
+              "sha256": "b44f54dbecf5aa3106f201cf200e45fa8aabb342f52d16fa7be81615b26476c6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/accessor.asm",
+              "size": 138,
+              "sha256": "75dadde83d8bb81d651f96616a41bf303c745c3762183212f5340de5959f5fbe"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/accessor.bin",
+              "size": 8,
+              "sha256": "f98c05e3453a463d9c1fdca8526fff37a023be47f6dca7a9f6b97f27138a21a1"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/battery-background.asm",
+              "size": 4155,
+              "sha256": "f9af6fba6fa3e90aeb97946f3118227b15ec2143efb2c0e94c178f0b851ae0f0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/battery-background.bin",
+              "size": 276,
+              "sha256": "421c9d646733d087f210bdc722605fd7a1569d3f7bf27261c9d1fe2a2f281ca5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/battery-bithelpers.asm",
+              "size": 693,
+              "sha256": "9eee96ad8c7bfa52bb5878d105f101b836bb20e03899916173687a7ca20f2749"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/battery-bithelpers.bin",
+              "size": 52,
+              "sha256": "7ba0bcd9b1d198b98d3dc089aabcea695aefddfe76faeb6754ea55d2e47090bc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/battery-get.asm",
+              "size": 512,
+              "sha256": "a0ee949b0fb66e80a80d382e6a1905173fdc330eec818b063727728ec21970b5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/battery-get.bin",
+              "size": 36,
+              "sha256": "5896dc240ead5d72f8eeb42cd661c28f045454d39899caf1c5c8fc1956ffcca7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/battery-init.asm",
+              "size": 2610,
+              "sha256": "da1a2e93caba202a3af3b6d882697fe42c2081130fd9dfcd17b2dde3a686af16"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/battery-init.bin",
+              "size": 164,
+              "sha256": "0d78be56aca75577c4c699f64971acc17308ca929d82215bd8b477d92935d4ca"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/build-source.asm",
+              "size": 1163,
+              "sha256": "2060ebafdce05575f8c0b5c4c26ffdba19dd59be865e7e7d3a8f260c173b9bf2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/build-source.bin",
+              "size": 64,
+              "sha256": "f9170225220f8054177e0ba616bc1bdeeb54efd8cffa8c8371f193f84ddae48e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/copy-zero-trampolines.asm",
+              "size": 230,
+              "sha256": "83b5c0bffd3fefd92a7e96d92ff4fc75b3e0b47a90f171f5686151cce91258ff"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/copy-zero-trampolines.bin",
+              "size": 16,
+              "sha256": "ea242788e076534031c2c198ce647d589b2576d1647bc1bcb3ac8f02de1b5bd8"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/dispatcher.asm",
+              "size": 1550,
+              "sha256": "7e82dbc112fc26206b17e41ec2385b4884f2d8912cdc32d617d3e96434efb977"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/dispatcher.bin",
+              "size": 92,
+              "sha256": "1bae1bd82a3452829bd7e9f91aa17216f8a8a289853dd0407364a4e027f531dd"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/identity-get.asm",
+              "size": 1188,
+              "sha256": "7957444cbb9ec827f14a63d0197bf76abe39a15f0cfea87d5135cd3ff85d2224"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/identity-get.bin",
+              "size": 80,
+              "sha256": "96362d691f88f4290ac459cf79e18aa3098ac773c44aa7d2bd3eeceabde93267"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/main-copy.asm",
+              "size": 1542,
+              "sha256": "e0ff6ba4207318cfaefe8cff7b5bad5511230f2e574008eca7060769967d81c2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/main-copy.bin",
+              "size": 128,
+              "sha256": "d6fec1089fa65f1f1e4f3ac5c6ab85132a1d6b62433dd823387f110509be2f00"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/normal-send-wrapper.asm",
+              "size": 662,
+              "sha256": "9263518fcfa58b9478161e60e76d33ec5ad41777e3d5c3bf497e6a495f7eae4f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/normal-send-wrapper.bin",
+              "size": 40,
+              "sha256": "457e2fb894794a8aba9b2ccc0e127efacfcf1f6974e7bb44d3679f957e634072"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/normal-sender.asm",
+              "size": 239,
+              "sha256": "a52445ac709b78f9fdb3c19284eff34e1dd564c77a97297d4d49f8dfa7669934"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/normal-sender.bin",
+              "size": 16,
+              "sha256": "55e5fb46d14667d54d53fe6db9b3a0159384a162123ab07209eb50769ae56a18"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/own-table.asm",
+              "size": 68,
+              "sha256": "2067f6caaaf8debddfe4a50ef11217d0eaf3121d64cd47608d29455130d6c389"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/own-table.bin",
+              "size": 456,
+              "sha256": "5ef40d4e3370a73a4fa5213d53ae34d1fad8522b22e6653d082fd74c62f6cb99"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/own-threshold-table.asm",
+              "size": 1491,
+              "sha256": "6d33d1c8cf23a26bcbfe613f9ba1314864370c16dbae2846f847d88a96a6f160"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/own-threshold-table.bin",
+              "size": 84,
+              "sha256": "6d0f1cddaada65127b1e0507927f344292ff042f966d665734ad59bc1a8c2f52"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/prefix-builder.asm",
+              "size": 894,
+              "sha256": "565e3bc735ff59801ae1ef0785673fd52b6b72091727b52adca6042bbc81f232"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/prefix-builder.bin",
+              "size": 52,
+              "sha256": "5be8cf0407403b10554ac92b214d4b1e2c99f6cd7ea8cce1797910d20a89f2f5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/ram-copy-zero.asm",
+              "size": 636,
+              "sha256": "dfa634f5d20d459417e097cc6385a2869f84e0e138ef9d45250c3d66bc53ab41"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/ram-copy-zero.bin",
+              "size": 44,
+              "sha256": "81294ee2968bc3030dbe8a3ef235c0f8587c6ef003fde5602d0f9be811a487d0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/reply-bridge.asm",
+              "size": 230,
+              "sha256": "a70b96416b541808d65d24f39ac97109f5d0f506b3e80d77f404742959220fe3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/reply-bridge.bin",
+              "size": 16,
+              "sha256": "5919861629909395f208a40073c06038068d1d475404d23f36f5259a3ad813cc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/reply-install.asm",
+              "size": 183,
+              "sha256": "8f3432471bcfbe2b006608cd808d0ab87d72bf1eef489d7b08e38f666a037963"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/reply-install.bin",
+              "size": 12,
+              "sha256": "f871cb60037ab2c986c82b254a9c9336f5e348cd46bdabe5671483675a43dbef"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/reply-slot.asm",
+              "size": 406,
+              "sha256": "be7f8178e7b6529a068662e752b3e629b4fbe110e1e276258442b7faefead26b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/reply-slot.bin",
+              "size": 24,
+              "sha256": "3b212490e9ae88d362de9d074ee55107a707216a12e705892939bd2f13161b35"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/reset.asm",
+              "size": 651,
+              "sha256": "00010bdbd077527497343ea99fa52f3fd09c8c2e24dbb781004e036c75f8f8ce"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/reset.bin",
+              "size": 40,
+              "sha256": "02f966f392797a425bb34dbdf31c34f4a74a5f4fb86755993c940c92e98f5a15"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/startup-install-init.asm",
+              "size": 745,
+              "sha256": "5dfaabab0ffbfd072937e46aeeb0f18d57a4db079406a7bae9c690cf4cbad87d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/startup-install-init.bin",
+              "size": 68,
+              "sha256": "494a17565b577aa0358030e4c002c8d8cf879122ec3ed7ce1697a6ab06c14868"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/startup-zero.asm",
+              "size": 1341,
+              "sha256": "471421cc9b44fd520d16bcf84bda323f05f24f4b5eba9551fb23cfacee67b112"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/startup-zero.bin",
+              "size": 116,
+              "sha256": "c3ae76f6ca12973e1d2f2b617dd57e8f9078c65126ff8ae9fe267a0a3ac5a876"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/strlen-copy.asm",
+              "size": 587,
+              "sha256": "8fc9b8cd26fce110f59d0827fbb71ee4b580d382da2ba18b842f7f946129835f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/strlen-copy.bin",
+              "size": 40,
+              "sha256": "606af3e9a920aa5b4bc26483692ae1aac394f3f5819e85bd1d8ee5f2b57b5144"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/upper-callback-records.asm",
+              "size": 343,
+              "sha256": "b5eb2374e5d114de1e91d61e4788a4f8037a55d0916aa0006b6b2d29f7eab977"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/upper-callback-records.bin",
+              "size": 40,
+              "sha256": "439c96bcd52fb43bc246a1071a376ac07cf7553b9dc56de97ea6d9325053ec0e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/vector.asm",
+              "size": 1,
+              "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/vector.bin",
+              "size": 8,
+              "sha256": "853f0779e751811cde5729fd5e3ce4da0184a9156e6c69c622b062c3b8d24e35"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/version-source.asm",
+              "size": 1096,
+              "sha256": "4da9995861b522e590b8aba0ccb4a68ca8c96f88a4fb02716afb4aadea3c36c7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/spans/version-source.bin",
+              "size": 64,
+              "sha256": "6cf56160461bb330cc57d8759f7fe51046c8197014863d62905a3b8d1d2efe1d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/verify.log",
+              "size": 99,
+              "sha256": "57958f55e1cb4dcbfab1945b73b1bcd1422d76cbd84e134d7e12038ecce69028"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/verify.py",
+              "size": 9830,
+              "sha256": "a3acf6043e5d0cf212c4ba8e064240298ec8a7822c1b2c6a5bb89a5b9a38d10a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/verify_pair.py",
+              "size": 1836,
+              "sha256": "29674358f6af39b92fe3b092cccbcf2daa4840a8eeec7df93dd78aa485be9464"
+            }
+          ],
+          "parentVerifierExecutedOrImported": false,
+          "productionEdits": false,
+          "hardwareIO": false,
+          "firmwareExecutedOrEmulated": false
+        }
+      },
+      "usbIndependent": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/release.json",
+          "sha256": "2797533008c6dde2587924ea8e40e52f45eb68758a60add15672b1555db0301b"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/REPORT.md",
+          "sha256": "633e8ab00d13c4652b45f849a942702579f33cdaaded69549226770f52d12363"
+        },
+        "releaseContents": {
+          "status": "PASS",
+          "result": {
+            "status": "PASS",
+            "checks": 327,
+            "instructionAnchors": 129,
+            "dataAnchors": 57,
+            "literalStatusWitnesses": [
+              {
+                "status": 0,
+                "coreInvokes": true,
+                "coreClearedBeforeInvoke": true,
+                "applicationDispatch": true,
+                "callbackAfterNextSetup": false
+              },
+              {
+                "status": 1,
+                "coreInvokes": true,
+                "coreClearedBeforeInvoke": true,
+                "applicationDispatch": false,
+                "callbackAfterNextSetup": false
+              },
+              {
+                "status": 2,
+                "coreInvokes": true,
+                "coreClearedBeforeInvoke": true,
+                "applicationDispatch": false,
+                "callbackAfterNextSetup": false
+              },
+              {
+                "status": 3,
+                "coreInvokes": false,
+                "coreClearedBeforeInvoke": false,
+                "applicationDispatch": false,
+                "callbackAfterNextSetup": false
+              }
+            ],
+            "spans": 56,
+            "descriptor": {
+              "roots": [
+                {
+                  "usagePage": 65472,
+                  "usage": 1,
+                  "children": []
+                }
+              ],
+              "fields": [
+                {
+                  "kind": "input",
+                  "id": 0,
+                  "bits": 512,
+                  "reportSize": 8,
+                  "reportCount": 64,
+                  "path": [
+                    {
+                      "usagePage": 65472,
+                      "usage": 1
+                    }
+                  ]
+                },
+                {
+                  "kind": "output",
+                  "id": 0,
+                  "bits": 512,
+                  "reportSize": 8,
+                  "reportCount": 64,
+                  "path": [
+                    {
+                      "usagePage": 65472,
+                      "usage": 1
+                    }
+                  ]
+                },
+                {
+                  "kind": "feature",
+                  "id": 0,
+                  "bits": 4096,
+                  "reportSize": 8,
+                  "reportCount": 512,
+                  "path": [
+                    {
+                      "usagePage": 65472,
+                      "usage": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "literalPredicateWitnesses": [
+              {
+                "actualCount": 0,
+                "remaining": 64,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 1,
+                "remaining": 63,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 2,
+                "remaining": 62,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 3,
+                "remaining": 61,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 4,
+                "remaining": 60,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 5,
+                "remaining": 59,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 6,
+                "remaining": 58,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 7,
+                "remaining": 57,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 8,
+                "remaining": 56,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 9,
+                "remaining": 55,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 10,
+                "remaining": 54,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 11,
+                "remaining": 53,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 12,
+                "remaining": 52,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 13,
+                "remaining": 51,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 14,
+                "remaining": 50,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 15,
+                "remaining": 49,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 16,
+                "remaining": 48,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 17,
+                "remaining": 47,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 18,
+                "remaining": 46,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 19,
+                "remaining": 45,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 20,
+                "remaining": 44,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 21,
+                "remaining": 43,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 22,
+                "remaining": 42,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 23,
+                "remaining": 41,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 24,
+                "remaining": 40,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 25,
+                "remaining": 39,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 26,
+                "remaining": 38,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 27,
+                "remaining": 37,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 28,
+                "remaining": 36,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 29,
+                "remaining": 35,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 30,
+                "remaining": 34,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 31,
+                "remaining": 33,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 32,
+                "remaining": 32,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 33,
+                "remaining": 31,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 34,
+                "remaining": 30,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 35,
+                "remaining": 29,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 36,
+                "remaining": 28,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 37,
+                "remaining": 27,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 38,
+                "remaining": 26,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 39,
+                "remaining": 25,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 40,
+                "remaining": 24,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 41,
+                "remaining": 23,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 42,
+                "remaining": 22,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 43,
+                "remaining": 21,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 44,
+                "remaining": 20,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 45,
+                "remaining": 19,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 46,
+                "remaining": 18,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 47,
+                "remaining": 17,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 48,
+                "remaining": 16,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 49,
+                "remaining": 15,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 50,
+                "remaining": 14,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 51,
+                "remaining": 13,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 52,
+                "remaining": 12,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 53,
+                "remaining": 11,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 54,
+                "remaining": 10,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 55,
+                "remaining": 9,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 56,
+                "remaining": 8,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 57,
+                "remaining": 7,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 58,
+                "remaining": 6,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 59,
+                "remaining": 5,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 60,
+                "remaining": 4,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 61,
+                "remaining": 3,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 62,
+                "remaining": 2,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 63,
+                "remaining": 1,
+                "terminal": true,
+                "canRetainTail": true
+              },
+              {
+                "actualCount": 64,
+                "remaining": 0,
+                "terminal": true,
+                "canRetainTail": false
+              }
+            ],
+            "hardwareIO": false,
+            "firmwareExecutionOrEmulation": false
+          },
+          "pairResult": {
+            "status": "PASS",
+            "fullOriginalDiffs": [
+              {
+                "offset": 71208,
+                "destiny2": 94,
+                "diablo4": 98
+              },
+              {
+                "offset": 71267,
+                "destiny2": 76,
+                "diablo4": 68
+              },
+              {
+                "offset": 71269,
+                "destiny2": 103,
+                "diablo4": 97
+              },
+              {
+                "offset": 71270,
+                "destiny2": 104,
+                "diablo4": 98
+              },
+              {
+                "offset": 71271,
+                "destiny2": 116,
+                "diablo4": 108
+              },
+              {
+                "offset": 71272,
+                "destiny2": 102,
+                "diablo4": 111
+              },
+              {
+                "offset": 71273,
+                "destiny2": 97,
+                "diablo4": 32
+              },
+              {
+                "offset": 71274,
+                "destiny2": 108,
+                "diablo4": 73
+              },
+              {
+                "offset": 71275,
+                "destiny2": 108,
+                "diablo4": 86
+              },
+              {
+                "offset": 73062,
+                "destiny2": 94,
+                "diablo4": 98
+              },
+              {
+                "offset": 73171,
+                "destiny2": 76,
+                "diablo4": 68
+              },
+              {
+                "offset": 73173,
+                "destiny2": 103,
+                "diablo4": 97
+              },
+              {
+                "offset": 73174,
+                "destiny2": 104,
+                "diablo4": 98
+              },
+              {
+                "offset": 73175,
+                "destiny2": 116,
+                "diablo4": 108
+              },
+              {
+                "offset": 73176,
+                "destiny2": 102,
+                "diablo4": 111
+              },
+              {
+                "offset": 73177,
+                "destiny2": 97,
+                "diablo4": 32
+              },
+              {
+                "offset": 73178,
+                "destiny2": 108,
+                "diablo4": 73
+              },
+              {
+                "offset": 73179,
+                "destiny2": 108,
+                "diablo4": 86
+              },
+              {
+                "offset": 115964,
+                "destiny2": 1,
+                "diablo4": 0
+              },
+              {
+                "offset": 116040,
+                "destiny2": 21,
+                "diablo4": 255
+              },
+              {
+                "offset": 116042,
+                "destiny2": 255,
+                "diablo4": 0
+              },
+              {
+                "offset": 120186,
+                "destiny2": 69,
+                "diablo4": 70
+              },
+              {
+                "offset": 120187,
+                "destiny2": 246,
+                "diablo4": 242
+              },
+              {
+                "offset": 120189,
+                "destiny2": 66,
+                "diablo4": 2
+              },
+              {
+                "offset": 120190,
+                "destiny2": 92,
+                "diablo4": 96
+              },
+              {
+                "offset": 120412,
+                "destiny2": 69,
+                "diablo4": 70
+              },
+              {
+                "offset": 120413,
+                "destiny2": 246,
+                "diablo4": 242
+              },
+              {
+                "offset": 120415,
+                "destiny2": 64,
+                "diablo4": 0
+              },
+              {
+                "offset": 159740,
+                "destiny2": 127,
+                "diablo4": 33
+              },
+              {
+                "offset": 159741,
+                "destiny2": 236,
+                "diablo4": 68
+              },
+              {
+                "offset": 159742,
+                "destiny2": 170,
+                "diablo4": 222
+              },
+              {
+                "offset": 159743,
+                "destiny2": 96,
+                "diablo4": 241
+              }
+            ],
+            "selectedUsbSpans": 56,
+            "selectedUsbSpanDiffs": [
+              {
+                "span": "device-descriptor",
+                "changes": [
+                  {
+                    "offset": 10,
+                    "destiny2": 94,
+                    "diablo4": 98
+                  }
+                ]
+              }
+            ],
+            "wholeImageEquivalent": false,
+            "nonidentityDifferenceSemantics": "unproven; earlier own native report retains contexts",
+            "hardwareIO": false,
+            "firmwareExecutedOrEmulated": false
+          },
+          "scope": "own1862 normal USB source qualification with explicit short/history/mode limits; not hardware/runtime acceptance",
+          "inputs": [
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/firmware-aerox-5-wl-diablo-4-mouse-v1.11.4.padded_bin",
+              "size": 159744,
+              "sha256": "b83c888306ee767ef792720f03d796070c0c5c923e92d253a738981ac3849f13"
+            },
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/version.json",
+              "size": 95,
+              "sha256": "dbbf9bb399485dd4b2273530c8797ff3d3cae379604e05f96cdf08e5838834b3"
+            },
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111710/firmware-aerox-5-wl-destiny-2-mouse-v1.11.4.padded_bin",
+              "size": 159744,
+              "sha256": "da74d5866853b65ca5c0e5ab7c04716190d05ebf9f2a17ffabab94f7a5097bd1"
+            }
+          ],
+          "provenancePins": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-destiny-mouse-usb-independent-review/release.json",
+              "size": 41100,
+              "sha256": "dcc0d0c599353b48d3f7bbbbb1e3c0084e7bdb278e667798350e72c7cbabce5e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-destiny-mouse-usb-independent-review/verify.py",
+              "size": 9493,
+              "sha256": "eb876b940402b2d313b9797d5c5ee3ef9a401919ae96dcbb071fb99e0650bdcc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-destiny-mouse-usb-independent-review/capture.py",
+              "size": 3540,
+              "sha256": "6c9b1b1a8a2f8fb16670fab1199058a7efbd0393be4e4b1f1e2f4011a9566d72"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/release.json",
+              "size": 21909,
+              "sha256": "d51a587f5964c766d2f435d1f0c8ec79ae3d5233e768c34e599374350eff0eba"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-native-independent/pair-diff.json",
+              "size": 3264,
+              "sha256": "ae74b73249adf446a14074248246797943190d04e9ca3e419d9acb7278f0e870"
+            }
+          ],
+          "artifacts": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/REPORT.md",
+              "size": 10019,
+              "sha256": "633e8ab00d13c4652b45f849a942702579f33cdaaded69549226770f52d12363"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/capture.py",
+              "size": 3539,
+              "sha256": "31a1cf1dedc27fff10a5f142f80e073dc41ec5d896f32f84f9dbc96c5293aa7f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/evidence.json",
+              "size": 20070,
+              "sha256": "dc3ef3c8b42244d6af011de25cda091b5eaeff4d18ec19396dd280b329ce8a0a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/nav.py",
+              "size": 953,
+              "sha256": "984d43ea867f383e153a989146d000b1392d8a91f118888ee568aaa52df04c78"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/pair-result.json",
+              "size": 2998,
+              "sha256": "1cc20b190bb5555761d80f213e6045e278e8d9196678cd4a4da647c1090cca48"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/pair.log",
+              "size": 123,
+              "sha256": "b18f6c6da8060ded1ae9f5aafe87cc0d3301565859c09c8646dcbe5fea07d5bf"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/result.json",
+              "size": 9130,
+              "sha256": "95e2d5c2a0c1785b1ef42ad0fdd33167e0ee63b6e81350201efbb250d7a2faac"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/application-strip-id.asm",
+              "size": 836,
+              "sha256": "990bd29d66fffca967bf60bd651b83befba5029afd4894e38170401bf6b79cd6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/application-strip-id.bin",
+              "size": 48,
+              "sha256": "7ddf966d9dd94276487befd8137576ca82b6e7775c60f1e41ed353e778280d73"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/backend-event2.asm",
+              "size": 652,
+              "sha256": "29d9160306d1981195a7f691d5440c1e86c4e89c8ffc74b04e8cb21fe8e766ef"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/backend-event2.bin",
+              "size": 38,
+              "sha256": "c5e90b1864357b88f990c7cb4cae4c8ad69744ecc701095a1d9ac914a1275fbb"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/callback-install.asm",
+              "size": 653,
+              "sha256": "1f1fd7ec68959bf044673293097731cf5f648df5b8abad435c15fe071784992e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/callback-install.bin",
+              "size": 40,
+              "sha256": "2b968e77ce264f07179f5f1dbd768c3a30402d5d56c9b7bb9661ff250ee3349f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/class-chain-head.asm",
+              "size": 211,
+              "sha256": "cec2a3c4c2653a310107973f0838c2d07c0af2d44035a67372800cff0eabe9d2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/class-chain-head.bin",
+              "size": 12,
+              "sha256": "c14851c7f65fd6c495e871cc79e60925fed69bcf09f913fb107d52fc97cf3b82"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/class-register.asm",
+              "size": 3797,
+              "sha256": "858ea3611f67e9a26ea66352feb3b27c5dfd084c854898bc1e2d372d0ebcc983"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/class-register.bin",
+              "size": 252,
+              "sha256": "392360e7e17be41ec3dcb5ee6d4566f016e6591efd19b35d08f770c26ffe7b58"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/config-header.asm",
+              "size": 224,
+              "sha256": "ecba96db5a5528bf79ab1b74da8b181d0ac3ceb08ce5cb3acb30e1436402fbb6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/config-header.bin",
+              "size": 12,
+              "sha256": "532b552fa28ab3fcf0184db6f9c4e725bd5af8eef5a30f8be5a9c55f5a916be3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/copy-trampoline.asm",
+              "size": 118,
+              "sha256": "d46ecbe25d7af53a334f6bddc2242261280b572fdcb00154d62cf5b40b402fdc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/copy-trampoline.bin",
+              "size": 8,
+              "sha256": "3c965b22801c07ae04c13e4dfeb7b0fc5596147ac0f3261fbe3734b89716ecc6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/descriptor-getters.asm",
+              "size": 382,
+              "sha256": "1f679666cd78f58cd2b7d315b3ba89441f215c9337b833477813d5522bdf352a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/descriptor-getters.bin",
+              "size": 24,
+              "sha256": "2221e39fb4e11d3c2411882e0ee11b18556aacb7c356c75d18305f6b81836558"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/descriptor-header.asm",
+              "size": 944,
+              "sha256": "2e7335081e010c4119b45389967e55bb26be64f42ba26d5b5dcdecfa724ab456"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/descriptor-header.bin",
+              "size": 52,
+              "sha256": "dc177cfd397ba68c48a3e1a0749e9abab140a11456f87a0964cc6f3e59d74867"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/device-descriptor.asm",
+              "size": 381,
+              "sha256": "a620ba174c86f42ecdbb847eafdbf6eaf66415e5eebd5d37d91177f45c844715"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/device-descriptor.bin",
+              "size": 20,
+              "sha256": "bde4e16b724f003753693e29bc05009c7b3f9c1024821ab22bc8cab6dd4b5e72"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/device-selection.asm",
+              "size": 605,
+              "sha256": "713bdb73754839a0f758576a85f9c8f68a1a8ded52d83a187c39fc636dac431a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/device-selection.bin",
+              "size": 46,
+              "sha256": "11035fad7276edff9251bab929ecfb68d97b73c387b9360645b7ef5d97f1d9f3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/dynamic-config.asm",
+              "size": 2245,
+              "sha256": "5a0087aae7c9d0e36209f0064bfc90980f6c0f1ca1452b2027d73bc0d3c3528e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/dynamic-config.bin",
+              "size": 152,
+              "sha256": "23cd6dcf546d107555cd92bdbe8ab3f66244c3ea1bc733d80b3b5a3ad43c045b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/dynamic-literals.asm",
+              "size": 149,
+              "sha256": "e0baa66b60f7f26a14801c1ed028d8414e9318d242b308a038ebc13626d89b5c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/dynamic-literals.bin",
+              "size": 8,
+              "sha256": "8ea2fceb970973d7380bc10e690ae89940090c8961035791d0a2cf15e3b3da2d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/ep0-max-init.asm",
+              "size": 2095,
+              "sha256": "c6fb246d316ecac7494ce8b6cf0ca112d40961aac2bbfdc3d9f42f80ce15c310"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/ep0-max-init.bin",
+              "size": 132,
+              "sha256": "e78b852c891211acedc35e777b68477686e0ed137a7d1059b4331ce1534e9265"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/event5-clear.asm",
+              "size": 478,
+              "sha256": "82c8809863e958fc20860335682c4850bb77a0de343d2a1ac04cef8c834d7db5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/event5-clear.bin",
+              "size": 38,
+              "sha256": "a33761e1cb9e19b11ebe4774d9c966f179bc55b7b6b72d4a8f4a6e54f6201262"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/event6-clear-invoke.asm",
+              "size": 544,
+              "sha256": "24b4c7d9eb9c74c57a55eb35778f8f9c7a8097885f55dfae457b47a3c7cd0895"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/event6-clear-invoke.bin",
+              "size": 34,
+              "sha256": "ba0dc55a728ca9f409ad5d8caa7f77111665731ab9db375eb26a786e985757ba"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-actual-count.asm",
+              "size": 1877,
+              "sha256": "daf53630aaeac14d3a22b8c23629256e647d476f89940a749f516b2cf51a166c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-actual-count.bin",
+              "size": 116,
+              "sha256": "1156e419e0452f4ab9f148206126c73fc7a1dda2a8e9bf2bd026d956dabbe155"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-dma-arm.asm",
+              "size": 386,
+              "sha256": "c323ce6f6cc94497b0586f46417bc2059cd1e3baf7d3c399c16eed87e0c74b4f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-dma-arm.bin",
+              "size": 28,
+              "sha256": "e01632de66fc39f3103f71a7eae63e4b0563cc86e44a2ffbd3d9a25f5ae11a59"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-end-completion.asm",
+              "size": 3695,
+              "sha256": "25ff769d5154f82f9492ed40d0f5bf7dcb3ff8c37b67f62a890c066543a62fe8"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-end-completion.bin",
+              "size": 232,
+              "sha256": "bc4bf9e3e6902aa02231c119cc11de8cf577af022c8799343e08fd47813e78ee"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-overflow.asm",
+              "size": 705,
+              "sha256": "050089dce5981ef4df06622dc89f001612899255c22a3f4d2375e0b5ee5d0236"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-overflow.bin",
+              "size": 50,
+              "sha256": "2f5a83471177be2b311e7839ecd30a283e3bbbbf749b641cb84f9f9c01ee0013"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-queue.asm",
+              "size": 4346,
+              "sha256": "452d881859dfef66ccbcbf3721e8fd21efdd6aa39fe2da304b67f2aa6cded840"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hal-queue.bin",
+              "size": 284,
+              "sha256": "d8b5a2d9282b5c355a46a514adb73cbe91cea754ef6b3b027e9f7eac00a5f323"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hid-get-descriptor-fallback.asm",
+              "size": 661,
+              "sha256": "93e565481492bd6a7f33a19f3085607810b958bbe47a18ec2f0b3b5cb37e3db7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hid-get-descriptor-fallback.bin",
+              "size": 38,
+              "sha256": "f3ec00c1557f2c6a1c4891636119d37fcd52e00da246e4c3c54ba1f8c2eeee3c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hid-get-descriptor.asm",
+              "size": 891,
+              "sha256": "56d322d6104fe613718d272e962a0f6e1f8c563d789073c46335ddfc088021b6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/hid-get-descriptor.bin",
+              "size": 62,
+              "sha256": "20f03511f0280a4dd7afa1ae0a943a51a88447b969efcee340c1e1ab94e07c7c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/initialized-report-table.asm",
+              "size": 288,
+              "sha256": "4febde891b7db0e3e7c876897c6f1257253d9cbbd37354d8e99da42198b1ae88"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/initialized-report-table.bin",
+              "size": 16,
+              "sha256": "eea9732b0cbc41f614847d801828db0b2083b71616c7c0e27285d828c8b518b9"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/interface-lookup.asm",
+              "size": 1116,
+              "sha256": "edb41238e397426d9aa544efb2937fc850d128625ade24de9b1b24816ebb21d4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/interface-lookup.bin",
+              "size": 64,
+              "sha256": "f9abee9c896e49ecb51ce5f11d9b70c7fa82b82f7a3d93312a155793f97bbe94"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/main-copy.asm",
+              "size": 1584,
+              "sha256": "57b857333dd5cada2f81f09948456a9e00a5f755a7dc90e25645d7a8ee646042"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/main-copy.bin",
+              "size": 128,
+              "sha256": "d6fec1089fa65f1f1e4f3ac5c6ab85132a1d6b62433dd823387f110509be2f00"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/main-entry.asm",
+              "size": 967,
+              "sha256": "fbba298043d31083fcdae99a643588e0358a0ae512fc15fa90a04c1564a7eee4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/main-entry.bin",
+              "size": 80,
+              "sha256": "739330c4896cb8a427b9012ce75461681d884bd81321394381963ba30e65174a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/mode-selector.asm",
+              "size": 1937,
+              "sha256": "047dfc3e758703ca22f9a5ee917fedeadae7b5905e937ccbd59b9f11757bf646"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/mode-selector.bin",
+              "size": 120,
+              "sha256": "ca7c5ac9f0f6c9506e83227f6699dc8d4bfb76279db470f68b4fa3e0850003c8"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/mode-value-getter.asm",
+              "size": 203,
+              "sha256": "3865ffa49df618449cd01502726ff6a847c01c473a9b05e228818d9e4cd2c521"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/mode-value-getter.bin",
+              "size": 12,
+              "sha256": "77f80db4bed85b8207866f94f7c21d489ecbcc1fe39f2fbea4887237bb543b0b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/mode0-entry.asm",
+              "size": 254,
+              "sha256": "f3af81071722cefec8bbefa8fc3c159859352eb508a9b9ec0c9d8324f48e247d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/mode0-entry.bin",
+              "size": 16,
+              "sha256": "f190ab01c1af6beb7c3caccaa2a59aba32a74b1ddc218bbd04aba3986e0320af"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/mode1-entry.asm",
+              "size": 281,
+              "sha256": "2db66b9ee424fd25aacbad2a16fcfa41fac27e76473ebdbd0b9833a6f6ec093a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/mode1-entry.bin",
+              "size": 24,
+              "sha256": "afb29cbe1b169676139d2d4f39445956d44805f043d1349c09b459e4ebf1eb6b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-class-vtable.asm",
+              "size": 947,
+              "sha256": "21d4612db2c142c7b5041748f086034a8dc9c016d7056b1d44a1938c14818808"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-class-vtable.bin",
+              "size": 52,
+              "sha256": "b4f056a878734230ba3ec84c17657a3c134991668cf96268a5677bde15784265"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-class.asm",
+              "size": 806,
+              "sha256": "e52b0d0d45882727ca4648e971a3e81afcaee74867e009e9719a2ac2fa10cd33"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-class.bin",
+              "size": 72,
+              "sha256": "af1efd383c45851039418f72fce6a457d617ee4d317be819fdee4aaed3bdcd49"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-register.asm",
+              "size": 1477,
+              "sha256": "7d5718a611d76edab6965e39d179cf13e3ba6ca83a8a4eb6f2c6c024c5e02608"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-register.bin",
+              "size": 88,
+              "sha256": "041a30a37ef0d7151e471ea3b05c3dbf0bb46bbb8e1fd7f37b115dcae4b5a744"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-send-wrapper.asm",
+              "size": 681,
+              "sha256": "18d9e44a826f137ead2ae04940bd0b64e759b57c51017ee7455fca4498995335"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-send-wrapper.bin",
+              "size": 40,
+              "sha256": "457e2fb894794a8aba9b2ccc0e127efacfcf1f6974e7bb44d3679f957e634072"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-transition.asm",
+              "size": 1326,
+              "sha256": "650d449eacb515a8b5157ac6308b025e74632d9f9ed0a12de836824b50505f86"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal-transition.bin",
+              "size": 80,
+              "sha256": "cda79b19be6d4b32161b3bbdf21e1d96985b8e7a37ad58a38fde2c397f2d76f1"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal64-sender.asm",
+              "size": 246,
+              "sha256": "618c6460d6d5c12585c57d05f38e41322a1bf29bece7a41ce60ec9de872dea8b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/normal64-sender.bin",
+              "size": 16,
+              "sha256": "55e5fb46d14667d54d53fe6db9b3a0159384a162123ab07209eb50769ae56a18"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/ordinary-mode-entry.asm",
+              "size": 1296,
+              "sha256": "cac758b043befc6a6aae2e255d7784731e2985db6b848b1d6b31cfc74257a01f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/ordinary-mode-entry.bin",
+              "size": 84,
+              "sha256": "e3a8de34c761e28304cf55bbc0eb1dc3ac56bb73c5f5ca4290216258275ac197"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/out-actual-length.asm",
+              "size": 968,
+              "sha256": "23850dd0183470a62bc7a28cdb82ce66480a53bbf3d680b08d863629cabb4aaf"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/out-actual-length.bin",
+              "size": 56,
+              "sha256": "720bc45190dceabc0ce94263152dbe43ad10d6cbda54d0b1980b2c00d6dcb8f3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/own-vector.asm",
+              "size": 1,
+              "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/own-vector.bin",
+              "size": 8,
+              "sha256": "853f0779e751811cde5729fd5e3ce4da0184a9156e6c69c622b062c3b8d24e35"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/ram-copy-loop.asm",
+              "size": 406,
+              "sha256": "67753549547241cc973b0a4154b26b1f1dfa9d68cc110986c17e761707638b20"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/ram-copy-loop.bin",
+              "size": 28,
+              "sha256": "5db49e3e7f968b3c8dce559d8e60c4e7d049dc87fb91901a529d8d553d4fd274"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/register-init.asm",
+              "size": 1969,
+              "sha256": "cffaa92c1e936eb69b9ef6de5fd861a504d9190be8fbea5d735b73d971a29a8b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/register-init.bin",
+              "size": 136,
+              "sha256": "9cb6eacf7750254d11d92beae3d2a7e246218ca8205a6343913b531cdcaa9ca5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/request-recipient.asm",
+              "size": 571,
+              "sha256": "24c59a2db36f75ba5bef1130f9cf9b0678f47907dae7ad656fe456ae9c21f8aa"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/request-recipient.bin",
+              "size": 42,
+              "sha256": "17363e0a5cb113baabd256930b256bc4e223dc7d9bc13cc93149f618a8878d29"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/reset.asm",
+              "size": 669,
+              "sha256": "0a58ccef3dc7c99a17b2998ea26a41a7997bfa51215a18e7c3a89592134d06b7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/reset.bin",
+              "size": 40,
+              "sha256": "02f966f392797a425bb34dbdf31c34f4a74a5f4fb86755993c940c92e98f5a15"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/set-report.asm",
+              "size": 2523,
+              "sha256": "a2411d13a8a68fe161e12bec18fca0bb4c9574e85b6621d4b1006770c184313e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/set-report.bin",
+              "size": 160,
+              "sha256": "16ef84b8040e974bb6bef80bfe0f317f413452f616286c3b0ad3674330ccb49c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/setup-record.asm",
+              "size": 240,
+              "sha256": "ca2194d9a158db02bda7a2f6761ad59fb73d24f8ebbf217b63c4f1edf3634d1e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/setup-record.bin",
+              "size": 12,
+              "sha256": "8c13680c81c1c9178b1f8fe1116764b8f851995b1c70d1eacfe30cfb1f3026e9"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/setup.asm",
+              "size": 1962,
+              "sha256": "24f6937d65d4d2a99a05663a7071edd53af9fcfc7da9e25958982ceb893be3bd"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/setup.bin",
+              "size": 124,
+              "sha256": "d9dfba2f84a40423ca24df333e8e92129f33e4d1728067f1e34e05bc188cde66"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/startup.asm",
+              "size": 1379,
+              "sha256": "b733b87dfa84cc2cd68d14587dc74a548b845775bf109a65b43309aec8a53ec7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/startup.bin",
+              "size": 116,
+              "sha256": "c3ae76f6ca12973e1d2f2b617dd57e8f9078c65126ff8ae9fe267a0a3ac5a876"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/static-output-pair-accessor.asm",
+              "size": 227,
+              "sha256": "21dbdc238d52f556b24ff8736e4955178dad00e054da3320a962463446acbf69"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/static-output-pair-accessor.bin",
+              "size": 12,
+              "sha256": "36b095f7632643c220fbd7f43359221fca4b40f180e795d6c3b1a2b0f50e5098"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/status0-only.asm",
+              "size": 423,
+              "sha256": "fd921b52af4b07f29c5f5397d9ff9c8c7abaaf992edf906352931bb16f6d4e9b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/status0-only.bin",
+              "size": 24,
+              "sha256": "9029ef2ebd6a0c10171f7aa0dab42a223ae1b00f1bb083b2fe3e2769a11db45c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/sync-class-report.asm",
+              "size": 1970,
+              "sha256": "98753cc513ee625d266eda2812bfef193359eb2be5c3596534cb91ef0efec04a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/sync-class-report.bin",
+              "size": 108,
+              "sha256": "99212bf847c612093ed121420c3ceea96ad87c58cfa6dcd92664e78eedc16dc2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/sync-initial-report-table.asm",
+              "size": 234,
+              "sha256": "ca489f11383f1611b557677dd1840c48c90dbd39e306c3ebf52a6f0502699cac"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/sync-initial-report-table.bin",
+              "size": 16,
+              "sha256": "976a45412f3c2ff8931771e67316f75fe095a1fde6da64d7de5aa4ec35ce19c1"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/sync-registration.asm",
+              "size": 321,
+              "sha256": "471acde3ab47627eabba6d487fea1d52c8d250f09bb57b00abbb27628961ea68"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/sync-registration.bin",
+              "size": 20,
+              "sha256": "958085adee0d5218421519ff7bef9c299601e59bcfdfc3f9c3933b7c1c80fc00"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/upper-callback-records.asm",
+              "size": 353,
+              "sha256": "6f306bbde69b534f701e08576917840357408565cff92376daf6c3d129be747f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/upper-callback-records.bin",
+              "size": 40,
+              "sha256": "439c96bcd52fb43bc246a1071a376ac07cf7553b9dc56de97ea6d9325053ec0e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/upper-event-table.asm",
+              "size": 2715,
+              "sha256": "6e5b745b14cbe75975e3bb9f594407470045ee9933dc85c61164907290663ffc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/upper-event-table.bin",
+              "size": 176,
+              "sha256": "66303bae72ea4c775eb8897de2731b1f9e67c80559f6ff2cd1730b0bbae378bb"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/upper-table-copy.asm",
+              "size": 255,
+              "sha256": "6f3d98281ffbd4ae0ae923f300c8ec202e38a930acd3cc3158dcd3a293a47fca"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/spans/upper-table-copy.bin",
+              "size": 16,
+              "sha256": "e10b122f94f8a6a4344874887c70291975830d282d5a1cfea2e56ce15f3303a5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/verify.log",
+              "size": 55,
+              "sha256": "c989b49e5024f27aec5accc9d6ea07fd97299049e9bc02c9c8c6bafd4681854d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/verify.py",
+              "size": 9493,
+              "sha256": "33bd8568537425aa5125b5719f04a28fcc6b76a6b38ff1deca14873e899d0865"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-usb-independent/verify_pair.py",
+              "size": 1541,
+              "sha256": "5171ef11f2074c3bde5b0bd713837d6a5c9bfeb412f7c0cf78d021e94b1163b1"
+            }
+          ],
+          "parentVerifierExecutedOrImported": false,
+          "productionEdits": false,
+          "hardwareIO": false,
+          "firmwareExecutedOrEmulated": false
+        }
+      }
+    }
+  },
+  "nativeBinding": {
+    "configRam": "20003f58",
+    "table": "2d274",
+    "replyBuilder": "819148",
+    "batteryCache": "2000419c",
+    "initialSampleCount": 1,
+    "initialRingSlotsSeeded": 8,
+    "bssCacheInitiallyZero": true,
+    "cacheZeroHostObservableBeforeInit": "not established",
+    "record13Present": false
+  },
+  "implementation": {
+    "registered": true,
+    "stageRelease": {
+      "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-runtime-staged/release.json",
+      "sha256": "1366b8d75dcc4b1d37a158cb52653276d1e5c83d0d3665a39d0b6b83e4bee37f"
+    },
+    "appliedReceipt": {
+      "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-runtime-staged/applied.json",
+      "sha256": "dab546c3483bda438402a3e5f0f9cb43eecbdff4cea1a55420e59386fa488e2f"
+    },
+    "files": {
+      "tests/hid-steelseries-aerox5-wireless-diablo4-session.test.mjs": "b349060bd514b0164abe8f3d5e647a55ac0c518e858e4efc30579832988b9cc9",
+      "tests/hid-steelseries-aerox5-wireless-diablo4-battery.test.mjs": "07ceab6c455c2b83b79c87d44447df4175d3d39a06f85eb47101bf3686d85e69",
+      "tests/hid-steelseries-aerox5-wireless-diablo4-codec.test.mjs": "2e75a9a66082d1be60962a8e373a35ec88c0901ed7627c1132c444b43b7d4950",
+      "lib/protocols/steelseries-aerox5-wireless-diablo4-session.ts": "a7cf8a23c3fd2a1bb69ed35dcaf3d9e662f8714b4b9c2efee24898b1b80265bf",
+      "lib/protocols/steelseries-aerox5-wireless-diablo4-codec.ts": "9d0c19528adb90b22c96609bd94de8a806ad0aa059652210ae63896bdd5f95a9",
+      "tests/helpers/steelseries-aerox5-wireless-diablo4-device.mjs": "8bfc0047f3c8f392c1bda381f309d8ad0091811e841091f9a8fbe5314e1307a4"
+    },
+    "postApplicationTests": {
+      "protocolPassed": 95,
+      "sharedCatalogIntegrationPassed": 55,
+      "sharedCatalogCountNotAdditiveAcrossEditions": true,
+      "typecheck": "PASS",
+      "lintErrors": 0,
+      "lintWarnings": 0,
+      "logs": [
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-tests.log",
+          "sha256": "b264252fffe32c1033ff8f7d12b80268b2e2b91f9d7ae599a2705ef6cb481625"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-editions-integration.log",
+          "sha256": "d83906f5c196a1405a496446e1fa1b8279a1fde736ce989225d95ef5116d63e1"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-editions-types.log",
+          "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-editions-lint.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "independentRuntime": {
+      "stageRelease": {
+        "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-runtime-independent/release.json",
+        "sha256": "7a815d6ef121eee8e6f997c19aadb5978fb2f11ea959fcc09370fc060652353c"
+      },
+      "registeredRelease": {
+        "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-runtime-independent/registered-release.json",
+        "sha256": "9024ba2b6111871cc6549242d014652a73694fd71830eacd2cbb0a1f9b2f904d"
+      },
+      "registeredReleaseContents": {
+        "status": "PASS independent registered synthetic Diablo IV replay; physical hardware unverified",
+        "observations": 1068,
+        "domMounts": 15,
+        "productionPins": {
+          "lib/protocols/steelseries-aerox5-wireless-diablo4-codec.ts": "9d0c19528adb90b22c96609bd94de8a806ad0aa059652210ae63896bdd5f95a9",
+          "lib/protocols/steelseries-aerox5-wireless-diablo4-session.ts": "a7cf8a23c3fd2a1bb69ed35dcaf3d9e662f8714b4b9c2efee24898b1b80265bf",
+          "lib/protocols/registry.ts": "48e3c3832c0c4fbced5ed0e16b1e2673d4b823704ea0a2127da95a2b465cf7fb",
+          "lib/protocols/adapter-metadata.ts": "fc5f29629648522050cd7b9e3f4a009b09e69305e6fabe1412bba55381423bf7",
+          "components/mouse-controls/hardware-controls.tsx": "a168dda3c108700a56bdda90110243caa98173c30d6a2ffbfabbbe037dffc042",
+          "components/hardware-session.tsx": "8f5fa17c5b2210054e613890b2d37afe2670ccf76d5de9c9c55dc1013baa05df",
+          "lib/i18n.tsx": "16f4000039c8b1e8dba53b01effe75593e7341186146f0239486e0c154f0e8d5"
+        },
+        "productionSnapshotPins": {
+          "lib/protocols/steelseries-aerox5-wireless-diablo4-codec.ts": "9d0c19528adb90b22c96609bd94de8a806ad0aa059652210ae63896bdd5f95a9",
+          "lib/protocols/steelseries-aerox5-wireless-diablo4-session.ts": "a7cf8a23c3fd2a1bb69ed35dcaf3d9e662f8714b4b9c2efee24898b1b80265bf",
+          "lib/protocols/registry.ts": "48e3c3832c0c4fbced5ed0e16b1e2673d4b823704ea0a2127da95a2b465cf7fb",
+          "lib/protocols/adapter-metadata.ts": "fc5f29629648522050cd7b9e3f4a009b09e69305e6fabe1412bba55381423bf7",
+          "components/mouse-controls/hardware-controls.tsx": "a168dda3c108700a56bdda90110243caa98173c30d6a2ffbfabbbe037dffc042",
+          "components/hardware-session.tsx": "8f5fa17c5b2210054e613890b2d37afe2670ccf76d5de9c9c55dc1013baa05df",
+          "lib/i18n.tsx": "16f4000039c8b1e8dba53b01effe75593e7341186146f0239486e0c154f0e8d5"
+        },
+        "sourcePins": {
+          ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-host/nominal-map.json": "8a860ede41945bc6c86759d554eb4e64f0326a5f1f5c04b022e2322502cb6ddc",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-host/aerox_5_wireless_diablo_4_mouse.scm": "22b312d52115d2121769220b0278cdb16f2f68f74e77dfeb20f6bc8530f76624",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-host/aerox_5_wireless_diablo_4_shared.scm": "0131f3e4f22d8c4a230a99a3b8daa806bd78faa7289ea7f30d0c6c3e69994805",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-host/aerox_5_wireless_shared.scm": "1de8418e2461147abda2a648558b8b1d83a3da5a588100cc9e11f2f6819be99f",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-host/aerox_3_wireless_shared.scm": "6c9f13c8f1eab9ec7a9779aa50332c89819504fc2fa3c3b84ad4077424953bdd",
+          ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/aerox_5_wireless_diablo_4_dongle.scm": "7529e5f5666684d56e7778e75a1fb66c57ee32af33a47f53269eea6a17d32cde",
+          ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/version.json": "dbbf9bb399485dd4b2273530c8797ff3d3cae379604e05f96cdf08e5838834b3",
+          ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111714/firmware-aerox-5-wl-diablo-4-mouse-v1.11.4.padded_bin": "b83c888306ee767ef792720f03d796070c0c5c923e92d253a738981ac3849f13",
+          ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111710/firmware-aerox-5-wl-destiny-2-mouse-v1.11.4.padded_bin": "da74d5866853b65ca5c0e5ab7c04716190d05ebf9f2a17ffabab94f7a5097bd1"
+        },
+        "privatePins": {
+          "replay-registered.mjs": "f08c234543080993e1d1a2d642dbd8239d419529347fcc681453cea9502a62e4",
+          "result-registered.json": "ef57cc5d1e4d554df8dfa3fe63e15a29422377026b31f404a09dce5b92b00ed8",
+          "REGISTERED-REPORT.md": "ad4654b86d6293bb9ebe3ba4d08f098d525bb021c19786d336b4eb684fb67ed2",
+          "registered-delta.patch": "6d3194746082bb0951b4a0907ef3035a2b9b393ef6abb6ee0f5b73a41b0d8f03",
+          "freeze-registered.py": "60f14a8af9372781efe65b1358a12c03fe1fd8f63c6031b4dd2bd3d141f8ecc6",
+          "verify-registered-release.py": "44e891bc6a800ea686d624d2eef50b1642d53d6fd20f21f3d87cd4747b26ad13"
+        },
+        "stagePins": {
+          "candidateRelease": "1366b8d75dcc4b1d37a158cb52653276d1e5c83d0d3665a39d0b6b83e4bee37f",
+          "applied": "dab546c3483bda438402a3e5f0f9cb43eecbdff4cea1a55420e59386fa488e2f",
+          "independentStagedRelease": "7a815d6ef121eee8e6f997c19aadb5978fb2f11ea959fcc09370fc060652353c"
+        },
+        "hardwareIO": false,
+        "vendorOrFirmwareExecuted": false,
+        "productionChangedByReplay": false
+      },
+      "registeredPeerDelta": "Sibling PID now independently resolves its own adapter in combined registry; frozen staged peer unchanged. Three assertions: exact siblingID,not currentID,unopened.",
+      "parentReplay": {
+        "result": {
+          "status": "PASS",
+          "observations": 1068,
+          "domMounts": 15,
+          "candidate": "registered-production",
+          "sourceDictionaryPairs": 180
+        },
+        "peer": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-runtime-parent-replay/replay-registered.mjs",
+          "sha256": "f08c234543080993e1d1a2d642dbd8239d419529347fcc681453cea9502a62e4"
+        },
+        "log": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-parent-replay.log",
+          "sha256": "cec3eda11d36a3379cb76e1ea6b847c2546ed5b145154bf4bc9ef1e23fc4ecd3"
+        },
+        "resultPin": {
+          "path": ".mouselab-local/strengthen-goal-20261021/aerox5-diablo-mouse-runtime-parent-replay/result-registered.json",
+          "sha256": "ef57cc5d1e4d554df8dfa3fe63e15a29422377026b31f404a09dce5b92b00ed8"
+        }
+      }
+    }
+  },
+  "readOnlyConditions": [
+    "Exact own1862 sole childlessFFC0/1 ID0 Input64/Output64/Feature512; noFeatureI/O; exclude receiver['1860', '1861'], boot1863, ordinary1854 and other editions/Bluetooth.",
+    "Only full64 zero-padded GET90/0,90/1,AB,AD,AC0..4,AE,92; no0x13record and no behavior assigned to unreviewed GETs; allsettings/init/mode/reset/SAVE disabled.",
+    "Own noecho version7/build41 includingNUL; full64inputs, logicalprefixcomparison only; opaque persistenttails retained. Two13queryrounds with exactidentity bookends and independentAC/AD+AE; volatilebattery excluded from settings equality.",
+    "Own180raw/CPI pairs100..18000 selected by own host delegates, nominalpoll0..3=>1000/500/250/125; unknownrawpreserved without UI/SCMfallback.",
+    "Owncache2000419c low7codes1..21 plus ownhost5*(level-1); highbit chargingflag; unknownlow0/22..127 omitbothderivedfields. raw94=95%chargingtrue; code1notuniversalinitialstate.",
+    "BSS20003600..9410initiallyzeros cache; init81b4a8 samplesonce81b304 then seedsEIGHT signedslots41a0..41ae; host visibility of preinit0unproved. No freshsampling/cacheageclaim.",
+    "Ownnormalhost initial1000ms/spacing1ms/post100. No vendorinitialization or safephysicaltiming guarantee.",
+    "Own normalbackend event2 installs818398 callback1f739 forcing64; alternate818384 differs; commonnumericmodeinitializer does not proveallmodesactive. Missingreplytimesout withoutinit/modewrites.",
+    "Own USB class2d720 IF3EP84 header2d6ec report2d6f8, dynamicconfiguration callback and SET_REPORT static65 boundary verified. Native successfulshortterminal0..63canretainrequesttail despiteapplicationstatic64copy; fullsoftware64doesnotprovephysicalactualcount. Coreerror/newSETUP/callbackclear limits retained.",
+    "All20writersrejectzeroI/O; reportedlabels notfullimageauthentication; nofreshness/atomicity/physicalverification claim. Sharedlabels and selectedspan equality between Destiny and Diablo do not establish wholeimage equivalence;32differentbytes include nonidentity code/data."
+  ],
+  "normalPacing": {
+    "initialMs": 1000,
+    "spacingMs": 1,
+    "physicalMinimumClaim": false
+  },
+  "fullVerificationStatus": "Applied after successful full13 snapshot; own targeted and independent registered checks recorded separately",
+  "hardwareVerified": false,
+  "vendorCodeExecuted": false,
+  "firmwareExecutedOrEmulated": false
+}

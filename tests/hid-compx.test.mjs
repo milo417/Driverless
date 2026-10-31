@@ -1285,3 +1285,125 @@ test('classic zero-left repair cannot mutate parameters behind an unchanged acti
     }finally{await s.disconnect();}
   }));
 });
+
+for (const operation of ['connect', 'read', 'write', 'no-op']) test('publication cancellation rejects '+operation+' after a state subscriber closes the session', async () => {
+  const device = new ConfigDevice(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = sessionFor(device, {confirmRead: true, timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; current.cancel(); }, {once: true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read()
+      : current.setPollingRate(operation === 'no-op' ? state.pollingRate.current : state.pollingRate.current === 500 ? 1000 : 500, {confirm: true});
+    await assert.rejects(pending, /cancel|取消/i);
+    const stoppedAt = io; await assert.rejects(current.read(), /cancel|取消/i);
+    assert.equal(io, stoppedAt); assert.equal(published, 1); assert.equal(disconnected, 1);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+for (const kind of ['color', 'button', 'axes', 'table']) for (const unchanged of [false, true]) test(`publication cancellation rejects CompX structured ${kind} ${unchanged ? 'no-op' : 'write'}`, async () => {
+  const device = new ConfigDevice(); if (kind === 'table') device.settings.dpiXy = 1;
+  const current = sessionFor(device, {timeoutMs:1000});
+  try {
+    await current.connect(); let published = 0, disconnected = 0;
+    current.addEventListener('statechange', () => { published++; current.cancel(); }, {once:true});
+    current.addEventListener('disconnect', () => disconnected++);
+    const pending = kind === 'color' ? current.setDpiColor(1, unchanged ? {...device.settings.dpiColors[0]} : {r:1,g:2,b:3}, {confirm:true})
+      : kind === 'button' ? current.setButtonAction(2, unchanged ? 'mouse.right' : 'mouse.forward', {confirm:true})
+      : kind === 'axes' ? current.setSettingGroup('dpiAxes', {independent:unchanged ? 0 : 1}, {confirm:true})
+      : current.setDpiTable(unchanged ? structuredClone(device.stages) : [{x:800,y:900},{x:1600,y:1700}], {confirm:true});
+    await assert.rejects(pending, /cancel/i);
+    assert.equal(published, 1); assert.equal(disconnected, 1);
+    assert.equal(device.writes.length, unchanged ? 0 : 1);
+    const stoppedAt = device.sends.length; await assert.rejects(current.read(), /cancel/i); assert.equal(device.sends.length, stoppedAt);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+for(const mode of ['capture','invalid','throws'])test(`DPI table capture-once compx: ${mode} uses one request tuple and rejects access errors asynchronously`,async()=>{
+  const d=new ConfigDevice();d.settings.dpiXy=1;d.settings.sensorModel=1;const s=sessionFor(d);
+  try{
+    const before=await s.connect(),rows=structuredClone(before.telemetry.dpiStages),expected=structuredClone(rows);expected[0]={x:800,y:850};
+    const start=d.sends.length,writes=d.writes.length;let xReads=0,yReads=0;
+    rows[0]={get x(){xReads++;if(mode==='throws')throw new Error('DPI accessor failed');return mode==='invalid'?30000:xReads===1?800:30000;},get y(){yReads++;return yReads===1?850:30000;}};
+    let pending;assert.doesNotThrow(()=>{pending=s.setDpiTable(rows,{confirm:true});});assert.ok(pending instanceof Promise);
+    rows[1]={x:9999,y:9999};rows.push({x:50,y:50});
+    if(mode==='capture'){
+      const after=await pending;assert.deepEqual(after.telemetry.dpiStages,expected);assert.equal(xReads,1);assert.equal(yReads,1);
+      assert.equal(after.telemetry.activeStage,before.telemetry.activeStage);assert.equal(d.writes.length,writes+1);
+    }else{
+      await assert.rejects(pending,mode==='throws'?/DPI accessor failed/:/Invalid/);assert.equal(xReads,1);assert.equal(d.sends.length,start);assert.equal(d.writes.length,writes);assert.equal(d.opened,true);
+    }
+  }finally{await s.disconnect();}
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new ConfigDevice(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = sessionFor(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('CompX observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('CompX observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setPollingRate(changed ? state.pollingRate.options.find(value => value !== state.pollingRate.current) : state.pollingRate.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+
+for (const kind of ['color', 'button', 'axes', 'table']) for (const unchanged of [false, true]) test(`observed handle rejects CompX structured ${kind} ${unchanged ? 'no-op' : 'write'}`, async () => {
+  const device = new ConfigDevice(); if (kind === 'table') device.settings.dpiXy = 1;
+  const current = sessionFor(device, {timeoutMs:1000});
+  try {
+    await current.connect(); let published = 0, disconnected = 0;
+    device.close=async()=>{device.closes++;device.opened=false;};
+    current.addEventListener('statechange', () => { published++; void device.close(); }, {once:true});
+    current.addEventListener('disconnect', () => disconnected++);
+    const pending = kind === 'color' ? current.setDpiColor(1, unchanged ? {...device.settings.dpiColors[0]} : {r:1,g:2,b:3}, {confirm:true})
+      : kind === 'button' ? current.setButtonAction(2, unchanged ? 'mouse.right' : 'mouse.forward', {confirm:true})
+      : kind === 'axes' ? current.setSettingGroup('dpiAxes', {independent:unchanged ? 0 : 1}, {confirm:true})
+      : current.setDpiTable(unchanged ? structuredClone(device.stages) : [{x:800,y:900},{x:1600,y:1700}], {confirm:true});
+    await assert.rejects(pending, /closed before publication/i);
+    assert.equal(published, 1); assert.equal(disconnected, 1);
+    assert.equal(device.writes.length, unchanged ? 0 : 1);
+    const stoppedAt = device.sends.length; await assert.rejects(current.read(), /closed before publication/i); assert.equal(device.sends.length, stoppedAt);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});

@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createProtocolRecorder, captureDescriptor, captureVendorFeatureUsages, vendorReportIds} from '../lib/protocol-capture.mjs';
-import {captureSchema} from '../shared/protocol-capture-schema.mjs';
+import {createHash} from 'node:crypto';
+import {createCaptureReplay} from '../scripts/research/virtual-hid/capture-replay.mjs';
+import {captureSubmissionSchema,captureSchema} from '../shared/protocol-capture-schema.mjs';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {renderCaptureHook} from '../scripts/research/build-capture-hook.mjs';
@@ -117,4 +119,39 @@ test('feature-field proof cannot enable standard input or output reports, and is
  assert.equal(r.snapshot().frames.length,1);assert.equal(r.snapshot().frames[0].operation,'sendFeatureReport');
  assert.equal(r.snapshot().vendorFeatureUsages[0].itemUsages[0][0],0xff000002);
  assert.equal(captureSchema.safeParse(r.snapshot()).success,true);
+});
+test('synchronous feature-read failures retain one safe error frame and exact thrown identity',()=>{
+ const d=device(),error=new DOMException('private native failure message','InvalidStateError');let calls=0;
+ d.receiveFeatureReport=()=>{calls++;throw error;};const original=d.receiveFeatureReport,r=createProtocolRecorder(d);r.setLabel('Read actual settings');
+ assert.throws(()=>d.receiveFeatureReport(0),value=>value===error);const recorded=r.snapshot();
+ assert.equal(calls,1);assert.equal(recorded.frames.length,1);assert.deepEqual({...recorded.frames[0],elapsedMs:0},{sequence:0,elapsedMs:0,operation:'receiveFeatureReport',reportId:0,label:'Read actual settings',status:'error',hex:'',errorName:'InvalidStateError'});
+ assert.equal(captureSchema.safeParse(recorded).success,true);assert.doesNotMatch(JSON.stringify(recorded),/private native failure message|stack|cause/);
+ r.stop();assert.equal(d.receiveFeatureReport,original);assert.throws(()=>d.receiveFeatureReport(0),value=>value===error);assert.equal(calls,2);assert.equal(r.snapshot().frames.length,1);
+});
+test('stopping inside a synchronous feature read and foreign receivers cannot append error frames',()=>{
+ const d=device(),error=new Error('private failure');let recorder;
+ d.receiveFeatureReport=function(){if(this===d)recorder.stop();throw error;};recorder=createProtocolRecorder(d);const wrapper=d.receiveFeatureReport;
+ assert.throws(()=>wrapper.call({},0),value=>value===error);assert.equal(recorder.snapshot().frames.length,0);assert.equal(recorder.active,true);
+ assert.throws(()=>d.receiveFeatureReport(0),value=>value===error);assert.equal(recorder.active,false);assert.equal(recorder.snapshot().frames.length,0);
+});
+test('synchronous feature failures cannot bypass standard-report filtering or unsafe error-name removal',()=>{
+ const d=device();d.collections.push({usagePage:1,usage:2,inputReports:[],outputReports:[],featureReports:[report(1)],children:[]});
+ const error=new Error('private message');error.name='unsafe name with private content';d.receiveFeatureReport=()=>{throw error;};const r=createProtocolRecorder(d);
+ try{assert.throws(()=>d.receiveFeatureReport(1),value=>value===error);assert.equal(r.snapshot().frames.length,0);assert.throws(()=>d.receiveFeatureReport(0),value=>value===error);assert.equal(r.snapshot().frames.length,1);assert.equal(r.snapshot().frames[0].errorName,'Error');assert.doesNotMatch(JSON.stringify(r.snapshot()),/private|unsafe name/);}finally{r.stop();}
+});
+test('recording error-name sanitization cannot replace even a falsy or hostile original exception',()=>{
+ const hostile={};Object.defineProperty(hostile,'name',{get(){throw new Error('private getter failure');}});
+ for(const error of [hostile,undefined,null,false,0,''])for(const method of ['sendReport','sendFeatureReport','receiveFeatureReport']){
+  const d=device();d[method]=()=>{throw error;};const r=createProtocolRecorder(d);try{
+   let caught=false;try{if(method==='receiveFeatureReport')d[method](0);else d[method](0,Uint8Array.of(7));}catch(actual){caught=true;assert.equal(actual,error);}
+   assert.equal(caught,true);assert.equal(r.snapshot().frames.length,1);assert.equal(r.snapshot().frames[0].errorName,'Error');assert.doesNotMatch(JSON.stringify(r.snapshot()),/private getter failure/);
+  }finally{r.stop();}
+ }
+});
+test('a synchronous read-error export remains submission-valid and exactly replayable offline',async()=>{
+ const d=device(),error=new DOMException('private driver text','NotAllowedError');d.receiveFeatureReport=()=>{throw error;};const recorder=createProtocolRecorder(d,{sourceOrigin:'https://synthetic.test'});
+ try{assert.throws(()=>d.receiveFeatureReport(0),value=>value===error);}finally{recorder.stop();}
+ const capture=captureSubmissionSchema.parse({consent:true,consentVersion:'protocol-capture-v1',capture:recorder.snapshot()}).capture,captureSource=JSON.stringify(capture);
+ const {device:virtual,replay}=createCaptureReplay({captureSource,evidenceManifest:{format:'driverless-capture-replay-evidence',version:1,sourceSha256:createHash('sha256').update(captureSource).digest('hex'),captureId:capture.captureId,model:'Synthetic capture regression',firmware:'unknown',connection:'unknown',scope:['One synthetic failed receive call'],provenanceReference:'Synthetic test; no hardware provenance'}});
+ try{await virtual.open();await assert.rejects(virtual.receiveFeatureReport(0),value=>value.name==='NotAllowedError'&&value.recordedFailure&&value.captureSequence===0);assert.equal(replay.assertComplete(),true);assert.equal(replay.transcript.length,1);assert.equal(replay.transcript[0].hex,'');assert.doesNotMatch(JSON.stringify(replay.transcript),/private driver text/);}finally{await virtual.close();}
 });

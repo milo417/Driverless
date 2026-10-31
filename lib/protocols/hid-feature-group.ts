@@ -68,3 +68,15 @@ export function groupSelectedFeatureInterfaces(selected:readonly HidDevice[],rou
 export function hidDeviceIncludes(selected:HidDevice|null|undefined,device:HidDevice):boolean {
   return selected===device || !!selected && (MEMBERS.get(selected)?.includes(device) ?? false);
 }
+
+/** The raw browser interfaces behind a selection: a group's members, or the device itself. */
+export function hidDeviceMembers(device:HidDevice):readonly HidDevice[] {
+  return MEMBERS.get(device) ?? [device];
+}
+
+/** Two selections overlap when they would open at least one common raw interface. */
+export function hidDevicesOverlap(a:HidDevice,b:HidDevice):boolean {
+  if (a===b) return true;
+  const members=hidDeviceMembers(b);
+  return hidDeviceMembers(a).some(device=>members.includes(device));
+}

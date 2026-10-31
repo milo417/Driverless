@@ -659,3 +659,17 @@ test('write progress keeps a CompX readback failure distinct from completion and
   assert.equal(d.stages.at(-1).x,initial.dpi.current);
   await s.disconnect();
 });
+
+
+for(const dialect of ['gwolves'])for(const kind of ['content','binding'])for(const unchanged of [false,true])test('CompX GW observed handle '+dialect+' '+kind+' '+(unchanged?'no-op':'write'),async()=>{
+  const d=new MacroMouse(),s=sessionFor(d);s.pause=async()=>{};
+  const apply=()=>kind==='content'?s.setMacro(3,macroEvents,{confirm:true}):s.setMacroBinding(2,{slot:1,mode:'hold',repeat:1},{confirm:true});
+  try{
+    await s.connect();if(unchanged)await apply();const writes=d.writes.length;let published=0,disconnected=0;
+    d.close=async()=>{d.closes++;d.opened=false;};
+    s.addEventListener('statechange',()=>{published++;void d.close();},{once:true});s.addEventListener('disconnect',()=>disconnected++);
+    await assert.rejects(apply(),/closed before publication/);assert.equal(published,1);assert.equal(disconnected,1);
+    if(unchanged)assert.equal(d.writes.length,writes);else assert.ok(d.writes.length>writes);
+    const sent=d.sends.length;await assert.rejects(s.read(),/closed before publication/);assert.equal(d.sends.length,sent);
+  }finally{await s.disconnect();assert.equal(d.opened,false);assert.equal(d.closes,1);}
+});

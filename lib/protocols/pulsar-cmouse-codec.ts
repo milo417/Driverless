@@ -2,6 +2,15 @@ import { getPulsarCIdentity, type PulsarCIdentity } from './pulsar-cmouse-candid
 
 export const PULSAR_C_REPORT = 8;
 export const PULSAR_C_RATES = [125,250,500,1000,2000,4000,8000] as const;
+// Original power UI filters out raw 12; the remaining values are ten-second
+// units. The public MouseSession sleep API uses minutes.
+export const PULSAR_C_SLEEP_CODES = [1,3,6,30,60,180] as const;
+// The pinned cMouse sensor gates admit these controls for X1/3950 only.
+// Both use the official 3950 LOD table, in millimeters.
+export const PULSAR_C_LOD = [[0.7,3],[1,1],[2,2]] as const;
+export function pulsarCSensorControlsKnown(identity:PulsarCIdentity):boolean {
+  return identity.sensor==='pulsar x1'||identity.sensor==='3950';
+}
 const sum = (bytes:Uint8Array) => bytes.reduce((total,value)=>total+value,0)&255;
 const integer = (value:number,min:number,max:number) => Number.isInteger(value)&&value>=min&&value<=max;
 function packet(command:number,address=0,count=0,data:Uint8Array=new Uint8Array()):Uint8Array {
@@ -20,13 +29,14 @@ export function encodePulsarCQuery(command:'profile'|'firmware'|'battery'):Uint8
 export function encodePulsarCRead(address:number,count:number):Uint8Array {
   if(count<1)throw new Error('Empty Pulsar flash read.');return packet(8,address,count);
 }
-/** Only the reviewed scalar, DPI and stage-color locations may be written. */
+/** Only reviewed scalar, DPI, stage-color and physical-button records. */
 export function encodePulsarCWrite(address:number,data:Uint8Array):Uint8Array {
-  const scalar=[0,4,169,171,175].includes(address)&&data.length===2;
+  const scalar=[0,4,10,169,171,173,175,177,183].includes(address)&&data.length===2;
   const standard=address>=12&&address<=40&&(address-12)%4===0&&data.length===4;
   const color=address>=44&&address<=72&&(address-44)%4===0&&data.length===4;
   const extended=address>=6912&&address<=6954&&(address-6912)%6===0&&data.length===6;
-  if(!scalar&&!standard&&!color&&!extended)throw new Error('Unreviewed Pulsar write location.');
+  const button=address>=96&&address<=120&&(address-96)%4===0&&data.length===4;
+  if(!scalar&&!standard&&!color&&!extended&&!button)throw new Error('Unreviewed Pulsar write location.');
   if(sum(data)!==0x55)throw new Error('Invalid Pulsar setting checksum.');return packet(7,address,data.length,data);
 }
 /** Preserve the full simple-query reply: its count byte is not a payload length. */

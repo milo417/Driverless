@@ -1,0 +1,68 @@
+{
+  "kind": "whole-project-verify-with-isolated-real-postgresql",
+  "startedAt": "2026-10-21T15:20:40.528Z",
+  "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+  "steps": [
+    {
+      "name": "version",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "initdb",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "start",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "integration",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "stop",
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "passed": true,
+  "stopped": true,
+  "removed": true,
+  "manifestFiles": 1261,
+  "changedFiles": [],
+  "manifestUnchanged": true,
+  "finishedAt": "2026-10-21T15:36:28.588Z",
+  "testCounts": {
+    "tests": 8457,
+    "pass": 8457,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "offlinePythonTests": 35,
+  "lint": {
+    "errors": 0,
+    "existingWarnings": 18,
+    "exitCode": 0
+  },
+  "scope": "Frozen project through Moddomouse keyboard/sleep, Prime Wireless cached battery, SQLite startup race and initialization cleanup. Later Aerox9 source research and subsequent runtime changes excluded.",
+  "sourceManifestSha256": "f64e0d4f7ab625856fe1e916ceff032e5b641e0aab06fa737090afb9454425f0",
+  "drizzleSupplement": {
+    "scope": "Supplemental root Drizzle SQL pins from pre-wave11 independent release; not part of runner manifest count. Recheck after run required.",
+    "priorRelease": ".mouselab-local/strengthen-goal-20261021/sqlite-init-cleanup-independent/release.json",
+    "priorReleaseSha256": "d9e2d19c70813620bd7b9c80e3259dc935ef26aecd6941491c804a96cb1a5ae4",
+    "files": {
+      "drizzle/0000_chubby_loki.sql": "f89548b5249fce411665f37032c4607d2064b0a7f28683bdec5b72169ede903b",
+      "drizzle/0001_support_evidence.sql": "adc95370bf6717805e9c07d94b637acfb6ce79e5363b9459ff38f53563c9f680",
+      "drizzle/0002_compatibility.sql": "cceacd2546f7a08adf2810771fbba9103811ed48746283130d5dc225badff59f",
+      "drizzle/0003_protocol_captures.sql": "c3a49568a1039281b16600f7cda25ba9113af941e70abc389b2c28a990443304"
+    },
+    "duringRunMatch": true,
+    "postRunMatch": true
+  },
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/full-verify-wave11"
+}

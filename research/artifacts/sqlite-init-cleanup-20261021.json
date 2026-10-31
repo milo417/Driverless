@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-21",
+  "status": "fixed; independently reviewed and parent reproduced",
+  "implementation": {
+    "status": "applied",
+    "files": {
+      "server/sqlite.mjs": {
+        "before": "a57c93eb3209034b337b5916414932b0b30dc684d92a0283b6303320eb82aeda",
+        "applied": "c891a762c23d656ab8180ec6a379c41dd949897b3acbd6bf2750b990e52f10c9"
+      },
+      "tests/sqlite-startup.test.mjs": {
+        "before": "eea59f190b23edd28973d5abfce08dc86c099614e908d92a1525ada463a5abcc",
+        "applied": "b34fadd66ca91b19faa1701ac077e2a61dac17fcb58091ad050304ff38400b75"
+      }
+    },
+    "appliedPatchSha256": "bd40f267ab1b34c24664d163813f53f8630ae3e93fefd16994bfca29782741b9",
+    "fixReportSha256": "5e090fb31e3fb4d1b798a4cc6a4c8afda729422c697b93e3a6bd04d0ed6bb79a",
+    "checks": {
+      "startupTests": "6/6 pass (4 existing + 2 new)",
+      "testLogSha256": "0333282edf84c78e1f9dd664bdaa9b0f023a2eff7c99ba10ef32330e0390a861",
+      "eslint": "targeted ESLint pass",
+      "diffCheck": "git diff --check pass",
+      "fdReproBefore": {
+        "after40Failures": 82,
+        "logSha256": "375d2d7175b021e12aff03fece844ab23677ebdedfcf9fb4e5cce4a66913297f"
+      },
+      "fdReproAfter": {
+        "after40Failures": 0,
+        "logSha256": "8977cd512d1742d56a0d598c77419e9eed091e1b3a93b558d20be0a0f5312fb7"
+      }
+    },
+    "productionDatabaseTouched": false
+  },
+  "persistentTests": {
+    "before": {
+      "pass": 5,
+      "fail": 1
+    },
+    "applied": {
+      "pass": 6,
+      "fail": 0
+    }
+  },
+  "fileDescriptorReproduction": {
+    "attempts": 40,
+    "beforeAfterFailures": 82,
+    "afterAfterFailures": 0,
+    "parentReproducedAfter": true
+  },
+  "independentComparisons": 18,
+  "independentRaceRollbackCases": 4,
+  "parentReproduced": true,
+  "sourcePins": {
+    "server/sqlite.mjs": "c891a762c23d656ab8180ec6a379c41dd949897b3acbd6bf2750b990e52f10c9",
+    "tests/sqlite-startup.test.mjs": "b34fadd66ca91b19faa1701ac077e2a61dac17fcb58091ad050304ff38400b75",
+    ".mouselab-local/strengthen-goal-20261021/persistence-failure-audit/applied.json": "accf2b7ebbedcf9c643cbf618df4bcd2c0c9866691a20f88fcd6807917fc3fcf",
+    ".mouselab-local/strengthen-goal-20261021/persistence-failure-audit/before/server/sqlite.mjs": "a57c93eb3209034b337b5916414932b0b30dc684d92a0283b6303320eb82aeda",
+    "drizzle/0000_chubby_loki.sql": "f89548b5249fce411665f37032c4607d2064b0a7f28683bdec5b72169ede903b",
+    "drizzle/0001_support_evidence.sql": "adc95370bf6717805e9c07d94b637acfb6ce79e5363b9459ff38f53563c9f680",
+    "drizzle/0002_compatibility.sql": "cceacd2546f7a08adf2810771fbba9103811ed48746283130d5dc225badff59f",
+    "drizzle/0003_protocol_captures.sql": "c3a49568a1039281b16600f7cda25ba9113af941e70abc389b2c28a990443304",
+    "server/migrations/postgres/0002_compatibility.sql": "1854162cfd995d90900e61ae80126e9af48602a600cb11c8f098464d092287d3"
+  },
+  "independentArtifacts": {
+    "REPORT.md": "c63501ef3020b9ab261ad90f399c340f5e121d63641a9f50c3e0ef761bf74f87",
+    "current-result.json": "c1d6b6778859b44efb03ace7e06984b2d2a487a294064ea48245d1fcf8328460",
+    "race-replay.log": "4430d99410de1ee589f440edb1823eabc1210c5b422780de269fbe5ae401030b",
+    "race-replay.mjs": "1a96ab083d3874f36975fd90e6c87571388e31c664513a4b7cb9f031e71904c4",
+    "replay.log": "43a9ae7ecacdef1fb6646a489eb564d692f12f2638385f01295ee89a4cc9210e",
+    "replay.mjs": "0b0c53ee46789c61ff39a8de841dbfc147a634c97bb8470914c9abd00a6371de",
+    "result.json": "933cc2dc29d3a2e597c8eeb7a34d141063ce0fab123c0c0e24f4e4489104907d",
+    "reviewed/.mouselab-local/strengthen-goal-20261021/persistence-failure-audit/applied.json": "accf2b7ebbedcf9c643cbf618df4bcd2c0c9866691a20f88fcd6807917fc3fcf",
+    "reviewed/.mouselab-local/strengthen-goal-20261021/persistence-failure-audit/before/server/sqlite.mjs": "a57c93eb3209034b337b5916414932b0b30dc684d92a0283b6303320eb82aeda",
+    "reviewed/drizzle/0000_chubby_loki.sql": "f89548b5249fce411665f37032c4607d2064b0a7f28683bdec5b72169ede903b",
+    "reviewed/drizzle/0001_support_evidence.sql": "adc95370bf6717805e9c07d94b637acfb6ce79e5363b9459ff38f53563c9f680",
+    "reviewed/drizzle/0002_compatibility.sql": "cceacd2546f7a08adf2810771fbba9103811ed48746283130d5dc225badff59f",
+    "reviewed/drizzle/0003_protocol_captures.sql": "c3a49568a1039281b16600f7cda25ba9113af941e70abc389b2c28a990443304",
+    "reviewed/server/migrations/postgres/0002_compatibility.sql": "1854162cfd995d90900e61ae80126e9af48602a600cb11c8f098464d092287d3",
+    "reviewed/server/sqlite.mjs": "c891a762c23d656ab8180ec6a379c41dd949897b3acbd6bf2750b990e52f10c9",
+    "reviewed/tests/sqlite-startup.test.mjs": "b34fadd66ca91b19faa1701ac077e2a61dac17fcb58091ad050304ff38400b75",
+    "source-hashes.json": "975a462e2b26ef06511cd93d68590aa2bbe2b26054fa0603cc9a9a75e7abc5e2"
+  },
+  "independentReleaseSha256": "d9e2d19c70813620bd7b9c80e3259dc935ef26aecd6941491c804a96cb1a5ae4",
+  "productionDatabaseUsed": false,
+  "limitation": "Close is best effort: failure before actual close may retain handle, but initiating error is preserved. Successful returned handle remains caller responsibility."
+}

@@ -1,0 +1,244 @@
+{
+  "kind": "source-qualification-correction-and-new-admission-withheld",
+  "updatedAt": "2026-10-21T18:23:34.285495+00:00",
+  "models": {
+    "ordinaryPrime": {
+      "pid": "182e",
+      "package": "272111662",
+      "sha256": "205faae43e6a0109167c1f301b5825ab55bc2aa14d0d2f508001dfc92e264662",
+      "checks": 169,
+      "anchors": 72,
+      "spans": 20,
+      "runtime": "existing experimental runtime unchanged; receive-boundary qualification reopened"
+    },
+    "primeR6": {
+      "pid": "182a",
+      "bootPid": "182b",
+      "package": "272111658",
+      "sha256": "3afba796e1912ebcbb11573e28214faddf58efed774d9e85d99cf5abcef86d4f",
+      "hostChecks": 124,
+      "nativeStaticChecks": 132,
+      "nativeAnchors": 62,
+      "nativeSpans": 31,
+      "independentUsbChecks": 206,
+      "runtime": "withheld"
+    },
+    "primeNeoNoir": {
+      "pid": "1856",
+      "bootPid": "1857",
+      "package": "272111702",
+      "sha256": "96575b196950d58eedb6e5f1d9c56a9f482345be312294526e2dd97edfc075c3",
+      "hostChecks": 120,
+      "nativeStaticChecks": 135,
+      "nativeAnchors": 65,
+      "nativeSpans": 31,
+      "runtime": "withheld"
+    }
+  },
+  "findings": {
+    "conditionalZeroCount": "Own inspected EP0 data-OUT branches skip PMA copying for actual0 but invoke upper completion. Under configured/core/pending/intended64 conditions the application republishes retained staging bytes. Ordinary and R6 own-byte reviews identify a conditional earlier low-bit SET route.",
+    "positiveShortCopy": "Own PMA helper stores 2*ceil(actualCount/2) bytes; odd padding byte is not established host data. Count1 writes2; count63 writes64; actual0 skips the helper. Earlier R6 byte-exact short-copy interpretation is superseded by both frozen v2 supplements.",
+    "successful64": "Successful actual64 replaces the request body; software length64 alone does not prove actual64 arrival.",
+    "hostContract": "Each edition independently routes to direct LE16 units times50;360 nominal pairs,5 slots,poll selectors1..4. R6 initial30/spacing30 until sensor status1 then10; Neo initial200/spacing30 until status1 then10. No runtime admission follows solely from host source."
+  },
+  "disposition": {
+    "ordinaryPrime": "Keep existing opt-in experimental runtime; this static conditional result does not establish an actual WebHID failure or justify a speculative host workaround. Existing writers/SAVE remain experimental, and successful64 framing remains valid. Explicitly reopen receive-boundary assurance; do not promote this runtime or broaden identities from these tests.",
+    "newEditions": "No session or registry entry; ordinary runtime matcher still excludes182a/1856. Source knowledge is retained for future qualification.",
+    "primePlus": "Additional review stopped by tool risk detection; no result and no extrapolation from other models."
+  },
+  "evidence": {
+    "r6Host": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-host-independent/release.json",
+        "bytes": 9167,
+        "sha256": "7159a947d810937ac5e84c544a23e909fe986dc38457d16b1920ea7e7dbe3242"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-host-independent/REPORT.md",
+        "bytes": 7403,
+        "sha256": "4aa1da2a13507700abb5c240a3c11a929cbefb7432a4f60b49c12b7bbcce22c0"
+      }
+    ],
+    "neoNoirHost": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-neo-noir-host-independent/release.json",
+        "bytes": 8814,
+        "sha256": "fbfa90883168680b8929e612b6e5374be1c673c0bd24148f1840f075509b3b50"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-neo-noir-host-independent/REPORT.md",
+        "bytes": 7593,
+        "sha256": "9db646d49c53333ceff4366053e0270ba647ab105646674bbd5f983575c0333e"
+      }
+    ],
+    "r6Native": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-native-independent/release.json",
+        "bytes": 2077,
+        "sha256": "15f2e18d5fd6970dd165fd69bf09e8bccb8439541bcdebdc64a7f3718fd0cbae"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-native-independent/release-v2.json",
+        "bytes": 1923,
+        "sha256": "401a1e9049dd6c08eb367c36a9cf427de27266da1b6e00371e8be7ef561f3ddc"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-native-independent/REPORT.md",
+        "bytes": 7669,
+        "sha256": "29c024e0608da6b852ce5b14352d3046d4291c0955c225cb579aae46c1ac2db0"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-native-independent/REPORT-v2.md",
+        "bytes": 1947,
+        "sha256": "b27b1c7bdfed400e97b6561b87cf7be0065e4fef3d4843251e9f60b25a914bfb"
+      }
+    ],
+    "neoNoirNative": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-neo-noir-native-independent/release.json",
+        "bytes": 2731,
+        "sha256": "05d7daa82a4620b7ebabbc82711ea06545380bf12254e9e3d60cd7f0e2667cfc"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-neo-noir-native-independent/REPORT.md",
+        "bytes": 8334,
+        "sha256": "80d6ac10422dbf0abdda60e6e86171efbf5f6e8a4affea622982fe5635189bca"
+      }
+    ],
+    "r6ParentUsb": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-usb-parent-challenge/release.json",
+        "bytes": 12247,
+        "sha256": "f8fdce0316b99ef01d2207095d4db0ead57c015b8604e81e7bbf9be36bcdb5e5"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-usb-parent-challenge/release-v2.json",
+        "bytes": 1309,
+        "sha256": "f377f226e670d401ffc98ac11908784c9555c93b54d875c8158b22af0c41e1d4"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-usb-parent-challenge/REPORT.md",
+        "bytes": 4369,
+        "sha256": "a69695bb2b7ba56a2c78e0fd9af0fef3aea5f65bef428fd226bea617a979f67f"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-usb-parent-challenge/REPORT-v2.md",
+        "bytes": 5220,
+        "sha256": "92973bf3c466562d870d1012c51d7eb0f3ccef9d5e774e5c593b946a21a5bbea"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-usb-parent-challenge/verify.log",
+        "bytes": 62,
+        "sha256": "832a9fe5640346fc1d808ce2c0a2a2130e49178ec15c0ab67784ab21203fd3ac"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-usb-parent-challenge/pma-rounding.log",
+        "bytes": 73,
+        "sha256": "3580268b96b1f5fad3541adbd6db1a8ef46b05fe349c4fc2c857ff12aaf17d72"
+      }
+    ],
+    "r6IndependentUsb": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-usb-independent-challenge/release.json",
+        "bytes": 11299,
+        "sha256": "7acbbdd21461c882a8555b3ea5457b431f61a4762b09578d2dc17dd47efb1a6b"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-usb-independent-challenge/REPORT.md",
+        "bytes": 8180,
+        "sha256": "8c204d840d21713981a11152a1b121745b5b309afe665fc4ce8b3bcf72708e48"
+      }
+    ],
+    "ordinaryIndependentUsb": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-ordinary-usb-followup/release.json",
+        "bytes": 10982,
+        "sha256": "ec31477a0470577a10b28b4a2ea8f4485651e67beafe5d8379d3bb9caa712fe7"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-ordinary-usb-followup/REPORT.md",
+        "bytes": 7623,
+        "sha256": "e8fc3ca3cc9446ada090b59e4eb815eb03ad703935653923e8cf22607c9d1a0e"
+      }
+    ]
+  },
+  "parentActualReplays": {
+    "r6Host": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-host-parent-replay/parent-decrypt.log",
+        "bytes": 278,
+        "sha256": "57745e1c1484a7a566c57236d71c059405ba04eb5f33e576a1d8d56ab7ccedd6"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-host-parent-replay/parent-run.log",
+        "bytes": 91,
+        "sha256": "0856d669d5821b74eeca601eb6974e95403c8c9f0f9b3d6047e7e2a0c07eb121"
+      }
+    ],
+    "neoNoirHost": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-neo-noir-host-parent-replay/parent-decrypt.log",
+        "bytes": 278,
+        "sha256": "cde1ca5dd19d3977726cff2e4d921d002277c5a73e19f59b0b3a976105ff65fe"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-neo-noir-host-parent-replay/parent-run.log",
+        "bytes": 91,
+        "sha256": "f699de525cb600061d0f017c1980d4893377fd7c4e22a80bec182ed8f6c0954f"
+      }
+    ],
+    "r6Native": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-native-parent-replay/parent-run.log",
+        "bytes": 149,
+        "sha256": "4f8873aa538a502e104374a8a0ab86e3bbb902693ef5b696b2b42981ed9b059a"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-native-parent-replay/parent-pma-v2.log",
+        "bytes": 449,
+        "sha256": "253a737cc8ab2c63986de1f05d5342bb4a6f4faa6e2158cf9ebfcc3f3d18f6fa"
+      }
+    ],
+    "neoNoirNative": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-neo-noir-native-parent-replay/parent-run.log",
+        "bytes": 149,
+        "sha256": "deddea70ae037a9a1dfa164ef36647b4e2ae380595b422caa9457c5dbb37fe75"
+      }
+    ],
+    "r6IndependentUsb": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-r6-usb-challenge-parent-replay/parent-run.log",
+        "bytes": 100,
+        "sha256": "4573a17ae9f1d467b37c33121baa8af0f3129cd2b1564386b5fa8d9113abff80"
+      }
+    ],
+    "ordinaryIndependentUsb": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-ordinary-usb-parent-replay/parent-run.log",
+        "bytes": 114,
+        "sha256": "88d46173396af601aa75054d8746f8d28a934b4b6f7ee63a2549269aaff49547"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-ordinary-usb-parent-replay/result.json",
+        "bytes": 9605,
+        "sha256": "2a1a8260962309de0d753e17079f3126539b89b4640cb0bda66c4c2ece491c51"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-ordinary-usb-parent-replay/verify.py",
+        "bytes": 7678,
+        "sha256": "f98eda601a14abc2427411358c637fc2d1e0d6e72b41149145ddf44c9f8a3f6f"
+      }
+    ]
+  },
+  "limits": [
+    "No actual hardware event/history or earlier SET demonstrated.",
+    "No physical legality of the conditional event sequence established.",
+    "No guarantee for all reset, abort, SETUP, combined error/CTR or PMA histories.",
+    "Host firmware strings, padding, repeated snapshots and synthetic tests do not prove fresh native OUT delivery.",
+    "No vendor/firmware execution or emulation, hardware I/O, flashing, deployment or commit."
+  ],
+  "hardwareVerified": false,
+  "firmwareExecutedOrEmulated": false,
+  "postdatesFullVerificationWave14": true
+}

@@ -31,7 +31,7 @@ TypeScript、VPS 构建、SSR 构建、Cloudflare 生产构建、研究快照与
 | HID++ 0x2202 | version 0 的当前 X/Y DPI 与 LOD，读取传感器0的真实能力、分页范围及现值；未知轴值不补默认值；已有 0x2201/0x8060 路径继续保留 |
 | Finalmouse | ULX/SLX 接收器灯效，SLX RGB、左右 TMR 模式与 0.01–0.4 mm 行程；按每侧实际 MSP 换算，有线不查询接收器灯 |
 | Razer Smart Height | `1532:00e5/00e6` 当前已启用 Smart Tracking、mode=1 时的低/中/高调节；八个不透明校准字节完整保留 |
-| Keychron M6 | 1–240 分钟休眠，状态与独立 GET 交叉确认；原始 0/255 隐藏休眠，其他操作仍保留该值 |
+| Keychron M6 | 固定五档 DPI 整表保留顺序、当前档及 profile；1–240 分钟休眠以状态与独立 GET 交叉确认。原始 0/255 隐藏休眠，其他操作仍保留该值。写入须满足 GET02 元数据及模式条件；见 [协议修复](reverse-engineering/keychron-m6-status-repair-20261021.md)及[整表范围](reverse-engineering/keychron-m6-fixed-five-table-20261021.md)。 |
 | Endgame XM2 8k v2 | 普通模式 0.7–1.7 mm、Glass Mode 1/2 mm LOD；只改完整配置中的目标字节并核验模式 |
 
 共用面板另加入真实设备宏编辑器、参数化按键控件与明确 RGB 字段映射的色板。宏草稿按设备对象隔离保存在页面内存中：写入失败、会话关闭或重读缺少宏能力后仍可下载；设备内容变化时先核对；成功写入只清理目标槽。下载标明为草稿，关闭或刷新页面会丢失未下载内容。未解析宏不被当成空宏，也不开放保存/删除。手机逐档 DPI 按钮改为完整宽度的 44 px 操作行，解决窄列溢出。

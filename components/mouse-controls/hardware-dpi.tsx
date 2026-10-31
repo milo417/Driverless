@@ -77,12 +77,13 @@ export function DpiControls({ state, enabled, fresh, onApply, onApplyDpi, store,
             <span>DPI</span>
           </div></div>
           {row?.y !== undefined && (axes === 'x' || row.y !== row.x) && <span className="mc-muted">Y {row.y.toLocaleString()}</span>}
+          {!row && state.telemetry?.dpiX === undefined && state.telemetry?.dpiY !== undefined && <span className="mc-muted">Y {state.telemetry.dpiY.toLocaleString()}</span>}
           <div className="mc-dpi-editor-actions">
             {draft.dirty && <button type="button" className="mc-button" disabled={!enabled} onClick={() => store.dispatch({ type: 'discard', key: dpiDraftKey(source) })}>{l('取消', 'Cancel')}</button>}
             <button type="button" className="mc-button mc-button-primary" disabled={!canEdit || !valid || !changed || draft.conflict} onClick={() => void apply(source)}>{l('保存', 'Save')}</button>
           </div>
           {draft.conflict && <DpiDraftConflict store={store} source={source} enabled={canEdit}/>}
-        </> : <span>{state.telemetry?.dpiX ?? l('无法读取', 'Unavailable')}</span>}
+        </> : <span>{state.telemetry?.dpiX ?? (state.telemetry?.dpiY !== undefined ? `Y ${state.telemetry.dpiY.toLocaleString()}` : l('无法读取', 'Unavailable'))}</span>}
       </div>
     </div>
     {stages?.length && !state.activeDpiStage ? <p className="mc-control-note">{l('档位切换暂不可用。', 'Stage switching is currently unavailable.')}</p> : null}

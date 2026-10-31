@@ -1,41 +1,15 @@
-import type {HidApi,HidCollection,HidDevice,HidReport} from '../hid';
-import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import { type MchoseAdapterMatch, matchMchoseAdapter } from './mchose-match';
+export { type MchoseAdapterMatch, matchMchoseAdapter } from './mchose-match';
+import type { HidApi, HidDevice } from '../hid';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
 import type {DeviceKeyboardBinding} from './settings-types';
 import {createHidCloser} from './hid-close';
 import {createDpiOperationRegistry,dpiRequestValue,dpiSlotForOffer,dpiSlotOffer,makeDpiSlotRequest,type DpiBankObservation,type DpiEditSlotOffer,type DpiOperationRequest,type DpiOperationResult} from './dpi-operations';
-import {MCHOSE_MODEL_SOURCE,MCHOSE_PROTOCOL_SOURCE,MCHOSE_VENDOR_IDS,findMchoseModel,mchosePollingRates,type MchoseModel} from './mchose-candidates';
-import {MCHOSE_ADVANCED_SOURCE,MCHOSE_COMMAND,decodeMchoseAngle,decodeIdentity,decodeSettings,decodeMchoseReply,encodeMchoseFrame,encodeMchosePerformance,mchoseSettingsKey,patchMchoseSettings,type MchoseIdentityBody,type MchoseSettingsBody} from './mchose-codec';
+import { MCHOSE_VENDOR_IDS, findMchoseModel, mchosePollingRates, type MchoseModel } from './mchose-candidates';
+import { MCHOSE_COMMAND, decodeMchoseAngle, decodeIdentity, decodeSettings, decodeMchoseReply, encodeMchoseFrame, encodeMchosePerformance, mchoseSettingsKey, patchMchoseSettings, type MchoseIdentityBody, type MchoseSettingsBody } from './mchose-codec';
 import {MCHOSE_BUTTON_ACTIONS,MCHOSE_BUTTON_WIRE_INDEX,MCHOSE_KEYBOARD_USAGES,encodeMchoseButton,mchoseButtonActionId,mchoseButtonEditKeepsLeftClick,mchoseButtonsHaveKnownLayout,mchoseKeyboardBinding,patchMchoseButton,validMchoseKeyboardBinding} from './mchose-codec';
-
-export interface MchoseAdapterMatch extends RuntimeAdapterMatch {adapterId:'mchose-mhub-config';shortBytes:number;longBytes:64}
 export interface MchoseSessionOptions extends MouseSessionOptions {pollDelayMs?:number;settleAfterWriteMs?:number;sleepSettleMs?:number}
 interface FeatureDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>}
-
-function reportBytes(report:HidReport):number {
-  if(!report||!Array.isArray(report.items)||!report.items.length||report.items.length>64)return -1;
-  let bits=0;
-  for(const item of report.items){if(!item||!Number.isInteger(item.reportSize)||!Number.isInteger(item.reportCount)||item.reportSize<1||item.reportSize>32||item.reportCount<1||item.reportCount>1024)return -1;bits+=item.reportSize*item.reportCount;}
-  return bits%8?-1:bits/8;
-}
-/** Admit the real feature channel by capacity. The FF0B firmware interface and
- * FF00 MagDock are different protocols; neither is used for configuration. */
-export function matchMchoseAdapter(device:HidDevice):MchoseAdapterMatch|null {
-  if(!device||!MCHOSE_VENDOR_IDS.some(vid=>vid===device.vendorId)||device.vendorId===0x3837&&device.productId===0x1012||!Array.isArray(device.collections)||device.collections.length>64)return null;
-  const queue:{node:HidCollection;depth:number}[]=device.collections.map(node=>({node,depth:0}));
-  let count=0,channels=0,shortBytes=0;
-  while(queue.length){
-    const {node,depth}=queue.shift()!;
-    if(++count>64||depth>8||!node||!Array.isArray(node.children)||!Array.isArray(node.featureReports))return null;
-    if(node.usagePage===0xff01&&node.usage===1){
-      const short=node.featureReports.filter(report=>report?.reportId===0x11),long=node.featureReports.filter(report=>report?.reportId===0x12);
-      if(short.length===1&&long.length===1){const size=reportBytes(short[0]);if(size>=20&&size<=64&&reportBytes(long[0])===64){channels++;shortBytes=size;}}
-    }
-    queue.push(...node.children.map(child=>({node:child,depth:depth+1})));
-  }
-  if(channels!==1)return null;
-  const known=findMchoseModel(device.productId);
-  return {adapterId:'mchose-mhub-config',model:known?.model??'MCHOSE M HUB endpoint',vendorId:device.vendorId,productId:device.productId,connection:known?'wired':'unknown',hardwareVerified:false,writeMode:'read-only',discovery:'protocol-handshake',shortBytes,longBytes:64,evidence:[MCHOSE_MODEL_SOURCE,MCHOSE_PROTOCOL_SOURCE,MCHOSE_ADVANCED_SOURCE]};
-}
 
 const OWNERS=new WeakMap<object,symbol>();
 const errorOf=(error:unknown):Error=>error instanceof Error?error:new Error(String(error));
@@ -188,10 +162,19 @@ class Session extends EventTarget implements MouseSession {
           }),
         };
       }
+      // The M HUB full-settings schema stores six independent LE16 Y values.
+      // Only an already observed val=255 and a readable enabled slot admit an
+      // edit; the UI's local axisY preference is not a device capability.
+      for(let index=0;index<settings.enabledDpiCount;index++)if(this.yDpiAvailable(settings,index)){
+        (state.settingGroups??=[]).push({id:`mchose-dpi-${index+1}-y`,label:{zh:`档位 ${index+1} Y 轴 DPI`,en:`Stage ${index+1} Y DPI`},section:'performance',
+          fields:[{key:'y',label:{zh:'Y 轴 DPI',en:'Y DPI'},kind:'number',current:settings.yDpi[index],min:200,max:model.dpiMax,step:50}]});
+      }
     }
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected();return structuredClone(state);
   }
   private validDpi(value:number):boolean{return !!this.model&&Number.isInteger(value)&&value>=50&&value<=this.model.dpiMax&&value%50===0;}
+  private validYDpi(value:number):boolean{return value>=200&&this.validDpi(value);}
+  private yDpiAvailable(settings:MchoseSettingsBody,stage:number):boolean{return !!this.model&&settings.val===255&&Number.isInteger(stage)&&stage>=0&&stage<settings.enabledDpiCount&&this.validYDpi(settings.yDpi[stage]);}
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{if(!this.owned)await this.open();return this.publish(await this.readSnapshot());});}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{this.connected();return this.publish(await this.readSnapshot());});}
   private async preflight(displayed:string|undefined):Promise<MchoseSettingsBody>{
@@ -202,19 +185,27 @@ class Session extends EventTarget implements MouseSession {
     this.connected();const reportId=command===MCHOSE_COMMAND.writeSettings||command===MCHOSE_COMMAND.button?0x12:0x11,size=reportId===0x12?64:20;
     await this.bounded(()=>this.device.sendFeatureReport(reportId,encodeMchoseFrame(command,args,size)));await this.delay(sleep?this.sleepSettle:this.settle);
   }
-  private set(operation:'dpi'|'stage'|'rate'|'debounce'|'lod'|'motion'|'angle'|'sleep'|'ripple'|'rotation',value:number,consent?:{confirm:true},requestedStage?:number,progress?:DpiTransactionProgress):Promise<DeviceRuntimeState>{
+  private set(operation:'dpi'|'dpiY'|'stage'|'rate'|'debounce'|'lod'|'motion'|'angle'|'sleep'|'ripple'|'rotation',value:number,consent?:{confirm:true},requestedStage?:number,progress?:DpiTransactionProgress):Promise<DeviceRuntimeState>{
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for MCHOSE writes.'));
     if(!this.model)return Promise.reject(new Error('The MCHOSE model has no confirmed setting ranges.'));
-    const valid=operation==='dpi'?this.validDpi(value):operation==='rate'?this.rates().includes(value):operation==='lod'?this.model.lod.includes(value):operation==='rotation'?Number.isInteger(value)&&value>=-30&&value<=30:operation==='motion'||operation==='angle'||operation==='ripple'?[0,1].includes(value):Number.isInteger(value)&&value>=0&&value<=(operation==='debounce'?20:operation==='sleep'?255:6);
+    const valid=operation==='dpi'?this.validDpi(value):operation==='dpiY'?this.validYDpi(value):operation==='rate'?this.rates().includes(value):operation==='lod'?this.model.lod.includes(value):operation==='rotation'?Number.isInteger(value)&&value>=-30&&value<=30:operation==='motion'||operation==='angle'||operation==='ripple'?[0,1].includes(value):Number.isInteger(value)&&value>=0&&value<=(operation==='debounce'?20:operation==='sleep'?255:6);
     if(!valid||requestedStage!==undefined&&(!Number.isInteger(requestedStage)||requestedStage<1||requestedStage>6)||operation==='stage'&&value<1)return Promise.reject(new Error('Unsupported MCHOSE setting value.'));
     if(operation==='rotation'&&(!this.snapshot||decodeMchoseAngle(this.snapshot.rotationValue)===undefined))return Promise.reject(new Error('The current MCHOSE angle cannot be decoded.'));
+    if(operation==='dpiY'&&(!this.snapshot||requestedStage===undefined||!this.yDpiAvailable(this.snapshot,requestedStage-1)))return Promise.reject(new Error('The selected MCHOSE Y DPI stage is unavailable.'));
     const displayed=this.snapshot?mchoseSettingsKey(this.snapshot):undefined;
     return this.enqueue(async()=>{
       // Recheck the offer after queue acquisition, before the existing fresh
       // identity/settings preflight. No second lock and no duplicate SET path.
       if(progress){try{progress.revalidate();}catch(error){throw new StaleSettings(errorOf(error).message);}}
       const current=await this.preflight(displayed);let expected=current,command:number=MCHOSE_COMMAND.writeSettings,args:Uint8Array<ArrayBuffer>;
-      if(operation==='dpi'){
+      if(operation==='dpiY'){
+        const stage=requestedStage!-1;
+        if(!this.yDpiAvailable(current,stage))throw new StaleSettings('The selected MCHOSE Y DPI stage changed. Refresh before editing.');
+        // SET57 echoes the complete fresh snapshot. Patch only these two bytes,
+        // retaining X, both link indices, profile, val and all opaque fields.
+        const raw=Uint8Array.from(current.raw);new DataView(raw.buffer).setUint16(51+stage*2,value,true);
+        expected=decodeSettings(new DataView(raw.buffer));
+      }else if(operation==='dpi'){
         const stage=requestedStage===undefined?this.currentStage(current):requestedStage-1;
         if(stage<0||stage>=current.enabledDpiCount)throw new StaleSettings('The selected MCHOSE DPI stage is not enabled.');
         expected=patchMchoseSettings(current,{dpi:{stage,value}});
@@ -276,6 +267,11 @@ class Session extends EventTarget implements MouseSession {
   setAngleSnapping(value:boolean,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return typeof value==='boolean'?this.set('angle',Number(value),consent):Promise.reject(new Error('Expected a MCHOSE boolean setting.'));}
   setAngleTuning(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.set('rotation',value,consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    const yStage=/^mchose-dpi-([1-6])-y$/.exec(id);
+    if(yStage){
+      if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'y')||typeof values.y!=='number')return Promise.reject(new Error('Invalid MCHOSE Y DPI setting.'));
+      return this.set('dpiY',values.y,consent,Number(yStage[1]));
+    }
     if(id!=='mchose-ripple'||!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==1||!Object.hasOwn(values,'enabled')||![0,1].includes(values.enabled))return Promise.reject(new Error('Invalid MCHOSE ripple setting.'));
     return this.set('ripple',values.enabled,consent);
   }

@@ -18,21 +18,23 @@ export function gloriousV2ProInfoCandidate(device:HidDevice):GloriousV2ProInfoCa
 }
 export function gloriousV2ProInfoTransport(device:HidDevice):boolean {
   if(!gloriousV2ProInfoCandidate(device)||!Array.isArray(device.collections))return false;
-  const queue=device.collections.map(collection=>({collection,depth:0}));let matches=0,visited=0;
+  const queue=device.collections.map(collection=>({collection,depth:0,protectedParent:false}));let matches=0,visited=0;
   while(queue.length){
-    const {collection,depth}=queue.shift()!;
-    if(++visited>64||depth>8||!collection||!Array.isArray(collection.children)||!Array.isArray(collection.featureReports))return false;
+    const {collection,depth,protectedParent}=queue.shift()!;
+    if(++visited>64||depth>8||!collection||!Number.isInteger(collection.usagePage)||collection.usagePage<0||collection.usagePage>0xffff
+      ||!Number.isInteger(collection.usage)||collection.usage<0||collection.usage>0xffff||!Array.isArray(collection.children)||!Array.isArray(collection.featureReports))return false;
     for(const report of collection.featureReports){
+      if(!report||!Number.isInteger(report.reportId)||report.reportId<0||report.reportId>255)return false;
       if(report.reportId!==0)continue;
-      if(collection.usagePage!==0xffff||collection.usage!==0||!Array.isArray(report.items)||!report.items.length)return false;
+      if(protectedParent||collection.usagePage!==0xffff||collection.usage!==0||!Array.isArray(report.items)||!report.items.length)return false;
       let bits=0;
       for(const item of report.items){
-        if(!Number.isInteger(item.reportSize)||!Number.isInteger(item.reportCount)||item.reportSize<1||item.reportSize>32||item.reportCount<1||item.reportCount>512)return false;
+        if(!item||!Number.isInteger(item.reportSize)||!Number.isInteger(item.reportCount)||item.reportSize<1||item.reportSize>32||item.reportCount<1||item.reportCount>512)return false;
         bits+=item.reportSize*item.reportCount;
       }
       if(bits!==512)return false;matches++;
     }
-    queue.push(...collection.children.map(child=>({collection:child,depth:depth+1})));
+    queue.push(...collection.children.map(child=>({collection:child,depth:depth+1,protectedParent:protectedParent||collection.usagePage<0xff00})));
   }
   return matches===1;
 }
@@ -50,7 +52,11 @@ function payload(view:DataView):Uint8Array {
   return bytes;
 }
 export function decodeGloriousV2ProFirmware(view:DataView):string {
-  return Array.from(payload(view).subarray(6,10)).join('.');
+  const bytes=payload(view);
+  // CORE's firmware parser establishes no response opcode echo. It does
+  // establish 0x83 as a battery reply, which must never become a version.
+  if(bytes[5]===0x83)throw new Error('Glorious battery response cannot identify firmware.');
+  return Array.from(bytes.subarray(6,10)).join('.');
 }
 export function decodeGloriousV2ProBattery(view:DataView):{percent:number;charging?:boolean} {
   const bytes=payload(view);

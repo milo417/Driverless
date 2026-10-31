@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "brand": "arbiterstudio",
+  "checkedAtUtc": "2026-09-12T20:22:12.040747+00:00",
+  "status": "web-configuration-body-ready-for-root-dispatch",
+  "rootMustAssignPro": true,
+  "selectedFamilies": [
+    "Akitsu Small 3395 / TD006 web ordinary configuration",
+    "Akitsu Medium 3950 / Akitsu_M_3950 web ordinary configuration"
+  ],
+  "desktop": {
+    "status": "only-firmware-updaters-in-existing-input",
+    "firmwarePackages": 2,
+    "ordinaryDesktopAppConfirmed": false,
+    "finding": "Official download page explicitly lists the two Akitsu EXEs under firmware updates. Do not treat as desktop configuration tools."
+  },
+  "web": {
+    "entryUrl": "https://webapp.arbiterstudio.com/",
+    "officialSelectionPage": "https://arbiterstudio.com/pages/web-app",
+    "applicationTitle": "Arbiter Web HUB",
+    "appVersion": "1.0.2.0",
+    "assetsSaved": 25,
+    "successfulAssets": 25,
+    "wasmObserved": false,
+    "mouseModelDeclarations": [
+      {
+        "ModelEN": "Akitsu·知雨 3395",
+        "UIFolder": "TD006",
+        "VIDWired": "373E",
+        "PIDWired": "0009",
+        "VIDWireless": "373E",
+        "PIDWireless": "000A",
+        "DPIMax": "26000",
+        "DPIXYEnable": "0",
+        "ExtraBtnKeyBinding": "1"
+      },
+      {
+        "ModelEN": "Akitsu·知雨 3950",
+        "UIFolder": "TD006_3950",
+        "VIDWired": "373E",
+        "PIDWired": "0038",
+        "VIDWireless": "373E",
+        "PIDWireless": "0039",
+        "DPIMax": "30000",
+        "DPIXYEnable": "0",
+        "ExtraBtnKeyBinding": "0"
+      },
+      {
+        "ModelEN": "Akitsu Medium 3950",
+        "UIFolder": "Akitsu_M_3950",
+        "VIDWired": "373E",
+        "PIDWired": "0066",
+        "VIDWireless": "373E",
+        "PIDWireless": "0067",
+        "DPIMax": "30000",
+        "DPIXYEnable": "0",
+        "ExtraBtnKeyBinding": "0"
+      }
+    ],
+    "notHardwareValidation": true,
+    "scopeNote": "3 mouse config records are declarations, not 3 independently hardware-validated families; the extra TD006_3950 record does not justify new dispatch.",
+    "uniqueAssetSha256Count": 24
+  },
+  "originals": [
+    {
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/driver-downloads-20260910/library/packages/01c350b0fb719cfd-Akitsu_Medium_3950_Mouse_v00.00.07.04.exe",
+      "bytes": 4831064,
+      "sha256": "01c350b0fb719cfd6335c1db9a76e617d70ebc0d41a46b80d796d958556b569c",
+      "expectedSha256": "01c350b0fb719cfd6335c1db9a76e617d70ebc0d41a46b80d796d958556b569c",
+      "magic": "PE32 executable (GUI) Intel 80386, for MS Windows",
+      "materialTypes": [
+        "native-package"
+      ],
+      "classification": "firmware-updater-only-not-desktop-configuration",
+      "classificationEvidence": "https://arbiterstudio.com/pages/download — AKITSU Mice - Firmware Updates",
+      "readBoundary": "Only file hash/magic and official download category examined; updater not extracted or executed."
+    },
+    {
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/driver-downloads-20260910/source-discovery/pages/arbiter-studio-53bb131ec7099409.html",
+      "bytes": 531846,
+      "sha256": "53bb131ec7099409f4654091d8c1368bec12b027e0c25bda1bbaa24c4dc09cbc",
+      "expectedSha256": "53bb131ec7099409f4654091d8c1368bec12b027e0c25bda1bbaa24c4dc09cbc",
+      "magic": "HTML document text, Unicode text, UTF-8 text, with very long lines (22239), with CRLF, CR, LF line terminators",
+      "materialTypes": [
+        "source-page-or-evidence"
+      ],
+      "softwareAndEntryLinks": [
+        "/pages/download",
+        "https://webapp.arbiterstudio.com",
+        "https://webapp.arbiterstudio.com/"
+      ]
+    },
+    {
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/driver-downloads-20260910/source-discovery/pages/arbiter-studio-8d451906cd66e8ca.html",
+      "bytes": 571094,
+      "sha256": "8d451906cd66e8ca0839a89c60fcf8cdf339f8637ce2f5ea5e55dc2ce47b92af",
+      "expectedSha256": "8d451906cd66e8ca0839a89c60fcf8cdf339f8637ce2f5ea5e55dc2ce47b92af",
+      "magic": "HTML document text, Unicode text, UTF-8 text, with very long lines (22233), with CRLF, CR, LF line terminators",
+      "materialTypes": [
+        "source-page-or-evidence"
+      ],
+      "softwareAndEntryLinks": [
+        "/pages/download",
+        "https://arbiterstudio.com/pages/download",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/Akitsu_3395_Mouse_v00.00.16.exe?v=1737677552",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/Akitsu_Medium_3950_Mouse_v00.00.07.04.exe?v=1775762597",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/Arbiter_Polar_65_Neo_Tokyo_FW_Updater_V0102.exe?v=1726205626",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/Arbiter_Polar_75_FW_Updater.exe?v=1783017943",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/Phantom_Polar_65_ANSI_-_FW_Updater_V0202.exe?v=1725436317",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/Phantom_Polar_65_FW_Updater_V0202_ISO_Nordic.exe?v=1724439323",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/Polar_65_Calabera_Nacho_FW_Updater_V0102.exe?v=1726683290",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/Polar_65_FW_Updater_V0202.exe?v=1726630033",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/Polar_65_HE_Dual_Rail_-_FW_Updater_V0202.exe?v=1725770869",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/V0208_Polar_65_PRO_FW_Updater.exe?v=1723144035",
+        "https://cdn.shopify.com/s/files/1/0791/0955/4459/files/V0208_Polar_75_PRO_FW_Updater.exe?v=1723144035"
+      ]
+    },
+    {
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/driver-downloads-20260910/library/packages/a33c47427766d148-Akitsu_3395_Mouse_v00.00.16.exe",
+      "bytes": 4143048,
+      "sha256": "a33c47427766d148b3c25b3db7d47ae9a253d87e48ad6fe8dd9147bfa3461df1",
+      "expectedSha256": "a33c47427766d148b3c25b3db7d47ae9a253d87e48ad6fe8dd9147bfa3461df1",
+      "magic": "PE32 executable (GUI) Intel 80386, for MS Windows",
+      "materialTypes": [
+        "native-package"
+      ],
+      "classification": "firmware-updater-only-not-desktop-configuration",
+      "classificationEvidence": "https://arbiterstudio.com/pages/download — AKITSU Mice - Firmware Updates",
+      "readBoundary": "Only file hash/magic and official download category examined; updater not extracted or executed."
+    }
+  ],
+  "networkChecks": [
+    {
+      "url": "https://arbiterstudio.com/pages/web-app",
+      "atUtc": "2026-09-12T20:15:59.182723+00:00",
+      "status": 200,
+      "finalUrl": "https://arbiterstudio.com/pages/web-app",
+      "contentType": "text/html; charset=utf-8",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/official-web-selection.html",
+      "bytes": 531834,
+      "sha256": "c66c096a06bbf100a85c4759237c1c3d908f98fafb7cc2ce44c665da259ba003"
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/",
+      "atUtc": "2026-09-12T20:15:59.731317+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/",
+      "contentType": "text/html",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/webapp-entry.html",
+      "bytes": 2356,
+      "sha256": "101df24ad6f5c7e78da47260cef443b63d1fae8433abaf22d7b3af30fb6155d2"
+    }
+  ],
+  "webAssets": [
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:17:13.581677+00:00",
+      "linkedFrom": "https://webapp.arbiterstudio.com/",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "bytes": 1694594,
+      "sha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d"
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/index-cbb109eb.css",
+      "atUtc": "2026-09-12T20:17:13.896115+00:00",
+      "linkedFrom": "https://webapp.arbiterstudio.com/",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/index-cbb109eb.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-cbb109eb.css",
+      "bytes": 104026,
+      "sha256": "cbb109eb5c16bfba68e9ddbcd60ab18be25bd2389748f8476a5a9ebd028aa637"
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/403-44920679.css",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.177501+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/403-44920679.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/css/403-44920679.css",
+      "bytes": 8243,
+      "sha256": "44920679b8ca42c8a474a3cd3c6bdf1618e19cf094221e1928b6a1966ad20a6c",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/404-ae3e25d7.css",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.178158+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/404-ae3e25d7.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/css/404-ae3e25d7.css",
+      "bytes": 8243,
+      "sha256": "ae3e25d761ad42bbdb89b4fa68eb2f81931bb02bc0d4b4e2e8b60c82f256d435",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/500-0b088707.css",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.178284+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/500-0b088707.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/css/500-0b088707.css",
+      "bytes": 8243,
+      "sha256": "0b0887077b3d79cab48aaf57c361a06797be7d2860f17ea507753f2059fbd4e1",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/index-6308294f.css",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.178372+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/index-6308294f.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/css/index-6308294f.css",
+      "bytes": 76205,
+      "sha256": "6308294f4d9cbd84e102dc6f03c837140b102d5b02676fa762bf8d0dcdf27fa3",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/index-67c16017.css",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.178494+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/index-67c16017.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/css/index-67c16017.css",
+      "bytes": 8265,
+      "sha256": "67c160170b8905b0a5a5b01f8da9849c29bfd2594a4dc5cf40969b7c6276afa9",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/index-67fc46f1.css",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.178601+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/index-67fc46f1.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/css/index-67fc46f1.css",
+      "bytes": 56387,
+      "sha256": "67fc46f19a8b45946e07c85ee76a702cbba19a93397e58093a7bf266fa1d2883",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/index-786291d9.css",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.357144+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/index-786291d9.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/css/index-786291d9.css",
+      "bytes": 7849,
+      "sha256": "786291d9743236d3de6cf1f385044f25f6cbbb420056b3d9684de08d825ac410",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/index-9dab4d51.css",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.357410+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/index-9dab4d51.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/css/index-9dab4d51.css",
+      "bytes": 18235,
+      "sha256": "9dab4d51a96f6b831038e9846f1725b22359dfa6193dddceca6aa3c808a8bb1c",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/css/index-d89f62b1.css",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.357557+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/css/index-d89f62b1.css",
+      "contentType": "text/css",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/css/index-d89f62b1.css",
+      "bytes": 9182,
+      "sha256": "d89f62b1cd06acb48ccdb89acccc87f8db2f9f27a4a32a9e48859d796c26e7af",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/403-287bbc78.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.358659+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/403-287bbc78.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/403-287bbc78.js",
+      "bytes": 714,
+      "sha256": "23b54761e5aea9b503a41388abfb9105df6d4ec0cc956c3fc273b94a37a9eff3",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/404-6fea9d38.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.389435+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/404-6fea9d38.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/404-6fea9d38.js",
+      "bytes": 717,
+      "sha256": "245bcff1cb342bbabd626e998249496be4c11f5e6f103475015e06e73e8f3b8a",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/500-df2b0e10.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.391118+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/500-df2b0e10.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/500-df2b0e10.js",
+      "bytes": 721,
+      "sha256": "94efc29089b411503a4b148da0ecf1668929dacce378800a96db778e9fcd73cd",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/Config/env-models.json",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.418762+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/Config/env-models.json",
+      "contentType": "application/json",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/Config/env-models.json",
+      "bytes": 11264,
+      "sha256": "3195a928fb2d538be1dcceea30ed846ad84e6d94658d2a4d5b1c743c4b3c58fe",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/favicon-f2564b03.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.430102+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/favicon-f2564b03.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/favicon-f2564b03.js",
+      "bytes": 412600,
+      "sha256": "4e8280931ad760fad4f2d692493160a428a29eea0fa860cccb10b184b11568b7",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/index-055117d9.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.432709+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/index-055117d9.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "bytes": 474314,
+      "sha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/index-0c1580ee.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.449162+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/index-0c1580ee.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-0c1580ee.js",
+      "bytes": 24983,
+      "sha256": "5f771d87d2c6158a3720743e97bee4acf851329f96253846eb98f2e7b871b132",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/index-7989543e.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.449372+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/index-7989543e.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-7989543e.js",
+      "bytes": 398,
+      "sha256": "5344e3b780cdc1dfaea90b89acffddeaae0c9a953e9ea4b97809377c17cce456",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/index-881c3416.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.452445+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/index-881c3416.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-881c3416.js",
+      "bytes": 533,
+      "sha256": "c07c941af6eb76c9d3a8c01e057dac69c2316d7f42c7e6930b55a5e8bf2ae831",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/index-ac2137e4.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.478309+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/index-ac2137e4.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-ac2137e4.js",
+      "bytes": 4931,
+      "sha256": "ae1046588fa28b964eca085539cba6c04e40df05151567ae09ad97f264b1caf7",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/index-b09e5ff0.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.512026+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/index-b09e5ff0.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-b09e5ff0.js",
+      "bytes": 400,
+      "sha256": "d4e12d1e62cd2c93fbadab232130fb86126a72076e6b9e0091215a0b5ce9c2c9",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/index-b66f01dc.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.515630+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/index-b66f01dc.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-b66f01dc.js",
+      "bytes": 13511,
+      "sha256": "bddcdfada57d265a7234764d4698546a36a7eb3d831502f02964a3f7d69abc00",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/js/index-ce70cfbf.js",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js",
+      "atUtc": "2026-09-12T20:19:55.525684+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/js/index-ce70cfbf.js",
+      "contentType": "application/javascript",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-ce70cfbf.js",
+      "bytes": 55464,
+      "sha256": "8e89e74ca77926d871467bfe8d4d26cbe87f3b690ba219fa701ab28198563137",
+      "htmlFallback": false
+    },
+    {
+      "url": "https://webapp.arbiterstudio.com/static/json/env-models-3195a928.json",
+      "linkedFrom": "https://webapp.arbiterstudio.com/static/js/favicon-f2564b03.js",
+      "atUtc": "2026-09-12T20:21:08.263972+00:00",
+      "status": 200,
+      "finalUrl": "https://webapp.arbiterstudio.com/static/json/env-models-3195a928.json",
+      "contentType": "application/json",
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/json/env-models-3195a928.json",
+      "bytes": 11264,
+      "sha256": "3195a928fb2d538be1dcceea30ed846ad84e6d94658d2a4d5b1c743c4b3c58fe"
+    }
+  ],
+  "reuse": {
+    "originalFiles": 4,
+    "newNativeDownloads": 0
+  },
+  "implementationCheck": {
+    "matchingNamesFoundInLibProtocolsTestsDocs": false,
+    "brandProDirectoryExists": false,
+    "inputRunningPro": [],
+    "limitation": "Only brand-named files and pro/arbiterstudio examined; root must confirm fresh allocation."
+  },
+  "gaps": [
+    "No direct desktop configuration app found in official downloaded material.",
+    "No browser UI/device or vendor JS execution was used; static source acquisition is not runtime qualification.",
+    "Only ordinary mouse configuration assets collected. Polar keyboard configuration files and Monaco editor workers are outside the selected scope; no firmware binary follow-up downloads.",
+    "No .wasm reference found in the scoped JS/CSS/HTML reference pass; do not claim whole-site WASM absence."
+  ],
+  "boundaries": [
+    "Root owns separate Pro dispatch and code-prefix allocation.",
+    "No firmware, updater, pairing, service, install, online DB, HID or hardware operations.",
+    "Do not retry any previously refused target through these sources.",
+    "Shared app registry/code stays read-only; no synthetic test is hardware evidence."
+  ]
+}

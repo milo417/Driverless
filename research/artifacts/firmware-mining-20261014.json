@@ -1,0 +1,358 @@
+{
+  "date": "2026-10-14",
+  "scope": "Original firmware research plus source-backed KO-ONE stock controls",
+  "hardwareAccess": false,
+  "firmwareFlashing": false,
+  "targetExecution": false,
+  "reports": [
+    "docs/reverse-engineering/koone-firmware-mining-20261014.md",
+    "docs/reverse-engineering/koone-stock-controls-20261014.md",
+    "docs/reverse-engineering/razer-firmware-mining-20261014.md",
+    "docs/reverse-engineering/chilkey-firmware-mining-20261014.md",
+    "docs/reverse-engineering/firmware-inventory-20261014.md",
+    "docs/reverse-engineering/wlmouse-firmware-mining-20261014.md"
+  ],
+  "validation": {
+    "status": "passed using complete application run plus repaired-fixture rerun and remaining verifier stages",
+    "singleCompleteVerifierPassed": false,
+    "broadVerifier": {
+      "result": {
+        "command": "npm run verify",
+        "isolatedPostgres": true,
+        "status": "failed",
+        "startedAtUtc": "2026-10-14T20:30:56.654489+00:00",
+        "postgresPort": 55651,
+        "exitCode": 1,
+        "timeout": false,
+        "elapsedSeconds": 816.707,
+        "postgresStopped": true,
+        "temporarySocketDirectoryRemoved": true
+      },
+      "log": {
+        "path": ".mouselab-local/firmware-mining-20261014/full-run-final-v2/logs/verify-full.log",
+        "bytes": 1609787,
+        "sha256": "02b05f2c85c95947f31a07da8954b551e26d64c858272829a9803271cc91cf7b"
+      },
+      "applicationTests": {
+        "tests": 6392,
+        "pass": 6385,
+        "fail": 7,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "completedStages": [
+        "TypeScript",
+        "VPS client",
+        "SSR test fixture",
+        "Application tests (seven obsolete fixture failures)"
+      ]
+    },
+    "fixtureRepair": {
+      "changedFiles": [
+        "tests/hid-koone.test.mjs"
+      ],
+      "reason": "Legacy synthetic peers omitted newly optional reads and lacked an explicit linked-axis mode for tests requiring linked scalar edits; captured raw frames remain unchanged.",
+      "previouslyFailedTestsNowPassed": [
+        "wired profile 1 replays captured target-2 reads and enables only the verified variant",
+        "receiver exposes all read DPI slots and applies inactive first/last slots with exact independent whole-table vectors",
+        "receiver selects stored DPI slots without changing their values using independent source-defined SET vectors",
+        "receiver queued stage selection and value editing never overwrite a newer verified state",
+        "receiver inactive-slot edits reject stale active slot, profile, table, and polling rate before SET",
+        "receiver inactive-slot writes require stored readback and preserve unrelated XY and active slot after a single SET",
+        "receiver queued slot edits retain their invocation snapshot and never overwrite the first verified change"
+      ],
+      "completeKooneSuites": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": {
+        "path": ".mouselab-local/firmware-mining-20261014/koone-controls/koone-fixture-repair-complete.log",
+        "bytes": 28511,
+        "sha256": "af40d6f9351136831ecc273736e7838daf3a67831b4b61f74a592d2bca99d480"
+      }
+    },
+    "remainingVerifierStages": [
+      {
+        "label": "Offline Python tests",
+        "command": [
+          "/usr/local/bin/node",
+          "scripts/test-python.mjs"
+        ],
+        "exitCode": 0,
+        "elapsedMs": 1888,
+        "log": ".mouselab-local/firmware-mining-20261014/remaining-validation/1.log",
+        "evidence": {
+          "path": ".mouselab-local/firmware-mining-20261014/remaining-validation/1.log",
+          "bytes": 317,
+          "sha256": "b1c8d96f34559bba1de8894ad4ae0e9c76d2767a3339926589dfabdfcb7e3343"
+        }
+      },
+      {
+        "label": "Research snapshot",
+        "command": [
+          "/usr/local/bin/node",
+          "scripts/research-run.mjs",
+          "--check"
+        ],
+        "exitCode": 0,
+        "elapsedMs": 289,
+        "log": ".mouselab-local/firmware-mining-20261014/remaining-validation/2.log",
+        "evidence": {
+          "path": ".mouselab-local/firmware-mining-20261014/remaining-validation/2.log",
+          "bytes": 66,
+          "sha256": "d691e072fc61b45a2694a8145e558f6c67e6ca1bd6527695210009bb943eb0eb"
+        }
+      },
+      {
+        "label": "Driver coverage snapshot",
+        "command": [
+          "/usr/local/bin/node",
+          "scripts/driver-coverage.mjs",
+          "--check"
+        ],
+        "exitCode": 0,
+        "elapsedMs": 459,
+        "log": ".mouselab-local/firmware-mining-20261014/remaining-validation/3.log",
+        "evidence": {
+          "path": ".mouselab-local/firmware-mining-20261014/remaining-validation/3.log",
+          "bytes": 696,
+          "sha256": "c08eb2f5015ad26f3fd12e2fc0b9ff34746bdc674450a81a63dad7b92feff519"
+        }
+      },
+      {
+        "label": "Cloudflare production build",
+        "command": [
+          "/usr/local/bin/node",
+          "node_modules/vite/bin/vite.js",
+          "build",
+          "--config",
+          "vite.edge.config.ts"
+        ],
+        "exitCode": 0,
+        "elapsedMs": 5150,
+        "log": ".mouselab-local/firmware-mining-20261014/remaining-validation/4.log",
+        "evidence": {
+          "path": ".mouselab-local/firmware-mining-20261014/remaining-validation/4.log",
+          "bytes": 6231,
+          "sha256": "fb7b2a7da8b0e4814e2f12adf5effce9a5a4a0da7190ce687bf82f46e29436c9"
+        }
+      }
+    ],
+    "uniqueApplicationCasesCovered": 6392,
+    "pythonTests": 35,
+    "realPostgresIntegration": true,
+    "productionInputsUnchangedSinceBroadRun": true,
+    "finalInputs": {
+      "capturedAtUtc": "2026-10-14T20:58:25.723212+00:00",
+      "files": [
+        {
+          "path": "lib/protocols/koone-session.ts",
+          "bytes": 64920,
+          "sha256": "3dacc69a60a7661a89154bd478e9c0579f2b3be31774a625b2487942fce101e4"
+        },
+        {
+          "path": "tests/hid-koone.test.mjs",
+          "bytes": 101750,
+          "sha256": "67f3a34aff1deb24b4257fea266f8b5f1385ea030980d9cc9c62a9191ea45fcc"
+        },
+        {
+          "path": "tests/hid-koone-stock-controls.test.mjs",
+          "bytes": 14209,
+          "sha256": "27d57e35caf4e8899260661d8c3531581c37891c4ceb1e70d86b81c74186ae55"
+        },
+        {
+          "path": "package.json",
+          "bytes": 3765,
+          "sha256": "e3a2b7a37bcb8aec2ecc42adf57dc823fe2a99d3ac3f9d747608c6b31ffa4c61"
+        },
+        {
+          "path": "package-lock.json",
+          "bytes": 520194,
+          "sha256": "75b5caf4295864255c4082c3f4b3b2375e57b9134b2bb2d98128532e0df10a1e"
+        },
+        {
+          "path": "scripts/verify.mjs",
+          "bytes": 2036,
+          "sha256": "a41211abd7dd4486290c86bd52f707c962e8c51b6d4fcdaa6f09030aa793e976"
+        }
+      ]
+    },
+    "coverageDescriptionRegression": {
+      "passed": 13,
+      "failed": 0,
+      "log": {
+        "path": ".mouselab-local/firmware-mining-20261014/coverage-description-tests.log",
+        "bytes": 3197,
+        "sha256": "23dbc4389ae385ed48c86cb3c5d517f5da92e07f564cf7043fab6142d610d5f6"
+      }
+    },
+    "interruptedEarlierRun": {
+      "result": {
+        "command": "npm run verify",
+        "isolatedPostgres": true,
+        "status": "failed",
+        "startedAtUtc": "2026-10-14T20:23:30.412566+00:00",
+        "postgresPort": 54972,
+        "exitCode": -15,
+        "timeout": false,
+        "elapsedSeconds": 316.136,
+        "postgresStopped": true,
+        "temporarySocketDirectoryRemoved": true
+      },
+      "reason": "Deliberately interrupted for newly established five-stage table guard; not a regression failure",
+      "record": {
+        "path": ".mouselab-local/firmware-mining-20261014/full-run-final/interruption-reason.json",
+        "bytes": 265,
+        "sha256": "94daac08516b82178660794f9bbec2828d509f3133d97cf8fce7cafeab4eafd0"
+      }
+    },
+    "limitations": [
+      "Validation was completed across separate runs; the original npm run verify invocation remains recorded as failed.",
+      "Synthetic tests and local real PostgreSQL integration do not establish new hardware acceptance.",
+      "No HID communication, target execution or firmware flashing during this batch."
+    ]
+  },
+  "researchArtifacts": [
+    {
+      "path": "research/artifacts/koone-firmware-mining-20261014.json",
+      "bytes": 135082,
+      "sha256": "3018bbce8f3de5d66857a095a8157219cbccc14cdc936ae208b4f5535a59f824"
+    },
+    {
+      "path": "research/artifacts/koone-stock-controls-20261014.json",
+      "bytes": 12945,
+      "sha256": "cd53636da0d85e247e91a830db94a7f2d56912e2675149caa1e87d6ac55c140f"
+    },
+    {
+      "path": "research/artifacts/razer-firmware-mining-20261014.json",
+      "bytes": 21639,
+      "sha256": "31fab02e1f7eeae800799c93f849dd44f696933daf8e2c68e3471cf2c219b006"
+    },
+    {
+      "path": "research/artifacts/chilkey-firmware-mining-20261014.json",
+      "bytes": 99928,
+      "sha256": "10ac3e0164d3f392797189790dd50dde7348b8c7a451752390986f0307b0e3b0"
+    },
+    {
+      "path": "research/artifacts/wlmouse-firmware-mining-20261014.json",
+      "bytes": 106860,
+      "sha256": "720b42d66258a381bcfb9e554c93730a0b3d8b2035e95c797c13fd151793c481"
+    },
+    {
+      "path": "research/artifacts/firmware-inventory-20261014.json",
+      "bytes": 837327,
+      "sha256": "3c92c1009ef45e97fe95f0dc358166b11bb2f7ec1881a0c1049e077a965b1a9f"
+    }
+  ],
+  "inventory": {
+    "candidateFiles": 1875,
+    "retainedPayloadOccurrences": 1468,
+    "uniqueSourceSha256": 787,
+    "excludedCandidates": 407,
+    "classifications": {
+      "unknown-raw-or-container-encryption-unproven": 498,
+      "IntelHEX": 69,
+      "rawMCU-ARM-vector-candidate": 166,
+      "firmware-container-format-by-suffix-unverified": 54
+    },
+    "uniqueWithProvenanceCandidates": 98
+  },
+  "intelHexValidation": {
+    "sourceIdentities": 69,
+    "valid": 69,
+    "anomalous": 0,
+    "withHoles": 17,
+    "contiguous": 52,
+    "withConflictingOverlaps": 0,
+    "withRepeatedIdenticalBytes": 0,
+    "sourceHashMatches": 69,
+    "byRepresentativePath": [
+      {
+        "pathBucket": "CHAOS/third-party-source-repository",
+        "identities": 2,
+        "valid": 2,
+        "anomalous": 0,
+        "withHoles": 0,
+        "withRepeatedIdenticalBytes": 0
+      },
+      {
+        "pathBucket": "G-Wolves/GW056-collection",
+        "identities": 2,
+        "valid": 2,
+        "anomalous": 0,
+        "withHoles": 0,
+        "withRepeatedIdenticalBytes": 0
+      },
+      {
+        "pathBucket": "HyperX/native-firmware",
+        "identities": 2,
+        "valid": 2,
+        "anomalous": 0,
+        "withHoles": 2,
+        "withRepeatedIdenticalBytes": 0
+      },
+      {
+        "pathBucket": "Razer/DeathAdder-local-collection",
+        "identities": 2,
+        "valid": 2,
+        "anomalous": 0,
+        "withHoles": 0,
+        "withRepeatedIdenticalBytes": 0
+      },
+      {
+        "pathBucket": "Razer/Viper-local-collection",
+        "identities": 6,
+        "valid": 6,
+        "anomalous": 0,
+        "withHoles": 0,
+        "withRepeatedIdenticalBytes": 0
+      },
+      {
+        "pathBucket": "SteelSeries/native-firmware",
+        "identities": 5,
+        "valid": 5,
+        "anomalous": 0,
+        "withHoles": 5,
+        "withRepeatedIdenticalBytes": 0
+      },
+      {
+        "pathBucket": "native-package/brand-absent-in-path",
+        "identities": 11,
+        "valid": 11,
+        "anomalous": 0,
+        "withHoles": 3,
+        "withRepeatedIdenticalBytes": 0
+      },
+      {
+        "pathBucket": "web/atk",
+        "identities": 3,
+        "valid": 3,
+        "anomalous": 0,
+        "withHoles": 3,
+        "withRepeatedIdenticalBytes": 0
+      },
+      {
+        "pathBucket": "web/attack-shark",
+        "identities": 9,
+        "valid": 9,
+        "anomalous": 0,
+        "withHoles": 0,
+        "withRepeatedIdenticalBytes": 0
+      },
+      {
+        "pathBucket": "web/wlmouse",
+        "identities": 27,
+        "valid": 27,
+        "anomalous": 0,
+        "withHoles": 4,
+        "withRepeatedIdenticalBytes": 0
+      }
+    ]
+  },
+  "newKooneTests": 17
+}

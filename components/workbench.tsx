@@ -7,6 +7,7 @@ import type { CatalogConnectTarget } from '@/lib/catalog-connection';
 import { Catalog } from '@/components/catalog';
 import { CompatibilityCatalog, type CompatibilityData } from '@/components/compatibility-catalog';
 import { Guide } from '@/components/guide';
+import { installWriteUnloadGuard } from '@/lib/device-app/unload-guard';
 
 type Tab = 'device' | 'catalog' | 'guide' | 'admin';
 const pages = [
@@ -24,6 +25,9 @@ function WorkbenchContent({ initialTab = 'device', initialCatalog = null, initia
   const devicePanel = useRef<DevicePanelHandle>(null);
   const [catalogView, setCatalogView] = useState<'models' | 'community'>('models');
   const current = pages.find(page => page.id === tab)!;
+  // Leaving the page while any device write is in flight asks for confirmation,
+  // whichever tab is shown and whether or not a device view is mounted.
+  useEffect(() => installWriteUnloadGuard(window), []);
   useEffect(() => {
     const sync = () => { const value = location.hash.slice(1); const next = pages.some(page => page.id === value) ? value as Tab : initialTab; setTab(next); if (next === 'catalog') setCatalogMounted(true); };
     const shortcut = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); searchRequested.current = true; setCatalogView('models'); setCatalogMounted(true); setTab('catalog'); location.hash = 'catalog'; document.querySelector<HTMLInputElement>('.compatibility-search input')?.focus(); } };

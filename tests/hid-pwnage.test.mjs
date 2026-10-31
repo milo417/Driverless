@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 import {PwnageMemoryDevice as Device} from './helpers/pwnage-memory-device.mjs';
 
-const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
+const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 const codec=await vite.ssrLoadModule('/lib/protocols/pwnage-codec.ts');
 const {createPwnageSession,matchPwnageAdapter}=await vite.ssrLoadModule('/lib/protocols/pwnage-session.ts');
 const {createMouseSession,matchRuntimeAdapter}=await vite.ssrLoadModule('/lib/protocols/registry.ts');
@@ -15,7 +15,7 @@ const nativeTimeout=globalThis.setTimeout;
 globalThis.setTimeout=(fn,ms,...args)=>nativeTimeout(fn,ms===10?1:ms,...args);
 after(async()=>{globalThis.setTimeout=nativeTimeout;await vite.close();});
 const yes={confirm:true},hex=bytes=>Buffer.from(bytes).toString('hex');
-const session=(d,options={})=>createPwnageSession(d,{confirmRead:true,timeoutMs:50,...options});
+const session=(d,options={})=>createPwnageSession(d,{confirmRead:true,...options});
 for(const [index,row] of oracle.vectors.entries())test(`Pwnage native command ${index+1} matches original WASM`,()=>{
   const kind=row.name.includes('profile')?'profile':row.name.includes('motion')?'motion-sync':'sleep';
   const actual=row.name.startsWith('set_')?codec.encodePwnageWrite(kind,...row.args):codec.encodePwnageRead(kind,...row.args);
@@ -32,7 +32,7 @@ test('Pwnage matcher distinguishes V2 endpoints from other product families',()=
   for(const mutate of [d=>d.vendorId=0x1234,d=>d.collections[0].usagePage=1,d=>d.collections[0].featureReports[0].items[0].reportCount=63,d=>d.collections.push(d.collections[0])]){const d=new Device();mutate(d);assert.equal(matchPwnageAdapter(d),null);}
 });
 for(const pid of [0x2001,0x2002])for(const profile of [0,1,4])test(`Pwnage ${pid} profile ${profile} writes seconds and Motion Sync independently`,async()=>{
-  const d=new Device();d.productId=pid;d.profile=profile;const s=createMouseSession(d,{confirmRead:true,timeoutMs:50});
+  const d=new Device();d.productId=pid;d.profile=profile;const s=createMouseSession(d,{confirmRead:true});
   try{
     const state=await s.connect();assert.equal(state.telemetry.activeProfile,profile+1);assert.equal(state.motionSync.current,true);assert.equal(state.hardwareVerified,false);
     assert.equal(state.dpi.current,400);assert.equal(state.pollingRate.current,1000);assert.equal(state.liftOffDistance.current,1);const before=structuredClone(d.profiles);
@@ -98,4 +98,52 @@ test('Pwnage ownership, cancellation and late opening reuse the common closer',a
 test('Pwnage unconfirmed reads and returned-state mutations never authorize hidden writes',async()=>{
   const d=new Device(),blocked=createPwnageSession(d);await assert.rejects(blocked.connect(),/confirmation/);assert.equal(d.sends.length,0);
   const s=session(d),state=await s.connect();state.motionSync.current=false;state.telemetry.activeProfile=5;await s.setMotionSync(false,yes);assert.equal(d.writes()[0][6],1);await s.disconnect();
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new Device(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = session(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('Pwnage observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('Pwnage observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setMotionSync(changed ? !state.motionSync.current : state.motionSync.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
 });

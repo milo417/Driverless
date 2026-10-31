@@ -1,0 +1,150 @@
+{
+  "scope": "local built VPS browser route loading; no real HID",
+  "measuredAt": "2026-10-21T12:15:12.002356+00:00",
+  "measurements": {
+    "home": {
+      "beforeJsBytes": 1917365,
+      "afterJsBytes": 244393,
+      "reductionPercent": 87.25,
+      "afterJsAssets": [
+        "index-3Pnsdtk9.js"
+      ]
+    },
+    "docs": {
+      "beforeJsBytes": 1917365,
+      "afterJsBytes": 326425,
+      "reductionPercent": 82.98,
+      "afterJsAssets": [
+        "index-3Pnsdtk9.js",
+        "documentation-H9AALSVg.js"
+      ]
+    },
+    "keyboard": {
+      "beforeJsBytes": 1917365,
+      "afterJsBytes": 337776,
+      "reductionPercent": 82.38,
+      "afterJsAssets": [
+        "index-3Pnsdtk9.js",
+        "keyboard-workbench-IiesS647.js",
+        "hid-close-B78PKR2K.js"
+      ]
+    }
+  },
+  "validation": {
+    "routeSelection": [
+      "/",
+      "/docs",
+      "/devices?query=Prime",
+      "/app?demo=1",
+      "/keyboard?demo=1",
+      "/admin",
+      "/docs/not-a-chapter",
+      "/docs/privacy/"
+    ],
+    "blockedDocumentationChunk": "visible localized error; unblocked reload button recovers privacy page",
+    "adjacentTests": 24,
+    "keyboardTests": 54,
+    "types": "PASS",
+    "lint": {
+      "errors": 0,
+      "existingWarnings": 1
+    },
+    "hidPublicExportsTests": 167,
+    "manifestTests": 32
+  },
+  "limitations": [
+    "Uncompressed local server body bytes, not production network timing or Core Web Vitals.",
+    "Mouse workbench still loads 1,783,212 JS bytes.",
+    "Loading fallback requires the entry script; initial-entry network failure cannot be handled by React."
+  ],
+  "files": {
+    "vps/entry.tsx": "99ec7fd9b081607f08d12072ec6d50694a9b1a2af9501a795ee3a37f1767bf2e",
+    "vps/route-status.tsx": "91732a18e924f4c828bd3edbb99a2f773e4049ec96ccbd17b279f59d07dff16a",
+    "lib/docs-routes.ts": "a6d260253bd60d066b7fdebdf2f7d06fd76af40eaf00cb28f73b92d371c38281",
+    "lib/hid-browser.ts": "366b9dfebac418aa4a6a4b8f998841c33a0d9c880bb0e86f46c530a2fc8cb493",
+    "lib/hid.ts": "ce864f21e668c4d2c0641fc75c6024dcfccee93f8a0e87fe9f4937ed222b7e53",
+    "components/keyboard-workbench.tsx": "7f8044cf620610a20c71ca180e46cd66fcb084ae82541ddc359fa4ed9418dc3b",
+    "components/site/documentation.tsx": "886247b4c6d51a5471e72248d36b70327fac1ad865903c6eb703e9dbc82fa57c",
+    "tests/keyboard-workbench-session.test.mjs": "47e126d0fd7d92066405c83bf21aa051eafdea70b3c732407964cda043b3cc05"
+  },
+  "independentReview": {
+    "status": "independent-review-complete-no-blocking-loading-regression",
+    "reviewedSourcePins": {
+      "vps/entry.tsx": "99ec7fd9b081607f08d12072ec6d50694a9b1a2af9501a795ee3a37f1767bf2e",
+      "vps/route-status.tsx": "91732a18e924f4c828bd3edbb99a2f773e4049ec96ccbd17b279f59d07dff16a",
+      "lib/docs-routes.ts": "a6d260253bd60d066b7fdebdf2f7d06fd76af40eaf00cb28f73b92d371c38281",
+      "lib/hid-browser.ts": "366b9dfebac418aa4a6a4b8f998841c33a0d9c880bb0e86f46c530a2fc8cb493",
+      "lib/hid.ts": "ce864f21e668c4d2c0641fc75c6024dcfccee93f8a0e87fe9f4937ed222b7e53",
+      "components/keyboard-workbench.tsx": "7f8044cf620610a20c71ca180e46cd66fcb084ae82541ddc359fa4ed9418dc3b",
+      "components/site/documentation.tsx": "886247b4c6d51a5471e72248d36b70327fac1ad865903c6eb703e9dbc82fa57c",
+      "tests/keyboard-workbench-session.test.mjs": "47e126d0fd7d92066405c83bf21aa051eafdea70b3c732407964cda043b3cc05"
+    },
+    "validation": {
+      "staticPinnedGraph": "PASS",
+      "reactSsr": "3/3 PASS",
+      "browserUsed": false,
+      "productionEdits": []
+    },
+    "artifacts": {
+      "REPORT.md": "92f04fc4c84bdf527f8fd68eec8ce557f3a688d4657fbd122cbc76412074009f",
+      "react.initial-harness.log": "776d1f0369392a3462da70233eda1ac6dfe306563d4d04fd11246d9190b269f8",
+      "react.log": "3c31220aebf4592007c3ffd1808bb747e825f0e849c48e5c2ea761ae97616d49",
+      "react.test.mjs": "2b6d913d8400da3db3b08298aec1c176a16cd49b42431a505d8ef93506fd949b",
+      "reviewed-dist-js/documentation-H9AALSVg.js": "1e5bbad72c702147f0b413ba5b4e0dc7865f90d2aa612505de40a62a4e1ddda8",
+      "reviewed-dist-js/hid-close-B78PKR2K.js": "d83a416a9fd37c4dc6d291e06b9776c77b6eed2261bef27a8003c885481f3b4e",
+      "reviewed-dist-js/index-3Pnsdtk9.js": "b62f8a0ec6676b9e7fff5512fbe57bb6f77be96b0193541070a65d7dd1697d78",
+      "reviewed-dist-js/keyboard-workbench-IiesS647.js": "5973a02d408d3eb30e8007e147f319e187f95be292adbb640208fe715d7023cf",
+      "reviewed-dist-js/workbench-clmRHBs6.js": "c9bfee91c0a0ed8d7c04bc413b22866b1b2a481c0553d43d2e44e375f07e3779",
+      "reviewed-snapshot/components/keyboard-workbench.tsx": "7f8044cf620610a20c71ca180e46cd66fcb084ae82541ddc359fa4ed9418dc3b",
+      "reviewed-snapshot/components/site/documentation.tsx": "886247b4c6d51a5471e72248d36b70327fac1ad865903c6eb703e9dbc82fa57c",
+      "reviewed-snapshot/lib/docs-routes.ts": "a6d260253bd60d066b7fdebdf2f7d06fd76af40eaf00cb28f73b92d371c38281",
+      "reviewed-snapshot/lib/hid-browser.ts": "366b9dfebac418aa4a6a4b8f998841c33a0d9c880bb0e86f46c530a2fc8cb493",
+      "reviewed-snapshot/lib/hid.ts": "ce864f21e668c4d2c0641fc75c6024dcfccee93f8a0e87fe9f4937ed222b7e53",
+      "reviewed-snapshot/tests/keyboard-workbench-session.test.mjs": "47e126d0fd7d92066405c83bf21aa051eafdea70b3c732407964cda043b3cc05",
+      "reviewed-snapshot/vps/entry.tsx": "99ec7fd9b081607f08d12072ec6d50694a9b1a2af9501a795ee3a37f1767bf2e",
+      "reviewed-snapshot/vps/route-status.tsx": "91732a18e924f4c828bd3edbb99a2f773e4049ec96ccbd17b279f59d07dff16a",
+      "snapshot-pins.json": "98d8d67e3004775d85fb4d63b8ab281b819d8262a4fec1d1ddc7290a848f272e",
+      "static-result.json": "eec24355b6c801c53a5528be63ac702fc92c3b51079b1a729957128cbf2148ea",
+      "static.log": "cfbccb88e96294d95356043bb85b1126b37572e22ada9873d4263b5997ef1e11",
+      "static.mjs": "85c7c91930daf277f380083d5b3f70f27fcee6dbed2ba36d367782afe4e6e236"
+    }
+  },
+  "parentIndependentReproduction": {
+    "releaseArtifactHashes": 21,
+    "pinnedBuiltGraph": "PASS",
+    "reactSsrTests": 3,
+    "pass": 3
+  },
+  "subsequentRoutingBuild": {
+    "index": {
+      "files": [
+        "index-Pm3nB0sG.js"
+      ],
+      "bytes": 245398
+    },
+    "documentation": {
+      "files": [
+        "documentation-BNXNp_0M.js",
+        "index-Pm3nB0sG.js"
+      ],
+      "bytes": 327425
+    },
+    "keyboard-workbench": {
+      "files": [
+        "keyboard-workbench-CkCGQ4xm.js",
+        "hid-close-Bj4afUQ9.js",
+        "index-Pm3nB0sG.js"
+      ],
+      "bytes": 338778
+    },
+    "workbench": {
+      "files": [
+        "workbench-DGynQmgb.js",
+        "hid-close-Bj4afUQ9.js",
+        "index-Pm3nB0sG.js"
+      ],
+      "bytes": 1784217
+    }
+  },
+  "measurementScope": "Original browser measurements are the route-loading optimization snapshot; subsequent explicit404 routing adds about1KB and has separately measured static build closures."
+}

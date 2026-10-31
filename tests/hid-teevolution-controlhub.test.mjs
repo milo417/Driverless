@@ -6,7 +6,7 @@ import {
   decodeConfig, encodeMacro, decodeMacro, encodeShortcut, decodeShortcut, planConfigEdits, validBlock,
 } from '../lib/protocols/teevolution-controlhub-codec.ts';
 import { ControlhubSession, TEEVOLUTION_MODELS } from '../lib/protocols/teevolution-controlhub-session.ts';
-import { MemoryPort, seedImage, checksumBlock, waitForAbort } from './helpers/teevolution-controlhub-simulator.mjs';
+import { MemoryPort, seedImage, checksumBlock, checksumReport, waitForAbort } from './helpers/teevolution-controlhub-simulator.mjs';
 
 const golden = JSON.parse(readFileSync(new URL('./fixtures/teevolution-controlhub-golden.json', import.meta.url)));
 const model = TEEVOLUTION_MODELS.terraBkWh;
@@ -38,7 +38,7 @@ test('forbidden commands and out-of-bounds raw operations fail', () => {
 test('response parsing honors DataView and Uint8Array offsets', () => {
   const request = memoryRequest(8, 0x123, 2);
   const buffer = new Uint8Array(38).fill(0xdd);
-  buffer.set([8, 0, 1, 0x23, 2, 17, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0], 9);
+  buffer.set([8, 0, 1, 0x23, 2, 17, 18, 0, 0, 0, 0, 0, 0, 0, 0, 252], 9);
   for (const data of [new DataView(buffer.buffer, 9, 16), buffer.subarray(9, 25)]) {
     const result = responseBytes(request, { reportId: 8, data });
     assert.deepEqual([...result.subarray(5, 7)], [17, 18]);
@@ -360,7 +360,7 @@ test('battery status remains raw, invalidates stale configuration, and rejects i
   assert.equal(status.voltageRaw, 4000);
   assert.equal(session.currentSnapshot, null);
   await assert.rejects(session.applyEdits(snapshot, []), errorCode('STALE_SNAPSHOT'));
-  port.after = (call, report) => { if (call.command === 4) report.data[5] = 101; return report; };
+  port.after = (call, report) => { if (call.command === 4) { report.data[5] = 101; report.data = checksumReport(report.data); } return report; };
   await assert.rejects(session.readStatus(), errorCode('BATTERY_RANGE'));
 });
 
@@ -486,4 +486,46 @@ test('remaining confirmed scalar fields round trip without normalizing other byt
   assert.equal(session.currentSnapshot, result);
   assert.equal(session.lastMutation.complete, true);
   assert.equal(port.maxPending, 1);
+});
+
+test('original-native input checksum golden vectors include report ID8 separately', () => {
+  const memory = Uint8Array.from(golden.responseReadAt0123Length2);
+  const version = Uint8Array.from(golden.responseVersion0221);
+  assert.equal((8 + memory.reduce((total, byte) => total + byte, 0)) & 255, 0x55);
+  assert.equal((8 + version.reduce((total, byte) => total + byte, 0)) & 255, 0x55);
+  assert.deepEqual(responseBytes(memoryRequest(8, 0x123, 2), { reportId: 8, data: memory }), memory);
+  assert.deepEqual(responseBytes(controlRequest(18), { reportId: 8, data: version }), version);
+  assert.deepEqual([...checksumReport(memory)], golden.responseReadAt0123Length2);
+  const withoutId = memory.slice(); withoutId[15] = 4;
+  assert.throws(() => responseBytes(memoryRequest(8, 0x123, 2), { reportId: 8, data: withoutId }), errorCode('RESPONSE_CHECKSUM'));
+});
+
+test('every single-byte damaged native input is rejected, including reserved data and checksum', () => {
+  const request = memoryRequest(8, 0x123, 2);
+  for (let index = 0; index < 16; index++) {
+    const data = Uint8Array.from(golden.responseReadAt0123Length2); data[index] ^= 1;
+    assert.throws(() => responseBytes(request, { reportId: 8, data }), index >= 5 ? errorCode('RESPONSE_CHECKSUM') : undefined, `byte ${index}`);
+  }
+  const accepted = responseBytes(request, { reportId: 8, data: Uint8Array.from(golden.responseReadAt0123Length2) });
+  accepted[5] = 255;
+  assert.deepEqual(golden.responseReadAt0123Length2.slice(5, 7), [17, 18]);
+});
+
+for (const command of [1, 3, 4, 8, 14, 18]) test(`checksum corruption in command${command} cannot publish a snapshot/status`, async () => {
+  const { port, session } = make();
+  port.after = (call, report) => { if (call.command === command) report.data[15] ^= 1; return report; };
+  await assert.rejects(command === 4 ? session.readStatus() : session.readSnapshot(), errorCode('RESPONSE_CHECKSUM'));
+  assert.equal(session.currentSnapshot, null); assert.equal(session.state, 'stale'); assert.equal(port.writes.length, 0);
+});
+
+test('checksum-damaged write ACK records uncertain mutation and requires fresh injected reads', async () => {
+  const { port, session } = make(); const snapshot = await session.readSnapshot();
+  port.after = (call, report) => { if (call.command === 7) report.data[15] ^= 1; return report; };
+  await assert.rejects(session.applyEdits(snapshot, [scalar('lod', 2)]), errorCode('RESPONSE_CHECKSUM'));
+  assert.equal(port.image[10], 2); assert.equal(port.writes.length, 1);
+  assert.equal(session.lastMutation.attemptedChunks, 1); assert.equal(session.lastMutation.independentlyVerifiedChunks, 0);
+  assert.equal(session.currentSnapshot, null); assert.equal(session.state, 'stale');
+  await assert.rejects(session.applyEdits(snapshot, [scalar('lod', 3)]), errorCode('STALE_SNAPSHOT'));
+  assert.equal(port.writes.length, 1); port.after = null;
+  assert.equal((await session.readSnapshot()).decoded.scalars.lod, 2);
 });

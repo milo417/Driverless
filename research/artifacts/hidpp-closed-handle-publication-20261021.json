@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "scope": "HID++ observed-closed-handle publication and internal readback",
+  "hardwareVerified": false,
+  "implementation": {
+    "status": "released",
+    "changedFiles": [
+      {
+        "path": "lib/protocols/runtime.ts",
+        "bytes": 39466,
+        "sha256": "e19ce54fca651526df64831a0664f6fe8e894e3bd3f5e065ecb4e39f8de4a374"
+      },
+      {
+        "path": "tests/hid-runtime-closed-handle.test.mjs",
+        "bytes": 5829,
+        "sha256": "d88980bce4b36e4c6beff8caa5e8705af7c09e053473f78ef7af44e44f1593e9"
+      }
+    ],
+    "validation": {
+      "familyTests": "110/110 PASS",
+      "preparedAdjacent": "16/16 PASS",
+      "typescript": "PASS",
+      "targetedLint": "PASS"
+    },
+    "artifacts": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/REPORT.md",
+        "bytes": 4893,
+        "sha256": "f6e4f7abe79e7ef1110294a8bed7533a9afd46b6929a4949dbb721b5eb9af572"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/baseline-matrix.json",
+        "bytes": 5063,
+        "sha256": "32bf5d0f47a609da5cbd47c4b987bf4690317a5233788d7c9d8d569d9c9ce912"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/baseline-matrix.log",
+        "bytes": 5063,
+        "sha256": "32bf5d0f47a609da5cbd47c4b987bf4690317a5233788d7c9d8d569d9c9ce912"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/baseline-pins.json",
+        "bytes": 614,
+        "sha256": "43dd14e523763911e4694bbf1f711fa77b7768f2c217b93add49747cf267ba55"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/existing-runtime.prepared.log",
+        "bytes": 3959,
+        "sha256": "cb6ed7c0317ec527963f86c4925230a92bf486dfcf6bad8d4b1fe28416acfd2d"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/existing-runtime.prepared.test.mjs",
+        "bytes": 79876,
+        "sha256": "d257da913a60db7126d56f890b1cea37bc38bb8b7090d4d36270db96a8b28a4c"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/hidpp-closed-last-reply.json",
+        "bytes": 805,
+        "sha256": "4086c15d135faee13f0f5e6f0a24225363ee29864c448f0a3d25c8a8ff2d6211"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/hidpp-closed-last-reply.mjs",
+        "bytes": 4113,
+        "sha256": "8703b8da9ac71a371c569b3fdbba9d22d4775594741b0188114880268a57b38b"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/hidpp-closed-matrix.mjs",
+        "bytes": 5582,
+        "sha256": "4eb6d0c241461d25072f9976ea0488de92b69288c7291ae20053a26f0750822b"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/prepared-matrix.json",
+        "bytes": 6107,
+        "sha256": "02cd01f55c36d89645503f4417b38ac5c2b780f4fc2a26ba0c50286ef15940e9"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/prepared-matrix.log",
+        "bytes": 6107,
+        "sha256": "02cd01f55c36d89645503f4417b38ac5c2b780f4fc2a26ba0c50286ef15940e9"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/runtime.before.ts",
+        "bytes": 39155,
+        "sha256": "caec61525c349660cdf48e7be7303311d54cbb8955644ba6eecc3c2fae42f410"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/runtime.prepared.patch",
+        "bytes": 1439,
+        "sha256": "b872d24d2cac82d138285d15184393df822b106153b88764a5b3cd0ce08b6479"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/runtime.prepared.ts",
+        "bytes": 39466,
+        "sha256": "e19ce54fca651526df64831a0664f6fe8e894e3bd3f5e065ecb4e39f8de4a374"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/targeted.log",
+        "bytes": 24960,
+        "sha256": "09a2859256bf884aa15f2a19486027904c5dae35f8b75a5e8d823bf1e96a3681"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/project-session-audit/types.log",
+        "bytes": 68,
+        "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+      }
+    ]
+  },
+  "independent": {
+    "status": "review-complete-no-new-confirmed-defect",
+    "scope": "Onlyruntime.ts delta againstpinnedruntime.before.ts + newclosed-handle tests",
+    "independentCases": 28,
+    "baselineCases": 14,
+    "currentCases": 14,
+    "baselineFaultSuccessesNowRejected": 8,
+    "preflightListenerBothRejectNoSET": true,
+    "existingNewTests": {
+      "pass": 18,
+      "fail": 0,
+      "skip": 0
+    },
+    "existingOwnershipTargets": {
+      "pass": 7,
+      "fail": 0,
+      "skip": 0
+    },
+    "deltaIntegrity": "exact3-hunk transformation matchescurrent; noextendedpollingdelta",
+    "hardwareIO": false,
+    "productionEdits": false,
+    "publicEdits": false,
+    "productionPacketCodecUsedByIndependentPeer": false,
+    "limits": [
+      "Boundarychecks cannotpreventfuture asynchronousclose afterlastcheck.",
+      "A listenerclose cannotretract aneventalreadydispatching.",
+      "No OSowner-generation attestation, physicaltiming orallfeature/interleaving acceptance."
+    ]
+  },
+  "independentRelease": {
+    "status": "review-complete-no-new-confirmed-defect",
+    "files": {
+      "REPORT.md": "e44e1c5225e64bfd5ec4212e47c594de1e71bd0f6981f47cf67f05960a227085",
+      "closed-handle-existing.tap": "b6d18ca97a8ea091f2631c3075e1ae6730af9e6bcab15e6f206a388dcdefa265",
+      "delta.log": "27d83e21b8b68d5c3a08befaf32e4173d5187198c32a1bcc9d6c7e221fdbb625",
+      "independent-result.json": "135ea0fd752955aecc8da41df4a51e24f03b8d8b09919088aa6558bb34bbb6cd",
+      "ownership-existing.tap": "846eb67e930edbb929e1317d604cde748464e65f381ea2612b9303658a94544a",
+      "replay.log": "f2d59d82261915f072b0c9758dd71536de18c4b23bd5dff8556e665aefefeddd",
+      "replay.mjs": "8dbb97a703a6a65394aaa2e66cd2efb5cefc471d8f6585e7937e8e083fd80521",
+      "result.json": "e9ad79d728a58912ea7015ffa236aa9619fe65f3a0d22bdf2a587483ab842999",
+      "reviewed/.mouselab-local/strengthen-goal-20261021/project-session-audit/runtime.before.ts": "caec61525c349660cdf48e7be7303311d54cbb8955644ba6eecc3c2fae42f410",
+      "reviewed/lib/protocols/hid-close.ts": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8",
+      "reviewed/lib/protocols/hidpp-codec.ts": "28baa2bc128b99ddae4eda979e570433fcc4274e3938df411aab4ee943559769",
+      "reviewed/lib/protocols/registry.ts": "8449ec85f014603fbee790e22ded0819a31283cb5f5ee18083c70cb41f171729",
+      "reviewed/lib/protocols/runtime.ts": "e19ce54fca651526df64831a0664f6fe8e894e3bd3f5e065ecb4e39f8de4a374",
+      "reviewed/tests/hid-runtime-closed-handle.test.mjs": "d88980bce4b36e4c6beff8caa5e8705af7c09e053473f78ef7af44e44f1593e9",
+      "reviewed/tests/hid-runtime.test.mjs": "5ea51ec3f0d2501765597874be1d3822b719607556efc1e0ccc8f4902d2220d6",
+      "reviewed-delta.patch": "db0f76bf7e68da4fd9a3e75215e6d42c6103b0e5f755e52514269b3cf500057c",
+      "reviewed-manifest.json": "f92f119c5e3810eb971f47a93f7e3002b3fdf315ce9724aaad46ee8089c2b32c",
+      "verify-delta.py": "5cf5288c2fbc4ad1c56aeae0befb250b86f6d135f223fa503b4009f89095a035"
+    }
+  },
+  "parentReproduction": {
+    "releaseHashes": 18,
+    "sourceHashes": 7,
+    "exactDeltaHunks": 3,
+    "independentCases": 28,
+    "pass": 28,
+    "fail": 0
+  },
+  "fullSuiteScope": "wave7 predates this change"
+}

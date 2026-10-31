@@ -57,6 +57,23 @@ export function ksnakeConfigurationKey(config:KsnakeConfig):string {
 export function validKsnakeDpi(value:number):boolean {
   return Number.isInteger(value) && value>=KSNAKE_DPI.min && value<=KSNAKE_DPI.max && value%KSNAKE_DPI.step===0;
 }
+/** Table edits keep the observed enabled count and all six stored words. */
+export function ksnakeDpiTableWritable(config:KsnakeConfig):boolean {
+  return Number.isInteger(config.stageCount)&&config.stageCount>=1&&config.stageCount<=6&&config.stages.length===6
+    &&config.stages.slice(0,config.stageCount).every(validKsnakeDpi);
+}
+/** Snapshot row references before reading caller X/Y getters; capture each axis once. */
+export function captureKsnakeDpiTable(stages:unknown,count:number):number[] {
+  if(!Number.isInteger(count)||count<1||count>6||!Array.isArray(stages)||stages.length!==count||Reflect.ownKeys(stages).length!==count+1
+    ||Array.from({length:count},(_,index)=>index).some(index=>!Object.hasOwn(stages,index)))throw new Error('K-snake requires the current enabled DPI row count.');
+  const rows=Array.from({length:count},(_,index)=>stages[index]) as unknown[];
+  return rows.map(row=>{
+    if(!row||typeof row!=='object'||Reflect.ownKeys(row).length!==2||!Object.hasOwn(row,'x')||!Object.hasOwn(row,'y'))throw new Error('Unsupported K-snake DPI row.');
+    const {x,y}=row as {x:number;y:number};
+    if(!validKsnakeDpi(x)||!validKsnakeDpi(y)||x!==y)throw new Error('K-snake DPI table axes must be linked and on the supported grid.');
+    return x;
+  });
+}
 export function encodeKsnakeConfig(config:KsnakeConfig):Uint8Array<ArrayBuffer> {
   if(!config || !KSNAKE_RATES.includes(config.rate) || !Number.isInteger(config.stageCount) || config.stageCount<1 || config.stageCount>6
     || !Number.isInteger(config.activeStage) || config.activeStage<1 || config.activeStage>config.stageCount

@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-21",
+  "status": "implemented, integrated, independently reviewed and parent reproduced",
+  "hardwareVerified": false,
+  "productIds": [
+    "3367:1964",
+    "3367:1980"
+  ],
+  "fields": {
+    "angleSnapping": {
+      "offset": 10,
+      "knownValues": [
+        0,
+        1
+      ]
+    },
+    "motionJitterFilter": {
+      "offset": 6,
+      "mask": 16,
+      "op1AllowedCurrentBytes": [
+        0,
+        1,
+        16,
+        17
+      ],
+      "xm2PreservesOtherBits": true
+    },
+    "rippleControl": {
+      "offset": 11,
+      "productIds": [
+        "3367:1964"
+      ],
+      "knownValues": [
+        0,
+        1
+      ]
+    }
+  },
+  "sourcePins": {
+    "lib/protocols/endgame-codec.ts": "b19ba4add5941192c0c7e48a16ce33042c9266eb74db3fa00cb48a764e0044da",
+    "lib/protocols/endgame-session.ts": "3d1024f8589fe50a18ab68855201ad8a8a09d5fce3980678d58d743b18513511",
+    "tests/hid-endgame-sensor-switches.test.mjs": "13cf1ed0b7a81f230300a95d56e0d54cc9962989e926ac5fccfb3fea8165ef09"
+  },
+  "sourceReviews": {
+    "endgame-sensor-settings-admission": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-sensor-settings-admission/release.json",
+      "sha256": "f9ae394a4fd3c85a2bf9e8f7166d7b165daee90c041ec1d561017635e85e22b5"
+    },
+    "endgame-sensor-settings-independent": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-sensor-settings-independent/release.json",
+      "sha256": "0fc11b72ccc36600936cb03d9f825ef3c1bcc5449c15b3f08f8ab5b8e7e68a23"
+    },
+    "endgame-sensor-implementation": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-sensor-implementation/release.json",
+      "sha256": "f37c94efe34e8e33b49f287a00c77f7dc6758667257aa4b8715f89ddc524e7d9"
+    },
+    "endgame-sensor-runtime-independent": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-sensor-runtime-independent/release.json",
+      "sha256": "ba24971589148c1eb58d96c51015d8eaad7bd70f58164a1ee7c331a5e0cdcb6b"
+    }
+  },
+  "validation": {
+    "authorAdjacentTests": 44,
+    "originalSourceAssertions": 85,
+    "independentOriginalAssertions": 589,
+    "independentOriginalBreakdown": {
+      "static": 72,
+      "literalWitnesses": 516,
+      "comparison": 1,
+      "rawSpans": 40
+    },
+    "parentIntegrationTests": 38,
+    "parentHarnessLinkInventoryTests": 15,
+    "independentRuntimeCases": 14,
+    "independentCodecAccepted": 532,
+    "independentCodecRejected": 2540,
+    "mountedReactCases": 5,
+    "parentReproduced": true,
+    "releasePinChecks": 28
+  },
+  "boundaries": [
+    "No vendor execution or physical device I/O",
+    "XM2 native Ripple Control handler is a no-op; body11 remains existing tuning",
+    "XM2 sensor switches have no native acknowledgment or glass-mode prerequisite",
+    "Full1024-byte preflight and double readback preserved",
+    "Postdates whole-project verification wave9"
+  ]
+}

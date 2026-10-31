@@ -1,12 +1,11 @@
-import type {HidApi,HidDevice,HidReport} from '../hid';
+import { matchIncottAdapter } from './incott-match';
+export { matchIncottAdapter } from './incott-match';
+import type { HidApi, HidDevice } from '../hid';
 import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
 import {createHidCloser} from './hid-close';
 import {decodeIncottDpiReply,decodeIncottIdentity,decodeIncottOnline,decodeIncottProfile,decodeIncottRate,decodeIncottStageState,
   incottDpiMaximum,incottDpiToRaw,incottDpiReadRequest,incottDpiWriteRequest,incottFeatureReply,incottStateReadRequest,
   type IncottIdentity,type IncottDpiReading,type IncottAxis} from './incott-codec';
-
-const SOURCE='https://incott.net/mouse/update/g23g24/incott-app(1.4.0.3).zip';
-const WEB='https://incott.net/mouse/js/chunk-v1013.js';
 const RATES=[1000,500,250,125,8000,4000,2000];
 type Issue='dpi'|'polling-rate'|'profile';
 type FeatureDevice=HidDevice&{opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>};
@@ -27,27 +26,6 @@ function same(a:Snapshot,b:Snapshot,required?:Change['kind']):boolean {
   if(a.rate&&b.rate&&!sameBytes(a.rate,b.rate))return false;
   if(a.stages&&b.stages&&!sameBytes(a.stages.raw,b.stages.raw))return false;
   return !a.dpi||!b.dpi||a.dpi.every((entry,index)=>sameBytes(entry.x.raw,b.dpi![index].x.raw)&&sameBytes(entry.y.raw,b.dpi![index].y.raw));
-}
-function reportBytes(report:HidReport):number {
-  if(!Array.isArray(report?.items)||!report.items.length||report.items.length>64)return -1;
-  let bits=0;
-  for(const item of report.items){
-    if(!item||!Number.isInteger(item.reportSize)||!Number.isInteger(item.reportCount)||item.reportSize<1||item.reportSize>32||item.reportCount<1||item.reportCount>4096)return -1;
-    bits+=item.reportSize*item.reportCount;
-  }
-  return bits%8?-1:bits/8;
-}
-export function matchIncottAdapter(device:HidDevice):RuntimeAdapterMatch|null {
-  if(!device||device.vendorId!==0x093a||![0x622c,0x522c].includes(device.productId)||!Array.isArray(device.collections)||!device.collections.length||device.collections.length>32)return null;
-  let candidates=0,reports=0;
-  for(const collection of device.collections){
-    if(!collection||!Array.isArray(collection.featureReports)||!Array.isArray(collection.children))return null;
-    const found=collection.featureReports.filter(report=>report?.reportId===9);reports+=found.length;
-    if(collection.usagePage===0xff05&&collection.usage===1&&found.length===1&&reportBytes(found[0])===8)candidates++;
-  }
-  if(candidates!==1||reports!==1)return null;
-  return {adapterId:'incott-gseries-config',model:'Incott configuration endpoint',vendorId:device.vendorId,productId:device.productId,
-    connection:device.productId===0x522c?'receiver':'wired',discovery:'protocol-handshake',hardwareVerified:false,writeMode:'read-only',evidence:[SOURCE,WEB]};
 }
 function plan(before:Snapshot,change:Change):Write[] {
   if(before.profile===undefined||!before.identity.model)throw new Error('Read a supported Incott identity and active profile before editing.');
@@ -103,6 +81,10 @@ class Session extends EventTarget implements MouseSession {
     this.hid?.addEventListener('disconnect',this.onUnplug);
   }
   private onUnplug=(event:Event)=>{if((event as Event&{device:HidDevice}).device===this.device)this.end(new Error('Incott device disconnected.'));};
+  private checkOpen():void {
+    this.check();
+    if(!this.device.opened)throw new Error('Incott device closed before publication.');
+  }
   private check():void {
     if(this.failure)throw this.failure;
     if(this.options.confirmRead!==true)throw new Error('Explicit confirmation is required for Incott reads.');
@@ -200,7 +182,7 @@ class Session extends EventTarget implements MouseSession {
       state.dpiTable={min:50,max,step:50,minStages:count,maxStages:count,axes:'independent'};
       state.activeDpiStage={current:active+1,options:values.map((_,i)=>i+1)};
     }
-    this.displayed=structuredClone(snapshot);this.refreshRequired=false;this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return state;
+    this.displayed=structuredClone(snapshot);this.refreshRequired=false;this.checkOpen();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.checkOpen();return state;
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
     if(this.owned)throw new Error('Incott session is already connected.');

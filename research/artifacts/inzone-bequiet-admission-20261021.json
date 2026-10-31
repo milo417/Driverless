@@ -1,0 +1,1305 @@
+{
+  "date": "2026-10-21",
+  "status": "source-reviewed-synthetic-tested; no hardware or captured descriptor",
+  "scope": "Wired Sony054c:0fae information only; be quiet remains blocked",
+  "sources": [
+    {
+      "path": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "sha256": "08a7f4f6e49b3cc3179ad3d096ae51b4c01c134d5aaa14836ca3197ef8116e86",
+      "bytes": 1823199
+    },
+    {
+      "path": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "sha256": "927fe739f427ef7cec854a402a421738c765c421cd8c227fa450fae317d0812a",
+      "bytes": 3649407
+    },
+    {
+      "path": "output/reviews/brand-parallel-20260912/pro/inzone-r01/native-static/inzonehub.dll",
+      "sha256": "77082a578f25b2ef6722e256fd7f53de0d69678a8c852a7aaf4e8f569c542a5f",
+      "bytes": 38122120
+    }
+  ],
+  "textEvidence": [
+    {
+      "id": "class-Kr",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        72987,
+        74488
+      ],
+      "sha256": "4a7c96907245b0f7d688410b4924b41a34ec23c98b42f33fbbebf8536e3925b5",
+      "text": "class Kr{constructor(e){this.hidDevice=void 0,this.queue=[],this.sleepInterval=void 0,this.timerTimeout=void 0,this.retryCount=0,this.hidDevice=e;const t=[...Object.values(Ft)].includes(e.productId);this.sleepInterval=t?40:5}enqueue(e){this.queue.push(e);const t=e.reportList.map(e=>e.onReceivedPromise.then(()=>{this.retryCount=0,clearTimeout(this.timerTimeout),this.send()}));Promise.all(t).then(()=>{var t,n;null===(t=e.onReceivedResolveCallback)||void 0===t||t.call(e,null===(n=e.inputReportDataGroup)||void 0===n?void 0:n.toData())}).catch(t=>{var n;null===(n=e.onReceivedRejectCallback)||void 0===n||n.call(e,t)}).finally(()=>{this.dequeue(e),this.send()}),this.send()}dequeue(e){const t=this.queue.indexOf(e);-1!==t&&(this.queue.splice(t,1),0===t&&(this.retryCount=0,clearTimeout(this.timerTimeout)))}send(){const e=this.getSendingReportGroup();if(!e)return;const t=e.getPendingReport();t&&this.sendReally(t)}async sendReally(e){var t;e.status.sending(),await(t=this.sleepInterval,new Promise(e=>{setTimeout(e,t)}));const n=e.toUint8Array();this.timerTimeout=setTimeout(()=>{this.retry()},1e3),this.hidDevice.sendReport(0,n),e.status.sended()}retry(){const e=this.getSendingReportGroup();if(e)if(this.retryCount+=1,this.retryCount<3)e.retry(),this.send();else{this.retryCount=0;try{var t,n;null===(t=e.getSendingReport())||void 0===t||null===(n=t.onReceivedRejectCallback)||void 0===n||n.call(t,new Error(It))}catch(Ug){}}else this.retryCount=0}getSendingReportGroup(){return this.queue.at(0)}}"
+    },
+    {
+      "id": "class-Hr",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        74488,
+        77464
+      ],
+      "sha256": "6501cd02d8ae40114fc69e8239ccd5dad6ff992ce9f373d2b86d2749525cca2b",
+      "text": "class Hr extends EventTarget{get isOpened(){return this.hidDevice.opened}get productName(){return this.hidDevice.productName}get productId(){return this.hidDevice.productId}get vendorId(){return this.hidDevice.vendorId}close(){return this.hidDevice.close()}forget(){return this.hidDevice.forget()}constructor(e){super(),this.hidDevice=void 0,this.queue=void 0,this.fwVerCode=mt.GM1,this.inputReportListener=e=>{const t=e.data.buffer,n=new Uint8Array(t);let i;try{i=this.parseInputReport(n)}catch(Ug){return}if(!i.isIgnoreSended){const e=this.getSendingOutputReport(),t=null===e||void 0===e?void 0:e.command,n=null===e||void 0===e?void 0:e.index;if(!e||!e.status.isSended||t!==i.command||n!==i.index)return}try{i.isFailReport?this.onReceivedReportError(i):this.onReceivedReport(i)}catch(Ug){var r,o;null===(r=this.getSendingOutputReport())||void 0===r||null===(o=r.onReceivedRejectCallback)||void 0===o||o.call(r,Ug)}},this.onReceivedReportError=e=>{switch(e.failReportErrorCode){case _t.commandContent:throw Error(vt);case _t.keyContent:throw Error(Nt);case _t.indexContent:throw Error(Rt);case _t.lengthContent:throw Error(At);case _t.dataContent:throw Error(Nt)}},this.hidDevice=e,this.queue=new Kr(e)}static verification(e){if(!e.every(e=>gt===e.vendorId&&[...Object.values(nn),...Object.values(Ft)].includes(e.productId)))throw Error(Ct)}static async getDevices(){try{const e=await navigator.hid.getDevices();return this.verification(e),e}catch(Ug){throw Error(Ot)}}static async requestDevice(e){try{const t=await navigator.hid.requestDevice({filters:e});return this.verification(t),t}catch(Ug){throw Error(Ot)}}open(){return this.hidDevice.addEventListener(\"inputreport\",this.inputReportListener),this.isOpened?Promise.resolve():this.hidDevice.open()}sendReportGroup(e){try{e.verification(),this.queue.enqueue(e)}catch(Ug){var t;null===(t=e.onReceivedRejectCallback)||void 0===t||t.call(e,Ug)}return e.onReceivedPromise}outputReportPacketCompleted(e,t=!0){const n=this.getCurrentInputReportDataGroup();if(n)try{e.verification(),n.add(e)}catch(Ug){var i,r;return void(null===(i=this.getSendingOutputReport())||void 0===i||null===(r=i.onReceivedRejectCallback)||void 0===r||r.call(i,Ug))}t&&this.outputReportCompleted()}outputReportCompleted(){var e,t;try{var n;null===(n=this.getCurrentInputReportDataGroup())||void 0===n||n.verification()}catch(Ug){var i,r;return void(null===(i=this.getSendingOutputReport())||void 0===i||null===(r=i.onReceivedRejectCallback)||void 0===r||r.call(i,Ug))}null===(e=(t=this.getSendingOutputReport()).onReceivedResolveCallback)||void 0===e||e.call(t)}getSendingOutputReportGroup(){return this.queue.getSendingReportGroup()}getSendingOutputReport(){var e;return null===(e=this.queue.getSendingReportGroup())||void 0===e?void 0:e.getSendingReport()}getCurrentInputReportDataGroup(){var e;return null===(e=this.queue.getSendingReportGroup())||void 0===e?void 0:e.inputReportDataGroup}setFwVersionCode(e){this.fwVerCode=e}}Hr.hid=navigator.hid;"
+    },
+    {
+      "id": "class-eo",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        79506,
+        79984
+      ],
+      "sha256": "a03d839a8ab86fc4f30dac1211461b968398689b5b39e6ac4c6a239a865fb80d",
+      "text": "class eo extends Xr{constructor(){super(),this.status=new $r,this.onReceivedPromise=void 0,this.onReceivedResolveCallback=void 0,this.onReceivedRejectCallback=void 0,this.onReceivedPromise=new Promise((e,t)=>{this.onReceivedResolveCallback=()=>{this.status.success(),e()},this.onReceivedRejectCallback=e=>{this.status.failed(),t(e)}})}toUint8Array(){const e=new Uint8Array(64);return e[0]=this.command,e[1]=this.index,e[2]=this.packet,e[3]=this.dataLength,e.set(this.data,4),e}}"
+    },
+    {
+      "id": "class-zo",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        88381,
+        88817
+      ],
+      "sha256": "c4ccb229c6e22a46bc52997f85d2d0d1cc6ca83574eb0f86e66c94e74b38fc98",
+      "text": "class zo extends Xr{get isFailReport(){return 3===this.dataLength&&this.data.at(0)===Ho[0]&&this.data.at(1)===Ho[1]}get isIgnoreSended(){return this.isNotification}get failReportErrorCode(){if(this.isFailReport)return this.data.at(2)}verification(){if(this.packetHighNibble&&!Object.values(bt).includes(this.packetHighNibble))throw Error(yt);if(this.dataLength>60)throw Error(At)}verificationReport(e){if(64!==e.length)throw Error(St)}}"
+    },
+    {
+      "id": "class-El",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        124085,
+        124773
+      ],
+      "sha256": "692a389bb2d3516e8982fab9d5278eb8fbced4163f5cbb2637b548e6aeda97a7",
+      "text": "class El extends zo{get isNotification(){return Gt.notification===this.command}constructor(e){super(),this.command=void 0,this.index=void 0,this.packet=void 0,this.dataLength=void 0,this.data=void 0,this.verificationReport(e),this.command=e.at(0),this.index=e.at(1),this.packet=e.at(2),this.dataLength=e.at(3),this.data=e.slice(4),this.verification()}verification(){if(super.verification(),!Object.values(Gt).includes(this.command))throw Error(vt);if(Gt.get===this.command){if(!Object.values(jt).includes(this.index))throw Error(Rt)}else if(Gt.set===this.command){if(!Object.values(Wt).includes(this.index))throw Error(Rt)}else if(!Object.values(Kt).includes(this.index))throw Error(Rt)}}"
+    },
+    {
+      "id": "class-Al",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        125295,
+        125951
+      ],
+      "sha256": "b14a4ca35c089af10fa275d3bcdffa0e9d1a7ab60f7ffb5ffd8acfac22746b55",
+      "text": "class Al extends oo{constructor(...e){super(...e),this.dataLength=18}verification(){if(super.verification(),!Object.values(bt).includes(this.inputReport.data[16]))throw Error(Nt,{cause:\"currentProfile\"});if(!Object.values(Ht).includes(this.inputReport.data[17]))throw Error(Nt,{cause:\"Mouse Color\"})}toData(){const e=this.inputReport;return{pid:e.data[0]|e.data[1]<<8,vid:e.data[2]|e.data[3]<<8,firmwareVer:e.data.slice(4,8),usbDongleFirmwareVer:e.data.slice(8,12),rfDongleFirmwareVer:e.data.slice(12,16),currentProfile:e.data[16],mouseColorSku:e.data[17],fwVerCode:this.getFwVerCode()}}getFwVerCode(){return 1===this.inputReport.data[17]?mt.GM1v1:mt.GM1}}"
+    },
+    {
+      "id": "mouse-constants",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        24737,
+        28437
+      ],
+      "sha256": "49b280831f9d84b3c91162703be7702d5c6041aa22c4f0e95458ad23b8f1d286",
+      "text": "const gt=1356;let mt=function(e){return e.GM1=\"GM1.0\",e.GM1v1=\"GM1.1\",e}({}),_t=function(e){return e[e.commandContent=0]=\"commandContent\",e[e.keyContent=1]=\"keyContent\",e[e.indexContent=2]=\"indexContent\",e[e.lengthContent=3]=\"lengthContent\",e[e.dataContent=4]=\"dataContent\",e}({}),Tt=function(e){return e[e.Usb=0]=\"Usb\",e[e.Dongle=1]=\"Dongle\",e}({}),bt=function(e){return e[e.profile1=1]=\"profile1\",e[e.profile2=2]=\"profile2\",e[e.profile3=3]=\"profile3\",e[e.profile4=4]=\"profile4\",e}({}),Et=function(e){return e[e.privacy=1]=\"privacy\",e[e.license=3]=\"license\",e}({});const St=\"REPORT_LENGTH_ERROR\",vt=\"COMMAND_CONTENT_ERROR\",Rt=\"INDEX_CONTENT_ERROR\",yt=\"PACKET_CONTENT_ERROR\",At=\"DATA_LENGTH_ERROR\",Nt=\"DATA_CONTENT_ERROR\",It=\"SEND_TIMEOUT\",Ot=\"REQUEST_FAILED\",Ct=\"ILLEGAL_DEVICE\",xt=100,wt=dt({name:\"route\",initialState:{page:ht.welcome},reducers:{setPage:(e,t)=>{e.page=t.payload}}}),Lt=wt.reducer,kt=e=>e.route.page,Dt=e=>{const[t]=e.route.page.split(\"/\");return t},{setPage:Ut}=wt.actions;var Pt=n(9124),Mt=n(7233);let Ft=function(e){return e[e.HDX2991=4014]=\"HDX2991\",e[e.HDX2991Dongle=4015]=\"HDX2991Dongle\",e}({});const Bt=\"INZONE Mouse-A\";let Gt=function(e){return e[e.get=160]=\"get\",e[e.set=32]=\"set\",e[e.notification=153]=\"notification\",e}({}),jt=function(e){return e[e.deviceInformation=0]=\"deviceInformation\",e[e.profileEnable=1]=\"profileEnable\",e[e.profileName=2]=\"profileName\",e[e.wirelessMouseStatus=3]=\"wirelessMouseStatus\",e[e.currentBatteryInfo=4]=\"currentBatteryInfo\",e[e.profileFunction=5]=\"profileFunction\",e[e.buttonsRedefinedKeyInfo=6]=\"buttonsRedefinedKeyInfo\",e[e.buttonsTypeInfo=7]=\"buttonsTypeInfo\",e[e.buttonsDefaultInfo=8]=\"buttonsDefaultInfo\",e[e.chargeStatus=9]=\"chargeStatus\",e}({}),Wt=function(e){return e[e.profileNumber=0]=\"profileNumber\",e[e.profileEnable=1]=\"profileEnable\",e[e.profileName=2]=\"profileName\",e[e.lodLevel=3]=\"lodLevel\",e[e.donglePairing=4]=\"donglePairing\",e[e.ledLighting=5]=\"ledLighting\",e[e.sensorSnap=6]=\"sensorSnap\",e[e.dpiLevel=7]=\"dpiLevel\",e[e.motionSync=8]=\"motionSync\",e[e.buttons=9]=\"buttons\",e[e.reportRate=16]=\"reportRate\",e[e.saveToProfile=80]=\"saveToProfile\",e[e.firmwareUpdate=110]=\"firmwareUpdate\",e}({}),Kt=function(e){return e[e.currentProfileNumber=0]=\"currentProfileNumber\",e[e.wirelessStatus=1]=\"wirelessStatus\",e[e.chargeStatus=2]=\"chargeStatus\",e[e.currentBattery=3]=\"currentBattery\",e}({}),Ht=function(e){return e[e.b=0]=\"b\",e[e.o=1]=\"o\",e}({}),zt=function(e){return e[e.Connection=204]=\"Connection\",e[e.Disconnection=221]=\"Disconnection\",e}({}),Yt=function(e){return e[e.nonCharging=0]=\"nonCharging\",e[e.charging=1]=\"charging\",e}({}),Vt=function(e){return e[e.lowLevel=0]=\"lowLevel\",e[e.moderateLevel=1]=\"moderateLevel\",e[e.goodLevel=2]=\"goodLevel\",e[e.highLevel=3]=\"highLevel\",e}({}),qt=function(e){return e[e.hz500=0]=\"hz500\",e[e.hz1000=1]=\"hz1000\",e[e.hz2000=2]=\"hz2000\",e[e.hz4000=3]=\"hz4000\",e[e.hz8000=4]=\"hz8000\",e}({}),Zt=function(e){return e[e.short=0]=\"short\",e[e.middle=1]=\"middle\",e[e.long=2]=\"long\",e}({}),Qt=function(e){return e[e.default=255]=\"default\",e[e.off=0]=\"off\",e[e.redefined=64]=\"redefined\",e}({}),Xt=function(e){return e[e.emptyData=255]=\"emptyData\",e[e.mousePackage=0]=\"mousePackage\",e[e.keyboardPackage=1]=\"keyboardPackage\",e[e.mediaPackage=2]=\"mediaPackage\",e}({}),Jt=function(e){return e[e.playPause=205]=\"playPause\",e[e.stop=183]=\"stop\",e[e.preTrack=182]=\"preTrack\",e[e.nextTrack=181]=\"nextTrack\",e[e.mute=226]=\"mute\",e[e.volDec=234]=\"volDec\",e[e.volInc=233]=\"volInc\",e}({}),$t=function(e){return e[e.left=1]=\"left\",e[e.right=2]=\"right\",e[e.middle=3]=\"middle\",e[e.side1=4]=\"side1\",e[e.side2=5]=\"side2\",e}({}),en=function(e){return e[e.a=4]=\"a\",e[e.b=5]=\"b\",e[e.c=6]=\"c\",e[e.d=7]=\"d\",e[e.e=8]=\"e\""
+    },
+    {
+      "id": "interface-predicate",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        396400,
+        396730
+      ],
+      "sha256": "4b0932f1772e5ee1b5c6ba15e21d8ba38fcc26f4005bb3c3049e4f3e7ab78fc6",
+      "text": "=e=>{var t,n;if(1===e.collections.length&&e.collections[0]&&(1===(null===(t=e.collections[0].inputReports)||void 0===t?void 0:t.length)&&1===(null===(n=e.collections[0].outputReports)||void 0===n?void 0:n.length)))return!0;return!1},b=(0,i.useCallback)(e=>{const n=e.filter(T);return n?Promise.all(n.map(async e=>{if(g(!0),Object."
+    },
+    {
+      "id": "identity-request",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        109887,
+        138077
+      ],
+      "sha256": "9a9adc773354f04e5dc59be33f334ecec1d931b80752fa22f5b9cfc7f9e33179",
+      "text": "getDeviceInfo(){const e=new Qr,t=new io(an.deviceInformation,e),n=new qo,i=new to([t],n);return this.sendReportGroup(i)}onGetDeviceInfo(e){const t=new Vo(e);this.outputReportPacketCompleted(t)}getProfileName(e){const t=new Go(e),n=new io(an.profileName,t),i=new Po,r=new to([n],i);return this.sendReportGroup(r)}onGetProfileName(e){var t;let n;n=0===e.packetLowNibble?new Do(e):new Uo(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getLightingEffectInfo(e){const t=new Io(e),n=new io(an.lightingEffectInformation,t),i=new po,r=new to([n],i);return this.sendReportGroup(r)}onGetLightingEffectInfo(e){const t=new fo(e);this.outputReportPacketCompleted(t)}getPaletteCustomColorSetting1(e){const t=new Va(e),n=new io(an.paletteCustomColorSetting1,t),i=new as(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetPaletteCustomColorSetting1(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new os(e):new rs(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getPaletteCustomColorSetting2(e){const t=new qa(e),n=new io(an.paletteCustomColorSetting2,t),i=new cs(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetPaletteCustomColorSetting2(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new ls(e):new ss(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getGameModeFunction(e){const t=new aa(e),n=new io(an.gameModeFunction,t),i=new fa,r=new to([n],i);return this.sendReportGroup(r)}onGetGameModeFunction(e){const t=new ua(e);this.outputReportPacketCompleted(t)}getKeySettingInfo(e){const t=new ys(e),n=new io(an.keySettingInfo,t);let i;i=this.fwVerCode===mt.GM1v1?new ks:new Ls;const r=new to([n],i);return this.sendReportGroup(r)}onGetKeySettingInfo(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new ws(e):new xs(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getKeyTriggerPoint(e){const t=new Zo(e),n=new io(an.keyTriggerPoint,t),i=new ea(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetKeyTriggerPoint(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new $o(e):new Jo(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getKeyRapidTriggerMakePoint(e){const t=new ja(e),n=new io(an.keyRapidTriggerMakePoint,t),i=new Ia(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetKeyRapidTriggerMakePoint(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new Na(e):new Aa(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getKeyRapidTriggerBreakPoint(e){const t=new Wa(e),n=new io(an.keyRapidTriggerBreakPoint,t),i=new xa(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetKeyRapidTriggerBreakPoint(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new Ca(e):new Oa(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getKeyWithFNKeySettingInfo(e){const t=new Ns(e),n=new io(an.keyWithFNKeySettingInfo,t);let i;i=this.fwVerCode===mt.GM1v1?new js:new Gs;const r=new to([n],i);return this.sendReportGroup(r)}onGetKeyWithFNKeySettingInfo(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new Bs(e):new Fs(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getMacroKeyInfo(e,t){const n=new al(e,t),i=new io(an.macroKeyInfo,n),r=new Js,o=new to([i],r);return this.sendReportGroup(o)}onGetMacroKeyInfo(e){const t=new Xs(e);this.outputReportPacketCompleted(t)}getMacroKeyData(e,t,n){if(n){const i=[an.macroKeyData1,an.macroKeyData2,an.macroKeyData3,an.macroKeyData4,an.macroKeyData5,an.macroKeyData6,an.macroKeyData7,an.macroKeyData8,an.macroKeyData9,an.macroKeyData10][t],r=new ll(e),o=new io(i,r),a=new nl(n),s=new to([o],a);return this.sendReportGroup(s)}return Promise.resolve([])}onGetMacroKeyData(e){var t;const n=new tl(e);this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getDefaultLightingEffectInfo(e){const t=new Oo(e),n=new io(an.defaultLightingEffectInformation,t),i=new go,r=new to([n],i);return this.sendReportGroup(r)}onGetDefaultLightingEffectInfo(e){const t=new ho(e);this.outputReportPacketCompleted(t)}getDefaultPaletteCustomColorSetting1(e){const t=new Za(e),n=new io(an.defaultPaletteCustomColorSetting1,t),i=new fs(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetDefaultPaletteCustomColorSetting1(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new us(e):new ds(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getDefaultPaletteCustomColorSetting2(e){const t=new Qa(e),n=new io(an.defaultPaletteCustomColorSetting2,t),i=new gs(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetDefaultPaletteCustomColorSetting2(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new hs(e):new ps(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getDefaultGameModeFunction(e){const t=new ca(e),n=new io(an.defaultGameModeFunction,t),i=new ha,r=new to([n],i);return this.sendReportGroup(r)}onGetDefaultGameModeFunction(e){const t=new pa(e);this.outputReportPacketCompleted(t)}getKeyDefaultSettingInfo(e){const t=new As(e),n=new io(an.keyDefaultSettingInfo,t);let i;i=this.fwVerCode===mt.GM1v1?new Ms:new Ps;const r=new to([n],i);return this.sendReportGroup(r)}onGetKeyDefaultSettingInfo(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new Us(e):new Ds(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getKeyDefaultTriggerPoint(e){const t=new Xo(e),n=new io(an.keyDefaultTriggerPoint,t),i=new oa(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetKeyDefaultTriggerPoint(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new ra(e):new ia(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getKeyDefaultRapidTriggerMakePoint(e){const t=new Ka(e),n=new io(an.keyDefaultRapidTriggerMakePoint,t),i=new ka(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetKeyDefaultRapidTriggerMakePoint(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new La(e):new wa(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getKeyDefaultRapidTriggerBreakPoint(e){const t=new Ha(e),n=new io(an.keyDefaultRapidTriggerBreakPoint,t),i=new Pa(this.fwVerCode),r=new to([n],i);return this.sendReportGroup(r)}onGetKeyDefaultRapidTriggerBreakPoint(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new Ua(e):new Da(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getKeyWithFnKeyDefaultSettingInfo(e){const t=new Is(e),n=new io(an.keyWithFNKeyDefaultSettingInfo,t);let i;i=this.fwVerCode===mt.GM1v1?new zs:new Hs;const r=new to([n],i);return this.sendReportGroup(r)}onGetKeyWithFnKeyDefaultSettingInfo(e){var t;let n;n=this.fwVerCode===mt.GM1v1?new Ks(e):new Ws(e),this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getDefaultAllLightingEffectInfo(e){const t=new xo(e),n=new io(an.defaultAllLightingEffectInformation,t),i=new bo,r=new to([n],i);return this.sendReportGroup(r)}onGetDefaultAllLightingEffectInfo(e){var t;const n=new To(e);this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}getAllLightingEffectInfo(e){const t=new Co(e),n=new io(an.allLightingEffectInformation,t),i=new _o,r=new to([n],i);return this.sendReportGroup(r)}onGetAllLightingEffectInfo(e){var t;const n=new mo(e);this.outputReportPacketCompleted(n,!1);(null===(t=this.getCurrentInputReportDataGroup())||void 0===t?void 0:t.isCompleted)&&this.outputReportCompleted()}setCurrentProfile(e){const t=new Es(e),n=new ro(sn.currentProfile,t),i=new vs,r=new to([n],i);return this.sendReportGroup(r)}onSetCurrentProfile(e){const t=new Ss(e);this.outputReportPacketCompleted(t)}setProfileName(e,t){const n=new Ko(e,t);return this.sendReportGroup(n.toReportGroup())}onSetProfileName(e){let t;t=0===e.packetLowNibble?new Mo(e):new Fo(e),this.outputReportPacketCompleted(t)}setLightingEffectInfo(e,t){const n=new wo(e,t),i=new ro(sn.lightingEffectInformation,n),r=new So,o=new to([i],r);return this.sendReportGroup(o)}onSetLightingEffectInfo(e){const t=new Eo(e);this.outputReportPacketCompleted(t)}setPaletteCustomColorSetting1(e,t,n=!0){if(this.fwVerCode===mt.GM1v1){const i=new es(e,n?Gn(t,this.fwVerCode):t,Ja,_s);return this.sendReportGroup(i.toReportGroup())}const i=new es(e,t,Xa,_s);return this.sendReportGroup(i.toReportGroup())}onSetPaletteCustomColorSetting1(e){const t=new ms(e);this.outputReportPacketCompleted(t)}setPaletteCustomColorSetting2(e,t,n=!0){if(this.fwVerCode===mt.GM1v1){const i=new is(e,n?Gn(t,this.fwVerCode):t,ns,bs);return this.sendReportGroup(i.toReportGroup())}const i=new is(e,t,ts,bs);return this.sendReportGroup(i.toReportGroup())}onSetPaletteCustomColorSetting2(e){const t=new Ts(e);this.outputReportPacketCompleted(t)}setGameModeFunction(e,t){const n=new la(e,t),i=new ro(sn.gameModeFunction,n),r=new ma,o=new to([i],r);return this.sendReportGroup(o)}onSetGameModeFunction(e){const t=new ga(e);this.outputReportPacketCompleted(t)}setKeySettingInfo(e,t,n){const i=new Os(e,t,n),r=new ro(sn.keySettingInfo,i),o=new Vs,a=new to([r],o);return this.sendReportGroup(a)}onSetKeySettingInfo(e){const t=new Ys(e);this.outputReportPacketCompleted(t)}setKeyTriggerPoint(e,t,n,i=!0){const r=i?jn(t,this.fwVerCode):t,o=new Qo(e,r,n),a=new ro(sn.keyTriggerPoint,o),s=new na,l=new to([a],s);return this.sendReportGroup(l)}onSetKeyTriggerPoint(e){const t=new ta(e);this.outputReportPacketCompleted(t)}setKeyRapidTriggerMakePoint(e,t,n,i=!0){const r=i?jn(t,this.fwVerCode):t,o=new za(e,r,n),a=new ro(sn.keyRapidTriggerMakePoint,o),s=new Fa,l=new to([a],s);return this.sendReportGroup(l)}onSetKeyRapidTriggerMakePoint(e){const t=new Ma(e);this.outputReportPacketCompleted(t)}setKeyRapidTriggerBreakPoint(e,t,n,i=!0){const r=i?jn(t,this.fwVerCode):t,o=new Ya(e,r,n),a=new ro(sn.keyRapidTriggerBreakPoint,o),s=new Ga,l=new to([a],s);return this.sendReportGroup(l)}onSetKeyRapidTriggerBreakPoint(e){const t=new Ba(e);this.outputReportPacketCompleted(t)}setKeyWithFNKeySettingInfo(e,t,n){const i=new Cs(e,t,n),r=new ro(sn.keyWithFNKeySettingInfo,i),o=new Zs,a=new to([r],o);return this.sendReportGroup(a)}onSetKeyWithFNKeySettingInfo(e){const t=new qs(e);this.outputReportPacketCompleted(t)}setMacroKeyInfo(e,t,n){const i=new sl(e,t,n),r=new ro(sn.macroKeyInfo,i),o=new el,a=new to([r],o);return this.sendReportGroup(a)}onSetMacroKeyInfo(e){const t=new $s(e);this.outputReportPacketCompleted(t)}setMacroKeyData(e,t,n){const i=new dl(e,t,n);return this.sendReportGroup(i.toReportGroup())}onSetMacroKeyData(e){const t=new il(e);this.outputReportPacketCompleted(t)}saveProfileInfo(e,t){const n=new Ea(e,t),i=new ro(sn.saveProfileInfo,n),r=new Ra,o=new to([i],r);return this.sendReportGroup(o)}onSaveProfileInfo(e){const t=new va(e);this.outputReportPacketCompleted(t)}setFunctionsOfProfileToDefault(e,t){const n=new Sa(e,t),i=new ro(sn.functionsOfProfileToDefault,n),r=new ya,o=new to([i],r);return this.sendReportGroup(o)}onSetFunctionsOfProfileToDefault(e){const t=new va(e);this.outputReportPacketCompleted(t)}keyCalibration0mm(e){const t=new ul(e),n=new ro(sn.keyCalibration0mm,t),i=new hl,r=new to([n],i);return this.sendReportGroup(r)}onKeyCalibration0mm(e){const t=new pl(e);this.outputReportPacketCompleted(t)}keyCalibration34mm(e){const t=new fl(e),n=new ro(sn.keyCalibration34mm,t),i=new ml,r=new to([n],i);return this.sendReportGroup(r)}onKeyCalibration34mm(e){const t=new gl(e);this.outputReportPacketCompleted(t)}setAllLightingEffectInfo(e,t){const n=new ko(e,t);return this.sendReportGroup(n.toReportGroup())}onSetAllLightingEffectInfo(e){const t=new vo(e);this.outputReportPacketCompleted(t)}onKeyCalibration0mmState(e){const t=new _l(e,this.fwVerCode);this.dispatchNotificationEvent(bl.EVENTS.KeyCalibration0mmState,t)}onKeyCalibration34mmState(e){const t=new Tl(e,this.fwVerCode);this.dispatchNotificationEvent(bl.EVENTS.KeyCalibration34mmState,t)}onNotificationForCurrentProfile(e){const t=new Rs(e);this.dispatchNotificationEvent(bl.EVENTS.CurrentProfile,t)}onNotificationForCurrentLightingEffect(e){const t=new yo(e);this.dispatchNotificationEvent(bl.EVENTS.CurrentLightingEffect,t)}onNotificationForIlluminationModeSave(e){const t=new Ao(e);this.dispatchNotificationEvent(bl.EVENTS.IlluminationModeSave,t)}onNotificationForIlluminationModeChangeCancellation(e){const t=new No(e);this.dispatchNotificationEvent(bl.EVENTS.IlluminationModeChangeCancellation,t)}onNotificationForProfessionalMode(e){const t=new ba(e);this.dispatchNotificationEvent(bl.EVENTS.ProfessionalMode,t)}}bl.EVENTS={CurrentProfile:\"CurrentProfileChanged\",CurrentLightingEffect:\"CurrentLightingEffectChanged\",VolumeKnobDirection:\"VolumeKnobDirectionChanged\",IlluminationModeSave:\"IlluminationModeSave\",IlluminationModeChangeCancellation:\"IlluminationModeChangeCancellation\",ProfessionalMode:\"ProfessionalMode\",KeyCalibration0mmState:\"onKeyCalibration0mmState\",KeyCalibration34mmState:\"onKeyCalibration34mmState\"};class El extends zo{get isNotification(){return Gt.notification===this.command}constructor(e){super(),this.command=void 0,this.index=void 0,this.packet=void 0,this.dataLength=void 0,this.data=void 0,this.verificationReport(e),this.command=e.at(0),this.index=e.at(1),this.packet=e.at(2),this.dataLength=e.at(3),this.data=e.slice(4),this.verification()}verification(){if(super.verification(),!Object.values(Gt).includes(this.command))throw Error(vt);if(Gt.get===this.command){if(!Object.values(jt).includes(this.index))throw Error(Rt)}else if(Gt.set===this.command){if(!Object.values(Wt).includes(this.index))throw Error(Rt)}else if(!Object.values(Kt).includes(this.index))throw Error(Rt)}}class Sl extends eo{constructor(e){super(),this.command=void 0,this.index=void 0,this.packet=void 0,this.dataLength=void 0,this.data=void 0,this.reportData=void 0,this.reportData=e,this.packet=e.packet,this.dataLength=e.dataLength,this.data=e.toUint8Array()}verification(){this.reportData.verification()}}class vl extends Sl{constructor(e,t){super(t),this.command=Gt.get,this.index=void 0,this.index=e}}class Rl extends Sl{constructor(e,t){super(t),this.command=Gt.set,this.index=void 0,this.index=e}}class yl extends Zr{}class Al extends oo{constructor(...e){super(...e),this.dataLength=18}verification(){if(super.verification(),!Object.values(bt).includes(this.inputReport.data[16]))throw Error(Nt,{cause:\"currentProfile\"});if(!Object.values(Ht).includes(this.inputReport.data[17]))throw Error(Nt,{cause:\"Mouse Color\"})}toData(){const e=this.inputReport;return{pid:e.data[0]|e.data[1]<<8,vid:e.data[2]|e.data[3]<<8,firmwareVer:e.data.slice(4,8),usbDongleFirmwareVer:e.data.slice(8,12),rfDongleFirmwareVer:e.data.slice(12,16),currentProfile:e.data[16],mouseColorSku:e.data[17],fwVerCode:this.getFwVerCode()}}getFwVerCode(){return 1===this.inputReport.data[17]?mt.GM1v1:mt.GM1}}class Nl extends lo{}class Il extends Zr{}class Ol extends oo{constructor(e){super(e),this.dataLength=1,this.data=void 0,this.data=e.data[0]}verification(){if(super.verification(),!Object.values(zt).includes(this.data))throw Error(Nt,{cause:\"RF Status\"})}toData(){return this.data}}class Cl extends lo{}class xl extends oo{constructor(...e){super(...e),this.dataLength=1}toData(){return this.inputReport.data[0]?zt.Connection:zt.Disconnection}}class wl extends Zr{}class Ll extends oo{constructor(e){super(e),this.dataLength=1,this.data=void 0,this.data=e.data[0]}verification(){if(super.verification(),!Object.values(Vt).includes(this.data))throw Error(Nt,{cause:\"Battery Status\"})}toData(){return this.data}}class kl extends lo{}class Dl extends Ll{}class Ul extends oo{constructor(e){super(e),this.dataLength=10,this.data=void 0;const t=50*(this.inputReport.data[3]+1+(this.inputReport.data[4]<<8)),n={alpha:this.inputReport.data[6],red:this.inputReport.data[7],green:this.inputReport.data[8],blue:this.inputReport.data[9]},i={reportRate:this.inputReport.data[0],sensorSnap:!!this.inputReport.data[1],lodLevel:this.inputReport.data[2],dpiLevel:t,motionSync:!!this.inputReport.data[5],ledLighting:n};this.data=i}verification(){if(!Object.values(qt).includes(this.inputReport.data[0]))throw new Error(Nt,{cause:\"report rate\"});if(![0,1].includes(this.inputReport.data[1]))throw new Error(Nt,{cause:\"sensor snap\"});if(!Object.values(Zt).includes(this.inputReport.data[2]))throw new Error(Nt,{cause:\"LodLevel\"});if(this.data.dpiLevel<100||this.data.dpiLevel>3e4)throw new Error(Nt,{cause:\"DPI level\"});if(![0,1].includes(this.inputReport.data[5]))throw new Error(Nt,{cause:\"Motion Sync\"});if(!wn(this.data.ledLighting))throw new Error(Nt,{cause:\"ledLighting\"})}toData(){return this.data}}class Pl extends lo{}class Ml extends so{constructor(...e){super(...e),this.packetLowNibbleMax=3}}class Fl extends ao{constructor(...e){super(...e),this.reportDataListLength=3}toData(){}}class Bl extends Zr{}class Gl extends Vr{constructor(e,t){super(e),this.dataLength=2,this.dpiLevel=void 0,this.dpiLevel=t}verification(){if(super.verification(),this.dpiLevel<100||this.dpiLevel>3e4||this.dpiLevel%50)throw new Error(Nt,{cause:\"dpiLevel\"})}toUint8Array(){const e=new Uint8Array(this.dataLength),t=(this.dpiLevel-50)/50;return e[0]=255&t,e[1]=t>>8,e}}class jl extends so{}class Wl extends lo{}class Kl extends Zr{}class Hl extends Zr{}class zl extends Vr{constructor(e,t){super(e),this.dataLength=7,this.button=void 0,this.button=t}verification(){if(super.verification(),this.button.type===Qt.redefined&&!this.button.redefineKey)throw Error(Nt,{cause:\"RedefineKey\"})}toUint8Array(){const e=new Uint8Array(this.dataLength);if(e[0]=this.button.button,e[1]=this.button.type,this.button.type===Qt.redefined){const t=this.button.redefineKey.keyCode,n=this.button.redefineKey.keyCodeType;switch(n){case Xt.mousePackage:e[4]=n,e[5]=t;break;case Xt.keyboardPackage:e[4]=n,e[5]=this.button.redefineKey.modifierKeyCode.reduce((e,t)=>e|t,0),e[6]=t;break;case Xt.mediaPackage:e[4]=n,e[5]=255&t,e[6]=t>>8}}else e[4]=Xt.emptyData,e[5]=255,e[6]=255;return e}}class Yl extends oo{constructor(...e){super(...e),this.dataLength=15}verification(){super.verification();for(let e=0;e<this.dataLength;e+=3){const[t,n,i]=this.inputReport.data.slice(e,e+3);if(!Object.values(Xt).includes(t))throw Error(Nt);switch(t){case Xt.emptyData:break;case Xt.mousePackage:if(!Object.values($t).includes(n))throw Error(Nt);break;case Xt.keyboardPackage:if(i&&!Object.values(en).includes(i))throw Error(Nt);break;case Xt.mediaPackage:if(!Object.values(Jt).includes(n|i<<8))throw Error(Nt)}}}toData(){const e=[];for(let t=0;t<this.dataLength;t+=3){const[n,i,r]=this.inputReport.data.slice(t,t+3);switch(n){case Xt.emptyData:e.push({keyCodeType:n,keyCode:i|r<<8});break;case Xt.mousePackage:e.push({keyCodeType:n,keyCode:i});break;case Xt.keyboardPackage:e.push({keyCodeType:n,keyCode:r,modifierKeyCode:Pn(i)});break;case Xt.mediaPackage:e.push({keyCodeType:n,keyCode:i|r<<8})}}return{left:e[0],right:e[1],middle:e[2],side1:e[3],side2:e[4]}}}class Vl extends lo{}class ql extends Yl{verification(){super.verification();for(let e=0;e<this.dataLength;e+=3){const[t]=this.inputReport.data.slice(e,e+3);if(Xt.mousePackage!==t)throw Error(Nt)}}}class Zl extends lo{}class Ql extends so{}class Xl extends lo{}class Jl extends Zr{}class $l extends oo{constructor(...e){super(...e),this.dataLength=5}verification(){super.verification();for(let e=0;e<this.dataLength;e++)if(!Object.values(Qt).includes(this.inputReport.data[e]))throw Error(Nt)}toData(){return{left:this.inputReport.data[0],right:this.inputReport.data[1],middle:this.inputReport.data[2],side1:this.inputReport.data[3],side2:this.inputReport.data[4]}}}class ec extends lo{}class tc extends Vr{constructor(e,t){super(e),this.dataLength=10,this.packetLowNibbleMax=3,this.profileFunction=void 0,this.profileFunction=t}toUint8Array(){const e=new Uint8Array(this.dataLength);return e[0]=this.profileFunction.reportRate,e[1]=this.profileFunction.sensorSnap?1:0,e[2]=this.profileFunction.lodLevel,e[3]=this.profileFunction.dpiLevel/50-1&255,e[4]=this.profileFunction.dpiLevel/50-1>>8,e[5]=this.profileFunction.motionSync?1:0,e[6]=this.profileFunction.ledLighting.alpha,e[7]=this.profileFunction.ledLighting.red,e[8]=this.profileFunction.ledLighting.green,e[9]=this.profileFunction.ledLighting.blue,e}}class nc extends Vr{constructor(e,t){super(e),this.dataLength=5,this.packetLowNibbleMax=3,this.data=void 0,this.packetLowNibble=1,this.data=t}toUint8Array(){const e=new Uint8Array(this.dataLength);return e[0]=this.data.left,e[1]=this.data.right,e[2]=this.data.middle,e[3]=this.data.side1,e[4]=this.data.side2,e}}class ic extends Vr{constructor(e,t){super(e),this.dataLength=15,this.packetLowNibbleMax=3,this.data=void 0,this.packetLowNibble=2,this.data=t}toUint8Array(){const e=new Uint8Array(this.dataLength);return e.set(this.keyToUint8Array(this.data.left),0),e.set(this.keyToUint8Array(this.data.right),3),e.set(this.keyToUint8Array(this.data.middle),6),e.set(this.keyToUint8Array(this.data.side1),9),e.set(this.keyToUint8Array(this.data.side2),12),e}keyToUint8Array(e){const t=new Uint8Array(3);switch(t[0]=e.keyCodeType,e.keyCodeType){case Xt.emptyData:t[1]=255&e.keyCode,t[2]=e.keyCode>>8;break;case Xt.keyboardPackage:t[1]=e.modifierKeyCode.reduce((e,t)=>e|t,0),t[2]=e.keyCode;break;case Xt.mousePackage:t[1]=e.keyCode;break;case Xt.mediaPackage:t[1]=255&e.keyCode,t[2]=e.keyCode>>8}return t}}class rc extends Vr{constructor(e,t){super(e),this.dataLength=1,this.lodLevel=void 0,this.lodLevel=t}toUint8Array(){const e=new Uint8Array(this.dataLength);return e[0]=this.lodLevel,e}}class oc extends so{}class ac extends lo{}class sc extends Vr{constructor(e,t){super(e),this.dataLength=1,this.reportRate=void 0,this.reportRate=t}toUint8Array(){const e=new Uint8Array(this.dataLength);return e[0]=this.reportRate,e}}class lc extends so{}class cc extends lo{}class dc extends Vr{constructor(e,t){super(e),this.dataLength=1,this.sensorSnap=void 0,this.sensorSnap=t}toUint8Array(){const e=new Uint8Array(this.dataLength);return e[0]=this.sensorSnap?1:0,e}}class uc extends so{}class fc extends lo{}class pc extends Vr{constructor(e,t){super(e),this.dataLength=1,this.motionSync=void 0,this.motionSync=t}toUint8Array(){const e=new Uint8Array(this.dataLength);return e[0]=this.motionSync?1:0,e}}class hc extends so{}class gc extends lo{}class mc extends Zr{}class _c extends oo{constructor(...e){super(...e),this.dataLength=1}verification(){if(super.verification(),!Object.values(Yt).includes(this.inputReport.data[0]))throw Error(Nt,{cause:\"charging\"})}toData(){return this.inputReport.data[0]}}class Tc extends lo{}class bc extends _c{}class Ec extends Vr{constructor(e,t){super(e),this.dataLength=4,this.ledLighting=void 0,this.ledLighting=t}verification(){if(super.verification(),!wn(this.ledLighting))throw Error(Nt)}toUint8Array(){const e=new Uint8Array(this.dataLength);return e[0]=this.ledLighting.alpha,e[1]=this.ledLighting.red,e[2]=this.ledLighting.green,e[3]=this.ledLighting.blue,e}}class Sc extends so{}class vc extends lo{}class Rc extends so{}class yc extends lo{}class Ac extends oo{constructor(...e){super(...e),this.dataLength=1}verification(){if(super.verification(),this.inputReport.data[0]>15)throw new Error(Nt,{cause:\"profileEnable\"})}toData(){return[!!(1&this.inputReport.data[0]),!!(2&this.inputReport.data[0]),!!(4&this.inputReport.data[0]),!!(8&this.inputReport.data[0])]}}class Nc extends lo{}class Ic extends so{}class Oc extends lo{}class Cc extends Do{}class xc extends Uo{}class wc extends Po{}class Lc extends Mo{}class kc extends Fo{}class Dc extends Bo{}class Uc extends oo{constructor(...e){super(...e),this.dataLength=1}verification(){if(!Object.values(bt).includes(this.inputReport.data[0]))throw Error(Nt,{cause:\"currentProfile\"})}toData(){return this.inputReport.data[0]}}class Pc extends Vr{constructor(e){super(),this.dataLength=1,this.useProfile=void 0,this.useProfile=e}toUint8Array(){const e=new Uint8Array(this.dataLength);return e[0]=this.useProfile,e}}class Mc extends Zr{}class Fc extends Vr{constructor(e){super(),this.dataLength=1,this.isProfileEnable=void 0,this.isProfileEnable=e}toUint8Array(){const e=new Uint8Array(this.dataLength);return e[0]=Array.from(this.isProfileEnable).reduce((e,t,n)=>e|Number(t)<<n,0),e}}class Bc extends Zr{}class Gc extends jo{}class jc extends Wo{}class Wc extends qr{constructor(e,t){super(),this.reportDataList=void 0,this.reportDataListLength=void 0;const n=Un(t,15);this.reportDataList=n.map((t,n)=>new jc(e,t,n+1));const i=new Gc(e,t);this.reportDataList.unshift(i),this.reportDataListLength=this.reportDataList.length}toReportGroup(){const e=this.reportDataList.map(e=>new Rl(Wt.profileName,e)),t=new Dc;t.reportDataListLength=this.reportDataListLength;return new to(e,t)}}class Kc extends Hr{get isUsbConnection(){return this.productId===Ft.HDX2991}parseInputReport(e){return new El(e)}sendReportGroup(e){return super.sendReportGroup(e),e.onReceivedPromise.then(e=>e)}dispatchNotificationEvent(e,t){try{t.verification()}catch(Ug){return!1}const n=t.toData();return this.dispatchEvent(new CustomEvent(e,{detail:n}))}onReceivedReport(e){switch(e.command){case Gt.get:this.onReceivedGetReport(e);break;case Gt.set:this.onReceivedSetReport(e);break;case Gt.notification:this.onReceivedNotificationReport(e)}}onReceivedGetReport(e){switch(e.index){case jt.deviceInformation:this.onGetDeviceInfo(e);break;case jt.profileEnable:this.onGetProfileEnable(e);break;case jt.profileName:this.onGetProfileName(e);break;case jt.wirelessMouseStatus:this.onGetWirelessMouseStatus(e);break;case jt.currentBatteryInfo:this.onGetCurrentBatteryInfo(e);break;case jt.profileFunction:this.onGetProfileFunction(e);break;case jt.buttonsRedefinedKeyInfo:this.onGetButtonsRedefinedKeyInfo(e);break;case jt.buttonsTypeInfo:this.onGetButtonsTypeInfo(e);break;case jt.buttonsDefaultInfo:this.onGetButtonsDefaultInfo(e);break;case jt.chargeStatus:this.onGetChargeStatus(e)}}onReceivedSetReport(e){switch(e.index){case Wt.profileNumber:this.onSetProfileNumber(e);break;case Wt.profileEnable:this.onSetProfileEnable(e);break;case Wt.profileName:this.onSetProfileName(e);break;case Wt.lodLevel:this.onSetLodValue(e);break;case Wt.ledLighting:this.onSetLedLighting(e);break;case Wt.sensorSnap:this.onSetSensorSnap(e);break;case Wt.dpiLevel:this.onSetDpiLevel(e);break;case Wt.motionSync:this.onSetMotionSync(e);break;case Wt.buttons:this.onSetButtons(e);break;case Wt.reportRate:this.onSetReportRate(e);break;case Wt.saveToProfile:this.onSaveToProfile(e)}}onReceivedNotificationReport(e){switch(e.index){case Kt.currentProfileNumber:this.onNotificationForCurrentProfile(e);break;case Kt.wirelessStatus:this.onNotificationForWirelessStatus(e);break;case Kt.chargeStatus:this.onNotificationForChargeStatus(e);break;case Kt.currentBattery:this.onNotificationForCurrentBattery(e)}}getDeviceInfo(){const e=new yl,t=new vl(jt.deviceInformation,e),n=new Nl,i=new to([t],n);return this.sendReportGroup(i)}onGetDeviceInfo(e){const t=new Al(e);this.outputReportPacketCompleted(t)}"
+    },
+    {
+      "id": "battery-categorical",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/inzone/raw/dda8d2e74411-main.b792e1a8.js",
+      "utf8ByteRange": [
+        126395,
+        126703
+      ],
+      "sha256": "d7b67e089458bd94cdfa15a4b2f96e5c275ee4a789e6f575a996d54e3455a6ce",
+      "text": "class wl extends Zr{}class Ll extends oo{constructor(e){super(e),this.dataLength=1,this.data=void 0,this.data=e.data[0]}verification(){if(super.verification(),!Object.values(Vt).includes(this.data))throw Error(Nt,{cause:\"Battery Status\"})}toData(){return this.data}}class kl extends lo{}class Dl extends Ll{}"
+    },
+    {
+      "id": "qlink-state-lifecycle",
+      "source": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        1564026,
+        1565619
+      ],
+      "sha256": "cfbf2515dcecff83245a8b82511962c05e1fc6dcddf387fc3a12aabfbe465b87",
+      "text": "async KeepAlive(){return this.isValid()&&this.hidDevice&&this.hidDevice.opened?this.SessionId>0&&\"runCommand\"in this.protocol&&await this.protocol.runCommand(this,this.SessionId,j.ROOT,wt.KeepAlive):this.stopKeepAlivePing(),Promise.resolve(void 0)}SESSION_TIMEOUT=0;async OpenSession(){if(this.isValid()&&(this.SessionId===0||this.SessionId===void 0)&&\"runCommand\"in this.protocol){const A=await this.protocol.runCommand(this,0,j.ROOT,wt.OpenSession,[$r.Web]);return A.SESSION_ID>0&&A.SESSION_ID<255&&(this.SessionId=A.SESSION_ID,this.SESSION_STATE=A.SESSION_STATE,this.SESSION_TIMEOUT=A.SESSION_TIMEOUT),this.hasFeatureVersion(j.ROOT,2)?A.SESSION_TIMEOUT>0&&!this.isBootloader&&this.startKeepAlivePing(A.SESSION_TIMEOUT):A.SESSION_STATE===rA.Active&&A.SESSION_TIMEOUT>0&&!this.isBootloader&&this.startKeepAlivePing(A.SESSION_TIMEOUT),Promise.resolve(this.SessionId)}return Promise.resolve(0)}startKeepAlivePing(A){this._sessionTimer&&clearInterval(this._sessionTimer),this._sessionTimer=setInterval(()=>{this.KeepAlive().then()},A*1e3/2)}stopKeepAlivePing(){this._sessionTimer&&(clearInterval(this._sessionTimer),this._sessionTimer=void 0)}async RequestStateChange(A){return await this._runCommand(j.ROOT,wt.RequestStateChange,[A])}async SendStateChangeDecision(A,t){return await this._runCommand(j.ROOT,wt.SendStateChangeDecision,[A,t])}numpad={position:nA.None,state:DA.Disconnected};async GetActiveSessionInfo(){if(\"runCommand\"in this.protocol){const A=await this.protocol.runCommand(this,this.SessionId,j.ROOT,wt.GetActiveSessionInfo);return Promise.resolve(A)}return Promise.resolve({})}"
+    },
+    {
+      "id": "qlink-keepalive-packet",
+      "source": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        2897636,
+        2897997
+      ],
+      "sha256": "9901e0e00644e1dd186ad3a1d4e550af23c580941daa6bac2a19eb3d2e5c1b9e",
+      "text": "class ene extends eA{constructor(A,t,i,r,...a){super(A,t),this.packetFactory=i,this.SessionId=r,this.row=a}packetFactory;SessionId;row;createOutgoingPacket(){return this.packetFactory.createTransmitPacket(this.SessionId,j.ROOT,wt.KeepAlive,this.row)}parseIncomingPacket(A){return A.status===re.SUCCESS&&A.feature===j.ROOT&&A.command===wt.KeepAlive?A.data[1]:0}}"
+    },
+    {
+      "id": "qlink-device-info",
+      "source": ".mouselab-local/driver-downloads-20260910/web-round3/bequiet/927fe739f427ef7c.js",
+      "utf8ByteRange": [
+        2894158,
+        2895240
+      ],
+      "sha256": "70991b9056d38ae8334d58233e04f0038439695352458bb7c33373e0c339a04f",
+      "text": "class VS extends eA{constructor(A,t,i,r){super(A,t),this.packetFactory=i,this.SessionId=r}packetFactory;SessionId;createOutgoingPacket(){return this.packetFactory.createTransmitPacket(this.SessionId,j.DEVICE_INFO,ni.GetDeviceInfo,[])}_buildDeviceInfo(A){const t={ModelId:(A[1]<<8)+A[0],Revision:A[2],MCU_VERSIONS:[]};let i=0;for(let r=4;r<4+A[3]*PS;r=r+PS){const a=Number.isNaN(parseInt((A[r+3]||0).toString(16),10))?A[r+3]||0:parseInt((A[r+3]||0).toString(16),10),c=Number.isNaN(parseInt(`${parseInt(A[r+1].toString(16),10)}${parseInt(A[r+2].toString(16),10)}`))?parseInt(`${A[r+1]}${A[r+2]}`):parseInt(`${parseInt(A[r+1].toString(16),10)}${parseInt(A[r+2].toString(16),10)}`),d=Number.isNaN(parseInt(A[r].toString(16),10))?A[r]:parseInt(A[r].toString(16),10),u=`${a}.${c}.${d}`;t.MCU_VERSIONS.push({id:i,major:a,middle:c,minor:d,title:u}),i++}return t}parseIncomingPacket(A){if(A.status!==re.SUCCESS)throw new Error(`Wrong packet: ${re[A.status].toString()}`);return A.status===re.SUCCESS&&A.feature===j.DEVICE_INFO&&A.command===ni.GetDeviceInfo?this._buildDeviceInfo(A.data):{}}}"
+    }
+  ],
+  "nativeEvidence": [
+    {
+      "methodRow": 3958,
+      "name": "get_InReportLength",
+      "rva": 244854,
+      "fileOffset": 237174,
+      "bytes": 7,
+      "sha256": "a651e3e407cde9f8e4ec058b61476746547d45fc527646d4442785c6d0c80a80",
+      "hex": "1a7e140c00042a",
+      "instructions": [
+        {
+          "offset": 1,
+          "opcode": "ldsfld",
+          "operand": {
+            "token": "0x4000c14",
+            "name": "REPORT_LENGTH_KEYBOARD_MOUSE"
+          }
+        },
+        {
+          "offset": 6,
+          "opcode": "ret",
+          "operand": null
+        }
+      ]
+    },
+    {
+      "methodRow": 3959,
+      "name": "get_OutReportLength",
+      "rva": 244861,
+      "fileOffset": 237181,
+      "bytes": 7,
+      "sha256": "a651e3e407cde9f8e4ec058b61476746547d45fc527646d4442785c6d0c80a80",
+      "hex": "1a7e140c00042a",
+      "instructions": [
+        {
+          "offset": 1,
+          "opcode": "ldsfld",
+          "operand": {
+            "token": "0x4000c14",
+            "name": "REPORT_LENGTH_KEYBOARD_MOUSE"
+          }
+        },
+        {
+          "offset": 6,
+          "opcode": "ret",
+          "operand": null
+        }
+      ]
+    },
+    {
+      "methodRow": 3960,
+      "name": "get_InReportID",
+      "rva": 244868,
+      "fileOffset": 237188,
+      "bytes": 7,
+      "sha256": "a646a21587ecf5b30dae21a062a0ef003ef371bad455a4f68671401458ade5e4",
+      "hex": "1a7e180c00042a",
+      "instructions": [
+        {
+          "offset": 1,
+          "opcode": "ldsfld",
+          "operand": {
+            "token": "0x4000c18",
+            "name": "REPORT_ID_KEYBOARD_MOUSE"
+          }
+        },
+        {
+          "offset": 6,
+          "opcode": "ret",
+          "operand": null
+        }
+      ]
+    },
+    {
+      "methodRow": 3961,
+      "name": "get_OutReportID",
+      "rva": 244875,
+      "fileOffset": 237195,
+      "bytes": 7,
+      "sha256": "a646a21587ecf5b30dae21a062a0ef003ef371bad455a4f68671401458ade5e4",
+      "hex": "1a7e180c00042a",
+      "instructions": [
+        {
+          "offset": 1,
+          "opcode": "ldsfld",
+          "operand": {
+            "token": "0x4000c18",
+            "name": "REPORT_ID_KEYBOARD_MOUSE"
+          }
+        },
+        {
+          "offset": 6,
+          "opcode": "ret",
+          "operand": null
+        }
+      ]
+    },
+    {
+      "methodRow": 4307,
+      "name": "get_UsagePage",
+      "rva": 286031,
+      "fileOffset": 278351,
+      "bytes": 27,
+      "sha256": "ffdb99b7995ab6df2efdb15019735b275d011548a54b5c2a901f362fe23dce41",
+      "hex": "6a02285211000620000100006a2e067e100c00042a7e0f0c00042a",
+      "instructions": [
+        {
+          "offset": 1,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 2,
+          "opcode": "call",
+          "operand": {
+            "token": "0x6001152",
+            "name": "get_Protocol"
+          }
+        },
+        {
+          "offset": 7,
+          "opcode": "ldc.i4",
+          "operand": 256
+        },
+        {
+          "offset": 12,
+          "opcode": "conv.i8",
+          "operand": null
+        },
+        {
+          "offset": 13,
+          "opcode": "beq.s",
+          "operand": 21
+        },
+        {
+          "offset": 15,
+          "opcode": "ldsfld",
+          "operand": {
+            "token": "0x4000c10",
+            "name": "USAGE_PAGE_MOUSE_WIRED_EVT"
+          }
+        },
+        {
+          "offset": 20,
+          "opcode": "ret",
+          "operand": null
+        },
+        {
+          "offset": 21,
+          "opcode": "ldsfld",
+          "operand": {
+            "token": "0x4000c0f",
+            "name": "USAGE_PAGE_MOUSE_DONGLE_EVT"
+          }
+        },
+        {
+          "offset": 26,
+          "opcode": "ret",
+          "operand": null
+        }
+      ]
+    },
+    {
+      "methodRow": 4447,
+      "name": "get_InReportDataLength",
+      "rva": 299510,
+      "fileOffset": 291830,
+      "bytes": 15,
+      "sha256": "6b205b19ebc181c8badd6438d7d235fb07ed634600846cca9ad3bca95d4a344b",
+      "hex": "3a026f59110006022861110006592a",
+      "instructions": [
+        {
+          "offset": 1,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 2,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001159",
+            "name": "get_InReportLength"
+          }
+        },
+        {
+          "offset": 7,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 8,
+          "opcode": "call",
+          "operand": {
+            "token": "0x6001161",
+            "name": "get_HeaderSize"
+          }
+        },
+        {
+          "offset": 13,
+          "opcode": "sub",
+          "operand": null
+        },
+        {
+          "offset": 14,
+          "opcode": "ret",
+          "operand": null
+        }
+      ]
+    },
+    {
+      "methodRow": 4448,
+      "name": "get_OutReportDataLength",
+      "rva": 299525,
+      "fileOffset": 291845,
+      "bytes": 15,
+      "sha256": "f35fd8057d974846bb7799aeab950912067d398ab5843b83e91190fb6e589960",
+      "hex": "3a026f5a110006022861110006592a",
+      "instructions": [
+        {
+          "offset": 1,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 2,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x600115a",
+            "name": "get_OutReportLength"
+          }
+        },
+        {
+          "offset": 7,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 8,
+          "opcode": "call",
+          "operand": {
+            "token": "0x6001161",
+            "name": "get_HeaderSize"
+          }
+        },
+        {
+          "offset": 13,
+          "opcode": "sub",
+          "operand": null
+        },
+        {
+          "offset": 14,
+          "opcode": "ret",
+          "operand": null
+        }
+      ]
+    },
+    {
+      "methodRow": 4452,
+      "name": "OpenPort",
+      "rva": 299684,
+      "fileOffset": 292004,
+      "bytes": 296,
+      "sha256": "bd2ece5621050007dfb9447ce7d6b6ae0a12cfe957a2fcda4c980125851af476",
+      "hex": "1b300300ff00000000000000027b2b0c00042c0673920a000a7a000273ac1200067d2b0c0004027b2b0c0004036f94120006027b2b0c0004026f551100066f98120006027b2b0c000402fe066f110006739801000a6f91120006027b2b0c0004026f561100066f9a120006027b2b0c0004026f571100066f9c120006027b2b0c0004026f581100066f9e120006027b2b0c0004026f591100066fa0120006027b2b0c0004026f5a1100066fa2120006027b2b0c0004026f5b1100066fa4120006027b2b0c0004026f5c1100066fa6120006027b2b0c0004026f5d1100066fa8120006027b2b0c0004026f5e1100066faa120006027b2b0c00046fb0120006de0a26026f65110006fe1adc2a00011c000000000f00e5f400091800000102000000fdfd000100000000",
+      "instructions": [
+        {
+          "offset": 12,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 13,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 18,
+          "opcode": "brfalse.s",
+          "operand": 26
+        },
+        {
+          "offset": 20,
+          "opcode": "newobj",
+          "operand": {
+            "token": "0xa000a92",
+            "name": ".ctor"
+          }
+        },
+        {
+          "offset": 25,
+          "opcode": "throw",
+          "operand": null
+        },
+        {
+          "offset": 26,
+          "opcode": "nop",
+          "operand": null
+        },
+        {
+          "offset": 27,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 28,
+          "opcode": "newobj",
+          "operand": {
+            "token": "0x60012ac",
+            "name": ".ctor"
+          }
+        },
+        {
+          "offset": 33,
+          "opcode": "stfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 38,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 39,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 44,
+          "opcode": "ldarg.1",
+          "operand": null
+        },
+        {
+          "offset": 45,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001294",
+            "name": "set_PortName"
+          }
+        },
+        {
+          "offset": 50,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 51,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 56,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 57,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001155",
+            "name": "get_WriteTimeout"
+          }
+        },
+        {
+          "offset": 62,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001298",
+            "name": "set_WriteTimeout"
+          }
+        },
+        {
+          "offset": 67,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 68,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 73,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 74,
+          "opcode": "ldftn",
+          "operand": {
+            "token": "0x600116f",
+            "name": "OnDataReceived"
+          }
+        },
+        {
+          "offset": 80,
+          "opcode": "newobj",
+          "operand": {
+            "token": "0xa000198",
+            "name": ".ctor"
+          }
+        },
+        {
+          "offset": 85,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001291",
+            "name": "add_DataReceived"
+          }
+        },
+        {
+          "offset": 90,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 91,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 96,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 97,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001156",
+            "name": "get_UsagePage"
+          }
+        },
+        {
+          "offset": 102,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x600129a",
+            "name": "set_UsagePage"
+          }
+        },
+        {
+          "offset": 107,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 108,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 113,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 114,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001157",
+            "name": "get_InEnable"
+          }
+        },
+        {
+          "offset": 119,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x600129c",
+            "name": "set_InEnable"
+          }
+        },
+        {
+          "offset": 124,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 125,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 130,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 131,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001158",
+            "name": "get_OutEnable"
+          }
+        },
+        {
+          "offset": 136,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x600129e",
+            "name": "set_OutEnable"
+          }
+        },
+        {
+          "offset": 141,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 142,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 147,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 148,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001159",
+            "name": "get_InReportLength"
+          }
+        },
+        {
+          "offset": 153,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x60012a0",
+            "name": "set_InReportLength"
+          }
+        },
+        {
+          "offset": 158,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 159,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 164,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 165,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x600115a",
+            "name": "get_OutReportLength"
+          }
+        },
+        {
+          "offset": 170,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x60012a2",
+            "name": "set_OutReportLength"
+          }
+        },
+        {
+          "offset": 175,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 176,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 181,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 182,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x600115b",
+            "name": "get_InReportID"
+          }
+        },
+        {
+          "offset": 187,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x60012a4",
+            "name": "set_InReportID"
+          }
+        },
+        {
+          "offset": 192,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 193,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 198,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 199,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x600115c",
+            "name": "get_OutReportID"
+          }
+        },
+        {
+          "offset": 204,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x60012a6",
+            "name": "set_OutReportID"
+          }
+        },
+        {
+          "offset": 209,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 210,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 215,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 216,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x600115d",
+            "name": "get_IsIncludedDataLengthInReportHeader"
+          }
+        },
+        {
+          "offset": 221,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x60012a8",
+            "name": "set_IsIncludedDataLengthInReportHeader"
+          }
+        },
+        {
+          "offset": 226,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 227,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 232,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 233,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x600115e",
+            "name": "get_SendInterval"
+          }
+        },
+        {
+          "offset": 238,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x60012aa",
+            "name": "set_SendInterval"
+          }
+        },
+        {
+          "offset": 243,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 244,
+          "opcode": "ldfld",
+          "operand": {
+            "token": "0x4000c2b",
+            "name": "serialPort"
+          }
+        },
+        {
+          "offset": 249,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x60012b0",
+            "name": "Open"
+          }
+        },
+        {
+          "offset": 254,
+          "opcode": "leave.s",
+          "operand": 266
+        },
+        {
+          "offset": 256,
+          "opcode": "pop",
+          "operand": null
+        },
+        {
+          "offset": 257,
+          "opcode": "ldarg.0",
+          "operand": null
+        },
+        {
+          "offset": 258,
+          "opcode": "callvirt",
+          "operand": {
+            "token": "0x6001165",
+            "name": "ClosePort"
+          }
+        },
+        {
+          "offset": 263,
+          "opcode": "rethrow",
+          "operand": null
+        },
+        {
+          "offset": 265,
+          "opcode": "endfinally",
+          "operand": null
+        },
+        {
+          "offset": 266,
+          "opcode": "ret",
+          "operand": null
+        }
+      ]
+    },
+    {
+      "methodRow": 4466,
+      "name": ".cctor",
+      "rva": 300576,
+      "fileOffset": 292896,
+      "bytes": 178,
+      "sha256": "81b832a62fb7a3acc08edb0ca4a582746e9a843cc8385d38463cabdf767a1ee8",
+      "hex": "13300100a6000000000000002004ff0000800d0c00042000ff0000800e0c00042090ff0000800f0c00042000ff000080100c00042000ff000080110c00042005ff000080120c00041f4080130c00041f4180140c00041980150c00041680160c00041880170c00041680180c00041a80190c000420e8030000801a0c000420e8030000801b0c000420e8030000801c0c000417801d0c000416801e0c000417801f0c00041b80200c00041f2880210c00042a",
+      "instructions": [
+        {
+          "offset": 12,
+          "opcode": "ldc.i4",
+          "operand": 65284
+        },
+        {
+          "offset": 17,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c0d",
+            "name": "USAGE_PAGE_HEADSET"
+          }
+        },
+        {
+          "offset": 22,
+          "opcode": "ldc.i4",
+          "operand": 65280
+        },
+        {
+          "offset": 27,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c0e",
+            "name": "USAGE_PAGE_MOUSE_DUMMY"
+          }
+        },
+        {
+          "offset": 32,
+          "opcode": "ldc.i4",
+          "operand": 65424
+        },
+        {
+          "offset": 37,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c0f",
+            "name": "USAGE_PAGE_MOUSE_DONGLE_EVT"
+          }
+        },
+        {
+          "offset": 42,
+          "opcode": "ldc.i4",
+          "operand": 65280
+        },
+        {
+          "offset": 47,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c10",
+            "name": "USAGE_PAGE_MOUSE_WIRED_EVT"
+          }
+        },
+        {
+          "offset": 52,
+          "opcode": "ldc.i4",
+          "operand": 65280
+        },
+        {
+          "offset": 57,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c11",
+            "name": "USAGE_PAGE_KEYBOARD"
+          }
+        },
+        {
+          "offset": 62,
+          "opcode": "ldc.i4",
+          "operand": 65285
+        },
+        {
+          "offset": 67,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c12",
+            "name": "USAGE_PAGE_KEYBOARD_VOLUME_NOTIFY"
+          }
+        },
+        {
+          "offset": 72,
+          "opcode": "ldc.i4.s",
+          "operand": 64
+        },
+        {
+          "offset": 74,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c13",
+            "name": "REPORT_LENGTH_HEADSET"
+          }
+        },
+        {
+          "offset": 79,
+          "opcode": "ldc.i4.s",
+          "operand": 65
+        },
+        {
+          "offset": 81,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c14",
+            "name": "REPORT_LENGTH_KEYBOARD_MOUSE"
+          }
+        },
+        {
+          "offset": 86,
+          "opcode": "ldc.i4.3",
+          "operand": null
+        },
+        {
+          "offset": 87,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c15",
+            "name": "REPORT_LENGTH_KEYBOARD_VOLUME_NOTIFY_IN"
+          }
+        },
+        {
+          "offset": 92,
+          "opcode": "ldc.i4.0",
+          "operand": null
+        },
+        {
+          "offset": 93,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c16",
+            "name": "REPORT_LENGTH_KEYBOARD_VOLUME_NOTIFY_OUT"
+          }
+        },
+        {
+          "offset": 98,
+          "opcode": "ldc.i4.2",
+          "operand": null
+        },
+        {
+          "offset": 99,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c17",
+            "name": "REPORT_ID_HEADSET"
+          }
+        },
+        {
+          "offset": 104,
+          "opcode": "ldc.i4.0",
+          "operand": null
+        },
+        {
+          "offset": 105,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c18",
+            "name": "REPORT_ID_KEYBOARD_MOUSE"
+          }
+        },
+        {
+          "offset": 110,
+          "opcode": "ldc.i4.4",
+          "operand": null
+        },
+        {
+          "offset": 111,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c19",
+            "name": "REPORT_ID_KEYBOARD_VOLUME_NOTIFY"
+          }
+        },
+        {
+          "offset": 116,
+          "opcode": "ldc.i4",
+          "operand": 1000
+        },
+        {
+          "offset": 121,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c1a",
+            "name": "WRITE_TIMEOUT_HEADSET"
+          }
+        },
+        {
+          "offset": 126,
+          "opcode": "ldc.i4",
+          "operand": 1000
+        },
+        {
+          "offset": 131,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c1b",
+            "name": "WRITE_TIMEOUT_KEYBOARD"
+          }
+        },
+        {
+          "offset": 136,
+          "opcode": "ldc.i4",
+          "operand": 1000
+        },
+        {
+          "offset": 141,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c1c",
+            "name": "WRITE_TIMEOUT_MOUSE"
+          }
+        },
+        {
+          "offset": 146,
+          "opcode": "ldc.i4.1",
+          "operand": null
+        },
+        {
+          "offset": 147,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c1d",
+            "name": "INCLUDED"
+          }
+        },
+        {
+          "offset": 152,
+          "opcode": "ldc.i4.0",
+          "operand": null
+        },
+        {
+          "offset": 153,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c1e",
+            "name": "NOT_INCLUDED"
+          }
+        },
+        {
+          "offset": 158,
+          "opcode": "ldc.i4.1",
+          "operand": null
+        },
+        {
+          "offset": 159,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c1f",
+            "name": "SEND_INTERVAL_HEADSET"
+          }
+        },
+        {
+          "offset": 164,
+          "opcode": "ldc.i4.5",
+          "operand": null
+        },
+        {
+          "offset": 165,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c20",
+            "name": "SEND_INTERVAL_KEYBOARD"
+          }
+        },
+        {
+          "offset": 170,
+          "opcode": "ldc.i4.s",
+          "operand": 40
+        },
+        {
+          "offset": 172,
+          "opcode": "stsfld",
+          "operand": {
+            "token": "0x4000c21",
+            "name": "SEND_INTERVAL_MOUSE"
+          }
+        },
+        {
+          "offset": 177,
+          "opcode": "ret",
+          "operand": null
+        }
+      ]
+    }
+  ],
+  "resolvedNativeConstants": {
+    "USAGE_PAGE_HEADSET": 65284,
+    "USAGE_PAGE_MOUSE_DUMMY": 65280,
+    "USAGE_PAGE_MOUSE_DONGLE_EVT": 65424,
+    "USAGE_PAGE_MOUSE_WIRED_EVT": 65280,
+    "USAGE_PAGE_KEYBOARD": 65280,
+    "USAGE_PAGE_KEYBOARD_VOLUME_NOTIFY": 65285,
+    "REPORT_LENGTH_HEADSET": 64,
+    "REPORT_LENGTH_KEYBOARD_MOUSE": 65,
+    "REPORT_LENGTH_KEYBOARD_VOLUME_NOTIFY_IN": 3,
+    "REPORT_LENGTH_KEYBOARD_VOLUME_NOTIFY_OUT": 0,
+    "REPORT_ID_HEADSET": 2,
+    "REPORT_ID_KEYBOARD_MOUSE": 0,
+    "REPORT_ID_KEYBOARD_VOLUME_NOTIFY": 4,
+    "WRITE_TIMEOUT_HEADSET": 1000,
+    "WRITE_TIMEOUT_KEYBOARD": 1000,
+    "WRITE_TIMEOUT_MOUSE": 1000,
+    "INCLUDED": 1,
+    "NOT_INCLUDED": 0,
+    "SEND_INTERVAL_HEADSET": 1,
+    "SEND_INTERVAL_KEYBOARD": 5,
+    "SEND_INTERVAL_MOUSE": 40
+  },
+  "admission": {
+    "adapterId": "sony-inzone-info",
+    "vendorId": 1356,
+    "productId": 4014,
+    "usagePage": 65280,
+    "usage": "legal integer0..65535; no fixed value proven",
+    "collections": "exactly one top-level, no children",
+    "input": "exactly report0/64bytes",
+    "output": "exactly report0/64bytes",
+    "featureReports": "none (conservative policy)",
+    "descriptorCaptured": false,
+    "identity": "two matching actual A0/00/00/18 replies: exactPID/VID,3raw4Bfirmware fields,profile1..4,SKU0..1",
+    "commandsSent": [
+      "Output0 A0 00 00 00 +60zero bytes"
+    ],
+    "publication": [
+      "SKU-derived model",
+      "all raw firmware fields",
+      "activeProfile"
+    ],
+    "battery": "GET is source categorical0..3, not percentage; do not send/project here"
+  },
+  "lifecycle": {
+    "transport": "owned actual WebHID Output/Input, no injectedidentity",
+    "pacingMs": 40,
+    "retry": false,
+    "keepalive": false,
+    "close": "shared createHidCloser",
+    "bounded": true
+  },
+  "beQuietBlockers": [
+    "No retained raw descriptor or exact collection usage/report length binding",
+    "OpenSession changes protocol session state and starts periodicKeepAlive; firmware side effects/interaction with other owner are unproved",
+    "Source matching checks feature+command, production would additionally need session/request/CRC; request IDs not physical freshness proof",
+    "ModelId/Revision/MCU versions are decoded but exact direct Ergo/Sym model ID toUSB evidence and safe session lifecycle not completed"
+  ],
+  "verification": {
+    "targetedTests": 32,
+    "eslint": "pass",
+    "typecheck": "pass"
+  },
+  "execution": {
+    "vendorCode": false,
+    "firmware": false,
+    "hardware": false,
+    "externalFetch": false
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "date": "2026-10-21",
+  "result": "one deterministic concurrent-report response bug fixed",
+  "changed": [
+    "server/api.mjs",
+    "server/api.test.mjs"
+  ],
+  "reviewed": [
+    "server/support.mjs",
+    "server/support.test.mjs",
+    "shared/device-schema.mjs",
+    "server/sqlite.mjs",
+    "server/postgres.mjs",
+    "server/vps.mjs",
+    "server/compatibility.mjs",
+    "server/SUPPORT_API.md"
+  ],
+  "bug": {
+    "route": "POST /api/v1/reports",
+    "trigger": "two identical initial UUID lookups finish before either atomic insert batch",
+    "before": {
+      "statuses": [
+        201,
+        201
+      ],
+      "storedReports": 1,
+      "duplicateFlags": [
+        false,
+        false
+      ]
+    },
+    "after": {
+      "statuses": [
+        200,
+        201
+      ],
+      "storedReports": 1,
+      "duplicateFlags": [
+        false,
+        true
+      ]
+    },
+    "fix": "derive duplicate and status from existing transactional reports INSERT meta.changes",
+    "sqlChanged": false
+  },
+  "validation": {
+    "targetedTests": 29,
+    "failures": 0,
+    "skips": 0,
+    "newTests": 1,
+    "scopedEslint": "passed"
+  },
+  "postgresConnected": false,
+  "externalDatabaseWrites": false,
+  "networkWrites": false,
+  "baselineHashes": {
+    ".mouselab-local/strengthen-goal-20261021/server-audit/baseline/api.mjs": "d29cf79697de57583134634b3cb2c8ae589274ea95f5aaa69fdefa06995d5e77",
+    ".mouselab-local/strengthen-goal-20261021/server-audit/baseline/support.mjs": "463c9aa5594227a5f282fa7950a783459c70d281e19dc73b4483f1f070e20337",
+    ".mouselab-local/strengthen-goal-20261021/server-audit/baseline/support.test.mjs": "82bf991e8beb21739c7d1585e61cce3a597f57bf81ed120a64c02cd5ce99a62e",
+    ".mouselab-local/strengthen-goal-20261021/server-audit/baseline/api.test.mjs": "79176f671bbefa9332483bf32dd3038384f5e379fe700caa100ec589fbbd8a60"
+  },
+  "finalHashes": {
+    "server/api.mjs": "c2332cabefdd4dae7beb16bfce51c43344e676342c095bce246093d015c6097e",
+    "server/api.test.mjs": "725d53437f862026537eb2efc9a81d41ecff4c8db8f1438a44e1ce076fc081d1",
+    "server/support.mjs": "463c9aa5594227a5f282fa7950a783459c70d281e19dc73b4483f1f070e20337",
+    "server/support.test.mjs": "82bf991e8beb21739c7d1585e61cce3a597f57bf81ed120a64c02cd5ce99a62e",
+    "shared/device-schema.mjs": "d8b85c9e75cb45999a4fd2dfb8b699200b1433c6e6f538407ce9f578beb0c6c6",
+    "server/sqlite.mjs": "d71fb2b3999f55c674ecff74cb366156846e660a616c5b79c866c564a87e1afa",
+    "server/postgres.mjs": "752613781e43f924e91aebb5bab52d53eaff510884b7d6c51bb0b499f4f80dfe",
+    "server/vps.mjs": "404f8b0c7a516327c91ee3f5952270c4c722ee1a73cc41dd3c750a203e837392",
+    "server/compatibility.mjs": "8ab144851b0062c8d2562689a6562d8de36e44846483988c209ee1303e68c5b2",
+    "server/SUPPORT_API.md": "311a5f01bfdf17d7e9ab69e91cf1e49ac28fda61591e01a887639a419ed2ed7a"
+  },
+  "limits": [
+    "separate research queue reads are not a point-in-time transaction",
+    "no new PG integration claim",
+    "no other evidenced defect found in bounded paths"
+  ],
+  "archiveDocument": "docs/reverse-engineering/server-report-idempotency-20261021.md",
+  "returnContractReview": {
+    "reviewedAt": "2026-10-21",
+    "productionAndTestsChanged": false,
+    "batchReportIndex": 1,
+    "storedWinnerContentCheckedBeforeDuplicateClassification": true,
+    "postgres": {
+      "adapter": "server/postgres.mjs",
+      "resultField": "pg.Result.rowCount",
+      "mappedField": "meta.changes",
+      "order": "one execute result per input statement; successful committed attempt array only",
+      "driverVersion": "8.23.0",
+      "driverResultSource": "node_modules/pg/lib/result.js",
+      "driverResultSha256": "6d7193da53f8557600a065e4356626026e8c5baf12c477dc19e439d8f204225c",
+      "newDatabaseConnectionOpened": false,
+      "inference": "single-row INSERT gives1 when inserted,0 on conflict DO NOTHING, after stored-content validation"
+    },
+    "d1": {
+      "api": "Worker binding D1Database.batch",
+      "result": "ordered per-statement D1Result with numeric meta.changes",
+      "localRuntimeVersion": "miniflare4.20260515.0",
+      "localRuntimeSource": "node_modules/miniflare/dist/src/workers/d1/database.worker.js",
+      "localRuntimeSha256": "4d2fe9209eb614a01ef5041d21140df67147b4d073053f81643bbaabff141e89",
+      "localImplementation": "query meta.changes=after.totalChanges-before.totalChanges; transactionSync queries.map preserves order",
+      "remoteD1Executed": false
+    },
+    "sqlite": {
+      "adapter": "server/sqlite.mjs",
+      "result": "native statement changes mapped in statement order; exercised by actual deterministic race regression"
+    },
+    "officialSources": [
+      {
+        "url": "https://www.postgresql.org/docs/17/sql-insert.html#SQL-INSERT-OUTPUTS",
+        "claim": "INSERT tag count denotes inserted/updated rows; DO NOTHING avoids insertion",
+        "accessed": "2026-10-21"
+      },
+      {
+        "url": "https://node-postgres.com/apis/result#resultrowcount-int--null",
+        "claim": "DML rowCount comes from command tag, distinct from returned rows length",
+        "accessed": "2026-10-21"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/worker-api/d1-database/#batch",
+        "claim": "sequential transactional batch; rollback on error; results in input statement order",
+        "accessed": "2026-10-21"
+      },
+      {
+        "url": "https://developers.cloudflare.com/d1/worker-api/return-object/#d1result",
+        "claim": "per-statement D1Result includes numeric meta.changes",
+        "accessed": "2026-10-21"
+      }
+    ],
+    "existingRealPostgresTest": {
+      "path": "server/postgres.test.mjs",
+      "sha256": "79fb4ca181eec4790710141a6d6b40b4e4fa7b44a53374f2185d1e7478b67089",
+      "covers": [
+        "conflicting same-UUID reports201/409",
+        "sequential identical report200",
+        "distinct report UUID concurrency/count",
+        "atomic versioned reviews",
+        "catalog rollback and migration persistence",
+        "identical feature-evidence concurrency201/200"
+      ],
+      "doesNotCover": [
+        "concurrent identical report responses when both initial UUID SELECTs finish before either INSERT"
+      ]
+    },
+    "proposedIncrementalValidation": {
+      "status": "plan only; not executed during verification freeze",
+      "backend": "existing unique local PostgreSQL test schema",
+      "method": "reuse API regression initial UUID SELECT barrier for two identical submissions",
+      "assertions": [
+        "statuses200/201",
+        "duplicatefalse/true",
+        "one report row",
+        "reports_count1"
+      ],
+      "changesMade": false
+    },
+    "freezeHashCheck": "server/api.mjs and server/api.test.mjs remain equal to post-fix lane result hashes"
+  },
+  "reviewedSourceHashes": {
+    "server/api.mjs": "c2332cabefdd4dae7beb16bfce51c43344e676342c095bce246093d015c6097e",
+    "server/api.test.mjs": "725d53437f862026537eb2efc9a81d41ecff4c8db8f1438a44e1ce076fc081d1",
+    "server/support.mjs": "463c9aa5594227a5f282fa7950a783459c70d281e19dc73b4483f1f070e20337",
+    "server/support.test.mjs": "82bf991e8beb21739c7d1585e61cce3a597f57bf81ed120a64c02cd5ce99a62e",
+    "server/sqlite.mjs": "d71fb2b3999f55c674ecff74cb366156846e660a616c5b79c866c564a87e1afa",
+    "server/postgres.mjs": "752613781e43f924e91aebb5bab52d53eaff510884b7d6c51bb0b499f4f80dfe",
+    "server/postgres.test.mjs": "79fb4ca181eec4790710141a6d6b40b4e4fa7b44a53374f2185d1e7478b67089",
+    "shared/device-schema.mjs": "d8b85c9e75cb45999a4fd2dfb8b699200b1433c6e6f538407ce9f578beb0c6c6"
+  },
+  "newArchiveWritesOnly": [
+    "docs/reverse-engineering/server-report-idempotency-20261021.md",
+    "research/artifacts/server-report-idempotency-20261021.json"
+  ],
+  "postgresFollowUp": {
+    "kind": "isolated-real-postgresql-integration",
+    "startedAt": "2026-10-21T08:37:29.389Z",
+    "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+    "steps": [
+      {
+        "name": "version",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "initdb",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "start",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "integration",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "stop",
+        "exitCode": 0,
+        "signal": null
+      }
+    ],
+    "passed": true,
+    "stopped": true,
+    "removed": true,
+    "finishedAt": "2026-10-21T08:37:30.675Z",
+    "testCounts": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0
+    },
+    "newRegression": "Two identical requests both complete initial UUID lookup before either report INSERT; one201/false and one200/true, one row and count1.",
+    "testFileSha256": "9b8a4cc757888ef0c4b0f3fb083983f945c560953e23476dc29fcd4354be2f44",
+    "scopedEslint": "passed"
+  }
+}

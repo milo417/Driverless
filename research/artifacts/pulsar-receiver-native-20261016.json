@@ -1,0 +1,2918 @@
+{
+  "date": "2026-10-16",
+  "method": "Static native REA plus independent bounded initializer transform and USB descriptor parser; no target execution",
+  "summary": {
+    "sourceContainers": 1,
+    "newInitializedBytes": 1232,
+    "compressedBytesConsumed": 653,
+    "alignmentZeros": 3,
+    "usbInterfaces": 3,
+    "usbVid": "0x3710",
+    "usbPid": "0x5501",
+    "provenCommandPacketBytes": 17,
+    "provenCommandReportId": 8,
+    "checksumTotalModulo256": "0x55",
+    "nativeSuccessfulQueries": 47,
+    "nativeFailedQueriesPreserved": 7,
+    "hardwareCapabilityEnabled": false
+  },
+  "sourceValidation": {
+    "priorArtifact": "research/artifacts/pulsar-firmware-decoding-20261015.json",
+    "priorArtifactSha256": "dc46530d054683b8163fe7a5d0a296397f43703f73d583777a5a74403519244b",
+    "source": {
+      "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.bin",
+      "bytes": 211584,
+      "sha256": "a13cc21fa977b3d269bd8cb9ab28f4e8d6e539c95ac797ed118ad14e87852a48"
+    },
+    "payloadSha256": "1a84b72709d18772fc45efea7c77a28b9686776029e8186b33917d4e51049f4a",
+    "decoded": {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.deinterleaved.bin",
+      "bytes": 191428,
+      "sha256": "2a5905c65a26f745bd0fafcc5f8a354c370165279ff95c13c6875bf06b635f47",
+      "analysisBase": "0x200696a",
+      "startupEntry": "0x2007901"
+    },
+    "decodedByteIdentityRecomputed": true,
+    "sourceChain": {
+      "historicalSourceUrl": "https://bbb.pulsar.gg/",
+      "downloadUrl": "https://bbb-pulsar-cdn-huaadgambje7cub7.a02.azurefd.net/bbbpulsargg-cdn/PulsarHub/Pulsar_v1.31_setup.zip",
+      "manifest": {
+        "path": ".mouselab-local/driver-downloads-20260910/native-a/manifest.json",
+        "bytes": 104194,
+        "sha256": "361efedc792ee323c645a1d443a17f7d1ce1a4cda169f7bd03aa91850b94ccd2"
+      },
+      "archive": {
+        "path": ".mouselab-local/driver-downloads-20260910/library/packages/14d34512f317039e-Pulsar_v1.31_setup.zip",
+        "bytes": 52541101,
+        "sha256": "14d34512f317039e53b5eb287802061ebb5283dadf897f37c4c032adc7e547d3"
+      },
+      "installer": {
+        "path": ".mouselab-local/brand-acquisition-20260912/pulsar/outer/14d34512f317039e-Pulsar_v1.31_setup/f15b18c2f3af-Pulsar_v1.31_setup.exe",
+        "bytes": 53163352,
+        "sha256": "f15b18c2f3af0bb852db29c0ff085ff5916c646cf762e914b4ecde7f618f69c5"
+      },
+      "archiveEntryBytesIdentical": true,
+      "selectedFreshExtractions": [
+        {
+          "source": {
+            "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.bin",
+            "bytes": 211584,
+            "sha256": "a13cc21fa977b3d269bd8cb9ab28f4e8d6e539c95ac797ed118ad14e87852a48"
+          },
+          "fresh": {
+            "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/reextracted/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.bin",
+            "bytes": 211584,
+            "sha256": "a13cc21fa977b3d269bd8cb9ab28f4e8d6e539c95ac797ed118ad14e87852a48"
+          },
+          "byteIdentical": true
+        },
+        {
+          "source": {
+            "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5502-V2.08.bin",
+            "bytes": 226944,
+            "sha256": "5151e480fb4b894292669d2da5cdf4baad88412a936dcce20f378eed4a9600b2"
+          },
+          "fresh": {
+            "path": ".mouselab-local/firmware-mining-round3-20261015/pulsar/reextracted/app/Sys64/bin/Pulsar-8K-Dongle-Merge-3710-5502-V2.08.bin",
+            "bytes": 226944,
+            "sha256": "5151e480fb4b894292669d2da5cdf4baad88412a936dcce20f378eed4a9600b2"
+          },
+          "byteIdentical": true
+        }
+      ],
+      "hostDllComparisons": [
+        {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/f15b18c2f3af-Pulsar_v1.31_setup/app/Sys64/HIDUsb.dll",
+          "bytes": 159232,
+          "sha256": "4629f26b3d69aef37bdfffe44a0feef51421562e4897495e75dcfa00b014fe9b"
+        },
+        {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/3aedcd7cf25a-Pulsar_v1.32_setup/app/Sys64/HIDUsb.dll",
+          "bytes": 159232,
+          "sha256": "4629f26b3d69aef37bdfffe44a0feef51421562e4897495e75dcfa00b014fe9b"
+        },
+        {
+          "path": ".mouselab-local/brand-acquisition-20260912/pulsar/payloads/hub1.32rev2/app/Sys64/HIDUsb.dll",
+          "bytes": 159232,
+          "sha256": "4629f26b3d69aef37bdfffe44a0feef51421562e4897495e75dcfa00b014fe9b"
+        }
+      ]
+    },
+    "previousEvidenceUnmodified": true
+  },
+  "initializer": {
+    "input": ".mouselab-local/firmware-mining-round3-20261015/pulsar/Pulsar-8K-Dongle-Merge-3710-5501-V2.07.deinterleaved.bin",
+    "inputSha256": "2a5905c65a26f745bd0fafcc5f8a354c370165279ff95c13c6875bf06b635f47",
+    "transformAuthority": {
+      "dispatcher": "0x0202659c",
+      "table": "0x020339f0..0x02033a20",
+      "implementation": "0x020265de",
+      "instructionEvidence": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x020265de.json"
+    },
+    "rows": [
+      [
+        "0x2033b00",
+        "0x28002800",
+        "0x4d0",
+        "0x20265de"
+      ],
+      [
+        "0x2033d90",
+        "0x28010000",
+        "0x16d4",
+        "0x2033912"
+      ],
+      [
+        "0x2033d90",
+        "0x28002cd0",
+        "0xf44",
+        "0x2033922"
+      ]
+    ],
+    "compressedSourceAddress": "0x02033b00",
+    "compressedSourceBytes": 653,
+    "consumedSourceEnd": "0x2033d8d",
+    "nextSourceBlock": "0x02033d90",
+    "alignmentZeroBytes": 3,
+    "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round4-20261016/pulsar/initialized-28002800.bin",
+    "runtimeAddress": "0x28002800",
+    "outputBytes": 1232,
+    "outputSha256": "08b5ae6b5f38b37ae15c2530cf1ec18c1a1c244899710e576654bf02cd9261d9",
+    "tokens": [
+      {
+        "sourceOffset": 18,
+        "outputBefore": 0,
+        "outputAfter": 17,
+        "token": "0x10"
+      },
+      {
+        "sourceOffset": 20,
+        "outputBefore": 17,
+        "outputAfter": 28,
+        "token": "0x99"
+      },
+      {
+        "sourceOffset": 22,
+        "outputBefore": 28,
+        "outputAfter": 32,
+        "token": "0x29"
+      },
+      {
+        "sourceOffset": 28,
+        "outputBefore": 32,
+        "outputAfter": 48,
+        "token": "0xb6"
+      },
+      {
+        "sourceOffset": 31,
+        "outputBefore": 48,
+        "outputAfter": 51,
+        "token": "0x13"
+      },
+      {
+        "sourceOffset": 34,
+        "outputBefore": 51,
+        "outputAfter": 84,
+        "token": "0x2"
+      },
+      {
+        "sourceOffset": 37,
+        "outputBefore": 84,
+        "outputAfter": 87,
+        "token": "0x13"
+      },
+      {
+        "sourceOffset": 40,
+        "outputBefore": 87,
+        "outputAfter": 92,
+        "token": "0x2a"
+      },
+      {
+        "sourceOffset": 42,
+        "outputBefore": 92,
+        "outputAfter": 94,
+        "token": "0x12"
+      },
+      {
+        "sourceOffset": 49,
+        "outputBefore": 94,
+        "outputAfter": 256,
+        "token": "0x6"
+      },
+      {
+        "sourceOffset": 52,
+        "outputBefore": 256,
+        "outputAfter": 259,
+        "token": "0x13"
+      },
+      {
+        "sourceOffset": 63,
+        "outputBefore": 259,
+        "outputAfter": 288,
+        "token": "0x8"
+      },
+      {
+        "sourceOffset": 64,
+        "outputBefore": 288,
+        "outputAfter": 300,
+        "token": "0xc1"
+      },
+      {
+        "sourceOffset": 66,
+        "outputBefore": 300,
+        "outputAfter": 312,
+        "token": "0xa9"
+      },
+      {
+        "sourceOffset": 68,
+        "outputBefore": 312,
+        "outputAfter": 320,
+        "token": "0x69"
+      },
+      {
+        "sourceOffset": 75,
+        "outputBefore": 320,
+        "outputAfter": 328,
+        "token": "0x1e"
+      },
+      {
+        "sourceOffset": 82,
+        "outputBefore": 328,
+        "outputAfter": 336,
+        "token": "0x1e"
+      },
+      {
+        "sourceOffset": 85,
+        "outputBefore": 336,
+        "outputAfter": 340,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 88,
+        "outputBefore": 340,
+        "outputAfter": 344,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 95,
+        "outputBefore": 344,
+        "outputAfter": 352,
+        "token": "0x1e"
+      },
+      {
+        "sourceOffset": 98,
+        "outputBefore": 352,
+        "outputAfter": 356,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 101,
+        "outputBefore": 356,
+        "outputAfter": 360,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 104,
+        "outputBefore": 360,
+        "outputAfter": 364,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 107,
+        "outputBefore": 364,
+        "outputAfter": 368,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 110,
+        "outputBefore": 368,
+        "outputAfter": 372,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 113,
+        "outputBefore": 372,
+        "outputAfter": 376,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 116,
+        "outputBefore": 376,
+        "outputAfter": 380,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 119,
+        "outputBefore": 380,
+        "outputAfter": 384,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 122,
+        "outputBefore": 384,
+        "outputAfter": 388,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 125,
+        "outputBefore": 388,
+        "outputAfter": 392,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 128,
+        "outputBefore": 392,
+        "outputAfter": 396,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 131,
+        "outputBefore": 396,
+        "outputAfter": 400,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 134,
+        "outputBefore": 400,
+        "outputAfter": 404,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 137,
+        "outputBefore": 404,
+        "outputAfter": 408,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 140,
+        "outputBefore": 408,
+        "outputAfter": 412,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 143,
+        "outputBefore": 412,
+        "outputAfter": 416,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 146,
+        "outputBefore": 416,
+        "outputAfter": 420,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 149,
+        "outputBefore": 420,
+        "outputAfter": 424,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 152,
+        "outputBefore": 424,
+        "outputAfter": 428,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 155,
+        "outputBefore": 428,
+        "outputAfter": 432,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 158,
+        "outputBefore": 432,
+        "outputAfter": 436,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 161,
+        "outputBefore": 436,
+        "outputAfter": 440,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 164,
+        "outputBefore": 440,
+        "outputAfter": 444,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 167,
+        "outputBefore": 444,
+        "outputAfter": 448,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 170,
+        "outputBefore": 448,
+        "outputAfter": 452,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 173,
+        "outputBefore": 452,
+        "outputAfter": 456,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 176,
+        "outputBefore": 456,
+        "outputAfter": 460,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 179,
+        "outputBefore": 460,
+        "outputAfter": 464,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 182,
+        "outputBefore": 464,
+        "outputAfter": 468,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 185,
+        "outputBefore": 468,
+        "outputAfter": 472,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 188,
+        "outputBefore": 472,
+        "outputAfter": 476,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 191,
+        "outputBefore": 476,
+        "outputAfter": 480,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 194,
+        "outputBefore": 480,
+        "outputAfter": 484,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 197,
+        "outputBefore": 484,
+        "outputAfter": 489,
+        "token": "0x2a"
+      },
+      {
+        "sourceOffset": 199,
+        "outputBefore": 489,
+        "outputAfter": 493,
+        "token": "0x29"
+      },
+      {
+        "sourceOffset": 201,
+        "outputBefore": 493,
+        "outputAfter": 496,
+        "token": "0x19"
+      },
+      {
+        "sourceOffset": 204,
+        "outputBefore": 496,
+        "outputAfter": 500,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 207,
+        "outputBefore": 500,
+        "outputAfter": 504,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 210,
+        "outputBefore": 504,
+        "outputAfter": 508,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 213,
+        "outputBefore": 508,
+        "outputAfter": 512,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 216,
+        "outputBefore": 512,
+        "outputAfter": 516,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 219,
+        "outputBefore": 516,
+        "outputAfter": 520,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 222,
+        "outputBefore": 520,
+        "outputAfter": 524,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 225,
+        "outputBefore": 524,
+        "outputAfter": 528,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 228,
+        "outputBefore": 528,
+        "outputAfter": 532,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 231,
+        "outputBefore": 532,
+        "outputAfter": 536,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 234,
+        "outputBefore": 536,
+        "outputAfter": 540,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 237,
+        "outputBefore": 540,
+        "outputAfter": 544,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 240,
+        "outputBefore": 544,
+        "outputAfter": 548,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 243,
+        "outputBefore": 548,
+        "outputAfter": 552,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 246,
+        "outputBefore": 552,
+        "outputAfter": 556,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 249,
+        "outputBefore": 556,
+        "outputAfter": 560,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 252,
+        "outputBefore": 560,
+        "outputAfter": 564,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 255,
+        "outputBefore": 564,
+        "outputAfter": 568,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 258,
+        "outputBefore": 568,
+        "outputAfter": 572,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 261,
+        "outputBefore": 572,
+        "outputAfter": 576,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 264,
+        "outputBefore": 576,
+        "outputAfter": 579,
+        "token": "0x13"
+      },
+      {
+        "sourceOffset": 268,
+        "outputBefore": 579,
+        "outputAfter": 583,
+        "token": "0x14"
+      },
+      {
+        "sourceOffset": 272,
+        "outputBefore": 583,
+        "outputAfter": 588,
+        "token": "0x1b"
+      },
+      {
+        "sourceOffset": 275,
+        "outputBefore": 588,
+        "outputAfter": 592,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 278,
+        "outputBefore": 592,
+        "outputAfter": 596,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 281,
+        "outputBefore": 596,
+        "outputAfter": 600,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 290,
+        "outputBefore": 600,
+        "outputAfter": 608,
+        "token": "0x10"
+      },
+      {
+        "sourceOffset": 296,
+        "outputBefore": 608,
+        "outputAfter": 614,
+        "token": "0x16"
+      },
+      {
+        "sourceOffset": 298,
+        "outputBefore": 614,
+        "outputAfter": 616,
+        "token": "0x12"
+      },
+      {
+        "sourceOffset": 301,
+        "outputBefore": 616,
+        "outputAfter": 619,
+        "token": "0x13"
+      },
+      {
+        "sourceOffset": 313,
+        "outputBefore": 619,
+        "outputAfter": 634,
+        "token": "0x48"
+      },
+      {
+        "sourceOffset": 316,
+        "outputBefore": 634,
+        "outputAfter": 649,
+        "token": "0xca"
+      },
+      {
+        "sourceOffset": 322,
+        "outputBefore": 649,
+        "outputAfter": 656,
+        "token": "0x1d"
+      },
+      {
+        "sourceOffset": 325,
+        "outputBefore": 656,
+        "outputAfter": 660,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 329,
+        "outputBefore": 660,
+        "outputAfter": 664,
+        "token": "0x14"
+      },
+      {
+        "sourceOffset": 339,
+        "outputBefore": 664,
+        "outputAfter": 673,
+        "token": "0x10"
+      },
+      {
+        "sourceOffset": 346,
+        "outputBefore": 673,
+        "outputAfter": 681,
+        "token": "0x1e"
+      },
+      {
+        "sourceOffset": 353,
+        "outputBefore": 681,
+        "outputAfter": 688,
+        "token": "0x17"
+      },
+      {
+        "sourceOffset": 376,
+        "outputBefore": 688,
+        "outputAfter": 711,
+        "token": "0x18"
+      },
+      {
+        "sourceOffset": 379,
+        "outputBefore": 711,
+        "outputAfter": 720,
+        "token": "0x6a"
+      },
+      {
+        "sourceOffset": 384,
+        "outputBefore": 720,
+        "outputAfter": 725,
+        "token": "0x15"
+      },
+      {
+        "sourceOffset": 388,
+        "outputBefore": 725,
+        "outputAfter": 729,
+        "token": "0x14"
+      },
+      {
+        "sourceOffset": 393,
+        "outputBefore": 729,
+        "outputAfter": 738,
+        "token": "0x4c"
+      },
+      {
+        "sourceOffset": 398,
+        "outputBefore": 738,
+        "outputAfter": 750,
+        "token": "0x7c"
+      },
+      {
+        "sourceOffset": 401,
+        "outputBefore": 750,
+        "outputAfter": 754,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 404,
+        "outputBefore": 754,
+        "outputAfter": 760,
+        "token": "0x3a"
+      },
+      {
+        "sourceOffset": 407,
+        "outputBefore": 760,
+        "outputAfter": 764,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 408,
+        "outputBefore": 764,
+        "outputAfter": 765,
+        "token": "0x11"
+      },
+      {
+        "sourceOffset": 415,
+        "outputBefore": 765,
+        "outputAfter": 773,
+        "token": "0x1e"
+      },
+      {
+        "sourceOffset": 417,
+        "outputBefore": 773,
+        "outputAfter": 776,
+        "token": "0x19"
+      },
+      {
+        "sourceOffset": 420,
+        "outputBefore": 776,
+        "outputAfter": 784,
+        "token": "0x5a"
+      },
+      {
+        "sourceOffset": 425,
+        "outputBefore": 784,
+        "outputAfter": 790,
+        "token": "0x1c"
+      },
+      {
+        "sourceOffset": 430,
+        "outputBefore": 790,
+        "outputAfter": 795,
+        "token": "0x15"
+      },
+      {
+        "sourceOffset": 436,
+        "outputBefore": 795,
+        "outputAfter": 802,
+        "token": "0x1d"
+      },
+      {
+        "sourceOffset": 442,
+        "outputBefore": 802,
+        "outputAfter": 809,
+        "token": "0x1d"
+      },
+      {
+        "sourceOffset": 452,
+        "outputBefore": 809,
+        "outputAfter": 819,
+        "token": "0x18"
+      },
+      {
+        "sourceOffset": 455,
+        "outputBefore": 819,
+        "outputAfter": 826,
+        "token": "0x4a"
+      },
+      {
+        "sourceOffset": 460,
+        "outputBefore": 826,
+        "outputAfter": 833,
+        "token": "0x2c"
+      },
+      {
+        "sourceOffset": 463,
+        "outputBefore": 833,
+        "outputAfter": 838,
+        "token": "0x2a"
+      },
+      {
+        "sourceOffset": 465,
+        "outputBefore": 838,
+        "outputAfter": 841,
+        "token": "0x19"
+      },
+      {
+        "sourceOffset": 467,
+        "outputBefore": 841,
+        "outputAfter": 845,
+        "token": "0x29"
+      },
+      {
+        "sourceOffset": 474,
+        "outputBefore": 845,
+        "outputAfter": 853,
+        "token": "0x1e"
+      },
+      {
+        "sourceOffset": 477,
+        "outputBefore": 853,
+        "outputAfter": 858,
+        "token": "0x2a"
+      },
+      {
+        "sourceOffset": 480,
+        "outputBefore": 858,
+        "outputAfter": 862,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 499,
+        "outputBefore": 862,
+        "outputAfter": 883,
+        "token": "0x38"
+      },
+      {
+        "sourceOffset": 501,
+        "outputBefore": 883,
+        "outputAfter": 887,
+        "token": "0x29"
+      },
+      {
+        "sourceOffset": 502,
+        "outputBefore": 887,
+        "outputAfter": 888,
+        "token": "0x11"
+      },
+      {
+        "sourceOffset": 506,
+        "outputBefore": 888,
+        "outputAfter": 894,
+        "token": "0x2b"
+      },
+      {
+        "sourceOffset": 510,
+        "outputBefore": 894,
+        "outputAfter": 902,
+        "token": "0x4b"
+      },
+      {
+        "sourceOffset": 512,
+        "outputBefore": 902,
+        "outputAfter": 905,
+        "token": "0x19"
+      },
+      {
+        "sourceOffset": 515,
+        "outputBefore": 905,
+        "outputAfter": 986,
+        "token": "0x9"
+      },
+      {
+        "sourceOffset": 517,
+        "outputBefore": 986,
+        "outputAfter": 989,
+        "token": "0x19"
+      },
+      {
+        "sourceOffset": 519,
+        "outputBefore": 989,
+        "outputAfter": 991,
+        "token": "0x12"
+      },
+      {
+        "sourceOffset": 522,
+        "outputBefore": 991,
+        "outputAfter": 994,
+        "token": "0x13"
+      },
+      {
+        "sourceOffset": 527,
+        "outputBefore": 994,
+        "outputAfter": 1000,
+        "token": "0x25"
+      },
+      {
+        "sourceOffset": 532,
+        "outputBefore": 1000,
+        "outputAfter": 1005,
+        "token": "0x15"
+      },
+      {
+        "sourceOffset": 537,
+        "outputBefore": 1005,
+        "outputAfter": 1010,
+        "token": "0x15"
+      },
+      {
+        "sourceOffset": 541,
+        "outputBefore": 1010,
+        "outputAfter": 1014,
+        "token": "0x14"
+      },
+      {
+        "sourceOffset": 547,
+        "outputBefore": 1014,
+        "outputAfter": 1020,
+        "token": "0x16"
+      },
+      {
+        "sourceOffset": 552,
+        "outputBefore": 1020,
+        "outputAfter": 1026,
+        "token": "0x1c"
+      },
+      {
+        "sourceOffset": 554,
+        "outputBefore": 1026,
+        "outputAfter": 1030,
+        "token": "0x32"
+      },
+      {
+        "sourceOffset": 556,
+        "outputBefore": 1030,
+        "outputAfter": 1037,
+        "token": "0x59"
+      },
+      {
+        "sourceOffset": 559,
+        "outputBefore": 1037,
+        "outputAfter": 1041,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 563,
+        "outputBefore": 1041,
+        "outputAfter": 1045,
+        "token": "0x14"
+      },
+      {
+        "sourceOffset": 569,
+        "outputBefore": 1045,
+        "outputAfter": 1053,
+        "token": "0x2d"
+      },
+      {
+        "sourceOffset": 572,
+        "outputBefore": 1053,
+        "outputAfter": 1062,
+        "token": "0x6a"
+      },
+      {
+        "sourceOffset": 575,
+        "outputBefore": 1062,
+        "outputAfter": 1066,
+        "token": "0x1a"
+      },
+      {
+        "sourceOffset": 580,
+        "outputBefore": 1066,
+        "outputAfter": 1072,
+        "token": "0x1c"
+      },
+      {
+        "sourceOffset": 584,
+        "outputBefore": 1072,
+        "outputAfter": 1129,
+        "token": "0xa"
+      },
+      {
+        "sourceOffset": 586,
+        "outputBefore": 1129,
+        "outputAfter": 1132,
+        "token": "0x19"
+      },
+      {
+        "sourceOffset": 589,
+        "outputBefore": 1132,
+        "outputAfter": 1154,
+        "token": "0x9"
+      },
+      {
+        "sourceOffset": 591,
+        "outputBefore": 1154,
+        "outputAfter": 1156,
+        "token": "0x12"
+      },
+      {
+        "sourceOffset": 593,
+        "outputBefore": 1156,
+        "outputAfter": 1160,
+        "token": "0x32"
+      },
+      {
+        "sourceOffset": 595,
+        "outputBefore": 1160,
+        "outputAfter": 1164,
+        "token": "0x32"
+      },
+      {
+        "sourceOffset": 597,
+        "outputBefore": 1164,
+        "outputAfter": 1168,
+        "token": "0x32"
+      },
+      {
+        "sourceOffset": 600,
+        "outputBefore": 1168,
+        "outputAfter": 1171,
+        "token": "0x13"
+      },
+      {
+        "sourceOffset": 602,
+        "outputBefore": 1171,
+        "outputAfter": 1175,
+        "token": "0x32"
+      },
+      {
+        "sourceOffset": 614,
+        "outputBefore": 1175,
+        "outputAfter": 1187,
+        "token": "0x18"
+      },
+      {
+        "sourceOffset": 615,
+        "outputBefore": 1187,
+        "outputAfter": 1188,
+        "token": "0x11"
+      },
+      {
+        "sourceOffset": 618,
+        "outputBefore": 1188,
+        "outputAfter": 1191,
+        "token": "0x13"
+      },
+      {
+        "sourceOffset": 622,
+        "outputBefore": 1191,
+        "outputAfter": 1195,
+        "token": "0x14"
+      },
+      {
+        "sourceOffset": 626,
+        "outputBefore": 1195,
+        "outputAfter": 1200,
+        "token": "0x1b"
+      },
+      {
+        "sourceOffset": 628,
+        "outputBefore": 1200,
+        "outputAfter": 1204,
+        "token": "0x32"
+      },
+      {
+        "sourceOffset": 630,
+        "outputBefore": 1204,
+        "outputAfter": 1208,
+        "token": "0x32"
+      },
+      {
+        "sourceOffset": 632,
+        "outputBefore": 1208,
+        "outputAfter": 1212,
+        "token": "0x32"
+      },
+      {
+        "sourceOffset": 635,
+        "outputBefore": 1212,
+        "outputAfter": 1215,
+        "token": "0x13"
+      },
+      {
+        "sourceOffset": 639,
+        "outputBefore": 1215,
+        "outputAfter": 1219,
+        "token": "0x14"
+      },
+      {
+        "sourceOffset": 643,
+        "outputBefore": 1219,
+        "outputAfter": 1223,
+        "token": "0x14"
+      },
+      {
+        "sourceOffset": 647,
+        "outputBefore": 1223,
+        "outputAfter": 1228,
+        "token": "0x1b"
+      },
+      {
+        "sourceOffset": 653,
+        "outputBefore": 1228,
+        "outputAfter": 1232,
+        "token": "0x5"
+      }
+    ],
+    "limits": [
+      "Startup initialized state only; not runtime observation.",
+      "No firmware instruction execution.",
+      "Other table handlers require separate native validation."
+    ]
+  },
+  "usbDescriptors": {
+    "authority": "Initialized bytes reconstructed from native-proven scatter transform; not live enumeration",
+    "device": {
+      "runtimeAddress": "0x28002c90",
+      "hex": "120100020000004010370155070201020301",
+      "vid": "0x3710",
+      "pid": "0x5501",
+      "bcdDevice": "0x207",
+      "configurations": 1
+    },
+    "configurations": [
+      {
+        "runtimeAddress": "0x28002bdb",
+        "bytes": 84,
+        "descriptors": [
+          {
+            "offset": 0,
+            "length": 9,
+            "type": 2,
+            "hex": "09025400030100a0f5"
+          },
+          {
+            "offset": 9,
+            "length": 9,
+            "type": 4,
+            "hex": "090400000103010200"
+          },
+          {
+            "offset": 18,
+            "length": 9,
+            "type": 33,
+            "hex": "092111010001225700"
+          },
+          {
+            "offset": 27,
+            "length": 7,
+            "type": 5,
+            "hex": "07058103070001"
+          },
+          {
+            "offset": 34,
+            "length": 9,
+            "type": 4,
+            "hex": "090401000103000000"
+          },
+          {
+            "offset": 43,
+            "length": 9,
+            "type": 33,
+            "hex": "09211101000122ef00"
+          },
+          {
+            "offset": 52,
+            "length": 7,
+            "type": 5,
+            "hex": "07058203110004"
+          },
+          {
+            "offset": 59,
+            "length": 9,
+            "type": 4,
+            "hex": "090402000103010100"
+          },
+          {
+            "offset": 68,
+            "length": 9,
+            "type": 33,
+            "hex": "092111010001223900"
+          },
+          {
+            "offset": 77,
+            "length": 7,
+            "type": 5,
+            "hex": "07058303080004"
+          }
+        ]
+      },
+      {
+        "runtimeAddress": "0x28002c2f",
+        "bytes": 84,
+        "descriptors": [
+          {
+            "offset": 0,
+            "length": 9,
+            "type": 7,
+            "hex": "09075400030100a0f5"
+          },
+          {
+            "offset": 9,
+            "length": 9,
+            "type": 4,
+            "hex": "090400000103010200"
+          },
+          {
+            "offset": 18,
+            "length": 9,
+            "type": 33,
+            "hex": "092111010001225700"
+          },
+          {
+            "offset": 27,
+            "length": 7,
+            "type": 5,
+            "hex": "07058103070001"
+          },
+          {
+            "offset": 34,
+            "length": 9,
+            "type": 4,
+            "hex": "090401000103000000"
+          },
+          {
+            "offset": 43,
+            "length": 9,
+            "type": 33,
+            "hex": "09211101000122ef00"
+          },
+          {
+            "offset": 52,
+            "length": 7,
+            "type": 5,
+            "hex": "07058203110001"
+          },
+          {
+            "offset": 59,
+            "length": 9,
+            "type": 4,
+            "hex": "090402000103010100"
+          },
+          {
+            "offset": 68,
+            "length": 9,
+            "type": 33,
+            "hex": "092111010001223900"
+          },
+          {
+            "offset": 77,
+            "length": 7,
+            "type": 5,
+            "hex": "07058303080001"
+          }
+        ]
+      }
+    ],
+    "reports": [
+      {
+        "interface": 0,
+        "runtimeAddress": "0x28002b83",
+        "bytes": 87,
+        "sha256": "57ba4a24f985a806132a04fea06bec3026cb69b12c957a1737a64507148fa968",
+        "dataHex": "05010902a1010901a1000509190129051500250195057501810295017503810105010930093116008026ff7f751095028106c0a100050109381581257f750895018106c0a100050c0a3802950175081581257f8106c0c0",
+        "parsed": {
+          "mainItems": [
+            {
+              "page": 9,
+              "size": 1,
+              "count": 5,
+              "id": 0,
+              "offset": 24,
+              "kind": "input",
+              "bits": 5,
+              "flags": "0x2"
+            },
+            {
+              "page": 9,
+              "size": 3,
+              "count": 1,
+              "id": 0,
+              "offset": 30,
+              "kind": "input",
+              "bits": 3,
+              "flags": "0x1"
+            },
+            {
+              "page": 1,
+              "size": 16,
+              "count": 2,
+              "id": 0,
+              "offset": 48,
+              "kind": "input",
+              "bits": 32,
+              "flags": "0x6"
+            },
+            {
+              "page": 1,
+              "size": 8,
+              "count": 1,
+              "id": 0,
+              "offset": 65,
+              "kind": "input",
+              "bits": 8,
+              "flags": "0x6"
+            },
+            {
+              "page": 12,
+              "size": 8,
+              "count": 1,
+              "id": 0,
+              "offset": 83,
+              "kind": "input",
+              "bits": 8,
+              "flags": "0x6"
+            }
+          ],
+          "reportBitTotals": {
+            "input:id0": 56
+          }
+        }
+      },
+      {
+        "interface": 1,
+        "runtimeAddress": "0x28002a5b",
+        "bytes": 239,
+        "sha256": "4b4a5ea467cd188935c15c8696f755d83cb71360e30c3d5f81767efe4c2dd4b3",
+        "dataHex": "0605ff0900a10185100900150026ff00750895078102c00603ff0900a10185020900150026ff00750895078102c0050c0901a10185051500263c0219002a3c02751095018100c005010980a10185031981298315002501950375018102950175058101c00602ff0902a1018508150026ff00750895100902810009029100c00604ff0902a10185060902150026ff0075089507b102c005010902a101850b0901a1000509190129051500250195057501810295017503810105010930093116008026ff7f751095028106c0a100050109381581257f750895018106c0a100050c0a3802950175081581257f8106c0c0",
+        "parsed": {
+          "mainItems": [
+            {
+              "page": 65285,
+              "size": 8,
+              "count": 7,
+              "id": 16,
+              "offset": 20,
+              "kind": "input",
+              "bits": 56,
+              "flags": "0x2"
+            },
+            {
+              "page": 65283,
+              "size": 8,
+              "count": 7,
+              "id": 2,
+              "offset": 43,
+              "kind": "input",
+              "bits": 56,
+              "flags": "0x2"
+            },
+            {
+              "page": 12,
+              "size": 16,
+              "count": 1,
+              "id": 5,
+              "offset": 68,
+              "kind": "input",
+              "bits": 16,
+              "flags": "0x0"
+            },
+            {
+              "page": 1,
+              "size": 1,
+              "count": 3,
+              "id": 3,
+              "offset": 91,
+              "kind": "input",
+              "bits": 3,
+              "flags": "0x2"
+            },
+            {
+              "page": 1,
+              "size": 5,
+              "count": 1,
+              "id": 3,
+              "offset": 97,
+              "kind": "input",
+              "bits": 5,
+              "flags": "0x1"
+            },
+            {
+              "page": 65282,
+              "size": 8,
+              "count": 16,
+              "id": 8,
+              "offset": 120,
+              "kind": "input",
+              "bits": 128,
+              "flags": "0x0"
+            },
+            {
+              "page": 65282,
+              "size": 8,
+              "count": 16,
+              "id": 8,
+              "offset": 124,
+              "kind": "output",
+              "bits": 128,
+              "flags": "0x0"
+            },
+            {
+              "page": 65284,
+              "size": 8,
+              "count": 7,
+              "id": 6,
+              "offset": 147,
+              "kind": "feature",
+              "bits": 56,
+              "flags": "0x2"
+            },
+            {
+              "page": 9,
+              "size": 1,
+              "count": 5,
+              "id": 11,
+              "offset": 176,
+              "kind": "input",
+              "bits": 5,
+              "flags": "0x2"
+            },
+            {
+              "page": 9,
+              "size": 3,
+              "count": 1,
+              "id": 11,
+              "offset": 182,
+              "kind": "input",
+              "bits": 3,
+              "flags": "0x1"
+            },
+            {
+              "page": 1,
+              "size": 16,
+              "count": 2,
+              "id": 11,
+              "offset": 200,
+              "kind": "input",
+              "bits": 32,
+              "flags": "0x6"
+            },
+            {
+              "page": 1,
+              "size": 8,
+              "count": 1,
+              "id": 11,
+              "offset": 217,
+              "kind": "input",
+              "bits": 8,
+              "flags": "0x6"
+            },
+            {
+              "page": 12,
+              "size": 8,
+              "count": 1,
+              "id": 11,
+              "offset": 235,
+              "kind": "input",
+              "bits": 8,
+              "flags": "0x6"
+            }
+          ],
+          "reportBitTotals": {
+            "input:id16": 56,
+            "input:id2": 56,
+            "input:id5": 16,
+            "input:id3": 8,
+            "input:id8": 128,
+            "output:id8": 128,
+            "feature:id6": 56,
+            "input:id11": 56
+          }
+        }
+      },
+      {
+        "interface": 2,
+        "runtimeAddress": "0x28002b4a",
+        "bytes": 57,
+        "sha256": "d93ac389999ae165e524322d026cb53554ea93c6769dd42ee5ed7f22bea7ab53",
+        "dataHex": "05010906a1010508190129031500250175019503910295059101050719e029e795088102750895018101050719002aff0026ff0095068100c0",
+        "parsed": {
+          "mainItems": [
+            {
+              "page": 8,
+              "size": 1,
+              "count": 3,
+              "id": 0,
+              "offset": 20,
+              "kind": "output",
+              "bits": 3,
+              "flags": "0x2"
+            },
+            {
+              "page": 8,
+              "size": 1,
+              "count": 5,
+              "id": 0,
+              "offset": 24,
+              "kind": "output",
+              "bits": 5,
+              "flags": "0x1"
+            },
+            {
+              "page": 7,
+              "size": 1,
+              "count": 8,
+              "id": 0,
+              "offset": 34,
+              "kind": "input",
+              "bits": 8,
+              "flags": "0x2"
+            },
+            {
+              "page": 7,
+              "size": 8,
+              "count": 1,
+              "id": 0,
+              "offset": 40,
+              "kind": "input",
+              "bits": 8,
+              "flags": "0x1"
+            },
+            {
+              "page": 7,
+              "size": 8,
+              "count": 6,
+              "id": 0,
+              "offset": 54,
+              "kind": "input",
+              "bits": 48,
+              "flags": "0x0"
+            }
+          ],
+          "reportBitTotals": {
+            "output:id0": 8,
+            "input:id0": 64
+          }
+        }
+      }
+    ]
+  },
+  "analysisWrapper": {
+    "baseInput": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round4-20261016/pulsar/pulsar-flash-seeded.elf",
+    "baseInputSha256": "3248f5758af12c494735bb0dc8d5689b6f32f1a2b716e4d0659190dfd3f0f1a6",
+    "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round4-20261016/pulsar/pulsar-initialized-analysis.elf",
+    "outputSha256": "15b627eb372437bdad181260cc0d3a8919a742911bcf62866c267d18fcca1b8a",
+    "flashDataUnchanged": true,
+    "mappedInitializedRam": {
+      "address": "0x28002800",
+      "bytes": 1232,
+      "sha256": "08b5ae6b5f38b37ae15c2530cf1ec18c1a1c244899710e576654bf02cd9261d9",
+      "source": "0x02033b00 through observed byte transform 0x020265de"
+    },
+    "seedBasis": "Observed initialized vector table flash pointers, prior indirect call literal, exact scatter-table handler pointers, and exact loop call target. All symbols are analyst annotations.",
+    "seeds": [
+      "0x2022451",
+      "0x2025b01",
+      "0x2026635",
+      "0x2028d41",
+      "0x2028d45",
+      "0x2028d49",
+      "0x2028d4d",
+      "0x2028d51",
+      "0x2028d55",
+      "0x2028d59",
+      "0x2028d5d",
+      "0x2028d61",
+      "0x2028d65",
+      "0x2028d69",
+      "0x2028d6d",
+      "0x2028d71",
+      "0x2028d75",
+      "0x2028d79",
+      "0x2028d7d",
+      "0x2028d81",
+      "0x2028d85",
+      "0x2028d89",
+      "0x2028d8d",
+      "0x2028d91",
+      "0x2028d95",
+      "0x2028d99",
+      "0x2028d9d",
+      "0x2028da1",
+      "0x2028da5",
+      "0x2028da9",
+      "0x2028dad",
+      "0x2028db1",
+      "0x2028db5",
+      "0x2028db9",
+      "0x2028dbd",
+      "0x2028dc1",
+      "0x2028dc5",
+      "0x2028dc9",
+      "0x2028dcd",
+      "0x2028dd1",
+      "0x2028dd5",
+      "0x2028dd9",
+      "0x2028ddd",
+      "0x2028de1",
+      "0x2028de5",
+      "0x2028de9",
+      "0x2028ded",
+      "0x2028df1",
+      "0x2028df5",
+      "0x2028df9",
+      "0x2028dfd",
+      "0x2028e01",
+      "0x2028e05",
+      "0x2028e09",
+      "0x2028e0d",
+      "0x2028e11",
+      "0x2028e15",
+      "0x2028e19",
+      "0x2028e1d",
+      "0x2028e21",
+      "0x2028e25",
+      "0x2028e29",
+      "0x2028e2d",
+      "0x2028e31",
+      "0x2028e35",
+      "0x202fa75",
+      "0x2033913",
+      "0x2033923"
+    ],
+    "limitations": [
+      "RAM mapping is startup state, not an observation of a running device.",
+      "BSS, peripheral memory and copied RAM code remain unmapped.",
+      "Derived ELF is for static analysis only."
+    ]
+  },
+  "nativeDossiers": [
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02025b20.json",
+      "bytes": 32864,
+      "sha256": "897d6a92374c0ae290aa9e0a7815bbf81451737a57732d1e2f4fdf71cfa835e5",
+      "ok": true,
+      "evidenceId": "ev_f8e98877af3b9ce05a27b4f907db63ec050e9792463af21913a0054a0bb599a0",
+      "requestedProcedure": "0x02025b20",
+      "normalizedProcedure": "0x2025b20",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202659c.json",
+      "bytes": 164258,
+      "sha256": "e6c17afc1257b38b0f3b0435c599a12d4157e6c08c9d51f92d3ee992275d7735",
+      "ok": true,
+      "evidenceId": "ev_71644d706ef4c94c048f39c74cd091b472bcd858e7a1fc029cb744c811d9eb80",
+      "requestedProcedure": "0x0202659c",
+      "normalizedProcedure": "0x202659c",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x020265dc.json",
+      "bytes": 73654,
+      "sha256": "4e3e510977147bb7397dfca6c2faba319be297f60bb940d0d425fad0f827cd5e",
+      "ok": true,
+      "evidenceId": "ev_7c863ada15070b087720fe36b489950075b867c60850b85b59f24b5ad4d1eddc",
+      "requestedProcedure": "0x020265dc",
+      "normalizedProcedure": "0x20265c0",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x020265de.json",
+      "bytes": 258712,
+      "sha256": "5c6e7473b852b6eaf31d5855872528adb89dcee4b0d49c599b2351d3d2d780ff",
+      "ok": true,
+      "evidenceId": "ev_d81c5c3158652549e7b11b32fd642f74517d97b0773ea3d45d6d37822eecb289",
+      "requestedProcedure": "0x020265de",
+      "normalizedProcedure": "0x20265de",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028ba8.json",
+      "bytes": 385776,
+      "sha256": "bff940ad5ef899a2e39cd35da743bfdad99098c3fae3740ce00aea3dda00dd61",
+      "ok": true,
+      "evidenceId": "ev_27bd00c873f44110501be9a6a331defd6ccb248155e11233986addb099516111",
+      "requestedProcedure": "0x02028ba8",
+      "normalizedProcedure": "0x2028ba8",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028d94.json",
+      "bytes": 338,
+      "sha256": "d864a5e5f9a002c318a5ec7acd555fbc58102223cf9df263126767b4378d788a",
+      "ok": false,
+      "evidenceId": null,
+      "requestedProcedure": "0x02028d94",
+      "normalizedProcedure": null,
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x02028d94"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028dc0.json",
+      "bytes": 338,
+      "sha256": "8e8edb649d50608e99be72d27e9e852412e8d40fab2e614032c643e24e7170bd",
+      "ok": false,
+      "evidenceId": null,
+      "requestedProcedure": "0x02028dc0",
+      "normalizedProcedure": null,
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x02028dc0"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028dec.json",
+      "bytes": 338,
+      "sha256": "bad1481cba06f959045a70df2183a19a3cc64f9591859f6818c97b611d9d4ac1",
+      "ok": false,
+      "evidenceId": null,
+      "requestedProcedure": "0x02028dec",
+      "normalizedProcedure": null,
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x02028dec"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028e18.json",
+      "bytes": 338,
+      "sha256": "8fb25e717ac11c014852bad3608c883485370406b18766d83110b6bd6b4d0b5a",
+      "ok": false,
+      "evidenceId": null,
+      "requestedProcedure": "0x02028e18",
+      "normalizedProcedure": null,
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x02028e18"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x020291e0.json",
+      "bytes": 1967610,
+      "sha256": "f7444a6ee789e94038c93d7b35d0d8b8efd653b460dc922153ba6e02965c0a76",
+      "ok": true,
+      "evidenceId": "ev_e3a9f5dcb3c32caabec6188876f233417285e49ea4692f9b8b67de3984796c90",
+      "requestedProcedure": "0x020291e0",
+      "normalizedProcedure": "0x20291e0",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202b790.json",
+      "bytes": 251548,
+      "sha256": "cd69f9df728924d506de78e5a2756a3c372277b38aa9353568abee8c818bdb00",
+      "ok": true,
+      "evidenceId": "ev_d3db3de2f7034ee0b485365ecfa4df39afc8a1049d34a3f5612030a1019fa081",
+      "requestedProcedure": "0x0202b790",
+      "normalizedProcedure": "0x202b790",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202bbbc.json",
+      "bytes": 3396728,
+      "sha256": "bdc82bbe9bd7c2ecff860580ebf3ad99a7724e9d4259b37cbafa40d4e221b90c",
+      "ok": true,
+      "evidenceId": "ev_491d0564a360d9bce1ca778b9e923f909a1f3ea899291e39d8a0e56e321b39ed",
+      "requestedProcedure": "0x0202bbbc",
+      "normalizedProcedure": "0x202bbbc",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202c124.json",
+      "bytes": 108144,
+      "sha256": "02e723c93c123410f735d221591641d3e21391156321a865cf5f5fa6882fed14",
+      "ok": true,
+      "evidenceId": "ev_8401b91432f58b7b731a87ba2ae410cc5d2abd3ca5520e3876c5000da373daa9",
+      "requestedProcedure": "0x0202c124",
+      "normalizedProcedure": "0x202c124",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202c154.json",
+      "bytes": 78520,
+      "sha256": "36f29bbed23455886562c2d73974d2202906d71d4e35643dcfc5c1c1fef6c8db",
+      "ok": true,
+      "evidenceId": "ev_2757f170e5d78bf35b93963f53dd2878a4467d1f512da167fbc381a4ed3fac1b",
+      "requestedProcedure": "0x0202c154",
+      "normalizedProcedure": "0x202c154",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202c970.json",
+      "bytes": 1525866,
+      "sha256": "de65d6dc20ed359270f8e9f94d55a089fd0c3321add75d1ccc710e359b9bd38d",
+      "ok": true,
+      "evidenceId": "ev_96bb1e410f52d4c436129e1fe740fddfb6593021965bf0cf7c1790d6a5c00a1c",
+      "requestedProcedure": "0x0202c970",
+      "normalizedProcedure": "0x202c970",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202d290.json",
+      "bytes": 302666,
+      "sha256": "8ed04ecbc318d45fe410064e0828578ad041d950668c7b386c2fc9871bc0a7ce",
+      "ok": true,
+      "evidenceId": "ev_91225da5e8789db348de47f3700915b0cb993dad6cd281983570b04f152d49cd",
+      "requestedProcedure": "0x0202d290",
+      "normalizedProcedure": "0x202d290",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202d324.json",
+      "bytes": 1439034,
+      "sha256": "2a52438b2f9eaaabbe30e6c3cfd4e93afd5da475e24542f0c287736a71e67b70",
+      "ok": true,
+      "evidenceId": "ev_463f5e199eebae963be5e8e9a5d58d8c3274b95d3fb73a9585652e898c5ca984",
+      "requestedProcedure": "0x0202d324",
+      "normalizedProcedure": "0x202d324",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202d4b0.json",
+      "bytes": 333564,
+      "sha256": "4dc04cdb964d85dbdfd088bc71d913cae8a53fbfc3347104d9faed4642d02026",
+      "ok": true,
+      "evidenceId": "ev_82d3b7d496a4634d7ccd596b02e153072bcfee9308ecd6459dcb87bfb7316daa",
+      "requestedProcedure": "0x0202d4b0",
+      "normalizedProcedure": "0x202d4b0",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202d594.json",
+      "bytes": 72868,
+      "sha256": "6c3a44099f73a648ec115b8f0441a5a2392d6b9a2f4c68b0d1b428e83cf1cf1b",
+      "ok": true,
+      "evidenceId": "ev_85dcc661c828c7e1e6754029ff63551e06afb2b76659c8848cc2eb2091313c93",
+      "requestedProcedure": "0x0202d594",
+      "normalizedProcedure": "0x202d594",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202e244.json",
+      "bytes": 71672,
+      "sha256": "e08d000588fc6319fa621df26531ec0f1c1ccff6908b2f0b4b2cfa9e68fb6fd4",
+      "ok": true,
+      "evidenceId": "ev_3520ebeb3ff5cd57beb6dfdb4b5a9d461ee6e3c197ab6ca03ab13eed9601d4f8",
+      "requestedProcedure": "0x0202e244",
+      "normalizedProcedure": "0x202e244",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202e284.json",
+      "bytes": 98098,
+      "sha256": "354bf264d787b22b70abf537f562ebc883968183254e213b581f2af60f1512a8",
+      "ok": true,
+      "evidenceId": "ev_69086753bededc385196f69fe439bf6223453b6783ee95306f01bc946416f740",
+      "requestedProcedure": "0x0202e284",
+      "normalizedProcedure": "0x202e284",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202f00c.json",
+      "bytes": 74544,
+      "sha256": "31d8d386040b73445942e6f4ed3f0a96f056cf106a27dc8217f7559ec0a7894c",
+      "ok": true,
+      "evidenceId": "ev_a70e4f8bbff5c17bf009479cc89660c6b16ce59bcb66f1c10fbbbca4477eff74",
+      "requestedProcedure": "0x0202f00c",
+      "normalizedProcedure": "0x202f00c",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202f164.json",
+      "bytes": 540618,
+      "sha256": "6c47458391e9748edbd0469c01acddc365ae93346451b6941e7f8b3f4d770f54",
+      "ok": true,
+      "evidenceId": "ev_b1a09583ad00272a4fb0acc0f115f4105acb6805c9bc4c6ec0e952bc91de51fb",
+      "requestedProcedure": "0x0202f164",
+      "normalizedProcedure": "0x202f164",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202fa74.json",
+      "bytes": 338,
+      "sha256": "ac8058ab59ec8172e1ecfae4f4732f19f670b799b2313531eff623ae651d4869",
+      "ok": false,
+      "evidenceId": null,
+      "requestedProcedure": "0x0202fa74",
+      "normalizedProcedure": null,
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x0202fa74"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02031b7c.json",
+      "bytes": 1182538,
+      "sha256": "28e5fa61c1863b8f22e4666031a5d0a62041515fb3b23abaff9afe642a41aa78",
+      "ok": true,
+      "evidenceId": "ev_5918dd7e56ed786ea1300cc86f9f08aac7d464d3e7e73e9ed4f2635d594c8a11",
+      "requestedProcedure": "0x02031b7c",
+      "normalizedProcedure": "0x2031b7c",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02033912.json",
+      "bytes": 338,
+      "sha256": "e3c9980f8fea2ccd82d9c5265fa89262c83a4145171989014edec40463fb584f",
+      "ok": false,
+      "evidenceId": null,
+      "requestedProcedure": "0x02033912",
+      "normalizedProcedure": null,
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x02033912"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02033922.json",
+      "bytes": 338,
+      "sha256": "0479e8febe9e52cd030f2bae706e64f3fbaf83db649786f35e2bec22f2b5659a",
+      "ok": false,
+      "evidenceId": null,
+      "requestedProcedure": "0x02033922",
+      "normalizedProcedure": null,
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0x02033922"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x020266f8.json",
+      "bytes": 239805,
+      "sha256": "feeb1badaa3a4c83694c58ac8cdeb2106265b2fbb95ca42e228c85cb8bf2b1be",
+      "ok": true,
+      "evidenceId": "ev_dbda10e2731da238a411b3d87c94927dbd44bee11ff8abc5f6b5f23dfcc1f09a",
+      "requestedProcedure": "0x020266f8",
+      "normalizedProcedure": "0x20266e0",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02026df8.json",
+      "bytes": 330585,
+      "sha256": "8511e11b1e43b256ab11e1fad42fa931c294b4dd054b6fb34bf4a7492d092f2b",
+      "ok": true,
+      "evidenceId": "ev_c4033ce5132f95f3f6b59198be2308dfef45c6a9d1572224300fdbca6f4be719",
+      "requestedProcedure": "0x02026df8",
+      "normalizedProcedure": "0x2026df8",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02027974.json",
+      "bytes": 9366045,
+      "sha256": "ae26234a3fb5612c82888531dffe81f0665f210ff02fb0c0a4e833fde5def0a9",
+      "ok": true,
+      "evidenceId": "ev_dace5cc6a3433b0b265f7a68fc9cd0ec6bfcf8f51d95eec8af763f1cd33031a4",
+      "requestedProcedure": "0x02027974",
+      "normalizedProcedure": "0x2028968",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02027cdc.json",
+      "bytes": 7355921,
+      "sha256": "d2ec0a8fd840b08958dd3b8d35ec55336474352598f23f71d4aee93ea06852b2",
+      "ok": true,
+      "evidenceId": "ev_b96106eb1d4acaa02369a028f3b01e502fc362a45ba80ea76f9d0d2314700f46",
+      "requestedProcedure": "0x02027cdc",
+      "normalizedProcedure": "0x2027cdc",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028d40.json",
+      "bytes": 14799,
+      "sha256": "234f3e58eff4785e394818a16faaa4a10479ca842f4a69562b8414298cc89ff2",
+      "ok": true,
+      "evidenceId": "ev_bad679749b67501c7dfa6b8bef65c8f095440e34511b2bf50f0bde27f1f624a7",
+      "requestedProcedure": "0x02028d40",
+      "normalizedProcedure": "0x2028d40",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028d44.json",
+      "bytes": 14799,
+      "sha256": "1948fc8719fb28554a9624d9164109db3a240897653ba2007843bf53a7f3f5de",
+      "ok": true,
+      "evidenceId": "ev_310cd11a61f8af85e20242a23e692109844f80b9ba1563bc7ae46e5b2e81c7ac",
+      "requestedProcedure": "0x02028d44",
+      "normalizedProcedure": "0x2028d44",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028d48.json",
+      "bytes": 17753,
+      "sha256": "ab18d7d851db0a0cdf9128337a5abaaacd9bc0387f55bbf0ceed77774c0a7958",
+      "ok": true,
+      "evidenceId": "ev_c0b85ebdea06583f99305b7a33d43837f93f85e909c04e4e8db48e66b35d5af9",
+      "requestedProcedure": "0x02028d48",
+      "normalizedProcedure": "0x2028d48",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028d94.json",
+      "bytes": 90689,
+      "sha256": "4354bc5ef03ab6e64e6e36e015e3085e251c6996e30fd3c9d8642e246f60a0c8",
+      "ok": true,
+      "evidenceId": "ev_6a09c96ac0dbe1f2e2a1d059b32d518b13eae989f270eac4724af881752a7675",
+      "requestedProcedure": "0x02028d94",
+      "normalizedProcedure": "0x2028d94",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028dc0.json",
+      "bytes": 360127,
+      "sha256": "4b2969d743656c04b8a12409bd8078d86c844d8845ee6d7c5e214bbf25d5077c",
+      "ok": true,
+      "evidenceId": "ev_0f4fcac822c7d906a8f95250bafecdb1adaa48a2504270eb7e32723da74fdce9",
+      "requestedProcedure": "0x02028dc0",
+      "normalizedProcedure": "0x2028dc0",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028dec.json",
+      "bytes": 17761,
+      "sha256": "5866b79b152bcbf6a149143a2177cfbd98051170b44eb7f19dda15984504b617",
+      "ok": true,
+      "evidenceId": "ev_27612cf7b143ccdf419fce102165820c6feb3d5971d3b8204352c51ec623d52b",
+      "requestedProcedure": "0x02028dec",
+      "normalizedProcedure": "0x2028dec",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028e18.json",
+      "bytes": 17761,
+      "sha256": "4fea807bbe2753bdb671cec5b59580970168d020288ced67ce2af24ef61f360d",
+      "ok": true,
+      "evidenceId": "ev_3eb61629ed9dc6c2b85ab2bdc71ea977af31b65679e8e7c6209f351dcd1b3283",
+      "requestedProcedure": "0x02028e18",
+      "normalizedProcedure": "0x2028e18",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028e38.json",
+      "bytes": 346663,
+      "sha256": "b4b073b6013f008ad817de48ec3bf39dc58010d93e9bb61ade088c8cf9f4eafa",
+      "ok": true,
+      "evidenceId": "ev_9ed2d74e17f50ef26d77e601397eedb47c271dc9c9b097377865e94d824d3900",
+      "requestedProcedure": "0x02028e38",
+      "normalizedProcedure": "0x2028e38",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028f00.json",
+      "bytes": 615039,
+      "sha256": "b728f686ac6b3ff8cc853cced2af6ee7f74028ed1fc3973e8fe780590ed4a7c1",
+      "ok": true,
+      "evidenceId": "ev_6b0f66a0c41a3b32c7750fabb7ee358ec8f35f2f6fcdf9ccc9709dde911c741e",
+      "requestedProcedure": "0x02028f00",
+      "normalizedProcedure": "0x2028f00",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02029834.json",
+      "bytes": 511163,
+      "sha256": "31411a4110f3d41ee82726fe125f1b8250853cbdb9ef17d84a15ef4963cbdb7b",
+      "ok": true,
+      "evidenceId": "ev_602826be358c8cbe9a6b1213cf88a6874341acea884bc1eeff1dd0ee60f4991d",
+      "requestedProcedure": "0x02029834",
+      "normalizedProcedure": "0x2029834",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202995c.json",
+      "bytes": 3850581,
+      "sha256": "36c74596723c22860c09cd70745646106b6289cd57751be3ad3fa21ff3e1d016",
+      "ok": true,
+      "evidenceId": "ev_9d5e573ed34e4068016cbbefa974adac4d6999b249df93eb8e4c22720629f1b7",
+      "requestedProcedure": "0x0202995c",
+      "normalizedProcedure": "0x202995c",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202af00.json",
+      "bytes": 8404375,
+      "sha256": "134f67c90c4dddbceced6ee03602a7c8d35ef5202a82eea733d493abecf41a0e",
+      "ok": true,
+      "evidenceId": "ev_180c29f51dc5cf6acd136fb0cb39945bb8fcb40994612c5b67f253d3c799391d",
+      "requestedProcedure": "0x0202af00",
+      "normalizedProcedure": "0x202af00",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202b628.json",
+      "bytes": 438199,
+      "sha256": "c159a8c25c4be51b36051b3b31a09726b4328afb15e72bfd69ecf0bdf8268515",
+      "ok": true,
+      "evidenceId": "ev_41978936d75946db31351a57b4478bee7ace443e0350a28901e24777af37a4fa",
+      "requestedProcedure": "0x0202b628",
+      "normalizedProcedure": "0x202b628",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202dfdc.json",
+      "bytes": 1794297,
+      "sha256": "36c6f30d0b7a0b999b0425626f7860a91dec4f26d73fcb5869c43fa1851ff2f6",
+      "ok": true,
+      "evidenceId": "ev_4bb92f391df918f95966599b319f3b1cf95713119e15442c3accb9e06d5e5050",
+      "requestedProcedure": "0x0202dfdc",
+      "normalizedProcedure": "0x202dfdc",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202e4d8.json",
+      "bytes": 314925,
+      "sha256": "5eab45b129682523a18f351d87a9b54a9401d83be42137fb1581ca6fc8db78d0",
+      "ok": true,
+      "evidenceId": "ev_785d10d999e0aebed7d650858ff2981d4a3424576ad3fe0bb9e03343cb164e9e",
+      "requestedProcedure": "0x0202e4d8",
+      "normalizedProcedure": "0x202e4d8",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202e588.json",
+      "bytes": 100969,
+      "sha256": "d5672de89c8e224a41d5ec8b14bed41737854833c1ee6b9d541402e098444020",
+      "ok": true,
+      "evidenceId": "ev_e12c553fa6e5cb84dfb09fdc89a3938f819e6fc50ab3a4945f94d493d842b4d8",
+      "requestedProcedure": "0x0202e588",
+      "normalizedProcedure": "0x202e588",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202e5d0.json",
+      "bytes": 283185,
+      "sha256": "06eeb66ca8bbac047f7a77691e0d8577cff1aa60eebafd65cbdaea226d0025b5",
+      "ok": true,
+      "evidenceId": "ev_d04981e82efab71f39787d36402f64e27db691970877efcddcccaef3954f8522",
+      "requestedProcedure": "0x0202e5d0",
+      "normalizedProcedure": "0x202e5d0",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202e650.json",
+      "bytes": 114127,
+      "sha256": "88a92dcc26f46bb26b695d39b557545d1aecde56423f584ee60fe85c9e1c00d4",
+      "ok": true,
+      "evidenceId": "ev_8f6e56043bdddaf1eb4328a74fdc5672000e7e90a57128b3f400b7484a7b0bef",
+      "requestedProcedure": "0x0202e650",
+      "normalizedProcedure": "0x202e650",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202ec70.json",
+      "bytes": 179707,
+      "sha256": "a950c15f19d55879ea3926ba5481d6ee1391437aaef0c703950c3474bd5dd961",
+      "ok": true,
+      "evidenceId": "ev_d085290044e699e224fc0dfe46303e568ff3a38f6fc908a4d4c5b2fce3b26c4c",
+      "requestedProcedure": "0x0202ec70",
+      "normalizedProcedure": "0x202ec70",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202f288.json",
+      "bytes": 4406635,
+      "sha256": "e2069759f844a2bd740cd244a139760b5a2e6b85c10ae006a3111073d5811931",
+      "ok": true,
+      "evidenceId": "ev_ae9333da1a144db40fd0ff8079251065c31605c2eddfd252333c29ae535c1786",
+      "requestedProcedure": "0x0202f288",
+      "normalizedProcedure": "0x202f288",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202fa74.json",
+      "bytes": 15518095,
+      "sha256": "76993e245b7e40ca1798bb7d33af4686c71492a6d83e290b564d13452d9c6a03",
+      "ok": true,
+      "evidenceId": "ev_db6b1a781c3cbd0df37f769566ff69778b09d664ceb06d32565e447c7047ef32",
+      "requestedProcedure": "0x0202fa74",
+      "normalizedProcedure": "0x202fa74",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02033912.json",
+      "bytes": 56129,
+      "sha256": "77bacaedf271cd3e96c1a1832f582097ef08e3297a5b0c1e35ab2cfde3928e3c",
+      "ok": true,
+      "evidenceId": "ev_57693f9b98041f661f3c5f866aa7e8df24f5138f35b6ed33ba2b1f818b454376",
+      "requestedProcedure": "0x02033912",
+      "normalizedProcedure": "0x2033912",
+      "error": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02033922.json",
+      "bytes": 49421,
+      "sha256": "a65f23a74ce139aba92875d7b98312ddc875e86cc077e5e9a508e70de9f4f3ac",
+      "ok": true,
+      "evidenceId": "ev_7689880d066f4c401553e3f0fa76d8eaca077ee41e1597995402d13ea6e2e132",
+      "requestedProcedure": "0x02033922",
+      "normalizedProcedure": "0x2033922",
+      "error": null
+    }
+  ],
+  "instructionStartSourceMappings": [
+    {
+      "analysisAddress": "0x202659c",
+      "originalFileOffset": "0x23bf4",
+      "originalByte": "0x6",
+      "decodedOffset": "0x1fc32"
+    },
+    {
+      "analysisAddress": "0x20265de",
+      "originalFileOffset": "0x23c3a",
+      "originalByte": "0x70",
+      "decodedOffset": "0x1fc74"
+    },
+    {
+      "analysisAddress": "0x2027cdc",
+      "originalFileOffset": "0x254a8",
+      "originalByte": "0x2d",
+      "decodedOffset": "0x21372"
+    },
+    {
+      "analysisAddress": "0x20266e0",
+      "originalFileOffset": "0x23d4e",
+      "originalByte": "0x42",
+      "decodedOffset": "0x1fd76"
+    },
+    {
+      "analysisAddress": "0x202af00",
+      "originalFileOffset": "0x289f0",
+      "originalByte": "0xf0",
+      "decodedOffset": "0x24596"
+    },
+    {
+      "analysisAddress": "0x202b790",
+      "originalFileOffset": "0x29308",
+      "originalByte": "0x1",
+      "decodedOffset": "0x24e26"
+    },
+    {
+      "analysisAddress": "0x2026df8",
+      "originalFileOffset": "0x244d6",
+      "originalByte": "0x0",
+      "decodedOffset": "0x2048e"
+    },
+    {
+      "analysisAddress": "0x202e5d0",
+      "originalFileOffset": "0x2c42c",
+      "originalByte": "0xb0",
+      "decodedOffset": "0x27c66"
+    },
+    {
+      "analysisAddress": "0x202e588",
+      "originalFileOffset": "0x2c3e0",
+      "originalByte": "0xb0",
+      "decodedOffset": "0x27c1e"
+    },
+    {
+      "analysisAddress": "0x202d290",
+      "originalFileOffset": "0x2afb8",
+      "originalByte": "0xb0",
+      "decodedOffset": "0x26926"
+    },
+    {
+      "analysisAddress": "0x202d594",
+      "originalFileOffset": "0x2b2ec",
+      "originalByte": "0x80",
+      "decodedOffset": "0x26c2a"
+    },
+    {
+      "analysisAddress": "0x202f288",
+      "originalFileOffset": "0x2d1b0",
+      "originalByte": "0x2d",
+      "decodedOffset": "0x2891e"
+    },
+    {
+      "analysisAddress": "0x202e650",
+      "originalFileOffset": "0x2c4b4",
+      "originalByte": "0xb0",
+      "decodedOffset": "0x27ce6"
+    },
+    {
+      "analysisAddress": "0x202e4d8",
+      "originalFileOffset": "0x2c324",
+      "originalByte": "0xf0",
+      "decodedOffset": "0x27b6e"
+    }
+  ],
+  "packetLayout": {
+    "reportIdOffset": 0,
+    "opcodeOffset": 1,
+    "replyStatusOffset": 2,
+    "countOffset": 5,
+    "dataStartOffset": 6,
+    "checksumOffset": 16,
+    "acceptance": "reportID8, interface1, 17byte data stage, sum(all17) mod256=0x55",
+    "validator": "0x0202b790",
+    "replyChecksum": "0x02026df8"
+  },
+  "selectedCommands": [
+    {
+      "opcode": "0x14",
+      "requestCountAtByte5": 10,
+      "inputDataOffsets": [
+        6,
+        15
+      ],
+      "ram": "0x28003745..0x2800374e",
+      "behavior": "set ten-byte state block",
+      "writer": "0x0202e5d0",
+      "nvAddress": "0x77000",
+      "recordBytes": 12,
+      "checksum": "sum(record) mod256 = 0x55"
+    },
+    {
+      "opcode": "0x15",
+      "behavior": "read ten-byte state block",
+      "replyCount": 10
+    },
+    {
+      "opcode": "0x23",
+      "behavior": "set byte from request[6]",
+      "ram": "0x28003895",
+      "writer": "0x0202e588",
+      "nvAddress": "0x76000",
+      "recordBytes": 4,
+      "checksum": null
+    },
+    {
+      "opcode": "0x24",
+      "behavior": "read byte",
+      "ram": "0x28003895"
+    },
+    {
+      "opcode": "0x25",
+      "behavior": "set byte from request[6]",
+      "ram": "0x28003896",
+      "writer": "0x0202e588",
+      "nvAddress": "0x76000",
+      "recordBytes": 4,
+      "checksum": null
+    },
+    {
+      "opcode": "0x26",
+      "behavior": "read byte",
+      "ram": "0x28003896"
+    },
+    {
+      "opcode": "0x05",
+      "requestCountAtByte5": 2,
+      "behavior": "state=1, request flag, countdown=20000, candidate/filter data",
+      "interpretation": "association-like, inferred"
+    },
+    {
+      "opcode": "0x06",
+      "behavior": "read state and derived countdown"
+    }
+  ],
+  "associationEvidence": {
+    "interpretation": "association/pairing-like, inferred",
+    "candidateLoop": "0x0202f288",
+    "matchingResponseSetsState": 3,
+    "timeoutSetsState": 2,
+    "stateAddress": "0x280037b8",
+    "countdownValues": [
+      20000,
+      250
+    ],
+    "countdownTimeUnit": "unknown",
+    "matchedResponseRecordWriter": "0x0202e650",
+    "matchedResponseRecordAddress": "0x7a000",
+    "conditionalPeerRecordWriter": "0x0202e4d8",
+    "conditionalPeerRecordAddress": "0x7b000",
+    "entryCallerResolved": false
+  },
+  "scopeLimits": [
+    "Static startup reconstruction is not live enumeration or RAM observation.",
+    "No user-facing labels assigned to anonymous persistent state fields.",
+    "Association interpretation remains inferred; no successful physical pairing or RF specification.",
+    "GET_REPORT6 constructs9bytes then clamps request length while descriptor declares8total; runtime impact unknown.",
+    "Shared setup-handler noncontiguous body and decompiler boundary warnings retained; narrow instruction evidence grounds claims.",
+    "Copied RAM code and BSS not mapped; functions calling these regions remain incomplete.",
+    "Native static persistence calls do not establish hardware write success or exact flash part.",
+    "No firmware/vendor execution,HID,flashing,pairing or production edits."
+  ],
+  "ownedSessions": {
+    "sessions": [
+      {
+        "execSession": 64862,
+        "target": "round3/pulsar-5501-app-seeded.elf",
+        "reaClose": {
+          "ok": true,
+          "value": null
+        },
+        "ptyExited": true,
+        "exitCode": 0
+      },
+      {
+        "execSession": 3385,
+        "target": "pulsar-initialized-analysis.elf",
+        "reaClose": {
+          "ok": true,
+          "value": null
+        },
+        "ptyExited": true,
+        "exitCode": 0
+      }
+    ],
+    "executionLimits": [
+      "No firmware execution",
+      "No vendor program execution",
+      "No HID traffic",
+      "No flashing"
+    ]
+  },
+  "evidenceFiles": [
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/hid-interface-0.bin",
+      "bytes": 87,
+      "sha256": "57ba4a24f985a806132a04fea06bec3026cb69b12c957a1737a64507148fa968"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/hid-interface-1.bin",
+      "bytes": 239,
+      "sha256": "4b4a5ea467cd188935c15c8696f755d83cb71360e30c3d5f81767efe4c2dd4b3"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/hid-interface-2.bin",
+      "bytes": 57,
+      "sha256": "d93ac389999ae165e524322d026cb53554ea93c6769dd42ee5ed7f22bea7ab53"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/initialized-28002800.bin",
+      "bytes": 1232,
+      "sha256": "08b5ae6b5f38b37ae15c2530cf1ec18c1a1c244899710e576654bf02cd9261d9"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/initialized-data.json",
+      "bytes": 20543,
+      "sha256": "3ed9a9eb206a1a6d2c697420acc0f663922ce608b6b64f7b25a931050e2c96dc"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/inspect_descriptors.py",
+      "bytes": 2310,
+      "sha256": "138d4627937e36a252836bb0a2fca24aa01bb37d38db3a44d3ee919511278f89"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/make_analysis.py",
+      "bytes": 2654,
+      "sha256": "3322d97e2ec19d6ae61c3441e7aff9443dc985a87c2ec2055841837dfbc92559"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/owned-sessions.json",
+      "bytes": 572,
+      "sha256": "791c366f7a4375fdf5bb76a2135fb8b22ed9a3e3d2a77baccb2491ef889c7f25"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/pulsar-flash-seeded.elf",
+      "bytes": 198848,
+      "sha256": "3248f5758af12c494735bb0dc8d5689b6f32f1a2b716e4d0659190dfd3f0f1a6"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/pulsar-flash-seeded.provenance.json",
+      "bytes": 2473,
+      "sha256": "dd83ec0acb8f50dd5d018e6daa333bb8394941942db779c61a31ee304e5fd449"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/pulsar-initialized-analysis.elf",
+      "bytes": 200432,
+      "sha256": "15b627eb372437bdad181260cc0d3a8919a742911bcf62866c267d18fcca1b8a"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/pulsar-initialized-analysis.provenance.json",
+      "bytes": 2304,
+      "sha256": "afca46d9c148dda0010aac3b20cb308f87848d3e720b7012ddce7c7cd28a8bb7"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02025b20.json",
+      "bytes": 32864,
+      "sha256": "897d6a92374c0ae290aa9e0a7815bbf81451737a57732d1e2f4fdf71cfa835e5"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202659c.json",
+      "bytes": 164258,
+      "sha256": "e6c17afc1257b38b0f3b0435c599a12d4157e6c08c9d51f92d3ee992275d7735"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x020265dc.json",
+      "bytes": 73654,
+      "sha256": "4e3e510977147bb7397dfca6c2faba319be297f60bb940d0d425fad0f827cd5e"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x020265de.json",
+      "bytes": 258712,
+      "sha256": "5c6e7473b852b6eaf31d5855872528adb89dcee4b0d49c599b2351d3d2d780ff"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028ba8.json",
+      "bytes": 385776,
+      "sha256": "bff940ad5ef899a2e39cd35da743bfdad99098c3fae3740ce00aea3dda00dd61"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028d94.json",
+      "bytes": 338,
+      "sha256": "d864a5e5f9a002c318a5ec7acd555fbc58102223cf9df263126767b4378d788a"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028dc0.json",
+      "bytes": 338,
+      "sha256": "8e8edb649d50608e99be72d27e9e852412e8d40fab2e614032c643e24e7170bd"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028dec.json",
+      "bytes": 338,
+      "sha256": "bad1481cba06f959045a70df2183a19a3cc64f9591859f6818c97b611d9d4ac1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02028e18.json",
+      "bytes": 338,
+      "sha256": "8fb25e717ac11c014852bad3608c883485370406b18766d83110b6bd6b4d0b5a"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x020291e0.json",
+      "bytes": 1967610,
+      "sha256": "f7444a6ee789e94038c93d7b35d0d8b8efd653b460dc922153ba6e02965c0a76"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202b790.json",
+      "bytes": 251548,
+      "sha256": "cd69f9df728924d506de78e5a2756a3c372277b38aa9353568abee8c818bdb00"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202bbbc.json",
+      "bytes": 3396728,
+      "sha256": "bdc82bbe9bd7c2ecff860580ebf3ad99a7724e9d4259b37cbafa40d4e221b90c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202c124.json",
+      "bytes": 108144,
+      "sha256": "02e723c93c123410f735d221591641d3e21391156321a865cf5f5fa6882fed14"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202c154.json",
+      "bytes": 78520,
+      "sha256": "36f29bbed23455886562c2d73974d2202906d71d4e35643dcfc5c1c1fef6c8db"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202c970.json",
+      "bytes": 1525866,
+      "sha256": "de65d6dc20ed359270f8e9f94d55a089fd0c3321add75d1ccc710e359b9bd38d"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202d290.json",
+      "bytes": 302666,
+      "sha256": "8ed04ecbc318d45fe410064e0828578ad041d950668c7b386c2fc9871bc0a7ce"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202d324.json",
+      "bytes": 1439034,
+      "sha256": "2a52438b2f9eaaabbe30e6c3cfd4e93afd5da475e24542f0c287736a71e67b70"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202d4b0.json",
+      "bytes": 333564,
+      "sha256": "4dc04cdb964d85dbdfd088bc71d913cae8a53fbfc3347104d9faed4642d02026"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202d594.json",
+      "bytes": 72868,
+      "sha256": "6c3a44099f73a648ec115b8f0441a5a2392d6b9a2f4c68b0d1b428e83cf1cf1b"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202e244.json",
+      "bytes": 71672,
+      "sha256": "e08d000588fc6319fa621df26531ec0f1c1ccff6908b2f0b4b2cfa9e68fb6fd4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202e284.json",
+      "bytes": 98098,
+      "sha256": "354bf264d787b22b70abf537f562ebc883968183254e213b581f2af60f1512a8"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202f00c.json",
+      "bytes": 74544,
+      "sha256": "31d8d386040b73445942e6f4ed3f0a96f056cf106a27dc8217f7559ec0a7894c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202f164.json",
+      "bytes": 540618,
+      "sha256": "6c47458391e9748edbd0469c01acddc365ae93346451b6941e7f8b3f4d770f54"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x0202fa74.json",
+      "bytes": 338,
+      "sha256": "ac8058ab59ec8172e1ecfae4f4732f19f670b799b2313531eff623ae651d4869"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02031b7c.json",
+      "bytes": 1182538,
+      "sha256": "28e5fa61c1863b8f22e4666031a5d0a62041515fb3b23abaff9afe642a41aa78"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02033912.json",
+      "bytes": 338,
+      "sha256": "e3c9980f8fea2ccd82d9c5265fa89262c83a4145171989014edec40463fb584f"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea/function-0x02033922.json",
+      "bytes": 338,
+      "sha256": "0479e8febe9e52cd030f2bae706e64f3fbaf83db649786f35e2bec22f2b5659a"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/callers-association-loop.json",
+      "bytes": 3139,
+      "sha256": "2c4942ca0648e21697de4dce8ed39850510b4f8a60ca547c6c67b23fcdc3c0d9"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/callers-checksum.json",
+      "bytes": 3299,
+      "sha256": "4d87e42ec4ea796ebec00f337f62178414d5aba4720bc84d1d2e7fffc10141c4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/callers-command-dispatch.json",
+      "bytes": 3223,
+      "sha256": "284afe6b3deda5c529a8d7ea15c005cefd414d28b0a61e601d81b62d128a9813"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/callers-nv-read.json",
+      "bytes": 3337,
+      "sha256": "9c6bae4439e20fd981cd3accc2fcf47eaad796fb655910d70ad88786f8c4855e"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/callers-persist-7b000.json",
+      "bytes": 3185,
+      "sha256": "032e8ba315523065685a951a7a12cfcae97af95d8bd833922d4767fe6ff27fa6"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/evidence-bundle.json",
+      "bytes": 58454979,
+      "sha256": "5d0e785b0615df2e9732285d7fd4a049e83a268e1833c2c9489a7d53e37b1856"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x020266f8.json",
+      "bytes": 239805,
+      "sha256": "feeb1badaa3a4c83694c58ac8cdeb2106265b2fbb95ca42e228c85cb8bf2b1be"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02026df8.json",
+      "bytes": 330585,
+      "sha256": "8511e11b1e43b256ab11e1fad42fa931c294b4dd054b6fb34bf4a7492d092f2b"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02027974.json",
+      "bytes": 9366045,
+      "sha256": "ae26234a3fb5612c82888531dffe81f0665f210ff02fb0c0a4e833fde5def0a9"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02027cdc.json",
+      "bytes": 7355921,
+      "sha256": "d2ec0a8fd840b08958dd3b8d35ec55336474352598f23f71d4aee93ea06852b2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028d40.json",
+      "bytes": 14799,
+      "sha256": "234f3e58eff4785e394818a16faaa4a10479ca842f4a69562b8414298cc89ff2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028d44.json",
+      "bytes": 14799,
+      "sha256": "1948fc8719fb28554a9624d9164109db3a240897653ba2007843bf53a7f3f5de"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028d48.json",
+      "bytes": 17753,
+      "sha256": "ab18d7d851db0a0cdf9128337a5abaaacd9bc0387f55bbf0ceed77774c0a7958"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028d94.json",
+      "bytes": 90689,
+      "sha256": "4354bc5ef03ab6e64e6e36e015e3085e251c6996e30fd3c9d8642e246f60a0c8"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028dc0.json",
+      "bytes": 360127,
+      "sha256": "4b2969d743656c04b8a12409bd8078d86c844d8845ee6d7c5e214bbf25d5077c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028dec.json",
+      "bytes": 17761,
+      "sha256": "5866b79b152bcbf6a149143a2177cfbd98051170b44eb7f19dda15984504b617"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028e18.json",
+      "bytes": 17761,
+      "sha256": "4fea807bbe2753bdb671cec5b59580970168d020288ced67ce2af24ef61f360d"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028e38.json",
+      "bytes": 346663,
+      "sha256": "b4b073b6013f008ad817de48ec3bf39dc58010d93e9bb61ade088c8cf9f4eafa"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02028f00.json",
+      "bytes": 615039,
+      "sha256": "b728f686ac6b3ff8cc853cced2af6ee7f74028ed1fc3973e8fe780590ed4a7c1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02029834.json",
+      "bytes": 511163,
+      "sha256": "31411a4110f3d41ee82726fe125f1b8250853cbdb9ef17d84a15ef4963cbdb7b"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202995c.json",
+      "bytes": 3850581,
+      "sha256": "36c74596723c22860c09cd70745646106b6289cd57751be3ad3fa21ff3e1d016"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202af00.json",
+      "bytes": 8404375,
+      "sha256": "134f67c90c4dddbceced6ee03602a7c8d35ef5202a82eea733d493abecf41a0e"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202b628.json",
+      "bytes": 438199,
+      "sha256": "c159a8c25c4be51b36051b3b31a09726b4328afb15e72bfd69ecf0bdf8268515"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202dfdc.json",
+      "bytes": 1794297,
+      "sha256": "36c6f30d0b7a0b999b0425626f7860a91dec4f26d73fcb5869c43fa1851ff2f6"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202e4d8.json",
+      "bytes": 314925,
+      "sha256": "5eab45b129682523a18f351d87a9b54a9401d83be42137fb1581ca6fc8db78d0"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202e588.json",
+      "bytes": 100969,
+      "sha256": "d5672de89c8e224a41d5ec8b14bed41737854833c1ee6b9d541402e098444020"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202e5d0.json",
+      "bytes": 283185,
+      "sha256": "06eeb66ca8bbac047f7a77691e0d8577cff1aa60eebafd65cbdaea226d0025b5"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202e650.json",
+      "bytes": 114127,
+      "sha256": "88a92dcc26f46bb26b695d39b557545d1aecde56423f584ee60fe85c9e1c00d4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202ec70.json",
+      "bytes": 179707,
+      "sha256": "a950c15f19d55879ea3926ba5481d6ee1391437aaef0c703950c3474bd5dd961"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202f288.json",
+      "bytes": 4406635,
+      "sha256": "e2069759f844a2bd740cd244a139760b5a2e6b85c10ae006a3111073d5811931"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x0202fa74.json",
+      "bytes": 15518095,
+      "sha256": "76993e245b7e40ca1798bb7d33af4686c71492a6d83e290b564d13452d9c6a03"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02033912.json",
+      "bytes": 56129,
+      "sha256": "77bacaedf271cd3e96c1a1832f582097ef08e3297a5b0c1e35ab2cfde3928e3c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/function-0x02033922.json",
+      "bytes": 49421,
+      "sha256": "a65f23a74ce139aba92875d7b98312ddc875e86cc077e5e9a508e70de9f4f3ac"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/xrefs-command-ready.json",
+      "bytes": 3368,
+      "sha256": "a372009f0255e663b61321c7256170fe8b4f7c578d16ff9cf52e66448f19d191"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/xrefs-descriptor-table.json",
+      "bytes": 3292,
+      "sha256": "c0b1c91c429874284b5e3e13ac19740d6f21ad7228f83ed5ff78e94665af15a6"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/xrefs-report-buffer.json",
+      "bytes": 3444,
+      "sha256": "f8fb4ac54e45b4e3572c123667ecef1467ead9a9ca906d56f57556e221109d4a"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea-initialized/xrefs-state-3895.json",
+      "bytes": 3710,
+      "sha256": "668cacc6baf6e8bdeec16393104993b33e1b486c567f2acb933d9a39299f165c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea_batch.mjs",
+      "bytes": 1637,
+      "sha256": "077d435b1c7b2b6cc6f538b65d9b25ee92b2144961672d8afa065200a73faabb"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/rea_query.mjs",
+      "bytes": 2004,
+      "sha256": "2c61d628857e580a4323b7049414e5597c3990ecc20216069768a4083e71640b"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/reconstruct_init.py",
+      "bytes": 2516,
+      "sha256": "cc1ee6f4b506b041c728adaa6885df1de2e882dae6ed63b091f195a37f705be5"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/selected-assembly.json",
+      "bytes": 17494,
+      "sha256": "a49f5c2fcdc1dd5a8e81b7cd5d3bd171d5249e3cad928ad1d12f3529bfbed960"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/source-validation.json",
+      "bytes": 4052,
+      "sha256": "5f5a116658f42b892525a94a1c3bc871b90b0928eaab217ee16dc2cccf0c8af4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/pulsar/usb-descriptors.json",
+      "bytes": 10166,
+      "sha256": "67286c89e5aeb8b6854b93460f55bcc89c33df348a54f23b7e4ff188e24adc33"
+    }
+  ],
+  "report": {
+    "path": "docs/reverse-engineering/pulsar-receiver-native-20261016.md",
+    "bytes": 8931,
+    "sha256": "ef04d727f9b3464d5d211f3b6c8ef30331258531f741b3d5a21e9ab11a1cd5d6"
+  },
+  "priorEvidenceHashReferencesValidated": 26
+}

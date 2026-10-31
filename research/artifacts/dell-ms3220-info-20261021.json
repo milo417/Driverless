@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Dell MS3220 wired 413c:250e identity-only",
+  "hardwareVerified": false,
+  "source": {
+    "decision": "source-supported fail-closed runtime gate; no browser device admitted or tested",
+    "sourceVersion": "Dell Peripheral Manager 1.6.3 A00-00",
+    "sources": [
+      {
+        "path": ".mouselab-local/brand-acquisition-20260912/dell/packages/DPeM_DN6V3_1.6.3_WN64_A00.exe",
+        "sha256": "46d50c002299979e80238022046d11fa93be566f5083c95381060fdc1624e7e4",
+        "role": "original Dell installer; retained without execution"
+      },
+      {
+        "path": ".mouselab-local/brand-acquisition-20260912/dell/static/dpem-archive-list.txt",
+        "sha256": "59f8852ed45e5beb3362f7c26d79068e8b6fabdad2fa8c858404cbd540323752",
+        "role": "original NSIS archive listing"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/DPMService.exe",
+        "sha256": "e77e577855907eb60e7978daec1ca70e78645e6ecac4350d5507f13e5a8172af",
+        "role": "inert extracted service PE, native enumeration and caps"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/Plugins/com.dell.DPM.Plugin.PhysicalDevice.Wired/com.dell.DPM.Plugin.PhysicalDevice.Wired.dll",
+        "sha256": "8e2bd97e3a4244a5a398cd1bffe2e1d382cbd8a34121044f3f40a49dbf02d5a1",
+        "role": "inert extracted native wired transport"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/Plugins/com.dell.DPM.Plugin.LogicalDevice.MS3220/com.dell.DPM.Plugin.LogicalDevice.MS3220.dll",
+        "sha256": "5cbb0be861d1422ac08d566a143c59595159510010a6cf24edcd17dbd88e5092",
+        "role": "inert extracted native logical plugin; label alone is not descriptor proof"
+      }
+    ],
+    "primaryReferences": [
+      {
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/hidclass/ni-hidclass-ioctl_hid_get_feature",
+        "snapshotPath": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/ms-ioctl-hid-get-feature.html",
+        "sha256": "0086908f55c91818479df07e774667193aa30862a0af4dd29d17f1bf83b835e3",
+        "readAtUtcDate": "2026-10-21"
+      },
+      {
+        "url": "https://hid.spec.whatwg.org/#dom-hiddevice-receivefeaturereport",
+        "snapshotPath": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/webhid-spec.html",
+        "sha256": "6cb359dae15fe9d9b600e2433200a1c51617c3f78ce59f6144d2a109556eb62b",
+        "readAtUtcDate": "2026-10-21"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/WICG/webhid/main/blocklist.txt",
+        "snapshotPath": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/webhid-blocklist.txt",
+        "sha256": "e0b3c7178d819b49a70998ad050cb90315a0530a4486d4b780e3c82e8987c672",
+        "readAtUtcDate": "2026-10-21"
+      }
+    ],
+    "embeddedMetadata": {
+      "source": "service",
+      "zlibFileOffset": "0x117528",
+      "compressedLength": 1827,
+      "uncompressedLength": 29427,
+      "snapshotPath": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/MetaData.json",
+      "sha256": "8d56d5a9f5973cdcf3c582254d5ab7efaa1c4002c7d34cfd6d5ee76a02ae752e",
+      "pluginId": "com.dell.DPM.Plugin.LogicalDevice.MS3220",
+      "hardwareId": {
+        "vid": 16700,
+        "pid": 9486
+      },
+      "modelId": "Morty"
+    },
+    "byteAnchors": [
+      {
+        "source": "wired",
+        "virtualAddress": "0x18000334b",
+        "fileOffset": "0x274b",
+        "bytes": "b208",
+        "meaning": "frame byte zero is report ID 8"
+      },
+      {
+        "source": "wired",
+        "virtualAddress": "0x180002cb0",
+        "fileOffset": "0x20b0",
+        "bytes": "41b001",
+        "meaning": "identity transaction calls frame builder with command byte 1"
+      },
+      {
+        "source": "wired",
+        "virtualAddress": "0x1800034d3",
+        "fileOffset": "0x28d3",
+        "bytes": "ba91010b00",
+        "meaning": "IOCTL_HID_SET_FEATURE 0xb0191"
+      },
+      {
+        "source": "wired",
+        "virtualAddress": "0x1800037d2",
+        "fileOffset": "0x2bd2",
+        "bytes": "ba92010b00",
+        "meaning": "IOCTL_HID_GET_FEATURE 0xb0192"
+      },
+      {
+        "source": "wired",
+        "virtualAddress": "0x18000293b",
+        "fileOffset": "0x1d3b",
+        "bytes": "c7452f3f52c58666c74533b7b8",
+        "meaning": "six-byte identity signature initializer"
+      },
+      {
+        "source": "wired",
+        "virtualAddress": "0x180004f83",
+        "fileOffset": "0x4383",
+        "bytes": "440fb74642",
+        "meaning": "observed PID passed in R8 to logical-device factory"
+      },
+      {
+        "source": "wired",
+        "virtualAddress": "0x180004f88",
+        "fileOffset": "0x4388",
+        "bytes": "0fb75640",
+        "meaning": "observed VID passed in RDX to logical-device factory"
+      },
+      {
+        "source": "service",
+        "virtualAddress": "0x14007aabc",
+        "fileOffset": "0x79ebc",
+        "bytes": "6683f801",
+        "meaning": "usage equals 1"
+      },
+      {
+        "source": "service",
+        "virtualAddress": "0x14007aac6",
+        "fileOffset": "0x79ec6",
+        "bytes": "b801ff0000",
+        "meaning": "usage page equals ff01"
+      },
+      {
+        "source": "service",
+        "virtualAddress": "0x14007ab50",
+        "fileOffset": "0x79f50",
+        "bytes": "6683fb08740a6683fb12",
+        "meaning": "feature report ID 8 or 0x12"
+      },
+      {
+        "source": "service",
+        "virtualAddress": "0x14007ab65",
+        "fileOffset": "0x79f65",
+        "bytes": "6683e810b9efff0000",
+        "meaning": "FeatureReportByteLength equals 16 or 32"
+      }
+    ]
+  },
+  "parentNativeReview": {
+    "functions": [
+      "0x180002830",
+      "0x180002c90",
+      "0x1800032f0",
+      "0x180003470",
+      "0x180003770"
+    ],
+    "provider": "Ghidra 12.1.2 through REA",
+    "evidenceSha256": "a93954a4144d1dbf66e1d5a72d848bae9abac7e05499cde363e4fcc8a63da2aa",
+    "snapshotSha256": "879e3204018b5e6e99010c3754d22746443ba929d5a4b7c9a8c665b3e0b3b375",
+    "additionalObservation": "SET waits 10ms before returning; browser query preserves this delay before GET"
+  },
+  "contract": {
+    "usagePage": 65281,
+    "usage": 1,
+    "featureReportId": 8,
+    "webHidPayloadBytes": 31,
+    "requestFullHex": "0801000000000000000000000000000000000000000000000000000000000000",
+    "replyFullBytes": 32,
+    "signatureOffset": 5,
+    "signatureHex": "3f52c586b7b8",
+    "firmwareWord": "little-endian bytes2..3; raw encoding only",
+    "capabilityByte": 4,
+    "repeatPolicy": "compare all32 bytes across two identity queries",
+    "shortReplyPolicy": "reject31-byte view, never prepend synthesized report ID",
+    "uncertainTransaction": "quarantine same HID object after query cancellation, timeout, malformed reply or transport failure"
+  },
+  "sourcePins": {
+    "lib/protocols/dell-ms3220-info-session.ts": "184551f635b4e9fbe3a692b2121e498b4b67e852fbbfedf64323280457ff2a57",
+    "lib/protocols/dell-dpem-163-codec.ts": "dfe1e7a5587f99de610050fa6d35b9f4ba783f8e4b3ae336a74b2322bfecab22",
+    "tests/hid-dell-ms3220-info.test.mjs": "53264fd61b5ab5640e58edf0e7234036e012cb6e3ffbf324dc693ff3b85c8ebc",
+    "tests/helpers/dell-ms3220-info-device.mjs": "bcb32db25dc571c8cf4978ac0461432edfb2b13a7597d947af138ff6216c5c0d"
+  },
+  "validation": {
+    "initialDedicatedPass": 31,
+    "types": "PASS after shared integration",
+    "lint": "PASS0errors0warnings after shared integration",
+    "sourceVerifier": "5 artifact hashes, embedded mapping,3 reference hashes,11 anchors passed",
+    "registeredIntegration": {
+      "firstRun": {
+        "passed": 96,
+        "failed": 2,
+        "reason": "Catalog all-candidate synthetic descriptor helper lacked the new Dell endpoint."
+      },
+      "rerun": {
+        "passed": 52,
+        "failed": 0,
+        "scope": "Dedicated32 plus catalog20 after adding the actual Feature8 descriptor to existing helper."
+      }
+    },
+    "independentRuntimeReview": {
+      "finding": "No demonstrated correctness defect or source-admission blocker",
+      "syntheticCases": 30,
+      "nativeChecks": 16,
+      "originalSpans": 5,
+      "verifiedPins": 30,
+      "parentSyntheticReplay": "PASS",
+      "parentNativeReplay": "PASS",
+      "releaseSha256": "1fd75332d862a78dde18a06c4f1cb09c70d44f2b504ff4ff68b50dc97a73b7f7",
+      "sourcePins": [
+        {
+          "path": "lib/protocols/dell-ms3220-info-session.ts",
+          "sha256": "184551f635b4e9fbe3a692b2121e498b4b67e852fbbfedf64323280457ff2a57",
+          "size": 10836
+        },
+        {
+          "path": "lib/protocols/dell-dpem-163-codec.ts",
+          "sha256": "dfe1e7a5587f99de610050fa6d35b9f4ba783f8e4b3ae336a74b2322bfecab22",
+          "size": 5273
+        },
+        {
+          "path": "lib/protocols/hid-close.ts",
+          "sha256": "02a935643794a97637693d317c8cc77e57301956fb96be6419fe92570b2ab4a8",
+          "size": 1950
+        },
+        {
+          "path": "tests/helpers/dell-ms3220-info-device.mjs",
+          "sha256": "bcb32db25dc571c8cf4978ac0461432edfb2b13a7597d947af138ff6216c5c0d",
+          "size": 1556
+        },
+        {
+          "path": "tests/hid-dell-ms3220-info.test.mjs",
+          "sha256": "53264fd61b5ab5640e58edf0e7234036e012cb6e3ffbf324dc693ff3b85c8ebc",
+          "size": 12767
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/REPORT.md",
+          "sha256": "20262626f2289677c61f34539c4f047484f13b5a038adaa9021c05fa15a85457",
+          "size": 9088
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/evidence.json",
+          "sha256": "b97ab0646bb8bc812502d0e91327c83d227af3772cc69d49e243f757a1fec0c2",
+          "size": 4909
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/dell-direct-admission/verify.py",
+          "sha256": "d43813ddeaf4fb3d9255f3a5684d0d216e629cc5851421813abdf168ed528827",
+          "size": 2893
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/dell-parent-native/evidence.json",
+          "sha256": "a93954a4144d1dbf66e1d5a72d848bae9abac7e05499cde363e4fcc8a63da2aa",
+          "size": 3273949
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/dell-parent-native/snapshot.json",
+          "sha256": "879e3204018b5e6e99010c3754d22746443ba929d5a4b7c9a8c665b3e0b3b375",
+          "size": 6541466
+        }
+      ],
+      "negativeControl": "Matching stale identities are accepted; no physical freshness or firmware authenticity claim."
+    },
+    "ui": {
+      "status": "pass",
+      "scenes": [
+        {
+          "firmwareWord": 0,
+          "capabilityByte": 0,
+          "display": "0x0000 (raw word)",
+          "queries": 2,
+          "settingsCalls": 0
+        },
+        {
+          "firmwareWord": 4660,
+          "capabilityByte": 165,
+          "display": "0x1234 (raw word)",
+          "queries": 2,
+          "settingsCalls": 0
+        },
+        {
+          "firmwareWord": 65535,
+          "capabilityByte": 255,
+          "display": "0xffff (raw word)",
+          "queries": 2,
+          "settingsCalls": 0
+        }
+      ],
+      "sourceHashes": {
+        "lib/protocols/registry.ts": "8a267b72b607ebae816f2a28f84a6cbab78187ca08528660f3b16049b12cb094",
+        "lib/protocols/adapter-metadata.ts": "5269d3fa8476742ca22506e80e5db6d01ac3513c30375f1505e93867efabe62e",
+        "lib/protocols/dell-ms3220-info-session.ts": "184551f635b4e9fbe3a692b2121e498b4b67e852fbbfedf64323280457ff2a57",
+        "lib/protocols/dell-dpem-163-codec.ts": "dfe1e7a5587f99de610050fa6d35b9f4ba783f8e4b3ae336a74b2322bfecab22",
+        "tests/helpers/dell-ms3220-info-device.mjs": "bcb32db25dc571c8cf4978ac0461432edfb2b13a7597d947af138ff6216c5c0d",
+        "components/hardware-session.tsx": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+        "components/mouse-controls/hardware-controls.tsx": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac",
+        "components/mouse-controls/hardware-settings.tsx": "04d7b072d66bb54277d7fd158a921510a446f929cf2975de0295e5e69c26b74c"
+      },
+      "hardwareIO": false,
+      "browserE2E": false,
+      "environment": "Actual registered runtime to actual React controls/telemetry; SSR and mounted jsdom"
+    },
+    "inventoryPass": 46,
+    "parentLogs": {
+      "parent-native.log": "7442fe82a1af4f4bd9548f0f077c84fd8c1cdd196993baa8b49504e0a2c8925a",
+      "parent-replay.log": "442eb9493b8da8a95c89a4e9848543d3495f85394fde2303c417d927bae337fe",
+      "integration-rerun.tap": "b372051cd68049e3247f38dafb242e97254083d977f5729a7598b2fb7a29b439",
+      "inventory.tap": "6fab8d0322fedcd4a73dea602cba00c1f46e317db9b63a8d5c6a3893fdc010b5"
+    }
+  },
+  "limitations": [
+    "No real MS3220 descriptor or browser response captured.",
+    "Actual top-level FF01/1 Feature8 and32-byte reply must pass at runtime.",
+    "Original host code is not proof of device firmware purity.",
+    "No DPI, polling, battery, settings, pairing or firmware operations."
+  ]
+}

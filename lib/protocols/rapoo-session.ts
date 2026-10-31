@@ -1,10 +1,8 @@
+export { matchRapooAdapter } from './rapoo-match';
 import type { HidApi, HidDevice } from '../hid';
 import { createHidCloser } from './hid-close';
-import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
-import {
-  getRapooCandidate, getRapooTransport, RAPOO_DECLARATIONS_SOURCE, RAPOO_DPI_SOURCE,
-  RAPOO_POLLING_SOURCE, RAPOO_SOURCE, type RapooCandidate,
-} from './rapoo-candidates';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
+import { getRapooCandidate, getRapooTransport, type RapooCandidate } from './rapoo-candidates';
 import {
   applyRapooPatch, decodeRapooAck, decodeRapooRead, decodeRapooSettings,
   encodeRapooRead, encodeRapooWrite, planRapooChange, RAPOO_FEATURE_REPORT_ID,
@@ -21,15 +19,6 @@ interface RapooDevice extends HidDevice {
 }
 const OWNERS=new WeakMap<object,symbol>();
 class StaleRapooSettings extends Error {}
-
-export function matchRapooAdapter(device:HidDevice):RuntimeAdapterMatch|null {
-  const candidate=device&&getRapooCandidate(device.vendorId,device.productId);
-  return candidate&&getRapooTransport(device)?{
-    adapterId:'rapoo-vt-config',model:candidate.model,vendorId:candidate.vendorId,productId:candidate.productId,
-    connection:'wired',discovery:'protocol-handshake',hardwareVerified:false,writeMode:'experimental-device',
-    evidence:[RAPOO_SOURCE,RAPOO_DECLARATIONS_SOURCE,RAPOO_DPI_SOURCE,RAPOO_POLLING_SOURCE],
-  }:null;
-}
 
 class Session extends EventTarget implements MouseSession {
   private readonly token=Symbol('rapoo-session');
@@ -158,7 +147,7 @@ class Session extends EventTarget implements MouseSession {
         dpiStages:stages,pollingRateHz:config.pollingRate},
     };
     this.displayed=structuredClone(snapshot);
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected();return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{
     if (!this.owned) {

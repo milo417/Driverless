@@ -1,0 +1,487 @@
+{
+  "date": "2026-10-21",
+  "status": "source-derived independent Prime+ native contract; no hardware",
+  "sourceUrl": "https://engine.steelseriescdn.com/SteelSeriesGG118.0.0Setup.exe",
+  "scope": {
+    "vendorId": 4152,
+    "productId": 6188,
+    "firmware": "1.0.16+c4f2004",
+    "excludedPids": [
+      6189,
+      6190,
+      6221
+    ],
+    "controls": [
+      "current DPI",
+      "enabled DPI stage values",
+      "complete 1..5 linked DPI stages",
+      "active DPI stage",
+      "polling rate"
+    ],
+    "excludedControls": [
+      "OLED",
+      "LOD",
+      "lighting",
+      "buttons",
+      "macros",
+      "firmware update"
+    ]
+  },
+  "originals": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111660/firmware-prime-plus-v1.0.16+c4f2004.bin",
+      "bytes": 47104,
+      "sha256": "9a31a6952db2895fb5cd4b355db54ecd8031c13dfc94043f7d6a9448d0bda815"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111660/version.json",
+      "bytes": 76,
+      "sha256": "82822b6e2ae3e68b212d0539c5f7b4e05708c7fb3cc0014df85efe56db918ee0"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_plus.scm",
+      "bytes": 5588,
+      "sha256": "83508f89f1bc96d4b9e67d48caf92d7dd794660a9de75f5fa9c61d82c1de97c9"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_base.scm",
+      "bytes": 33749,
+      "sha256": "a6518e136709ef8c2c73248882c63ab9b912de94482f6a08b4f8f0c4c4646cf4"
+    }
+  ],
+  "runtimeBase": "0x8005400",
+  "usb": {
+    "deviceOffset": "0xad54",
+    "configurationOffset": "0xad68",
+    "controlReportOffset": "0xb1c0",
+    "controlReportHex": "06c0ff0901a10106c1ff150026ff00750809f09540810209f19540910209f2968202b102c0",
+    "interface": 0,
+    "inputEndpoint": "0x81",
+    "reportId": 0,
+    "inputBytes": 64,
+    "outputBytes": 64,
+    "featureBytes": 642
+  },
+  "commands": {
+    "03": {
+      "get": "0x800b8d4",
+      "set": "0x800b8b4"
+    },
+    "05": {
+      "get": "0x8009728",
+      "set": "0x80096b4"
+    },
+    "08": {
+      "get": "0x8007544",
+      "set": "0x8009684"
+    },
+    "01": {
+      "get": "0x8009cb8",
+      "set": "0x8009cb8"
+    },
+    "10": {
+      "get": "0x800b9e4",
+      "set": "0x8007544"
+    },
+    "7f": {
+      "get": "0x800761c",
+      "set": "0x800b87a"
+    },
+    "54": {
+      "get": "0x8007544",
+      "set": "0x80074f0"
+    },
+    "11": {
+      "get": "0x8007544",
+      "set": "0x8007514"
+    },
+    "12": {
+      "get": "0x8007544",
+      "set": "0x8007504"
+    },
+    "58": {
+      "get": "0x800b6d8",
+      "set": "0x800b800"
+    },
+    "57": {
+      "get": "0x80074e0",
+      "set": "0x80074c4"
+    },
+    "53": {
+      "get": "0x8007490",
+      "set": "0x8007868"
+    },
+    "61": {
+      "get": "0x800735c",
+      "set": "0x8007800"
+    },
+    "1b": {
+      "get": "0x8007338",
+      "set": "0x8007544"
+    },
+    "66": {
+      "get": "0x800734c",
+      "set": "0x80077d8"
+    },
+    "59": {
+      "get": "0x8007544",
+      "set": "0x800956c"
+    },
+    "5b": {
+      "get": "0x8007544",
+      "set": "0x800b690"
+    },
+    "5c": {
+      "get": "0x8007544",
+      "set": "0x800b670"
+    },
+    "5d": {
+      "get": "0x80073f0",
+      "set": "0x80073d8"
+    },
+    "5e": {
+      "get": "0x800b630",
+      "set": "0x800b5e0"
+    },
+    "5f": {
+      "get": "0x80073c0",
+      "set": "0x80073a8"
+    },
+    "60": {
+      "get": "0x800b5c0",
+      "set": "0x800b5a0"
+    },
+    "62": {
+      "get": "0x800b53c",
+      "set": "0x800b4e0"
+    },
+    "70": {
+      "get": "0x8007544",
+      "set": "0x8007534"
+    },
+    "6a": {
+      "get": "0x8007544",
+      "set": "0x8007784"
+    },
+    "52": {
+      "get": "0x8007544",
+      "set": "0x800a588"
+    },
+    "64": {
+      "get": "0x800b4a8",
+      "set": "0x800b4c4"
+    },
+    "67": {
+      "get": "0x80072fc",
+      "set": "0x80072e4"
+    },
+    "68": {
+      "get": "0x80072d0",
+      "set": "0x80072b4"
+    },
+    "69": {
+      "get": "0x80072a0",
+      "set": "0x8007288"
+    },
+    "6c": {
+      "get": "0x8007244",
+      "set": "0x8007228"
+    },
+    "6d": {
+      "get": "0x800720c",
+      "set": "0x80071f2"
+    },
+    "20": {
+      "get": "0x8007450",
+      "set": "0x8007468"
+    },
+    "21": {
+      "get": "0x800740e",
+      "set": "0x8007400"
+    },
+    "22": {
+      "get": "0x800742e",
+      "set": "0x8007440"
+    },
+    "23": {
+      "get": "0x800741e",
+      "set": "0x8007544"
+    },
+    "63": {
+      "get": "0x8007324",
+      "set": "0x8007310"
+    },
+    "6b": {
+      "get": "0x8007274",
+      "set": "0x8007258"
+    }
+  },
+  "commandTableOffset": "0x9e78",
+  "commandTableAddress": "0x0800f278",
+  "nativeExcerpts": [
+    {
+      "name": "dpi-get",
+      "address": "0x800735c",
+      "fileOffset": "0x1f5c",
+      "length": 72,
+      "bytes": "114991f82a00107091f82b005070888d9070888d000ad070c88d1071c88d000a5071088e9071088e000ad071488e1072488e000a5072888e9072898e0120090ad1720c221a607047",
+      "sha256": "295066349334d7908f17282c2c68402c231419389efc86f1fb6aecf25b025a73"
+    },
+    {
+      "name": "dpi-set",
+      "address": "0x8007800",
+      "fileOffset": "0x2400",
+      "length": 100,
+      "bytes": "10b51c4643785a1e042a164a98bf82f82a3081788b4288bf82f82b100179c37803eb012393858379417901eb0321d185037ac17901eb03211186837a417a01eb03215186037bc17a01eb032192f82b30918602eb4302908dfff71aff00230120236010bd",
+      "sha256": "11d6eb81ddfa01ee53964f22a8d5627ca911a5e909fa906a9e1f75580b0ee9b8"
+    },
+    {
+      "name": "poll-get-set",
+      "address": "0x80073d8",
+      "fileOffset": "0x1fd8",
+      "length": 36,
+      "bytes": "437801205a1e032a9cbf024a82f83630704700bf38250020024b012093f8363013707047",
+      "sha256": "4f746f18374eeab6191618278baf9695af202a245f9acbddc91d2f5a3984c488"
+    },
+    {
+      "name": "active-get",
+      "address": "0x800734c",
+      "fileOffset": "0x1f4c",
+      "length": 12,
+      "bytes": "024b012093f82b3013707047",
+      "sha256": "41cbde642314224a04535b3f396d1ede89df385bb64bb411b4e2091c5d39db95"
+    },
+    {
+      "name": "active-set",
+      "address": "0x80077d8",
+      "fileOffset": "0x23d8",
+      "length": 36,
+      "bytes": "002108b542781960064b93f82a10914206d983f82b2003eb4203988dfff74cff012008bd",
+      "sha256": "b61bdc15bbb6f5a061320473848e160221114cad37eaa0237f9553a91be82e0c"
+    },
+    {
+      "name": "slot-get",
+      "address": "0x8007490",
+      "fileOffset": "0x2090",
+      "length": 48,
+      "bytes": "10b54078042811d8094991f82a40844294bf002401241430147001eb4001888850708988090a917003221a60012010bd",
+      "sha256": "6b4da5367755c41c59d72c1a473218e27f7a9be29710717850455d8b3cd1b2f6"
+    },
+    {
+      "name": "firmware-get",
+      "address": "0x800b9e4",
+      "fileOffset": "0x65e4",
+      "length": 24,
+      "bytes": "10b51046044940221c4603f09ffa40230120236010bd00bf",
+      "sha256": "e7342030218e930252c2249257683ad9b4dc1103929ebe4122a511561056b642"
+    },
+    {
+      "name": "firmware-copy-zero-padding",
+      "address": "0x800ef30",
+      "fileOffset": "0x9b30",
+      "length": 42,
+      "bytes": "70b50446013902b970bd234611f8015f561e03f8015b2db91444a342f4d003f8015bfae71c463246ede7",
+      "sha256": "8bd18200711ae30e724693c4ab77e5b4371eeae42902a0ebe474a322e9df147f"
+    },
+    {
+      "name": "save",
+      "address": "0x800956c",
+      "fileOffset": "0x416c",
+      "length": 10,
+      "bytes": "08b5fff713ff012008bd",
+      "sha256": "03863dd7c3403a0ae24b9765245dc686841e1b11a58fcc4dd704685d503841dd"
+    },
+    {
+      "name": "save-worker",
+      "address": "0x8009398",
+      "fileOffset": "0x3f98",
+      "length": 86,
+      "bytes": "f8b5154c94f8383313b900242046f8bd40f20120fff7d8ff05460028f5d04ff4ae610e48fcf7bafc0d4e94f8384330607cb140f20120fcf753fd0028e6d0094d4168ef6941f2c453a6f5ae522869b847dce72c46dae7",
+      "sha256": "de121b8e937dd02d602c22b469d19ab1183dba763f9e0bb2cf440b461cdfedcd"
+    },
+    {
+      "name": "dispatch",
+      "address": "0x800c090",
+      "fileOffset": "0x6c90",
+      "length": 112,
+      "bytes": "d4f8ec669eb3402700213a4617a802f0e5fe94f8e8361497002b00f08d8240f28223d5f8b02e149302f5217200234ff00c0894f8e802384f00f07f0c07f5477e08fb03f111f80e90e14540f08882000640f174823944d1f8207314ab31462f48b847003018bf0120002840f08082264b",
+      "sha256": "2ed679f8fcfab9d99975cae841cd8ebb733b78d6eda01b6f8e8edea8f019b397"
+    },
+    {
+      "name": "dispatch-normal-and-input",
+      "address": "0x800c5c8",
+      "fileOffset": "0x71c8",
+      "length": 90,
+      "bytes": "17aa77e56e49d5f8880088421ebfc5f88810012185f88c100c216a4801fb0303d3f824737de50133262b7ff46dad0023c4f8ec367fe50023c4f8ec36149b002b3ff479ad94f8e836002b7ff474ad402217a98120fdf79efb6de5",
+      "sha256": "8f059ec54be10f7ce6138d9cac66416252b8d489e55fb2532dbf9700d9cb7fdd"
+    },
+    {
+      "name": "polling-divisor",
+      "address": "0x800cca6",
+      "fileOffset": "0x78a6",
+      "length": 26,
+      "bytes": "654b93f83620042a00f21a82012312b1013a9340dbb284f80c38",
+      "sha256": "014346b60b7ee41eb9c38272c08a53b08cbfd225fa10bcce1388a02bf33c0d16"
+    },
+    {
+      "name": "polling-countdown",
+      "address": "0x800ca40",
+      "fileOffset": "0x7640",
+      "length": 24,
+      "bytes": "94f80c3813b1013b84f80c3894f80c88b8f1000f40f03481",
+      "sha256": "ec0d7ff1ebffa98502abc323fca6e18eaa6d270c11a2eea54914ee3d693d2e5e"
+    }
+  ],
+  "checks": [
+    "original firmware SHA256",
+    "size and reset vector",
+    "version getter literal maps image base",
+    "original USB identity",
+    "control report descriptor",
+    "configuration header",
+    "interface0 endpoint81 HIDreport37",
+    "command table record 0x9e78",
+    "command table record 0x9e84",
+    "command table record 0x9e90",
+    "command table record 0x9e9c",
+    "command table record 0x9ea8",
+    "command table record 0x9eb4",
+    "command table record 0x9ec0",
+    "command table record 0x9ecc",
+    "command table record 0x9ed8",
+    "command table record 0x9ee4",
+    "command table record 0x9ef0",
+    "command table record 0x9efc",
+    "command table record 0x9f08",
+    "command table record 0x9f14",
+    "command table record 0x9f20",
+    "command table record 0x9f2c",
+    "command table record 0x9f38",
+    "command table record 0x9f44",
+    "command table record 0x9f50",
+    "command table record 0x9f5c",
+    "command table record 0x9f68",
+    "command table record 0x9f74",
+    "command table record 0x9f80",
+    "command table record 0x9f8c",
+    "command table record 0x9f98",
+    "command table record 0x9fa4",
+    "command table record 0x9fb0",
+    "command table record 0x9fbc",
+    "command table record 0x9fc8",
+    "command table record 0x9fd4",
+    "command table record 0x9fe0",
+    "command table record 0x9fec",
+    "command table record 0x9ff8",
+    "command table record 0xa004",
+    "command table record 0xa010",
+    "command table record 0xa01c",
+    "command table record 0xa028",
+    "command table record 0xa034",
+    "core handler 61",
+    "core handler 5d",
+    "core handler 66",
+    "core handler 53",
+    "core handler 10",
+    "core handler 59",
+    "dispatcher table arithmetic",
+    "separate Prime+ host identity",
+    "firmware metadata agrees",
+    "host explicit CPI unit conversion",
+    "native batch count accepts 1..5",
+    "native batch count and active assignments"
+  ],
+  "checkCount": 57,
+  "framing": {
+    "normalRequest": "64 payload bytes; opcode at0, no API placeholder",
+    "normalReply": "fixed64 bytes, no command echo; response buffer zeroed first",
+    "firmware": "90 00 returns full ASCII1.0.16+c4f2004 NUL and zero padding",
+    "dpi": "E1 returns count at0,active at1,all five LE16 words2..11",
+    "slot": "D3 index returns enabled flag0,stored LE16 at1..2",
+    "polling": "DD returns selector0; native selector1..4 becomes divisor1<<(selector-1), consistent with nominal1000/500/250/125Hz mapping; no captured timing",
+    "sets": {
+      "61": "complete count/active/five words; no Input response",
+      "66": "active index; no Input response",
+      "5d": "selector; zero64 reply does not assert acceptance",
+      "59": "save worker; zero64 reply is not persistence evidence"
+    }
+  },
+  "limitations": [
+    "Static parsing and Capstone only; no original code or device executed",
+    "No hardware timing, reconnect retention or power-cycle acceptance",
+    "Core fields are proven from this distinct native image, not inherited by family",
+    "Uncorrelated normal replies require serialized requests and independent getters",
+    "Unknown enabled raw CPI/rate values never become assumed defaults"
+  ],
+  "implementation": {
+    "adapterId": "steelseries-prime-plus",
+    "factory": "createSteelSeriesPrimePlusSession",
+    "matcher": "matchSteelSeriesPrimePlusAdapter",
+    "hardwareVerified": false,
+    "writeMode": "experimental-device",
+    "firmwareGate": "Exact1.0.16+c4f2004 full64-byte firmware frame before and after each read cycle",
+    "readCycle": [
+      "90 00",
+      "E1",
+      "D3 00",
+      "D3 01",
+      "D3 02",
+      "D3 03",
+      "D3 04",
+      "E6",
+      "DD",
+      "90 00"
+    ],
+    "transaction": "Two full cycles before SET; two full cycles after SET before SAVE; one SAVE; two full cycles after SAVE. Preserve all five raw DPI words. No automatic setting retry or persistence claim.",
+    "completeTable": {
+      "stages": "1..5 linked X/Y",
+      "activeIndex": "retained; removal rejected",
+      "disabledRawWords": "unchanged, including newly disabled entries",
+      "nativeBatchCountProof": "file0x2404..0x241c; independent own-image count1..5 and active assignment"
+    }
+  },
+  "validation": [
+    {
+      "command": "node --test tests/hid-steelseries-prime-plus-codec.test.mjs tests/hid-steelseries-prime-plus.test.mjs tests/hid-steelseries-prime-plus-native.test.mjs",
+      "tests": 50,
+      "pass": 50,
+      "fail": 0,
+      "skip": 0,
+      "exitCode": 0,
+      "log": ".mouselab-local/strengthen-goal-20261021/primeplus/table-core-tests.log"
+    },
+    {
+      "command": "node --test --test-name-pattern='Prime\\+' tests/hid-steelseries-linked-tables.test.mjs",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "exitCode": 0,
+      "log": ".mouselab-local/strengthen-goal-20261021/primeplus/table-tests.log"
+    },
+    {
+      "kind": "scoped ESLint after table change",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "log": ".mouselab-local/strengthen-goal-20261021/primeplus/table-lint.log"
+    }
+  ],
+  "implementationSourceHashes": {
+    "lib/protocols/steelseries-prime-plus-codec.ts": "a998fdfc79b0403e0c9867a101b5793a93b01d68e64664176958021b9e126bf0",
+    "lib/protocols/steelseries-prime-plus-session.ts": "8f0d9a0a27a5015603d2193b7f535252383be99d47663ec05443aac6cfea2dc5",
+    "tests/hid-steelseries-prime-plus-codec.test.mjs": "7d9642628e91bb361a302457db61b236e2c6e1de9dfc5ca2ecb0379be9243ba5",
+    "tests/hid-steelseries-prime-plus.test.mjs": "bcabe4664ade64a2b4df3f57a227daf067099c7014a1d655f01f76bcd6a4639c",
+    "tests/hid-steelseries-prime-plus-native.test.mjs": "05577cffde7f1b1784bdd9a943e97ba5a0b28e7b929f302dee1c4e15a7de4a15",
+    "tests/helpers/steelseries-prime-plus-device.mjs": "1b60e306899c9df9fef6ae097e4255673341ce3551303ae854118d87b20f0718",
+    "tests/hid-steelseries-linked-tables.test.mjs": "92ff1ae6331e453e9724e121d9b06114366dce1055d1e20d574344aa4ae4d2b3"
+  },
+  "linkedTableInputSnapshotFollowUp": {
+    "artifact": "research/artifacts/steelseries-table-input-snapshot-20261021.json",
+    "tests": 32,
+    "pass": 32,
+    "codecTests": 35,
+    "codecPass": 35,
+    "scope": "Capture getter-backed X/Y inputs once; UI plain rows unchanged"
+  }
+}

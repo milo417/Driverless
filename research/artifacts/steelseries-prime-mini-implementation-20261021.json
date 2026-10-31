@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "startedAtDate": "2026-10-20",
+  "status": "implemented-and-offline-validated",
+  "adapter": "steelseries-prime-mini",
+  "scope": {
+    "vendorId": "1038",
+    "productId": "184d",
+    "connection": "wired",
+    "firmware": "1.0.11 +b30061bc",
+    "hardwareVerified": false,
+    "writeMode": "experimental-device",
+    "controls": [
+      "current DPI",
+      "individual enabled DPI slot",
+      "active DPI stage",
+      "polling rate"
+    ],
+    "outOfScope": [
+      "stage-count changes",
+      "buttons",
+      "lighting",
+      "debounce",
+      "macros",
+      "firmware update",
+      "other firmware"
+    ]
+  },
+  "comparison": {
+    "repository": "OpenMouse-Project/mouse-protocol",
+    "commit": "bac031567b28f2a55c616fc525b03f2d5fa452cc",
+    "source": "src/drivers/steelseries/prime-mini-hid.ts",
+    "upstreamLimit": "Assumed defaults/last-written settings with no implemented settings GET.",
+    "localImprovement": "Original firmware confirms AB/AC/AD/AE GETs; actual settings snapshots preserve all five raw DPI slots and require independent pre-save/post-save readback.",
+    "notClaimed": "Overall product superiority, broader feature count, hardware acceptance or power-cycle persistence."
+  },
+  "changes": [
+    {
+      "path": "lib/protocols/registry.ts",
+      "beforeSha256": "3f6047052630ffa5af2bdb1095661164e189f56c03b7b592b47bc11b649ef81e",
+      "afterSha256": "4288f1178d9b587731c7b993540341938c954ec925d03a1bace965b5cbcb3e97"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "beforeSha256": "177028a71e9573d0c1b3514222e75a7b9e591434b8bbf0bc7a54829c145aefd5",
+      "afterSha256": "b1f7d912c262b2cbbd3592e6e26b98f7b450c78cedd26dee5255232e81655d4f"
+    },
+    {
+      "path": "lib/protocols/README.md",
+      "beforeSha256": "ec2dd6741d6cd3e89990fcaac89bce3d3e05e0f6ee6d33df375df90f82b9781e",
+      "afterSha256": "a6fa41bca992188a69794aee183a6015e0e7fd165af97e6855f1f8bb47b18081"
+    },
+    {
+      "path": "tests/adapter-coverage-parity.test.mjs",
+      "beforeSha256": "d03dbad972249ef3a0f5eb490c5da2925c1f9b70371bd09d6402a800ed7161c6",
+      "afterSha256": "3d6a1a3d98b0445b9830907c07ff0eee375ac9acbd0d2f12bc0a615742f47628"
+    },
+    {
+      "path": "tests/catalog-support.test.mjs",
+      "beforeSha256": "9767d34acd8abf7039ec7368814f77885f0cefea655c0d39d9380024a1a8629d",
+      "afterSha256": "2e6714c29ed78bd0f8524a77fd6ff191260a88e61a8bff089ed644f5b5fefcb4"
+    },
+    {
+      "path": "scripts/driver-coverage.mjs",
+      "beforeSha256": "1fc12b108acab641885ab61ac501147bbb55b41e1c2c0ce6e993563f8f145623",
+      "afterSha256": "19768c63aa6f6ee4398cb7b5f16c4062858d593a9a42fe742aca32fc231e91a2"
+    },
+    {
+      "path": "research/generated/driver-coverage.json",
+      "beforeSha256": "f4334eb90cc109ff75aac0294bf41d1a2feb25d25c8489df2e3b68e4df4a60d6",
+      "afterSha256": "a2bb2e746b4f4dca1817cdf7ae5597b70c745e316768e8fff7c22d57610600ac"
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-mini-codec.ts",
+      "beforeSha256": null,
+      "afterSha256": "652d321ec3ad354c74262af1a3e2915376d9defe32bba6d3cf3131adccd6c7af"
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-mini-session.ts",
+      "beforeSha256": null,
+      "afterSha256": "b18e24097d8668f60fb901645bf35fae98ed3a14d8ef4a16796c0de83c1d7cfc"
+    },
+    {
+      "path": "tests/hid-steelseries-prime-mini-codec.test.mjs",
+      "beforeSha256": null,
+      "afterSha256": "cf970db2629ef7f81c3da5eaa84ba1ca60f5391566261927305bbc47aa235cfb"
+    },
+    {
+      "path": "tests/hid-steelseries-prime-mini.test.mjs",
+      "beforeSha256": null,
+      "afterSha256": "25b82192db6750f3958516873787f8fe07277e238a552aba81bc5b36ea29a445"
+    },
+    {
+      "path": "tests/helpers/steelseries-prime-mini-device.mjs",
+      "beforeSha256": null,
+      "afterSha256": "5bb112698734aafee2f2c3c54132e354c805a0661638005922235958a15660ad"
+    },
+    {
+      "path": "docs/reverse-engineering/steelseries-prime-mini-contract-20261020.md",
+      "beforeSha256": null,
+      "afterSha256": "aff4443ffa176ab1b40796fb10527a771215feeefd1bd8bccecc378e9fbfafd2"
+    },
+    {
+      "path": "research/artifacts/steelseries-prime-mini-contract-20261020.json",
+      "beforeSha256": null,
+      "afterSha256": "1e68d394732cd5cb1be661ff7cf7aee1f85c723864a1f21eccc6cd35c20ec9e6"
+    },
+    {
+      "path": "docs/reverse-engineering/steelseries-prime-mini-implementation-20261021.md",
+      "beforeSha256": null,
+      "afterSha256": "87fc30f1b223698fad9e4df3ac6b6be6a37d634caf86e18f3c3e7bb31011c28d"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node --test tests/hid-steelseries-prime-mini-codec.test.mjs tests/hid-steelseries-prime-mini.test.mjs",
+      "exitCode": 0,
+      "log": {
+        "path": ".mouselab-local/openmouse-strengthen-20261020/prime-mini-final-tests.log",
+        "bytes": 12384,
+        "sha256": "579dc382fe2608441a0bb8a0f99e4b9adb69f536b85495d43149b6ee18e83c1e"
+      },
+      "passed": 54,
+      "failed": 0
+    },
+    {
+      "command": "node --test tests/catalog-support.test.mjs tests/adapter-coverage-parity.test.mjs tests/hid-steelseries-registry.test.mjs",
+      "exitCode": 0,
+      "log": {
+        "path": ".mouselab-local/openmouse-strengthen-20261020/integration-final-tests.log",
+        "bytes": 8405,
+        "sha256": "b5f7a7117726504130084284c141e49fbf9a966c41aa1ff97b89c107b174b01a"
+      },
+      "passed": 36,
+      "failed": 0
+    },
+    {
+      "command": "npm run check:types",
+      "exitCode": 0,
+      "log": {
+        "path": ".mouselab-local/openmouse-strengthen-20261020/typecheck.log",
+        "bytes": 68,
+        "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+      }
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": {
+        "path": ".mouselab-local/openmouse-strengthen-20261020/build.log",
+        "bytes": 1678,
+        "sha256": "4aba8fe9e39eaa18a443a347bc782333e8a60ee7044641e43ab53602dad77955"
+      }
+    },
+    {
+      "command": "npx eslint (new Prime Mini modules/tests, registry, metadata, coverage integration files)",
+      "exitCode": 0,
+      "log": {
+        "path": ".mouselab-local/openmouse-strengthen-20261020/lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "node scripts/driver-coverage.mjs --check",
+      "exitCode": 0,
+      "log": {
+        "path": ".mouselab-local/openmouse-strengthen-20261020/coverage-check.log",
+        "bytes": 696,
+        "sha256": "f570549764965d4b42fa27cee80d2527a2f93d635c9dc006be94f5b4939456e9"
+      }
+    },
+    {
+      "command": "python3 .mouselab-local/openmouse-strengthen-20261020/native/verify_native_contract.py",
+      "exitCode": 0,
+      "log": {
+        "path": ".mouselab-local/openmouse-strengthen-20261020/native-check.log",
+        "bytes": 235,
+        "sha256": "e0d8e4db039324c4f1d34d446ded63fb611b5635726bf8e6fddaaaffadbba415"
+      }
+    }
+  ],
+  "testSummary": {
+    "passed": 90,
+    "failed": 0,
+    "allSynthetic": true
+  },
+  "review": {
+    "independentNativeContract": {
+      "path": "research/artifacts/steelseries-prime-mini-contract-20261020.json",
+      "bytes": 13525,
+      "sha256": "1e68d394732cd5cb1be661ff7cf7aee1f85c723864a1f21eccc6cd35c20ec9e6"
+    },
+    "nativeByteVerification": {
+      "path": ".mouselab-local/openmouse-strengthen-20261020/native/native-byte-verification.json",
+      "bytes": 7835,
+      "sha256": "4fec98d498a990694eaed1c04d891eb989843704cf0d51e1bb44bd5f64c7a34e"
+    },
+    "codecEvidence": {
+      "path": ".mouselab-local/openmouse-strengthen-20261020/codec/evidence.md",
+      "bytes": 3181,
+      "sha256": "94fc180fc7546e665c382218c47edb2bec04847518109902048e9f1078cae4bb"
+    },
+    "sessionFixtureProvenance": {
+      "path": ".mouselab-local/openmouse-strengthen-20261020/session-tests/oracle-provenance.json",
+      "bytes": 1469,
+      "sha256": "4db61ceab18576fb5eefa7576a10ba9d21d00cba459d1f40cb9335c65cbe82d9"
+    },
+    "findingResolved": "Do not convert unknown enabled raw DPI units into displayed DPI. Omit invalid DPI telemetry; preserve raw data internally and retain independent polling."
+  },
+  "failuresResolved": [
+    "TypeScript literal-union array includes parameter width",
+    "Coverage generator missing new adapter descriptor entry",
+    "Review found unknown DPI telemetry conversion"
+  ],
+  "limits": [
+    "No actual HID access, vendor runtime or firmware execution.",
+    "Firmware-specific static proof and independent synthetic fixtures, not physical captures.",
+    "Complete snapshots cover DPI/polling, not all device configuration fields.",
+    "Save ACK and live GET cannot establish durable flash persistence.",
+    "No deployment or commit."
+  ],
+  "report": "docs/reverse-engineering/steelseries-prime-mini-implementation-20261021.md"
+}

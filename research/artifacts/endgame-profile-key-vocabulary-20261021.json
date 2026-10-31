@@ -1,0 +1,528 @@
+{
+  "kind": "registered-report0-keyboard-vocabulary-extension",
+  "updatedAt": "2026-10-21T18:33:06.553671+00:00",
+  "adapterId": "endgame-profile-config",
+  "normalPids": [
+    "1903",
+    "1906",
+    "1905"
+  ],
+  "keys": 79,
+  "addedKeys": 38,
+  "scope": "Existing report0 profile sessions only; report03 branch unchanged",
+  "source": {
+    "sourcePath": ".mouselab-local/mouse-materials-20260914/endgame-settings-supplement/inno-selected/7475de90d0eae6e9/app/resources/app/main-es2015.js",
+    "sourceSha256": "2f5c4095fc26f66408cd3e689851d5373ab2eae70c10449c588c073cc483be67",
+    "sourceBytes": 721204,
+    "installerPath": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/packages/endgame-gear/835643e05594-Endgame-Gear-Configuration-Software-OP1-and_OP1-RGB-1.6.400.exe",
+    "installerSha256": "7475de90d0eae6e9530285332ddefd99b7c5a71f3556816b0146824f1abd97f8",
+    "installerBytes": 78218286,
+    "spans": [
+      {
+        "name": "VK2HID_MAPPINGTABLE",
+        "startByte": 495506,
+        "endByte": 523284,
+        "startLine": 3414,
+        "endLine": 4700,
+        "sha256": "c1e9ec8f21ff655a5753c9300bc0e9681acdad9c9af6d077ea5f134216b9a353"
+      },
+      {
+        "name": "Effect",
+        "startByte": 490376,
+        "endByte": 495022,
+        "startLine": 3282,
+        "endLine": 3399,
+        "sha256": "559c19e408dbf6238bdcc3b83faa68d48c9c596ecdedbae9089179f32705653b"
+      },
+      {
+        "name": "GetHIDFromVK",
+        "startByte": 551305,
+        "endByte": 551719,
+        "startLine": 5989,
+        "endLine": 6002,
+        "sha256": "074e6d63752b79466231727a13c72452a17b5cd476c045ecceeb21eef39adf6c"
+      },
+      {
+        "name": "keyEvent",
+        "startByte": 395686,
+        "endByte": 398124,
+        "startLine": 1007,
+        "endLine": 1066,
+        "sha256": "1a325457d60355bf99535832ea455217e75d7c4ae8c37a4e132070f678ad0a60"
+      },
+      {
+        "name": "setKeyItem",
+        "startByte": 398605,
+        "endByte": 398860,
+        "startLine": 1079,
+        "endLine": 1085,
+        "sha256": "269ef31c982fa8a439120f55d2b900a652be2d6c5efbf5d25b074913af0dda73"
+      },
+      {
+        "name": "MakeEffectFromProfile",
+        "startByte": 579264,
+        "endByte": 585344,
+        "startLine": 6605,
+        "endLine": 6733,
+        "sha256": "f681320882b408dfd92eb7089dcbf70dd986719615b9a516557553e507102200"
+      },
+      {
+        "name": "encodeKeyModifier",
+        "startByte": 585349,
+        "endByte": 585870,
+        "startLine": 6734,
+        "endLine": 6753,
+        "sha256": "19af66729aaa3727faaedcf93a35ec0b861bf95f1116138f6b87e804b7575178"
+      },
+      {
+        "name": "fillArrayItem",
+        "startByte": 571427,
+        "endByte": 571616,
+        "startLine": 6394,
+        "endLine": 6400,
+        "sha256": "7f617a8aa37967a421d70ddc237b38674428e3f613f86e65852a7fe661e99337"
+      },
+      {
+        "name": "fillArrayBufferWithEffectItem",
+        "startByte": 571621,
+        "endByte": 578590,
+        "startLine": 6401,
+        "endLine": 6577,
+        "sha256": "816383fc57f9dc2011d8b2e8c1c6c741e141cd00f2b190833a46aa0958d3fc3d"
+      },
+      {
+        "name": "Custom_HID_Save_Profiles",
+        "startByte": 599023,
+        "endByte": 602641,
+        "startLine": 7010,
+        "endLine": 7062,
+        "sha256": "02ebff276e993291fad85f0e282ce4356f8f7a6613b7e751868fd92d0337a71a"
+      },
+      {
+        "name": "getRfromColorString",
+        "startByte": 578595,
+        "endByte": 578813,
+        "startLine": 6578,
+        "endLine": 6586,
+        "sha256": "a2480096d933dd2536b9ba5baf2910993f8ed269f0ee2359f90cfd83ecd1560c"
+      },
+      {
+        "name": "getGfromColorString",
+        "startByte": 578818,
+        "endByte": 579036,
+        "startLine": 6587,
+        "endLine": 6595,
+        "sha256": "afc55d42f5ac57fa2c02b2593db35120e1c3733fe33f9690dc2e57fda2b177de"
+      },
+      {
+        "name": "getBfromColorString",
+        "startByte": 579041,
+        "endByte": 579259,
+        "startLine": 6596,
+        "endLine": 6604,
+        "sha256": "474b1d7aaadbe396ac3c6c240631a15cf073f5e23c9c5daed1e2fa96a0ec614f"
+      }
+    ]
+  },
+  "admittedUsages": [
+    {
+      "vk": 65,
+      "usage": 4
+    },
+    {
+      "vk": 66,
+      "usage": 5
+    },
+    {
+      "vk": 67,
+      "usage": 6
+    },
+    {
+      "vk": 68,
+      "usage": 7
+    },
+    {
+      "vk": 69,
+      "usage": 8
+    },
+    {
+      "vk": 70,
+      "usage": 9
+    },
+    {
+      "vk": 71,
+      "usage": 10
+    },
+    {
+      "vk": 72,
+      "usage": 11
+    },
+    {
+      "vk": 73,
+      "usage": 12
+    },
+    {
+      "vk": 74,
+      "usage": 13
+    },
+    {
+      "vk": 75,
+      "usage": 14
+    },
+    {
+      "vk": 76,
+      "usage": 15
+    },
+    {
+      "vk": 77,
+      "usage": 16
+    },
+    {
+      "vk": 78,
+      "usage": 17
+    },
+    {
+      "vk": 79,
+      "usage": 18
+    },
+    {
+      "vk": 80,
+      "usage": 19
+    },
+    {
+      "vk": 81,
+      "usage": 20
+    },
+    {
+      "vk": 82,
+      "usage": 21
+    },
+    {
+      "vk": 83,
+      "usage": 22
+    },
+    {
+      "vk": 84,
+      "usage": 23
+    },
+    {
+      "vk": 85,
+      "usage": 24
+    },
+    {
+      "vk": 86,
+      "usage": 25
+    },
+    {
+      "vk": 87,
+      "usage": 26
+    },
+    {
+      "vk": 88,
+      "usage": 27
+    },
+    {
+      "vk": 89,
+      "usage": 28
+    },
+    {
+      "vk": 90,
+      "usage": 29
+    },
+    {
+      "vk": 49,
+      "usage": 30
+    },
+    {
+      "vk": 50,
+      "usage": 31
+    },
+    {
+      "vk": 51,
+      "usage": 32
+    },
+    {
+      "vk": 52,
+      "usage": 33
+    },
+    {
+      "vk": 53,
+      "usage": 34
+    },
+    {
+      "vk": 54,
+      "usage": 35
+    },
+    {
+      "vk": 55,
+      "usage": 36
+    },
+    {
+      "vk": 56,
+      "usage": 37
+    },
+    {
+      "vk": 57,
+      "usage": 38
+    },
+    {
+      "vk": 48,
+      "usage": 39
+    },
+    {
+      "vk": 13,
+      "usage": 40
+    },
+    {
+      "vk": 27,
+      "usage": 41
+    },
+    {
+      "vk": 8,
+      "usage": 42
+    },
+    {
+      "vk": 9,
+      "usage": 43
+    },
+    {
+      "vk": 32,
+      "usage": 44
+    },
+    {
+      "vk": 20,
+      "usage": 57
+    },
+    {
+      "vk": 112,
+      "usage": 58
+    },
+    {
+      "vk": 113,
+      "usage": 59
+    },
+    {
+      "vk": 114,
+      "usage": 60
+    },
+    {
+      "vk": 115,
+      "usage": 61
+    },
+    {
+      "vk": 116,
+      "usage": 62
+    },
+    {
+      "vk": 117,
+      "usage": 63
+    },
+    {
+      "vk": 118,
+      "usage": 64
+    },
+    {
+      "vk": 119,
+      "usage": 65
+    },
+    {
+      "vk": 120,
+      "usage": 66
+    },
+    {
+      "vk": 121,
+      "usage": 67
+    },
+    {
+      "vk": 122,
+      "usage": 68
+    },
+    {
+      "vk": 123,
+      "usage": 69
+    },
+    {
+      "vk": 44,
+      "usage": 70
+    },
+    {
+      "vk": 145,
+      "usage": 71
+    },
+    {
+      "vk": 19,
+      "usage": 72
+    },
+    {
+      "vk": 45,
+      "usage": 73
+    },
+    {
+      "vk": 36,
+      "usage": 74
+    },
+    {
+      "vk": 33,
+      "usage": 75
+    },
+    {
+      "vk": 46,
+      "usage": 76
+    },
+    {
+      "vk": 35,
+      "usage": 77
+    },
+    {
+      "vk": 34,
+      "usage": 78
+    },
+    {
+      "vk": 39,
+      "usage": 79
+    },
+    {
+      "vk": 37,
+      "usage": 80
+    },
+    {
+      "vk": 40,
+      "usage": 81
+    },
+    {
+      "vk": 38,
+      "usage": 82
+    },
+    {
+      "vk": 124,
+      "usage": 104
+    },
+    {
+      "vk": 125,
+      "usage": 105
+    },
+    {
+      "vk": 126,
+      "usage": 106
+    },
+    {
+      "vk": 127,
+      "usage": 107
+    },
+    {
+      "vk": 128,
+      "usage": 108
+    },
+    {
+      "vk": 129,
+      "usage": 109
+    },
+    {
+      "vk": 130,
+      "usage": 110
+    },
+    {
+      "vk": 131,
+      "usage": 111
+    },
+    {
+      "vk": 132,
+      "usage": 112
+    },
+    {
+      "vk": 133,
+      "usage": 113
+    },
+    {
+      "vk": 134,
+      "usage": 114
+    },
+    {
+      "vk": 135,
+      "usage": 115
+    }
+  ],
+  "sourceLimits": {
+    "fullMappingRows": 257,
+    "uniqueNonzeroPage7Words": 126,
+    "excluded": [
+      "VK_OEM_1 is zero; usage51 excluded",
+      "keypad Enter table row256 is not reached by UI keyCode13 with extension0; usage88 excluded",
+      "extension3612 branch maps to row100 Numpad4 and is not used by UI save",
+      "other mapped/unmapped usages and standalone modifiers excluded"
+    ]
+  },
+  "implementation": {
+    "patch": {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-key-vocabulary-staged/integration.patch",
+      "bytes": 597496,
+      "sha256": "23e645c2611dbe0b84a42cf0fb7fdd005872f9089a56111c75164afd5666611c"
+    },
+    "manifest": {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-key-vocabulary-staged/patch-manifest.json",
+      "bytes": 2119,
+      "sha256": "e0328fb30ce54d8ac32b48bd66446e5256bee1fe8042048f318b0f3b571c93de"
+    },
+    "applied": {
+      "files": {
+        "lib/protocols/endgame-profile-codec.ts": "b1c63a97c8d4e96457b0d85169df583fe2c58a7a8dd9205ef924a3fcf20003e2",
+        "lib/protocols/endgame-profile-state.ts": "893c09fc9452c1d24a0d0db8dd5544c67502d1bd979c9da9aeaa67a7f2b0f21e",
+        "tests/hid-endgame-profile.test.mjs": "f904c768044e2643977892a0592d73021315e6c336c4538165e16c3e620fae4f",
+        "docs/reverse-engineering/endgame-profile-support.md": "3615fdda05c63bacb583e507843a6d4f2d805ff59dfdf37f6ead4566b998042f",
+        "lib/protocols/endgame-profile-keyboard.ts": "c5e61bd01b46026b6c9d25b8b4b080edad764bc4771db42f6341d6d1c2cad903",
+        "tests/hid-endgame-profile-key-vocabulary.test.mjs": "532b52ca1c5e9d6f83dde71de639f1a4a91b35da3c0e8684959093a77af16063",
+        "tests/fixtures/endgame-profile-key-vocabulary-oracle.json": "35602cc0e198cae25eb961f2d89d8aa640d86ef52331f4b2d16b172a38d3a904",
+        "scripts/verify-endgame-profile-key-vocabulary-source.mjs": "855550aeb069b022d0a9d7a0703369a413d1fc7aa342b38e40bc8d77052084f9"
+      },
+      "exactPatch": true
+    }
+  },
+  "verification": {
+    "originalSnippetTransactions": 395,
+    "modifierMasks": 256,
+    "sourceReplayActuallyRepeatedByParent": true,
+    "sourceReplayLog": {
+      "path": ".mouselab-local/strengthen-goal-20261021/endgame-key-vocabulary-parent-replay/parent-source-replay.log",
+      "bytes": 168,
+      "sha256": "237f4e27d7cfe8d04420c006c25c671b1ee773c6816c3fb092883e4f6850cc87"
+    },
+    "sourceFixture": {
+      "path": "tests/fixtures/endgame-profile-key-vocabulary-oracle.json",
+      "bytes": 561770,
+      "sha256": "35602cc0e198cae25eb961f2d89d8aa640d86ef52331f4b2d16b172a38d3a904"
+    },
+    "parentTestsPassed": 146,
+    "newTests": 87,
+    "priorTests": 59,
+    "typecheckExit": 0,
+    "lintErrors": 0,
+    "existingLintWarnings": 1,
+    "logs": {
+      "tests": {
+        "path": ".mouselab-local/strengthen-goal-20261021/endgame-key-vocabulary-parent-replay/parent-tests.log",
+        "bytes": 33052,
+        "sha256": "d7cca58ebed315e3de105931332941771231f6f2724912988a9e34125f1ceaa0"
+      },
+      "types": {
+        "path": ".mouselab-local/strengthen-goal-20261021/endgame-key-vocabulary-parent-replay/parent-types.log",
+        "bytes": 68,
+        "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+      },
+      "lint": {
+        "path": ".mouselab-local/strengthen-goal-20261021/endgame-key-vocabulary-parent-replay/parent-lint.log",
+        "bytes": 226,
+        "sha256": "3bea6bd8e530974d393e059d0445b63f85df73c25c40c952dff944374622baff"
+      }
+    }
+  },
+  "limits": [
+    "Static original source and controlled pure-snippet evaluation with in-memory replacement transport only.",
+    "Synthetic complete-page sessions; no physical behavior, power-cycle persistence or atomicity proved.",
+    "Unknown usage/page/action/modifier bytes stay raw through unrelated writes; explicit replacement remains permitted."
+  ],
+  "hardwareVerified": false,
+  "vendorApplicationExecuted": false,
+  "nativeModuleExecuted": false,
+  "hardwareIO": false,
+  "postdatesFullVerificationWave14": true
+}

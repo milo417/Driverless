@@ -1,0 +1,311 @@
+{
+  "date": "2026-10-21",
+  "status": "implemented; independently reviewed and parent reproduced",
+  "adapter": "steelseries-prime-wireless",
+  "productId": "1038:1842",
+  "firmware": "1.1.7",
+  "build": "85efc2dabc03db0292911f605ebcf07323ac4871",
+  "hardwareVerified": false,
+  "vendorExecuted": false,
+  "firmwareEmulated": false,
+  "parentSourceChecks": 38,
+  "parentLiteralPolicyCases": 256,
+  "independentSourceAssertions": 330,
+  "independentSourceReportSha256": "2fae9d00e21845e813e469fe2a2fef5aecc9e81b57ad5ee6c113132fc102be72",
+  "independentSourceArtifacts": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/REPORT.md",
+      "size": 9607,
+      "sha256": "2fae9d00e21845e813e469fe2a2fef5aecc9e81b57ad5ee6c113132fc102be72"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/alternate-callback-install.asm",
+      "size": 304,
+      "sha256": "98c49e0684fb9454928231024655c16a8baaaa41c944df6b57c2bb7dafb47de5"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/alternate-callback.asm",
+      "size": 212,
+      "sha256": "8f97f0b3afbffb99eb620d597f0ebed16b8a9f211097f6d17d57115cfb7b1b90"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/app-reply-bridge.asm",
+      "size": 237,
+      "sha256": "248a9b7ac0ec5002338ac4d56b8d89c2940179b0ef175b72612a7059fead4761"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/battery-GET.asm",
+      "size": 529,
+      "sha256": "58a47f9e4db2944ee8ca3f198a82f6d6b77d435d8d052d7a46cb91ce0bba2a1a"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/battery-init.asm",
+      "size": 2303,
+      "sha256": "96bb05b28db422906ffa6a024d6fe6b134114812a958399646e0cdf4c0839e70"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/cache-accessor.asm",
+      "size": 207,
+      "sha256": "b53c1f83dbcd105a429768e0d28119b34f75843495103598e45d6206b1976314"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/cache-change-default-callback.asm",
+      "size": 836,
+      "sha256": "1e2af743bff734f064fd3f97894d5a9b1f41b4a2baaf1b967ca6ecf9dca6305c"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/callback-register.asm",
+      "size": 930,
+      "sha256": "f1c9fce9a4b6acbd10ed052b6eeb295c88a08faed33c3115adb7fbfa85cb7d15"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/command-table.asm",
+      "size": 7162,
+      "sha256": "bcb3675e1ca12c2b296e54bfce47ff96261befdae25e120b00f532fdd09779d6"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/disassemble.py",
+      "size": 936,
+      "sha256": "7ecbfe93759705991b6ab7eae351b6d62c77cd5ca80eb836eed46ef967e691b8"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/dispatch.asm",
+      "size": 1599,
+      "sha256": "f878a30187b74cf5953a408cfbd135869c5cdaa3feda71a0db81aa9f5c11ef12"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/evidence.json",
+      "size": 28367,
+      "sha256": "76d9e63096c9a954341740b5b773ca15acf60f1768030ea2777cfadb5ba8bdaa"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/flaghelpers.asm",
+      "size": 713,
+      "sha256": "f9572e3a6604663289d45c6e87425db346b0d199804e06274575ea84f5bd7ca9"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/measure-NOT-admitted.asm",
+      "size": 1311,
+      "sha256": "1bca3378c16a3f0bac2933ab60084de5362f649c7aa0ef4edbd6cc83052f66a9"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/navigation.log",
+      "size": 4785,
+      "sha256": "148cfd1f7c9e016dbde0a65d5f5d95663c86384962cda435ea42bdff91f6d989"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/normal-callback-table.asm",
+      "size": 350,
+      "sha256": "6ecf44c38dc5c55072120200fb9dc40ac6b586ad3614d0bca16850147edce400"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/normal-class.asm",
+      "size": 837,
+      "sha256": "2d363c4fc2eba1bf42aad153d5fb02cad48eb0bd4a41077b6088eac20582f919"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/normal-init.asm",
+      "size": 931,
+      "sha256": "55a4ae394b5bc8f057528cd9aa908d84e51d121f2fa885abd7b68566289cfe47"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/normal-sender.asm",
+      "size": 246,
+      "sha256": "bb9ce5e580cf9a47b946d2c51e86adad5d5a9e5537b52184c788f3fd1a1fdcc5"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/normal-table-install.asm",
+      "size": 1396,
+      "sha256": "78085ca1ce52953c8f3b582d8c4df6e9370c88d69ca90bc4784bbf244caae030"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/producer.asm",
+      "size": 4757,
+      "sha256": "4f52510b88aa8df0a303fde35ab6014245e21abf1eb02ab6255fc32b6c0ebb17"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/reply-wrapper.asm",
+      "size": 420,
+      "sha256": "acb0c1e64e1f2ce18639fec8f692bdabab26214c6663940a5f9efc53c3a5cbb3"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/reset-datacopy.asm",
+      "size": 679,
+      "sha256": "d8575c4b770e43f3adf4e914104788287325bc0b8d9a1245f52b21d016f37add"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/response-copy.asm",
+      "size": 908,
+      "sha256": "e8830dfbdaecb02295ecb20b0da7e971ee678545c11d38bea4708c378d0742f7"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/result.json",
+      "size": 13088,
+      "sha256": "ab11d3d5b7363b1da6b0372bfebb980f0148d98ccb8ba4d112bf64b58248bd3d"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/startup.asm",
+      "size": 1379,
+      "sha256": "76fce3f66c6378dd59cc33bbc33276fe37dacb02bd5626e8fb2d3d5ca5281197"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/status-table.asm",
+      "size": 1533,
+      "sha256": "3d88bd8c86c6975909e002b60a70405917e5ab3ef3bec80bc6246ed22328a0db"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/sync-USB-send.asm",
+      "size": 397,
+      "sha256": "9b2060fd3fc7de4f5cc794fbbd24f7c4553fee49ec1d416af5087c495b9b854b"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/sync-battery-sender.asm",
+      "size": 732,
+      "sha256": "3d12e0a9cdb860f9c0aebfff1046517cd2d35a42fb7d1b4be4d28bb02adb7ecb"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/sync-callback.asm",
+      "size": 236,
+      "sha256": "5bd57d4430531bc7cb45378bbc3b74c6615c5fa63087800e1219505435a0ebd5"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/sync-class.asm",
+      "size": 838,
+      "sha256": "86f84730cee6acc3b727206f8b2bef6c4d235bdea09c4352bae41799cc72cb8c"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/sync-copy.asm",
+      "size": 754,
+      "sha256": "def6f167b2ee52afa8bb7c48853d76265f057b08f20144fb98c106dc78928a71"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/table-copy.asm",
+      "size": 252,
+      "sha256": "574c1221919f64e3b8d9121a9805a669f853354cae0e512a9619515c63c1883a"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/verify.log",
+      "size": 126,
+      "sha256": "6ad8d4864d2cffe21d7eccca49095ede1ee0c0aeb0cfc3752e2208beef474ab3"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/verify.py",
+      "size": 10506,
+      "sha256": "ef39fd993c51d1cd7c700f4132d9fe588e9c2b2c3d49e891b5a814de8d4b27eb"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/voltage-GET-NOT-admitted.asm",
+      "size": 745,
+      "sha256": "5b09a1e254217641df91a54e7b336d34c32dfd29872e65a9ecf5dc66e09ca9dc"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-independent/zero-trampoline.asm",
+      "size": 118,
+      "sha256": "368371e56fc95da8e67b3124bcc74505d7459601bb125321c8a9fbe910adac92"
+    }
+  ],
+  "implementation": {
+    "status": "applied after explicit parent review and full10 freeze lift",
+    "sourceReleaseSha256": "589a35c0e07590afc71659ffbb935051478a731e265d6eb15c22cb5775be541f",
+    "sourcePatchSha256": "74c73fc9e80c90f21701ba5485a34c318339aebca17b9812262ac984830e3ea9",
+    "files": {
+      "lib/protocols/steelseries-prime-wireless-codec.ts": "e329f68789a7a4692603f31559c3248d319409650d5d2ee553f655755a798888",
+      "lib/protocols/steelseries-prime-wireless-session.ts": "d9467e942bd6f773699d9e5232eeba380195da41f0cc88c0996e3f7ef46e2722",
+      "tests/helpers/steelseries-prime-wireless-device.mjs": "de80690eda26f94e8a298a7774b043bee7d4c5f3ff849a1b8b764a7771895b03",
+      "tests/hid-steelseries-prime-wireless-codec.test.mjs": "7e31c26a6cae027d7763b9e8810454394f4693f885903b754cd27041b566c1a3",
+      "tests/hid-steelseries-prime-wireless-session.test.mjs": "1f2247401917efd3a25dc12774731e0b58531882fd2a91d85a0678748a2998fe",
+      "tests/hid-steelseries-prime-wireless-battery.test.mjs": "c1675a568c6e21393222014c04a79392ff56f4572e45457ded06a8e5c3f5ee15"
+    },
+    "checks": {
+      "targetedTests": "82/82 pass",
+      "appliedTestsLogSha256": "07d810e73aa2222aa422f6421367be5b57a879f58380101cf97f5431123fc9e9",
+      "typecheck": "npm run check:types pass",
+      "eslint": "targeted production ESLint pass",
+      "diffCheck": "git diff --check target files pass"
+    },
+    "hardwareVerified": false
+  },
+  "contract": {
+    "command": "0x92",
+    "logicalReply": "echo92 + cached status",
+    "transportBytes": 64,
+    "opaqueTail": "bytes2..63 retained",
+    "level": "low7bits1..21 only",
+    "percent": "5*(level-1), cached nominal estimate",
+    "charging": "bit80 when level known",
+    "unknown": "raw retained; omit percentage and charging",
+    "queryCount": 26,
+    "consistency": "configuration and firmware bodies stable; cached battery explicitly volatile",
+    "excluded": [
+      "GET93 sampling",
+      "receiver",
+      "sync subscription",
+      "settings writes",
+      "charged enum"
+    ]
+  },
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-implementation",
+  "independentRuntimeReview": {
+    "releaseSha256": "a69566b6a2d55664bf166d589e6e6d3f8d1c757303af8f3b75bbdfe1cf450774",
+    "sourcePins": {
+      "lib/protocols/steelseries-prime-wireless-codec.ts": "e329f68789a7a4692603f31559c3248d319409650d5d2ee553f655755a798888",
+      "lib/protocols/steelseries-prime-wireless-session.ts": "d9467e942bd6f773699d9e5232eeba380195da41f0cc88c0996e3f7ef46e2722",
+      "tests/helpers/steelseries-prime-wireless-device.mjs": "de80690eda26f94e8a298a7774b043bee7d4c5f3ff849a1b8b764a7771895b03",
+      "tests/hid-steelseries-prime-wireless-codec.test.mjs": "7e31c26a6cae027d7763b9e8810454394f4693f885903b754cd27041b566c1a3",
+      "tests/hid-steelseries-prime-wireless-session.test.mjs": "1f2247401917efd3a25dc12774731e0b58531882fd2a91d85a0678748a2998fe",
+      "tests/hid-steelseries-prime-wireless-battery.test.mjs": "c1675a568c6e21393222014c04a79392ff56f4572e45457ded06a8e5c3f5ee15",
+      "lib/protocols/registry.ts": "8a267b72b607ebae816f2a28f84a6cbab78187ca08528660f3b16049b12cb094",
+      "components/hardware-session.tsx": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+      "components/mouse-controls/hardware-controls.tsx": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac"
+    },
+    "artifacts": {
+      "REPORT.md": "3b38fe0723d1d69c9513723a99f416c7a3ba5c1201d87c073ef6faf8208f4efb",
+      "replay.log": "ffafb4834e48cb123e8bb7dd9333961566b1e778585c184f68bd132e41527d67",
+      "replay.mjs": "17c4c53c99d6e70d9df84090e8a25c6678583b472f41cbb05db37e7d31a89bcd",
+      "result.json": "f58b1cab70a0f2f1e9be5986ad8df80af1f5bea9280428f2de38c5a9fe21fcf8",
+      "reviewed/components/hardware-session.tsx": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+      "reviewed/components/mouse-controls/hardware-controls.tsx": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac",
+      "reviewed/lib/protocols/registry.ts": "8a267b72b607ebae816f2a28f84a6cbab78187ca08528660f3b16049b12cb094",
+      "reviewed/lib/protocols/steelseries-prime-wireless-codec.ts": "e329f68789a7a4692603f31559c3248d319409650d5d2ee553f655755a798888",
+      "reviewed/lib/protocols/steelseries-prime-wireless-session.ts": "d9467e942bd6f773699d9e5232eeba380195da41f0cc88c0996e3f7ef46e2722",
+      "reviewed/tests/helpers/steelseries-prime-wireless-device.mjs": "de80690eda26f94e8a298a7774b043bee7d4c5f3ff849a1b8b764a7771895b03",
+      "reviewed/tests/hid-steelseries-prime-wireless-battery.test.mjs": "c1675a568c6e21393222014c04a79392ff56f4572e45457ded06a8e5c3f5ee15",
+      "reviewed/tests/hid-steelseries-prime-wireless-codec.test.mjs": "7e31c26a6cae027d7763b9e8810454394f4693f885903b754cd27041b566c1a3",
+      "reviewed/tests/hid-steelseries-prime-wireless-session.test.mjs": "1f2247401917efd3a25dc12774731e0b58531882fd2a91d85a0678748a2998fe",
+      "ui-0.html": "a18697658ede5efca623175f00c4aa1ee5ec05dd570f4573acc1240c3f36d673",
+      "ui-1.html": "e52c6c613c59a554cf0096d62c94f9d3fc01b8ffdf2cc3b454dbfee4f95e9917",
+      "ui-128.html": "a82ff04df7b66e21fa845e78c44aa610cfd03127423006b6cfbb4fe479fdc006",
+      "ui-129.html": "add052273a987b47748a752f89ddfbd1287b1b667db438bf39ae8f30668eca4b",
+      "ui-149.html": "94bf4f4d7f5ed76aa1b31f9c13a7272ecb4acef2443e3735a6868dd1fc1e06bd",
+      "ui-21.html": "74cfadee5c5a2b378d9121c23ccc37edbb925f413b42f6cf3b92f9c124d715c8",
+      "ui-22.html": "ae4aee724a2b08db826c85084d0496578f4436134ab3699ed60d9aea366a6203",
+      "ui-255.html": "42da40eee2d954db23c39a7b56a4c50f560b47b543588849f18fb69badaaa628"
+    },
+    "runtimeUiComposites": 33,
+    "codecAssertions": 264,
+    "parentReproduced": true,
+    "parentReplayRoot": ".mouselab-local/strengthen-goal-20261021/prime-wireless-power-parent-replay"
+  },
+  "sharedIntegrationChecks": {
+    "combinedInitial": {
+      "tests": 72,
+      "pass": 71,
+      "fail": 1,
+      "reason": "moddo metadata assertions still expected keyboard unavailable and lowercase sentence"
+    },
+    "correctedParityRun": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0
+    },
+    "otherInventoryChecks": {
+      "tests": 46,
+      "pass": 46,
+      "fail": 0
+    },
+    "generatedCoverage": "48 drivers / 54 adapters / 457 USB candidates",
+    "researchCheck": "pass",
+    "sharedLint": "zero errors/warnings",
+    "note": "Separate targeted runs, not one full-project verification"
+  }
+}

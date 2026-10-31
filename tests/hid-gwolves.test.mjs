@@ -238,3 +238,22 @@ test('FIX-04 queued paired writes retain the displayed profile and reject stale 
  const results=await Promise.allSettled([s.setDpi({x:800,y:850},{confirm:true}),s.setDpiStage(2,{x:900,y:950},{confirm:true})]);
  assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.match(results[1].reason.message,/queued/);assert.equal(writes(d).length,1);await s.disconnect();
 });
+
+// A synchronous publication subscriber can invalidate this session before the pending operation returns.
+for(const operation of ["connect", "read", "write", "noop"])test('gwolves-session synchronous statechange cancellation rejects '+operation,async()=>{
+  const d=new Device(),s=session(d);let state,published=0,disconnected=0,stoppedAt=0;
+  const io=()=> (d.sends?.length??d.sent?.length??0)+(d.reads?.length??d.receiveCount??0);
+  const writes=()=>d.sends.filter(row=>row[0]===7).length;
+  try{
+    if(operation!=='connect')state=await s.connect();
+    const beforeWrites=writes();s.addEventListener('disconnect',()=>disconnected++);
+    s.addEventListener('statechange',()=>{published++;s.cancel();stoppedAt=io();},{once:true});
+    const pending=operation==='connect'?s.connect():operation==='read'?s.read():s.setDpi(operation === 'noop' ? state.dpi.current : state.dpi.current === 800 ? 1600 : 800, {confirm:true});
+    const queued=s.read();void queued.catch(()=>undefined);
+    await assert.rejects(pending,/cancel|closed/i);await assert.rejects(queued,/cancel|closed/i);
+    assert.equal(published,1);assert.equal(disconnected,1);assert.equal(io(),stoppedAt);
+    if(operation==='noop')assert.equal(writes(),beforeWrites);
+    if(operation==='write')assert.ok(writes()>beforeWrites);
+    await assert.rejects(s.read(),/cancel|closed/i);assert.equal(io(),stoppedAt);
+  }finally{await s.disconnect();assert.equal(d.opened,false);assert.equal(d.closes,1);}
+});

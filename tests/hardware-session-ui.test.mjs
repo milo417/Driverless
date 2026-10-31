@@ -10,7 +10,7 @@ import { visibleMarkup } from './helpers/visible-markup.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { HardwareSession, ReadOnlyTelemetry, hardwareSessionPhaseLabel, hardwareSessionErrorMessage, performHardwareWrite, observeHardwareWriteProgress } = await vite.ssrLoadModule('/components/hardware-session.tsx');
+const { HardwareSession, ReadOnlyTelemetry, hardwareSessionPhaseLabel, hardwareSessionErrorMessage, performHardwareWrite, observeHardwareWriteProgress, hostStatusPhase } = await vite.ssrLoadModule('/components/hardware-session.tsx');
 const { HardwareControls, canApplyHardwareValue } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const { acceptsHardwareStatus } = await vite.ssrLoadModule('/components/device-panel.tsx');
 const { snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
@@ -342,26 +342,37 @@ test('pairing help is collapsed and keeps RF pairing separate from WebHID permis
 test('auto read and direct Apply preserve session ownership, validation, cancellation and protocol consent', async () => {
   const source = await readFile(new URL('../components/hardware-session.tsx', import.meta.url), 'utf8');
   const actions = await readFile(new URL('../lib/protocols/control-actions.ts', import.meta.url), 'utf8');
-  assert.match(source, /if \(initialRead.current \|\| !adapter \|\| !connected\) return/);
-  assert.match(source, /run\('connect', current => current.connect\(\)\)/);
-  assert.match(source, /!canDispatchHardwareWrite\(state, session\.current, kind, value, stage\)/);
+  // The session lifecycle moved into lib/device-app/session-host.ts; its ownership,
+  // cancellation and stale-result rules are tested behaviorally in tests/device-session-host.test.mjs.
+  assert.match(source, /deviceHostFor\(device, \{ load: target => loadMouseSessionFactory\(target, \{ confirmRead: true \}\) \}\)/);
+  assert.match(source, /if \(!host \|\| !connected\) return/);
+  assert.match(source, /host\.reviveAfterUnplug\(\) \|\| host\.getSnapshot\(\)\.phase\.kind === 'idle'/);
+  assert.match(source, /!canDispatchHardwareWrite\(state, current, kind, value, stage\)/);
   assert.match(actions, /setDpi\(value, \{ confirm: true \}\)/);
   assert.match(actions, /setPollingRate\(value, \{ confirm: true \}\)/);
-  assert.match(source, /session.current\?\.cancel\(\)/);
-  assert.match(source, /token !== generation.current/);
+  assert.doesNotMatch(source, /\.cancel\(\)/, 'the view never cancels a session; unmounting must not interrupt a write');
   assert.match(source, /const result = await api<SupportMatch>\('\/support\/match'/);
   assert.match(source, /设置操作未完成，请重新连接并读取设备确认当前值/);
-  assert.match(source, /onStatusChange\(adapter \? 'usb-selected' : 'unsupported'\)/);
-  assert.match(source, /onStatusChange\(kind === 'write' \? 'applying' : 'reading'\)/);
-  assert.match(source, /onStatusChange\('ready'\)/);
-  assert.match(source, /onStatusChange\('failed'\)/);
+  const empty = { phase: { kind: 'idle' }, state: null, sessionId: 'unread', event: null, outcomes: [] };
+  assert.equal(hostStatusPhase(empty, true), 'usb-selected'); assert.equal(hostStatusPhase(empty, false), 'unsupported');
+  assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'busy', operation: 'write', step: null } }, true), 'applying');
+  assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'busy', operation: 'write', step: 'verifying' } }, true), 'verifying');
+  assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'busy', operation: 'read', step: null } }, true), 'reading');
+  assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'ready' } }, true), 'ready');
+  assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'needs-read' } }, true), 'failed');
+  assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'closed', by: 'session-ended' } }, true), 'failed');
+  assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'closed', by: 'user' } }, true), 'closed');
+  assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'closed', by: 'user' }, event: { kind: 'close-failed', cause: new Error('x') } }, true), 'failed');
   assert.ok(source.indexOf('hs-error hs-error-visible') < source.indexOf('<HardwareControls'));
   assert.ok(source.indexOf('hs-error hs-error-visible') < source.indexOf('<details className="hs-technical"'));
   assert.doesNotMatch(source + actions, /writeConsent|<Dialog|requestDevice\(|getDevices\(/);
   const parent = await readFile(new URL('../components/device-panel.tsx', import.meta.url), 'utf8');
   assert.match(parent, /\+\+sessionEpochRef\.current/);
   assert.match(parent, /demo \? <MouseControls/);
-  assert.match(parent, /device && active \? <HardwareSession/);
+  // The device tab's visibility no longer decides whether the session exists.
+  assert.match(parent, /!identificationOnly && device \? <HardwareSession/);
+  assert.match(parent, /visible=\{active\}/);
+  assert.doesNotMatch(parent, /device && active \? <HardwareSession/);
   const research = await readFile(new URL('../components/panel/device-research.tsx', import.meta.url), 'utf8');
   assert.match(parent, /<DeviceResearch/);
   assert.ok(research.indexOf('<div className="device-technical__body">') < research.indexOf('id="hid-interface"'));
@@ -372,6 +383,20 @@ test('auto read and direct Apply preserve session ownership, validation, cancell
   assert.match(parent, /disconnectedRef\.current/);
   assert.match(parent, /hidDeviceIncludes\(selectedDeviceRef\.current,/);
   assert.match(parent, /onStatusChange=\{handleHardwareStatus\}/);
+});
+
+test('Y-only DPI readback remains visible without inventing X or enabling editing', () => {
+  const telemetry = { dpiY: 1600 };
+  const summary = renderToStaticMarkup(React.createElement(ReadOnlyTelemetry, { telemetry }));
+  assert.match(summary, /<dt>DPI Y<\/dt><dd>1600<\/dd>/);
+  assert.doesNotMatch(summary, /DPI X|1600 \/ 1600/);
+  const state = { adapterId: 'partial-xy', model: 'Partial X/Y reader', protocolVersion: 'read-only', writeMode: 'read-only', hardwareVerified: false, telemetry };
+  const performance = renderControls(state);
+  assert.match(dpiSection(performance), /Y 1,600/);
+  assert.ok(inputs(dpiSection(performance)).every(input => input.includes('disabled=""')));
+  assert.doesNotMatch(dpiSection(performance), /value="1600"/);
+  const config = renderControls(state, { initialTab: 'config' });
+  assert.match(config, /<dt>DPI Y<\/dt><dd>1600<\/dd>/);
 });
 
 test('partial readback renders only returned fields and handles unavailable battery', () => {
@@ -543,8 +568,11 @@ test('direct Apply routes one operation with explicit consent and never writes o
 
 test('scalar writes retain the shared session lock', async () => {
   const sessionSource = await readFile(new URL('../components/hardware-session.tsx', import.meta.url), 'utf8');
-  assert.match(sessionSource, /run\('write', current => performHardwareWrite\(current, kind, value, stage\)\)/);
-  assert.match(sessionSource, /operationLock.current/);
+  const hostSource = await readFile(new URL('../lib/device-app/session-host.ts', import.meta.url), 'utf8');
+  // Every write goes through the host's single-flight lock (behavior: tests/device-session-host.test.mjs).
+  assert.match(sessionSource, /session => performHardwareWrite\(session, kind, value, stage\)/);
+  assert.match(sessionSource, /await host\.write\(label, action\)/);
+  assert.match(hostSource, /if \(this\.busy \|\| !this\.session \|\| this\.snapshot\.phase\.kind !== 'ready'\) return null;/);
 });
 
 test('stored DPI drafts survive stale rendering and show conflicts after a fresh external edit', async () => {

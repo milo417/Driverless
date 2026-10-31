@@ -146,6 +146,47 @@ test('HID++ extended DPI and KOONE button codecs remain fingerprinted family inp
   }
 });
 
+test('new SteelSeries runtime families fingerprint their independent fixtures, contracts and executable suites', async t => {
+  const testContext = process.env.NODE_TEST_CONTEXT;
+  delete process.env.NODE_TEST_CONTEXT;
+  t.after(() => { if (testContext === undefined) delete process.env.NODE_TEST_CONTEXT; else process.env.NODE_TEST_CONTEXT = testContext; });
+  const root = await mkdtemp(path.join(tmpdir(), 'driverless-steelseries-lineage-'));
+  t.after(() => rm(root, {recursive:true, force:true}));
+  const fixtureTest = 'tests/hid-steelseries-lineage.test.mjs';
+  await mkdir(path.join(root, 'tests'));
+  await writeFile(path.join(root, fixtureTest), "import test from 'node:test';\ntest('offline lineage fixture', () => {});\n");
+  for (const slug of ['prime-mini', 'rival5', 'rival3-gen2', 'prime-wired']) {
+    const adapterId = `steelseries-${slug}`, family = familyForAdapter(adapterId);
+    assert.equal(family.id, adapterId); assert.equal(family.kind, 'runtime-implementation');
+    assert.deepEqual(family.adapterIds, [adapterId]);
+    const codec = `lib/protocols/steelseries-${slug}-codec.ts`, session = `lib/protocols/steelseries-${slug}-session.ts`;
+    const helper = `tests/helpers/steelseries-${slug}-device.mjs`;
+    const contract = `research/artifacts/steelseries-${slug}-${slug === 'prime-mini' ? 'contract-20261020' : '20261021'}.json`;
+    for (const file of [codec, session, helper, contract, 'lib/protocols/hid-close.ts']) assert.ok(family.files.includes(file), `${adapterId} must fingerprint ${file}`);
+    const extra = slug === 'prime-mini' ? [`tests/hid-steelseries-${slug}-controls.test.mjs`, 'tests/hid-steelseries-linked-tables.test.mjs']
+      : slug === 'rival3-gen2' ? [`tests/hid-steelseries-${slug}-table.test.mjs`, `tests/hid-steelseries-${slug}-buttons.test.mjs`] : ['tests/hid-steelseries-linked-tables.test.mjs', ...(slug === 'rival5' ? ['tests/hid-steelseries-rival5-buttons.test.mjs'] : [])];
+    assert.deepEqual(family.tests, [`tests/hid-steelseries-${slug}-codec.test.mjs`, `tests/hid-steelseries-${slug}.test.mjs`, ...extra, 'tests/hid-steelseries-firmware-refresh.test.mjs']);
+    for (const file of family.files) {
+      await mkdir(path.dirname(path.join(root, file)), {recursive:true});
+      await writeFile(path.join(root, file), await readFile(path.join(projectRoot, file)));
+    }
+    // Test the real lineage collector without repeating the long mocked-HID suites.
+    const recipe = {...family, tests:[fixtureTest]};
+    const original = await runCodecChecks(root, recipe);
+    for (const file of [codec, session, helper, contract]) {
+      const bytes = await readFile(path.join(root, file));
+      assert.equal(original.lineage.find(item => item.path === file)?.sha256, digest(bytes));
+      const changed = Buffer.concat([bytes, Buffer.from('\n')]);
+      await writeFile(path.join(root, file), changed);
+      const updated = await runCodecChecks(root, recipe);
+      assert.equal(updated.lineage.find(item => item.path === file)?.sha256, digest(changed));
+      assert.notDeepEqual(updated.lineage, original.lineage, `${adapterId} ${file} changes must invalidate lineage`);
+      assert.deepEqual(updated.lineage.filter(item => item.path !== file), original.lineage.filter(item => item.path !== file));
+      await writeFile(path.join(root, file), bytes);
+    }
+  }
+});
+
 test('duplicate origins and incomplete discovery coverage fail explicitly', () => {
   const duplicate = fixture(); duplicate.catalogs[0].records.push({...duplicate.catalogs[0].records[0]});
   assert.throws(() => buildHarnessInventory(duplicate), /Duplicate inventory source key/);

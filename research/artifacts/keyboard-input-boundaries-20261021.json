@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "status": "review-complete-no-confirmed-functional-defect",
+  "results": {
+    "confirmedFunctionalBugs": [],
+    "realFunctionBoundaryChecks": 70,
+    "realComponentImportChecks": 4,
+    "dictionaryCases": {
+      "acceptedMiB": [
+        1,
+        8,
+        32,
+        64
+      ],
+      "rejectedMiB": [
+        96
+      ],
+      "officialDefaultAccepted": true,
+      "nativeDictionaryLimitMiB": 64
+    },
+    "observation": {
+      "status": "known bounded resource tradeoff; no current fix proposed",
+      "retainedLinearMemoryBytes": 110821376,
+      "unboundedDictionaryConcernWithdrawn": true,
+      "oomProven": false,
+      "pageStallProven": false,
+      "rssEqualToLinearMemory": false
+    },
+    "sourcePins": 13,
+    "primarySourcePins": 3,
+    "productionModified": false,
+    "hardwareIO": false,
+    "fullSuiteRun": false
+  },
+  "currentSourceHashes": {
+    "lib/protocols/vial-codec.ts": "13da9b9668c02a0cec80d49d945c6859d4383ce2f5349f246136ec00788497ff",
+    "lib/protocols/vial-definition.ts": "24b75fad77da3464b8fc8db665c750289f80b1cd00223f9af95ca7b791d614eb",
+    "lib/protocols/via-codec.ts": "7d81b9b333b3d452b33a55137cda81b4b28363911b3c3bb043f5810e901ad713",
+    "lib/protocols/via-session.ts": "2673d3138034faaa08442a3022d33bcc789f118164c1260e58d572808b236da6",
+    "lib/keyboard-layout.ts": "aeb24fda6a1670225c05c9375ef2efe517d38defeb594b0d2672d419a6be9c68",
+    "components/keyboard-workbench.tsx": "7f8044cf620610a20c71ca180e46cd66fcb084ae82541ddc359fa4ed9418dc3b",
+    "tests/hid-vial.test.mjs": "6e25814d76336c7e3676927f9950518e2b00da97c208cbe2339ccb79d83b8ca1",
+    "tests/hid-via.test.mjs": "78c32e69d2528c3f8cde5d3fb2ec2a1fda6781ba6d9cc9a98717369b7a3b444f",
+    "tests/keyboard-ui.test.mjs": "94b394e4a43aee2f79b2efd70c8a5e156482a5be98c1c6beb6f00eedce2846e6",
+    "node_modules/xz-decompress/dist/package/xz-decompress.js": "3e1c069c559e5c08e2c6a237ecb93687151725e517d36847c3d10b2b8975a93c",
+    "node_modules/xz-decompress/types.d.ts": "5eab2f5bdd7ad3f035ed8d2ee74403f3758b630fc69fe9264deda005ce206c1c",
+    "node_modules/xz-decompress/package.json": "93f914fa5b696b63c936609f39e4ba378d2e640aee88959d7a9888fba918a98a",
+    "tests/keyboard-workbench-session.test.mjs": "47e126d0fd7d92066405c83bf21aa051eafdea70b3c732407964cda043b3cc05"
+  },
+  "officialSources": [
+    {
+      "file": "vial_generate_definition.py",
+      "url": "https://raw.githubusercontent.com/vial-kb/vial-qmk/dd43959ae5c08d8a28d38a1acf7b04e86b14a344/util/vial_generate_definition.py",
+      "sha256": "ecd4b1ffeae61a1918ef704eff47f67e2f55ec48944a34a357af6a48abd4caae",
+      "bytes": 758
+    },
+    {
+      "file": "xz-decompress.c",
+      "url": "https://raw.githubusercontent.com/httptoolkit/xz-decompress/v0.2.3/src/native/xz-decompress.c",
+      "sha256": "f723b4ea6b01f47d30e4fb9ccfdcd3652797ded493673f0a2be3b11cc871104e",
+      "bytes": 1012
+    },
+    {
+      "file": "lzma_encoder_presets.c",
+      "url": "https://raw.githubusercontent.com/tukaani-project/xz/v5.8.1/src/liblzma/lzma/lzma_encoder_presets.c",
+      "sha256": "374475bb29bc2b9d185050465688321ae76eb1447cbb889d73412ff81ae535b1",
+      "bytes": 1694
+    }
+  ],
+  "releaseSha256": "f88dc73efa8824f1d5fbaefbba76334c19bd6763c839771b843d3a617f7d19da",
+  "reportSha256": "9283714952169b211e42c21c5dfa1fe78456c835914a3dd54aac2c4b6561c3d9",
+  "parentReproduced": {
+    "currentAndSnapshotSourcePins": 13,
+    "officialSourcePins": 3,
+    "functionBoundaryChecks": 70,
+    "componentImportChecks": 4
+  },
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/project-keyboard-input-audit",
+  "noProductionChange": true
+}

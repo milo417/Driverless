@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-21",
+  "status": "fixed and independently reproduced",
+  "productionSha256": "a57c93eb3209034b337b5916414932b0b30dc684d92a0283b6303320eb82aeda",
+  "testSha256": "eea59f190b23edd28973d5abfce08dc86c099614e908d92a1525ada463a5abcc",
+  "baselineTests": {
+    "pass": 1,
+    "fail": 3
+  },
+  "appliedTests": {
+    "pass": 4,
+    "fail": 0
+  },
+  "independentAppliedCases": 4,
+  "independentReleaseSha256": "b201316e9cf35562583553d5824e4deb09554cee72e8d821055f56b281ba5098",
+  "independentArtifacts": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/DESIGN.md",
+      "size": 2189,
+      "sha256": "9b3c459e9a72c2c63ee307c8c767441f00b26bbec5c582debf62d7c9973fac13"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/REPORT.md",
+      "size": 6353,
+      "sha256": "967c4fea4298535ef619d655de0e19a91fef09d2760113c9884291cc5b4eb5ba"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/baseline-result.json",
+      "size": 11296,
+      "sha256": "aad2c03495bd0c462fb254230907519586e163baaff217196aef6e2ed5bdc854"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/baseline-source-pins.json",
+      "size": 936,
+      "sha256": "1fea16dc2e5609b27260febc8168741009aeb8967d0e7144fa1edf484bd9550c"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/baseline.log",
+      "size": 128,
+      "sha256": "45827a6d6492d29e31b44c6528e8515f962c2bbd6a217eb668771834e9267d32"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/before/sqlite.mjs",
+      "size": 2388,
+      "sha256": "d71fb2b3999f55c674ecff74cb366156846e660a616c5b79c866c564a87e1afa"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/replay.mjs",
+      "size": 6008,
+      "sha256": "1a96ab083d3874f36975fd90e6c87571388e31c664513a4b7cb9f031e71904c4"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/reviewed-staged.mjs",
+      "size": 2795,
+      "sha256": "a57c93eb3209034b337b5916414932b0b30dc684d92a0283b6303320eb82aeda"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/staged-result.json",
+      "size": 4303,
+      "sha256": "a7911303d09d19854974288651e606dfa3bb53e436268bcc85db4600a6fcd501"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race-independent/staged.log",
+      "size": 126,
+      "sha256": "bf85bcdefea8a570b05dbe72dd5a738b8e388f1be17f59e7c814ed3e2d3379d8"
+    }
+  ],
+  "realSqlite": true,
+  "realCliProcesses": 2,
+  "productionDatabaseUsed": false,
+  "scope": "recheck migration marker after write lock in per-file loop and legacy catalog fallback; not every possible cold-start lock schedule",
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/sqlite-startup-race",
+  "subsequentCleanup": {
+    "artifact": "research/artifacts/sqlite-init-cleanup-20261021.json",
+    "currentSourceSha256": "c891a762c23d656ab8180ec6a379c41dd949897b3acbd6bf2750b990e52f10c9",
+    "independentRaceCasesReplayed": 4
+  }
+}

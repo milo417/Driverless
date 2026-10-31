@@ -1,12 +1,10 @@
+import { matchSteelSeriesAdapter } from './steelseries-match';
+export { type SteelSeriesAdapterMatch, matchSteelSeriesAdapter } from './steelseries-match';
 import { createHidCloser } from './hid-close';
-import type {HidApi,HidDevice,HidReport} from '../hid';
+import type { HidApi, HidDevice } from '../hid';
 import type {DeviceRuntimeState} from './runtime';
 import {STEELSERIES_CANDIDATE as C,STEELSERIES_POLLING} from './steelseries-candidates';
 import {decodeSteelSeriesPolling,decodeSteelSeriesTable,encodeSteelSeriesDpi,encodeSteelSeriesActiveStage,encodeSteelSeriesDpiTable,encodeSteelSeriesPolling,sameSteelSeriesConfig,steelSeriesCommand,steelSeriesDpi,steelSeriesDpiCode,steelSeriesInput,type SteelSeriesConfig} from './steelseries-codec';
-export interface SteelSeriesAdapterMatch {
-  adapterId:'steelseries-rival3'; model:string; vendorId:number; productId:number;
-  connection:'wired'; hardwareVerified:false; writeMode:'experimental-device'; evidence:string[];
-}
 export interface SteelSeriesDeviceState extends DeviceRuntimeState {
   adapterId:'steelseries-rival3'; model:string; protocolVersion:string; connection:'wired';
   hardwareVerified:false; identityVerified:false; writeMode:'experimental-device'; evidenceLevel:'source-reviewed-synthetic-tested';
@@ -25,25 +23,18 @@ export interface SteelSeriesSession extends EventTarget {
   setPollingRate(value:number,consent?:{confirm:true}):Promise<SteelSeriesDeviceState>;
   cancel():void;disconnect():Promise<void>;
 }
+interface SteelSeriesSnapshot extends SteelSeriesConfig {firmware:Uint8Array}
+function sameSteelSeriesSnapshot(a:SteelSeriesSnapshot,b:SteelSeriesSnapshot):boolean {
+  return a.firmware.length===b.firmware.length && a.firmware.every((value,index)=>value===b.firmware[index]) && sameSteelSeriesConfig(a,b);
+}
 interface OutputDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>}
 const OWNERS = new WeakMap<object,symbol>();
-function exactReport(list:HidReport[],size:number):boolean {
-  return Array.isArray(list) && list.length === 1 && list[0]?.reportId === 0 && Array.isArray(list[0].items) && list[0].items.length === 1 && list[0].items[0]?.reportSize === 8 && list[0].items[0]?.reportCount === size;
-}
-export function matchSteelSeriesAdapter(device:HidDevice):SteelSeriesAdapterMatch|null {
-  if (!device || device.vendorId !== C.vendorId || device.productId !== C.productId || !Array.isArray(device.collections) || device.collections.length !== 1) return null;
-  const c = device.collections[0];
-  // Descriptor recovered from the exact official firmware. Reject mouse/keyboard,
-  // sync interface FF00, duplicate channels, children and alternate report shapes.
-  if (!c || c.usagePage !== 0xffc0 || c.usage !== 1 || !Array.isArray(c.children) || c.children.length || !exactReport(c.inputReports,32) || !exactReport(c.outputReports,32) || !exactReport(c.featureReports,514)) return null;
-  return {adapterId:'steelseries-rival3',model:C.model,vendorId:C.vendorId,productId:C.productId,connection:'wired',hardwareVerified:false,writeMode:'experimental-device',evidence:[C.sourceUrl]};
-}
 class Session extends EventTarget implements SteelSeriesSession {
   private closer?:()=>Promise<void>;
   private readonly token = Symbol('steelseries'); private readonly aborter = new AbortController();
   private readonly timeout:number; private readonly hidApi?:HidApi;
   private tail:Promise<unknown> = Promise.resolve(); private opening?:Promise<void>;
-  private owned = false; private failure?:Error; private displayed?:SteelSeriesConfig;
+  private owned = false; private failure?:Error; private displayed?:SteelSeriesSnapshot;
   private pending?:{resolve:(bytes:Uint8Array)=>void;reject:(error:Error)=>void};
   constructor(private readonly device:OutputDevice,private readonly options:SteelSeriesSessionOptions) {
     super(); this.timeout = options.timeoutMs ?? 1800;
@@ -112,7 +103,13 @@ class Session extends EventTarget implements SteelSeriesSession {
       await this.device.sendReport(0,steelSeriesCommand(command,...parameters));this.check();return reply;
     });
   }
-  private async readConfig():Promise<SteelSeriesConfig> {
+  private async readFirmware():Promise<Uint8Array> {
+    const firmware=await this.query(0x10,0);
+    if (firmware[0] !== C.firmwareMinor || firmware[1] !== C.firmwareMajor || firmware.slice(2).some(Boolean)) throw new Error('Unreviewed SteelSeries firmware. Only Rival 3 firmware 0.81 is enabled.');
+    return firmware;
+  }
+  private async readConfig():Promise<SteelSeriesSnapshot> {
+    const firmware=await this.readFirmware();
     const table=decodeSteelSeriesTable(await this.query(0x1b,0));
     const dcpi:number[]=[];
     // Firmware GET13 takes a zero-based preset selector. Account for hidden DCPI
@@ -124,41 +121,43 @@ class Session extends EventTarget implements SteelSeriesSession {
     }
     // GG's descriptor erroneously names 04 as GET. Firmware dispatch proves 14.
     const pollingCode=decodeSteelSeriesPolling(await this.query(0x14,0));
-    return {table,pollingCode,dcpi};
+    const afterFirmware=await this.readFirmware();
+    if (!firmware.every((value,index)=>value===afterFirmware[index])) throw new Error('SteelSeries firmware identity changed during read.');
+    return {table,pollingCode,dcpi,firmware};
   }
-  private async stableConfig():Promise<SteelSeriesConfig> {
+  private async stableConfig():Promise<SteelSeriesSnapshot> {
     const a=await this.readConfig();const b=await this.readConfig();
-    if (!sameSteelSeriesConfig(a,b)) throw new Error('SteelSeries settings changed during read.');return b;
+    if (!sameSteelSeriesSnapshot(a,b)) throw new Error('SteelSeries settings changed during read.');return b;
   }
-  private publish(config:SteelSeriesConfig):SteelSeriesDeviceState {
+  private publish(config:SteelSeriesSnapshot):SteelSeriesDeviceState {
     this.connected();const stages=Array.from(config.table.slice(4,4+config.table[2]),steelSeriesDpi);const hz=STEELSERIES_POLLING[config.pollingCode-1];
     const state:SteelSeriesDeviceState={adapterId:'steelseries-rival3',model:C.model,protocolVersion:'Rival 3 firmware 0.81; output/input report 0',connection:'wired',hardwareVerified:false,identityVerified:false,writeMode:'experimental-device',evidenceLevel:'source-reviewed-synthetic-tested',
       dpi:{current:stages[config.table[3]-1],min:200,max:8500,step:100,editableStages:stages.map((_,i)=>i+1)},activeDpiStage:{current:config.table[3],options:stages.map((_,i)=>i+1)},pollingRate:{current:hz,options:[...STEELSERIES_POLLING]},telemetry:{firmware:`${C.firmwareMajor}.${C.firmwareMinor}`,activeStage:config.table[3],dpiStages:stages.map(x=>({x,y:x})),dpiX:stages[config.table[3]-1],dpiY:stages[config.table[3]-1],pollingRateHz:hz}};
     state.dpiTable={min:200,max:8500,step:100,minStages:1,maxStages:5,axes:'linked'};
-    this.displayed=structuredClone(config);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.displayed=structuredClone(config);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected();return structuredClone(state);
   }
   connect():Promise<SteelSeriesDeviceState> {return this.enqueue(async()=>{
     if (!this.owned) {
       if (this.device.opened || OWNERS.has(this.device)) throw new Error('SteelSeries device is already open or opening in another session.');
       OWNERS.set(this.device,this.token);this.owned=true;this.device.addEventListener('inputreport',this.onInput);
       await this.io(()=>{this.opening=this.device.open();return this.opening;});
-      const fw=await this.query(0x10,0);
-      if (fw[0] !== C.firmwareMinor || fw[1] !== C.firmwareMajor || fw.slice(2).some(Boolean)) throw new Error('Unreviewed SteelSeries firmware. Only Rival 3 firmware 0.81 is enabled.');
     }
     return this.publish(await this.stableConfig());
   });}
   read():Promise<SteelSeriesDeviceState> {return this.enqueue(async()=>this.publish(await this.stableConfig()));}
-  private async write(snapshot:SteelSeriesConfig,build:(c:SteelSeriesConfig)=>{frame:Uint8Array<ArrayBuffer>;expected:SteelSeriesConfig}):Promise<SteelSeriesDeviceState> {
+  private async write(snapshot:SteelSeriesSnapshot,build:(c:SteelSeriesConfig)=>{frame:Uint8Array<ArrayBuffer>;expected:SteelSeriesConfig}):Promise<SteelSeriesDeviceState> {
     const before=await this.stableConfig();
-    if (!sameSteelSeriesConfig(before,snapshot)) throw new Error('SteelSeries settings changed since they were displayed. Reconnect and read settings before editing.');
-    const {frame,expected}=build(before);if (sameSteelSeriesConfig(before,expected)) return this.publish(before);
+    if (!sameSteelSeriesSnapshot(before,snapshot)) throw new Error('SteelSeries settings changed since they were displayed. Reconnect and read settings before editing.');
+    const edit=build(before);const frame=edit.frame;
+    const expected:SteelSeriesSnapshot={...edit.expected,firmware:before.firmware.slice()};
+    if (sameSteelSeriesSnapshot(before,expected)) return this.publish(before);
     await this.io(()=>this.device.sendReport(0,frame));await this.delay(50);
     // Verify live settings before committing flash, then query hardware again.
-    if (!sameSteelSeriesConfig(await this.stableConfig(),expected)) throw new Error('SteelSeries live readback mismatch.');
+    if (!sameSteelSeriesSnapshot(await this.stableConfig(),expected)) throw new Error('SteelSeries live readback mismatch.');
     await this.io(()=>this.device.sendReport(0,steelSeriesCommand(0x09,0)));await this.delay(200);
-    const after=await this.stableConfig();if (!sameSteelSeriesConfig(after,expected)) throw new Error('SteelSeries post-save readback mismatch.');return this.publish(after);
+    const after=await this.stableConfig();if (!sameSteelSeriesSnapshot(after,expected)) throw new Error('SteelSeries post-save readback mismatch.');return this.publish(after);
   }
-  private snapshot(consent?:{confirm:true}):SteelSeriesConfig {
+  private snapshot(consent?:{confirm:true}):SteelSeriesSnapshot {
     if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for SteelSeries writes.');
     if (!this.displayed) throw this.failure ?? new Error('Connect the SteelSeries device first.');return structuredClone(this.displayed);
   }
@@ -171,8 +170,12 @@ class Session extends EventTarget implements SteelSeriesSession {
   setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<SteelSeriesDeviceState> {
     try {
       const snapshot=this.snapshot(consent);
-      encodeSteelSeriesDpiTable(snapshot,stages);
-      const requested=stages.map(({x,y})=>({x,y}));
+      if (!Array.isArray(stages)) throw new Error('Invalid SteelSeries DPI table.');
+      const requested=Array.from(stages,stage=>{
+        if (!stage) throw new Error('SteelSeries Rival 3 requires linked DPI values.');
+        const {x,y}=stage;return {x,y};
+      });
+      encodeSteelSeriesDpiTable(snapshot,requested);
       return this.enqueue(()=>this.write(snapshot,c=>encodeSteelSeriesDpiTable(c,requested)));
     } catch(error) {return Promise.reject(error);}
   }

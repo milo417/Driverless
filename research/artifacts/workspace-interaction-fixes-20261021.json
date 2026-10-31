@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "status": "implemented-independently-reviewed-parent-reproduced",
+  "sourceHashes": {
+    "components/site/site-header.tsx": "8dfd2833f472a6530d7253f3c00f9f2441562c59487f1e868d6529b673180aa4",
+    "components/keyboard-workbench.tsx": "5815f740b08b4f60dc6151e3f91af197f8a63c24e74affc003bee6a576745058",
+    "tests/keyboard-workbench-session.test.mjs": "3ce594cb6e1fe40d5623a2574d3a197f354d3b65457c2601b6bf5ee5d9023bcd"
+  },
+  "navigation": {
+    "parentMountedCases": 21,
+    "beforePass": 13,
+    "beforeFail": 8,
+    "afterPass": 21,
+    "independentMountedCases": 40,
+    "independentBeforeFail": 24,
+    "independentAfterPass": 40,
+    "nativeBrowserTabOpeningVerified": false
+  },
+  "keyboardCancel": {
+    "change": "Show existing Disconnect action during operation=connect",
+    "authorActualSessionChecks": 8,
+    "independentActualSessionChecks": 5,
+    "parentReproducedBoth": true,
+    "newRegressionBefore": {
+      "pass": 5,
+      "fail": 1
+    },
+    "newRegressionAfter": {
+      "pass": 6,
+      "fail": 0
+    },
+    "integratedRelatedTests": {
+      "pass": 33,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "types": "pass",
+  "targetedLint": {
+    "errors": 0,
+    "existingWarnings": 1
+  },
+  "hardwareIO": false,
+  "vendorExecuted": false,
+  "evidenceRoots": [
+    "project-navigation-audit",
+    "project-navigation-independent",
+    "project-keyboard-actions-audit",
+    "project-keyboard-cancel-independent"
+  ],
+  "evidenceBase": ".mouselab-local/strengthen-goal-20261021",
+  "wholeSuiteCoverage": "Applied after wave8; targeted verification only"
+}

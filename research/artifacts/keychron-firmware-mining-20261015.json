@@ -1,0 +1,1667 @@
+{
+  "date": "2026-10-15",
+  "scope": {
+    "originalMouse": "Keychron M6 1K PAW3395, original page labels Telink 8273",
+    "method": "Static original updater REA/Ghidra dossiers and independent source-byte validation. No vendor program/firmware executed; no HID or flashing.",
+    "firmwareNativeDispatchRecovered": false,
+    "productionChanges": false
+  },
+  "source": {
+    "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/b954a8333b36fbb6-keychron_m6_fw0.1.7_2504021714.kfw",
+    "bytes": 107675,
+    "sha256": "b954a8333b36fbb6e8c2ea2dd3d58c08919995d4fdac8abb6ce650609549c74d",
+    "format": "KFW-v1",
+    "tags": [
+      {
+        "tag": 1,
+        "offset": 4,
+        "length": 6,
+        "valueHex": "4b43485f4d36",
+        "valueText": "KCH_M6"
+      },
+      {
+        "tag": 2,
+        "offset": 12,
+        "length": 5,
+        "valueHex": "302e312e37",
+        "valueText": "0.1.7"
+      },
+      {
+        "tag": 3,
+        "offset": 19,
+        "length": 4,
+        "valueHex": "cc6e469a",
+        "valueText": null
+      },
+      {
+        "tag": 4,
+        "offset": 25,
+        "length": 4,
+        "valueHex": "00000000",
+        "valueText": null
+      },
+      {
+        "tag": 5,
+        "offset": 31,
+        "length": 4,
+        "valueHex": "70a40100",
+        "valueText": null
+      },
+      {
+        "tag": 6,
+        "offset": 37,
+        "length": 4,
+        "valueHex": "062b0d69",
+        "valueText": null
+      }
+    ],
+    "headerBytes": 43,
+    "bodyBytes": 107632,
+    "bodySha256": "259c3094d016adcb5bffd017fff40fc721303d11640b5ebe4edcbf1571635e5e",
+    "bodyPrefixHex": "007dbca7cc3e326ed96c4527fa0783d3a2590b6e3349399fceae8ca9c550cb0c",
+    "bodyEntropyBitsPerByte": 7.998243204164132,
+    "bodyCrcRaw": "0x9a466ecc",
+    "headerCrcRaw": "0x690d2b06",
+    "headerCrcValid": true,
+    "bodyCrcValid": true,
+    "sizeValid": true
+  },
+  "freshFirmware": {
+    "path": ".mouselab-local/firmware-mining-round3-20261015/keychron/m6-fresh.kfw",
+    "bytes": 107675,
+    "sha256": "b954a8333b36fbb6e8c2ea2dd3d58c08919995d4fdac8abb6ce650609549c74d"
+  },
+  "updater": {
+    "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/432480917a0f746c-Keychron_Bt_Firmware_Upgrade_v1.02.exe",
+    "bytes": 2230272,
+    "sha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a"
+  },
+  "freshUpdater": {
+    "path": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater-fresh.exe",
+    "bytes": 2230272,
+    "sha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a"
+  },
+  "officialPage": {
+    "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/source-page/011d7de74b3195c9-how-to-flash-the-firmware-and-factory-reset-the-keychron-wireless-mice.html",
+    "bytes": 1765131,
+    "sha256": "011d7de74b3195c916cddb4c1128ef48473843feddbb4706d06690e50b9715d7",
+    "url": "https://www.keychron.com/pages/how-to-flash-the-firmware-and-factory-reset-the-keychron-wireless-mice",
+    "spans": [
+      {
+        "start": 1678549,
+        "endExclusive": 1679184,
+        "sha256": "25338a51a99a964925e9c2c70980f0e2c807257f26ba45bcd8ebc386d7ab1e84",
+        "text": "pKreJ bIaXH pf-249_\"><a href=\"https://cdn.shopify.com/s/files/1/0059/0630/1017/files/keychron_m6_fw0.1.7_2504021714.kfw?v=1755059409\" target=\"_blank\" data-pf-type=\"Button2\" class=\"sc-ezrfit cEhRZf pf-250_ pf-button-1\">Download <span style=\"color: rgb(248, 231, 28);\">M6</span> 1K (PixArt 3395) firmware (Telink 8273)<br></a><p class=\"sc-feopBa gVincu pf-252_ pf-text-1\" data-pf-type=\"Paragraph\"><span data-pf-type=\"Text\" class=\"sc-hyBbPk YitzX pf-254_\">*Firmware version 0.1.7&nbsp;updated on June&nbsp;03, 2025</span></p><div class=\"sc-dcJtft hisXnU pf-255_ pf-icon-right\" data-scrolling=\"false\" data-multiple=\"false\" data-pf-type=\"Ac"
+      },
+      {
+        "start": 1651509,
+        "endExclusive": 1651894,
+        "sha256": "f451f28d842acfe1bf7ac7bea87ec5de03c8e661a0855debc8a6f9aac2759b58",
+        "text": "Updater).</span></p><a href=\"https:///cdn.shopify.com/s/files/1/0059/0630/1017/files/Keychron_Bt_Firmware_Upgrade_v1.02.exe?v=1730100690\" target=\"_blank\" data-pf-type=\"Button2\" class=\"sc-ezrfit cEhRZf pf-41_ pf-button-1\">Download the Keychron Firmware Updater (Windows)</a><img src=\"https://cdn.shopify.com/s/files/1/0059/0630/1017/t/5/assets/keychron-firmware-updater-1680077146778.jp"
+      }
+    ]
+  },
+  "freshUrls": {
+    "firmware": "https://cdn.shopify.com/s/files/1/0059/0630/1017/files/keychron_m6_fw0.1.7_2504021714.kfw?v=1755059409",
+    "updater": "https://cdn.shopify.com/s/files/1/0059/0630/1017/files/Keychron_Bt_Firmware_Upgrade_v1.02.exe?v=1730100690"
+  },
+  "extractedPayload": {
+    "path": ".mouselab-local/firmware-mining-round3-20261015/keychron/m6-original-payload.bin",
+    "bytes": 107632,
+    "sha256": "259c3094d016adcb5bffd017fff40fc721303d11640b5ebe4edcbf1571635e5e"
+  },
+  "container": {
+    "magic": "kfw",
+    "version": 1,
+    "transform": "ROL8(byte,4), used transiently for header parsing, then reversed before payload copy",
+    "tags": {
+      "1": "model string",
+      "2": "version string",
+      "3": "body reflected CRC-32 accumulator",
+      "4": "update metadata word copied to updater state; exact address semantics not proven",
+      "5": "body length",
+      "6": "decoded-header reflected CRC-32 accumulator"
+    },
+    "crc": {
+      "polynomial": "0xedb88320",
+      "initial": "0xffffffff",
+      "finalXor": 0,
+      "headerCoverage": "decoded bytes [0, headerBytes-6)",
+      "bodyCoverage": "original bytes [headerBytes, fileBytes)"
+    },
+    "blocker": "Header resolution succeeds. High entropy body has not been decoded to native instructions; encryption/compression algorithm and keys are not established. The selected updater path copies the original body into firmware transfer packets."
+  },
+  "localKfwCrossChecks": [
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/01f522ee376f2dfb-release_keychron_m6_8k_fw1.0.1_2508041051.kfw",
+      "bytes": 191532,
+      "sha256": "01f522ee376f2dfbb6dd80ec8ec8aaeb1ef0ae5055d7252a0f7479fd712c80a9",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 7,
+          "valueHex": "4b4348384b4d36",
+          "valueText": "KCH8KM6"
+        },
+        {
+          "tag": 2,
+          "offset": 13,
+          "length": 5,
+          "valueHex": "312e302e31",
+          "valueText": "1.0.1"
+        },
+        {
+          "tag": 3,
+          "offset": 20,
+          "length": 4,
+          "valueHex": "c33e4fdc",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 26,
+          "length": 4,
+          "valueHex": "f8b6ec54",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 32,
+          "length": 4,
+          "valueHex": "00ec0200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 38,
+          "length": 4,
+          "valueHex": "5e1bc125",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 44,
+      "bodyBytes": 191488,
+      "bodySha256": "60f6b4f1f9ec2b34087d868763d84ea8d4a7c522d2c00299851931b4aa273163",
+      "bodyPrefixHex": "3d7af2b19a5bad1045fa3defffa3cebde59a7b35f0a2faa029d8b600450d1c7e",
+      "bodyEntropyBitsPerByte": 7.999114166343772,
+      "bodyCrcRaw": "0xdc4f3ec3",
+      "headerCrcRaw": "0x25c11b5e",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/0e9975f880ac7f97-keychron_m7_8k_fw1.0.1_2508191552.kfw",
+      "bytes": 187516,
+      "sha256": "0e9975f880ac7f9708f46607d2362ed1d5ed8f099f96220c869f3d84375070b5",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 7,
+          "valueHex": "4b4348384b4d37",
+          "valueText": "KCH8KM7"
+        },
+        {
+          "tag": 2,
+          "offset": 13,
+          "length": 5,
+          "valueHex": "312e302e31",
+          "valueText": "1.0.1"
+        },
+        {
+          "tag": 3,
+          "offset": 20,
+          "length": 4,
+          "valueHex": "aeb9d33a",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 26,
+          "length": 4,
+          "valueHex": "76e82ff9",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 32,
+          "length": 4,
+          "valueHex": "50dc0200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 38,
+          "length": 4,
+          "valueHex": "9f547699",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 44,
+      "bodyBytes": 187472,
+      "bodySha256": "da7c63fe84ecde3fe6d5fd2733635da184a51ca5e791e01024e6769e1c41b4c9",
+      "bodyPrefixHex": "8d1f9d99ba5524f4531376b1898bd1a46503176043ed55b4678edc60735d023d",
+      "bodyEntropyBitsPerByte": 7.999090075606653,
+      "bodyCrcRaw": "0x3ad3b9ae",
+      "headerCrcRaw": "0x9976549f",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/1dcd61ba4b25233c-keychron_m7_fw0.1.1_2504031040.kfw",
+      "bytes": 104443,
+      "sha256": "1dcd61ba4b25233cb7045636512215c836e3c41c942889fc400d37d29b0ace8a",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 6,
+          "valueHex": "4b43485f4d37",
+          "valueText": "KCH_M7"
+        },
+        {
+          "tag": 2,
+          "offset": 12,
+          "length": 5,
+          "valueHex": "302e312e31",
+          "valueText": "0.1.1"
+        },
+        {
+          "tag": 3,
+          "offset": 19,
+          "length": 4,
+          "valueHex": "f4775525",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 25,
+          "length": 4,
+          "valueHex": "00000000",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 31,
+          "length": 4,
+          "valueHex": "d0970100",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 37,
+          "length": 4,
+          "valueHex": "78922152",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 43,
+      "bodyBytes": 104400,
+      "bodySha256": "6746d660149647f10cf272e7042737579f7c13a3f5917117e9d8c470e6fd612a",
+      "bodyPrefixHex": "b3f5f8bdfd8012b78866d284bfce9b733ba3eaa8716415ff3c76c06deaba7087",
+      "bodyEntropyBitsPerByte": 7.998257229284939,
+      "bodyCrcRaw": "0x255577f4",
+      "headerCrcRaw": "0x52219278",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/1faee003409efc4a-Keychron_M6_lite_fw0.1.2_2508061646.kfw",
+      "bytes": 187262,
+      "sha256": "1faee003409efc4a5af7d738631ef04c247ad8bc975200ceca2b2c5133821d60",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 9,
+          "valueHex": "533334333464303634",
+          "valueText": "S3434d064"
+        },
+        {
+          "tag": 2,
+          "offset": 15,
+          "length": 5,
+          "valueHex": "312e302e32",
+          "valueText": "1.0.2"
+        },
+        {
+          "tag": 3,
+          "offset": 22,
+          "length": 4,
+          "valueHex": "65c29b24",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 28,
+          "length": 4,
+          "valueHex": "eda8125d",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 34,
+          "length": 4,
+          "valueHex": "50db0200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 40,
+          "length": 4,
+          "valueHex": "d6d4ca92",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 46,
+      "bodyBytes": 187216,
+      "bodySha256": "a7b80e46f2fde0506792c6b6a0e44d27fe8baef44318d8e1d452a059868df81a",
+      "bodyPrefixHex": "de0898e476a5de1c64baae0da3aa7dad18e7fecbe684bf22d992599e6260489f",
+      "bodyEntropyBitsPerByte": 7.998976266547733,
+      "bodyCrcRaw": "0x249bc265",
+      "headerCrcRaw": "0x92cad4d6",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/20a8ebd273a60837-Keychron_M1_fw1.0.6.kfw",
+      "bytes": 113517,
+      "sha256": "20a8ebd273a60837ee9329fbe0277ff0eee525404172acf43ac60fd2dd2c710f",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 8,
+          "valueHex": "4b43485f4d312e31",
+          "valueText": "KCH_M1.1"
+        },
+        {
+          "tag": 2,
+          "offset": 14,
+          "length": 5,
+          "valueHex": "312e302e36",
+          "valueText": "1.0.6"
+        },
+        {
+          "tag": 3,
+          "offset": 21,
+          "length": 4,
+          "valueHex": "13017243",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 27,
+          "length": 4,
+          "valueHex": "00000000",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 33,
+          "length": 4,
+          "valueHex": "40bb0100",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 39,
+          "length": 4,
+          "valueHex": "9df30882",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 45,
+      "bodyBytes": 113472,
+      "bodySha256": "0da46698d106fd8946ef428ccd11e9180db6fb3b546207d70efdac7b95982c9c",
+      "bodyPrefixHex": "b06d8f49f1d0413d79f4b1d82b655872ec0ffe9a547b612e59f2584c9dd133ca",
+      "bodyEntropyBitsPerByte": 7.998383781998396,
+      "bodyCrcRaw": "0x43720113",
+      "headerCrcRaw": "0x8208f39d",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/229303d042258491-keychron_M2mini_8k_fw1.0.0_2508201143.kfw",
+      "bytes": 187564,
+      "sha256": "229303d042258491759fb396fd9d81f920bd67f63b9e1555aae4604b897b0572",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 7,
+          "valueHex": "4b5248384b4d32",
+          "valueText": "KRH8KM2"
+        },
+        {
+          "tag": 2,
+          "offset": 13,
+          "length": 5,
+          "valueHex": "312e302e30",
+          "valueText": "1.0.0"
+        },
+        {
+          "tag": 3,
+          "offset": 20,
+          "length": 4,
+          "valueHex": "0cbba452",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 26,
+          "length": 4,
+          "valueHex": "700ddbff",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 32,
+          "length": 4,
+          "valueHex": "80dc0200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 38,
+          "length": 4,
+          "valueHex": "72b1289f",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 44,
+      "bodyBytes": 187520,
+      "bodySha256": "f81e5ced00ae1d2107ab14582c73084c21d959b17f45e96b26801f50283bf2d9",
+      "bodyPrefixHex": "7c9598516c1cdf4519af6c27a736e5c4ca864f7ecd3cdab60ed6bf9912a0ae2c",
+      "bodyEntropyBitsPerByte": 7.998987604831176,
+      "bodyCrcRaw": "0x52a4bb0c",
+      "headerCrcRaw": "0x9f28b172",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/4435330d1812d58f-keychron_m5_8k_fw1.0.4_2508141448.kfw",
+      "bytes": 187900,
+      "sha256": "4435330d1812d58f24b15e2036f17089f5fda11c2ec3e18cc481638ed0e46a7d",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 7,
+          "valueHex": "4b4348384b4d35",
+          "valueText": "KCH8KM5"
+        },
+        {
+          "tag": 2,
+          "offset": 13,
+          "length": 5,
+          "valueHex": "312e302e34",
+          "valueText": "1.0.4"
+        },
+        {
+          "tag": 3,
+          "offset": 20,
+          "length": 4,
+          "valueHex": "6b1f700d",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 26,
+          "length": 4,
+          "valueHex": "9e2e22a8",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 32,
+          "length": 4,
+          "valueHex": "d0dd0200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 38,
+          "length": 4,
+          "valueHex": "8a0b7c0b",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 44,
+      "bodyBytes": 187856,
+      "bodySha256": "05c98de98b3025291ae066cbae58872317922ab86c4fbb762b5a40fbe8fddee9",
+      "bodyPrefixHex": "b3bae7dd3d6b204658849eb0a9a0677249f8f795529c352b27983141eac7cf42",
+      "bodyEntropyBitsPerByte": 7.999076624341082,
+      "bodyCrcRaw": "0xd701f6b",
+      "headerCrcRaw": "0xb7c0b8a",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/8b1ec1eb566efa41-keychron_link_type_c_fw_c.3.0_2406131028.kfw",
+      "bytes": 30557,
+      "sha256": "8b1ec1eb566efa41a8e1f95e0e9ae84dd435c53c66e9e633adbc350cf4bfec1b",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 8,
+          "valueHex": "4b434e5446444d33",
+          "valueText": "KCNTFDM3"
+        },
+        {
+          "tag": 2,
+          "offset": 14,
+          "length": 5,
+          "valueHex": "632e332e30",
+          "valueText": "c.3.0"
+        },
+        {
+          "tag": 3,
+          "offset": 21,
+          "length": 4,
+          "valueHex": "80f3ed7f",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 27,
+          "length": 4,
+          "valueHex": "00000000",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 33,
+          "length": 4,
+          "valueHex": "30770000",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 39,
+          "length": 4,
+          "valueHex": "c8479694",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 45,
+      "bodyBytes": 30512,
+      "bodySha256": "3f4f41fd33922b7975d435752b7f1d21948881020514a0dad272582060eb6482",
+      "bodyPrefixHex": "40d2356e3aff9f5712175fddac718804a3b65d59e47e276640c431859f08a0e4",
+      "bodyEntropyBitsPerByte": 7.993502726395983,
+      "bodyCrcRaw": "0x7fedf380",
+      "headerCrcRaw": "0x949647c8",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/952a4ea3f03efa68-keychron_M6SE_fw1.0.2_2508061656.kfw",
+      "bytes": 187310,
+      "sha256": "952a4ea3f03efa684e5a7e301ab095ba6b72eaaa88d5532e0be1c9582ad2c0a9",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 9,
+          "valueHex": "533334333464303634",
+          "valueText": "S3434d064"
+        },
+        {
+          "tag": 2,
+          "offset": 15,
+          "length": 5,
+          "valueHex": "312e302e32",
+          "valueText": "1.0.2"
+        },
+        {
+          "tag": 3,
+          "offset": 22,
+          "length": 4,
+          "valueHex": "2abeae09",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 28,
+          "length": 4,
+          "valueHex": "c7a89485",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 34,
+          "length": 4,
+          "valueHex": "80db0200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 40,
+          "length": 4,
+          "valueHex": "f3dc83d9",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 46,
+      "bodyBytes": 187264,
+      "bodySha256": "7c6604b675695d765a3216b53ce77f66ce28265bbb713096ef09e2faeb961328",
+      "bodyPrefixHex": "ec28731a7d06dc87695811cd32ecc13b5fd9489740f7465c0915692751383204",
+      "bodyEntropyBitsPerByte": 7.998952721661652,
+      "bodyCrcRaw": "0x9aebe2a",
+      "headerCrcRaw": "0xd983dcf3",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/9cc7e9362ad48189-Keychron_M6_KM_fw1.0.2_2508041448.kfw",
+      "bytes": 192670,
+      "sha256": "9cc7e9362ad481899091194ad70df84ad46a4add6b71ebbce433f7cc96d5d2f3",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 9,
+          "valueHex": "533334333464303630",
+          "valueText": "S3434d060"
+        },
+        {
+          "tag": 2,
+          "offset": 15,
+          "length": 5,
+          "valueHex": "312e302e32",
+          "valueText": "1.0.2"
+        },
+        {
+          "tag": 3,
+          "offset": 22,
+          "length": 4,
+          "valueHex": "b014eca9",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 28,
+          "length": 4,
+          "valueHex": "4e43c1bc",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 34,
+          "length": 4,
+          "valueHex": "70f00200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 40,
+          "length": 4,
+          "valueHex": "9e52c09f",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 46,
+      "bodyBytes": 192624,
+      "bodySha256": "4734687e491a03a7320b873e3395ff029cd5214e7d49ab4f23fd92418165aa91",
+      "bodyPrefixHex": "c9c6b4a3e1fd53a601eeb1a753cdbdb08fd00259cecc961c74100880b9c6e7da",
+      "bodyEntropyBitsPerByte": 7.9990244405211985,
+      "bodyCrcRaw": "0xa9ec14b0",
+      "headerCrcRaw": "0x9fc0529e",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/9e6252ef634003d7-keychron_m3mini_fw1.0.5_2505141712.kfw",
+      "bytes": 104397,
+      "sha256": "9e6252ef634003d7461520519d719312f19833ca5f7c5457a94ae7d06f2d1bba",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 8,
+          "valueHex": "4b43485f4d332e32",
+          "valueText": "KCH_M3.2"
+        },
+        {
+          "tag": 2,
+          "offset": 14,
+          "length": 5,
+          "valueHex": "312e302e35",
+          "valueText": "1.0.5"
+        },
+        {
+          "tag": 3,
+          "offset": 21,
+          "length": 4,
+          "valueHex": "58be4a86",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 27,
+          "length": 4,
+          "valueHex": "00000000",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 33,
+          "length": 4,
+          "valueHex": "a0970100",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 39,
+          "length": 4,
+          "valueHex": "d78e000d",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 45,
+      "bodyBytes": 104352,
+      "bodySha256": "d0edc24440b528148e402cac6ca2310388574087c206c231245e952f07c018c8",
+      "bodyPrefixHex": "23ccdb767f4af694475481398d337aa63b09d88be62e195d2a2f00acf2ff2dfe",
+      "bodyEntropyBitsPerByte": 7.998465717919254,
+      "bodyCrcRaw": "0x864abe58",
+      "headerCrcRaw": "0xd008ed7",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/9f178a23698ff45c-keychron_m3-8k_fw1.0.3.kfw",
+      "bytes": 187468,
+      "sha256": "9f178a23698ff45c5152f9815eb9da87fbb0b3655f5ed5ebcccee3ca56e0dd15",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 7,
+          "valueHex": "4b4348384b4d33",
+          "valueText": "KCH8KM3"
+        },
+        {
+          "tag": 2,
+          "offset": 13,
+          "length": 5,
+          "valueHex": "312e302e33",
+          "valueText": "1.0.3"
+        },
+        {
+          "tag": 3,
+          "offset": 20,
+          "length": 4,
+          "valueHex": "06e16e9e",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 26,
+          "length": 4,
+          "valueHex": "be99a1f9",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 32,
+          "length": 4,
+          "valueHex": "20dc0200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 38,
+          "length": 4,
+          "valueHex": "0d945b53",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 44,
+      "bodyBytes": 187424,
+      "bodySha256": "aa1c560f3d2dc6d7a4fb3ded4bb1a08c8aa8e323c5205ecf1d641916bd44b08e",
+      "bodyPrefixHex": "00d3c905951dae32f22b7d8cb019ad92d22e2832d2b0daf591c469783aff0d80",
+      "bodyEntropyBitsPerByte": 7.999123569648398,
+      "bodyCrcRaw": "0x9e6ee106",
+      "headerCrcRaw": "0x535b940d",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/a40ad7ae9b762ee2-keychron_link_type_d_fw_d.3.0_2406071232.kfw",
+      "bytes": 30557,
+      "sha256": "a40ad7ae9b762ee2fab8848505512cb2062e4e33ce3eaa668c683113d35e0566",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 8,
+          "valueHex": "4b434e5246444d33",
+          "valueText": "KCNRFDM3"
+        },
+        {
+          "tag": 2,
+          "offset": 14,
+          "length": 5,
+          "valueHex": "642e332e30",
+          "valueText": "d.3.0"
+        },
+        {
+          "tag": 3,
+          "offset": 21,
+          "length": 4,
+          "valueHex": "10ae119f",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 27,
+          "length": 4,
+          "valueHex": "00000000",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 33,
+          "length": 4,
+          "valueHex": "30770000",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 39,
+          "length": 4,
+          "valueHex": "c1e2504e",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 45,
+      "bodyBytes": 30512,
+      "bodySha256": "46458a30b42fb0acf4a4940620194b5f187fae8aefc12c3fafa81385bc14d128",
+      "bodyPrefixHex": "40d2356e3aff9f5712175fddac718804a3b65d59e47e276640c431859f08a0e4",
+      "bodyEntropyBitsPerByte": 7.993874926775175,
+      "bodyCrcRaw": "0x9f11ae10",
+      "headerCrcRaw": "0x4e50e2c1",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/a725c8ecf5fcd83d-keychron_m2_fw1.0.5_2505141707.kfw",
+      "bytes": 104379,
+      "sha256": "a725c8ecf5fcd83d574bb25e49a354c4e53b45915fb65699808d3476fc11f4f3",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 6,
+          "valueHex": "4b43485f4d32",
+          "valueText": "KCH_M2"
+        },
+        {
+          "tag": 2,
+          "offset": 12,
+          "length": 5,
+          "valueHex": "312e302e35",
+          "valueText": "1.0.5"
+        },
+        {
+          "tag": 3,
+          "offset": 19,
+          "length": 4,
+          "valueHex": "10c5c537",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 25,
+          "length": 4,
+          "valueHex": "00000000",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 31,
+          "length": 4,
+          "valueHex": "90970100",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 37,
+          "length": 4,
+          "valueHex": "b492cc43",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 43,
+      "bodyBytes": 104336,
+      "bodySha256": "4576191854c460c21f2b853172717303332c0638478e6d387900eed624c03b49",
+      "bodyPrefixHex": "23ccdb767f4af694475481398d337aa61099a3530e41fc5f6336725681501c26",
+      "bodyEntropyBitsPerByte": 7.998376600478823,
+      "bodyCrcRaw": "0x37c5c510",
+      "headerCrcRaw": "0x43cc92b4",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/b954a8333b36fbb6-keychron_m6_fw0.1.7_2504021714.kfw",
+      "bytes": 107675,
+      "sha256": "b954a8333b36fbb6e8c2ea2dd3d58c08919995d4fdac8abb6ce650609549c74d",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 6,
+          "valueHex": "4b43485f4d36",
+          "valueText": "KCH_M6"
+        },
+        {
+          "tag": 2,
+          "offset": 12,
+          "length": 5,
+          "valueHex": "302e312e37",
+          "valueText": "0.1.7"
+        },
+        {
+          "tag": 3,
+          "offset": 19,
+          "length": 4,
+          "valueHex": "cc6e469a",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 25,
+          "length": 4,
+          "valueHex": "00000000",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 31,
+          "length": 4,
+          "valueHex": "70a40100",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 37,
+          "length": 4,
+          "valueHex": "062b0d69",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 43,
+      "bodyBytes": 107632,
+      "bodySha256": "259c3094d016adcb5bffd017fff40fc721303d11640b5ebe4edcbf1571635e5e",
+      "bodyPrefixHex": "007dbca7cc3e326ed96c4527fa0783d3a2590b6e3349399fceae8ca9c550cb0c",
+      "bodyEntropyBitsPerByte": 7.998243204164132,
+      "bodyCrcRaw": "0x9a466ecc",
+      "headerCrcRaw": "0x690d2b06",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/ce4a80624e7c03d3-keychron_m3_mouse_release_1.2.5r.kfw",
+      "bytes": 113390,
+      "sha256": "ce4a80624e7c03d3b1b5139d4c339f076f7e588ee0b082fe6ca3948bfa2e8e79",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 8,
+          "valueHex": "4b43485f4d332e31",
+          "valueText": "KCH_M3.1"
+        },
+        {
+          "tag": 2,
+          "offset": 14,
+          "length": 6,
+          "valueHex": "312e322e3572",
+          "valueText": "1.2.5r"
+        },
+        {
+          "tag": 3,
+          "offset": 22,
+          "length": 4,
+          "valueHex": "c9736376",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 28,
+          "length": 4,
+          "valueHex": "00000000",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 34,
+          "length": 4,
+          "valueHex": "c0ba0100",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 40,
+          "length": 4,
+          "valueHex": "fd31a1c2",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 46,
+      "bodyBytes": 113344,
+      "bodySha256": "fbb11cb13e12a98e81d70db67107495935b366115f90e90406acefcac9f165bf",
+      "bodyPrefixHex": "9eb545e9043b0005d3f1cb9d80112fa6a19f6c58220d76d106b4bf29a4ebdee3",
+      "bodyEntropyBitsPerByte": 7.998722517019817,
+      "bodyCrcRaw": "0x766373c9",
+      "headerCrcRaw": "0xc2a131fd",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/d617bde29839ab24-release_keychron_m4_8k_fw1.0.0_2501181107.kfw",
+      "bytes": 188476,
+      "sha256": "d617bde29839ab244ad71a4a11b501f86f0666b3a50a0edd5d4e208a42830f98",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 7,
+          "valueHex": "4b4348384b4d34",
+          "valueText": "KCH8KM4"
+        },
+        {
+          "tag": 2,
+          "offset": 13,
+          "length": 5,
+          "valueHex": "312e302e30",
+          "valueText": "1.0.0"
+        },
+        {
+          "tag": 3,
+          "offset": 20,
+          "length": 4,
+          "valueHex": "28f4409e",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 26,
+          "length": 4,
+          "valueHex": "1df58671",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 32,
+          "length": 4,
+          "valueHex": "10e00200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 38,
+          "length": 4,
+          "valueHex": "25004103",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 44,
+      "bodyBytes": 188432,
+      "bodySha256": "e63d22873864c76ef101c5835c9521237d4ffa7fae85f13e0e830429a0185613",
+      "bodyPrefixHex": "7abcdd2bd0667c788f5229a58500e32fee2c5818d47a29a21dd356e43e6d95f7",
+      "bodyEntropyBitsPerByte": 7.9991459254251325,
+      "bodyCrcRaw": "0x9e40f428",
+      "headerCrcRaw": "0x3410025",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/ec25416f7a9466d3-release_keychron_m2_8k_fw1.0.0_2502271700.kfw",
+      "bytes": 188748,
+      "sha256": "ec25416f7a9466d3cf5ef3d63911268dd76dcdf2c2d2328971b954cd7a187c2b",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 7,
+          "valueHex": "4b4348384b4d32",
+          "valueText": "KCH8KM2"
+        },
+        {
+          "tag": 2,
+          "offset": 13,
+          "length": 5,
+          "valueHex": "312e302e30",
+          "valueText": "1.0.0"
+        },
+        {
+          "tag": 3,
+          "offset": 20,
+          "length": 4,
+          "valueHex": "2a07deb4",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 26,
+          "length": 4,
+          "valueHex": "32520f35",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 32,
+          "length": 4,
+          "valueHex": "20e10200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 38,
+          "length": 4,
+          "valueHex": "31f9a876",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 44,
+      "bodyBytes": 188704,
+      "bodySha256": "0911e189b5f8ccefe69aa85e0c9b1c7badd0ad335d888f71fd0dd2f4287c21d6",
+      "bodyPrefixHex": "91fe7b2197e3b50a8fc8759cae471679a5e7941aec9b9c4745b5124146c6a1aa",
+      "bodyEntropyBitsPerByte": 7.999165878847343,
+      "bodyCrcRaw": "0xb4de072a",
+      "headerCrcRaw": "0x76a8f931",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gap-a/raw/native-package/efb88093e1a90288-release_keychron_m3_mini_8k_fw1.0.1_2503211017.kfw",
+      "bytes": 188956,
+      "sha256": "efb88093e1a90288464831086586bb16bbd41c78098fe2237bb65758f228a0d6",
+      "format": "KFW-v1",
+      "tags": [
+        {
+          "tag": 1,
+          "offset": 4,
+          "length": 7,
+          "valueHex": "4b5248384b4d33",
+          "valueText": "KRH8KM3"
+        },
+        {
+          "tag": 2,
+          "offset": 13,
+          "length": 5,
+          "valueHex": "312e302e31",
+          "valueText": "1.0.1"
+        },
+        {
+          "tag": 3,
+          "offset": 20,
+          "length": 4,
+          "valueHex": "60a0c79f",
+          "valueText": null
+        },
+        {
+          "tag": 4,
+          "offset": 26,
+          "length": 4,
+          "valueHex": "9a7979ab",
+          "valueText": null
+        },
+        {
+          "tag": 5,
+          "offset": 32,
+          "length": 4,
+          "valueHex": "f0e10200",
+          "valueText": null
+        },
+        {
+          "tag": 6,
+          "offset": 38,
+          "length": 4,
+          "valueHex": "187aa4f4",
+          "valueText": null
+        }
+      ],
+      "headerBytes": 44,
+      "bodyBytes": 188912,
+      "bodySha256": "226f15c6d8fac1fe6acee9ba34fdab76f970538cdbf6a21a3345756fbd753d9a",
+      "bodyPrefixHex": "27682cbd79d3058c480e536cea867132a0dcce5d5a9eda18788a15211c6fe4e5",
+      "bodyEntropyBitsPerByte": 7.999104940510298,
+      "bodyCrcRaw": "0x9fc7a060",
+      "headerCrcRaw": "0xf4a47a18",
+      "headerCrcValid": true,
+      "bodyCrcValid": true,
+      "sizeValid": true
+    }
+  ],
+  "nativeEvidence": [
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/container-decode.json",
+      "fileSha256": "3e0427aa761c687d834361184a4e380cc07687ba4ac11a98575693ffe4097c09",
+      "evidenceId": "ev_da666eea6561879330d6858a4a7cdf24d6dac80acac2b76961ce1615ac7c9665",
+      "procedure": "0x401be0",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x401be0",
+          "vaEndExclusive": "0x401d8d",
+          "fileStart": 4064,
+          "fileEndExclusive": 4493,
+          "sha256": "08af2266d2db1521b660452c0c230fe5c2b7466e824d628880db243f24c91a5c",
+          "bytesHex": "558bec6aff689540570064a1000000005083ec20535657a104905d0033c5508d45f464a3000000008955e88bf18d4dd4c745fc00000000b301e870f700006a006800800000885dfc8d4dd4ff7508e827fd000085c00f84120100008d4dd4e825fc000085d20f85fa00000083f8ff0f87f10000008d4dd4e80cfc0000508945ece84089000083c4048d4dd48bf8ff75ec57e8e5fe00008b178acac0f90480e10f8955f08a45f1c0e2040aca8d55f0884df08ac8c0f90480e10fc0e0040ac88a45f2884df18ac8c0f90480e10fc0e0040ac88a45f3884df28ac8c0f90480e10fc0e0040ac8884df366813a6b667506807a0277740232c90fb6c183e80175508b55ec8bcf56e8a700000083c40484c0743e803e0175398b450c8b4e148908ff7614e8a08800008b4de88901ff76148b4e1803cf5150e8970315008b45e883c4108b56148b08e8274d000039460c740232db6a0157e877e7140083c4088d4dd4e89ff90000eb0a8d4dd4e895f9000032db8d4dd4e8bbf60000c745fcffffffff83c9ff8b450883c0f0f00fc1480c4985c97f088b08508b11ff52048ac38b4df464890d00000000595f5e5b8be55dc3"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/crc32.json",
+      "fileSha256": "31a50d33bed6a1ecd8586a194667de212ba5f53d05f7646ba75cd4fdbd3dcae4",
+      "evidenceId": "ev_40eb3ba7f29639eb9cbc00db6dde1ae048eddbebba32cdd86b9c751b1ff3f628",
+      "procedure": "0x406a50",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x406a50",
+          "vaEndExclusive": "0x406b0f",
+          "fileStart": 24144,
+          "fileEndExclusive": 24335,
+          "sha256": "6c7147923aec72996546857be4755d9f3243a8ff3df65a4112e50696098a2b86",
+          "bytesHex": "568bf283c8ff578bf985f60f84ab000000530fb6178d7f0133d00fb6d28bcad1e98bd981f32083b8ed80e2010f44d98bcbd1e98bd181f22083b8ed80e3010f44d18bcad1e98bd981f32083b8ed80e2010f44d98bcbd1e98bd181f22083b8ed80e3010f44d18bcad1e98bd981f32083b8ed80e2010f44d98bcbd1e98bd181f22083b8ed80e3010f44d18bcad1e98bd981f32083b8ed80e2010f44d98bd3d1ea8bca81f12083b8ed80e3010f44cac1e80833c183ee010f8557ffffff5b5f5ec3"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/load-kfw.json",
+      "fileSha256": "6d5117b73140b8cd6901a30b076680ac044fbefbc8e0f36400ed24d6b155abdd",
+      "evidenceId": "ev_268fcb05ac3bbc7880d633fd854615a2ff172be424f4586a5dbbf5659a39d28d",
+      "procedure": "0x409950",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x409950",
+          "vaEndExclusive": "0x409ee6",
+          "fileStart": 36176,
+          "fileEndExclusive": 37606,
+          "sha256": "986eac1bc9ebaee5a6636a351317f3c22a7103f8b63d5a13e4af6ec8c754e82d",
+          "bytesHex": "558bec6aff68ed47570064a1000000005083ec40535657a104905d0033c5508d45f464a3000000008bf18975f0ff765c8b5d0c8d4dece8f5c3ffffc745fc00000000e85b9700008bc885c90f842c0500008b01ff500c83c0108945b8e8419700008bc885c90f84120500008b01ff500c83c0108945bc6a038d45e8c645fc01508d4decc7466cffffffffe8a1bdffff6894815b00ff30e8dd70150083c408c645fc018b55e885c00f94450f83c2f083c8fff00fc1420c4885c07f088b0a528b01ff5004807d0f000f84320200008d466450518965e88b7dec83c7f08b0f8b01ff5010837f0c008bc88d470c7c093b0f7505f0ff00eb368b016a02ff7704ff1089450c85c00f84870400008b4f048948048d4f108b770483c0104656515650e81d8bffff8b75f083c4108b7d0c8d47108b7de88d56608d4db48907e85181ffff83c40884c00f84d6020000807db4010f85a10100008b45c08b4d088946688b45c489466c8d45b850c6467001e8d0c3ffff8d45bc8bcb50e8c5c3ffff8b0b8379f4000f8c0004000083cfff660f1f44000066833930755a8b51f483fa010f8ce5030000668379022e74478d42ff8bcb508d450850e878bcffff508bcbc645fc03e87cc3ffffc645fc018bc78b550883c2f0f00fc1420c4885c07f088b0a528b01ff50048b0b8379f4000f8c99030000eba06830b15b006830b15b008bcbe84f05000083f8010f85d60200008b13837af4007d0583c8ffeb1d6830b15b0052e8ce8214008b1383c40885c0750583c8ffeb042bc2d1f833c983c0020f49c88b42f43bc88945088bf80f4ef9897d0c8d780185ff0f88300300008b42f8b9010000002b4afc2bc70bc17d0a578bcbe8308bffff8b138b4d0c8b45082bc18d0445020000008945088d044a8b55088d480289450c85d2742a85c97517e827db1400c70016000000e860da1400b816000000eb1185c074e5525051e8a584140083c40c33c050e89a84ffff6a026830b15b006a02ff750ce8190700008b0383c4143b78f80f8fa20200008978f433c98b0366890c78e9eb0100006824b15b00e90d0100006a038d450c508d4dece823bbffffb99c815b008b00668b10663b11751e6685d27415668b5002663b5102750f83c00483c1046685d275de33ffeb051bff83cf018b550c83c8ff83c2f0f00fc1420c4885c07f088b0a528b01ff50048d466489450c8d46608945e485ff0f85ed0000008b7dec83c7f0518965e48b0f8b01ff5010837f0c008bc88d470c7c093b0f7505f0ff00eb358b016a02ff7704ff108bd08955e885d20f84e80100008b47048942048d47108b4f04415150518d421050e87e88ffff8b7de883c4108b4de48d47108d7e608d566489018bcfe853c6ffff83c40485c074454883f803771cff2485e89e4000b838b15b00eb13b880b15b00eb0cb8c0b15b00eb05b810b25b005068ff000000e8eae8ffffc7463c0000000083c408c6450b00e9e30000008b450c8b3f8b308b45f05657ff706ce8f30100008b4df08bd653ff750889416889416c8bcfe86dcdffff83c408e9820000008d4dd0e8db7500006a006800800000c645fc048d4dd0ff75ece8917b00008d4dd0e8977a00008b750c508906e8c90700008b7de48d4dd083c4048907ff3650e86c7d00008d4dd0e8eb7800008b45f08b368b3f5657ff706ce8780100008b4df08bd653ff750889416889416c8bcfe8f2ccffff83c408c645fc018d4dd0e8e57500008b75f0e8bfa901008b48048b01ff507485c074038b4020ff76648946486a00680204000050ff1598465800c6450b01c645fc0083cbff8b55bc8bc383c2f0f00fc1420c4885c07f088b0a528b01ff50048b55b88bc383c2f0f00fc1420c4885c07f088b0a528b01ff5004c745fcffffffff8b45ec83c0f0f00fc1580c4b85db7f088b08508b11ff52048a450b8b4df464890d00000000595f5e5b8be55dc208006805400080e8c988ffff6857000780e8bf88ffffe8ba87ffff"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0x409ed2 to 0x4027a0 FUN_004027a0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "Ghidra Listing reports a terminal call at 0x409edc to 0x4027a0 FUN_004027a0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "Ghidra Listing reports a terminal call at 0x409ee1 to 0x4026a0 FUN_004026a0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/nibble-tlv-decode.json",
+      "fileSha256": "3f1b67ba1c933b7e6ce225a6847919f07bd6214c487229991cc7ada2e088cdb0",
+      "evidenceId": "ev_f2a4f9ea4c0a68dc601c1fccfa090a3087d7f9d7ee38713a17e9d1404823be0b",
+      "procedure": "0x401d90",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x401d90",
+          "vaEndExclusive": "0x401fd7",
+          "fileStart": 4496,
+          "fileEndExclusive": 5079,
+          "sha256": "52e3433b2f5e306863db08d2fbfcdc17d14a9a23c1aa2b527a7b5372ebf24f79",
+          "bytesHex": "558bec83ec145356578bfa8bd933c9897dec895df885ff74150f1f80000000008a0419c0c004880419413bcf72f20fb703663d6b660f85030200000fb643023c770f85f70100008b7d08be040000008a4303c745f00000000088078a4304669084c00f84900100003c060f87880100008a641e01468865ff0fb6c04883f8050f8749010000ff2485d81f40000fb65dff8d7b0157e87c8700008b4df8465303ce8945f45150e8760215008b45f433c9ba02000000c60403008bc7f7e20f90c1f7d90bc851e84c8700008d0c5d020000008bf8516a0057e8c507150083c4208d43018b5df450576aff536a006a00ff15684458008b450883c0045768e07c5b0050e8db0a000057e80587000053e8ff8600000fb645ff83c4148b5df803f08b7d088a041ee938ffffff0fb65dff8d7b0157e8e08600008b4df8465303ce8945f45150e8da0115008b45f433c9ba02000000c60403008bc7f7e20f90c1f7d90bc851e8b08600008d0c5d020000008bf8516a0057e82907150083c4208d43018b5df450576aff536a006a00ff15684458008b450883c008e95fffffff0fb645ff46508d041e508d470ceb1c0fb645ff46508d041e508d4710eb0d0fb645ff46508d041e508d471450e85501150083c40c0fb645ff03f08a041ee984feffff0fb645ff46508d041e508d45f050e8310115000fb645ff83c40c03f08d56fa8bcbe8be4a00003945f0753789771833c98b7dec85ff74168a0419c0c004880419413bcf72f28b45088b7018eb038b45088b401403c63bc775095f5eb0015b8be55dc35f5e32c05b8be55dc3"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/parse-kfw.json",
+      "fileSha256": "3f26a22f422e487072219ac5116667a7abeb73fbeead89c0fac55266e094fe03",
+      "evidenceId": "ev_2b9c68527476395c134d160f3f3f6794a8c773f578f2cb4b63316e866fe572d8",
+      "procedure": "0x4069b0",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x4069b0",
+          "vaEndExclusive": "0x406a4a",
+          "fileStart": 23984,
+          "fileEndExclusive": 24138,
+          "sha256": "c38a4d3acc983f787991be485b39a7806c687321aa069c4da1da121f2f815560",
+          "bytesHex": "558bec568bf185f6742e803e00742933c08a0c3084c9742080f90274200fb65430020fb64c300183c003c1e2080bd103c23d0001000072d932c05e5dc30fb65430060fb64c3005c1e2080bd10fb64c3004c1e2080bd10fb64c3003c1e2080bd18b4d0889110fb654300a0fb64c3009c1e2080bd10fb64c3008c1e2080bd10fb64c3007c1e2080bd18b4d0c5e89118d48038b45108908b0015dc3"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/select-kfw.json",
+      "fileSha256": "ac37f2fbbfbb90a7a00be486c140b5c7efcc5d1edf87e07a21f8f947850c7268",
+      "evidenceId": "ev_b273a0fe9086e64dd80c92ae844f5959cdb728a7948c218f1cc5bcc17a47de44",
+      "procedure": "0x404af0",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x404af0",
+          "vaEndExclusive": "0x405037",
+          "fileStart": 16112,
+          "fileEndExclusive": 17463,
+          "sha256": "d650361ddc80b68898864d525006a37db969a28d762c81bf8a756b0859d7b692",
+          "bytesHex": "558bec6aff68f244570064a1000000005081ec24050000a104905d0033c58945f0535657508d45f464a300000000898df0faffffe8c9e500008bc885c90f84e10400008b01ff500c8d701089b5f4faffffc745fc00000000e8a5e500008bc885c90f84c70400008b01ff500c8d781089bdd0faffff6a016a006a006a006a066a006a006a018d8d08fbffffc645fc01e82c2f02008d8d08fbffffc645fc02e83e3b02008d8d08fbffffc7400cb8805b00e82c3b02008d8d08fbffffc7403c94815b00e85939020083cbff83f8010f85e90300008d85fcfaffff508d8d08fbffffe8033b0200508d8df4faffffc645fc03e8ab120000c645fc028bc38b95fcfaffff83c2f0f00fc1420c4885c07f088b0a528b01ff50048bb5f4faffff8b8df0faffff5668f0030000e850ed01008bc8e853f701008b5ef433c0898504fbffff8985fcfaffff85db0f88cd0300008b46f8b9010000002b4efc2bc30bc17d12538d8df4faffffe896daffff8bb5f4faffff8d43015056e82f48150083c4083b5ef80f8f9403000033c0895ef46689045e8d8df4faffff6a038d85f8faffff50e8ed0a0000b994815b008b00660f1f440000668b10663b1175266685d27415668b5002663b5102751783c00483c1046685d275dec78500fbffff00000000eb0b1bc983c901898d00fbffff8b95f8faffff83cbff83c2f08bc3f00fc1420c4885c07f088b0a528b01ff500483bd00fbffff000f849e0100006a038d85f8faffff508d8df4faffffe8660a0000b99c815b008b00668b10663b1175266685d27415668b5002663b5102751783c00483c1046685d275dec78500fbffff00000000eb0b1bc983c901898d00fbffff8b95f8faffff8bc383c2f0f00fc1420c4885c07f088b0a528b01ff500483bd00fbffff000f85aa0000005189a504fbffff8b4ef0c785ecfaffff000000008b01ff5010837efc008bd08d46fc8985f8faffff7c133b56f0750e8b8df8faffff8d46f0f0ff01eb408b028bca6a02ff76f4ff108bc8898d00fbffff85c90f844c0200008b46f48941048b4ef48b8500fbffff4151565183c01050e898d7ffff8b8500fbffff83c4108b8d04fbffff8d95ecfaffff83c01089018d8dfcfaffffe8631500008b8dfcfaffff83c404898d04fbffffeb788d8dd4faffffe855c500006a006800800000568d8dd4faffffc645fc04e80acb00008d8dd4faffffe80dca00008bd88995ecfaffff53e83c57000083c404898504fbffff8d8dd4faffff5350e8dccc00008d8dd4faffffe858c800008d8dd4faffffc645fc02e879c500008b8d04fbffff83cbffeb0233c98d85ecfaffff508d85f8faffff508d85fcfaffff50e8f01a0000ffb504fbffffe86241150083c410e81fe200008bc885c90f84500100008b01ff500c83c010898504fbffff8b8df0faffff8d8504fbffff5068f0030000c645fc05e867ea01008bc8e87da001008d8decfaffffe84855000068a4815b00508d85fcfaffffc645fc0650e8d20c0000c645fc0583c40c8b95ecfaffff8bc383c2f0f00fc1420c4885c07f088b0a528b01ff5004ffb5fcfaffffffb504fbffff68c0815b0068d0815b00ff15504458008b95fcfaffff8bc383c2f0f00fc1420c4885c07f088b0a528b01ff5004c645fc028bc38b9504fbffff83c2f0f00fc1420c4885c07f088b0a528b01ff50048d8d08fbffffe8de2d0200c645fc0083c7f08bc3f00fc1470c4885c07f088b0f578b01ff5004c745fcffffffff83c6f0f00fc15e0c4b85db7f088b0e568b01ff50048b4df464890d00000000595f5e5b8b4df033cde89bb414008be55dc36857000780e88cd7ffff6805400080e882d7ffff6805400080e878d7ffffe873d6ffff6805400080e869d7ffff"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0x40500f to 0x4027a0 FUN_004027a0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "Ghidra Listing reports a terminal call at 0x405019 to 0x4027a0 FUN_004027a0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "Ghidra Listing reports a terminal call at 0x405023 to 0x4027a0 FUN_004027a0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "Ghidra Listing reports a terminal call at 0x405028 to 0x4026a0 FUN_004026a0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "Ghidra Listing reports a terminal call at 0x405032 to 0x4027a0 FUN_004027a0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/send-firmware-chunk.json",
+      "fileSha256": "5b02e97cf9b293bff79e8957b3a63227d25b28b29fa6746bdecc0310e9e1cb53",
+      "evidenceId": "ev_dcb0f70eddc17c47d2fb8cd3fd7ad2ec071f130493d43e033d0efc522743446c",
+      "procedure": "0x407810",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x407810",
+          "vaEndExclusive": "0x407906",
+          "fileStart": 27664,
+          "fileEndExclusive": 27910,
+          "sha256": "bda9c024d9264c14e908c29cae9c703699b52bd1de6f3a9e720b449f6c842c8f",
+          "bytesHex": "558bec81ec98000000a104905d0033c58945fc8b45100f57c053568b7518576a418945b08bf98d8568ffffff660f1345b96a0050660f1345c1660f1345c9660f1345d1660f1345d9660f1345e1660f1345e9660f1345f1e8c4ad14008a7d0c83c40c807d0801c645b86475098b4d1c884db9887dba8a1d71235e000f94c10fb6c350ff75b08d0c4d010000000fb6c1894dac8d4db803c150e803a8140083c40c8d45b78bcfff751c508d8568ffffff508b45ac02c36a010fb6c0508d45b850e89c01000085c0751b38450876163abd73ffffffb90a0000000f45c18b8d74ffffff890e8b4dfc5f5e33cd5be8a18b14008be55dc21800"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/set-update-mode.json",
+      "fileSha256": "1de9f228a4647b1d2b490053f6312d2bc4486cc68095ed09b7ee62978dadc9d1",
+      "evidenceId": "ev_f40efcfb39d94029d103f11685c8b98b864d11597e6b37ce05fa102bf51764de",
+      "procedure": "0x407710",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x407710",
+          "vaEndExclusive": "0x4077a6",
+          "fileStart": 27408,
+          "fileEndExclusive": 27558,
+          "sha256": "337ff79ac1e173b33c0845137949a35b6da69f5240fd212bf4fb71a198a20318",
+          "bytesHex": "558bec83ec50a104905d0033c58945fc566a418d45b88bf16a0050e800af14008a450883c40c8845b18bce8d45b7c645b0626a00508d45b8506a006a028d45b050e81a03000085c0753b33c980bea0010000020f94c1807c0dbea37523807c0dc062751c38440dc1741bb8060000005e8b4dfc33cde8178d14008be55dc20400b80b0000008b4dfc33cd5ee8018d14008be55dc20400"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/start-upgrade.json",
+      "fileSha256": "a8562aa202813f8b6b971c3498a082115cc9689a6c063a14b69a56d8fd067338",
+      "evidenceId": "ev_e5be0472250d34e7f0f8de182e02de484d3de0178fe9626c7997eb58b46d8e88",
+      "procedure": "0x4047c0",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x4047c0",
+          "vaEndExclusive": "0x4048fa",
+          "fileStart": 15296,
+          "fileEndExclusive": 15610,
+          "sha256": "35b3d9fbb679bb95b46ea5b47973b0ba229d41bdf57a93c42d46d6a553222f07",
+          "bytesHex": "558bec6aff687d44570064a10000000050515657a104905d0033c5508d45f464a3000000008bf9e806e900008bc885c90f84fa0000008b01ff500c83c0108945f08d45f0c745fc000000005068f00300008bcfe855f101008bc8e86ba701008b45f08378f40075156870805b006a0057e8bbfaffff83c40ce98000000083bf04020000008db7c4010000752489465c8d464c506a005668609040006a006a00c6464401ff151844580089464085c0742be87fff01008b48048b01ff507485c074038b40206a006a01680104000050ff1570475800c7463c010000006a0068e80300008bcfe8c4f001008bc8e87cef01006a008d8f683a0000e86fef0100c745fcffffffff83c8ff8b55f083c2f0f00fc1420c4885c07f088b0a528b01ff50048b4df464890d00000000595f5e8be55dc36805400080e8a6deffff"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0x4048f5 to 0x4027a0 FUN_004027a0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/upgrade-report-transport.json",
+      "fileSha256": "3c3e9286e1391db5e9dacc853f698a9a82a83d9913b63eaa1b33397069dc36fd",
+      "evidenceId": "ev_1cd0bc2532620a664f341e52d38b21b09c886fe7f751483f7d2811f8b0944acd",
+      "procedure": "0x407a70",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x407a70",
+          "vaEndExclusive": "0x407d92",
+          "fileStart": 28272,
+          "fileEndExclusive": 29074,
+          "sha256": "0161fb31772b85ff29aec713ffa4668c9666ff66ab0c3c631aa22468098d3c04",
+          "bytesHex": "558bec81ecb8000000a104905d0033c58945fc807d1c008b451453898560ffffff8b4518568b750889855cffffffa028215e0057898d68ffffff7502fec084c00fb6c8ba010000008d8574ffffff0f44ca33db6a415350898d64ffffff880d28215e00899d70ffffff899d6cffffffe84cab14008a7d0c0f57c083c40c660f1345b933c0660f1345c1660f1345c9660f1345d1660f1345d9660f1345e1660f1345e9660f1345f10fb6ff84ff746f83ff10726a8bcf0f57db83e1f00f57d26690f30f7e0c06660f60c8660ffdd9f30f7e4c060883c010660f60c8660ffdd13bc17cde660ffdd30f28c2660f73d808660ffdd00f10c2660f73d804660ffdd00f10c2660f73d802660ffdd0660f7ed10fb7c9898d70ffffff898d6cffffff3bc77d26668b956cffffff0fb60c06406603d13bc77cf46689956cffffff8b8d6cffffff898d70ffffff8b8568ffffff5756c68575ffffffaa8a98a001000080fb020f94c0fec824b2888574ffffff8a45100455888576ffffff8ac70402888577fffffff6d0888578ffffff8b8564ffffff888579ffffff8d857affffff50e89fa414000fb6856cffffff80c7060fb6cf83c40cfec788840d74ffffff8b8d70ffffff0fb6c7c1e90880fb02681c825b006a01888c0574ffffff0f94c0fec8c78570ffffff000000006a0024b16a008845b8ff15284458008b9d68ffffff8bf089b558ffffffc78550ffffff00000000c78554ffffff00000000ffb3a4010000ff15dc4158008d8548ffffff508d8570ffffff506a218d8574ffffff50ffb3a4010000ff15144458008b3d1044580068f401000056ffd78b8ba401000085c075378d8548ffffffc78570ffffff41000000508d8570ffffff506a218d45b85051ff1508445800682003000056ffd785c0744a8b8ba4010000513d02010000741eff150c4458005f5eb8030000005b8b4dfc33cde87c8714008be55dc21800ff150c4458005f5eb8020000005b8b4dfc33cde85e8714008be55dc218008b8560ffffff0f1045b88a4df85f0f11005e0f1045c85b0f1140100f1045d80f1140200f1045e80f11403088484033c08b8d5cffffffc601418b4dfc33cde8158714008be55dc21800"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/upgrade-state-machine.json",
+      "fileSha256": "04c01ceb83f91b85aec9c371f5b805c21cd46ff4cd5de569bfb3d6c537d3c01c",
+      "evidenceId": "ev_e3973012cff0d57bc855525f517fad4c4d92ce632458b1b87aabbd076ca27766",
+      "procedure": "0x409080",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x409080",
+          "vaEndExclusive": "0x4095fc",
+          "fileStart": 33920,
+          "fileEndExclusive": 35324,
+          "sha256": "dd278fef2cf741af5fd0a286f92172e38d721227c667fdb7789a1876b46afd09",
+          "bytesHex": "558bec6aff688b47570064a1000000005081ec68010000a104905d0033c58945f0535657508d45f464a3000000008bf18d8dc0feffffc7466400000000c6467000e88a1300008d8de0feffffe8bf9dffff8d8dd8feffffc745fc00000000e8ad9dffffc645fc01837e60008b1d7047580075308d85d8feffff8bce508d85e0feffff50e84808000084c075176880ac5b0068ff000000e835f5ffff83c408e98c0700008d4e78e8e5eeffff8bf889bdd0feffff85ff0f847407000068800000008d8570ffffff6a0050e8e294140068800000008d85f0feffff6a0050e8cf94140083c4188d85ecfeffff8bcf508d85f0feffff508d8570ffffff50e850e0ffff85c00f85270700008d8570ffffff508d8de0feffffe836cbffff85c0741768b0ac5b0068ff000000e873f5ffff83c408e9fa0600008d85f0feffff506818ad5b006a00e888f4ffff83c40c8d8dd8feffffe8eacdffff84c07515ffb5d8feffff6854ad5b006a00e864f4ffff83c40c8bcfc685d4feffff01e8e3fdffff807e44008885ebfeffff0f84a20600008b85c4feffff8985ccfeffff8b85c0feffff8985c8feffff8b463c4883f8090f8724050000ff24851c994000c7463c02000000e911050000e886cdffff6a006a0268010400008b108bc8ff52748bc8e88ff5ffff50ffd38d85edfeffffc7879c01000000010000508d85eefeffffc685edfeffff00508d85e7feffff8bcf508d85effeffff50e8b8e3ffff85c00f850f0600003885edfeffff743d688cad5b0050e89df3ffff83c4088bcfe853e7ffff8d8db0feffffc7463c03000000e881ccffff8b088b4004898dc8feffff8985ccfeffffe97a0100008a85effeffff3c0174083c020f85740400008a46708a8deefeffff84c0740884c10f847604000022c1c7463c06000000884670e9390400006a006a006a008d858cfeffff50ff158c47580085c0746581bd90feffff6e040000755981bd94feffff00800000754d8d4e78e8ccecffff80b8a001000001753c8985d0feffffc7463c04000000e861ccffff6a00ff763c8bc88b106801040000ff52748bc8e869f4ffff50ffd36824ae5b006a00e8baf2ffff83c408ffb5ccfeffff8d85b8feffffffb5c8feffff8d8da8feffff50e899cbffff8bc8e8721000008d8db8feffffe84710000083f80a0f8e840300006850ae5b0068ff000000e86ff2ffff83c408e9c6040000688cae5b00e8bdccffff83c4048d85ecfeffff8bcf508d85f0feffff508d8570ffffff50e8beddffff85c00f853c030000384632741fffb5e0feffff8d8570ffffff506890ae5b00680000ff00e8e5f2ffff83c4108d8570ffffff508d8de0feffffe880c8ffff85c00f8541030000c7463c05000000e86ccbffff6a00ff763c8bc88b106801040000ff52748bc8e874f3ffff50ffd3e9d20200008d85dffeffffc7879c01000000010000508d85eefeffff8bcf508d85e7feffff508d85effeffff50e89fe1ffff85c00f85f603000080bdeffeffff010f85ea0200003885e7feffff0f85de0200008a46708a8deefeffff84c00f8429feffff84c10f84c403000022c1c7463c06000000884670e95a020000e8cfcaffff6a006a0668010400008b108bc8ff52748bc8e8d8f2ffff50ffd30fb646708bcf50e8e9e1ffff85c00f8598020000c7463c07000000e91b020000e890caffff6a006a0768010400008b108bc8ff52748bc8e899f2ffff50ffd36858af5b006a00e8eaf0ffff83c4088bcfffb5e7feffffe83ae2ffff85c00f853103000068c4af5b0050c7463c08000000c74674ffffffffe8b9f0ffff83c408e831caffff6a006a0868010400008b108bc8ff52748bc8e83af2ffff50ffd3e9980100008b4e6432d28b1d20235e008bc12bc3881570235e0083f81076128b9dd4feffffb110880d71235e0032c0eb1c2acb8b9dd4feffff880d71235e0032c0eb0a"
+        },
+        {
+          "vaStart": "0x409600",
+          "vaEndExclusive": "0x40991c",
+          "fileStart": 35328,
+          "fileEndExclusive": 36124,
+          "sha256": "0fe726c556c2cf27c93d2fc3273b5344884ff4cb6351747cae8e17d05b35bd95",
+          "bytesHex": "8bbdd0feffff84c07432807e30007422ff3520235e000fb6c05068e4af5b0068ff000000e827f0ffff8a1570235e0083c410807e31000f857302000084d20f95c00fb6c0508d85c4feffff508b4660030520235e00515053ffb5e7feffff8bcfe8abe1ffff8a1570235e008bf88acafec2881570235e008ac280f905730885ff0f857affffff0fb60571235e008b1d20235e00508b466003c350ff7674e8de08000089467485ff0f850202000080bde7feffff00760c3b85c4feffff0f851c010000536a016802040000ff7648ff15984658008b0d20235e000fb60571235e00fe85d4feffff03c88b1d70475800890d20235e003b4e64725dc7463c09000000eb54e8c9c8ffff6a006a0968010400008b108bc8ff52748bc8e8d2f0ffff50ffd36820b05b006a00e823efffff83c408c7879c010000000100008bcfff766cff7668e8c9e1ffff85c00f85a1000000c7463c0a000000807e44000f844f0100008bbdd0feffffe9bafaffff68c4ad5b0068ff000000e8d6eeffff83c408e92d01000068f8ad5b0068ff000000e8bfeeffff83c408e91601000068d4ae5b0068ff000000e8a8eeffff83c408e9ff0000006800af5b0068ff000000e891eeffff83c408e9e80000006828af5b0068ff000000e87aeeffff83c408e9d10000006818b05b00e8c8c8ffff83c404e9bf0000006844b05b006a00e854eeffff83c408e9ab000000e8c7c7ffff6a006a0a68010400008b108bc8ff52748bc8e8d0efffff50ffd38bcfc7879c01000000010000e87ce1ffff6870b05b006a00e810eeffff83c408e888c7ffff6a006a0a68010400008b108bc8ff52748bc8e891efffff50ffd380bdebfeffff02754468e8030000ff15cc4358008d85ecfeffff8bcf508d85f0feffff508d8570ffffff50e83ed9ffff85c075198d85f0feffff506818ad5b00680000ff00e874eeffff83c40c6814b15b00e8f7c7ffff8b466083c40485c074126a0150e8e46b140083c408c7466000000000c70520235e0000000000c6464400c7463c00000000e8e1c6ffff6a006a0068010400008b108bc8ff52748bc8e8eaeeffff50ff15704758006a00c7464000000000ff15c8435800"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0x409916 to EXTERNAL:0x76 KERNEL32.DLL::ExitThread (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    },
+    {
+      "file": ".mouselab-local/firmware-mining-round3-20261015/keychron/updater/upgrade-worker.json",
+      "fileSha256": "762149f2b578f4d8ec4e0b5df7e19e3148fbe1d5f3b6db4937434ba5a4b01275",
+      "evidenceId": "ev_215cd54ccd3da3d8bc8fb9f7ce7a0d7ad90d65190bc2da00d6864a51e64b66d2",
+      "procedure": "0x409060",
+      "subjectSha256": "432480917a0f746c3c1ce7910d62b98ea239a22e17f40a1e6307cde1fb923f4a",
+      "sourceRanges": [
+        {
+          "vaStart": "0x409060",
+          "vaEndExclusive": "0x409071",
+          "fileStart": 33888,
+          "fileEndExclusive": 33905,
+          "sha256": "34730c2c990ffe4effcf59a32f25a49318ab9a838f4e633d1e7d035fb60b01d3",
+          "bytesHex": "558bec8b4d08e81500000033c05dc20400"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+        "This session uses Ghidra 12.1.2. The bridge is verified against 12.1.4; other 12.1.x builds are accepted and the observed version is reported."
+      ]
+    }
+  ],
+  "nativeSession": {
+    "closed": true,
+    "provider": "Ghidra 12.1.2 through installed direct REA BinarySession",
+    "sourceMappingsIndependentlyMatched": true
+  },
+  "limitations": [
+    "The 19 cross-checks establish only this saved KFW v1 sample set, not every Keychron format or retail model.",
+    "Official page silicon labels are provenance metadata, not an independently authenticated silicon identity.",
+    "No ARM import was attempted: the selected native payload architecture has not been recovered.",
+    "No runtime, physical device, storage persistence or sensor/command dispatch claim is made."
+  ]
+}

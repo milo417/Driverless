@@ -1,0 +1,291 @@
+{
+  "model": "SteelSeries Aerox 5 Wireless",
+  "adapterId": "steelseries-aerox5-wireless",
+  "artifactScope": "Own ordinary1854 mouse USB read-only telemetry source and runtime implementation; hardware unverified",
+  "usb": {
+    "vendorId": 4152,
+    "productId": 6228,
+    "connection": "wired normal mouse interface",
+    "excluded": [
+      "1852/1853",
+      "receiver",
+      "1855 bootloader",
+      "Bluetooth",
+      "other generations"
+    ],
+    "collection": "sole childless FFC0/1 top-level",
+    "reportId": 0,
+    "input": {
+      "reports": 1,
+      "items": 1,
+      "reportSize": 8,
+      "reportCount": 64
+    },
+    "output": {
+      "reports": 1,
+      "items": 1,
+      "reportSize": 8,
+      "reportCount": 64
+    },
+    "feature": {
+      "reports": 1,
+      "items": 1,
+      "reportSize": 8,
+      "reportCount": 512,
+      "usedForIO": false
+    },
+    "nativeInterface": 3,
+    "nativeInputEndpoint": 132,
+    "classDescriptorPointer": "+0x10 -> own report table",
+    "classOutputPairPointer": "+0x20 -> static 65-byte native buffer including report-ID slot"
+  },
+  "hardwareVerified": false,
+  "vendorCodeExecuted": false,
+  "firmwareExecutedOrEmulated": false,
+  "firmware": {
+    "reported": "1.11.4",
+    "buildLabel": "47659821e519b8a32ec220d3d9e882142dfa0668",
+    "bytes": 159744,
+    "sha256": "86d2bf66b176a425872b0bb4bec697d2d6a9ea1b2ae5a46c091cef8887232095",
+    "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111700/firmware-aerox-5-wireless-mouse-v1.11.4.padded_bin",
+    "identityAuthenticatesImage": false
+  },
+  "sourceAdmission": {
+    "decisionPath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-source-admission-decision.json",
+    "decisionSha256": "0c8f8d341e8aa9abc18c550091dc4c2caacf375b93e637f900652cd82def93dd",
+    "sourceDecision": "Exact own ordinary mouse normal64 read-only source admitted under the listed conditions; runtime and physical evidence separate",
+    "sourceProofs": {
+      "host": {
+        "releasePath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-host/release.json",
+        "releaseSha256": "f172bd0b2af5e59bf0f4742220b980840d7915f04b571b59aa2936be3bcb1ff6",
+        "reportPath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-host/REPORT.md",
+        "reportSha256": "df86493f82f10aad3a0666418b37b4dde8719869f56bccf96313ae7ce3af5106",
+        "checks": 148,
+        "rawSpans": 24,
+        "explicitNominalDpiPairs": 180,
+        "originalDescriptorDecrypt": "PASS own five files"
+      },
+      "nativeIndependent": {
+        "releasePath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-native-independent/release.json",
+        "releaseSha256": "6db5cb21ebf0fe3b7f48bee37eeb68111b028f522b3110b03d18b6290f412960",
+        "reportPath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-native-independent/REPORT.md",
+        "reportSha256": "6429a46ed53d79159d3f1a10580e12bdc53effb077059871beb338d948fb4c4c",
+        "checks": 128,
+        "rawSpans": 28
+      },
+      "battery": {
+        "releasePath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-battery-parent/release.json",
+        "releaseSha256": "830686b2d472f1b29d3b1eb1db12e395da27f45ed1b25e23cc818fc1333716a2",
+        "reportPath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-battery-parent/REPORT.md",
+        "reportSha256": "7ef0da23b825061a5add60f13fbf379d9722913f33d76ac2595fd44f4c939146",
+        "totalChecks": 309,
+        "staticChecks": 51,
+        "literalPolicyCases": 256
+      },
+      "usbIndependent": {
+        "releasePath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-usb-independent/release.json",
+        "releaseSha256": "a3c2c2c636f5ddfa8c6059eb6027c4552d6af0ca155e5b8e12707c99bb9f1179",
+        "reportPath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-usb-independent/REPORT.md",
+        "reportSha256": "1f64dd0177a00e976438d32932b4aac5efc446e26dadf53fd9da683f255e5a46",
+        "checks": 259,
+        "instructionAnchors": 104,
+        "dataAnchors": 40,
+        "rawSpans": 42,
+        "literalTerminalPredicates": 65
+      }
+    }
+  },
+  "readContract": {
+    "requestReportId": 0,
+    "requestPayloadBytes": 64,
+    "unusedRequestBytes": "zero",
+    "inputPayloadBytes": 64,
+    "responseTail": "persistent native buffer; retain opaque bytes after logical body and compare only defined prefixes",
+    "identity": {
+      "versionBytesIncludingNul": 7,
+      "buildBytesIncludingNul": 41,
+      "opcodeEcho": false,
+      "nonceOrCounter": false
+    },
+    "logicalBodyBytes": {
+      "AB": 2,
+      "AD": 8,
+      "AC": 3,
+      "AE": 2,
+      "92": 2
+    },
+    "rounds": 2,
+    "queriesPerRound": 13,
+    "sequence": [
+      "90/0",
+      "90/1",
+      "AB",
+      "AD",
+      "AC0",
+      "AC1",
+      "AC2",
+      "AC3",
+      "AC4",
+      "AE",
+      "92",
+      "90/0",
+      "90/1"
+    ],
+    "crossChecks": [
+      "identity bookends in each round",
+      "all five AC enabled/raw rows against AD including disabled rows",
+      "AE active against AD",
+      "defined identity and settings prefixes stable across two rounds"
+    ],
+    "batteryEquality": "volatile packed cache byte excluded; second round used",
+    "excludedCommands": [
+      "93 (no own record13; no sampling semantics assigned)",
+      "configuration/init/reset/save",
+      "Feature I/O"
+    ],
+    "writerPolicy": "all twenty writer entrypoints reject without I/O"
+  },
+  "telemetry": {
+    "dpi": {
+      "rawWidthBits": 8,
+      "axes": "single nominal value; no independent X/Y fields",
+      "nominalMin": 100,
+      "nominalMax": 18000,
+      "step": 100,
+      "explicitPairs": 180,
+      "slots": 5,
+      "unknownPolicy": "retain raw bytes; do not use differing original UI/driver fallback formulas"
+    },
+    "polling": {
+      "rawHz": {
+        "0": 1000,
+        "1": 500,
+        "2": 250,
+        "3": 125
+      },
+      "measured": false,
+      "unknownPolicy": "retain raw selector without default"
+    },
+    "battery": {
+      "layout": "one packed cache byte",
+      "levelMask": 127,
+      "chargingMask": 128,
+      "knownLevelCodes": [
+        1,
+        21
+      ],
+      "percentFormula": "5 * (levelCode - 1)",
+      "raw94": {
+        "percent": 95,
+        "charging": true
+      },
+      "unknownPolicy": "low7 0 or 22..127 suppresses both derived fields; preserve raw byte",
+      "cacheAgeKnown": false,
+      "physicalChargingMeasured": false
+    }
+  },
+  "pacing": {
+    "initialSettleMs": 1000,
+    "betweenCommandsMs": 1,
+    "origin": "own host software configuration",
+    "hardwareTimingGuarantee": false
+  },
+  "boundaries": [
+    "Native reply builder copies logical prefix into persistent 64-byte buffer without clearing tail; zero-tail assertions and full-frame equality are unsupported.",
+    "Native successful short packet may retain stale request tail; full64 software send does not prove physical actual count or every fault is detected.",
+    "No nonce or response uniqueness; coherent historical responses can pass.",
+    "No physical freshness, atomic configuration snapshot, image authentication, hardware, sensor, rate or charging-current measurement claim.",
+    "GET92 reads cache only; known percentage does not prove cache age or fresh sampling.",
+    "Source counts are assertions and literal witnesses, not hardware coverage or firmware execution."
+  ],
+  "implementation": {
+    "registered": true,
+    "stageRelease": {
+      "path": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-staged/release.json",
+      "sha256": "6bcff50d060811aaa4422ee7976070823faff1341a80cef8ba67a1e7c15325e9"
+    },
+    "appliedReceipt": {
+      "path": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-staged/applied.json",
+      "sha256": "b9993c94eb8dc1823ade248c475e7fcc9f0d7527fd597cb9af8b22ad640654eb"
+    },
+    "files": {
+      "lib/protocols/steelseries-aerox5-wireless-codec.ts": "f1f0dd4863dce30b3f6a5822025be1661ed5b39fe563cffc1768e8acbc8f163b",
+      "lib/protocols/steelseries-aerox5-wireless-session.ts": "f5d74be0b456911ff887c46632057bfafcb5a813e0612564e4e1e9517056d469",
+      "tests/helpers/steelseries-aerox5-wireless-device.mjs": "e9618c9731c31983af8f773557130b1db3dff5b2f82ff031dd0130f201422ef4",
+      "tests/hid-steelseries-aerox5-wireless-codec.test.mjs": "1c42ac428929a9a3f230b5562960c0b481b991e1e769357b41d41972a254695e",
+      "tests/hid-steelseries-aerox5-wireless-session.test.mjs": "4fb707624236ab90c4242089a8128f24f6c65ff44bf73a685d60c066d6f7895c",
+      "tests/hid-steelseries-aerox5-wireless-battery.test.mjs": "3da97959b38f0817aef923f4d352e1398168cd1ac99389e27a14e502e1b1d43e"
+    },
+    "tests": {
+      "protocol": 93,
+      "catalogIntegration": 49,
+      "types": "PASS",
+      "targetedLint": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "sharedHardwareUi": 26
+    },
+    "independentRuntime": {
+      "release": {
+        "status": "PASS",
+        "run": "node .mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-independent/replay.mjs",
+        "observations": 1047,
+        "domMounts": 14,
+        "sourceDictionaryPairs": 180,
+        "candidate": "registered-production",
+        "files": {
+          ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-independent/REPORT.md": "3669607a285dbb03386a0bf5e69269930f0bc06ab37f375cfb40eba5560ffe26",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-independent/replay.mjs": "3f39c2752863414e24ecd0a5a26112334de1953d6dc8b1a893f637c7dc476afe",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-independent/result.json": "b1adfabff6d206c663346899cae6814f6d6704da69669984e9b2199fa875d69e",
+          "lib/protocols/steelseries-aerox5-wireless-codec.ts": "f1f0dd4863dce30b3f6a5822025be1661ed5b39fe563cffc1768e8acbc8f163b",
+          "lib/protocols/steelseries-aerox5-wireless-session.ts": "f5d74be0b456911ff887c46632057bfafcb5a813e0612564e4e1e9517056d469",
+          "lib/protocols/registry.ts": "d16192709994203a0d22369455021932e7c4e4619bc4e301f7660adceb8e2679",
+          "components/hardware-session.tsx": "8f5fa17c5b2210054e613890b2d37afe2670ccf76d5de9c9c55dc1013baa05df",
+          "components/mouse-controls/hardware-controls.tsx": "a168dda3c108700a56bdda90110243caa98173c30d6a2ffbfabbbe037dffc042",
+          "components/mouse-controls/hardware-dpi.tsx": "18b4766220a7074e7e8e73e0bef01fb03b435d672819dac6d179dadd80907b38",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-source-admission-decision.json": "0c8f8d341e8aa9abc18c550091dc4c2caacf375b93e637f900652cd82def93dd",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-host/nominal-map.json": "cb4654b4857e29f553cd9c12909254fa71dbc0d34bbef5f92f43c8d388312bae",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-staged/release.json": "6bcff50d060811aaa4422ee7976070823faff1341a80cef8ba67a1e7c15325e9",
+          ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111700/firmware-aerox-5-wireless-mouse-v1.11.4.padded_bin": "86d2bf66b176a425872b0bb4bec697d2d6a9ea1b2ae5a46c091cef8887232095"
+        },
+        "physicalHardwareVerified": false,
+        "historicalReplyNegativeControl": "coherent historical full replies accepted; no freshness claim"
+      },
+      "releasePath": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-independent/release.json",
+      "releaseSha256": "d34fa93790030c9ad8d2ff5cf0f3b98109ee45365adba3096179973b5ee9ac45",
+      "parentReplay": {
+        "result": {
+          "status": "PASS",
+          "observations": 1047,
+          "domMounts": 14,
+          "candidate": "registered-production",
+          "sourceDictionaryPairs": 180
+        },
+        "files": {
+          ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-parent-replay/replay.mjs": "3f39c2752863414e24ecd0a5a26112334de1953d6dc8b1a893f637c7dc476afe",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-parent-replay/result.json": "b1adfabff6d206c663346899cae6814f6d6704da69669984e9b2199fa875d69e",
+          ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-parent-replay/parent-run.log": "336dd66e7c36922a3aa202826a6f495e329cb87b9c4d36c084f409a30de43aca"
+        }
+      },
+      "reviewedSourceSnapshot": {
+        "path": ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-mouse-runtime-reviewed-snapshot/receipt.json",
+        "sha256": "c4a5348f5d9617685a1aecf9d5a62a50cc5c2482e866754fbd87091a52b984f0"
+      }
+    },
+    "logs": {
+      ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-parent-tests.log": "7f83498a460a321c743f8fd25f04a6ac6068fcc2a04c0ec49610c96a86596f1d",
+      ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-parent-integration.log": "24823d57fd64dd472b56e63e6c6534e8f24b9dbbe9d308c389611bcaa443d603",
+      ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-parent-types.log": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1",
+      ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-parent-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      ".mouselab-local/strengthen-goal-20261021/aerox5-wireless-parent-ui.log": "b599f738a16866859e7c4d783df524499934ea5de56293f0fb9d88788922d2ca"
+    }
+  },
+  "fullVerificationStatus": "Applied after successful full12 snapshot; targeted results only",
+  "get93DescriptionCorrection": {
+    "artifact": "research/artifacts/steelseries-aerox-original-get93-correction-20261021.json",
+    "ownRecord13Present": false,
+    "runtimeChanged": false,
+    "historicalEmbeddedDecisions": "Retained verbatim; any own GET93 sampling description superseded by correction"
+  }
+}

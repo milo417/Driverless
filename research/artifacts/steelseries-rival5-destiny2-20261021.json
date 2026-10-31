@@ -1,0 +1,302 @@
+{
+  "kind": "registered-own183e-read-only-runtime",
+  "updatedAt": "2026-10-21T18:19:59.950156+00:00",
+  "model": "SteelSeries Rival 5 Destiny 2",
+  "identity": {
+    "vendorId": 4152,
+    "productId": 6206,
+    "connection": "wired",
+    "firmwareFullLabel": "1.0.16 +344d4866",
+    "bootExcluded": 6207,
+    "ordinaryExcluded": 6204
+  },
+  "nativeSource": {
+    "package": "272111678",
+    "bytes": 38912,
+    "sha256": "8a2469893dcc8e782fa90df814950d853191d0c6ae3f59e635e0da6aa8d153b0"
+  },
+  "sourceDecision": {
+    "at": "2026-10-21T18:05:39.774813+00:00",
+    "sourceDecision": "Own1038:183E Rival 5 Destiny 2 bounded normal64 read-only source admitted for private implementation; registered runtime acceptance separate",
+    "firmware": "1.0.16 +344d4866",
+    "sourceSha256": "8a2469893dcc8e782fa90df814950d853191d0c6ae3f59e635e0da6aa8d153b0",
+    "releases": {
+      "parentHost": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-host-parent/release.json",
+        "bytes": 11758,
+        "sha256": "a6cdc3de1bcfea0a38b75f6801a2b558e842cabaa1dd6cd99eb7194a5d814b22"
+      },
+      "independentHost": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-host-independent/release.json",
+        "bytes": 6680,
+        "sha256": "4e57fd1399405fc89c474ee23a997808322c512b16d750a05571aa32135cb566"
+      },
+      "parentNative": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-native-parent/release.json",
+        "bytes": 2301,
+        "sha256": "3bc140470f39da2b3b773f69ffad7e8f01ea299d921c3c1e749db6806404200e"
+      },
+      "independentNative": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-native-independent/release.json",
+        "bytes": 33008,
+        "sha256": "2fbe11805cc604f4b5922c05bb4ae6ebd3199ae6a44505cc7543034d382974aa"
+      },
+      "independentUsbChallenge": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-usb-challenge/release.json",
+        "bytes": 12729,
+        "sha256": "b7c9059b4112ecdfe6538f3fa960687e744b57d033589e659edef26dc3544d85"
+      }
+    },
+    "pollDomainSupplement": {
+      "poll-domain.py": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-native-parent/poll-domain.py",
+        "bytes": 1509,
+        "sha256": "6f4e88715cbac4299c77b16085b8b341adc57c6b1378830f1a7dd1620676edde"
+      },
+      "poll-domain.json": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-native-parent/poll-domain.json",
+        "bytes": 1092,
+        "sha256": "e5deed8e8682178af8d8b7f665d541e725548580622cc37f089235429c8c4c23"
+      },
+      "poll-domain.log": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-native-parent/poll-domain.log",
+        "bytes": 83,
+        "sha256": "be2ec1b2a8b570751c0d8715392f4372b0425b9d31e838361ea5e7856a465103"
+      }
+    },
+    "verifiedFrozenPins": 178,
+    "parentActualReplays": {
+      "host": {
+        "freshDecryptions": 2,
+        "assertions": 95,
+        "spans": 22,
+        "ownPairs": 180
+      },
+      "independentHost": {
+        "freshDecryptions": 2,
+        "assertions": 270,
+        "spans": 21,
+        "ownPairs": 180,
+        "holes": 76
+      },
+      "parentNative": {
+        "ownCommandRecords": 24,
+        "instructionWindows": 7,
+        "configBytes": 109,
+        "reportBytes": 37,
+        "derivedScaffoldExplicit": true
+      },
+      "independentNative": {
+        "assertions": 213,
+        "instructionAnchors": 72,
+        "dataAnchors": 42,
+        "spans": 33,
+        "labelledReceiveConditions": 65
+      },
+      "independentUsbChallenge": {
+        "assertions": 223,
+        "instructionAnchors": 87,
+        "spans": 22
+      }
+    },
+    "conditions": [
+      "Exact own183E normal childlessFFC0/1 ID0 Input64/Output64/Feature512, normal interface0 IN81; boot183F and ordinary183C excluded; noFeatureI/O.",
+      "Only full64 zero-padded requests90,AB,AD,AC0..4,AE. NoAA (raw mapping storage qualified but not needed by current read-only UI), no92, no other GETs, setters, SAVE, mode/init/reset or firmware operations.",
+      "Each round90/AB/AD/AC0..4/AE/90 gives10queries. Two rounds compare full zero-padded semantic responses; own90 echo+16ASCII+47zeros gate exact full label1.0.16 +344d4866. Count1..5 and active<count required; independently check AC enabled=(index<count), stored raw code, AE active. Unknown raw DPI/poll values remain unknown, never replaced with host defaults.",
+      "Own180 scalar raw/CPI pairs100..18000 in100 steps;76 byte holes. Native polling selector domain1..4 corroborates ownhost1/2/3/4=>1000/500/250/125 only. No measured sensor or polling claims.",
+      "Own host normal500ms initial/10ms command spacing; postdeploy200 is irrelevant because no write. No vendor initialization copied or physical safe-minimum timing promised.",
+      "Own dispatcher initializes zero64 reply, echoes command, pure selected getter leaves read configRAM200014d0+41c..423. Exact reply meaningful lengthsAB2/AD8/AC3/AE2; unexpected nonzero padding rejected.",
+      "Actual zero RXCOUNT and nullbuffer skip copy AND uppercallback. Successful positive count1..63 overwrites prefix then intended64 application copy can retain old tail; count1 AC may retain prior index. Cross-GET checks do not prove physical full64 receipt or freshness.",
+      "NewSETUP sets corestate1; normalSETREPORT prepares corestate3 and resets receive pointer. Busreset/classinit do not establish erasure of all history/pending bytes; combined error+CTR/abnormalSETUP and all reset/abort histories remain unproved. No concrete oldSET replay demonstrated, not proof impossible.",
+      "No hardware freshness/atomicity guarantee; exact firmware label is not image authentication. Missing/malformed/unsolicited replies terminate without any recovery writes. All20 MouseSession writers reject withoutI/O, all editable capabilities absent. Historical matching responses remain a known negative-control limit."
+    ],
+    "runtimeApplied": false,
+    "registered": false,
+    "hardwareVerified": false
+  },
+  "sourceDecisionPin": {
+    "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-source-admission-decision.json",
+    "bytes": 5408,
+    "sha256": "d060443585e43165d00f280e176e89f5953924eead9e39fc93476fd760c61fe3"
+  },
+  "readContract": {
+    "descriptor": "sole childless FFC0/1 Input0/Output0 64, Feature0 512; native interface0 IN81",
+    "queryRound": [
+      "90",
+      "AB",
+      "AD",
+      "AC00",
+      "AC01",
+      "AC02",
+      "AC03",
+      "AC04",
+      "AE",
+      "90"
+    ],
+    "rounds": 2,
+    "commandsPerRead": 20,
+    "fullZeroPaddedOutputBytes": 64,
+    "versionReply": "90 echo +16 ASCII full label +47 zero bytes",
+    "otherMeaningfulReplyBytes": {
+      "AB": 2,
+      "AD": 8,
+      "AC": 3,
+      "AE": 2
+    },
+    "nominalDpiPairs": 180,
+    "unknownByteCodes": 76,
+    "pollSelectorHz": {
+      "1": 1000,
+      "2": 500,
+      "3": 250,
+      "4": 125
+    },
+    "initialMs": 500,
+    "spacingMs": 10,
+    "all20WritersRejected": true,
+    "unknownValuesPreserved": true,
+    "excluded": [
+      "AA mapping request",
+      "92 battery",
+      "Feature traffic",
+      "SET",
+      "SAVE",
+      "initialization",
+      "mode/reset",
+      "bootloader",
+      "firmware update"
+    ]
+  },
+  "implementation": {
+    "stageRelease": {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-runtime-staged/release.json",
+      "bytes": 36747,
+      "sha256": "e250328d02771d416adb4a46cddd1a62f1b6fc9251a2cc73383f0a11433f682b"
+    },
+    "exactPatch": {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-runtime-staged/candidate.patch",
+      "bytes": 50083,
+      "sha256": "a56c70f3bfdfcf43b7c8635c43e2ed39512cb8df45c32cc514cefd22999364ad"
+    },
+    "applied": {
+      "at": "2026-10-21T18:18:11.582440+00:00",
+      "releaseSha256": "e250328d02771d416adb4a46cddd1a62f1b6fc9251a2cc73383f0a11433f682b",
+      "files": {
+        "lib/protocols/steelseries-rival5-destiny2-codec.ts": "375f61f66abbadcf164878502b199b75ddea21497ba0831665007906a78b8e82",
+        "lib/protocols/steelseries-rival5-destiny2-session.ts": "49925b86d93a2ed5ef9a06466bef2be5b299023c78f5c3481e78e1ccbec00017",
+        "tests/helpers/steelseries-rival5-destiny2-device.mjs": "b31c0451ee5e48f24db4f56ac8e8bf29496a5e182c49bd74b0fc254672fdcc3d",
+        "tests/hid-steelseries-rival5-destiny2-codec.test.mjs": "af1a56608131f0124d58061ee21f08ed48e04089d3683b986a92efe2a4cf5649",
+        "tests/hid-steelseries-rival5-destiny2-qualification.test.mjs": "ea83a3966e023cd72edb1811eb31e3465aa90d45bc9308651800245295ba452f",
+        "tests/hid-steelseries-rival5-destiny2-session.test.mjs": "1b2eab7c4f88394bba81edee3dc660351f957a6b417b13519fed2afb35b2d6bc"
+      },
+      "appliedExact": true,
+      "registered": true,
+      "hardwareIO": false
+    },
+    "sourceQualification": {
+      "status": "PASS",
+      "sourcePinsVerified": 180,
+      "ownOriginalAsarPairs": 180,
+      "ownOriginalScmPairs": 180,
+      "rawByteHoles": 76,
+      "pollRawHz": {
+        "1": 1000,
+        "2": 500,
+        "3": 250,
+        "4": 125
+      },
+      "nativeSelectorDomain": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourceFirmwareSha256": "8a2469893dcc8e782fa90df814950d853191d0c6ae3f59e635e0da6aa8d153b0",
+      "sourceGate": "exact own183E full echoed label/zero normal64; no family contract inheritance",
+      "hardwareIO": false,
+      "vendorCodeExecuted": false,
+      "firmwareExecutedOrEmulated": false
+    },
+    "currentFileHashes": {
+      "lib/protocols/steelseries-rival5-destiny2-codec.ts": "375f61f66abbadcf164878502b199b75ddea21497ba0831665007906a78b8e82",
+      "lib/protocols/steelseries-rival5-destiny2-session.ts": "49925b86d93a2ed5ef9a06466bef2be5b299023c78f5c3481e78e1ccbec00017",
+      "tests/helpers/steelseries-rival5-destiny2-device.mjs": "b31c0451ee5e48f24db4f56ac8e8bf29496a5e182c49bd74b0fc254672fdcc3d",
+      "tests/hid-steelseries-rival5-destiny2-codec.test.mjs": "af1a56608131f0124d58061ee21f08ed48e04089d3683b986a92efe2a4cf5649",
+      "tests/hid-steelseries-rival5-destiny2-qualification.test.mjs": "ea83a3966e023cd72edb1811eb31e3465aa90d45bc9308651800245295ba452f",
+      "tests/hid-steelseries-rival5-destiny2-session.test.mjs": "1b2eab7c4f88394bba81edee3dc660351f957a6b417b13519fed2afb35b2d6bc"
+    }
+  },
+  "verification": {
+    "targetedPass": 79,
+    "catalogAndHarnessPass": 56,
+    "typecheckExitCode": 0,
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "independentRegistered": {
+      "status": "PASS",
+      "observations": 762,
+      "domMounts": 9,
+      "candidate": "registered-production",
+      "sourceDictionaryPairs": 180
+    },
+    "parentActuallyReplayed": true,
+    "independentStagedRelease": {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-runtime-independent/release.json",
+      "bytes": 4187,
+      "sha256": "140c4e72eaa99fb9f23678e596f89b0e37aa3acf32309ea554316c73c68fabf1"
+    },
+    "independentRegisteredRelease": {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-runtime-independent/registered-release.json",
+      "bytes": 5761,
+      "sha256": "6c7794c0c75c41b2698d826c065df388bbdd7aa6356efd3e7ce231174b47f7e5"
+    },
+    "parentReplay": {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-runtime-parent-replay/replay.mjs",
+      "bytes": 20053,
+      "sha256": "05dbfa76e95855f2eb2649dae128d425481864985fd43aab7235057ad0d9e45b"
+    },
+    "parentResult": {
+      "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-runtime-parent-replay/result-registered.json",
+      "bytes": 136,
+      "sha256": "0b6cf35c30adaff64fd54e61cf527ef7bd29dba67ae2b4d765362a4a015ce28c"
+    },
+    "logs": {
+      "tests": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-parent-tests.log",
+        "bytes": 17615,
+        "sha256": "17e38f0929e1df85708670dfb25453090ac48b724240411bd41f1a5e2ae18253"
+      },
+      "integration": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-parent-integration.log",
+        "bytes": 13074,
+        "sha256": "10de9fa27996a097a113322928398a6eca379c20e3c42b0f6e86e4e253d4ddc2"
+      },
+      "types": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-parent-types.log",
+        "bytes": 68,
+        "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+      },
+      "lint": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-parent-lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replay": {
+        "path": ".mouselab-local/strengthen-goal-20261021/rival5-destiny-parent-replay.log",
+        "bytes": 115,
+        "sha256": "77a7949b90cf6dbe0bf230d11d1e5ac6c2b90563db61d4c1c5cf669646dd7b1c"
+      }
+    }
+  },
+  "limits": [
+    "A full software64 request does not establish physical actual64 receipt. Successful positive short native RX copies new prefix but may retain historical tail; actual1 AC can retain historical index.",
+    "Zero RXCOUNT and null buffer skip both copy and callback on the inspected own path, but combined error/CTR, abnormal SETUP and all reset/abort histories remain unproved.",
+    "Full reported firmware label does not authenticate the entire image. Matching historical replies can pass; no freshness or atomicity guarantee.",
+    "All source/fixture/UI observations are static or synthetic; no physical acceptance."
+  ],
+  "hardwareVerified": false,
+  "hardwareIO": false,
+  "firmwareExecutedOrEmulated": false,
+  "deployed": false,
+  "postdatesFullVerificationWave14": true
+}

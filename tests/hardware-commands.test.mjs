@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { canApplyHardwareCommand, canDispatchHardwareCommand, hasHardwareCommandChange, performHardwareCommand } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
+const { canApplyHardwareCommand, canDispatchHardwareCommand, hasHardwareCommandChange, performHardwareCommand, validDpiTableValue } = await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
 const state = {
   adapterId: 'fixture', model: 'Fixture mouse', protocolVersion: 'fixture', hardwareVerified: false, writeMode: 'experimental-device',
   dpiTable: { min: 100, max: 26000, step: 100, minStages: 1, maxStages: 7, axes: 'independent' },
@@ -26,6 +26,15 @@ const state = {
 const group = { kind: 'settingGroup', groupId: 'debounce', values: { press: 3, release: 4 } };
 const table = { kind: 'dpiTable', stages: [{ x: 400, y: 600 }, { x: 800, y: 900 }] };
 const color = { kind: 'dpiColor', stage: 2, color: { r: 0, g: 128, b: 255 } };
+
+test('whole DPI commands reject missing array slots in requested and current tables', () => {
+  const requested = structuredClone(table.stages);
+  delete requested[0];
+  assert.equal(canApplyHardwareCommand(state, { ...table, stages: requested }), false);
+  const current = structuredClone(state.telemetry.dpiStages);
+  delete current[0];
+  assert.equal(canApplyHardwareCommand({ ...state, telemetry: { ...state.telemetry, dpiStages: current } }, table), false);
+});
 
 const parameterState = {
   ...state,
@@ -313,4 +322,82 @@ test('keyboard bindings validate the advertised key set, modifier mask and per-b
   assert.deepEqual(calls, [[4, { usage: 6, modifiers: 3 }, { confirm: true }]]);
   await assert.rejects(performHardwareCommand({ setButtonAction() { throw new Error('No parameter-free fallback'); } }, command));
   await assert.rejects(performHardwareCommand(session, { ...command, binding: { usage: 6, modifiers: 256 } }));
+});
+
+
+test('whole DPI tables use authoritative nonuniform values for both current and requested axes', () => {
+  const values = [
+    ...Array.from({ length: 991 }, (_, index) => 100 + index * 10),
+    ...Array.from({ length: 400 }, (_, index) => 10050 + index * 50),
+    ...Array.from({ length: 120 }, (_, index) => 30100 + index * 100),
+  ];
+  const discrete = { ...state, dpiTable: { ...state.dpiTable, min: 100, max: 42000, step: 100, values } };
+  const request = value => ({ kind: 'dpiTable', stages: [{ x: value, y: 500 }, { x: 800, y: 900 }] });
+  for (const value of [100, 110, 9990, 10000, 10050, 30000, 30100, 42000]) {
+    assert.equal(validDpiTableValue(discrete.dpiTable, value), true);
+    assert.equal(canApplyHardwareCommand(discrete, request(value)), true);
+    assert.equal(canDispatchHardwareCommand(discrete, { setDpiTable() {} }, request(value)), true);
+  }
+  for (const value of [0, 99, 111, 10010, 10025, 30050, 42001, 42100, NaN, Infinity, '110']) {
+    assert.equal(validDpiTableValue(discrete.dpiTable, value), false);
+    assert.equal(canApplyHardwareCommand(discrete, request(value)), false);
+    assert.equal(canApplyHardwareCommand(discrete, { ...request(110), stages: [{ x: 110, y: value }, { x: 800, y: 900 }] }), false);
+  }
+  const missingCurrent = { ...discrete, dpiTable: { ...discrete.dpiTable, values: values.filter(value => value !== 1600) } };
+  assert.equal(canApplyHardwareCommand(missingCurrent, request(110)), false, 'An unrecognized current slot must not be silently overwritten or dropped');
+  const missingY = { ...discrete, dpiTable: { ...discrete.dpiTable, values: values.filter(value => value !== 900) } };
+  assert.equal(canDispatchHardwareCommand(missingY, { setDpiTable() {} }, request(110)), false);
+  assert.equal(canDispatchHardwareCommand({ ...discrete, writeMode: 'read-only' }, { setDpiTable() {} }, request(110)), false);
+  assert.equal(canDispatchHardwareCommand(discrete, {}, request(110)), false);
+  assert.equal(canApplyHardwareCommand(state, request(110)), false, 'Uniform capabilities keep their original grid');
+});
+
+test('malformed explicit DPI lists never fall back to the uniform step grid', () => {
+  const invalid = [[], null, {}, '400,500,800,900,1600', [400, 500, 800, 900, 1600, 1600], [500, 400, 800, 900, 1600],
+    [0, 400, 500, 800, 900, 1600], [400, 500, 800, 900, 1600, 26001], [400, 500, 800, 900, 1600, Infinity],
+    [400, 500, 800, 900, 1600, NaN], [400, 500, 800, 900, 1600, 1600.5], [400, 500, 800, 900, 1600, '2000'],
+    [...[400, 500, 800, 900, 1600], ...new Array(1)]];
+  for (const values of invalid) {
+    const malformed = { ...state, dpiTable: { ...state.dpiTable, values } };
+    assert.equal(validDpiTableValue(malformed.dpiTable, 400), false);
+    assert.equal(canApplyHardwareCommand(malformed, table), false);
+    assert.equal(canDispatchHardwareCommand(malformed, { setDpiTable() {} }, table), false);
+  }
+  const sparse = [400, 500, 800, 900, 1600]; sparse.length++;
+  assert.equal(canApplyHardwareCommand({ ...state, dpiTable: { ...state.dpiTable, values: sparse } }, table), false);
+  assert.equal(canApplyHardwareCommand({ ...state, dpiTable: { ...state.dpiTable, values: [400, 500, 600, 800, 900, 1600] } }, table), true);
+});
+
+test('fixed stored DPI tables dispatch without active telemetry only at their exact current and target size', () => {
+  const fixed = { ...state, dpiTable: { ...state.dpiTable, minStages: 3, maxStages: 3 }, activeDpiStage: undefined,
+    telemetry: { dpiStages: structuredClone(state.telemetry.dpiStages) } };
+  const command = { kind: 'dpiTable', stages: [{ x: 600, y: 700 }, ...structuredClone(fixed.telemetry.dpiStages.slice(1))] };
+  assert.equal(canApplyHardwareCommand(fixed, command), true);
+  assert.equal(hasHardwareCommandChange(fixed, command), true);
+  assert.equal(canDispatchHardwareCommand(fixed, { setDpiTable() {} }, command), true);
+  assert.equal(canDispatchHardwareCommand(fixed, {}, command), false);
+  assert.equal(canDispatchHardwareCommand({ ...fixed, writeMode: 'read-only' }, { setDpiTable() {} }, command), false);
+  assert.equal(hasHardwareCommandChange(fixed, { ...command, stages: structuredClone(fixed.telemetry.dpiStages) }), false);
+  for (const stages of [command.stages.slice(1), [...command.stages, { x: 3200, y: 3200 }], Array(3)]) {
+    assert.equal(canApplyHardwareCommand(fixed, { ...command, stages }), false);
+    assert.equal(canApplyHardwareCommand({ ...fixed, telemetry: { dpiStages: stages } }, command), false);
+  }
+  assert.equal(canApplyHardwareCommand({ ...fixed, dpiTable: { ...fixed.dpiTable, minStages: 2 } }, command), false);
+  assert.equal(canApplyHardwareCommand({ ...fixed, dpiTable: { ...fixed.dpiTable, maxStages: 4 } }, command), false);
+});
+
+test('fixed DPI tables never treat a supplied invalid active observation as missing', () => {
+  const fixed = { ...state, dpiTable: { ...state.dpiTable, minStages: 3, maxStages: 3 }, activeDpiStage: undefined,
+    telemetry: { dpiStages: structuredClone(state.telemetry.dpiStages) } };
+  const command = { kind: 'dpiTable', stages: [{ x: 600, y: 700 }, ...structuredClone(fixed.telemetry.dpiStages.slice(1))] };
+  for (const active of [0, -1, 4, 1.5, NaN, Infinity, '2', null]) {
+    for (const invalid of [
+      { ...fixed, activeDpiStage: { current: active, options: [1, 2, 3] } },
+      { ...fixed, telemetry: { ...fixed.telemetry, activeStage: active } },
+      { ...fixed, activeDpiStage: { current: 2, options: [1, 2, 3] }, telemetry: { ...fixed.telemetry, activeStage: active } },
+      { ...fixed, activeDpiStage: { current: active, options: [1, 2, 3] }, telemetry: { ...fixed.telemetry, activeStage: 2 } },
+    ]) assert.equal(canApplyHardwareCommand(invalid, command), false);
+  }
+  assert.equal(canApplyHardwareCommand({ ...fixed, activeDpiStage: { options: [1, 2, 3] } }, command), false);
+  for (const active of [1, 2, 3]) assert.equal(canApplyHardwareCommand({ ...fixed, telemetry: { ...fixed.telemetry, activeStage: active } }, command), true);
 });

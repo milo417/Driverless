@@ -1,0 +1,515 @@
+{
+  "date": "2026-10-21",
+  "kind": "fixed table control expansion in existing adapter; independent pinned upstream evidence",
+  "hardwareVerified": false,
+  "adapterId": "asus-wired-config",
+  "registryChanged": false,
+  "modelPopulationExpanded": false,
+  "sources": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/src/asus.c",
+      "sha256": "934649ffedabd82701baac9b782f95a4dca7506bdae296f9909c2447e9f1635c",
+      "bytes": 17526,
+      "lineSpans": [
+        [
+          333,
+          418
+        ],
+        [
+          420,
+          449
+        ],
+        [
+          220,
+          235
+        ]
+      ],
+      "fact": "Settings GET, per-index DPI SET and SAVE opcode"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/src/asus.h",
+      "sha256": "e8e325720c33fd5870dda9be5cc97bf983c24ac4eb1797215476f5d6ca3cad03",
+      "bytes": 9209,
+      "lineSpans": [
+        [
+          97,
+          113
+        ]
+      ],
+      "fact": "Two/four fixed uint16 settings layouts"
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/libratbag/src/driver-asus.c",
+      "sha256": "4e19cfa2dd9dbdbf109485dfe1eb66334c759f2fe3efc50179aa167dbb073cbe",
+      "bytes": 21392,
+      "lineSpans": [
+        [
+          363,
+          377
+        ],
+        [
+          469,
+          510
+        ]
+      ],
+      "fact": "All dirty DPI resolutions are SET before profile SAVE"
+    },
+    {
+      "path": ".mouselab-local/asus-runtime-20260909/g-helper/app/Peripherals/Mouse/AsusMouse.cs",
+      "sha256": "928973578d9901cd9103ff151153a97a4929dce04b098056ac84b03aaf3ae92c",
+      "bytes": 86918,
+      "lineSpans": [
+        [
+          1383,
+          1436
+        ],
+        [
+          1485,
+          1523
+        ],
+        [
+          2218,
+          2228
+        ]
+      ],
+      "fact": "Independent GET/SET/SAVE encoding; multiple per-stage SETs before one FlushSettings"
+    },
+    {
+      "path": ".mouselab-local/asus-runtime-20260909/g-helper/app/Peripherals/Mouse/Models/GladiusII.cs",
+      "sha256": "c1567f02ef506b4b545f30b06aeb292e92c0ac742b0cc0999b88d2bdae11259c",
+      "bytes": 15737,
+      "lineSpans": [
+        [
+          1,
+          111
+        ],
+        [
+          285,
+          311
+        ]
+      ],
+      "fact": "Two presets, 100-DPI scale, 12000max and PNK LTD identity"
+    },
+    {
+      "path": ".mouselab-local/asus-runtime-20260909/g-helper/app/Peripherals/Mouse/Models/KerisWireless.cs",
+      "sha256": "08e2d75317bcd38c9217aae2c6f284d8b23004d57a9daefe87d16b6798606294",
+      "bytes": 5331,
+      "lineSpans": [
+        [
+          1,
+          108
+        ],
+        [
+          163,
+          188
+        ]
+      ],
+      "fact": "Existing wired Keris195c subclass, four presets, 100-DPI scale, 16000max"
+    }
+  ],
+  "sourceVerification": "passed",
+  "originalVendorFirmwareInspected": false,
+  "openMouseUsedAsAuthority": false,
+  "models": [
+    {
+      "vendorId": "0x0b05",
+      "productId": "0x195c",
+      "model": "ROG Keris",
+      "stageCount": 4,
+      "dpiMin": 100,
+      "dpiMax": 16000,
+      "dpiStep": 100
+    },
+    {
+      "vendorId": "0x0b05",
+      "productId": "0x1877",
+      "model": "Gladius II Origin",
+      "stageCount": 2,
+      "dpiMin": 100,
+      "dpiMax": 12000,
+      "dpiStep": 100
+    },
+    {
+      "vendorId": "0x0b05",
+      "productId": "0x18cd",
+      "model": "Gladius II Origin PNK LTD",
+      "stageCount": 2,
+      "dpiMin": 100,
+      "dpiMax": 12000,
+      "dpiStep": 100
+    }
+  ],
+  "wire": {
+    "reportId": 0,
+    "payloadBytes": 64,
+    "reportIdExcludedFromPayload": true,
+    "getProfile": "12 00 00",
+    "getSettings": "12 04 00",
+    "setPreset": "51 31 <zero-based preset> 00 <uint16LE(value/100-1)>",
+    "save": "50 03",
+    "newWireOpcode": false,
+    "getStageOffset": "4+index*2",
+    "batchEvidence": [
+      "libratbag driver-asus.c363..377 loops all dirty presets;469..510 calls profile writer then SAVE",
+      "G-Helper AsusMouse.cs1507..1523 resync loop SETs multiple presets then FlushSettings"
+    ]
+  },
+  "capability": {
+    "publicMethod": "setDpiTable",
+    "stageCount": "minStages=maxStages=existing candidate dpiCount; no enable/count mutation",
+    "axes": "linked",
+    "activeUnavailable": "stored table remains editable without inventing current DPI or changing active stage",
+    "validationBeforeIO": [
+      "exact fixed count",
+      "dense array",
+      "linked X/Y",
+      "integer bounds",
+      "100-DPI grid",
+      "explicit confirmation"
+    ],
+    "callerMutation": "pre-encode all requested values before queuing"
+  },
+  "preservation": {
+    "onlyTargetBytes": "preset uint16 words; no whole-report SET or invented defaults",
+    "preserved": [
+      "current active stage",
+      "profile and firmware identity",
+      "all other settings bytes including unknowns",
+      "polling",
+      "debounce",
+      "snapping"
+    ],
+    "unchangedStages": "no SET",
+    "unchangedTable": "no SET or SAVE"
+  },
+  "lifecycle": {
+    "preflight": "two independent full profile/settings snapshots equal invocation display",
+    "setSequence": "changed preset fields in source index order; one independent profile GET after each SET",
+    "tableGuard": "profile/firmware identity and active stage must still equal original snapshot before later SET/SAVE",
+    "save": "one SAVE following all acknowledged SETs",
+    "postSave": "two independent full snapshots compare every expected/preserved byte",
+    "preSavePendingSettingsGet": "not required; existing source-compatible settings may become visible only after SAVE",
+    "atomicity": "not guaranteed; earlier SET may apply before later failure",
+    "uncertainFailure": "terminal session, no success publication, no automatic retry or rollback; reconnect and inspect"
+  },
+  "validation": {
+    "existingAsusTests": 27,
+    "newTableTests": 19,
+    "combinedPassed": 46,
+    "combinedFailed": 0,
+    "scopedEslint": "passed",
+    "wholeProjectTypecheck": "passed",
+    "sourceVerifier": "six complete pinned sources passed"
+  },
+  "files": [
+    "lib/protocols/asus-codec.ts",
+    "lib/protocols/asus-session.ts",
+    "tests/hid-asus-dpi-table.test.mjs",
+    "docs/reverse-engineering/asus-fixed-dpi-table-20261021.md",
+    "research/artifacts/asus-fixed-dpi-table-20261021.json"
+  ],
+  "otherRequestedCorrection": {
+    "file": "docs/reverse-engineering/expansion-teevolution-controlhub.md",
+    "change": "historic unknown-checksum statement now points to original-native proof; nonce/correlation remains unresolved"
+  },
+  "familyAudit": [
+    {
+      "family": "ASUS wired",
+      "gap": "public complete fixed DPI table absent despite individual preset GET/SET",
+      "result": "implemented on existing three identities"
+    },
+    {
+      "family": "ROCCAT Kone EMP",
+      "gap": "table UI versus enabled-mask holes/independent Y needs explicit mapping",
+      "result": "no inferred enabled-mask or count expansion"
+    },
+    {
+      "family": "Rapoo VT wired",
+      "gap": "table implementation already present; retained Return11 report lacks dedicated multi-write lifecycle verification",
+      "result": "next task is original-source-backed lifecycle verification, not new support count"
+    }
+  ],
+  "limitations": [
+    "Synthetic protocol fixture, not hardware capture",
+    "No firmware/model/connection scope expansion",
+    "No atomicity or power-cycle persistence claim",
+    "No button/macro/lighting or unknown scalar editing added"
+  ],
+  "originalVendorFollowUp": {
+    "date": "2026-10-21",
+    "tool": {
+      "upstream": "https://github.com/twogood/unshield",
+      "tag": "1.6.2",
+      "commit": "51de441ba6893f11026d4671ccef9e8e2a4634fa",
+      "localBuild": true,
+      "globalInstall": false,
+      "options": [
+        "BUILD_STATIC=ON",
+        "BUILD_TESTING=OFF",
+        "USE_OUR_OWN_MD5=ON"
+      ]
+    },
+    "modelConfig": {
+      "6263": {
+        "pid": "6263",
+        "folder name": "GladiusII Origin"
+      },
+      "6349": {
+        "pid": "6349",
+        "folder name": "GladiusII Origin PNK"
+      },
+      "6492": {
+        "pid": "6492",
+        "folder name": "P509"
+      }
+    },
+    "nativeImage": ".mouselab-local/strengthen-goal-20261021/asus-native-admission/mousehal/x86/AacMouseHal_x86.dll",
+    "nativeBodyRanges": [
+      {
+        "entry": "0x100f3980",
+        "name": "FUN_100f3980",
+        "ranges": [
+          {
+            "start": "0x100f3980",
+            "endInclusive": "0x100f3a00",
+            "fileOffset": 994688,
+            "bytes": 129,
+            "sha256": "d7079545fab788c57cb68ccc9654af210ca179ad59c1f1ccf1466998a53be8cb"
+          },
+          {
+            "start": "0x100f3a03",
+            "endInclusive": "0x100f3b5b",
+            "fileOffset": 994819,
+            "bytes": 345,
+            "sha256": "05958ebf6912c83879dd973929e5d21a55bf8d2d5be542a28bab0abd8ec5c05d"
+          }
+        ]
+      },
+      {
+        "entry": "0x100f3690",
+        "name": "FUN_100f3690",
+        "ranges": [
+          {
+            "start": "0x100f3690",
+            "endInclusive": "0x100f3710",
+            "fileOffset": 993936,
+            "bytes": 129,
+            "sha256": "264a8c851cb145583a10b8e0c851664963e007fcfe62f941af62b2adc15dd1c7"
+          },
+          {
+            "start": "0x100f3713",
+            "endInclusive": "0x100f388d",
+            "fileOffset": 994067,
+            "bytes": 379,
+            "sha256": "53f18f4468dbb1944da54feebaea7652be4482b928e0219ee0cc948b4f5ae9f7"
+          }
+        ]
+      },
+      {
+        "entry": "0x10102270",
+        "name": "FUN_10102270",
+        "ranges": [
+          {
+            "start": "0x10102270",
+            "endInclusive": "0x101022f0",
+            "fileOffset": 1054320,
+            "bytes": 129,
+            "sha256": "c807bd03bd4a72fb91e1fb25d2165e3a099e2ce06b9ad33667ba792b622afb84"
+          },
+          {
+            "start": "0x101022f3",
+            "endInclusive": "0x1010245a",
+            "fileOffset": 1054451,
+            "bytes": 360,
+            "sha256": "6d76ebd39e8678ce4972c710f6ae165670d16d5080a274499648fe64009c5d46"
+          }
+        ]
+      },
+      {
+        "entry": "0x100f2fa0",
+        "name": "FUN_100f2fa0",
+        "ranges": [
+          {
+            "start": "0x100f2fa0",
+            "endInclusive": "0x100f30c8",
+            "fileOffset": 992160,
+            "bytes": 297,
+            "sha256": "2b655916fbe8ffd6a1b58ed6445a2a52299895420cd1c6b62abfbf4e64ba5838"
+          },
+          {
+            "start": "0x100f30cb",
+            "endInclusive": "0x100f30f4",
+            "fileOffset": 992459,
+            "bytes": 42,
+            "sha256": "0bc76c5159748710ba980c6d87d0ce451c9804d88dad98bf7d160a235f33de8f"
+          }
+        ]
+      },
+      {
+        "entry": "0x101018f0",
+        "name": "FUN_101018f0",
+        "ranges": [
+          {
+            "start": "0x101018f0",
+            "endInclusive": "0x10101a18",
+            "fileOffset": 1051888,
+            "bytes": 297,
+            "sha256": "a37d39485a2dc18738ccbe658ed687f98958f6eb99e10e3993d937cc4acf6585"
+          },
+          {
+            "start": "0x10101a1b",
+            "endInclusive": "0x10101a44",
+            "fileOffset": 1052187,
+            "bytes": 42,
+            "sha256": "78fd11508eb775197deaef7ab7f57cb1c4ff067b26e7e2100bf1b5fb58957c02"
+          }
+        ]
+      },
+      {
+        "entry": "0x10039da0",
+        "name": "FUN_10039da0",
+        "ranges": [
+          {
+            "start": "0x10039da0",
+            "endInclusive": "0x10039ec8",
+            "fileOffset": 233888,
+            "bytes": 297,
+            "sha256": "e6057c0f22207c70ae232015e20582cd3390fbd8c86a0ecccbe4231028a39788"
+          },
+          {
+            "start": "0x10039ecb",
+            "endInclusive": "0x10039ef4",
+            "fileOffset": 234187,
+            "bytes": 42,
+            "sha256": "4ff971f0d479d98c7f47eb93081c83364430520c2eb7faa148aa20822ae072fe"
+          }
+        ]
+      },
+      {
+        "entry": "0x100f20f0",
+        "name": "FUN_100f20f0",
+        "ranges": [
+          {
+            "start": "0x100f20f0",
+            "endInclusive": "0x100f2641",
+            "fileOffset": 988400,
+            "bytes": 1362,
+            "sha256": "a4efc7bbd635b06f5bda8dd97c805a04be60fa03d4c33d21a5dfbd7e2bc83326"
+          }
+        ]
+      },
+      {
+        "entry": "0x101008e0",
+        "name": "FUN_101008e0",
+        "ranges": [
+          {
+            "start": "0x101008e0",
+            "endInclusive": "0x10100e27",
+            "fileOffset": 1047776,
+            "bytes": 1352,
+            "sha256": "281069a49dd9b6a472838bf3edea53a6b187cadd3b14b2bccde31c1cbe48fb51"
+          }
+        ]
+      },
+      {
+        "entry": "0x101cc7a0",
+        "name": "FUN_101cc7a0",
+        "ranges": [
+          {
+            "start": "0x101cc7a0",
+            "endInclusive": "0x101cc7dc",
+            "fileOffset": 1883040,
+            "bytes": 61,
+            "sha256": "2d138f62b0278a0ed5a3825431423005f9f795b29f444bd2f4aad6d516bed047"
+          }
+        ]
+      },
+      {
+        "entry": "0x101cc820",
+        "name": "FUN_101cc820",
+        "ranges": [
+          {
+            "start": "0x101cc820",
+            "endInclusive": "0x101cc84b",
+            "fileOffset": 1883168,
+            "bytes": 44,
+            "sha256": "8fbf2f5b380d9aa6a14420ff36ffdabfe75e90767c2eaee9244eac37538c0264"
+          }
+        ]
+      },
+      {
+        "entry": "0x1003a7d0",
+        "name": "FUN_1003a7d0",
+        "ranges": [
+          {
+            "start": "0x1003a7d0",
+            "endInclusive": "0x1003a850",
+            "fileOffset": 236496,
+            "bytes": 129,
+            "sha256": "0167eba541d2020e47412955cb3ca25e35efae7501dbe2facffa45ee0c35403c"
+          },
+          {
+            "start": "0x1003a853",
+            "endInclusive": "0x1003a9ab",
+            "fileOffset": 236627,
+            "bytes": 345,
+            "sha256": "7fd22fa6799b9f31ff7c94281aae6c8c11d57ff290331e1b82d4e31b4698ec6b"
+          }
+        ]
+      }
+    ],
+    "conclusion": "Core native 64-byte GET and two/four uint16 settings layouts corroborate existing runtime; native control50/03 construction observed. No new contradiction established.",
+    "unknown": [
+      "Complete target descriptor/report IDs",
+      "Concrete virtual HID framing/transport implementation",
+      "Power-cycle persistence and strict SAVE completion"
+    ],
+    "execution": {
+      "asusCode": false,
+      "firmware": false,
+      "hardwareIO": false,
+      "browser": false,
+      "openSourceTool": true,
+      "reaClosed": true
+    },
+    "sourceFiles": [
+      {
+        "path": ".mouselab-local/brand-acquisition-20260912/asusrog/extracted/2719a1b6db068513/ROG_KERIS_II_ACE/SDK_HAL/MouseSDK/data1.hdr",
+        "bytes": 70870,
+        "sha256": "c6ee539205f8167816bc90e201cb1ef29ed4e7621dab5808948fc67de6b2c91e"
+      },
+      {
+        "path": ".mouselab-local/brand-acquisition-20260912/asusrog/extracted/2719a1b6db068513/ROG_KERIS_II_ACE/SDK_HAL/MouseSDK/data1.cab",
+        "bytes": 1155380,
+        "sha256": "1cab3d0caacba8f155a621a2ab5c2487f3bbdb457a3a7b32c2a301aa9a9d9769"
+      },
+      {
+        "path": ".mouselab-local/brand-acquisition-20260912/asusrog/extracted/2719a1b6db068513/ROG_KERIS_II_ACE/SDK_HAL/MouseSDK/data2.cab",
+        "bytes": 1337695,
+        "sha256": "eb8668b5c56198918c5822cdf261301e3fe89418207a3e90587d883c4d0c25dd"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/asus-native-admission/mousesdk-unpacked/DefaultComponent/config.ini",
+        "bytes": 2662,
+        "sha256": "58e771a0ea70846bd2e5e8810ce8e7415ed64e7324fabc471e9dbd3d89a58d2f"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/asus-native-admission/mousesdk-unpacked/DefaultComponent/ArmouryMsSDK.dll",
+        "bytes": 1208680,
+        "sha256": "c2981050be3bf832b13e1b4cb7184454c238bb71bfef026f37efb31b2efc8f51"
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/asus-native-admission/mousehal/x86/AacMouseHal_x86.dll",
+        "bytes": 3315552,
+        "sha256": "0a555a4b2671fad15d90d5b43c11636882f3677428c9821f5fc150caee4d15bc"
+      }
+    ],
+    "retainedFullManifest": {
+      "path": ".mouselab-local/strengthen-goal-20261021/asus-native-admission/unshield-evidence.json",
+      "sha256": "78360131071d0ce59ad1358bfe2c2500d9fc2030c50cb9506247b36d8dd040d6",
+      "files": 678,
+      "verifier": ".mouselab-local/strengthen-goal-20261021/asus-native-admission/verify-unshield.py"
+    },
+    "runtimeQualificationChanged": false
+  }
+}

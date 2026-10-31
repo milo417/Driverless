@@ -1,0 +1,1142 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "status": "implemented-source-reviewed-read-only",
+  "adapterId": "steelseries-prime-wireless",
+  "model": "SteelSeries Prime Wireless",
+  "sourceUrl": "https://engine.steelseriescdn.com/SteelSeriesGG118.0.0Setup.exe",
+  "exports": {
+    "factory": "createSteelSeriesPrimeWirelessSession",
+    "matcher": "matchSteelSeriesPrimeWirelessAdapter",
+    "constant": "PRIME_WIRELESS",
+    "rawExtension": "PrimeWirelessReadOnlySession.getRawSnapshot"
+  },
+  "runtimeContract": {
+    "vendorId": 4152,
+    "productId": 6210,
+    "connection": "wired",
+    "excludedProductIds": [
+      6208,
+      6211
+    ],
+    "normalInterfaceFromOwnSource": 3,
+    "normalEndpointFromOwnSource": 132,
+    "usagePage": 65472,
+    "usage": 1,
+    "children": 0,
+    "soleRoot": true,
+    "reportId": 0,
+    "singleItemPerReport": true,
+    "reportSize": 8,
+    "inputBytes": 64,
+    "outputBytes": 64,
+    "featureBytes": 512,
+    "firmware": "1.1.7",
+    "buildLabel": "85efc2dabc03db0292911f605ebcf07323ac4871",
+    "firmwareMeaningfulBytes": 6,
+    "buildMeaningfulBytes": 41,
+    "terminatingNulRequired": true,
+    "firmwareHasEcho": false,
+    "imageAuthentication": false,
+    "reportedLiteralGateOnly": true,
+    "readOnly": true,
+    "hardwareVerified": false,
+    "confirmReadBeforeOpen": true,
+    "querySequenceHex": [
+      [
+        "90",
+        0
+      ],
+      [
+        "90",
+        1
+      ],
+      [
+        "ab"
+      ],
+      [
+        "ad"
+      ],
+      [
+        "ac",
+        0
+      ],
+      [
+        "ac",
+        1
+      ],
+      [
+        "ac",
+        2
+      ],
+      [
+        "ac",
+        3
+      ],
+      [
+        "ac",
+        4
+      ],
+      [
+        "ae"
+      ],
+      [
+        "90",
+        0
+      ],
+      [
+        "90",
+        1
+      ]
+    ],
+    "stableRounds": 2,
+    "requestsPerSnapshot": 24,
+    "allUnusedRequestBytesZero": true,
+    "bodyBytes": {
+      "version": 6,
+      "build": 41,
+      "polling": 2,
+      "table": 8,
+      "slot": 3,
+      "active": 2
+    },
+    "rawFrames": "last validated secondround12frames,64B each, opaquehistory retained and cloned",
+    "zeroTailRequired": false,
+    "wholeRawFrameEquality": false,
+    "compareFullMeaningfulBodies": true,
+    "slotEcho": "opcode only, no index",
+    "crossChecks": [
+      "AC code equals AD corresponding storedraw for all5 includingdisabled",
+      "AC enable exactly Number(rawcount>selector)",
+      "AE equals AD rawactive"
+    ],
+    "featureIO": false,
+    "initializationWrites": false,
+    "setSaveResetOrMemoryCommands": false,
+    "all20WriterMethodsRejectWithoutIO": true,
+    "initialSettleMs": 200,
+    "initialSettleSource": "own mouse SCM init-sleep-length200, software applied after first ownedopen",
+    "spacingMs": 10,
+    "spacingQualification": "conservative software policy, not a proven native minimum"
+  },
+  "projection": {
+    "telemetryOnly": true,
+    "firmware": "1.1.7 afterboth literal gates",
+    "countValid": [
+      1,
+      5
+    ],
+    "activeRawIndex": "zero-based, must be < validcount; telemetryactiveStage=index+1",
+    "table": "only complete enabled table whenvalidcount andallenabledcodes known",
+    "currentDpi": "validcount/active andcurrentcode known, independent ofunknown otherenabled slots",
+    "unknownCount": "retainraw; omit table/current/active",
+    "unknownActive": "retainraw; omit current/active butknown table mayremain",
+    "disabledSlots": "all5rawbytesretained, no defaults",
+    "unknownCpi": "raw only, no default100",
+    "nominalDpi": [
+      {
+        "raw": 0,
+        "cpi": 100
+      },
+      {
+        "raw": 2,
+        "cpi": 200
+      },
+      {
+        "raw": 3,
+        "cpi": 300
+      },
+      {
+        "raw": 4,
+        "cpi": 400
+      },
+      {
+        "raw": 5,
+        "cpi": 500
+      },
+      {
+        "raw": 6,
+        "cpi": 600
+      },
+      {
+        "raw": 7,
+        "cpi": 700
+      },
+      {
+        "raw": 9,
+        "cpi": 800
+      },
+      {
+        "raw": 10,
+        "cpi": 900
+      },
+      {
+        "raw": 11,
+        "cpi": 1000
+      },
+      {
+        "raw": 12,
+        "cpi": 1100
+      },
+      {
+        "raw": 13,
+        "cpi": 1200
+      },
+      {
+        "raw": 14,
+        "cpi": 1300
+      },
+      {
+        "raw": 16,
+        "cpi": 1400
+      },
+      {
+        "raw": 17,
+        "cpi": 1500
+      },
+      {
+        "raw": 18,
+        "cpi": 1600
+      },
+      {
+        "raw": 19,
+        "cpi": 1700
+      },
+      {
+        "raw": 20,
+        "cpi": 1800
+      },
+      {
+        "raw": 22,
+        "cpi": 1900
+      },
+      {
+        "raw": 23,
+        "cpi": 2000
+      },
+      {
+        "raw": 24,
+        "cpi": 2100
+      },
+      {
+        "raw": 25,
+        "cpi": 2200
+      },
+      {
+        "raw": 26,
+        "cpi": 2300
+      },
+      {
+        "raw": 27,
+        "cpi": 2400
+      },
+      {
+        "raw": 29,
+        "cpi": 2500
+      },
+      {
+        "raw": 30,
+        "cpi": 2600
+      },
+      {
+        "raw": 31,
+        "cpi": 2700
+      },
+      {
+        "raw": 32,
+        "cpi": 2800
+      },
+      {
+        "raw": 33,
+        "cpi": 2900
+      },
+      {
+        "raw": 35,
+        "cpi": 3000
+      },
+      {
+        "raw": 37,
+        "cpi": 3100
+      },
+      {
+        "raw": 38,
+        "cpi": 3200
+      },
+      {
+        "raw": 39,
+        "cpi": 3300
+      },
+      {
+        "raw": 40,
+        "cpi": 3400
+      },
+      {
+        "raw": 41,
+        "cpi": 3500
+      },
+      {
+        "raw": 42,
+        "cpi": 3600
+      },
+      {
+        "raw": 44,
+        "cpi": 3700
+      },
+      {
+        "raw": 45,
+        "cpi": 3800
+      },
+      {
+        "raw": 46,
+        "cpi": 3900
+      },
+      {
+        "raw": 47,
+        "cpi": 4000
+      },
+      {
+        "raw": 48,
+        "cpi": 4100
+      },
+      {
+        "raw": 50,
+        "cpi": 4200
+      },
+      {
+        "raw": 51,
+        "cpi": 4300
+      },
+      {
+        "raw": 52,
+        "cpi": 4400
+      },
+      {
+        "raw": 53,
+        "cpi": 4500
+      },
+      {
+        "raw": 54,
+        "cpi": 4600
+      },
+      {
+        "raw": 56,
+        "cpi": 4700
+      },
+      {
+        "raw": 57,
+        "cpi": 4800
+      },
+      {
+        "raw": 58,
+        "cpi": 4900
+      },
+      {
+        "raw": 59,
+        "cpi": 5000
+      },
+      {
+        "raw": 60,
+        "cpi": 5100
+      },
+      {
+        "raw": 62,
+        "cpi": 5200
+      },
+      {
+        "raw": 63,
+        "cpi": 5300
+      },
+      {
+        "raw": 64,
+        "cpi": 5400
+      },
+      {
+        "raw": 65,
+        "cpi": 5500
+      },
+      {
+        "raw": 66,
+        "cpi": 5600
+      },
+      {
+        "raw": 68,
+        "cpi": 5700
+      },
+      {
+        "raw": 69,
+        "cpi": 5800
+      },
+      {
+        "raw": 70,
+        "cpi": 5900
+      },
+      {
+        "raw": 71,
+        "cpi": 6000
+      },
+      {
+        "raw": 72,
+        "cpi": 6100
+      },
+      {
+        "raw": 74,
+        "cpi": 6200
+      },
+      {
+        "raw": 75,
+        "cpi": 6300
+      },
+      {
+        "raw": 76,
+        "cpi": 6400
+      },
+      {
+        "raw": 77,
+        "cpi": 6500
+      },
+      {
+        "raw": 78,
+        "cpi": 6600
+      },
+      {
+        "raw": 80,
+        "cpi": 6700
+      },
+      {
+        "raw": 81,
+        "cpi": 6800
+      },
+      {
+        "raw": 82,
+        "cpi": 6900
+      },
+      {
+        "raw": 83,
+        "cpi": 7000
+      },
+      {
+        "raw": 84,
+        "cpi": 7100
+      },
+      {
+        "raw": 86,
+        "cpi": 7200
+      },
+      {
+        "raw": 87,
+        "cpi": 7300
+      },
+      {
+        "raw": 88,
+        "cpi": 7400
+      },
+      {
+        "raw": 89,
+        "cpi": 7500
+      },
+      {
+        "raw": 90,
+        "cpi": 7600
+      },
+      {
+        "raw": 92,
+        "cpi": 7700
+      },
+      {
+        "raw": 93,
+        "cpi": 7800
+      },
+      {
+        "raw": 94,
+        "cpi": 7900
+      },
+      {
+        "raw": 95,
+        "cpi": 8000
+      },
+      {
+        "raw": 96,
+        "cpi": 8100
+      },
+      {
+        "raw": 98,
+        "cpi": 8200
+      },
+      {
+        "raw": 99,
+        "cpi": 8300
+      },
+      {
+        "raw": 100,
+        "cpi": 8400
+      },
+      {
+        "raw": 101,
+        "cpi": 8500
+      },
+      {
+        "raw": 102,
+        "cpi": 8600
+      },
+      {
+        "raw": 104,
+        "cpi": 8700
+      },
+      {
+        "raw": 105,
+        "cpi": 8800
+      },
+      {
+        "raw": 106,
+        "cpi": 8900
+      },
+      {
+        "raw": 107,
+        "cpi": 9000
+      },
+      {
+        "raw": 108,
+        "cpi": 9100
+      },
+      {
+        "raw": 110,
+        "cpi": 9200
+      },
+      {
+        "raw": 111,
+        "cpi": 9300
+      },
+      {
+        "raw": 112,
+        "cpi": 9400
+      },
+      {
+        "raw": 113,
+        "cpi": 9500
+      },
+      {
+        "raw": 114,
+        "cpi": 9600
+      },
+      {
+        "raw": 116,
+        "cpi": 9700
+      },
+      {
+        "raw": 117,
+        "cpi": 9800
+      },
+      {
+        "raw": 118,
+        "cpi": 9900
+      },
+      {
+        "raw": 119,
+        "cpi": 10000
+      },
+      {
+        "raw": 120,
+        "cpi": 10100
+      },
+      {
+        "raw": 122,
+        "cpi": 10200
+      },
+      {
+        "raw": 123,
+        "cpi": 10300
+      },
+      {
+        "raw": 124,
+        "cpi": 10400
+      },
+      {
+        "raw": 125,
+        "cpi": 10500
+      },
+      {
+        "raw": 126,
+        "cpi": 10600
+      },
+      {
+        "raw": 128,
+        "cpi": 10700
+      },
+      {
+        "raw": 129,
+        "cpi": 10800
+      },
+      {
+        "raw": 130,
+        "cpi": 10900
+      },
+      {
+        "raw": 131,
+        "cpi": 11000
+      },
+      {
+        "raw": 132,
+        "cpi": 11100
+      },
+      {
+        "raw": 134,
+        "cpi": 11200
+      },
+      {
+        "raw": 135,
+        "cpi": 11300
+      },
+      {
+        "raw": 136,
+        "cpi": 11400
+      },
+      {
+        "raw": 137,
+        "cpi": 11500
+      },
+      {
+        "raw": 138,
+        "cpi": 11600
+      },
+      {
+        "raw": 140,
+        "cpi": 11700
+      },
+      {
+        "raw": 141,
+        "cpi": 11800
+      },
+      {
+        "raw": 142,
+        "cpi": 11900
+      },
+      {
+        "raw": 143,
+        "cpi": 12000
+      },
+      {
+        "raw": 144,
+        "cpi": 12100
+      },
+      {
+        "raw": 146,
+        "cpi": 12200
+      },
+      {
+        "raw": 147,
+        "cpi": 12300
+      },
+      {
+        "raw": 148,
+        "cpi": 12400
+      },
+      {
+        "raw": 149,
+        "cpi": 12500
+      },
+      {
+        "raw": 150,
+        "cpi": 12600
+      },
+      {
+        "raw": 152,
+        "cpi": 12700
+      },
+      {
+        "raw": 153,
+        "cpi": 12800
+      },
+      {
+        "raw": 154,
+        "cpi": 12900
+      },
+      {
+        "raw": 155,
+        "cpi": 13000
+      },
+      {
+        "raw": 156,
+        "cpi": 13100
+      },
+      {
+        "raw": 158,
+        "cpi": 13200
+      },
+      {
+        "raw": 159,
+        "cpi": 13300
+      },
+      {
+        "raw": 160,
+        "cpi": 13400
+      },
+      {
+        "raw": 161,
+        "cpi": 13500
+      },
+      {
+        "raw": 162,
+        "cpi": 13600
+      },
+      {
+        "raw": 164,
+        "cpi": 13700
+      },
+      {
+        "raw": 165,
+        "cpi": 13800
+      },
+      {
+        "raw": 166,
+        "cpi": 13900
+      },
+      {
+        "raw": 167,
+        "cpi": 14000
+      },
+      {
+        "raw": 168,
+        "cpi": 14100
+      },
+      {
+        "raw": 170,
+        "cpi": 14200
+      },
+      {
+        "raw": 171,
+        "cpi": 14300
+      },
+      {
+        "raw": 172,
+        "cpi": 14400
+      },
+      {
+        "raw": 173,
+        "cpi": 14500
+      },
+      {
+        "raw": 174,
+        "cpi": 14600
+      },
+      {
+        "raw": 176,
+        "cpi": 14700
+      },
+      {
+        "raw": 177,
+        "cpi": 14800
+      },
+      {
+        "raw": 178,
+        "cpi": 14900
+      },
+      {
+        "raw": 179,
+        "cpi": 15000
+      },
+      {
+        "raw": 180,
+        "cpi": 15100
+      },
+      {
+        "raw": 181,
+        "cpi": 15200
+      },
+      {
+        "raw": 182,
+        "cpi": 15300
+      },
+      {
+        "raw": 183,
+        "cpi": 15400
+      },
+      {
+        "raw": 184,
+        "cpi": 15500
+      },
+      {
+        "raw": 185,
+        "cpi": 15600
+      },
+      {
+        "raw": 186,
+        "cpi": 15700
+      },
+      {
+        "raw": 187,
+        "cpi": 15800
+      },
+      {
+        "raw": 188,
+        "cpi": 15900
+      },
+      {
+        "raw": 189,
+        "cpi": 16000
+      },
+      {
+        "raw": 191,
+        "cpi": 16100
+      },
+      {
+        "raw": 192,
+        "cpi": 16200
+      },
+      {
+        "raw": 194,
+        "cpi": 16300
+      },
+      {
+        "raw": 195,
+        "cpi": 16400
+      },
+      {
+        "raw": 196,
+        "cpi": 16500
+      },
+      {
+        "raw": 197,
+        "cpi": 16600
+      },
+      {
+        "raw": 198,
+        "cpi": 16700
+      },
+      {
+        "raw": 199,
+        "cpi": 16800
+      },
+      {
+        "raw": 201,
+        "cpi": 16900
+      },
+      {
+        "raw": 202,
+        "cpi": 17000
+      },
+      {
+        "raw": 203,
+        "cpi": 17100
+      },
+      {
+        "raw": 204,
+        "cpi": 17200
+      },
+      {
+        "raw": 205,
+        "cpi": 17300
+      },
+      {
+        "raw": 207,
+        "cpi": 17400
+      },
+      {
+        "raw": 208,
+        "cpi": 17500
+      },
+      {
+        "raw": 209,
+        "cpi": 17600
+      },
+      {
+        "raw": 210,
+        "cpi": 17700
+      },
+      {
+        "raw": 211,
+        "cpi": 17800
+      },
+      {
+        "raw": 213,
+        "cpi": 17900
+      },
+      {
+        "raw": 214,
+        "cpi": 18000
+      }
+    ],
+    "nominalPolling": {
+      "0": 1000,
+      "1": 500,
+      "2": 250,
+      "3": 125
+    },
+    "unknownPolling": "raw only, no default1000",
+    "noEditableCapabilities": true,
+    "noEnabledStageCount": true
+  },
+  "sourceQualification": {
+    "artifact": "research/artifacts/steelseries-prime-wireless-native-20261021.json",
+    "artifactSha256": "cb793e7e4500a4c8898187ab2e234ac7bffa7f5e0cefb12039257bac6f761983",
+    "report": "docs/reverse-engineering/steelseries-prime-wireless-native-20261021.md",
+    "sources": [
+      {
+        "name": "mouse",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111682/firmware-prime-wireless-mouse-1.1.7.bin",
+        "bytes": 159744,
+        "sha256": "e4eb77a2ddc207a68691e17f670febe52b5da6aa37c89dadfceda505ce89964a"
+      },
+      {
+        "name": "dongle",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111680/firmware-prime-wireless-dongle-1.1.7.bin",
+        "bytes": 143360,
+        "sha256": "49d7b02b7731ad8ef453bd8e508a354a3797c17a8e656693a2e45113c5fbb706"
+      },
+      {
+        "name": "SteelSeriesEngine.exe",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/SteelSeriesEngine.exe",
+        "bytes": 16510008,
+        "sha256": "57edf7615097fe9ce0a6f9ec1f2e1325513c706be7fe8219df7d7d0b6dcfc2ff"
+      },
+      {
+        "name": "truemove-air.edevice",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/truemove-air.edevice",
+        "bytes": 7810,
+        "sha256": "afff9304bfb47f0e43e770f686928b556ac23efbc572c175e5756579e98dc447"
+      },
+      {
+        "name": "prime_wireless_mouse.edevice",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/prime_wireless_mouse.edevice",
+        "bytes": 11970,
+        "sha256": "a1db4d4c7542cc6925e06aa9a864309d34bd15a4983ac05da4b90642d58123c2"
+      },
+      {
+        "name": "prime_wireless_shared.edevice",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/prime_wireless_shared.edevice",
+        "bytes": 40403,
+        "sha256": "662a06df7c43eb5dba72c5556e61767fc71911b4d39befba72d1c004cd74c44a"
+      },
+      {
+        "name": "descriptor.py",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/steelpatcher/ggpatcher/descriptor.py",
+        "bytes": 21275,
+        "sha256": "5cfa02bbad7199a70a3932f7c89db4d65e9d71ae428aed7151941d8abcd50993"
+      },
+      {
+        "name": "truemove-air.scm",
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-wireless-independent/truemove-air.scm",
+        "bytes": 5607,
+        "sha256": "49b202d2272f3d9eb1613ce1901df68551d60b7b9bae74a0f64e9b51f48cff19"
+      },
+      {
+        "name": "version.json",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111682/version.json",
+        "bytes": 77,
+        "sha256": "4526824e3aaa9bdd3c436955d3d901af0b92292ca959bad38fa5c58cecb9524b"
+      },
+      {
+        "name": "version.json",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111680/version.json",
+        "bytes": 84,
+        "sha256": "63862070a3aaf17ef8fcfe37296e22e1339efca252f3fbf567d927ee99526b3f"
+      },
+      {
+        "name": "prime_wireless_mouse.scm",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_wireless_mouse.scm",
+        "bytes": 8686,
+        "sha256": "178e8cd7ac05a8dcf82b500d8e65fdde2579f9a7dc3032a6c13b04a810e8faba"
+      },
+      {
+        "name": "prime_wireless_dongle.scm",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_wireless_dongle.scm",
+        "bytes": 13598,
+        "sha256": "510c49ede4aaa502d86c80bbdb372e9ec979c978b8b90729a8273ba0784811da"
+      },
+      {
+        "name": "prime_wireless_shared.scm",
+        "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/prime_wireless_shared.scm",
+        "bytes": 29671,
+        "sha256": "14a6de5894f966c23c8c492e7cc3cb6fb109ae0d7da0fd5dce9c1b10f7506b6c"
+      }
+    ],
+    "originalChecks": 132,
+    "originalSpans": 51,
+    "originalPins": 13,
+    "independentTransportChecks": 44,
+    "independentTransportSpans": 15,
+    "descriptorChecks": 71,
+    "descriptorSpans": 26,
+    "ownDescriptorTrees": 5,
+    "historyWitnesses": 33,
+    "hardwareOrVendorExecution": false
+  },
+  "limits": [
+    "No hardware/browser/power-cycle/timing acceptance.",
+    "Firmware/build labels are literals, not full-image authentication.",
+    "No nonce; firmware has no echo andAC hasno selectorindexecho. Matchingdelayed/duplicated oldframes maypass.",
+    "Two stable logicalrounds andFWbookends do not prove physicalfreshness or atomicity.",
+    "Opaque persistenttails are preserved, neverzeroed or treatedassettings.",
+    "Configured DPI/polling are nominalunits, not physicalmeasurements.",
+    "Known AD/AB events use separately bound syncclass/interface4EP85; this is not absenceproof forall asynchronous normalinput.",
+    "Receiver/wirelessforwarding, bootmode, E1stub, Featuretransport andallwriters unqualified.",
+    "Full dynamic USB configurationstream was not reconstructed; own exposednormal reportbinding was established."
+  ],
+  "validation": {
+    "tests": {
+      "pass": 72,
+      "fail": 0,
+      "skip": 0,
+      "syntheticOnly": true
+    },
+    "eslint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "types": {
+      "exitCode": 0
+    },
+    "sourcePairComparison": {
+      "pairs": 180,
+      "status": "PASS"
+    },
+    "commands": [
+      "node --test tests/hid-steelseries-prime-wireless-codec.test.mjs tests/hid-steelseries-prime-wireless-session.test.mjs",
+      "./node_modules/.bin/eslint lib/protocols/steelseries-prime-wireless-codec.ts lib/protocols/steelseries-prime-wireless-session.ts tests/helpers/steelseries-prime-wireless-device.mjs tests/hid-steelseries-prime-wireless-codec.test.mjs tests/hid-steelseries-prime-wireless-session.test.mjs",
+      "npm run check:types",
+      "python3 .mouselab-local/strengthen-goal-20261021/prime-wireless-implementation/verify-dictionary.py"
+    ],
+    "logs": {
+      "tests-final.tap": "308615fca2e3a0fbcca290c8c4e1da2bfb0458125aa010717ecbd73df0df7018",
+      "lint-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "types-final.log": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1",
+      "dictionary-result.json": "7a0f62e9c265b5ac6d6a66d0b47769e17b9e8eca64387ca278c96038bbb6f978"
+    }
+  },
+  "implementationFiles": {
+    "lib/protocols/steelseries-prime-wireless-codec.ts": "8838c927031d9e81490f0bc82c7c81916457ea5e362608b398632b857c1321d5",
+    "lib/protocols/steelseries-prime-wireless-session.ts": "1b6cf1db6d5744ef8025d3b6b7d0be97048080623dc78fb626e3b46956bc75c9",
+    "tests/helpers/steelseries-prime-wireless-device.mjs": "d63ef7e75750d43b98f49a5846b340b1af5ba48edc1665c429a49242f4b002f5",
+    "tests/hid-steelseries-prime-wireless-codec.test.mjs": "beb134801156f21c4229394fab32036e8201997110f260a0bcb1be9683cabce9",
+    "tests/hid-steelseries-prime-wireless-session.test.mjs": "00509eaa67c11076fe69211853df52ae7c8e5682c1801c3aee87425c07d2463b",
+    "docs/reverse-engineering/steelseries-prime-wireless-20261021.md": "fafe98d71c36ec1678559bb5a7941a2154f16acaaed4f8b9480ede49403fe807"
+  },
+  "report": "docs/reverse-engineering/steelseries-prime-wireless-20261021.md",
+  "execution": {
+    "hardwareIO": false,
+    "vendorCodeExecuted": false,
+    "firmwareExecuted": false,
+    "firmwareEmulated": false,
+    "flashed": false,
+    "deployed": false,
+    "committed": false
+  },
+  "integration": "Shared registry/metadata/harness/UI/generated owned by parent; not hardware evidence.",
+  "parentIntegration": {
+    "status": "pass",
+    "integrationTests": {
+      "pass": 70,
+      "fail": 0,
+      "skip": 0
+    },
+    "researchHarnessTests": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    },
+    "types": "pass",
+    "sharedLint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "sourceHashes": {
+      "lib/protocols/registry.ts": "8449ec85f014603fbee790e22ded0819a31283cb5f5ee18083c70cb41f171729",
+      "lib/protocols/adapter-metadata.ts": "3071c063ead2c536071edee0185d8077130d742151ffe43e58472375a70ddd34",
+      "tests/adapter-coverage-parity.test.mjs": "9759ef80364a7155a8cda7e0fc0756a98ba4e1e8117b22d50a17b33c76a35129",
+      "tests/catalog-support.test.mjs": "ca75e17fe9c0f20f478f4513ec47d36cfc0f1fd84692a412a18cecfa87edcec7",
+      "scripts/driver-coverage.mjs": "a1dcc7ac37470270fb833d3a4702bbe9e8765f648405408ce7f716ca62a7b0b9",
+      "scripts/research/harness-families.mjs": "43723a60920f424153b322362d1b45dffc7985467aa0ebc5298bee70b420f3e5",
+      "lib/protocols/README.md": "295bfa7ef8845180fee4a079132dfa44135e7b94b2dc834443a5e7225717c34d"
+    },
+    "ui": {
+      "scenarios": 11,
+      "applyCalls": 0,
+      "featureCalls": 0,
+      "hardwareIO": false,
+      "browserE2E": false,
+      "artifact": "research/artifacts/steelseries-prime-wireless-ui-20261021.json"
+    },
+    "dedicatedTests": {
+      "pass": 72,
+      "fail": 0,
+      "skip": 0,
+      "provenance": "implementation and independent reviewer both72pass"
+    },
+    "logs": {
+      "prime-wireless-integration/tests.tap": "aa6b8ecceb8d81a7cc9ff6f42ae84dd3ca94da4c2a9cb495e81e1258b109ff1b",
+      "prime-wireless-integration/research-tests.tap": "66696a229475f4d9215c6a1fec5d5729c5ae19a00455c3f68cfc76d2251c6346",
+      "prime-wireless-integration/types.log": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1",
+      "prime-wireless-integration/lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prime-wireless-integration/research-check.log": "2a5c61b2763ccb0c0bcc0f8b40f38db416afa9f4d7f2882b7774978a23369577",
+      "prime-wireless-ui/replay.log": "bbeb31878632ae80a0d31b5e323a1b9adda3b30c7020c6232333ac2c38f1d70c"
+    },
+    "wholeVerifyCoverage": "Postdates wave6; targeted checks only",
+    "independentReview": {
+      "checks": 13,
+      "replayTests": 24,
+      "parentReproduced": true,
+      "artifact": "research/artifacts/steelseries-prime-wireless-independent-20261021.json"
+    }
+  },
+  "independentReview": {
+    "status": "PASS-no-blocker-found",
+    "checks": 13,
+    "verifications": [
+      "release unchanged:lib/protocols/steelseries-prime-wireless-codec.ts",
+      "release unchanged:lib/protocols/steelseries-prime-wireless-session.ts",
+      "release unchanged:tests/helpers/steelseries-prime-wireless-device.mjs",
+      "release unchanged:tests/hid-steelseries-prime-wireless-codec.test.mjs",
+      "release unchanged:tests/hid-steelseries-prime-wireless-session.test.mjs",
+      "release unchanged:docs/reverse-engineering/steelseries-prime-wireless-20261021.md",
+      "release unchanged:research/artifacts/steelseries-prime-wireless-20261021.json",
+      "successful synthetic replay log:dedicated.tap",
+      "successful synthetic replay log:adversarial.tap",
+      "publication guarded by actual own connected after subscribers",
+      "snapshot consistency limited to source logical body lengths",
+      "all20 public writers terminal-check and reject",
+      "owned closer and abort/snapshot teardown inspected"
+    ],
+    "reviewedRelease": ".mouselab-local/strengthen-goal-20261021/prime-wireless-implementation/released-manifest.json",
+    "releaseFiles": {
+      "lib/protocols/steelseries-prime-wireless-codec.ts": "8838c927031d9e81490f0bc82c7c81916457ea5e362608b398632b857c1321d5",
+      "lib/protocols/steelseries-prime-wireless-session.ts": "1b6cf1db6d5744ef8025d3b6b7d0be97048080623dc78fb626e3b46956bc75c9",
+      "tests/helpers/steelseries-prime-wireless-device.mjs": "d63ef7e75750d43b98f49a5846b340b1af5ba48edc1665c429a49242f4b002f5",
+      "tests/hid-steelseries-prime-wireless-codec.test.mjs": "beb134801156f21c4229394fab32036e8201997110f260a0bcb1be9683cabce9",
+      "tests/hid-steelseries-prime-wireless-session.test.mjs": "00509eaa67c11076fe69211853df52ae7c8e5682c1801c3aee87425c07d2463b",
+      "docs/reverse-engineering/steelseries-prime-wireless-20261021.md": "fafe98d71c36ec1678559bb5a7941a2154f16acaaed4f8b9480ede49403fe807",
+      "research/artifacts/steelseries-prime-wireless-20261021.json": "5b82d5ba6df6abbc60fa2b226ee87521a3848f76977e7d9e515396e4e0e8ac6e"
+    },
+    "sourceEvidenceHashes": {
+      ".mouselab-local/strengthen-goal-20261021/prime-wireless-independent/evidence.json": "c7f13dd5eece9c35d46870f72c67589c2f15e71f5e5aa0d565cd1ac552c7b1de",
+      ".mouselab-local/strengthen-goal-20261021/prime-wireless-transport-review/evidence.json": "c7f13dd5eece9c35d46870f72c67589c2f15e71f5e5aa0d565cd1ac552c7b1de",
+      ".mouselab-local/strengthen-goal-20261021/prime-wireless-descriptor/evidence.json": "cbc9e08d14cb8a3c1c696fd2ea1183210d37f1882715644bc2881a411fc1f9af"
+    },
+    "dedicatedTests": 72,
+    "independentTests": 24,
+    "totalSyntheticTests": 96,
+    "hardwareIO": false,
+    "browserAcceptance": false,
+    "vendorExecuted": false,
+    "productionEdits": false,
+    "findings": [],
+    "limitations": [
+      "No physical freshness/atomicity/image authentication proof; matching stale/duplicate body remains protocol limit.",
+      "No hardware/browser/HID permission validation.",
+      "Unknown coherent raw count/active accepted as documented telemetry downgrade, not a malformed valid-setting claim."
+    ],
+    "parentReproduction": {
+      "checks": 13,
+      "independentReplayTests": 24,
+      "fail": 0,
+      "skip": 0,
+      "logHash": "2be1423def5bce311220c1dc7fa45b1e90d629be1c8846d300ed907cf5635995"
+    },
+    "evidenceFiles": {
+      "REPORT.md": "cf92e5660f322a6fbc6c923f6a338a5f249e2b9063b9ca3f7b53d6619fd6b354",
+      "verify.py": "897bb57bea98e6ddd579234d5d45992b3a50db6fd5111d710eafd034765ca3eb",
+      "adversarial.test.mjs": "951d1d80f5bf7b53974cb8109e199f26e1e46eae6dc1534a193f11dba72dda47",
+      "manifest.json": "e91ed969c8f453d91d5ac1b5e12a683910041cf39f6fc46af6a33e971c7d9e22"
+    },
+    "schemaVersion": 1
+  }
+}

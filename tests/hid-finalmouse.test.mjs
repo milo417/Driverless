@@ -3,7 +3,7 @@ import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
-const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.url)), configFile:false, appType:'custom', optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false}});
+const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.url)), configFile:false, appType:'custom', optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false, ws:false, watch:null}});
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/finalmouse-codec.ts');
 const {matchFinalmouseAdapter, createFinalmouseSession} = await vite.ssrLoadModule('/lib/protocols/finalmouse-session.ts');
@@ -65,6 +65,7 @@ class Device extends EventTarget {
     this.emit(this.productId === 0x0100 ? 5 : 2, frame(command, value, [0x15,0x12,20,23,24].includes(command) ? 1 : 2));
   }
 }
+const ulxDevice = () => {const device = new Device(); device.productId = 0x0100; device.collections = [channel('ulx')]; return device;};
 const sessionFor = (device, options = {}) => createFinalmouseSession(device, {confirmRead:true, timeoutMs:80, ...options});
 
 test('encoder exposes only reviewed payload-free read commands for each family', () => {
@@ -235,11 +236,13 @@ test('hanging open times out with no control packets', async () => {
    for (const family of ['ulx', 'slx']) {
      const d = new Device(); if (family === 'ulx') {d.productId = 0x0100; d.collections = [channel('ulx')];}
      const s = sessionFor(d); await s.connect(); d.sends = [];
-     const dpi = await s.setDpi(1200, {confirm:true}); const rate = await s.setPollingRate(1000, {confirm:true});
-     assert.equal(dpi.dpi.current, 1200); assert.equal(rate.pollingRate.current, 1000);
+     const dpi = await s.setDpi(1200, {confirm:true});
+     assert.equal(dpi.dpi.current, 1200);
+     if (family === 'ulx') assert.equal((await s.setPollingRate(1000, {confirm:true})).pollingRate.current, 1000);
+     else await assert.rejects(s.setPollingRate(1000, {confirm:true}), /unavailable/);
      const count = snapshotCommands(family).length;
      assert.deepEqual(d.sends.slice(count, count+2).map(x => x.data.slice(0, 5)), [[4, 0x90, 2, 0xb0, 4], [2, family === 'ulx' ? 0x83 : 0x90, 0, 0, 0]]);
-     assert.equal(d.sends.length, 4*count+4); await s.disconnect();
+     assert.equal(d.sends.length, family === 'ulx' ? 4*count+4 : 2*count+2); await s.disconnect();
    }
  });
  test('write readback mismatch, missing readback and cancellation fail closed', async () => {
@@ -251,12 +254,12 @@ test('hanging open times out with no control packets', async () => {
    }
  });
  test('8 kHz remains firmware gated when it has not been observed', async () => {
-   const d = new Device(); const s = sessionFor(d); await s.connect(); const before = d.sends.length;
+   const d = ulxDevice(); const s = sessionFor(d); await s.connect(); const before = d.sends.length;
    await assert.rejects(s.setPollingRate(8000, {confirm:true}), /firmware evidence/); assert.equal(d.sends.length, before); await s.disconnect();
  });
 
 test('an observed 8 kHz setting remains selectable after changing rate', async () => {
-  const d = new Device(); d.rate = 8000; const s = sessionFor(d); await s.connect();
+  const d = ulxDevice(); d.rate = 8000; const s = sessionFor(d); await s.connect();
   assert.ok((await s.setPollingRate(1000, {confirm:true})).pollingRate.options.includes(8000));
   assert.equal((await s.setPollingRate(8000, {confirm:true})).pollingRate.current, 8000); await s.disconnect();
 });
@@ -272,6 +275,7 @@ test('ULX and SLX delayed writes retry only target GETs before verifying the com
     ['dpi','dpi','setDpi',1200,16],
     ['rate','pollingRate','setPollingRate',1000,17],
   ]) {
+    if (family === 'slx' && field === 'rate') continue;
     const d = new Device();
     if (family === 'ulx') { d.productId=0x0100; d.collections=[channel('ulx')]; }
     const s=sessionFor(d,{timeoutMs:200}); await s.connect(); d.sends=[];
@@ -288,7 +292,7 @@ test('ULX and SLX delayed writes retry only target GETs before verifying the com
     };
     const state=await s[setter](target,{confirm:true});
     assert.equal(state[setting].current,target);
-    assert.equal(field==='dpi'?state.pollingRate.current:state.dpi.current,field==='dpi'?4000:1600);
+    assert.equal(field==='dpi'?state.telemetry.pollingRateHz:state.dpi.current,field==='dpi'?4000:1600);
     assert.equal(changes,1); assert.equal(targetReads,5);
     assert.equal(d.sends.filter(send=>send.data[2]).length,1);
     const snapshot=snapshotCommands(family).map(command=>command&0x7f);
@@ -319,7 +323,7 @@ test('structured Finalmouse settings use the same delayed readback verification'
     const group=state.settingGroups.find(group=>group.id===id);
     assert.deepEqual(Object.fromEntries(group.fields.map(field=>[field.key,field.current])),values);
     assert.equal(targetReads,4); assert.equal(d.sends.filter(send=>send.data[2]).length,1);
-    assert.equal(state.dpi.current,1600); assert.equal(state.pollingRate.current,4000);
+    assert.equal(state.dpi.current,1600); assert.equal(state.telemetry.pollingRateHz,4000);
     await s.disconnect();
   }
 });
@@ -327,9 +331,9 @@ test('structured Finalmouse settings use the same delayed readback verification'
 test('permanently different readback stays bounded and reports the setting and actual values', async () => {
   for (const [setter,setting,target,observed,command] of [
     ['setDpi','dpi',1200,1600,16],
-    ['setPollingRate','polling-rate',1000,4000,17],
+    ['setPollingRate','polling-rate',1000,4000,4],
   ]) {
-  const d=new Device(); const s=sessionFor(d,{timeoutMs:70}); await s.connect(); d.sends=[];
+  const d=setter==='setPollingRate'?ulxDevice():new Device(); const s=sessionFor(d,{timeoutMs:70}); await s.connect(); d.sends=[];
   let written=false, changes=0, targetReads=0;
   s.addEventListener('statechange',()=>changes++);
   d.onSend=(_,data)=>{
@@ -391,30 +395,36 @@ test('advanced frames use exact shared commands and one-byte payloads', () => {
   for (const value of [-1, 2, 1.5, NaN, Infinity, true]) assert.throws(() => codec.encodeFinalmouseWrite('motion-sync', value));
 });
 
-test('all five exact endpoints expose and verify independent advanced controls', async () => {
+test('ULX retains LOD and MotionSync controls while SLX rejects both', async () => {
   for (const pid of [0x0100,0x0300,0x0301,0x0310,0x0311]) {
     const d = new Device(); d.productId = pid; d.collections = [channel(pid === 0x0100 ? 'ulx' : 'slx')];
     const s = sessionFor(d); const initial = await s.connect();
-    assert.deepEqual(initial.liftOffDistance, {current:1, options:[1,2]}); assert.deepEqual(initial.motionSync, {current:false});
+    assert.deepEqual(initial.liftOffDistance, pid === 0x0100 ? {current:1, options:[1,2]} : undefined); assert.deepEqual(initial.motionSync, pid === 0x0100 ? {current:false} : undefined);
     assert.equal(initial.sleepTimer, undefined); assert.equal(s.setSleepTimer, undefined); d.sends = [];
+    if (pid === 0x0100) {
     const lod = await s.setLiftOffDistance(2, {confirm:true});
     assert.equal(lod.liftOffDistance.current, 2); assert.equal(lod.motionSync.current, false); assert.equal(lod.dpi.current, 1600); assert.equal(lod.pollingRate.current, 4000);
     assert.deepEqual(d.sends.filter(x => x.data[2]).map(x => x.data.slice(0,4)), [[3,0x95,1,2]]);
     const reads = snapshotCommands(pid === 0x0100 ? 'ulx' : 'slx', pid < 0x0310).map(command=>command&0x7f);
     assert.deepEqual(d.sends.map(x => x.data[1] & 0x7f), [...reads,21,21,...reads]);
-    const motion = await s.setMotionSync(true, {confirm:true}); assert.equal(motion.motionSync.current, true); assert.equal(motion.liftOffDistance.current, 2);
+    } else {
+      await assert.rejects(s.setLiftOffDistance(2, {confirm:true}), /unavailable/);
+      await assert.rejects(s.setMotionSync(true, {confirm:true}), /unavailable/);
+      assert.equal(d.sends.length, 0); await s.disconnect(); continue;
+    }
+    const motion = await s.setMotionSync(true, {confirm:true}); assert.equal(motion.motionSync.current, true); assert.equal(motion.liftOffDistance?.current, pid === 0x0100 ? 2 : undefined);
     assert.equal((await s.setMotionSync(false, {confirm:true})).motionSync.current, false); await s.disconnect();
   }
 });
 
 test('absent or malformed optional replies downgrade individual capabilities without breaking DPI', async () => {
   for (const operation of [0x15,0x12]) for (const malformed of [false,true]) {
-    const d = new Device(); d.onSend = (_, data) => {if ((data[1] & 0x7f) === operation) {if (malformed) d.emit(2, frame(operation,1,2)); return;} d.respond(data);};
+    const d = ulxDevice(); d.onSend = (_, data) => {if ((data[1] & 0x7f) === operation) {if (malformed) d.emit(5, frame(operation,1,2)); return;} d.respond(data);};
     const s = sessionFor(d, {timeoutMs:20}); const state = await s.connect();
     assert.equal(state[operation === 0x15 ? 'liftOffDistance' : 'motionSync'], undefined);
-    assert.ok(state[operation === 0x15 ? 'motionSync' : 'liftOffDistance']);
+    assert.equal(state.motionSync !== undefined, operation === 0x15);
     const probes = d.sends.filter(x => (x.data[1] & 0x7f) === operation).length;
-    d.onSend = undefined; d.emit(2, frame(operation,1,1));
+    d.onSend = undefined; d.emit(5, frame(operation,1,1));
     assert.equal((await s.setDpi(1200, {confirm:true})).dpi.current, 1200);
     assert.equal(d.sends.filter(x => (x.data[1] & 0x7f) === operation).length, probes);
     const count = d.sends.length;
@@ -453,7 +463,7 @@ test('established advanced capabilities require strict complete responses on lat
 });
 
 test('advanced invalid values, missing consent, and incompatible 8 kHz emit no I/O', async () => {
-  const d = new Device(); d.rate = 8000; const s = sessionFor(d); const state = await s.connect(); assert.equal(state.motionSync, undefined); const count = d.sends.length;
+  const d = ulxDevice(); d.rate = 8000; const s = sessionFor(d); const state = await s.connect(); assert.equal(state.motionSync, undefined); const count = d.sends.length;
   await assert.rejects(s.setMotionSync(true, {confirm:true}), /unavailable/);
   await assert.rejects(s.setLiftOffDistance(2), /confirmation/);
   await assert.rejects(s.setMotionSync(false), /confirmation/);
@@ -468,24 +478,24 @@ test('advanced invalid values, missing consent, and incompatible 8 kHz emit no I
 
 test('advanced stale snapshots and earlier queued edits reject before another SET', async () => {
   for (const field of ['dpi','rate','lod','motion']) {
-    const d = new Device(); const s = sessionFor(d); await s.connect(); d[field]++;
+    const d = new Device(); d.productId = 0x0100; d.collections = [channel('ulx')]; const s = sessionFor(d); await s.connect(); d[field]++;
     await assert.rejects(s.setLiftOffDistance(2, {confirm:true}), /changed since/); assert.equal(d.sends.filter(x => x.data[2]).length,0); await s.disconnect();
   }
-  const d = new Device(); const s = sessionFor(d); await s.connect();
+  const d = new Device(); d.productId = 0x0100; d.collections = [channel('ulx')]; const s = sessionFor(d); await s.connect();
   const results = await Promise.allSettled([s.setLiftOffDistance(2, {confirm:true}),s.setMotionSync(true, {confirm:true})]);
   assert.equal(results[0].status,'fulfilled'); assert.equal(results[1].status,'rejected'); assert.match(results[1].reason.message,/changed since this edit/);
   assert.equal(d.sends.filter(x => x.data[2]).length,1); assert.equal(d.motion,0); await s.disconnect();
 });
 
 test('advanced no-op verifies the displayed full snapshot without SET', async () => {
-  const d = new Device(); const s = sessionFor(d); await s.connect(); d.sends = [];
+  const d = new Device(); d.productId = 0x0100; d.collections = [channel('ulx')]; const s = sessionFor(d); await s.connect(); d.sends = [];
   assert.equal((await s.setLiftOffDistance(1, {confirm:true})).liftOffDistance.current,1);
-  assert.equal(d.sends.length,snapshotCommands().length); assert.equal(d.sends.filter(x => x.data[2]).length,0); await s.disconnect();
+  assert.equal(d.sends.length,snapshotCommands('ulx').length); assert.equal(d.sends.filter(x => x.data[2]).length,0); await s.disconnect();
 });
 
 test('advanced ignored SET, corrupt final state and cancellation never publish a success', async () => {
   for (const fault of ['ignored','unrelated','target-drift','missing-get','cancel']) {
-    const d = new Device(); const s = sessionFor(d, {timeoutMs:20}); await s.connect(); let written = false; let targetGets = 0; let changes = 0;
+    const d = new Device(); d.productId = 0x0100; d.collections = [channel('ulx')]; const s = sessionFor(d, {timeoutMs:20}); await s.connect(); let written = false; let targetGets = 0; let changes = 0;
     s.addEventListener('statechange', () => changes++);
     d.onSend = (_, data) => {
       if (data[2]) {written = true; if (fault !== 'ignored') d.respond(data); if (fault === 'cancel') s.cancel(); return;}
@@ -499,7 +509,7 @@ test('advanced ignored SET, corrupt final state and cancellation never publish a
 });
 
 test('advanced writes succeed without any SET acknowledgement', async () => {
-  const d = new Device(); const s = sessionFor(d); await s.connect();
+  const d = new Device(); d.productId = 0x0100; d.collections = [channel('ulx')]; const s = sessionFor(d); await s.connect();
   d.onSend = (_, data) => {if (data[2]) {if ((data[1] & 0x7f) === 21) d.lod = data[3]; else d.motion = data[3]; return;} d.respond(data);};
   assert.equal((await s.setLiftOffDistance(2, {confirm:true})).liftOffDistance.current,2);
   assert.equal((await s.setMotionSync(true, {confirm:true})).motionSync.current,true); await s.disconnect();
@@ -523,9 +533,8 @@ test('hanging close times out and keeps its attempt until the handle actually cl
 });
 
 
-test('8 kHz with stored MotionSync on retains a valid current option and can lower polling through shared controls', async () => {
-  for (const family of ['ulx','slx']) {
-    const d = new Device(); if (family === 'ulx') {d.productId = 0x0100; d.collections = [channel('ulx')];}
+test('ULX 8 kHz with stored MotionSync on retains a valid current option and can lower polling through shared controls', async () => {
+    const d = ulxDevice();
     d.rate = 8000; d.motion = 1; const s = sessionFor(d); const state = await s.connect();
     assert.equal(state.motionSync, undefined); assert.ok(state.pollingRate.options.includes(8000));
     assert.equal(canApplyHardwareValue(state, 'pollingRate', 4000), true);
@@ -534,7 +543,6 @@ test('8 kHz with stored MotionSync on retains a valid current option and can low
     assert.ok(!lower.pollingRate.options.includes(8000)); assert.equal(canApplyHardwareValue(lower, 'pollingRate', 8000), false);
     const count = d.sends.length; await assert.rejects(s.setPollingRate(8000, {confirm:true}), /compatible MotionSync/); assert.equal(d.sends.length,count);
     await s.disconnect();
-  }
 });
 
 test('Bhop frames use separate one-byte commands and 100 ms wire units', () => {
@@ -585,7 +593,7 @@ test('five exact endpoints expose separate Bhop groups and shared commands verif
     assert.equal(canApplyHardwareCommand(state,command),true);d.sends=[];
     const changed=await performHardwareCommand(s,command);
     assert.equal(changed.settingGroups[0].fields[0].current,2);assert.equal(changed.settingGroups[1].fields[0].current,500);
-    assert.equal(changed.dpi.current,1600);assert.equal(changed.pollingRate.current,4000);assert.equal(changed.liftOffDistance.current,1);assert.equal(changed.motionSync.current,false);
+    assert.equal(changed.dpi.current,1600);assert.equal(changed.telemetry.pollingRateHz,4000);assert.equal(changed.liftOffDistance?.current,pid===0x0100?1:undefined);assert.equal(changed.motionSync?.current,pid===0x0100?false:undefined);
     assert.deepEqual(d.sends.filter(x=>x.data[2]).map(x=>x.data.slice(0,4)),[[3,0x97,1,2]]);
     const reads=snapshotCommands(pid===0x0100?'ulx':'slx',pid<0x0310);
     assert.deepEqual(d.sends.map(x=>x.data[1]),[...reads,0x97,0x97,...reads]);
@@ -626,7 +634,7 @@ test('unknown Bhop values hide only their group and are preserved across unrelat
     assert.equal(state.settingGroups.some(group=>group.id===id),false);assert.equal(state.settingGroups.filter(group=>group.id.startsWith('bhop')).length,1);
     assert.equal((await s.setDpi(1200,{confirm:true})).dpi.current,1200);assert.equal(d[field],raw);
     d[field]=field==='bhop'?8:400;
-    await assert.rejects(s.setLiftOffDistance(2,{confirm:true}),/changed since/);assert.equal(d.sends.filter(x=>x.data[2]).length,1);await s.disconnect();
+    await assert.rejects(s.setDpi(1600,{confirm:true}),/changed since/);assert.equal(d.sends.filter(x=>x.data[2]).length,1);await s.disconnect();
   }
 });
 
@@ -746,7 +754,7 @@ test('receiver indicator unknowns and absent first color stay hidden and preserv
   const d=new Device();d.ledMode=3;const s=sessionFor(d);const initial=await s.connect();
   assert.equal(initial.settingGroups.some(group=>group.id.startsWith('receiverLed')),false);
   assert.equal((await s.setDpi(1200,{confirm:true})).dpi.current,1200);assert.equal(d.ledMode,3);
-  d.ledMode=1;await assert.rejects(s.setLiftOffDistance(2,{confirm:true}),/changed since/);await s.disconnect();
+  d.ledMode=1;await assert.rejects(s.setDpi(1600,{confirm:true}),/changed since/);await s.disconnect();
 
   const missing=new Device();missing.ledMode=2;missing.onSend=(_,data)=>{if((data[1]&0x7f)!==54)missing.respond(data);};
   const missingSession=sessionFor(missing,{timeoutMs:20});const missingState=await missingSession.connect();
@@ -819,4 +827,74 @@ test('TMR independent readback rejects ignored writes and unrelated calibration 
     };
     await assert.rejects(s.setSettingGroup('tmrLeftActuation',{actuationMm:0.2},{confirm:true}),/mismatch|differs/);await assert.rejects(s.read());await s.disconnect();
   }
+});
+
+for (const operation of ['connect', 'read', 'write', 'no-op']) test('publication cancellation '+operation+' preserves terminal lifecycle', async () => {
+  const device = new Device(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = sessionFor(device, {confirmRead: true, timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0, cancelIo;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; cancelIo = io; current.cancel(); }, {once:true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read() : current.setDpi(operation === 'no-op' ? state.dpi.current : state.dpi.current === 1200 ? 1600 : 1200, {confirm:true});
+    const [result] = await Promise.allSettled([pending]);
+    if (operation === 'no-op' && published === 0) {
+      assert.equal(result.status, 'fulfilled'); assert.equal(disconnected, 0); return;
+    }
+    assert.equal(published, 1); assert.equal(result.status, 'rejected'); assert.match(result.reason.message, /cancel/i);
+    assert.equal(disconnected, 1); assert.equal(io, cancelIo);
+    await assert.rejects(current.read(), /cancel/i); assert.equal(io, cancelIo);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new Device(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = sessionFor(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('Finalmouse observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('Finalmouse observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setDpi(changed ? state.dpi.current === 1200 ? 1600 : 1200 : state.dpi.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
 });

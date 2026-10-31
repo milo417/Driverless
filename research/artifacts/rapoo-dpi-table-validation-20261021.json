@@ -1,0 +1,132 @@
+{
+  "date": "2026-10-21",
+  "kind": "dedicated validation of existing Rapoo table implementation",
+  "hardwareVerified": false,
+  "productionChanges": false,
+  "adapterId": "rapoo-vt-config",
+  "sources": [
+    {
+      "path": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/2f48b930026e-useDPI-sKWMo2oA.js",
+      "sha256": "d934ec90011a6076d7d904c7cc399c94dbce807527ed917642f73a04c03ace5a",
+      "bytes": 2021,
+      "anchors": [
+        {
+          "fact": "table order",
+          "byteStart": 1946,
+          "byteEndExclusive": 2001,
+          "text": "await w(t,s,n),await w(t,o,E),await w(t,D,[e.length-1])"
+        },
+        {
+          "fact": "single field writer",
+          "byteStart": 1628,
+          "byteEndExclusive": 1663,
+          "text": "n[0]+=E;const S=R(s);await w(t,n,S)"
+        },
+        {
+          "fact": "LE16",
+          "byteStart": 1339,
+          "byteEndExclusive": 1378,
+          "text": "R=t=>{const r=t>>8&255;return[t&255,r]}"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/23d537f56628-index-BUVEkzlC.js",
+      "sha256": "774ff3c922004b0d983c7ad766052f7c4c7205c24d281c6313cc06c876481b4e",
+      "bytes": 638195,
+      "anchors": [
+        {
+          "fact": "profile bases",
+          "byteStart": 303322,
+          "byteEndExclusive": 303366,
+          "text": "xh=[1536,2560,3584,4608,5632,6656,7680,8704]"
+        },
+        {
+          "fact": "table offsets",
+          "byteStart": 303866,
+          "byteEndExclusive": 303991,
+          "text": "MOUSE_DPI_X_LIST:_3(648),MOUSE_DPI_CUR:_3(664),MOUSE_DPI_Y_LIST:_3(712),MOUSE_DPI_ENABLE_GEAR:_3(662),MOUSE_DPI_GEAR_LENGTH:7"
+        },
+        {
+          "fact": "read limit",
+          "byteStart": 299299,
+          "byteEndExclusive": 299348,
+          "text": "if(r>24)throw new Error(\"read length invalid:\"+r)"
+        },
+        {
+          "fact": "write address padding",
+          "byteStart": 299734,
+          "byteEndExclusive": 299808,
+          "text": "if(t.length<o){const i=o-t.length;i>0&&(s=[...t,...new Array(i).fill(0)])}"
+        },
+        {
+          "fact": "write layout",
+          "byteStart": 299890,
+          "byteEndExclusive": 299923,
+          "text": "e.sendCMD(a,[r.length,...s,...r])"
+        },
+        {
+          "fact": "status byte",
+          "byteStart": 299466,
+          "byteEndExclusive": 299504,
+          "text": "w0=e=>{const t=e.getUint8(0);if(t!==1)"
+        },
+        {
+          "fact": "wired envelope",
+          "byteStart": 316345,
+          "byteEndExclusive": 316415,
+          "text": "async executeSendCMD(r,n){this.isOpen()||await this.open();let a=[255]"
+        }
+      ]
+    },
+    {
+      "path": ".mouselab-local/protocol-extraction-20260908/sources/rapoo/c59cfd3e376d-index-Q4IjV4Qj.js",
+      "sha256": "d36014f0295db9b82b9953dc07cfbb8ca7ffbcb09deb1b1b7c6f13cc9778133e",
+      "bytes": 20330,
+      "anchors": []
+    }
+  ],
+  "sourceVerification": "passed",
+  "models": [
+    "24ae:4610",
+    "24ae:4611",
+    "24ae:4612"
+  ],
+  "wire": {
+    "outputReportId": 6,
+    "featureReportId": 8,
+    "countOffset": 662,
+    "countEncoding": "enabled count minus one",
+    "xOffset": 648,
+    "yOffset": 712,
+    "maxStages": 7,
+    "vendorTableWriteOrder": "all X, then all Y, then count",
+    "implementedWriteOrder": "changed two-byte X fields, then changed two-byte Y fields, then changed count; vendor single-field writer supports two-byte updates"
+  },
+  "verification": {
+    "newTests": 14,
+    "passed": 14,
+    "failed": 0,
+    "scopedEslint": "passed",
+    "command": "node --test tests/hid-rapoo-dpi-table.test.mjs",
+    "testLog": ".mouselab-local/strengthen-goal-20261021/rapoo-table/tests.log",
+    "fixture": "independent literal peer; no production encoders or decoders",
+    "coverage": [
+      "three precise model identities",
+      "full EEPROM preservation including disabled invalid raw values",
+      "ten independent GET commands between every SET",
+      "shrink count only",
+      "invalid sparse axes and active removal rejected before traffic",
+      "input captured at invocation and stale queued edits rejected",
+      "ignored SET at each of three positions stops subsequent writes",
+      "neighbor mutation profile switch cancellation lost ACK and failed status terminate without publishing"
+    ]
+  },
+  "limitations": [
+    "No real hardware or vendor code execution",
+    "No mounted Rapoo-specific UI run in this follow-up",
+    "No atomicity, transaction freshness or power-cycle persistence claim",
+    "No new model, firmware or connection eligibility"
+  ],
+  "history": "Return11 lacked dedicated table verification at that time; this authorized full-project follow-up supplies source re-verification and synthetic lifecycle tests."
+}

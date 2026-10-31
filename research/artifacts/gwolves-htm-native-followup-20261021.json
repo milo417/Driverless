@@ -1,0 +1,438 @@
+{
+  "kind": "original-static-source-followup",
+  "checksPassed": 72,
+  "checks": [
+    "original hash output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/760c62a140ec1979/app-0/app/OemDrv.exe",
+    "original hash output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/760c62a140ec1979/app-0/app/Cfg.ini",
+    "760c62a140ec1979 MsFw4",
+    "original hash output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/760c62a140ec1979/app-0/app/Lowerdev.dll",
+    "original hash output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/efcb6c2fca958c19/app-0/app/G-Wolves HTM.exe",
+    "original hash output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/efcb6c2fca958c19/app-0/app/Cfg.ini",
+    "efcb6c2fca958c19 MsFw4",
+    "original hash output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/efcb6c2fca958c19/app-0/app/Lowerdev.dll",
+    "original hash output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/29189b081a780211/app-0/app/G-Wolves HTM.exe",
+    "original hash output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/29189b081a780211/app-0/app/Cfg.ini",
+    "29189b081a780211 MsFw4",
+    "original hash output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/29189b081a780211/app-0/app/Lowerdev.dll",
+    "760c62a140ec1979 0x415205 500byte copy successful GET",
+    "760c62a140ec1979 0x41519c MsFw4 native GET reportID6",
+    "760c62a140ec1979 0x41544e GET profile target11",
+    "760c62a140ec1979 0x41545a GET profile target21",
+    "760c62a140ec1979 0x415466 GET profile target31",
+    "760c62a140ec1979 0x41546f GET target command SET before GETdata",
+    "760c62a140ec1979 0x415525 SET big payload target11",
+    "760c62a140ec1979 0x415531 SET big payload target21",
+    "760c62a140ec1979 0x41553d SET big payload target31",
+    "760c62a140ec1979 0x415552 header constant at payload2; data atpayload7",
+    "760c62a140ec1979 0x41556b SETprofile directly calls big SETdata, no small selector SET",
+    "760c62a140ec1979 0x4150b5 MsFw4 native SET reportID6",
+    "760c62a140ec1979 0x4150ba copies518 payload source bytes; native lastbyte stayszero",
+    "760c62a140ec1979 no response header validation on successful GET branch",
+    "efcb6c2fca958c19 0x415055 500byte copy successful GET",
+    "efcb6c2fca958c19 0x414fec MsFw4 native GET reportID6",
+    "efcb6c2fca958c19 0x41529e GET profile target11",
+    "efcb6c2fca958c19 0x4152aa GET profile target21",
+    "efcb6c2fca958c19 0x4152b6 GET profile target31",
+    "efcb6c2fca958c19 0x4152bf GET target command SET before GETdata",
+    "efcb6c2fca958c19 0x415375 SET big payload target11",
+    "efcb6c2fca958c19 0x415381 SET big payload target21",
+    "efcb6c2fca958c19 0x41538d SET big payload target31",
+    "efcb6c2fca958c19 0x4153a2 header constant at payload2; data atpayload7",
+    "efcb6c2fca958c19 0x4153bb SETprofile directly calls big SETdata, no small selector SET",
+    "efcb6c2fca958c19 0x414f05 MsFw4 native SET reportID6",
+    "efcb6c2fca958c19 0x414f0a copies518 payload source bytes; native lastbyte stayszero",
+    "efcb6c2fca958c19 no response header validation on successful GET branch",
+    "29189b081a780211 0x415055 500byte copy successful GET",
+    "29189b081a780211 0x414fec MsFw4 native GET reportID6",
+    "29189b081a780211 0x41529e GET profile target11",
+    "29189b081a780211 0x4152aa GET profile target21",
+    "29189b081a780211 0x4152b6 GET profile target31",
+    "29189b081a780211 0x4152bf GET target command SET before GETdata",
+    "29189b081a780211 0x415375 SET big payload target11",
+    "29189b081a780211 0x415381 SET big payload target21",
+    "29189b081a780211 0x41538d SET big payload target31",
+    "29189b081a780211 0x4153a2 header constant at payload2; data atpayload7",
+    "29189b081a780211 0x4153bb SETprofile directly calls big SETdata, no small selector SET",
+    "29189b081a780211 0x414f05 MsFw4 native SET reportID6",
+    "29189b081a780211 0x414f0a copies518 payload source bytes; native lastbyte stayszero",
+    "29189b081a780211 no response header validation on successful GET branch",
+    "760c62a140ec1979 0x417e9b general profile bytes copied158",
+    "760c62a140ec1979 0x417ecf general profile SET call",
+    "760c62a140ec1979 0x417ef8 20ms after SET, not readback",
+    "760c62a140ec1979 0x414337 constructor exact vtable",
+    "vtable+1c is SetMode, not commit",
+    "760c62a140ec1979 0x41823b final virtual method at1c",
+    "760c62a140ec1979 0x415335 SetMode increments zerobased profile",
+    "760c62a140ec1979 0x415343 SetMode command2",
+    "760c62a140ec1979 0x415348 SetMode second command byte is requested profile+1",
+    "only direct general-profile GET occurs before SET",
+    "no direct data GET after general-profile SET in reviewed Apply",
+    "two divergent3389 distributions have identical configured identity",
+    "2024 PSD identity restriction disabled in original config",
+    "ACE3389 range still unresolved",
+    "BY3389 explicit alternate table",
+    "760c62a140ec1979 0x415289 GETidentity copies only four returned bytes",
+    "reconstructed SET header exact known positions",
+    "reconstructed SET unknown suffix is zeroed, not preserved"
+  ],
+  "sources": [
+    {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/760c62a140ec1979/app-0/app/OemDrv.exe",
+      "bytes": 2489344,
+      "sha256": "706fbbae3b51f14c07974ecc1d59e2304e90cb8f37527c260ebb28d195fa72f9"
+    },
+    {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/760c62a140ec1979/app-0/app/Cfg.ini",
+      "bytes": 4117,
+      "sha256": "d8226e16926a17c47cf562c7afb07a296214dd67148575d7b1d41fdf24a178b5"
+    },
+    {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/760c62a140ec1979/app-0/app/Lowerdev.dll",
+      "bytes": 57856,
+      "sha256": "f565b735a294bcf647efbb82566b8d3257c0539177495406cb2150a7295fe13f"
+    },
+    {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/efcb6c2fca958c19/app-0/app/G-Wolves HTM.exe",
+      "bytes": 2480128,
+      "sha256": "b9951d69ecb53c7952f7ccdf6ad1c20c33009591c0764b16354e5224f2bf46f5"
+    },
+    {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/efcb6c2fca958c19/app-0/app/Cfg.ini",
+      "bytes": 3301,
+      "sha256": "39e06cd4cc3e3b4da4a42537672ee57ba427923f3a656e187565431e24f9e4fa"
+    },
+    {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/efcb6c2fca958c19/app-0/app/Lowerdev.dll",
+      "bytes": 57856,
+      "sha256": "f565b735a294bcf647efbb82566b8d3257c0539177495406cb2150a7295fe13f"
+    },
+    {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/29189b081a780211/app-0/app/G-Wolves HTM.exe",
+      "bytes": 2480128,
+      "sha256": "198216684bdd4884c7a414bd94ec0c976d946ec88430f71c63aa6b6ad86e20bd"
+    },
+    {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/29189b081a780211/app-0/app/Cfg.ini",
+      "bytes": 4274,
+      "sha256": "c326655c5a55fa0ea844f25bd37c936c25a15b8dd8944a660377ccf815b20cbd"
+    },
+    {
+      "path": "output/reviews/pro-library-handoff-20260911/config-change-pro/pro-work/gwolves-return04/29189b081a780211/app-0/app/Lowerdev.dll",
+      "bytes": 57856,
+      "sha256": "f565b735a294bcf647efbb82566b8d3257c0539177495406cb2150a7295fe13f"
+    }
+  ],
+  "spans": [
+    {
+      "build": "760c62a140ec1979",
+      "label": "GETdata",
+      "start": "0x415140",
+      "endExclusive": "0x41522d",
+      "fileOffset": 83264,
+      "bytes": 237,
+      "sha256": "ab8d92f6a26dcc472be8b767a3e8a5ff08acb3de3c0531f744a142278a1325ef",
+      "listing": "760c62a140ec1979-415140-GETdata.asm"
+    },
+    {
+      "build": "760c62a140ec1979",
+      "label": "GETprofile",
+      "start": "0x415420",
+      "endExclusive": "0x4154de",
+      "fileOffset": 84000,
+      "bytes": 190,
+      "sha256": "b7e970f06c48d8dbcae7b8f976b6950133040105b611c81533dbfaadd076667e",
+      "listing": "760c62a140ec1979-415420-GETprofile.asm"
+    },
+    {
+      "build": "760c62a140ec1979",
+      "label": "SETprofile",
+      "start": "0x4154e0",
+      "endExclusive": "0x41558f",
+      "fileOffset": 84192,
+      "bytes": 175,
+      "sha256": "0c7b05ae6d4e77799a7b1e24f786c602001c2d1b40aa6130968cbc408ab41c46",
+      "listing": "760c62a140ec1979-4154e0-SETprofile.asm"
+    },
+    {
+      "build": "760c62a140ec1979",
+      "label": "SETdata",
+      "start": "0x415070",
+      "endExclusive": "0x41513c",
+      "fileOffset": 83056,
+      "bytes": 204,
+      "sha256": "9beac9f6f2f9bd08aead181e2f446e34e31e27de40d1ccc4e8f0c67cf6490700",
+      "listing": "760c62a140ec1979-415070-SETdata.asm"
+    },
+    {
+      "build": "efcb6c2fca958c19",
+      "label": "GETdata",
+      "start": "0x414f90",
+      "endExclusive": "0x41507d",
+      "fileOffset": 82832,
+      "bytes": 237,
+      "sha256": "9881128be65a8a591a9331511e60c61d8ccf9ff401b0c1d401ce3a0f2dd62ea8",
+      "listing": "efcb6c2fca958c19-414f90-GETdata.asm"
+    },
+    {
+      "build": "efcb6c2fca958c19",
+      "label": "GETprofile",
+      "start": "0x415270",
+      "endExclusive": "0x41532e",
+      "fileOffset": 83568,
+      "bytes": 190,
+      "sha256": "c6d4654513efab7929dbe8526cc9a73606b0e89578a0bf215e12744bf0e857f5",
+      "listing": "efcb6c2fca958c19-415270-GETprofile.asm"
+    },
+    {
+      "build": "efcb6c2fca958c19",
+      "label": "SETprofile",
+      "start": "0x415330",
+      "endExclusive": "0x4153df",
+      "fileOffset": 83760,
+      "bytes": 175,
+      "sha256": "d25a6055af47114383167a6b8f530333a0c122512f3700c06d6803107fcd122d",
+      "listing": "efcb6c2fca958c19-415330-SETprofile.asm"
+    },
+    {
+      "build": "efcb6c2fca958c19",
+      "label": "SETdata",
+      "start": "0x414ec0",
+      "endExclusive": "0x414f8c",
+      "fileOffset": 82624,
+      "bytes": 204,
+      "sha256": "25bc4853b354c0f2151574ca9a7aa3e4022ce79e6573bda724e42dd8d65fccdb",
+      "listing": "efcb6c2fca958c19-414ec0-SETdata.asm"
+    },
+    {
+      "build": "29189b081a780211",
+      "label": "GETdata",
+      "start": "0x414f90",
+      "endExclusive": "0x41507d",
+      "fileOffset": 82832,
+      "bytes": 237,
+      "sha256": "9881128be65a8a591a9331511e60c61d8ccf9ff401b0c1d401ce3a0f2dd62ea8",
+      "listing": "29189b081a780211-414f90-GETdata.asm"
+    },
+    {
+      "build": "29189b081a780211",
+      "label": "GETprofile",
+      "start": "0x415270",
+      "endExclusive": "0x41532e",
+      "fileOffset": 83568,
+      "bytes": 190,
+      "sha256": "c6d4654513efab7929dbe8526cc9a73606b0e89578a0bf215e12744bf0e857f5",
+      "listing": "29189b081a780211-415270-GETprofile.asm"
+    },
+    {
+      "build": "29189b081a780211",
+      "label": "SETprofile",
+      "start": "0x415330",
+      "endExclusive": "0x4153df",
+      "fileOffset": 83760,
+      "bytes": 175,
+      "sha256": "d25a6055af47114383167a6b8f530333a0c122512f3700c06d6803107fcd122d",
+      "listing": "29189b081a780211-415330-SETprofile.asm"
+    },
+    {
+      "build": "29189b081a780211",
+      "label": "SETdata",
+      "start": "0x414ec0",
+      "endExclusive": "0x414f8c",
+      "fileOffset": 82624,
+      "bytes": 204,
+      "sha256": "25bc4853b354c0f2151574ca9a7aa3e4022ce79e6573bda724e42dd8d65fccdb",
+      "listing": "29189b081a780211-414ec0-SETdata.asm"
+    },
+    {
+      "build": "760c62a140ec1979",
+      "label": "Apply_M_STD_8948_1",
+      "start": "0x4179d0",
+      "endExclusive": "0x41833e",
+      "fileOffset": 93648,
+      "bytes": 2414,
+      "sha256": "a4ee3e6c298db68a212f9a56eb23d58be5777c4fef7736be700f97d21c9015be",
+      "listing": "760c62a140ec1979-4179d0-Apply_M_STD_8948_1.asm"
+    },
+    {
+      "build": "760c62a140ec1979",
+      "label": "CDrv8948-constructor",
+      "start": "0x414320",
+      "endExclusive": "0x41437f",
+      "fileOffset": 79648,
+      "bytes": 95,
+      "sha256": "26ca0411ee2b28bdcbfa0e8716ba7f99eb6204be8586d5f6c7b81fd1c662fe8e",
+      "listing": "760c62a140ec1979-414320-CDrv8948-constructor.asm"
+    },
+    {
+      "build": "760c62a140ec1979",
+      "label": "SetMode",
+      "start": "0x415320",
+      "endExclusive": "0x415363",
+      "fileOffset": 83744,
+      "bytes": 67,
+      "sha256": "a96f14fed522be3785083b42e899113feb245b698d996b590672a87e96665478",
+      "listing": "760c62a140ec1979-415320-SetMode.asm"
+    },
+    {
+      "build": "760c62a140ec1979",
+      "label": "identity-check",
+      "start": "0x4146d3",
+      "endExclusive": "0x414777",
+      "fileOffset": 80595,
+      "bytes": 164,
+      "sha256": "db8d7a0e0cf89e537e6a024d70c215bed3e2dd63679fe10699ea47066b9a3181",
+      "listing": "760c62a140ec1979-4146d3-identity-check.asm"
+    },
+    {
+      "build": "760c62a140ec1979",
+      "label": "PSD-config-reader",
+      "start": "0x47cbf9",
+      "endExclusive": "0x47cc68",
+      "fileOffset": 507897,
+      "bytes": 111,
+      "sha256": "04c3a91a4fc675dbb3bb86643b3742ef8ca2f1083ef0eab405452da66d622377",
+      "listing": "760c62a140ec1979-47cbf9-PSD-config-reader.asm"
+    },
+    {
+      "build": "760c62a140ec1979",
+      "label": "GETidentity",
+      "start": "0x415230",
+      "endExclusive": "0x4152a4",
+      "fileOffset": 83504,
+      "bytes": 116,
+      "sha256": "71f617ae3fda6012f6420986ea6995af02e15a950e077fe30598c7aee2b1d6f6",
+      "listing": "760c62a140ec1979-415230-GETidentity.asm"
+    }
+  ],
+  "directCallsIn2024Apply": [
+    {
+      "address": "0x417a80",
+      "target": "0x4804d0"
+    },
+    {
+      "address": "0x417ab5",
+      "target": "0x588660"
+    },
+    {
+      "address": "0x417ae4",
+      "target": "0x4176b0"
+    },
+    {
+      "address": "0x417b97",
+      "target": "0x452c20"
+    },
+    {
+      "address": "0x417bd0",
+      "target": "0x415370"
+    },
+    {
+      "address": "0x417c48",
+      "target": "0x480480"
+    },
+    {
+      "address": "0x417c79",
+      "target": "0x4155a0"
+    },
+    {
+      "address": "0x417d10",
+      "target": "0x480480"
+    },
+    {
+      "address": "0x417d3a",
+      "target": "0x410740"
+    },
+    {
+      "address": "0x417d51",
+      "target": "0x4155f0"
+    },
+    {
+      "address": "0x417da7",
+      "target": "0x588660"
+    },
+    {
+      "address": "0x417dca",
+      "target": "0x415420"
+    },
+    {
+      "address": "0x417e12",
+      "target": "0x410740"
+    },
+    {
+      "address": "0x417e25",
+      "target": "0x476610"
+    },
+    {
+      "address": "0x417e55",
+      "target": "0x418b50"
+    },
+    {
+      "address": "0x417e5f",
+      "target": "0x418ed0"
+    },
+    {
+      "address": "0x417ebb",
+      "target": "0x410740"
+    },
+    {
+      "address": "0x417ecf",
+      "target": "0x4154e0"
+    },
+    {
+      "address": "0x417f39",
+      "target": "0x588660"
+    },
+    {
+      "address": "0x41818c",
+      "target": "0x4108e0"
+    },
+    {
+      "address": "0x4181a7",
+      "target": "0x4158c0"
+    },
+    {
+      "address": "0x4182e1",
+      "target": "0x585744"
+    },
+    {
+      "address": "0x418305",
+      "target": "0x586006"
+    },
+    {
+      "address": "0x418335",
+      "target": "0x585744"
+    }
+  ],
+  "closedGaps": {
+    "writeHeaderCorrection": {
+      "nativeReportID": 6,
+      "payload0": "11/21/31 target1/2/3",
+      "payload1": 0,
+      "payload2": 159,
+      "payload3through6": "zero",
+      "payload7through164": "158byte merged general profile",
+      "payload165through518": "zero in original caller",
+      "source": "three independent original apps; stack proof and2024 Ghidra"
+    },
+    "finalVirtualCall": "CDrv8948 vtable+1c ->415320 SetMode(command2,zeroBased+1), not independent commit",
+    "originalTargetReadSequence": "SETFeature5 query11/21/31;delay20ms;GETFeature6;copy500 from native8",
+    "originalWriteSequence": "GET target500;merge general fields;SETFeature6 general158;delay20ms;optional SetMode;no same-target verification GETafter SET established;multi-profile loops may GETnext target"
+  },
+  "stillUnknown": {
+    "getResponsePayloadHeader0through6": "host skips;actual values/semantics not established",
+    "profileEcho": "not established;do not invent",
+    "freshness": "no nonce/echo proof;repeated reads are optimistic consistency only",
+    "persistence": "no independent commit or postwrite GET proven;no powercycle test",
+    "opaque500ByteWrite": "not original caller;original transmits158+zero remainder",
+    "3389VariantSelection": "ACE andBY configs share PSD56,31,36,31 yet define different3389 tables;no observed identity discriminator established"
+  },
+  "hardwareIO": false,
+  "vendorCodeExecuted": false,
+  "productionEdits": false,
+  "reaSessionClosed": true,
+  "analysisScope": {
+    "fullApply": "2024only",
+    "oldApps": "bounded GET/SET transport and header construction only",
+    "responseHeader": "unknown; not imported from SET"
+  },
+  "report": "docs/reverse-engineering/gwolves-htm-native-followup-20261021.md"
+}

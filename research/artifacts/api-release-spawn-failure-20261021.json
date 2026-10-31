@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-21",
+  "status": "fixed, independently reviewed and parent reproduced",
+  "sourcePins": {
+    "scripts/build-api-release.mjs": "0a8362aed0982fb711d499cf3f6522091818218292fd54ebc8e3a82674fb9cff",
+    "tests/deployment-package.test.mjs": "524f3071ce2cf20617675d8558fa6b3dd42c2cf897c0dc0d80be7eb0d9acedc3"
+  },
+  "validation": {
+    "deploymentPackageTests": 3,
+    "independentOldFalseSuccessCases": 2,
+    "independentCurrentCases": 9,
+    "parentReproduced": true,
+    "independentPinsChecked": 9,
+    "lintErrors": 0,
+    "existingLintWarnings": 1
+  },
+  "evidence": {
+    "api-release-spawn-failure": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/api-release-spawn-failure/release.json",
+      "sha256": "15bbe9b83ab0459441956bb4b2d2553bf8a0b8588e484b8b63017ebe4155c793"
+    },
+    "api-release-spawn-independent": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/api-release-spawn-independent/release.json",
+      "sha256": "43c2b21cbe64e9072e13a235c5f8278d88264bcb841015247d9427c7d5cabbda"
+    }
+  },
+  "boundaries": [
+    "Disposable package fixtures; no deployment or production receipt used",
+    "Actual process outcomes for missing tar,exit17,SIGTERM",
+    "Real system tar success controls",
+    "No partial-package cleanup or atomic-receipt/crash-durability claim"
+  ]
+}

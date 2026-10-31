@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-21",
+  "scope": "linked-table single-read input validation",
+  "hardwareIO": false,
+  "finding": "Caller-defined changing x getters were read repeatedly, allowing the encoded value to differ from the validated value. The original Prime+ synthetic session wrote raw1000 (nominal50000DPI) and saved after validation saw400. Ordinary UI supplies plain objects and does not trigger this case.",
+  "repair": "Read x and y once per row; validate and encode those same numeric values in PrimeMini, PrimeWired, PrimePlus and Rival5. Gen2 already maps each field once.",
+  "baseline": {
+    "tests": 4,
+    "pass": 0,
+    "fail": 4,
+    "log": ".mouselab-local/strengthen-goal-20261021/table-input-snapshot/baseline.log"
+  },
+  "fixed": {
+    "linkedTables": {
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "skip": 0
+    },
+    "codecs": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "skip": 0
+    },
+    "eslint": {
+      "errors": 0,
+      "warnings": 0,
+      "exitCode": 0
+    }
+  },
+  "sourceHashes": {
+    "lib/protocols/steelseries-prime-plus-codec.ts": "a998fdfc79b0403e0c9867a101b5793a93b01d68e64664176958021b9e126bf0",
+    "lib/protocols/steelseries-prime-wired-codec.ts": "4219323975d190266cd12eb688fccdf747eb852f9b8267847b8c9ba14fb42a44",
+    "lib/protocols/steelseries-prime-mini-codec.ts": "2572935548ff5e648da84399bab093414f9b03929b6e3c9acce269d65c1cf72e",
+    "lib/protocols/steelseries-rival5-codec.ts": "7e44b0425741ab67b28e39b436785d1ae7870a239a722d7097b9284442a8fce0",
+    "tests/hid-steelseries-linked-tables.test.mjs": "92ff1ae6331e453e9724e121d9b06114366dce1055d1e20d574344aa4ae4d2b3"
+  },
+  "originalPrimePlusReview": {
+    "accessor": {
+      "accepted": true,
+      "xGetterReads": 4,
+      "validatedX": 400,
+      "encodedX": 50000,
+      "encodedUnits": 1000,
+      "saveCalls": 1,
+      "publishedDpiCapability": false
+    },
+    "matrix": {
+      "validPreservationCases": 55,
+      "activeRemovalRejections": 20,
+      "invalidValueRejections": 15
+    },
+    "hashes": {
+      "lib/protocols/steelseries-prime-plus-codec.ts": "939bab07cb95acad8196cda27f214c8a8e5b19db8989a36421a0a1f68d068d26",
+      "lib/protocols/steelseries-prime-plus-session.ts": "8f0d9a0a27a5015603d2193b7f535252383be99d47663ec05443aac6cfea2dc5"
+    }
+  }
+}

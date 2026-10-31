@@ -37,7 +37,7 @@ for (const candidate of ENDGAME_PROFILE_CANDIDATES) test(`${candidate.model} rea
     assert.equal(state.dpi.max,candidate.dpiMax);assert.equal(state.dpi.values.includes(10050),false);assert.equal(state.dpi.values.includes(10100),true);
     assert.equal(state.settingGroups.some(group=>group.id==='endgame-rgb'),candidate.rgb);assert.equal(state.macros,undefined);
     assert.equal(d.writes,0);assert.ok(d.sends.every(packet=>[19,17,51].includes(packet[1])));
-    assert.equal(state.buttonActions.buttons.length,5);assert.equal(state.buttonActions.keyboard.usages.length,41);
+    assert.equal(state.buttonActions.buttons.length,5);assert.equal(state.buttonActions.keyboard.usages.length,79);
   } finally {await s.disconnect();}
 });
 test('native-prefix and offset DataViews remain exact; short or extra frames reject',async() => {
@@ -219,4 +219,71 @@ test('close failure reserves the handle until an explicit retry succeeds',async(
   await assert.rejects(s.disconnect(),/OS close failed/);assert.equal(d.opened,true);
   const other=create(d);await assert.rejects(other.connect(),/another session/);await other.disconnect();assert.equal(d.opened,true);
   d.close=normal;await s.disconnect();assert.equal(d.opened,false);
+});
+
+// A synchronous publication subscriber can invalidate this session before the pending operation returns.
+for(const operation of ["connect", "read", "write", "noop"])test('endgame-profile-session synchronous statechange cancellation rejects '+operation,async()=>{
+  const d=new Device(),s=create(d);let state,published=0,disconnected=0,stoppedAt=0;
+  const io=()=> (d.sends?.length??d.sent?.length??0)+(d.reads?.length??d.receiveCount??0);
+  const writes=()=>d.writes;
+  try{
+    if(operation!=='connect')state=await s.connect();
+    const beforeWrites=writes();s.addEventListener('disconnect',()=>disconnected++);
+    s.addEventListener('statechange',()=>{published++;s.cancel();stoppedAt=io();},{once:true});
+    const pending=operation==='connect'?s.connect():operation==='read'?s.read():s.setDpi(operation === 'noop' ? state.dpi.current : state.dpi.current === 800 ? 1600 : 800, {confirm:true});
+    const queued=s.read();void queued.catch(()=>undefined);
+    await assert.rejects(pending,/cancel|closed/i);await assert.rejects(queued,/cancel|closed/i);
+    assert.equal(published,1);assert.equal(disconnected,1);assert.equal(io(),stoppedAt);
+    if(operation==='noop')assert.equal(writes(),beforeWrites);
+    if(operation==='write')assert.ok(writes()>beforeWrites);
+    await assert.rejects(s.read(),/cancel|closed/i);assert.equal(io(),stoppedAt);
+  }finally{await s.disconnect();assert.equal(d.opened,false);assert.equal(d.closes,1);}
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new Device(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = create(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('Endgame profile observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('Endgame profile observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setDpi(changed ? state.dpi.current === 1200 ? 1600 : 1200 : state.dpi.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
 });

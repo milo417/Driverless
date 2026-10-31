@@ -49,7 +49,7 @@ test('official UI and Driverless produce identical SET bytes and final state on 
 });
 
 test('the independent device reproduces the recorded official-client read exchange from the explicit modeled seed', async () => {
-  const raw = JSON.parse(await readFile(new URL('../output/browser/native-batch-20260909/scyrox-official-final.json', import.meta.url), 'utf8'));
+  const raw = JSON.parse(await readFile(new URL('../research/artifacts/scyrox-official-ui-exchange-20260909.json', import.meta.url), 'utf8'));
   const device = new ScyroxVirtualDevice(seed, {delayMs: 0}); await device.open();
   let replies = 0;
   try {

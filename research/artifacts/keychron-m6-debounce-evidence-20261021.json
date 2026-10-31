@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Exact M6 default8k debounce packet, range, visible indices; postwrite effect map unresolved",
+  "runtimeAdmitted": false,
+  "hardwareVerified": false,
+  "originals": 3,
+  "sourceSpans": 7,
+  "sourcePacketVectors": 126,
+  "report": "docs/reverse-engineering/keychron-m6-debounce-evidence-20261021.md",
+  "records": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-debounce-source-parent/REPORT.md",
+      "sha256": "3856ecae5d35f8986428a4edc8cd43cc900479865a0b0572bcbcbcf3d768390f",
+      "bytes": 3300
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-debounce-source-parent/artifact-hashes.json",
+      "sha256": "33f081378b865534a1c7f2faeb53d1e11218a84d43778c67ce1922a05abf2879",
+      "bytes": 631
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-debounce-source-parent/source-pins.json",
+      "sha256": "8ec88744264bd11ee6bdb23445a70c2092a20cdca36c7c88e5a12ecb78a6d46d",
+      "bytes": 7337
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-debounce-source-parent/verification.json",
+      "sha256": "19af7a2b8d9c54d91f69382dd6d8d79cc6470a485cf0029af044c6a920c81634",
+      "bytes": 35358
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-debounce-source-parent/verify.mjs",
+      "sha256": "1b950b5b3c5ea085aa06316a8417e1d8bf3c73b7f6c02574b1970a6112ffcfd9",
+      "bytes": 3207
+    }
+  ]
+}

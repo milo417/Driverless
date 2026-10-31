@@ -1,0 +1,166 @@
+{
+  "status": "pass",
+  "scenarios": [
+    {
+      "family": "sensei-ten",
+      "scene": "known",
+      "currentNominalDpi": 1200,
+      "nominalPollingHz": 500,
+      "active": 3,
+      "stages": [
+        400,
+        800,
+        1200,
+        2400,
+        3200
+      ],
+      "applyCalls": 0,
+      "requests": 8
+    },
+    {
+      "family": "sensei-ten",
+      "scene": "partial-active-known",
+      "currentNominalDpi": 400,
+      "nominalPollingHz": null,
+      "active": 1,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8
+    },
+    {
+      "family": "sensei-ten",
+      "scene": "partial-active-unknown",
+      "currentNominalDpi": null,
+      "nominalPollingHz": 125,
+      "active": 3,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8
+    },
+    {
+      "family": "sensei-ten",
+      "scene": "nonprefix-mask",
+      "currentNominalDpi": 1200,
+      "nominalPollingHz": 250,
+      "active": 3,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8
+    },
+    {
+      "family": "sensei-ten",
+      "scene": "zero-mask",
+      "currentNominalDpi": null,
+      "nominalPollingHz": null,
+      "active": null,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8
+    },
+    {
+      "family": "sensei-ten",
+      "scene": "high-mask",
+      "currentNominalDpi": 400,
+      "nominalPollingHz": 1000,
+      "active": 1,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 8
+    },
+    {
+      "family": "aerox5",
+      "scene": "known-disabled-unknown",
+      "currentNominalDpi": 800,
+      "nominalPollingHz": 500,
+      "active": 2,
+      "stages": [
+        100,
+        800,
+        18000
+      ],
+      "applyCalls": 0,
+      "requests": 20
+    },
+    {
+      "family": "aerox5",
+      "scene": "partial-active-known",
+      "currentNominalDpi": 100,
+      "nominalPollingHz": null,
+      "active": 1,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 20
+    },
+    {
+      "family": "aerox5",
+      "scene": "partial-active-unknown",
+      "currentNominalDpi": null,
+      "nominalPollingHz": 125,
+      "active": 2,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 20
+    },
+    {
+      "family": "aerox5",
+      "scene": "all-unknown",
+      "currentNominalDpi": null,
+      "nominalPollingHz": null,
+      "active": 2,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 20
+    },
+    {
+      "family": "aerox5",
+      "scene": "one-stage",
+      "currentNominalDpi": 18000,
+      "nominalPollingHz": 1000,
+      "active": 1,
+      "stages": [
+        18000
+      ],
+      "applyCalls": 0,
+      "requests": 20
+    },
+    {
+      "family": "aerox5",
+      "scene": "five-stages",
+      "currentNominalDpi": 18000,
+      "nominalPollingHz": 250,
+      "active": 5,
+      "stages": [
+        100,
+        200,
+        300,
+        800,
+        18000
+      ],
+      "applyCalls": 0,
+      "requests": 20
+    }
+  ],
+  "sourceHashes": {
+    "lib/protocols/registry.ts": "9b3def0fcaa864b91ab9613eaf08f5cf29ed736339a23f9bd55682e08a66d86b",
+    "lib/protocols/adapter-metadata.ts": "2826b7faab789fc6c62ad5ea0c364f094eb902dd6e3497f74a87adab9eff93d6",
+    "components/hardware-session.tsx": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+    "components/mouse-controls/hardware-controls.tsx": "7ccab2ba08f39df989a519232283934e5f76011451d28e4611ee2c45fd142327",
+    "components/mouse-controls/hardware-dpi.tsx": "32f04ec970f8a6ae5c38d4f095959ec3e48a46562302c81a49bca09be87bb625",
+    "lib/protocols/hardware-commands.ts": "1a1cf967f8799d6528778a60098bcb22cd49ef3ebcc4685744c1bcf857f3fe08",
+    "lib/protocols/steelseries-sensei-ten-codec.ts": "42fd06b7e0d313bb3453ff0a6a6807b8d9c58f46666a21d5325fcdcc92c07b21",
+    "lib/protocols/steelseries-sensei-ten-session.ts": "559045963633c8b0dd8cf1ee8757cc71ece754320421fdb4af74392e9e85f352",
+    "tests/helpers/steelseries-sensei-ten-device.mjs": "582b0b1e00e66eea0f4630a25472c75ae2a533b181bd89b674308c96fe9bfb85",
+    "lib/protocols/steelseries-aerox5-codec.ts": "35fa65b2b7a9e0e1cd3d3dfb8cb6df9b8ec240a0e850f016442a4a1ee02aa096",
+    "lib/protocols/steelseries-aerox5-session.ts": "5e5aabd3f7545f24b840659ab508bc9baeb8e6223897c408699cfa4d4e27965c",
+    "tests/helpers/steelseries-aerox5-device.mjs": "123c0b37789dbea001c5c18086d8b61d5a517180ff42159b1bbb72df3662ee0e"
+  },
+  "hardwareIO": false,
+  "vendorCodeExecuted": false,
+  "browserE2E": false,
+  "environment": "Actual registered runtime -> source-derived synthetic devices -> actual React HardwareControls / ReadOnlyTelemetry SSR and mounted jsdom",
+  "excludedSetupAttempt": {
+    "log": ".mouselab-local/strengthen-goal-20261021/readonly-steelseries-ui/replay.log",
+    "reason": "Initial task-local relative import path pointed one directory too high; no cases ran. Fixed before the reported twelve-case run."
+  },
+  "successfulLog": ".mouselab-local/strengthen-goal-20261021/readonly-steelseries-ui/replay-fixed.log"
+}

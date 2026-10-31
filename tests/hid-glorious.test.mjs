@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test, {after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
-const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.url)), configFile:false, appType:'custom', optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false}});
+const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.url)), configFile:false, appType:'custom', optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false,ws:false,watch:null}});
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/glorious-codec.ts');
 const candidates = await vite.ssrLoadModule('/lib/protocols/glorious-candidates.ts');

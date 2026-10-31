@@ -1,0 +1,358 @@
+{
+  "date": "2026-10-21",
+  "status": "existing injected codec corrected; runtime admission withheld",
+  "hardwareVerified": false,
+  "registered": false,
+  "runtimeAdapterCreated": false,
+  "vendorProgramExecuted": false,
+  "firmwareExecuted": false,
+  "browserUsed": false,
+  "originalEvidence": {
+    "status": "passed",
+    "lineage": [
+      {
+        "original": "output/reviews/oem-expansion-20260912/pro/fantech-teevolution/native/teevolution-terra-0/app/Mouse Drive Beta.exe",
+        "originalSha256": "48e7db906fa30b99a828febe502f6bf0be16be3852d67cb78a6c0f43bf759bfd",
+        "embeddedFileOffset": 2487823,
+        "length": 114688,
+        "dllSha256": "09bb39ac086ddba379fcb9caf4bae88afb3033117075af9c8fbba4a6ee6720fc"
+      },
+      {
+        "original": "output/reviews/oem-expansion-20260912/pro/fantech-teevolution/native/fantech-aria2-pro/app/Mouse Drive Beta.exe",
+        "originalSha256": "f59265cd11e6c816627007b8151a038e8851aef559e96bd9d98dcbecba3e5832",
+        "embeddedFileOffset": 2486391,
+        "length": 114688,
+        "dllSha256": "09bb39ac086ddba379fcb9caf4bae88afb3033117075af9c8fbba4a6ee6720fc"
+      }
+    ],
+    "nativeBlocks": [
+      {
+        "address": "0x1000ea1d",
+        "bytesHex": "6a1033d28d8c24a4000000e863d7ffff83c404388424b00000007522",
+        "observation": "Read checksum over first16 Windows HID bytes; compare received byte16"
+      },
+      {
+        "address": "0x1000c25d",
+        "bytesHex": "5fb0552a45fc5e5b8be55dc3",
+        "observation": "Checksum result is0x55 minus modulo256 sum"
+      },
+      {
+        "address": "0x1000e633",
+        "bytesHex": "6a118d8424ac00000050ff3520c00110ff1560600110",
+        "observation": "ReadFile requested length17 including HID report ID"
+      },
+      {
+        "address": "0x10008fee",
+        "bytesHex": "566a056a01ff750cff7508e8d2020000",
+        "observation": "Default native endpoint selector passes interface1, collection5"
+      },
+      {
+        "address": "0x1000d650",
+        "bytesHex": "6a006a016a04e815f4ffff83c40cc3",
+        "observation": "Current DPI GET uses memory address4 and length1"
+      },
+      {
+        "address": "0x1000d603",
+        "bytesHex": "66c745eb0812",
+        "observation": "Version request includes report ID8 and opcode12"
+      }
+    ],
+    "sourceMap": {
+      "path": ".mouselab-local/oem-expansion-20260912/teevolution/web/fb0c3dd1b08c-app.695ab334.js.map",
+      "sha256": "37b7917821d6f86cfd88b025f48397f10a7ce4d1fe6da11505a205f1cd301a7d",
+      "sourceIndex": 7,
+      "sourceSha256": "41f789c208366108f172ea072782f93baca116526bb2cd50589e09c53fd00233"
+    },
+    "firmwareContainers": [
+      {
+        "package": ".mouselab-local/oem-expansion-20260912/teevolution/reused/34e9ce5072fa0406-XD9PT_V2.19_BATCH_2_Mouse_Upgrade_Tool.exe",
+        "packageSha256": "34e9ce5072fa04066cb525a5e356787cfdd8096dffc45d3e064429ca8f130e1f",
+        "resource": ".mouselab-local/strengthen-goal-20261021/teevolution-info/34e9ce5072fa0406/UpgradeTool.Resources.res.dev0.upgrade.bin",
+        "resourceSha256": "a8d2353691c57d315e7fa8553db652f7c2d131de380c6245e5d29fbddc5bcec7",
+        "resourceBytes": 118672,
+        "headers": [
+          {
+            "offset": 0,
+            "headerLength": 720,
+            "payloadLength": 110480,
+            "nextFileAddress": 0,
+            "versionRaw": 537,
+            "versionHex": "0x219",
+            "deviceType": 210,
+            "cid": 0,
+            "mid": 0,
+            "icName": "NRF52840",
+            "normalInputPath": "vid_3554&pid_f522&mi_01&col05",
+            "normalOutputPath": "vid_3554&pid_f522&mi_01&col05",
+            "sensorHeader": "3395",
+            "headerChecksumValid": true
+          }
+        ],
+        "verifiedOriginalEmbeddedOffset": 747752
+      },
+      {
+        "package": ".mouselab-local/oem-expansion-20260912/teevolution/reused/a973a2f89bb53808-XD9PT_V2.18_BATCH_2_Mouse_Upgrade_Tool.exe",
+        "packageSha256": "a973a2f89bb5380898418504177ee8e30ee435e7aad27d9609e8c6a31d7019ea",
+        "resource": ".mouselab-local/strengthen-goal-20261021/teevolution-info/a973a2f89bb53808/UpgradeTool.Resources.res.dev0.upgrade.bin",
+        "resourceSha256": "26da6a7f30fbc5409b76a83fa37ab4379a184d09ee7763c7fb3f9e5d88d4acca",
+        "resourceBytes": 118640,
+        "headers": [
+          {
+            "offset": 0,
+            "headerLength": 720,
+            "payloadLength": 110448,
+            "nextFileAddress": 0,
+            "versionRaw": 536,
+            "versionHex": "0x218",
+            "deviceType": 210,
+            "cid": 0,
+            "mid": 0,
+            "icName": "NRF52840",
+            "normalInputPath": "vid_3554&pid_f522&mi_01&col05",
+            "normalOutputPath": "vid_3554&pid_f522&mi_01&col05",
+            "sensorHeader": "3395",
+            "headerChecksumValid": true
+          }
+        ],
+        "verifiedOriginalEmbeddedOffset": 769151
+      },
+      {
+        "package": ".mouselab-local/oem-expansion-20260912/teevolution/reused/b154387f91ff4ca4-XD9PT_V2.17_BATCH_1_Mouse_Upgrade_Tool.exe",
+        "packageSha256": "b154387f91ff4ca4fc2db1cdeb2ca497d6465aae86c5efd7da704fba7b99f248",
+        "resource": ".mouselab-local/strengthen-goal-20261021/teevolution-info/b154387f91ff4ca4/UpgradeTool.Resources.res.dev0.upgrade.bin",
+        "resourceSha256": "d5a49852001de62293531b073b920285a0ad97d772e8b2d8c54f30883b422da4",
+        "resourceBytes": 137456,
+        "headers": [
+          {
+            "offset": 0,
+            "headerLength": 720,
+            "payloadLength": 25856,
+            "nextFileAddress": 34048,
+            "versionRaw": 535,
+            "versionHex": "0x217",
+            "deviceType": 210,
+            "cid": 0,
+            "mid": 0,
+            "icName": "CH32V305",
+            "normalInputPath": "vid_3554&pid_f5bb&mi_01&col05",
+            "normalOutputPath": "vid_3554&pid_f5bb&mi_01&col05",
+            "sensorHeader": "3395",
+            "headerChecksumValid": true
+          },
+          {
+            "offset": 34048,
+            "headerLength": 720,
+            "payloadLength": 95216,
+            "nextFileAddress": 0,
+            "versionRaw": 535,
+            "versionHex": "0x217",
+            "deviceType": 210,
+            "cid": 0,
+            "mid": 0,
+            "icName": "NRF52840_8K",
+            "normalInputPath": "vid_3554&pid_f5bb&mi_01&col05",
+            "normalOutputPath": "vid_3554&pid_f5bb&mi_01&col05",
+            "sensorHeader": "3395",
+            "headerChecksumValid": true
+          }
+        ],
+        "verifiedOriginalEmbeddedOffset": 769150
+      },
+      {
+        "package": ".mouselab-local/oem-expansion-20260912/teevolution/reused/c0e4c7682215c2bc-XD9PT_V2.18_BATCH_1_Mouse_Upgrade_Tool.exe",
+        "packageSha256": "c0e4c7682215c2bcf1b0583f716bb306b1c04e34fa651c8fecc44d29039319d4",
+        "resource": ".mouselab-local/strengthen-goal-20261021/teevolution-info/c0e4c7682215c2bc/UpgradeTool.Resources.res.dev0.upgrade.bin",
+        "resourceSha256": "282701bfa442dc8292cfb014b789209a0bda8fa25d293b050a4deff0c7d0da42",
+        "resourceBytes": 137488,
+        "headers": [
+          {
+            "offset": 0,
+            "headerLength": 720,
+            "payloadLength": 25856,
+            "nextFileAddress": 34048,
+            "versionRaw": 536,
+            "versionHex": "0x218",
+            "deviceType": 210,
+            "cid": 0,
+            "mid": 0,
+            "icName": "CH32V305",
+            "normalInputPath": "vid_3554&pid_f5bb&mi_01&col05",
+            "normalOutputPath": "vid_3554&pid_f5bb&mi_01&col05",
+            "sensorHeader": "3395",
+            "headerChecksumValid": true
+          },
+          {
+            "offset": 34048,
+            "headerLength": 720,
+            "payloadLength": 95248,
+            "nextFileAddress": 0,
+            "versionRaw": 536,
+            "versionHex": "0x218",
+            "deviceType": 210,
+            "cid": 0,
+            "mid": 0,
+            "icName": "NRF52840_8K",
+            "normalInputPath": "vid_3554&pid_f5bb&mi_01&col05",
+            "normalOutputPath": "vid_3554&pid_f5bb&mi_01&col05",
+            "sensorHeader": "3395",
+            "headerChecksumValid": true
+          }
+        ],
+        "verifiedOriginalEmbeddedOffset": 748863
+      },
+      {
+        "package": ".mouselab-local/oem-expansion-20260912/teevolution/reused/ff33eeb85ead4158-XD9_Mouse_V2.21_1_1_d3720f16-cbd4-42d1-aeea-60a7bb32ca26.exe",
+        "packageSha256": "ff33eeb85ead415883a6b34733478d0b7ad3df666fb0809f17d8b69b6816fb7d",
+        "resource": ".mouselab-local/strengthen-goal-20261021/teevolution-info/ff33eeb85ead4158/USBToolLite.MakeUpgradeTool.Files.CompxUpgradeBinFile.bin",
+        "resourceSha256": "e0b33fc1591aa837aef9b69921bbf5ea058a89c06f8a5901fec50434dadbddef",
+        "resourceBytes": 119248,
+        "headers": [
+          {
+            "offset": 0,
+            "headerLength": 720,
+            "payloadLength": 111056,
+            "nextFileAddress": 0,
+            "versionRaw": 545,
+            "versionHex": "0x221",
+            "deviceType": 210,
+            "cid": 0,
+            "mid": 0,
+            "icName": "NRF52840",
+            "normalInputPath": "vid_3554&pid_f522&mi_01&col05",
+            "normalOutputPath": "vid_3554&pid_f522&mi_01&col05",
+            "sensorHeader": "3950",
+            "headerChecksumValid": true
+          }
+        ],
+        "verifiedOriginalEmbeddedOffset": 7167927
+      }
+    ]
+  },
+  "originalApplicationEquality": {
+    "teevolution-terra-0": {
+      "path": "output/reviews/oem-expansion-20260912/pro/fantech-teevolution/native/teevolution-terra-0/app/Mouse Drive Beta.exe",
+      "sha256": "48e7db906fa30b99a828febe502f6bf0be16be3852d67cb78a6c0f43bf759bfd"
+    },
+    "teevolution-terra-1": {
+      "path": "output/reviews/oem-expansion-20260912/pro/fantech-teevolution/native/teevolution-terra-1/app/Mouse Drive Beta.exe",
+      "sha256": "48e7db906fa30b99a828febe502f6bf0be16be3852d67cb78a6c0f43bf759bfd"
+    },
+    "fantech-aria2-pro": {
+      "path": "output/reviews/oem-expansion-20260912/pro/fantech-teevolution/native/fantech-aria2-pro/app/Mouse Drive Beta.exe",
+      "sha256": "f59265cd11e6c816627007b8151a038e8851aef559e96bd9d98dcbecba3e5832"
+    },
+    "fantech-helios2-s": {
+      "path": "output/reviews/oem-expansion-20260912/pro/fantech-teevolution/native/fantech-helios2-s/app/Mouse Drive Beta.exe",
+      "sha256": "f59265cd11e6c816627007b8151a038e8851aef559e96bd9d98dcbecba3e5832"
+    }
+  },
+  "inputChecksum": {
+    "nativeDllSha256": "09bb39ac086ddba379fcb9caf4bae88afb3033117075af9c8fbba4a6ee6720fc",
+    "nativeReadBytes": 17,
+    "nativeReportIdIncluded": true,
+    "webHidBodyBytes": 16,
+    "webHidReportId": 8,
+    "nativeReadFunction": "0x1000e320",
+    "nativeInputChecksumGate": "0x1000ea1d..0x1000ea37",
+    "helper": "0x1000c190",
+    "equation": "(8 + sum(body[0..15])) & 255 == 0x55",
+    "checksumBodyIndex": 15,
+    "errorCode": "RESPONSE_CHECKSUM",
+    "scope": "byte-identical original x86 HID component in the exact selected Terra/Fantech applications; no cross-family assumption"
+  },
+  "implementation": {
+    "changed": [
+      "lib/protocols/teevolution-controlhub-codec.ts",
+      "tests/helpers/teevolution-controlhub-simulator.mjs",
+      "tests/hid-teevolution-controlhub.test.mjs",
+      "tests/hid-fantech-controlhub.test.mjs",
+      "tests/fixtures/teevolution-controlhub-golden.json"
+    ],
+    "sessionChanged": false,
+    "sessionBehavior": "Existing decoder-error path makes cache stale and write receipt incomplete; no automatic rollback/retry",
+    "simulator": "Independent checksum includes ID8; seals before fault-injection hooks",
+    "identityOrDescriptorAdmissionWeakened": false
+  },
+  "confirmedOriginalClientFacts": [
+    {
+      "source": "HIDHandle.js",
+      "lines": [
+        422,
+        889,
+        895,
+        1224,
+        1228,
+        1647
+      ],
+      "fact": "Report ID8 with sendReport, one input/output report; outgoing body16"
+    },
+    {
+      "source": "HIDHandle.js",
+      "lines": [
+        1233,
+        1270
+      ],
+      "fact": "CID/MID/type at body9/10/11; type2/3 wired"
+    },
+    {
+      "source": "HIDHandle.js",
+      "lines": [
+        1505,
+        1510,
+        1982,
+        1984
+      ],
+      "fact": "Version query12; reply version body5/6"
+    },
+    {
+      "source": "HIDHandle.js",
+      "lines": [
+        1640,
+        1688
+      ],
+      "fact": "Response header matching; no demonstrated nonce echo validation"
+    },
+    {
+      "source": "native DLL",
+      "address": "0x10008fee",
+      "fact": "Windows endpoint selector interface1/collection5"
+    },
+    {
+      "source": "native DLL",
+      "address": "0x1000d650",
+      "fact": "CurrentDPI memory GET address4, length1"
+    }
+  ],
+  "unresolvedAdmission": [
+    "Actual normal HID Usage Page/Usage, full report descriptor bytes, collection tree and firmware-specific input/output items",
+    "Exact normal-firmware identity connected to a descriptor-admitted endpoint",
+    "Nonce echo or equivalent stale same-command response association",
+    "Real cancellation/drain behavior; injected quiesce is not device evidence",
+    "Terra four-stage activation/UI versus eight stored slots",
+    "Opaque encoded firmware payload not decoded; upgrade header is not runtime dispatcher proof"
+  ],
+  "fixture": {
+    "kind": "source-derived synthetic; not captured",
+    "memoryReplyBodyHex": "080001230211120000000000000000fc",
+    "versionReplyBodyHex": "12000000000221000000000000000018",
+    "sumWithId": 85
+  },
+  "validation": {
+    "combinedTests": {
+      "pass": 63,
+      "fail": 0,
+      "existing": 52,
+      "new": 11
+    },
+    "nativeOriginalVerifier": "passed",
+    "scopedEslint": {
+      "errors": 0,
+      "existingWarnings": 2
+    },
+    "explicitThreeEntryTypes": "passed"
+  },
+  "nextRoutes": [
+    "Decode one exact original firmware payload and recover descriptor plus dispatcher",
+    "If separately authorized, obtain exact descriptor and correlated read-only transactions for one firmware/batch; no hardware I/O occurred here"
+  ]
+}

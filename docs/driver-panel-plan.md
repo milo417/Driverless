@@ -22,7 +22,7 @@
 | `/docs` 文档 | 学习连接、解决问题 | 连接方法、权限、协议范围、贡献指南 |
 | `/app` 驱动面板 | 配置当前设备 | 连接、设备状态、性能、按键、宏、灯光、电源、设备信息；按实际能力显示 |
 
-当前 `/app` 已采用独立面板外壳，设备视图不渲染介绍站主导航；目录与指南仍可通过兼容 hash 入口访问，设备会话保持挂载。驱动页不使用营销区。目录连接沿用同一次用户点击中的 WebHID 选择，不能为页面跳转丢失浏览器所需的用户操作上下文。已有 hash 导航继续兼容；其 URL 不代表页面还应共享同一视觉职责。
+当前 `/app` 已采用独立面板外壳，设备视图不渲染介绍站主导航；目录与指南仍可通过兼容 hash 入口访问。设备会话由每台设备各自的会话所有者持有，不随视图挂载或卸载：切换内部页签、从目录连接、连接另一台设备都不会中断进行中的写入，返回后可以看到结果（见 [设备会话所有者](device-session-host.md)）。驱动页不使用营销区。目录连接沿用同一次用户点击中的 WebHID 选择，不能为页面跳转丢失浏览器所需的用户操作上下文。已有 hash 导航继续兼容；其 URL 不代表页面还应共享同一视觉职责。
 
 ### 面板结构
 
@@ -116,10 +116,12 @@ UI 不接受任意原始报告、寄存器号或 opcode。会话仍持有每家�
 | Logitech HID++：严格描述符与动态发现范围 | `2202` v0 的传感器 0 当前 X/Y 整组编辑和原始 LOD 档位；保留 `2201` DPI 与 `8060` 回报率 | X/Y 范围分别分页读取；普通 DPI 只改 X 并保留 Y/LOD。LOD 1/2/3 仅标低/中/高，不推测毫米。启用字段 raw0 不开放写入。见 [扩展 DPI](reverse-engineering/hidpp-extended-dpi.md) |
 | Finalmouse：ULX `361d:0100` 接收器，SLX `0300/0301` 接收器、`0310/0311` 有线 | LOD、Motion Sync、Bhop；ULX/SLX 接收器型号限定灯光，SLX 接收器独立 RGB；SLX 左右 Mechanical/Analog 与 0.01–0.40 mm TMR 行程 | ULX Bhop 需固件 ≥8.0.3；有线 SLX 不查询接收器灯。TMR 行程按每侧实际 MSP 分段换算并保留另一阈值、双侧 hysteresis/MSP。见 [高级、灯光与 TMR](reverse-engineering/finalmouse-advanced-controls.md) |
 | Razer Viper V4 Pro：`1532:00e5/00e6` | 已开启 Universal Lift Cutoff 时的 Low/Medium/High Smart Tracking 高度 | 必须读到 state=1、mode=1、height=0..2；只写高度并保留八个不透明校准字节，不开放启用或模式切换。见 [Smart Height](reverse-engineering/razer-product229-web-smart-height.md) |
-| Keychron M6：`3434:d060` 与严格配对身份的 `d029` | 五档 DPI 编辑、活动档、设备回报率表及 1–240 分钟休眠 | B4 字节 18 与 B5/B6 直接 GET 必须一致；原始 0/255 只隐藏休眠，其他控件继续保留该值。见 [M6 实现](reverse-engineering/keychron-m6-write-support.md) |
+| Keychron M6：`3434:d060` 与严格配对身份的 `d029` | 固定五档 DPI 整表、活动档、符合模式条件的回报率及 1–240 分钟休眠 | 状态字节 18 与独立休眠 GET 必须一致；原始 0/255 只隐藏休眠，其他操作保留该值。写入还须符合 GET02 元数据和模式条件；见 [协议修复](reverse-engineering/keychron-m6-status-repair-20261021.md)及[整表范围](reverse-engineering/keychron-m6-fixed-five-table-20261021.md)。 |
+| Keychron Nape Pro：`3434:0440` 与严格配对身份的 `d026` | 当前1–5档联动整表 | 五槽稳定可读才开放；逐档写入并核验完整配置，隐藏字保留，失败停止。见[整表契约](reverse-engineering/nape-fixed-table-20261021.md)。 |
+| Endgame report0：XM1r/OP1/OP1 RGB `3367:1903/1906/1905` | 固定四档联动整表 | 四槽均识别/启用/联动及原厂分段格点限定；隐藏Y和全部其他页保留。见[整表契约](reverse-engineering/endgame-fixed-four-table-20261021.md)。 |
 | Endgame OP1 `3367:1964` / XM2 v2 `3367:1980` | Motion Sync；OP1 1/2 mm LOD；XM2 普通模式 0.7–1.7 mm、Glass Mode 1/2 mm LOD | 完整 1024 字节配置事务只修改目标字节；XM2 模式/代码未知时隐藏 LOD。仍不虚构活动档或当前 DPI。见 [Endgame 实现](reverse-engineering/endgame-write-support.md) |
 | KO-ONE：`373e:006a` 有线，限定固件响应和 profile 1 | 六档 RGB、波纹/竞技/滚轮组、26 种固定动作与 93 个普通键盘用途 | 键盘修饰只允许 0/1/2/4/8，14 种媒体用途来自该型号菜单；`006b` 接收器不继承这些新增控件。见 [设置组](reverse-engineering/koone-basic-groups.md)、[按钮动作](reverse-engineering/koone-button-actions.md) |
-| Ninjutso Sora V2：六个鼠标端点、三个接收器端点 | Slam-Click 低/中/高三级，完整配置回读 | 等级 0/1/2 不是毫秒消抖；3950 LOD 使用来源支持的标称 0.7/1/2 mm，旧 3395 仍是低/中等级。System Mode 和角度的编码矛盾未被猜测补齐。见 [实现与来源](reverse-engineering/ninjutso-advanced-controls.md) |
+| Ninjutso Sora V2：六个鼠标端点、三个接收器端点 | 固定当前1–4档联动整表、50 DPI观察的逐档修复；Slam-Click低/中/高三级，完整配置回读 | 等级 0/1/2 不是毫秒消抖；3950 LOD 使用来源支持的标称 0.7/1/2 mm，旧 3395 仍是低/中等级。System Mode 和角度的编码矛盾未被猜测补齐。见 [实现与来源](reverse-engineering/ninjutso-advanced-controls.md) |
 | VGN F2 Master：`3554:fb56/fb57`、已映射 CID/MID | 消抖 0/1/2/4/8/10/15/20 ms、波纹修正 | 各写入只改变目标两字节校验对，未知内部身份不开放新增控件；ATK 不借用此消抖列表或 ripple 开关，继续保留原始字段。见 [ATK/VGN 实现](reverse-engineering/atk-vgn-write-support.md) |
 | LAMZU/WLMOUSE：原有 21 型号行、49 个精确端点 | 六档 RGB、波纹修正、独立 X/Y 开关及完整 DPI 表 | 按各型号允许五/六档；只有已知独立轴 flag=1 提供表编辑。关闭前须显式同步 X/Y 并应用，不暗中改写 Y；不能删掉当前活动档。见 [基础控件](reverse-engineering/compx-write-support.md)、[独立轴与来源](reverse-engineering/compx-dpi-axes.md) |
 | SteelSeries Rival 3：`1038:1824`、固件 0.81 | 活动 DPI 档切换 | 保留五个存储槽、档数、DCPI 和回报率；先验证完整当前配置，再保存并再次完整回读。未开放档数调整或 Aerox 3。见 [Rival 3 实现](reverse-engineering/steelseries-round2.md) |

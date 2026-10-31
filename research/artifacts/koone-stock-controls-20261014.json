@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-14",
+  "kind": "KO-ONE stock Hyper and independent DPI axes source evidence",
+  "authority": "original official panel bytes plus inert static inspection; third-party hyperdrako corroboration",
+  "hardwareAcceptance": false,
+  "sourceFiles": [
+    {
+      "path": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f"
+    },
+    {
+      "path": ".mouselab-local/official-web-full-20260909/koone/f635560f42de.js",
+      "sha256": "f635560f42de8e3cd44f671cab6e61b06e51288fde4138f6a41d9740870fb831"
+    },
+    {
+      "path": ".mouselab-local/official-web-full-20260909/koone/0b74c19fdbff.json",
+      "sha256": "0b74c19fdbffba0fd7a640ffc00e971677b4085841089f9855987c45ac5c1586"
+    }
+  ],
+  "originalMethodSlices": [
+    {
+      "method": "getHyperMode",
+      "source": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sourceSha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "startUtf8Byte": 1363590,
+      "endUtf8Byte": 1363928,
+      "sliceSha256": "70528eaed72ab9edee2ec0286901982b79449c5ebfb865f4b3ad58c89471ee0e"
+    },
+    {
+      "method": "setHyperMode",
+      "source": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sourceSha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "startUtf8Byte": 1363928,
+      "endUtf8Byte": 1364217,
+      "sliceSha256": "105bd2172608b4270cba1cce4d934ee8b365c307859d4ff29309dcb2707c0511"
+    },
+    {
+      "method": "getDPIXYOnOff",
+      "source": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sourceSha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "startUtf8Byte": 1361707,
+      "endUtf8Byte": 1362046,
+      "sliceSha256": "d8e971e8452b2c21ef2309d2735f75ab05ebc12bff4a02e7ff437d3c91e833b1"
+    },
+    {
+      "method": "setDPIXYOnOff",
+      "source": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sourceSha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "startUtf8Byte": 1362046,
+      "endUtf8Byte": 1362336,
+      "sliceSha256": "0d4832332bf27b11fe1520c13e9e831e341bc98e0ca16d9c3bb3303f59ad7e8e"
+    },
+    {
+      "method": "getSpeedEnable",
+      "source": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sourceSha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "startUtf8Byte": 1354958,
+      "endUtf8Byte": 1355216,
+      "sliceSha256": "56022b2bc6d2688da23001e309c57d0e00eed2f784e8fe9157a0fc3b518491f2"
+    },
+    {
+      "method": "setSpeedEnable",
+      "source": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sourceSha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "startUtf8Byte": 1355216,
+      "endUtf8Byte": 1355507,
+      "sliceSha256": "251eb2360804f6268dccf9b106f5a2ae94695143a559cb08abc724ff04669b4e"
+    },
+    {
+      "method": "getMicroSwitchEnable",
+      "source": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sourceSha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "startUtf8Byte": 1354668,
+      "endUtf8Byte": 1354958,
+      "sliceSha256": "8a405e794dd11d3a32b9e094645e1e39b73187535dd5a2cf91ae10214a992515"
+    },
+    {
+      "method": "setDPIStageInfo",
+      "source": ".mouselab-local/official-web-full-20260909/koone/0a01ddd146dc.js",
+      "sourceSha256": "0a01ddd146dcdbaad9cc4aa1dbe1b4f73487a306108500e6c91d8b2103c2db0f",
+      "startUtf8Byte": 1366894,
+      "endUtf8Byte": 1367220,
+      "sliceSha256": "5d5c009d8c403b7fcdea42a44574588f57a2639f6b51b8d014fcbc391b2b488c"
+    }
+  ],
+  "rea": {
+    "fullPanelParentEvidenceId": "ev_78dbd4dc42fe86439ad8dcca6016fbcc0b27099f282df0d4a86c7de72a6751ea",
+    "fullPanelCoverage": "partial; large-bundle semantic worker exhausted heap",
+    "exactMethodSlicesParentEvidenceId": "ev_cbad9a21aa9d580ebec013bcac0c840439f10aef6a1a38188e201e340c63490c",
+    "sliceCoverage": "8 JavaScript files parsed, 871 AST nodes, 0 parse failures; application complete within slices; 230 semantic unknowns remain",
+    "execution": "No vendor code executed"
+  },
+  "modelGate": {
+    "vendorId": "373e",
+    "productIds": [
+      "006a",
+      "006b"
+    ],
+    "target": 2,
+    "activeProfile": 1,
+    "modelMarker": [
+      0,
+      106
+    ],
+    "originalModelFields": {
+      "IsNewProtocol": "1",
+      "HyperModeEnable": "1",
+      "DPIXYEnable": "1"
+    }
+  },
+  "implemented": [
+    {
+      "id": "hyperMode",
+      "group": 1,
+      "readCommand": 139,
+      "writeCommand": 11,
+      "length": 2,
+      "payload": [
+        "profile=1",
+        "enabled=0|1"
+      ],
+      "constraint": "Original panel yt() disables Hyper at raw polling values32/64/128 (2000/4000/8000 Hz). Host exposes only <=1000Hz and requires disabling known Hyper before increasing above1000Hz."
+    },
+    {
+      "id": "dpiAxes",
+      "group": 1,
+      "readCommand": 141,
+      "writeCommand": 13,
+      "length": 2,
+      "payload": [
+        "profile=1",
+        "independent=0|1"
+      ],
+      "constraint": "Independent axes expose full table editor at current stage count; scalar active/inactive edits preserve stored Y; disable requires every stage x==y."
+    },
+    {
+      "id": "independentDpiTable",
+      "group": 1,
+      "writeCommand": 1,
+      "length": 26,
+      "payload": [
+        "profile=1",
+        "existingStageCount",
+        "existingStageCount pairs of big-endian uint16 X/Y"
+      ],
+      "constraint": "Only1..5 existing stages;50 DPI grid; sensor-dependent maximum26000/30000; preserve active slot and existing count; caller arrays copied before queueing. Six-stage snapshots retain telemetry and unrelated settings but no DPI write capabilities."
+    }
+  ],
+  "safety": [
+    "Unsupported/unfamiliar optional replies preserved verbatim and only their controls omitted",
+    "Strict ready-reply target/group/command/length/profile validation",
+    "Existing profile1 model gate retained; no firmware-version pin added",
+    "Explicit complete numeric setting fields and write consent",
+    "Fresh complete snapshot compared with invocation snapshot",
+    "Every raw sibling participates in preflight and full post-readback",
+    "ACK alone does not prove success; no automatic repair SET",
+    "Queued stale edits fail before write",
+    "No-op requests still preflight but issue no SET",
+    "Unknown or unsupported axis mode with any unequal stored pair hides scalar DPI; active and inactive DPI setters reject before I/O. Unknown mode with all pairs equal retains explicit linked legacy edits.",
+    "KO-ONE table writes are restricted to1..5 stages. More than five stages preserve raw telemetry and other settings while hiding scalar/table/active-stage controls; all three scalar/stage write paths and table writes guard count before queueing and in fresh preflight."
+  ],
+  "corroboration": {
+    "path": ".mouselab-local/hyperdrako-inspection-20261014/source/ko1_cfg.py",
+    "sha256": "3afb03f1a88ec5c8f08a2f819c3696d90b10437e462b990c4928cf34110ceeaf",
+    "use": "BOOLS Hyper and dpi-xy command numbers match original panel; no hardware acceptance or new stock capability inferred"
+  },
+  "deferred": [
+    {
+      "id": "speedClick",
+      "known": "Original getSpeedEnable g0/9A and setSpeedEnable g0/1A length3; original UI explicitly maps flag1 left and flag2 right",
+      "gap": "Original UI also queries g0/95 length8 getMicroSwitchEnable and disables each corresponding value2. Complete response domains and stock/native capability acceptance are not established for all supported variants; no control or write added."
+    },
+    {
+      "id": "otherProfiles",
+      "gap": "Profile2/3 stock UI existence and global macro reference reads do not complete indexing/write acceptance across every settings family. Existing active profile0/read-only and profile1/write gate retained."
+    },
+    {
+      "id": "hyperdrakoExtensions",
+      "gap": "Custom FPS/phase-lock/debounce/telemetry/sensor-poke commands are third-party firmware extensions. No generic stock support inferred."
+    }
+  ],
+  "validation": {
+    "testFile": "tests/hid-koone-stock-controls.test.mjs",
+    "legacyTargeted": {
+      "passed": 3,
+      "failed": 0
+    },
+    "scopedEslint": "passed",
+    "hardwareIO": false,
+    "flashing": false,
+    "downloadedSoftwareExecution": false,
+    "newSynthetic": {
+      "passed": 12,
+      "failed": 0,
+      "durationMs": 56020.258875
+    },
+    "unknownAxesRegression": {
+      "passed": 2,
+      "failed": 0,
+      "durationMs": 12685.244,
+      "testNamePattern": "unknown axis mode"
+    },
+    "fiveStageRegression": {
+      "passed": 3,
+      "failed": 0,
+      "durationMs": 18573.39975,
+      "testNamePattern": "encoder accepts five|six-stage KO-ONE|five-stage snapshot becomes six",
+      "cases": "Encoder5/6 bound;6stage linked/independent snapshots,includingoffgrid512 sixthpair;zeroIOsetterguards;unrelatedHyperwrite;freshpreflightcountsforallfourDPIsetterpaths"
+    },
+    "legacyFixtureRepair": {
+      "scope": "tests/hid-koone.test.mjs only; production runtime frozen",
+      "customCaptureReplayPeer": "Added source-only unsupported replies for optional group1 commands0x8b/0x8d; no captured bytes changed.",
+      "receiverStageScenarios": "Eight independently authored receiver vectors explicitly set synthetic linked-axis mode0, preserving their existing target-X/Y paired scalar writes and all original assertions. Axis state lives on the synthetic peer rather than in captured data.",
+      "default": "Unspecified axis mode remains unsupported. Unknown-axis and six-stage production fail-closed guards remain unchanged."
+    },
+    "completeKooneSuites": {
+      "command": "node --test tests/hid-koone.test.mjs tests/hid-koone-stock-controls.test.mjs",
+      "passed": 122,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "legacyPassed": 105,
+      "stockControlsPassed": 17,
+      "durationMs": 743281.09275,
+      "log": ".mouselab-local/firmware-mining-20261014/koone-controls/koone-fixture-repair-complete.log",
+      "logSha256": "af40d6f9351136831ecc273736e7838daf3a67831b4b61f74a592d2bca99d480",
+      "runtimeSha256": "3dacc69a60a7661a89154bd478e9c0579f2b3be31774a625b2487942fce101e4",
+      "testFiles": [
+        {
+          "path": "tests/hid-koone.test.mjs",
+          "sha256": "67f3a34aff1deb24b4257fea266f8b5f1385ea030980d9cc9c62a9191ea45fcc"
+        },
+        {
+          "path": "tests/hid-koone-stock-controls.test.mjs",
+          "sha256": "27d57e35caf4e8899260661d8c3531581c37891c4ceb1e70d86b81c74186ae55"
+        }
+      ],
+      "scopedEslint": "passed; tests/hid-koone.test.mjs",
+      "diffWhitespace": "passed",
+      "coverageScope": "Complete KO-ONE legacy and new stock-controls suites after fixture-only repair; not a single green rerun of the entire project verifier."
+    }
+  },
+  "nativeCorroboration": {
+    "report": "docs/reverse-engineering/koone-firmware-mining-20261014.md",
+    "artifact": "research/artifacts/koone-firmware-mining-20261014.json",
+    "localEvidence": ".mouselab-local/firmware-mining-20261014/koone-native/rea-v8m-dispatch.json",
+    "evidenceId": "ev_4b58688b77240817b2fe27a3e2661ed5d14e4e3b4be3edec07f289275e917f9b",
+    "entry": "FUN_0e06ee3c",
+    "hexSha256": "fd5bc42050cfc26d5e415fe208dd44560ed09ffe512a030f870a546459ae95d6",
+    "derivedElfSha256": "95c922d67d629bf86f148e72251aeb19d162174385d21a99898065a162448150",
+    "facts": "Stock group1 GET8B/8D and SET0B/0D use profile stride0xD6 and the same Boolean storage at23006547/23006548. Dispatcher FUN_0e0701f8 establishes group1->0e06ee3c and group0->0e06fc50.",
+    "limitations": "Inert static native observations; not live hardware acceptance.",
+    "tableBounds": {
+      "evidenceId": "ev_4b58688b77240817b2fe27a3e2661ed5d14e4e3b4be3edec07f289275e917f9b",
+      "assemblyRange": "0x0e06ef6c..0x0e06f03e",
+      "countClamp": "cmp r7,#5 at0x0e06ef80; mov.cs r2,#5 at0x0e06ef88 stores clamped count but loops over original r7",
+      "profileStride": "0xd6",
+      "profile1Storage": {
+        "count": "0x2300652d",
+        "activeStage": "0x2300652e",
+        "firstX": "0x2300652f",
+        "firstY": "0x23006531",
+        "sixthX": "0x23006543",
+        "sixthY": "0x23006545"
+      },
+      "overlap": "Sixth pair overwrites polling0x23006543, motionSync0x23006544, angle0x23006545, ripple0x23006546",
+      "scope": "Only the KO-ONE-specific encoder/session is narrowed; no generic CompX or other protocol limit changed.",
+      "decoderScope": "Only6stage replies that pass existing structure/profile/nonzero checks retain telemetry and unrelated capabilities. Zero/malformed replies retain existing rejection; shared decoder is unchanged."
+    }
+  }
+}

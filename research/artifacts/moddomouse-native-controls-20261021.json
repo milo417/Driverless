@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "kind": "moddomouse-native-controls-static-evidence",
+  "auditedOn": "2026-10-21",
+  "adapterId": "moddomouse-config",
+  "method": "Fixed-original SHA-256/length checks against retained manifest, literal text assertions, byte-span fingerprints; no vendor evaluation or hardware I/O.",
+  "verification": {
+    "status": "pass",
+    "originalFiles": 6,
+    "staticChecks": 25,
+    "hardwareVerified": false,
+    "vendorCodeExecuted": false
+  },
+  "acquisitionManifest": {
+    "path": "output/reviews/oem-expansion-20260912/moddomouse/SOURCES.json",
+    "sha256": "5e483064ac8025b3d08222bad2e65bd66f92abcc2f0c3c0045f6b308ee1d2c30"
+  },
+  "originals": [
+    {
+      "key": "main",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/3f923ae93c354a59-main.js",
+      "sourceUrl": "https://moddo.app/js/main.js",
+      "bytes": 69317,
+      "sha256": "3f923ae93c354a592cfa6e02378f5f56515f3e10627df7da8d15445e9118624f",
+      "spans": [
+        {
+          "startLine": 48,
+          "endLine": 80,
+          "byteStart": 1459,
+          "byteEndExclusive": 2521,
+          "sha256": "8a68f6fa7dc2cdb057b5ed3e902e65f9646739d173685d1476830984f101246e"
+        },
+        {
+          "startLine": 104,
+          "endLine": 125,
+          "byteStart": 3406,
+          "byteEndExclusive": 4187,
+          "sha256": "fed04946c5de13c36edaa0a80b3e258b310b27a4350cbc4e02df360886a8402b"
+        },
+        {
+          "startLine": 577,
+          "endLine": 593,
+          "byteStart": 20675,
+          "byteEndExclusive": 21295,
+          "sha256": "969f520ae3545cc5ed2831ea205cf1d9a2da0dd4bf4d2f1155d0f604cefe863c"
+        },
+        {
+          "startLine": 745,
+          "endLine": 758,
+          "byteStart": 27213,
+          "byteEndExclusive": 27600,
+          "sha256": "24db8db0b9107baf36b49adbf2fa2cad289c2fd4aa34f35bdfc95f8ceae86b8d"
+        },
+        {
+          "startLine": 965,
+          "endLine": 1003,
+          "byteStart": 35985,
+          "byteEndExclusive": 37700,
+          "sha256": "8279ee451b65cc58f29f14dd90009af3c2a7dbe087972ad18f07fb685479713d"
+        },
+        {
+          "startLine": 1033,
+          "endLine": 1060,
+          "byteStart": 38670,
+          "byteEndExclusive": 39803,
+          "sha256": "c8ac8f774830584603bd065c2e43eabf6990086d7ed5de3c73f5e8eb33c4ec91"
+        },
+        {
+          "startLine": 1167,
+          "endLine": 1192,
+          "byteStart": 43367,
+          "byteEndExclusive": 44563,
+          "sha256": "9221304ae33823b0c1d1a22b8e6fc166ce6e021e2caa03a01dfe5e6908c68bf3"
+        }
+      ]
+    },
+    {
+      "key": "profiles",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/e33ad0c0b37b02b5-deviceProfiles.js",
+      "sourceUrl": "https://moddo.app/js/deviceProfiles.js",
+      "bytes": 3247,
+      "sha256": "e33ad0c0b37b02b500136ec8768756fe0517a61f6488cf77b452e15a5b9b0460",
+      "spans": [
+        {
+          "startLine": 27,
+          "endLine": 65,
+          "byteStart": 725,
+          "byteEndExclusive": 2181,
+          "sha256": "6a704cf12d70d5ac23d404a9a09977c1817f8aa16a0842818bc79c96505ca320"
+        }
+      ]
+    },
+    {
+      "key": "templates",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/ea8f7e38e434a8e6-templates.js",
+      "sourceUrl": "https://moddo.app/js/templates.js",
+      "bytes": 6388,
+      "sha256": "ea8f7e38e434a8e618e84c1c8c8eaae1e6b5140525e7be185d55a6d731fa84ef",
+      "spans": [
+        {
+          "startLine": 45,
+          "endLine": 69,
+          "byteStart": 2263,
+          "byteEndExclusive": 3199,
+          "sha256": "c5d75224b8e2098d63679098e06cbe25fa5665ab9c793b678ebadcaf7069a6d9"
+        }
+      ]
+    },
+    {
+      "key": "firmware",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/31b2bdcd3cbca730-firmware.js",
+      "sourceUrl": "https://moddo.app/js/firmware.js",
+      "bytes": 40188,
+      "sha256": "31b2bdcd3cbca73077e6d455ffc0dbdd1fccce9084519f42a6881e33f44afe82",
+      "spans": [
+        {
+          "startLine": 10,
+          "endLine": 13,
+          "byteStart": 401,
+          "byteEndExclusive": 508,
+          "sha256": "27acfed4fcf9cefb3068f3797cdfbb13e5b055f312917d7c24c49c40bf1e765e"
+        },
+        {
+          "startLine": 48,
+          "endLine": 92,
+          "byteStart": 1804,
+          "byteEndExclusive": 3053,
+          "sha256": "2601a7dab4c970233b0e6e1158e14e8e6891b3acc814944d9337f58af79562c7"
+        },
+        {
+          "startLine": 154,
+          "endLine": 198,
+          "byteStart": 5572,
+          "byteEndExclusive": 7763,
+          "sha256": "db2364d20ac84fe8d3feece8ea55725396a831c05f4f08aa2bb1c35590cba145"
+        },
+        {
+          "startLine": 248,
+          "endLine": 252,
+          "byteStart": 10539,
+          "byteEndExclusive": 10868,
+          "sha256": "e28f09c6f8de66b04d241ef3f74a38ba90b3548a3b668d597457125a7d341a65"
+        },
+        {
+          "startLine": 372,
+          "endLine": 380,
+          "byteStart": 17539,
+          "byteEndExclusive": 18135,
+          "sha256": "881b8558f0064963892cc794046e4d0b5a085d552eccbe2dccca900dbfe0a24d"
+        }
+      ]
+    },
+    {
+      "key": "keymap",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/02fb71bf74f70af2-keymap.js",
+      "sourceUrl": "https://moddo.app/js/keymap.js",
+      "bytes": 12993,
+      "sha256": "02fb71bf74f70af2ad0d5325a5f8145c6c67f55afb82746c3c6c92901fb03034",
+      "spans": [
+        {
+          "startLine": 22,
+          "endLine": 43,
+          "byteStart": 509,
+          "byteEndExclusive": 1304,
+          "sha256": "e9497ac549d8086c4de5f965e7bc2f891be77d69c706d61b51ae597f10d544ee"
+        }
+      ]
+    },
+    {
+      "key": "udev",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/78acaf520e087f7a-55-moddo-hid.rules",
+      "sourceUrl": "https://moddo.app/assets/files/55-moddo-hid.rules",
+      "bytes": 728,
+      "sha256": "78acaf520e087f7a25ffedcdb5253c1464afec2ac9e3197f647c052f3953aef3",
+      "spans": [
+        {
+          "startLine": 1,
+          "endLine": 12,
+          "byteStart": 0,
+          "byteEndExclusive": 728,
+          "sha256": "78acaf520e087f7a25ffedcdb5253c1464afec2ac9e3197f647c052f3953aef3"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "selector",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Original WebHID filter: VID2fe3 and usage00ff:1/2; no PID role mapping."
+    },
+    {
+      "id": "feature-identifiers",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Used Feature IDs3/2/10/13 are explicit constants."
+    },
+    {
+      "id": "config-offsets",
+      "original": "main",
+      "passed": true,
+      "interpretation": "All11 ordinary configuration bytes have explicit offsets."
+    },
+    {
+      "id": "axis-masks",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Only low3 invert/swap flag bits are interpreted; higher bits must be preserved."
+    },
+    {
+      "id": "config-get-prefix",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Source GET reader skips numbered report ID byte. Production additionally respects DataView offsets."
+    },
+    {
+      "id": "config-get-layout",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Polling/DPI are unsigned16LE; angle is signed16LE."
+    },
+    {
+      "id": "config-set-size",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Ordinary SET is11 payload bytes excluding report ID; no separate save is in this path."
+    },
+    {
+      "id": "config-set-widths",
+      "original": "main",
+      "passed": true,
+      "interpretation": "SET agrees with GET scalar endianness and signed angle width."
+    },
+    {
+      "id": "moddo-profile-ranges",
+      "original": "profiles",
+      "passed": true,
+      "interpretation": "moddoMOUSE-specific ranges; unknown/Titan defaults do not establish mouse capability."
+    },
+    {
+      "id": "polling-hz",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Native UI labels polling values in Hz."
+    },
+    {
+      "id": "lod-mm",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Native UI explicitly labels LOD values1/2 in millimeters."
+    },
+    {
+      "id": "click-get-prefix",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Feature13 numbered GET has5options plus10key bytes. Only read/preservation is admitted."
+    },
+    {
+      "id": "click-payload-size",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Native click serializer independently establishes15-byte payload, not a physical button count claim."
+    },
+    {
+      "id": "click-option-order",
+      "original": "templates",
+      "passed": true,
+      "interpretation": "Click image order is source-backed; current physical adapter exposes no mapping writer."
+    },
+    {
+      "id": "expansion-get-prefix",
+      "original": "keymap",
+      "passed": true,
+      "interpretation": "Feature10 numbered GET reads128bytes after prefix:64front and64back."
+    },
+    {
+      "id": "expansion-payload-size",
+      "original": "keymap",
+      "passed": true,
+      "interpretation": "Native serializer independently establishes128-byte expansion image; physical adapter only preserves it."
+    },
+    {
+      "id": "identity-prefix-and-versions",
+      "original": "firmware",
+      "passed": true,
+      "interpretation": "Feature3 skips report prefix and reads four receiver + four mouse version bytes."
+    },
+    {
+      "id": "identity-product-words",
+      "original": "firmware",
+      "passed": true,
+      "interpretation": "Product words are32-bit little-endian, distinct from USB PID."
+    },
+    {
+      "id": "identity-optional-tail",
+      "original": "firmware",
+      "passed": true,
+      "interpretation": "Offsets16/17 board minima,18..21 big-endian pairID,22extraInfo; source tail fields are optional. Exact23 is a narrower project gate."
+    },
+    {
+      "id": "identity-product-category",
+      "original": "firmware",
+      "passed": true,
+      "interpretation": "Mouse categorya001 maps to moddoMOUSE."
+    },
+    {
+      "id": "identity-receiver-category",
+      "original": "firmware",
+      "passed": true,
+      "interpretation": "Receiver categorya002 is separately identified in original board mapping."
+    },
+    {
+      "id": "identity-board-fields",
+      "original": "firmware",
+      "passed": true,
+      "interpretation": "Full product word carries category and PCB major/minor."
+    },
+    {
+      "id": "identity-sleep-flag",
+      "original": "firmware",
+      "passed": true,
+      "interpretation": "Zero mouse version means absent; extraInfo byte22 bit0 means deep sleep."
+    },
+    {
+      "id": "click-only-version-gate",
+      "original": "main",
+      "passed": true,
+      "interpretation": "Original minimum version applies to click assignment; it does not prove every1.x ordinary configuration layout."
+    },
+    {
+      "id": "udev-usb-candidates",
+      "original": "udev",
+      "passed": true,
+      "interpretation": "udev documents USB access candidates0001/0002 without assigning mouse/receiver roles."
+    }
+  ],
+  "channel": {
+    "usbCandidates": [
+      {
+        "vendorId": "2fe3",
+        "productId": "0001"
+      },
+      {
+        "vendorId": "2fe3",
+        "productId": "0002"
+      }
+    ],
+    "connection": "unknown",
+    "rootUsagePage": "00ff",
+    "rootUsages": [
+      1,
+      2
+    ],
+    "descriptorEvidence": "Request-derived used-channel constraints checked against live WebHID collections. No retained complete HID descriptor or device capture is claimed.",
+    "featurePayloadBytes": {
+      "2": 11,
+      "3": 23,
+      "10": 128,
+      "13": 15
+    },
+    "getIncludesNumberedPrefix": true,
+    "setIncludesNumberedPrefix": false,
+    "gate": "All required Features in one top-level vendor collection; duplicate relevant Features, wrong lengths/usages or nested used channels reject. Unrelated native report IDs may coexist."
+  },
+  "configLayout": [
+    {
+      "offset": 0,
+      "bytes": 2,
+      "field": "polling",
+      "encoding": "uint16LE",
+      "units": "Hz",
+      "values": [
+        125,
+        250,
+        500,
+        1000
+      ]
+    },
+    {
+      "offset": 2,
+      "bytes": 1,
+      "field": "lift",
+      "encoding": "uint8",
+      "units": "mm",
+      "values": [
+        1,
+        2
+      ]
+    },
+    {
+      "offset": 3,
+      "bytes": 2,
+      "field": "dpiX",
+      "encoding": "uint16LE",
+      "min": 50,
+      "max": 26000,
+      "step": 50
+    },
+    {
+      "offset": 5,
+      "bytes": 2,
+      "field": "dpiY",
+      "encoding": "uint16LE",
+      "min": 50,
+      "max": 26000,
+      "step": 50
+    },
+    {
+      "offset": 7,
+      "bytes": 1,
+      "field": "axisTransform",
+      "encoding": "uint8",
+      "masks": {
+        "invertX": 1,
+        "invertY": 2,
+        "swapXY": 4
+      },
+      "preserveMask": 248
+    },
+    {
+      "offset": 8,
+      "bytes": 2,
+      "field": "angle",
+      "encoding": "int16LE",
+      "units": "degrees",
+      "min": -30,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "offset": 10,
+      "bytes": 1,
+      "field": "deepSleepTimeout",
+      "encoding": "uint8",
+      "runtimeAction": "preserve raw byte; no writer exposed"
+    }
+  ],
+  "identity": {
+    "fullPayloadBytes": 23,
+    "receiverVersion": [
+      0,
+      4
+    ],
+    "mouseVersion": [
+      4,
+      8
+    ],
+    "receiverProductUint32LE": 8,
+    "mouseProductUint32LE": 12,
+    "minimumBoardBytes": [
+      16,
+      17
+    ],
+    "pairIdUint32BE": 18,
+    "extraInfo": 22,
+    "sleepMask": 1,
+    "mouseCategory": "a001",
+    "presentReceiverCategory": "a002",
+    "gate": "Mouse version nonzero, allowed categories, awake, exact full identity repeated. Product/PCB/versions/pair/minimum-board/extra bytes all compared.",
+    "writePolicy": "Mouse major 1 and receiver major 1 when present. Conservative application policy, not proof of every1.x firmware, board or model compatibility. Other major versions are read-only."
+  },
+  "runtime": {
+    "source": "lib/protocols/moddomouse-native-session.ts",
+    "captureSequence": [
+      3,
+      2,
+      13,
+      10,
+      3,
+      3,
+      2,
+      13,
+      10,
+      3
+    ],
+    "writes": [
+      "Feature2 ordinary11-byte configuration only"
+    ],
+    "setters": [
+      "DPI",
+      "polling",
+      "LOD",
+      "angle tuning",
+      "moddo-dpi-axes{x,y}",
+      "moddo-axis-transform{invertX,invertY,swapXY}"
+    ],
+    "preservation": "Scalar DPI preserves splitY; equal axes remain coupled. Preserve reserved flags, sleep byte, click and expansion images. Full independent snapshots before and after SET; no optimistic success.",
+    "excluded": [
+      "mapping writes",
+      "expansion writes",
+      "acceleration",
+      "battery",
+      "sleep writes",
+      "wireless scan/power-off",
+      "pairing",
+      "firmware operations"
+    ],
+    "tests": {
+      "path": "tests/hid-moddomouse-native.test.mjs",
+      "fixture": "tests/helpers/moddomouse-native-device.mjs",
+      "passed": 72,
+      "resultKind": "independent source-derived synthetic tests; not hardware acceptance"
+    }
+  },
+  "limitations": [
+    "No hardware I/O, vendor code execution, complete descriptor capture, firmware execution or persistence testing.",
+    "No proof of every1.x firmware/PCB combination; policy and observed byte gates remain explicit.",
+    "Independent readback does not prove power-cycle persistence or device-side atomic compare-and-set.",
+    "USB PID access rules do not identify mouse/receiver roles or prove BLE WebHID capability."
+  ],
+  "reproduction": "node .mouselab-local/strengthen-goal-20261021/moddo/verify-source.mjs --check"
+}

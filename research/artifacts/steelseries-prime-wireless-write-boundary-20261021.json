@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-21",
+  "status": "source reviewed; writer not admitted",
+  "productId": "1038:1842",
+  "hardwareVerified": false,
+  "scope": "ordinary Prime Wireless mouse firmware 1.1.7; receiver excluded",
+  "originalSha256": "e4eb77a2ddc207a68691e17f670febe52b5da6aa37c89dadfceda505ce89964a",
+  "checks": {
+    "static": 52,
+    "originalSpans": 44,
+    "conditionalWitnesses": 10,
+    "parentReproduced": true
+  },
+  "releaseManifest": ".mouselab-local/strengthen-goal-20261021/prime-wireless-write-admission/release.json",
+  "releaseSha256": "e7489388c8982ef140937c0c4266a00dc608e644e819fc9290988027c6734624",
+  "reportSha256": "d918fed0c69e8bcebf7ef94393ca4ce276397ab730b14011af614af11794cce6",
+  "verifierSha256": "8611b627d5efd0f3bd4a536635a61b21b85fe9c9732f88a0b05312b7dae25bb9",
+  "findings": [
+    "0x91 selector1 zeroes 68 configuration payload bytes and installs defaults; it is a reset, not a pure GET",
+    "0x11 selector1 saves configuration file6: 76 bytes including an 8-byte header and 68-byte payload",
+    "Current core getters expose eight of the 68 configuration payload bytes; no complete live save-record observation is qualified",
+    "File GET0x83 permits file8 and stored data; it does not expose live RAM or configuration file6",
+    "SET acknowledgement zero confirms queue admission, not callback result or completion",
+    "Callbacks use shared request scratch and a separate queue; reachable overwrite ordering was not proved",
+    "Batch callback can conditionally preserve earlier partial mutations if a later operation fails",
+    "Polling acknowledgement byte2 copies request byte2; it does not independently establish a reset decision"
+  ],
+  "runtime": "unchanged read-only allowlist 90/AB/AC/AD/AE; no reset, save or settings write added",
+  "bounds": [
+    "Static original-byte analysis and self-written conditional byte-array witnesses only",
+    "No firmware, vendor, emulator or hardware execution",
+    "No observed race, physical persistence or image-authentication claim"
+  ]
+}

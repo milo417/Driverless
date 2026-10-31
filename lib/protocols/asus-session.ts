@@ -1,15 +1,12 @@
+export { matchAsusAdapter } from './asus-match';
 import type {HidApi,HidDevice} from '../hid';
-import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
 import {createHidCloser} from './hid-close';
-import {ASUS_GHELPER_SOURCE,ASUS_KERIS_INTERFACE_SOURCE,ASUS_LIBRATBAG_SOURCE,asusWiredCandidate,type AsusCandidate} from './asus-candidates';
-import {ASUS_DEBOUNCE_MS,ASUS_POLLING_RATES,asusActiveStagePacket,asusAngleSnappingPacket,asusDebouncePacket,asusDpiPacket,asusRatePacket,asusReadPacket,asusReply,asusSavePacket,decodeAsusProfile,decodeAsusSettings,validAsusDpi,type AsusProfile,type AsusSettings} from './asus-codec';
+import { asusWiredCandidate, type AsusCandidate } from './asus-candidates';
+import {ASUS_DEBOUNCE_MS,ASUS_POLLING_RATES,asusActiveStagePacket,asusAngleSnappingPacket,asusDebouncePacket,asusDpiPacket,asusDpiTablePackets,asusRatePacket,asusReadPacket,asusReply,asusSavePacket,decodeAsusProfile,decodeAsusSettings,validAsusDpi,type AsusProfile,type AsusSettings} from './asus-codec';
 
 interface OutputDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>}
 export interface AsusSessionOptions extends MouseSessionOptions {settleAfterSaveMs?:number}
-export function matchAsusAdapter(device:HidDevice):RuntimeAdapterMatch|null {
-  const row=asusWiredCandidate(device);
-  return row?{adapterId:'asus-wired-config',vendorId:row.vendorId,productId:row.productId,model:row.model,connection:'wired',hardwareVerified:false,writeMode:'experimental-device',evidence:[ASUS_LIBRATBAG_SOURCE,ASUS_GHELPER_SOURCE,...(row.productId===0x195c?[ASUS_KERIS_INTERFACE_SOURCE]:[])]}:null;
-}
 interface Snapshot {profile:AsusProfile;settings:AsusSettings}
 interface Pending {request:Uint8Array;resolve(bytes:Uint8Array<ArrayBuffer>):void;reject(error:Error):void;timer:ReturnType<typeof setTimeout>}
 class AsusReadTimeout extends Error {}
@@ -106,6 +103,7 @@ class AsusSession extends EventTarget implements MouseSession {
     const stages=snapshot.settings.stages,active=snapshot.profile.activeStage,limits={min:100,max:this.candidate.dpiMax,step:100,axes:'xy' as const};
     const state:DeviceRuntimeState={adapterId:'asus-wired-config',model:this.candidate.model,protocolVersion:'ASUS wired 12/51 configuration',connection:'wired',settingsTarget:`asus:${this.candidate.productId}:${snapshot.profile.profile}`,hardwareVerified:false,writeMode:'experimental-device',
       pollingRate:{current:snapshot.settings.rate,options:[...ASUS_POLLING_RATES]},
+      dpiTable:{min:100,max:this.candidate.dpiMax,step:100,minStages:this.candidate.dpiCount,maxStages:this.candidate.dpiCount,axes:'linked'},
       telemetry:{activeProfile:snapshot.profile.profile+1,dpiStages:stages.map(value=>({x:value,y:value})),pollingRateHz:snapshot.settings.rate,firmware:snapshot.profile.primary.join('.')}};
     if(active!==null){
       state.dpi={...limits,current:stages[active-1],editableStages:stages.map((_,index)=>index+1)};state.telemetry!.dpiX=stages[active-1];state.telemetry!.dpiY=stages[active-1];state.telemetry!.activeStage=active;
@@ -113,7 +111,7 @@ class AsusSession extends EventTarget implements MouseSession {
     }else state.dpiStageControls={...limits,stages:stages.map((value,index)=>({stage:index+1,value}))};
     if(snapshot.settings.angleSnapping!==undefined)state.angleSnapping={current:snapshot.settings.angleSnapping};
     if(snapshot.settings.debounceMs!==undefined)state.debounce={current:snapshot.settings.debounceMs,min:12,max:32,step:4,values:[...ASUS_DEBOUNCE_MS]};
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected();return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
     if(!this.owned){
@@ -123,18 +121,20 @@ class AsusSession extends EventTarget implements MouseSession {
     return this.publish(await this.snapshot());
   });}
   read():Promise<DeviceRuntimeState>{return this.enqueue(async()=>this.publish(await this.snapshot()));}
-  private mutate(change:(expected:Snapshot)=>Uint8Array<ArrayBuffer>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+  private mutate(change:(expected:Snapshot)=>Uint8Array<ArrayBuffer>|Uint8Array<ArrayBuffer>[],consent?:{confirm:true},preserveActive=false):Promise<DeviceRuntimeState>{
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm ASUS settings writes first.'));
     const displayed=this.displayed?snapshotKey(this.displayed):undefined;
     return this.enqueue(async()=>{
       this.connected();if(!displayed||!this.displayed||this.refreshRequired||snapshotKey(this.displayed)!==displayed)throw new AsusStaleState('Refresh ASUS configuration before applying this edit.');
       const before=await this.snapshot();if(snapshotKey(before)!==displayed)throw new AsusStaleState('ASUS settings changed since they were displayed. Refresh before editing.');
-      const expected=structuredClone(before),packet=change(expected);if(snapshotKey(expected)===snapshotKey(before))return this.publish(before);
-      // Native implementations require one field SET followed by one SAVE.
-      // Each command is sent once. ACKs only synchronize; independent GETs below
-      // verify the actual fields. A profile change prevents saving another bank.
-      await this.exchange(packet);
-      if(profileIdentityKey(await this.profile())!==profileIdentityKey(expected.profile))throw new Error('ASUS profile changed during the edit. The save was not sent. Reconnect to inspect the mouse.');
+      const expected=structuredClone(before),packets=change(expected);if(snapshotKey(expected)===snapshotKey(before))return this.publish(before);
+      // Pinned libratbag saves all dirty stage fields before one profile SAVE.
+      // ACKs synchronize only; full independent GETs below verify every byte.
+      for(const packet of Array.isArray(packets)?packets:[packets]){
+        await this.exchange(packet);
+        const profile=await this.profile();
+        if(profileIdentityKey(profile)!==profileIdentityKey(expected.profile)||preserveActive&&profile.activeStage!==before.profile.activeStage)throw new Error('ASUS profile or active DPI stage changed during the edit. The save was not sent. Reconnect to inspect the mouse.');
+      }
       await this.exchange(asusSavePacket());await this.delay();
       let after:Snapshot;
       try{after=await this.snapshot();}catch{throw new Error('ASUS configuration could not be verified after saving. Reconnect to inspect the mouse.');}
@@ -150,6 +150,19 @@ class AsusSession extends EventTarget implements MouseSession {
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi(value,undefined,consent);}
   setDpiStage(stage:number,value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.dpi(value,stage,consent);}
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    let packets:Uint8Array<ArrayBuffer>[];
+    try{packets=asusDpiTablePackets(stages,this.candidate);}catch(error){return Promise.reject(error);}
+    // Encode before queuing so caller mutation cannot rewrite an authorized edit.
+    return this.mutate(expected=>{
+      const view=new DataView(expected.settings.raw.buffer);
+      return packets.filter((packet,index)=>{
+        const value=(packet[4]|packet[5]<<8)+1;
+        if(expected.settings.stages[index]===value*100)return false;
+        view.setUint16(4+index*2,value-1,true);expected.settings.stages[index]=value*100;return true;
+      });
+    },consent,true);
+  }
   setPollingRate(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
     if(!ASUS_POLLING_RATES.includes(value))return Promise.reject(new Error('Unsupported ASUS polling rate.'));
     return this.mutate(expected=>{const packet=asusRatePacket(value,this.candidate);new DataView(expected.settings.raw.buffer).setUint16(4+this.candidate.dpiCount*2,ASUS_POLLING_RATES.indexOf(value),true);expected.settings.rate=value;return packet;},consent);

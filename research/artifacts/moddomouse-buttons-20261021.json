@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "kind": "moddomouse-physical-mouse-buttons-evidence",
+  "auditedOn": "2026-10-21",
+  "status": "implemented-source-and-synthetic-validation",
+  "adapterId": "moddomouse-config",
+  "scope": "Feature13 mouse actions1..5 on known current mouse rows for live categorya001 moddoMOUSE only. Keyboard and unknown current rows cannot be replaced.",
+  "method": "Pinned retained-original hashes/manifest, independent TypeScript AST/text parsing and exact source spans. Vendor JavaScript never executed. Project codec only exercised synthetically.",
+  "acquisitionManifest": {
+    "path": "output/reviews/oem-expansion-20260912/moddomouse/SOURCES.json",
+    "sha256": "5e483064ac8025b3d08222bad2e65bd66f92abcc2f0c3c0045f6b308ee1d2c30"
+  },
+  "originals": [
+    {
+      "key": "main",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/3f923ae93c354a59-main.js",
+      "sourceUrl": "https://moddo.app/js/main.js",
+      "bytes": 69317,
+      "sha256": "3f923ae93c354a592cfa6e02378f5f56515f3e10627df7da8d15445e9118624f"
+    },
+    {
+      "key": "profiles",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/e33ad0c0b37b02b5-deviceProfiles.js",
+      "sourceUrl": "https://moddo.app/js/deviceProfiles.js",
+      "bytes": 3247,
+      "sha256": "e33ad0c0b37b02b500136ec8768756fe0517a61f6488cf77b452e15a5b9b0460"
+    },
+    {
+      "key": "templates",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/ea8f7e38e434a8e6-templates.js",
+      "sourceUrl": "https://moddo.app/js/templates.js",
+      "bytes": 6388,
+      "sha256": "ea8f7e38e434a8e618e84c1c8c8eaae1e6b5140525e7be185d55a6d731fa84ef"
+    },
+    {
+      "key": "firmware",
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/31b2bdcd3cbca730-firmware.js",
+      "sourceUrl": "https://moddo.app/js/firmware.js",
+      "bytes": 40188,
+      "sha256": "31b2bdcd3cbca73077e6d455ffc0dbdd1fccce9084519f42a6881e33f44afe82"
+    }
+  ],
+  "sourceChecks": [
+    {
+      "id": "main-sha256",
+      "passed": true
+    },
+    {
+      "id": "main-manifest",
+      "passed": true
+    },
+    {
+      "id": "main-parse",
+      "passed": true
+    },
+    {
+      "id": "profiles-sha256",
+      "passed": true
+    },
+    {
+      "id": "profiles-manifest",
+      "passed": true
+    },
+    {
+      "id": "profiles-parse",
+      "passed": true
+    },
+    {
+      "id": "templates-sha256",
+      "passed": true
+    },
+    {
+      "id": "templates-manifest",
+      "passed": true
+    },
+    {
+      "id": "templates-parse",
+      "passed": true
+    },
+    {
+      "id": "firmware-sha256",
+      "passed": true
+    },
+    {
+      "id": "firmware-manifest",
+      "passed": true
+    },
+    {
+      "id": "firmware-parse",
+      "passed": true
+    },
+    {
+      "id": "featureClickmapReportId",
+      "passed": true
+    },
+    {
+      "id": "hidNumButtons",
+      "passed": true
+    },
+    {
+      "id": "USB_VID",
+      "passed": true
+    },
+    {
+      "id": "hidUsagePageVendor",
+      "passed": true
+    },
+    {
+      "id": "hidUsageVendorConfig",
+      "passed": true
+    },
+    {
+      "id": "hidOldUsageVendorConfig",
+      "passed": true
+    },
+    {
+      "id": "physical-wire-order",
+      "passed": true
+    },
+    {
+      "id": "physical-select-order",
+      "passed": true
+    },
+    {
+      "id": "native-action-index-order",
+      "passed": true
+    },
+    {
+      "id": "GET13-numbered-prefix",
+      "passed": true
+    },
+    {
+      "id": "SET13-whole-15-byte-image",
+      "passed": true
+    },
+    {
+      "id": "SET13-direct-calls-no-commit-or-mode",
+      "passed": true
+    },
+    {
+      "id": "SET13-excludes-numbered-prefix",
+      "passed": true
+    },
+    {
+      "id": "serializer-uses-wire-slots-not-display-order",
+      "passed": true
+    },
+    {
+      "id": "serializer-action-index",
+      "passed": true
+    },
+    {
+      "id": "serializer-target-key-parameters",
+      "passed": true
+    },
+    {
+      "id": "actual-model-all-five-physical-slots",
+      "passed": true
+    },
+    {
+      "id": "profile-only-hides-not-reorders-wire",
+      "passed": true
+    },
+    {
+      "id": "A001-profile-mapping",
+      "passed": true
+    },
+    {
+      "id": "live-TX-product-not-USB-PID-selects-profile",
+      "passed": true
+    },
+    {
+      "id": "original-click-minimum",
+      "passed": true
+    },
+    {
+      "id": "original-gate-present-versions-ignore-build",
+      "passed": true
+    },
+    {
+      "id": "original-gate-both-present-partners",
+      "passed": true
+    },
+    {
+      "id": "ordinary-click-change-direct-calls-no-config-or-mode",
+      "passed": true
+    },
+    {
+      "id": "GET-roundtrip-index-and-slot-order",
+      "passed": true
+    },
+    {
+      "id": "GET-roundtrip-key-parameter-offsets",
+      "passed": true
+    },
+    {
+      "id": "vendor-primary-warning-counts-visible-physical-slots",
+      "passed": true
+    }
+  ],
+  "sourceSpans": [
+    {
+      "original": "main",
+      "name": "featureClickmapReportId",
+      "startLine": 59,
+      "endLine": 59,
+      "byteStart": 1808,
+      "byteEndExclusive": 1836,
+      "sha256": "71ee47aa34eea4645d6e1a5beb74f3e928fc42492501777a78925d8b9aa721ea"
+    },
+    {
+      "original": "main",
+      "name": "hidNumButtons",
+      "startLine": 62,
+      "endLine": 62,
+      "byteStart": 1920,
+      "byteEndExclusive": 1937,
+      "sha256": "5974d00890cd7a577e2a3db8a832518831d8b2005a47634b7eac27b82131f87c"
+    },
+    {
+      "original": "main",
+      "name": "USB_VID",
+      "startLine": 48,
+      "endLine": 48,
+      "byteStart": 1465,
+      "byteEndExclusive": 1481,
+      "sha256": "cccef7b82859c0eb7e838c1e6e21393b39df6373d1d7b0593ba9dab51c52001a"
+    },
+    {
+      "original": "main",
+      "name": "hidUsagePageVendor",
+      "startLine": 50,
+      "endLine": 50,
+      "byteStart": 1490,
+      "byteEndExclusive": 1515,
+      "sha256": "eebc8204de9dbe5c205708e18d96ee0d90afe41d3fa111209a29ced77b165147"
+    },
+    {
+      "original": "main",
+      "name": "hidUsageVendorConfig",
+      "startLine": 51,
+      "endLine": 51,
+      "byteStart": 1523,
+      "byteEndExclusive": 1550,
+      "sha256": "2a69a908eb99fb18c3647c23f30e9ff6fea61fa4cd749dfd2a6cde9add2dd071"
+    },
+    {
+      "original": "main",
+      "name": "hidOldUsageVendorConfig",
+      "startLine": 52,
+      "endLine": 52,
+      "byteStart": 1558,
+      "byteEndExclusive": 1588,
+      "sha256": "660fa67111f94c99775b6f50147df9e76dba2755e75fd4150c22db5d543052a1"
+    },
+    {
+      "original": "main",
+      "name": "ALL_CLICK_SLOTS",
+      "startLine": 88,
+      "endLine": 99,
+      "byteStart": 2727,
+      "byteEndExclusive": 3269,
+      "sha256": "eac9a839a5533650b6d0f2c62ea824e8051e2eae2725fcfb2d64f2c1401170c1"
+    },
+    {
+      "original": "templates",
+      "name": "CLICK_OPTIONS",
+      "startLine": 62,
+      "endLine": 69,
+      "byteStart": 2952,
+      "byteEndExclusive": 3197,
+      "sha256": "f977400d1bac035b362006eca9471acb54c6e6afc686c9cf61227d7495c811b9"
+    },
+    {
+      "original": "main",
+      "name": "readClickmap",
+      "startLine": 104,
+      "endLine": 113,
+      "byteStart": 3406,
+      "byteEndExclusive": 3817,
+      "sha256": "cc2479c87fc6dac7758fdff61a744245dbd5f1ea415a5475cfd3c000b26ee2dc"
+    },
+    {
+      "original": "main",
+      "name": "writeClickmap",
+      "startLine": 115,
+      "endLine": 125,
+      "byteStart": 3819,
+      "byteEndExclusive": 4186,
+      "sha256": "20fe401f999d8459ef225d9ee1e0370d17fd06b08b71e422456076fe1b9f229f"
+    },
+    {
+      "original": "main",
+      "name": "buildClickmapArrays",
+      "startLine": 127,
+      "endLine": 145,
+      "byteStart": 4188,
+      "byteEndExclusive": 4894,
+      "sha256": "f3347b92421175d44e0ad96465df5765a2f002f8bcb3b31cd6e2813e51aecd48"
+    },
+    {
+      "original": "profiles",
+      "name": "moddoMOUSE",
+      "startLine": 27,
+      "endLine": 66,
+      "byteStart": 729,
+      "byteEndExclusive": 2186,
+      "sha256": "8212202633a6611b30ee20c51471460ddd5120b2df8acf19dfd169ceb3f2c148"
+    },
+    {
+      "original": "main",
+      "name": "applyMouseSkin",
+      "startLine": 375,
+      "endLine": 427,
+      "byteStart": 13001,
+      "byteEndExclusive": 14959,
+      "sha256": "20032224466d1bd31dfe3faeaab4341d647a342c631fc7cf932bc46f85698b7e"
+    },
+    {
+      "original": "firmware",
+      "name": "productIdToProfile",
+      "startLine": 81,
+      "endLine": 90,
+      "byteStart": 2691,
+      "byteEndExclusive": 3011,
+      "sha256": "e709acbf9fb79e2d0fc6941ceec240cc157ef21ac70a46524230557576a8b856"
+    },
+    {
+      "original": "firmware",
+      "name": "readFwInfo",
+      "startLine": 154,
+      "endLine": 436,
+      "byteStart": 5576,
+      "byteEndExclusive": 21018,
+      "sha256": "a684d95cc297984b7da8c9eb2c5ff4545ffdc97f78d7ba7156835b4f309fba84"
+    },
+    {
+      "original": "main",
+      "name": "CLICK_ASSIGN_MIN_VERSION",
+      "startLine": 577,
+      "endLine": 577,
+      "byteStart": 20681,
+      "byteEndExclusive": 20715,
+      "sha256": "d08905b8f54b35d0cce0941b6110c8b7b5304a58ce19ed60c353c3ea2d0bd15b"
+    },
+    {
+      "original": "main",
+      "name": "updateClickAssignmentGating",
+      "startLine": 585,
+      "endLine": 592,
+      "byteStart": 20946,
+      "byteEndExclusive": 21293,
+      "sha256": "8413f450cc3c334ab4e1679a2b9162d8a04f0f1a13adbf5f2ca3f0f537cd4b2b"
+    },
+    {
+      "original": "main",
+      "name": "compareVersion",
+      "startLine": 567,
+      "endLine": 575,
+      "byteStart": 20404,
+      "byteEndExclusive": 20673,
+      "sha256": "ed36a791ee21a78e03e129826227e2ccf9b3cb471d75eec7ef8f182a91c72284"
+    },
+    {
+      "original": "main",
+      "name": "ordinary-mouse-applyChange",
+      "startLine": 178,
+      "endLine": 187,
+      "byteStart": 5989,
+      "byteEndExclusive": 6487,
+      "sha256": "68a8f9c4fb95873a41526c33d659fc480c73b08c08ac9f67ab8ed2e0a41c7c8e"
+    },
+    {
+      "original": "main",
+      "name": "updateClickmapUI",
+      "startLine": 346,
+      "endLine": 368,
+      "byteStart": 11979,
+      "byteEndExclusive": 12850,
+      "sha256": "46fe81e5b75a3713b5a83cb394d80be5a29d10ac22073280f6a0d26098311a00"
+    },
+    {
+      "original": "main",
+      "name": "countPrimaryClicks",
+      "startLine": 288,
+      "endLine": 294,
+      "byteStart": 10115,
+      "byteEndExclusive": 10451,
+      "sha256": "4e4233efe642c068d57a8c79e2f4ef4ecf0cecb561f37a6791684b41624fa310"
+    }
+  ],
+  "verification": {
+    "staticChecks": 39,
+    "sourceSpans": 21,
+    "originalFiles": 4,
+    "trustedProjectCodecCases": 34,
+    "vendorCodeExecuted": false,
+    "hardwareVerified": false,
+    "hardwareIO": false,
+    "firmwareExecuted": false
+  },
+  "protocol": {
+    "featureId": 13,
+    "getNumberedReportBytes": 16,
+    "setUnnumberedPayloadBytes": 15,
+    "optionsByteRange": [
+      0,
+      5
+    ],
+    "keyParametersByteRange": [
+      5,
+      15
+    ],
+    "physicalSlots": [
+      {
+        "slot": 0,
+        "proposedPublicId": 1,
+        "name": "primary"
+      },
+      {
+        "slot": 1,
+        "proposedPublicId": 2,
+        "name": "secondary"
+      },
+      {
+        "slot": 2,
+        "proposedPublicId": 3,
+        "name": "middle"
+      },
+      {
+        "slot": 3,
+        "proposedPublicId": 4,
+        "name": "backward"
+      },
+      {
+        "slot": 4,
+        "proposedPublicId": 5,
+        "name": "forward"
+      }
+    ],
+    "mouseActions": [
+      {
+        "proposedPublicAction": 1,
+        "wireValue": 0,
+        "name": "primary"
+      },
+      {
+        "proposedPublicAction": 2,
+        "wireValue": 1,
+        "name": "secondary"
+      },
+      {
+        "proposedPublicAction": 3,
+        "wireValue": 2,
+        "name": "middle"
+      },
+      {
+        "proposedPublicAction": 4,
+        "wireValue": 3,
+        "name": "backward"
+      },
+      {
+        "proposedPublicAction": 5,
+        "wireValue": 4,
+        "name": "forward"
+      }
+    ],
+    "keyboardOptionRaw": 5,
+    "modelProof": "Feature3 TX product uint32LE high16bitsa001 selects original moddoMOUSE profile; its clicks include all5 physical slots. Profile/display order does not replace ALL_CLICK_SLOTS wire order.",
+    "channel": "Existing USB candidates2fe3:0001/0002 and top-level00ff:1/legacy2; exact used Feature capacities2=11,3=23,10=128,13=15 remain required. These capacities are host-request-derived, not a captured full descriptor.",
+    "writeSequence": "Original ordinary mouse applyChange calls buildClickmapArrays then writeClickmap; writeClickmap sends Feature13 with no additional commit/config/mode transport call in that path. This establishes host sequence, not power-cycle persistence."
+  },
+  "versionGate": {
+    "originalClickMinimum": "1.0.0",
+    "comparison": "Both present partner versions, first3bytes; original ignores build byte and missing/allzero partner.",
+    "runtimePolicy": "Exact23-byte full identity, awake mouse, categorya001 and categorya002 when receiver present; mouse-major1 and present-receiver-major1. Narrower conservative writer policy, not guarantee for all1.x builds/PCBs."
+  },
+  "runtime": {
+    "files": [
+      {
+        "path": "lib/protocols/moddomouse-native-session.ts",
+        "sha256": "352d0002d391c336f63b29a45eff16aa66fcbc71a46e21c93a8c1bead1690b09",
+        "bytes": 18822
+      },
+      {
+        "path": "tests/hid-moddomouse-native-buttons.test.mjs",
+        "sha256": "3fdf1bcba21533318b4298ffb7e1286a673e7141612bf46f1dc4c532da838b7a",
+        "bytes": 11070
+      },
+      {
+        "path": "tests/helpers/moddomouse-native-buttons-device.mjs",
+        "sha256": "815d1e359814566ae1c75d640132a4141db438def45263fd79b743f93db35ac5",
+        "bytes": 2936
+      }
+    ],
+    "publicCapability": "buttonMappings",
+    "publicMethod": "setButtonMapping(button,action,{confirm:true})",
+    "knownRows": "Only raw current options0..4 publish mouse mappings. Raw5 keyboard and unknown options are omitted from capability; common UI keeps disabled Unavailable placeholders.",
+    "noOp": "After value/consent/capability validation, same-action intent copies original full15-byte image, even nonzero target key bytes. Independent preflight refresh occurs; no SET is sent.",
+    "changedAction": "Copy live full15-byte image; replace only target option and zero exactly its two key bytes. Preserve all other options/key bytes, including unknown/keyboard peers.",
+    "primaryGuard": "A changed image must retain raw option0. Last existing primary offers only action1. With no primary, known rows offer current plus action1: current is no-op; only restoring primary can dispatch. Allunknown image offers no mapping control.",
+    "transaction": "Shared editImage(config/clicks) captures intent synchronously, requires unchanged full displayed snapshot, independently reads3,2,13,10,3 twice before write; SET13 only for changed click image; independently repeats same full sequence afterward and requires expected full identity/config/click/expansion images.",
+    "uncertainty": "ACK-only, failed full readback or uncertain SET ends session without retry/rollback. No optimistic success or persistence claim.",
+    "lifecycle": "After statechange dispatch, connected() checks cancellation/ownership/descriptor again so synchronous listener termination cannot return successful state.",
+    "excluded": [
+      "keyboard binding writes",
+      "unknown-row replacement",
+      "expansion writes",
+      "macros",
+      "firmware operations",
+      "future-major writer expansion",
+      "other product profiles"
+    ]
+  },
+  "validation": {
+    "targetedTests": {
+      "passed": 134,
+      "failed": 0,
+      "skipped": 0,
+      "originalTests": 72,
+      "newTests": 62,
+      "files": [
+        "tests/hid-moddomouse-native.test.mjs",
+        "tests/hid-moddomouse-native-buttons.test.mjs"
+      ],
+      "fixture": "tests/helpers/moddomouse-native-buttons-device.mjs",
+      "kind": "Independent source-derived synthetic transport; not captured device traffic.",
+      "execution": "Prepared mirror tests; installed release files independently match all3 tested prepared hashes. Parent performs integrated checks separately.",
+      "covers": [
+        "25 changed slot/action combinations",
+        "all untouched image and raw peer bytes",
+        "unknown/keyboard peer preservation",
+        "same-action nonzero keys noSET",
+        "primary removal/restoration",
+        "invalid values/consent",
+        "major gate",
+        "stale full snapshots",
+        "all-peer readback changes",
+        "ACK-only and uncertain SET",
+        "no-op",
+        "queued stale intents",
+        "cancellation during publish or pending SET"
+      ]
+    },
+    "lint": [
+      {
+        "path": "lib/protocols/moddomouse-native-session.ts",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "path": "tests/hid-moddomouse-native-buttons.test.mjs",
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "path": "tests/helpers/moddomouse-native-buttons-device.mjs",
+        "errors": 0,
+        "warnings": 0
+      }
+    ],
+    "types": {
+      "diagnostics": 0,
+      "method": "Original tsconfig compiler options; CompilerHost substitutes prepared session text for frozen source without writing it."
+    },
+    "ui": {
+      "status": "pass",
+      "scenarios": [
+        {
+          "scenario": "known",
+          "calls": [
+            {
+              "kind": "buttonMapping",
+              "value": 5,
+              "button": 2
+            }
+          ],
+          "sets": 1,
+          "physicalLabels": [
+            "\u5de6\u952e",
+            "\u53f3\u952e",
+            "\u4e2d\u952e",
+            "\u4fa7\u540e\u952e",
+            "\u4fa7\u524d\u952e"
+          ]
+        },
+        {
+          "scenario": "unknown-keyboard",
+          "calls": [
+            {
+              "kind": "buttonMapping",
+              "value": 5,
+              "button": 4
+            }
+          ],
+          "sets": 1,
+          "unknownRows": "missing from capability; generic shared UI displays disabled Unavailable placeholders"
+        },
+        {
+          "scenario": "no-primary",
+          "calls": [
+            {
+              "kind": "buttonMapping",
+              "value": 1,
+              "button": 4
+            }
+          ],
+          "sets": 1,
+          "unknownRows": "missing from capability; generic shared UI displays disabled Unavailable placeholders"
+        },
+        {
+          "scenario": "major2",
+          "calls": [],
+          "sets": 0
+        }
+      ],
+      "environment": "Actual HardwareControls + control-actions dispatch + prepared real session; SSR and mounted React/jsdom; synthetic source-derived transport",
+      "hardwareIO": false,
+      "browserE2E": false,
+      "productionEdits": false
+    },
+    "uiInterpretation": "Actual shared HardwareControls plus control-actions dispatch with prepared runtime and synthetic source-derived device.4scenarios SSR/mounted React/jsdom,3correct SET13 dispatches. Unknown/keyboard placeholders are disabled rather than hidden DOM; no such row can dispatch. Neither real browser nor hardware validation."
+  },
+  "reproduction": {
+    "originalVerifier": ".mouselab-local/strengthen-goal-20261021/moddo-buttons-native/verify.mjs",
+    "uiHarness": ".mouselab-local/strengthen-goal-20261021/moddo-buttons-native/ui-review.mjs",
+    "localArchive": ".mouselab-local/strengthen-goal-20261021/moddo-buttons-native/"
+  },
+  "limitations": [
+    "No hardware I/O, complete descriptor capture, device firmware implementation execution, radio-delivery or power-cycle persistence test.",
+    "No proof every1.x firmware/PCB combination supports this layout.",
+    "Live independent readback cannot prove device-side atomic compare-and-set.",
+    "USB PID alone does not prove receiver role, direct connection or BLE configuration.",
+    "Scope is mouse-only known current rows; keyboard/unknown rows remain read-preserved and cannot be replaced."
+  ]
+}

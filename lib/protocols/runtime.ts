@@ -1,23 +1,20 @@
+import { type RuntimeAdapterMatch, matchRuntimeAdapter } from './hidpp-match';
+export { type RuntimeAdapterMatch, matchRuntimeAdapter } from './hidpp-match';
 import { createHidCloser } from './hid-close';
 import type { DpiOperationPort, DpiProjection } from './dpi-operations';
+import type { FeatureMetaV1 } from './feature-meta';
 import type { DeviceButtonParameters, DeviceDpiTable, DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent, DeviceMacroStore, DeviceSettingGroup } from './settings-types';
-import { hasLongChannel, hasShortChannel, HIDPP_DISCOVERY_SOURCE, isHidppDiscoveryIdentity } from './hidpp-discovery';
-import { HIDPP_MODELS } from './adapter-metadata';
+import { hasShortChannel } from './hidpp-discovery';
+
 import type { HidApi, HidDevice } from '../hid';
 import { decodeDpi, decodeDpiLimits, decodePollingOptions, decodePollingRate, encodeHidpp, validDpi } from './hidpp-codec';
 import { decodeExtendedCapabilities, decodeExtendedLodOptions, decodeExtendedParameters, encodeExtendedParameters, extendedDpiWritable, ExtendedDpiRangeDecoder, HIDPP_EXTENDED_MAX_PAGES, validateExtendedParameters, type ExtendedDpiParameters, type ExtendedDpiSnapshot } from './hidpp-extended-codec';
 import type { DpiLimits } from './hidpp-codec';
-import {HIDPP_DIRECT_MODELS,HIDPP_EXTENDED_RATES,HIDPP_PAIRED_MODELS,HIDPP_RECEIVER_SOURCE,HIDPP_ROUTING_SOURCE,decodeHidppExtendedRate,decodeHidppExtendedRates,decodeHidppIdentity,hidppHasBluetoothEvidence,hidppReceiverCandidate,hidppUsbRoutingCandidate,type HidppIdentity} from './hidpp-routing';
-
-export interface RuntimeAdapterMatch {
-  adapterId:string; model:string; evidence:string[]; vendorId:number; productId:number;
-  /** Descriptor candidate: capabilities exist only after connect succeeds. */
-  discovery?:'protocol-handshake';
-  connection:'wired' | 'receiver' | 'unknown'; hardwareVerified:false;
-  writeMode:'experimental-volatile' | 'experimental-device' | 'read-only';
-}
+import { HIDPP_EXTENDED_RATES, HIDPP_PAIRED_MODELS, decodeHidppExtendedRate, decodeHidppExtendedRates, decodeHidppIdentity, hidppReceiverCandidate, hidppUsbRoutingCandidate, type HidppIdentity } from './hidpp-routing';
 export interface DeviceRuntimeState {
   adapterId:string; model:string; protocolVersion:string;
+  /** Explanatory annotations only; never a source of write authority. */
+  featureMeta?: FeatureMetaV1;
   connection?:'wired' | 'receiver' | 'unknown';
   /** Profile or bank being edited; drafts must stay isolated between targets. */
   settingsTarget?:string;
@@ -45,7 +42,7 @@ export interface DeviceRuntimeState {
   buttonMappings?:{buttons:{id:number; current:number; options:number[]}[]};
   buttonActions?:{
     actions:{id:string;label:{zh:string;en:string};category?:'mouse'|'dpi'|'sensor'|'media'|'keyboard'|'macro'}[];
-    keyboard?:{actionId:string;usages:{usage:number;label:{zh:string;en:string}}[];modifierMask:number;modifierOptions?:number[]};
+    keyboard?:{actionId:string;usages:{usage:number;label:{zh:string;en:string}}[];modifierMask:number;modifierOptions?:number[];modifierLabels?:Record<number,{zh:string;en:string}>};
     macro?:{actionId:string;modes:DeviceMacroBinding['mode'][]};
     parameters?:DeviceButtonParameters[];
     buttons:{id:number;label?:{zh:string;en:string};current:string;options:string[];keyboard?:DeviceKeyboardBinding;macro?:DeviceMacroBinding;macroSlots?:number[];parameters?:Record<string,number>}[];
@@ -99,22 +96,6 @@ interface RuntimeHidDevice extends HidDevice, EventTarget {
   sendReport(reportId:number, data:BufferSource):Promise<void>;
 }
 interface InputReportEvent extends Event { device:RuntimeHidDevice; reportId:number; data:DataView }
-const SOURCE = 'https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/';
-
-
-export function matchRuntimeAdapter(device:HidDevice):RuntimeAdapterMatch | null {
-  const known = device.vendorId === 0x046d && Object.prototype.hasOwnProperty.call(HIDPP_MODELS, device.productId);
-  const receiver=hidppReceiverCandidate(device),usb=hidppUsbRoutingCandidate(device);
-  if ((!isHidppDiscoveryIdentity(device)&&!receiver&&!usb) || !hasLongChannel(device) || hidppHasBluetoothEvidence(device)) return null;
-  if(receiver)return {adapterId:'logitech-hidpp20-receiver',model:receiver.model,vendorId:device.vendorId,productId:device.productId,connection:'receiver',hardwareVerified:false,discovery:'protocol-handshake',writeMode:'read-only',evidence:[HIDPP_ROUTING_SOURCE,HIDPP_RECEIVER_SOURCE]};
-  if(usb)return {adapterId:'logitech-hidpp20-discovered',model:usb.model,vendorId:device.vendorId,productId:device.productId,connection:'wired',hardwareVerified:false,discovery:'protocol-handshake',writeMode:'read-only',evidence:[HIDPP_ROUTING_SOURCE,HIDPP_DISCOVERY_SOURCE]};
-  // A vendor-listed name replaces the placeholder and nothing else: these stay
-  // descriptor-discovered, connection unknown and read-only until the handshake.
-  const listed = device.vendorId === 0x046d ? HIDPP_DIRECT_MODELS[device.productId] : undefined;
-  return {adapterId:known ? 'logitech-hidpp20-wired' : 'logitech-hidpp20-discovered', model:known ? HIDPP_MODELS[device.productId] : listed ?? 'Logitech HID++ endpoint', vendorId:device.vendorId, productId:device.productId, connection:known ? 'wired' : 'unknown', hardwareVerified:false,
-    discovery:known ? undefined : 'protocol-handshake', writeMode:known ? 'experimental-volatile' : 'read-only',
-    evidence:[`${SOURCE}src/hidpp20.c`, known ? `${SOURCE}data/devices/logitech-g102-g203.device` : HIDPP_DISCOVERY_SOURCE]};
-}
 
 function errorOf(error:unknown):Error { return error instanceof Error ? error : new Error(String(error)); }
 const owners = new WeakMap<RuntimeHidDevice, HidppSession>();
@@ -191,6 +172,13 @@ class HidppSession extends EventTarget implements MouseSession {
     }
   }
 
+  private connected():void {
+    this.check();
+    if (!this.ownedOpen || owners.get(this.device) !== this || !this.device.opened) {
+      const error = new Error('设备连接已关闭或会话所有权已改变，请重新连接。'); this.stop(error); throw error;
+    }
+  }
+
   private enqueue<T>(operation:()=>Promise<T>):Promise<T> {
     const result = this.queue.then(async () => { this.check(); return operation(); });
     this.queue = result.catch(() => undefined);
@@ -246,8 +234,9 @@ class HidppSession extends EventTarget implements MouseSession {
   }
 
   private publish(state:DeviceRuntimeState):DeviceRuntimeState {
-    this.check(); this.state = structuredClone(state);
+    this.connected(); this.state = structuredClone(state);
     this.dispatchEvent(new CustomEvent('statechange', {detail:structuredClone(state)}));
+    this.connected();
     return structuredClone(state);
   }
 
@@ -368,6 +357,25 @@ class HidppSession extends EventTarget implements MouseSession {
     return {mode,activeProfile:(active[0]<<8)|active[1]};
   }
 
+  private async readExtendedPolling(connection:DeviceRuntimeState['connection']):Promise<{current:number;options:number[]}> {
+    // 0x8061 GETs select a link: cable is 0, Lightspeed is 1. An unknown
+    // transport does not provide evidence for either link's capabilities.
+    if(connection!=='wired'&&connection!=='receiver')throw new HidppProbeFailure('无法确认扩展回报率使用的连接类型。');
+    const link=connection==='wired'?0:1;
+    let options=decodeHidppExtendedRates(await this.command(this.extendedRateFeature,0x10,[link],{optionalReply:true}));
+    if(link===1&&!options.some(rate=>rate>1000)){
+      // Some firmware keeps the wireless capability mask on function 0.
+      // Only a correlated protocol rejection is optional; transport faults
+      // and malformed replies still end the session.
+      try {
+        const capabilities=decodeHidppExtendedRates(await this.command(this.extendedRateFeature,0,[link],{optionalReply:true}));
+        if(capabilities.some(rate=>rate>1000))options=capabilities;
+      } catch(error) {if(!(error instanceof HidppProbeFailure))throw error;}
+    }
+    const current=decodeHidppExtendedRate(await this.command(this.extendedRateFeature,0x20,[link],{optionalReply:true}),options);
+    return {current,options};
+  }
+
   private async readState(publish = true):Promise<DeviceRuntimeState> {
     this.check();
     if (!this.state) throw new Error('请先连接设备。');
@@ -407,9 +415,7 @@ class HidppSession extends EventTarget implements MouseSession {
       try {
         // Isolate correlated GET errors; transport faults remain terminal.
         if (this.extendedRateFeature) {
-          const options = decodeHidppExtendedRates(await this.command(this.extendedRateFeature, 0x10, [], {optionalReply:true}));
-          const current = decodeHidppExtendedRate(await this.command(this.extendedRateFeature, 0x20, [], {optionalReply:true}), options);
-          next.pollingRate = {current, options};
+          next.pollingRate = await this.readExtendedPolling(next.connection);
         } else if (this.rateFeature) {
           const options = decodePollingOptions((await this.command(this.rateFeature, 0, [], {optionalReply:true}))[0]);
           next.pollingRate = {current:decodePollingRate((await this.command(this.rateFeature, 0x10, [], {optionalReply:true}))[0], options), options};
@@ -429,6 +435,7 @@ class HidppSession extends EventTarget implements MouseSession {
       const profileAfter=await this.readProfileTarget();
       if (profileAfter?.mode!==profile?.mode || profileAfter?.activeProfile!==profile?.activeProfile) throw new Error('设备配置来源或板载配置在读取期间改变，请重新连接后检查设置。');
       await this.verifyIdentity();
+      this.connected();
       return publish ? this.publish(next) : next;
     } catch (error) { this.stop(errorOf(error)); throw error; }
   }

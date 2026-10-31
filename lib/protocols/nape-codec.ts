@@ -51,6 +51,8 @@ export interface NapeSnapshot {
   dpiGearCount:number;
   activeDpiStage:number;
   dpiStages:number[];
+  /** All five stored words, including opaque disabled entries, when readable. */
+  storedDpiStages?:number[];
   polling:NapePollingState;
   receiver?:NapeReceiverIdentity;
   buttonKeymaps?:number[][];
@@ -86,6 +88,29 @@ export function decodeNapeReply(view:DataView, command:number, subcommand?:numbe
 
 export function validNapeDpi(value:number):boolean {
   return Number.isInteger(value) && value >= NAPE_DPI.min && value <= NAPE_DPI.max && value % NAPE_DPI.step === 0;
+}
+
+export function napeDpiTableWritable(snapshot:NapeSnapshot):boolean {
+  return Number.isInteger(snapshot.dpiGearCount) && snapshot.dpiGearCount >= 1 && snapshot.dpiGearCount <= 5
+    && snapshot.dpiStages.length === snapshot.dpiGearCount && snapshot.dpiStages.every(validNapeDpi)
+    && Array.isArray(snapshot.storedDpiStages) && snapshot.storedDpiStages.length === 5
+    && snapshot.storedDpiStages.every(value => Number.isInteger(value) && value >= 0 && value <= 65535)
+    && snapshot.dpiStages.every((value,index) => value === snapshot.storedDpiStages![index]);
+}
+
+/** Capture all row references before reading any caller axis accessor. */
+export function captureNapeDpiTable(stages:unknown,count:number):number[] {
+  if (!Number.isInteger(count) || count < 1 || count > 5 || !Array.isArray(stages) || stages.length !== count
+    || Reflect.ownKeys(stages).length !== count + 1 || Array.from({length:count},(_,index) => index).some(index => !Object.hasOwn(stages,index))) {
+    throw new Error('Nape requires the current enabled DPI row count.');
+  }
+  const rows = Array.from({length:count},(_,index) => stages[index]) as unknown[];
+  return rows.map(row => {
+    if (!row || typeof row !== 'object' || Reflect.ownKeys(row).length !== 2 || !Object.hasOwn(row,'x') || !Object.hasOwn(row,'y')) throw new Error('Unsupported Nape DPI row.');
+    const {x,y} = row as {x:number;y:number};
+    if (!validNapeDpi(x) || !validNapeDpi(y) || x !== y) throw new Error('Nape DPI table axes must be linked on the supported grid.');
+    return x;
+  });
 }
 
 export function decodeNapeFirmware(view:DataView):string {
@@ -126,10 +151,15 @@ export function decodeNapeActiveDpiStage(view:DataView):number {
 }
 
 export function decodeNapeDpiValue(view:DataView):number {
-  const reply = decodeNapeReply(view, NAPE_COMMAND.user, NAPE_COMMAND.dpiValueGet);
-  const value = reply[2] | reply[3] << 8;
+  const value = decodeNapeStoredDpiValue(view);
   if (!validNapeDpi(value)) throw new Error('Unsupported Nape DPI value.');
   return value;
+}
+
+/** Disabled words have no source-established UI range/grid invariant. */
+export function decodeNapeStoredDpiValue(view:DataView):number {
+  const reply = decodeNapeReply(view, NAPE_COMMAND.user, NAPE_COMMAND.dpiValueGet);
+  return reply[2] | reply[3] << 8;
 }
 
 function pollingChannel(mask:number, exponent:number):{mask:number; exponent:number; rate:number; options:number[]} {

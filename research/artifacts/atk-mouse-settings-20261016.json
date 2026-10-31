@@ -1,0 +1,1097 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-16",
+  "scope": "ATK F1V2 Extreme V3.00 original radio image static native REA; no firmware/vendor execution, HID, flashing, production or test edits",
+  "priorArtifact": {
+    "path": "research/artifacts/atk-firmware-mining-20261015.json",
+    "bytes": 37336,
+    "sha256": "403adc06b91f6e4a8e5d5f66a6f301a6ea4ecd125bb68c24957f9fed556d2219"
+  },
+  "source": {
+    "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/atk/35d3de490dec-ATK-F1-EXTREME_IR_V3.00.bin",
+    "bytes": 213234,
+    "sha256": "ee48db9b6bb3c422073f7038f82bef65e39ac546ac26f198f77c27328c2df43f"
+  },
+  "sourceProvenance": {
+    "config": {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/atk/8e805ae9fedc-firmware.json",
+      "bytes": 69152,
+      "sha256": "be05e2b3025977753b6c0cabe11520a76bff63d1b5f77d53d298658b9a951852"
+    },
+    "configUrl": "https://bpcdn.atkgear.com/device/download/verb/firmware.json",
+    "configJsonPointer": "/1/children/7/firmware/1",
+    "model": "ATK 烈空 F1V2",
+    "type": "mouse",
+    "firmware": {
+      "title": "F1 V2 Extreme",
+      "version": "3.00",
+      "desc": "1、优化抗干扰能力 【注意：由于优化了设备底层，对应接收器固件版本需要同步升级到V3.00以上】",
+      "download": "https://cdn.atk.pro/device/download/mouse/f1v2/ATK-F1-EXTREME_IR_V3.00.bin"
+    },
+    "historicalSeed": {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/fourth-seeds.json",
+      "bytes": 83863,
+      "sha256": "ea910fe3b451819d60e383f67bc00916f6514418880360b8816b19a66aa749b7"
+    },
+    "historicalAcquisitionLog": {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/fourth.log",
+      "bytes": 29442,
+      "sha256": "7b1e9580b6412bc8592ef4ae39e759f8da679c9dd29d286ea85e227cd83adfdf"
+    },
+    "localNameUrlSha256PrefixMatches": true,
+    "freshNetworkRetrieval": false
+  },
+  "originalRadio": {
+    "path": ".mouselab-local/firmware-mining-round3-20261015/atk/cbor-byte-string-7.bin",
+    "bytes": 111524,
+    "sha256": "761dcd825c7ae9f56e0fb150aa3496ebc40df3f89ab64f04551e92b2560a2c83"
+  },
+  "sourceSpanAndManifest": {
+    "name": "radio",
+    "sourceFileOffset": "0x25e3",
+    "bytes": 111524,
+    "sha256": "761dcd825c7ae9f56e0fb150aa3496ebc40df3f89ab64f04551e92b2560a2c83",
+    "runtimeBase": "0xe066000",
+    "memoryExtent": "0x40000",
+    "initialSP": "0x23007060",
+    "resetVector": "0xe0749cd",
+    "manifestDigestMatchesPayload": true,
+    "authenticationWrapperDigestMatchesEncodedManifestBstr": true,
+    "signatureAuthenticityEstablished": false
+  },
+  "wrappers": [
+    {
+      "provenance": {
+        "path": ".mouselab-local/firmware-mining-round4-20261016/atk/f1v2-radio.provenance.json",
+        "bytes": 1434,
+        "sha256": "c89bb347832fb246c00c74d1bdf17c7e71a773b0918405fc4c3e95fbb4e4d5bc"
+      },
+      "metadata": {
+        "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/atk/cbor-byte-string-7.bin",
+        "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round4-20261016/atk/f1v2-radio.elf",
+        "inputSha256": "761dcd825c7ae9f56e0fb150aa3496ebc40df3f89ab64f04551e92b2560a2c83",
+        "outputSha256": "fd8a5e06445214a166bd24b0356156266604ddfd5f293561e36c30a96b831946",
+        "payloadBytes": 111524,
+        "payloadFileOffset": 4096,
+        "runtimeBase": "0xe066000",
+        "entry": "0xe0749cd",
+        "architecture": "ARM little-endian Thumb, caller-supplied",
+        "sourcePayloadUnchanged": true,
+        "sourceSymbolsRecovered": false,
+        "vectorDerivedSymbols": 10,
+        "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/cortex-m33-metadata.o",
+        "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+        "limitations": [
+          "Derived analysis container, not original firmware format",
+          "RAM and peripheral memory are not mapped",
+          "Entry/vector symbols are analyst annotations",
+          "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+        ],
+        "analystSeedSymbols": 1,
+        "totalAnalysisSymbols": 11,
+        "symbolCountClarification": "vectorDerivedSymbols counts only unique original vector/entry symbols; analystSeedSymbols counts additional analyst annotations"
+      },
+      "uniqueVectorSeeds": 10,
+      "additionalAnalystSeeds": 1,
+      "allPayloadBytesUnchanged": true
+    },
+    {
+      "provenance": {
+        "path": ".mouselab-local/firmware-mining-round4-20261016/atk/f1v2-radio-seeded.provenance.json",
+        "bytes": 1441,
+        "sha256": "d02c733d69d683ab481ba04ff4f8afc717c49b9cfb3b26e3910b1e9a19c751d3"
+      },
+      "metadata": {
+        "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/atk/cbor-byte-string-7.bin",
+        "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round4-20261016/atk/f1v2-radio-seeded.elf",
+        "inputSha256": "761dcd825c7ae9f56e0fb150aa3496ebc40df3f89ab64f04551e92b2560a2c83",
+        "outputSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+        "payloadBytes": 111524,
+        "payloadFileOffset": 4096,
+        "runtimeBase": "0xe066000",
+        "entry": "0xe0749cd",
+        "architecture": "ARM little-endian Thumb, caller-supplied",
+        "sourcePayloadUnchanged": true,
+        "sourceSymbolsRecovered": false,
+        "vectorDerivedSymbols": 10,
+        "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/cortex-m33-metadata.o",
+        "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+        "limitations": [
+          "Derived analysis container, not original firmware format",
+          "RAM and peripheral memory are not mapped",
+          "Entry/vector symbols are analyst annotations",
+          "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+        ],
+        "analystSeedSymbols": 4,
+        "totalAnalysisSymbols": 14,
+        "symbolCountClarification": "vectorDerivedSymbols counts only unique original vector/entry symbols; analystSeedSymbols counts additional analyst annotations"
+      },
+      "uniqueVectorSeeds": 10,
+      "additionalAnalystSeeds": 4,
+      "allPayloadBytesUnchanged": true
+    }
+  ],
+  "nativeProvider": {
+    "name": "Ghidra",
+    "version": "12.1.2",
+    "language": "ARM:LE:32:v8-m",
+    "attributes": "Cortex-M33 analysis metadata; not source symbols"
+  },
+  "reaRecords": [
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio/fn-0xe0749e0.json",
+      "bytes": 241573,
+      "sha256": "9ee7761daca7b07681084532bcec17ec0e0aa00e15d740407462c4bb9e94b282",
+      "evidenceId": "ev_f8da1b4e42acf979f4e0913f37e184e5618622d1815ca5c0a16de0bfe2891b19",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe0749e0"
+      },
+      "subjectSha256": "fd8a5e06445214a166bd24b0356156266604ddfd5f293561e36c30a96b831946",
+      "procedure": "0xe0749e0"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio/xrefs-0xe07fea0.json",
+      "bytes": 3633,
+      "sha256": "3459ebb1fd75be01f6428434874496975de60a851fd9b4b5e147a7bea5dc7f2e",
+      "evidenceId": "ev_2fa8b8c5817ee5e86fd829867b8199a40ceb1d00040599483295d1c81a035716",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0xe07fea0"
+      },
+      "subjectSha256": "fd8a5e06445214a166bd24b0356156266604ddfd5f293561e36c30a96b831946",
+      "procedure": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio/xrefs-0xe07fec4.json",
+      "bytes": 3679,
+      "sha256": "06410da8028aa3f63ae81afc9d77b2e375ac295f7a69081ba799078ca5002000",
+      "evidenceId": "ev_ad560c9485f314d0b7be633c60f99ef88bbf755b45b2837ac7eb1496f4ad8bb9",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0xe07fec4"
+      },
+      "subjectSha256": "fd8a5e06445214a166bd24b0356156266604ddfd5f293561e36c30a96b831946",
+      "procedure": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe066b2c.json",
+      "bytes": 3605887,
+      "sha256": "6980550e55489824ecf7a08a5f6cfc9e88537a139fdeed608d02c688c9721ce9",
+      "evidenceId": "ev_d09bf2f71beb7ef5a01e8db64df92f7d5d3d6504c66b6b91cc24cec76c87d26e",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe066b2c"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe066b2c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe067894.json",
+      "bytes": 203971,
+      "sha256": "a38b14235dc68e496eb49ebe4030dc1b63eea5ef903d3162cc656df8021098de",
+      "evidenceId": "ev_1a5046ec922750ab270142a87e27fd12d9938086f07726979a4fbcbd84284b81",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe067894"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe067894"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe067938.json",
+      "bytes": 262625,
+      "sha256": "e55d9bfb59f2f37789f0d1e5b9247eeb61c6b230fd7b36ab0df62ccdc363320f",
+      "evidenceId": "ev_f876e79f6146ca1d86cd8e371d042f60be76e6edcaf05184bcfd8f169ddcde29",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe067938"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe067938"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe0679a8.json",
+      "bytes": 110139,
+      "sha256": "a568afc7d2e1a9087732cbbbba7b670e500277a5d8fdcedecc60b0f0ede3fff7",
+      "evidenceId": "ev_92b075364dc7132e3b9edeedfa121c6eeafd533a4d61b673c52fc09b33c34d82",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe0679a8"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe0679a8"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe0679b8.json",
+      "bytes": 179345,
+      "sha256": "38cfc93900a9b81fbb74487f5bc4a4c1a8f396ec03018e160f6dc58b8c13940d",
+      "evidenceId": "ev_7ede3d051b5f447f9f4edbe1a7c1010cf635152b96af86f2889ad56739cc3fdb",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe0679b8"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe0679b8"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe067a00.json",
+      "bytes": 179345,
+      "sha256": "29bfd8997d26499da3a1873616aef5be86e581f8a84bcec9c52e586469ccbaaf",
+      "evidenceId": "ev_c2b93d9c7318d965de918db9b88207635545b03acc3fca81571452b973660a9c",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe067a00"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe0679b8"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe067a10.json",
+      "bytes": 434787,
+      "sha256": "d598bfa8f7ef8f3acd33d05a67df75c9d06ad06853a8b17770ebec476d3f5768",
+      "evidenceId": "ev_a01ff5ca5ea391e12c4da8a1b2baf9a09bce3e9ffda177a82aa05383c459344d",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe067a10"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe067a10"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe067abc.json",
+      "bytes": 94309,
+      "sha256": "7251ebb3868577f536529b66c8b2410f6b2d74458ce37bed3a0d76c2550fcef3",
+      "evidenceId": "ev_fc2b8c5c4ad6cea4990c2e207f9f6ae0995bbe6130b70d8dfa6770e89be79a73",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe067abc"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe067abc"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe067fb4.json",
+      "bytes": 243495,
+      "sha256": "0eedcf938366fc202abb631ad74548d0f3f3fd705c43ff78fec2be1c4471f474",
+      "evidenceId": "ev_809834de44989acfe5e2ccd73c42d2b23ec89f9a5a68a72316866cab0d27b8e0",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe067fb4"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe067fb4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe068870.json",
+      "bytes": 227351,
+      "sha256": "c4a44ccbfd95aa7ebafe0d89105c1092295a43d49bd02b5eaf900c116d86ffa7",
+      "evidenceId": "ev_7011a4260a541d87cd7fc5120fd55550370d6573e178174cf31ca9a34d674c4c",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe068870"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe068870"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe0688f0.json",
+      "bytes": 537585,
+      "sha256": "96667df3d9c51819d1048570463485dee4d37215f5fc6b97cd1fa01d7216a34c",
+      "evidenceId": "ev_9dcf98a1cb46117458b1f592648dc3bf9d4aaaf06cfbfaf3599ec4b7b797355a",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe0688f0"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe0688f0"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe0689ec.json",
+      "bytes": 1963171,
+      "sha256": "8f9a9b2a99957f2c2bcc1f969cd2112ca9c500f48d120bc47ae63f62f752e3d6",
+      "evidenceId": "ev_51907a9b9c7864f0df0864d019578103798f8f043d7d00f3d7e505cc22082650",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe0689ec"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe0689ec"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe069a7c.json",
+      "bytes": 163401,
+      "sha256": "a542ee1c60ab99fcd273e5889e544d34b941d94f7a84c1e7f0e59cff5089bfac",
+      "evidenceId": "ev_8ab06e00f81ae9fd2c5e62b82059c79bac9174bbbaed3aff8a554860c50fa84e",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe069a7c"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe069a7c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe069b8c.json",
+      "bytes": 141073,
+      "sha256": "033904b9c86f87c14d661a8e03a1d8265cd0e222f25b28f9350e6f0ba62fbe19",
+      "evidenceId": "ev_a088b2fb553ebad757988cda048cde685c88d750a5b36b7a4bbb780d0916fdad",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe069b8c"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe069b8c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe06a168.json",
+      "bytes": 88771,
+      "sha256": "c898da8df3b5c92fa2d6d6844b96f18c2d1256663c2f161565aaab5abe0e5309",
+      "evidenceId": "ev_9445a14c2191753b2d14670a6910d79d2a4f7b79af39ca393480ddd3ef982b47",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe06a168"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe06a168"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe06a288.json",
+      "bytes": 6786045,
+      "sha256": "1c4cf20f0210430773e59906ecf3a515dc86482eed86b5d17033f47deeac68bd",
+      "evidenceId": "ev_70c1b0a35f57bf5531feeb3b75d4d66d69a5723d2c00ea7a5b312637f4b4d73c",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe06a288"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe06a288"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe06aa2c.json",
+      "bytes": 154249,
+      "sha256": "eb58659f0f6ead6e3ab3c08353efa7c184b19583e86befa28197784c056d9804",
+      "evidenceId": "ev_f5623eba578ac50ffb0d5c50025a600675d5fa413d3479c571106d37452cc119",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe06aa2c"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe06aa2c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe06b03c.json",
+      "bytes": 8188969,
+      "sha256": "4f63bd12ce4e7b300fe8345943b2b095d43dca5179c3a7022528c068d2dcc824",
+      "evidenceId": "ev_0522a89b866121fd78ee8bce995523fcf2f98a5ceec496882e2e630f41837383",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe06b03c"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe06b03c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe06b6d4.json",
+      "bytes": 266745,
+      "sha256": "eeeaf72264caf66d3e6dd5bf59e5e517c52adfcb720f5788514e4a20313af677",
+      "evidenceId": "ev_d362f1d662dea3e08111b741480fc4fcb0dba92110945cfffc17ce2fee1aac52",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe06b6d4"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe06b6d4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe06b758.json",
+      "bytes": 260167,
+      "sha256": "156de7c4a7a5465239e49cc262c8dca77fb1630978eb9bbbc572b0906d23a270",
+      "evidenceId": "ev_626d9a32f94eb9fedc1213edd4e03f90af365c251d816b817d275351fcf349d6",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe06b758"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe06b758"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe06f950.json",
+      "bytes": 44207,
+      "sha256": "d32155828fb60c55fb6a6dcbb55d1b041d56dbee9cfdd90a3ac418693ebf2422",
+      "evidenceId": "ev_3efa3ca2c9b4fc5af223dbb518c69ab3cd189d2ba362924fdaca0adcb2b1fb5d",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe06f950"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe06f950"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe072404.json",
+      "bytes": 259709,
+      "sha256": "b64e3ff1e748b14a6f7a6425dc5cdfa42d7c528ffeb009267fed3a7ae7582ef2",
+      "evidenceId": "ev_cf763f5f9897fa1b19ccd1ddfb3b6c9fcb436b97099743938f6ca7f18b8d1879",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe072404"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe072404"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe072484.json",
+      "bytes": 202401,
+      "sha256": "f45bf7547a52f0fa9124a90a51e2691da99e545d2e9bc18cf43d3cc6d6ab0abc",
+      "evidenceId": "ev_d50110569c0b017fa940ef9a48eb2e799d1e2070987f61eaa4640f0199c37392",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe072484"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe072484"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07259c.json",
+      "bytes": 214705,
+      "sha256": "04202bc44d763f9bf3da1e2f5867723213d87c828c154b818db286c238402b00",
+      "evidenceId": "ev_22b312c2a61060db50d0148a7b185315f962bbab0542b94688e0b3d09cf7bae7",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07259c"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07259c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe072628.json",
+      "bytes": 80509,
+      "sha256": "893aaaa5944d969690191ab885cfbae284f1b24b615ce20490adeec3549e9127",
+      "evidenceId": "ev_8746acdc0e60b6c91c3a403ec75e22edfba17e3c269b48ddf3716c077d50b8a3",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe072628"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe072628"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe0727b0.json",
+      "bytes": 3817187,
+      "sha256": "9683c17954dd3ab47d840ca3180b16d3aa44aa239a77f1812c86124830826125",
+      "evidenceId": "ev_e60c59640a9366184000c482be0129fc7d413cda8f8a77704736f73c03972426",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe0727b0"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe0727b0"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe072a80.json",
+      "bytes": 369975,
+      "sha256": "6d32bd6897cc46a034e13be640b12fab3f4c77c5375486bbb19606be20b32c9e",
+      "evidenceId": "ev_ad8ec62375085755528beb49852ac0b0289f1e96d920fbc35ba974a0fe83925c",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe072a80"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe072a80"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe072d08.json",
+      "bytes": 1634201,
+      "sha256": "136fc28b56c47a7a5c7c8c832623e8dd559749426922999d1d6152a20138a7f6",
+      "evidenceId": "ev_b7153c07ce6d12f426b3cdfc96c5c218ab6766237d596eb409ba37b022dcb6da",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe072d08"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe072d08"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe072edc.json",
+      "bytes": 810337,
+      "sha256": "a88165ff25eedbb0308abe3729b53c579d2c90e6483b6e517cbc6f1721560c5e",
+      "evidenceId": "ev_63d8c26625c2bf684469c87a029255f179ce9fe9008156103f57346ea14077a8",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe072edc"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe072edc"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe073268.json",
+      "bytes": 1299397,
+      "sha256": "e8b183a7fcf01d25e0363a4c8d55adba7a54e338eece447c5a569032c093043b",
+      "evidenceId": "ev_3748f3d5823f2264e7ae04ca32bf920208819b2ed4134429d8b74b9347b193f4",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe073268"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe073268"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe0734bc.json",
+      "bytes": 217457,
+      "sha256": "f202cb1aac1a0a6abe7c5a85bfc554d4d842eee2ea60f06595108d2ef8be35f4",
+      "evidenceId": "ev_a1cfb7221ad2e2cf82fe44dd60c0628f51fd83881a739665f0ee9f64114e1db7",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe0734bc"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe0734bc"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe073524.json",
+      "bytes": 215923,
+      "sha256": "5a04a14b47317e27a910ca9ef60920f3b2e10a024c41ebc1bb678334bf39038f",
+      "evidenceId": "ev_a88151f3925f07b935603d17c6119285ee585c8704bb2e330a003c372c22855b",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe073524"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe073524"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe073570.json",
+      "bytes": 165649,
+      "sha256": "39a7bac1abe8792f773a01be5cf91c2d3c7006984061574358fc5ebb88b45edb",
+      "evidenceId": "ev_80ca68045b74b609b63481e9e0be841480169531b065d553a3617653696fbbde",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe073570"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe073570"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe073620.json",
+      "bytes": 212633,
+      "sha256": "fe81b711dceb475c1607e479537a545ed1d7835097b4964d3b576ed89463e98e",
+      "evidenceId": "ev_1b7b45cfeb800a9f4452cf8922b0366773b05faa7867e362a3a4424ca82ab9a9",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe073620"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe073620"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe073a24.json",
+      "bytes": 865683,
+      "sha256": "b086ae0806903ee3b61ec9da039f72cbf90a6fb4f6f011a254e28aa413355d42",
+      "evidenceId": "ev_3d7466937f7a23bd798cb14bcb8a204e6abf603eb7634b2bbf648caad2dbf15e",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe073a24"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe073a24"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe074500.json",
+      "bytes": 159661,
+      "sha256": "f1dd26c32499b98a83f835220ca09a628902fb15e22a0ede085bc09f9e3b8bcc",
+      "evidenceId": "ev_38c50fde8f96de0875be4eedb7530ed94a9d85c7fb112123f533ac3b37ee5132",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe074500"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe074500"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07a98e.json",
+      "bytes": 170693,
+      "sha256": "a6928c2e483ff56bdef3bc0e72d5205c13f18712a90151812439c091f1944bba",
+      "evidenceId": "ev_22eaf51be8e07c861f5d7de268033bfeb3ea3b91510d46dafda69640d9557283",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07a98e"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07a98e"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07a9d6.json",
+      "bytes": 181341,
+      "sha256": "bdb7d6236a9d20188a28080f75907fc5f9db66f8ef865e4a43e68897afdc960b",
+      "evidenceId": "ev_b85322bff17fa49ac9aa4dfcfc58a3a37d8976e46ec576eb3834ff911fd1dd65",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07a9d6"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07a9d6"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07aa6a.json",
+      "bytes": 3178173,
+      "sha256": "a8597853711bce69ee1ec76fa62853c71d204532b37e55b9c66083e89488b91d",
+      "evidenceId": "ev_17654f9cf246962a8fe307e059f9cdafadd5255e091b60f1313cbad7908fb57f",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07aa6a"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07aa6a"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07b11c.json",
+      "bytes": 79083,
+      "sha256": "3a05eb17fa4f2ef4d6cd57b36800b5f95c04e117edcbaedad334dd547c3b33d1",
+      "evidenceId": "ev_19760cc037c815d26ab612aeaca556f5f8cc418df9042ebcd052a1c42adb11e8",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07b11c"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07b11c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07b136.json",
+      "bytes": 65493,
+      "sha256": "2e2c6b85003b08345522cd3534f3bb3d8085cd9bd29a5b13f6ad37f60643984b",
+      "evidenceId": "ev_220d6cbedfb6a070440b807e13275bfef158dcbd5c29fb279f431ce2bbaef079",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07b136"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07b136"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07c57c.json",
+      "bytes": 356089,
+      "sha256": "30f7bd9e63c31043ace1c5ff65321446cf0a32c44d3fae3471d787efa2f2719b",
+      "evidenceId": "ev_f99242d798b04fa90ed21b40eae5deae61b49b5897a6e8f5dfb9088bd42e28e4",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07c57c"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07c506"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07c5f4.json",
+      "bytes": 89115,
+      "sha256": "cd1ca5481fa451cee06062e69fd77388146da723fea840e057b4e543ca4021b6",
+      "evidenceId": "ev_5508fa28b755005f22fd5902b3dd1799c70f7f69a6c413e8936262bb5bc725b9",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07c5f4"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07c5f4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07c61e.json",
+      "bytes": 91045,
+      "sha256": "cefdf2154d7da1805b5f1d4cba57583fdb933f5a7fb0766a855b28598a0d8d45",
+      "evidenceId": "ev_7b84466d00c9fcac006ea3f2232245264e12d769e8c259a23fa3564a75b7067c",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07c61e"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07c61e"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe07c648.json",
+      "bytes": 109769,
+      "sha256": "08fa1c90e31cefa23d3f94c49794935bcbe595209b53dfd58388677c75cde348",
+      "evidenceId": "ev_88beee8e8eb1f8def225e642f87e9cfaeb08d2ff4c69ccf70ae040d360bb2a7c",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe07c648"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe07c648"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/resolve_containing_procedure-0xe06a462.json",
+      "bytes": 6370,
+      "sha256": "ccec3c77a3306f9a0d02654e6ad1d3adac07b561cdcac61ea03213c7dd1f5189",
+      "evidenceId": "ev_e4e0831c11ea452bab493dca540aecab836799e71d93ee1a41a06027693bbe53",
+      "operation": "resolve_containing_procedure",
+      "parameters": {
+        "address": "0xe06a462"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe06a288"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/resolve_containing_procedure-0xe06b37c.json",
+      "bytes": 5586,
+      "sha256": "a05e9976615827f60e5495f8ee9b5eff5a97ceef8a428ec6378422ab37d85905",
+      "evidenceId": "ev_f853ee13d454f06c53080637958dd7d1a4c65377ca3410ed2c3e72997aa4ef6a",
+      "operation": "resolve_containing_procedure",
+      "parameters": {
+        "address": "0xe06b37c"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe06b03c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/resolve_containing_procedure-0xe072e4a.json",
+      "bytes": 4996,
+      "sha256": "819b0949f076d9ca8432065f91cc4d14a166f45937e61b3cd07955af389bde67",
+      "evidenceId": "ev_6780b7c7d6b56a5cb58b46aea01c0f0f05f1aba91629b8725c81e4f6a3945500",
+      "operation": "resolve_containing_procedure",
+      "parameters": {
+        "address": "0xe072e4a"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": "0xe072d08"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/xrefs-0x23000410.json",
+      "bytes": 6962,
+      "sha256": "d265eb0df649abb4a615598064feba078d7a0469136e3672f8dcc4b880a95fdf",
+      "evidenceId": "ev_718b5730294f50477b8ad3ba9d845753cbcce15a0fe8cb70cb8aec9cf9d7b20c",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0x23000410"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/xrefs-0x23004601.json",
+      "bytes": 4302,
+      "sha256": "7f8bd9e8f21ac09426afb4800b49b7b5aa967c4d59ffaa3b909b358295100bcb",
+      "evidenceId": "ev_0b8e17a2a78887a03835fdc2764fdffb6b431ca33c779ba4856bd20a511522fd",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0x23004601"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/xrefs-0xe067a10.json",
+      "bytes": 3959,
+      "sha256": "9f9e713884f6f7907c61e9a0075a1191ecb6980d2b5b0d52a8932c4b8328430a",
+      "evidenceId": "ev_0b21fa6abbb7fb0c84572009f49f740a361ca35ef13436a631414f1cc88e6df1",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0xe067a10"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": null
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/xrefs-0xe0688f0.json",
+      "bytes": 3959,
+      "sha256": "1776530a917d4a19899858da86494fe494c529354a926f6f68d261e54f228bee",
+      "evidenceId": "ev_a296dc1db9ce1ea33b4776a51a888cbc13b53b90ffaed76fa879710e77c4af15",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0xe0688f0"
+      },
+      "subjectSha256": "893d123f83aad74d7def8be4656e0d8a6f6c9596fa6ee4e7a5353d7ad811b9c4",
+      "procedure": null
+    }
+  ],
+  "failedQueries": [
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio/fn-0xe066b2c.json",
+      "bytes": 337,
+      "sha256": "0f5efac23d3b59122a79471c4a8c5d85436940e13cdeacce020e1e43bd3bf777",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe066b2c"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio/fn-0xe06b6d4.json",
+      "bytes": 337,
+      "sha256": "ed317505697186048342f7b86fd1e908c571ec8e20c94d52257aeb949d28ea8f",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe06b6d4"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio/fn-0xe06b758.json",
+      "bytes": 337,
+      "sha256": "e5d5c4cf32c58474fa284c90c929c365e12e0760e4a29b2d136efd76335be2ee",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe06b758"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/rea-radio-seeded/fn-0xe0679b4.json",
+      "bytes": 337,
+      "sha256": "2afa29610d1ae96a0957fbdf94ba1c3eadc6a2d0b86809f2f5a174bebce140b4",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe0679b4"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Radio IPC callback case8 copies17bytes and sets pending; registered with wireless_radio_ipc endpoint",
+      "procedures": [
+        "0xe06b758",
+        "0xe06b6d4"
+      ],
+      "evidenceIds": [
+        "ev_626d9a32f94eb9fedc1213edd4e03f90af365c251d816b817d275351fcf349d6",
+        "ev_d362f1d662dea3e08111b741480fc4fcb0dba92110945cfffc17ce2fee1aac52"
+      ]
+    },
+    {
+      "claim": "17byte packet marker8, command byte1, big-endian address3..4,count5,data6..15,checksum16; byte sum modulo256 equals0x55; commands7/8 stage/read current profile cache; command9 factory reset",
+      "procedures": [
+        "0xe0727b0",
+        "0xe072404",
+        "0xe072484",
+        "0xe07b11c",
+        "0xe07b136",
+        "0xe073268"
+      ],
+      "evidenceIds": [
+        "ev_e60c59640a9366184000c482be0129fc7d413cda8f8a77704736f73c03972426",
+        "ev_cf763f5f9897fa1b19ccd1ddfb3b6c9fcb436b97099743938f6ca7f18b8d1879",
+        "ev_d50110569c0b017fa940ef9a48eb2e799d1e2070987f61eaa4640f0199c37392",
+        "ev_19760cc037c815d26ab612aeaca556f5f8cc418df9042ebcd052a1c42adb11e8",
+        "ev_220d6cbedfb6a070440b807e13275bfef158dcbd5c29fb279f431ce2bbaef079",
+        "ev_3748f3d5823f2264e7ae04ca32bf920208819b2ed4134429d8b74b9347b193f4"
+      ]
+    },
+    {
+      "claim": "Command7 invokes short-record checksum validation/default fallback then change detector for active profile; stage/current-record changes call sensor apply",
+      "procedures": [
+        "0xe072edc",
+        "0xe072a80",
+        "0xe072d08"
+      ],
+      "evidenceIds": [
+        "ev_63d8c26625c2bf684469c87a029255f179ce9fe9008156103f57346ea14077a8",
+        "ev_ad8ec62375085755528beb49852ac0b0289f1e96d920fbc35ba974a0fe83925c",
+        "ev_6780b7c7d6b56a5cb58b46aea01c0f0f05f1aba91629b8725c81e4f6a3945500"
+      ]
+    },
+    {
+      "claim": "Selected record base offset uint8_t(12+4*stage), stage61 wraps to0; stage admission unresolved; independently packed10bit axes optionally encode5*n+1004; writes48/49 and4a/4b then47=1 through addressOR80 bus helper",
+      "procedures": [
+        "0xe0688f0",
+        "0xe07aa6a",
+        "0xe069a7c"
+      ],
+      "evidenceIds": [
+        "ev_9dcf98a1cb46117458b1f592648dc3bf9d4aaaf06cfbfaf3599ec4b7b797355a",
+        "ev_17654f9cf246962a8fe307e059f9cdafadd5255e091b60f1313cbad7908fb57f",
+        "ev_8ab06e00f81ae9fd2c5e62b82059c79bac9174bbbaed3aff8a554860c50fa84e"
+      ]
+    },
+    {
+      "claim": "Button action type2 cycles/increments/decrements stage then applies sensor and stages complementary pair at profile offset4",
+      "procedures": [
+        "0xe06a288",
+        "0xe073570"
+      ],
+      "evidenceIds": [
+        "ev_e4e0831c11ea452bab493dca540aecab836799e71d93ee1a41a06027693bbe53",
+        "ev_80ca68045b74b609b63481e9e0be841480169531b065d553a3617653696fbbde"
+      ]
+    },
+    {
+      "claim": "Cache writes and deferred flush:8KiB cache23001bd5, dirty bits23004601, 4KiB requests through areaID6; write-wrapper ignores return values and caller clears dirty bits",
+      "procedures": [
+        "0xe067938",
+        "0xe067abc",
+        "0xe067a10",
+        "0xe0679b8",
+        "0xe07a98e",
+        "0xe074500",
+        "0xe07c61e",
+        "0xe07c648"
+      ],
+      "evidenceIds": [
+        "ev_f876e79f6146ca1d86cd8e371d042f60be76e6edcaf05184bcfd8f169ddcde29",
+        "ev_fc2b8c5c4ad6cea4990c2e207f9f6ae0995bbe6130b70d8dfa6770e89be79a73",
+        "ev_a01ff5ca5ea391e12c4da8a1b2baf9a09bce3e9ffda177a82aa05383c459344d",
+        "ev_c2b93d9c7318d965de918db9b88207635545b03acc3fca81571452b973660a9c",
+        "ev_22eaf51be8e07c861f5d7de268033bfeb3ea3b91510d46dafda69640d9557283",
+        "ev_38c50fde8f96de0875be4eedb7530ed94a9d85c7fb112123f533ac3b37ee5132",
+        "ev_7b84466d00c9fcac006ea3f2232245264e12d769e8c259a23fa3564a75b7067c",
+        "ev_88beee8e8eb1f8def225e642f87e9cfaeb08d2ff4c69ccf70ae040d360bb2a7c"
+      ]
+    },
+    {
+      "claim": "Four profile RAM pointers and logical bases0/2000/4000/6000; profile switch command0f checks index<4 and flushes old cache first",
+      "procedures": [
+        "0xe0734bc",
+        "0xe07259c"
+      ],
+      "evidenceIds": [
+        "ev_a1cfb7221ad2e2cf82fe44dd60c0628f51fd83881a739665f0ee9f64114e1db7",
+        "ev_22b312c2a61060db50d0148a7b185315f962bbab0542b94688e0b3d09cf7bae7"
+      ]
+    }
+  ],
+  "originalDefaults": [
+    {
+      "address": "0xe08037b",
+      "bytes": 227,
+      "sha256": "9fa5d175ab97c70964db966c6cbaed3851894fa39f9115729c54ce5dc58b98ec",
+      "first12BytesHex": "015404510253005500550451",
+      "enabledStageCount": 4,
+      "activeStage": 2
+    },
+    {
+      "address": "0xe080298",
+      "bytes": 227,
+      "sha256": "9fa5d175ab97c70964db966c6cbaed3851894fa39f9115729c54ce5dc58b98ec",
+      "first12BytesHex": "015404510253005500550451",
+      "enabledStageCount": 4,
+      "activeStage": 2
+    },
+    {
+      "address": "0xe0801b5",
+      "bytes": 227,
+      "sha256": "9fa5d175ab97c70964db966c6cbaed3851894fa39f9115729c54ce5dc58b98ec",
+      "first12BytesHex": "015404510253005500550451",
+      "enabledStageCount": 4,
+      "activeStage": 2
+    },
+    {
+      "address": "0xe0800d2",
+      "bytes": 227,
+      "sha256": "9fa5d175ab97c70964db966c6cbaed3851894fa39f9115729c54ce5dc58b98ec",
+      "first12BytesHex": "015404510253005500550451",
+      "enabledStageCount": 4,
+      "activeStage": 2
+    }
+  ],
+  "packet": {
+    "bytes": 17,
+    "marker": 8,
+    "commandOffset": 1,
+    "statusOffset": 2,
+    "addressOffset": 3,
+    "addressEndian": "big",
+    "countOffset": 5,
+    "dataOffset": 6,
+    "maxReadWriteCount": 10,
+    "checksumOffset": 16,
+    "checksum": "(0x55-sum(bytes0..15))&0xff",
+    "boundary": "Internal application-to-radio IPC packet; USB/HID report IDs and outer bridge unproven"
+  },
+  "profileLayout": {
+    "profileCount": 4,
+    "activeProfile": "0x230045f4",
+    "activeProfilePointer": "0x23000410",
+    "logicalBases": [
+      "0x0",
+      "0x2000",
+      "0x4000",
+      "0x6000"
+    ],
+    "ramBases": [
+      "0x230044ff",
+      "0x2300441c",
+      "0x23004339",
+      "0x23004256"
+    ],
+    "cacheBase": "0x23001bd5",
+    "cacheBytes": 8192,
+    "enabledStageCountOffset": 2,
+    "activeStageOffset": 4,
+    "stageRecordOffset": 12,
+    "stageRecordStride": 4,
+    "stageRecordBaseExpression": "uint8_t(12+4*stage)",
+    "stageRecordBaseWidthBits": 8,
+    "wrapExample": {
+      "stage": 61,
+      "recordBase": 0
+    },
+    "stageIndexAdmissionProven": false,
+    "stageRecordFields": [
+      "X low8",
+      "Y low8",
+      "flags: X high2 bits2..3,Y high2 bits6..7,extendedX bit1,extendedY bit5; bits0/4 also affect runtime state",
+      "record checksum"
+    ],
+    "stageNativeEncoding": "n = low8 + high2*256; register=n if extensionbit clear, else register=5*n+1004; writes X48/49,Y4a/4b then47=1"
+  },
+  "limits": [
+    "No physical CPI range or conversion inferred from native register encoding",
+    "No generic six-stage claim: original defaults expose4 enabled stages and index2; stage-index admission remains unproven; uint8_t record-base arithmetic wraps stage61 to offset0",
+    "Storage helper returns1 even when its cache bounds reject copying; returned status is not proof of accepted value, hardware delivery or persistence",
+    "Short-record invalid checksums may restore original defaults; success does not prove submitted bytes survived normalization",
+    "Concrete storage physical region and backend callback remain unresolved; area6 write wrapper ignores get/erase/write results and dirty bits clear afterward",
+    "No cross-image USB-to-IPC bridge or live device identity/descriptor was proven",
+    "Native RAM/globals and some arguments are decompiler observations; assembly supports register/packet fields",
+    "Analyst roots seeded original observed prologues/callback addresses; no vendor symbols, RAM mapping or byte patches",
+    "All owned REA sessions returned CLOSED successfully and PTYs exited via Ctrl-D"
+  ],
+  "files": [
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/wrap_radio.py",
+      "bytes": 5866,
+      "sha256": "d3a6c8c4da5ad19dcc201726761c66d410de3931c1e99d5879bb17eeca03bc1c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/wrap_radio_seeded.py",
+      "bytes": 5896,
+      "sha256": "b5fb46713662773f0206faa3effdc4cb658fc81b11d2fc49ef4f9513cdf23634"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/radio-assembly.txt",
+      "bytes": 1699894,
+      "sha256": "d4fe32d9d2ffa5b521c013b7c28e128210d9311328c628605efe73dba8d01a2b"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round4-20261016/atk/write_artifact.py",
+      "bytes": 6910,
+      "sha256": "73b33ce1241e5625ac11ef05426e5fe6d4f58ce405ae255f0fd7c7ebb13d761a"
+    }
+  ]
+}

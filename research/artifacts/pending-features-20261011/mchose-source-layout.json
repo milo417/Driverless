@@ -1,0 +1,307 @@
+{
+  "note": "Static AST literal projection of Xat; body offset excludes command and report ID; no vendor evaluation.",
+  "frameBytes": 64,
+  "bodyBytes": 63,
+  "layout": [
+    {
+      "name": "command",
+      "type": "uint8",
+      "frameBitOffset": 0,
+      "bodyByteOffset": -1
+    },
+    {
+      "name": "profileIndex",
+      "type": "uint8",
+      "frameBitOffset": 8,
+      "bodyByteOffset": 0
+    },
+    {
+      "name": "usbRateIndex",
+      "type": "bit4",
+      "frameBitOffset": 16,
+      "bodyByteOffset": 1
+    },
+    {
+      "name": "usbDpiIndex",
+      "type": "bit4",
+      "frameBitOffset": 20,
+      "bodyByteOffset": 1.5
+    },
+    {
+      "name": "gRateIndex",
+      "type": "bit4",
+      "frameBitOffset": 24,
+      "bodyByteOffset": 2
+    },
+    {
+      "name": "gDpiIndex",
+      "type": "bit4",
+      "frameBitOffset": 28,
+      "bodyByteOffset": 2.5
+    },
+    {
+      "name": "reserved",
+      "type": "uint8",
+      "frameBitOffset": 32,
+      "bodyByteOffset": 3
+    },
+    {
+      "name": "dpi0",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 40,
+      "bodyByteOffset": 4
+    },
+    {
+      "name": "dpi1",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 56,
+      "bodyByteOffset": 6
+    },
+    {
+      "name": "dpi2",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 72,
+      "bodyByteOffset": 8
+    },
+    {
+      "name": "dpi3",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 88,
+      "bodyByteOffset": 10
+    },
+    {
+      "name": "dpi4",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 104,
+      "bodyByteOffset": 12
+    },
+    {
+      "name": "dpi5",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 120,
+      "bodyByteOffset": 14
+    },
+    {
+      "name": "dpiSum",
+      "type": "uint8",
+      "frameBitOffset": 136,
+      "bodyByteOffset": 16
+    },
+    {
+      "name": "sensor",
+      "type": "uint8",
+      "frameBitOffset": 144,
+      "bodyByteOffset": 17
+    },
+    {
+      "name": "keyDebounce",
+      "type": "uint8",
+      "frameBitOffset": 152,
+      "bodyByteOffset": 18
+    },
+    {
+      "name": "sleep",
+      "type": "uint8",
+      "frameBitOffset": 160,
+      "bodyByteOffset": 19
+    },
+    {
+      "name": "buttonIndex1",
+      "type": "bit4",
+      "frameBitOffset": 168,
+      "bodyByteOffset": 20
+    },
+    {
+      "name": "buttonType1",
+      "type": "bit4",
+      "frameBitOffset": 172,
+      "bodyByteOffset": 20.5
+    },
+    {
+      "name": "buttonValue1",
+      "type": "uint24",
+      "frameBitOffset": 176,
+      "bodyByteOffset": 21
+    },
+    {
+      "name": "buttonIndex2",
+      "type": "bit4",
+      "frameBitOffset": 200,
+      "bodyByteOffset": 24
+    },
+    {
+      "name": "buttonType2",
+      "type": "bit4",
+      "frameBitOffset": 204,
+      "bodyByteOffset": 24.5
+    },
+    {
+      "name": "buttonValue2",
+      "type": "uint24",
+      "frameBitOffset": 208,
+      "bodyByteOffset": 25
+    },
+    {
+      "name": "buttonIndex3",
+      "type": "bit4",
+      "frameBitOffset": 232,
+      "bodyByteOffset": 28
+    },
+    {
+      "name": "buttonType3",
+      "type": "bit4",
+      "frameBitOffset": 236,
+      "bodyByteOffset": 28.5
+    },
+    {
+      "name": "buttonValue3",
+      "type": "uint24",
+      "frameBitOffset": 240,
+      "bodyByteOffset": 29
+    },
+    {
+      "name": "buttonIndex4",
+      "type": "bit4",
+      "frameBitOffset": 264,
+      "bodyByteOffset": 32
+    },
+    {
+      "name": "buttonType4",
+      "type": "bit4",
+      "frameBitOffset": 268,
+      "bodyByteOffset": 32.5
+    },
+    {
+      "name": "buttonValue4",
+      "type": "uint24",
+      "frameBitOffset": 272,
+      "bodyByteOffset": 33
+    },
+    {
+      "name": "buttonIndex5",
+      "type": "bit4",
+      "frameBitOffset": 296,
+      "bodyByteOffset": 36
+    },
+    {
+      "name": "buttonType5",
+      "type": "bit4",
+      "frameBitOffset": 300,
+      "bodyByteOffset": 36.5
+    },
+    {
+      "name": "buttonValue5",
+      "type": "uint24",
+      "frameBitOffset": 304,
+      "bodyByteOffset": 37
+    },
+    {
+      "name": "buttonIndex6",
+      "type": "bit4",
+      "frameBitOffset": 328,
+      "bodyByteOffset": 40
+    },
+    {
+      "name": "buttonType6",
+      "type": "bit4",
+      "frameBitOffset": 332,
+      "bodyByteOffset": 40.5
+    },
+    {
+      "name": "buttonValue6",
+      "type": "uint24",
+      "frameBitOffset": 336,
+      "bodyByteOffset": 41
+    },
+    {
+      "name": "reserved1",
+      "type": "uint8",
+      "frameBitOffset": 360,
+      "bodyByteOffset": 44
+    },
+    {
+      "name": "reserved2",
+      "type": "uint8",
+      "frameBitOffset": 368,
+      "bodyByteOffset": 45
+    },
+    {
+      "name": "reserved3",
+      "type": "uint8",
+      "frameBitOffset": 376,
+      "bodyByteOffset": 46
+    },
+    {
+      "name": "reserved4",
+      "type": "uint8",
+      "frameBitOffset": 384,
+      "bodyByteOffset": 47
+    },
+    {
+      "name": "reserved5",
+      "type": "uint8",
+      "frameBitOffset": 392,
+      "bodyByteOffset": 48
+    },
+    {
+      "name": "rotateVal",
+      "type": "uint8",
+      "frameBitOffset": 400,
+      "bodyByteOffset": 49
+    },
+    {
+      "name": "val",
+      "type": "uint8",
+      "frameBitOffset": 408,
+      "bodyByteOffset": 50
+    },
+    {
+      "name": "dpiVal0",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 416,
+      "bodyByteOffset": 51
+    },
+    {
+      "name": "dpiVal1",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 432,
+      "bodyByteOffset": 53
+    },
+    {
+      "name": "dpiVal2",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 448,
+      "bodyByteOffset": 55
+    },
+    {
+      "name": "dpiVal3",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 464,
+      "bodyByteOffset": 57
+    },
+    {
+      "name": "dpiVal4",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 480,
+      "bodyByteOffset": 59
+    },
+    {
+      "name": "dpiVal5",
+      "type": "uint16",
+      "endianness": "little",
+      "frameBitOffset": 496,
+      "bodyByteOffset": 61
+    }
+  ]
+}

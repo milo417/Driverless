@@ -1,0 +1,89 @@
+{
+  "purpose": "Byte-identical preservation of existing synthetic official-client captures, static source evidence and software profile data used by offline regression tests; no new browser or hardware capture. Vendor JavaScript is read as data only.",
+  "files": [
+    {
+      "source": "output/browser/vendor-virtual-hid-20260909/classic-official-identity-results.json",
+      "preservedPath": "research/artifacts/vendor-virtual-hid-classic-identity-20260909.json",
+      "bytes": 97167,
+      "sha256": "0e8fe25292b3ff83e98b9a732b63ffded292a9eee29e7cc2b56d845efc9053cd",
+      "hardwareVerified": false
+    },
+    {
+      "source": "output/browser/native-batch-20260909/scyrox-official-final.json",
+      "preservedPath": "research/artifacts/scyrox-official-ui-exchange-20260909.json",
+      "bytes": 89325,
+      "sha256": "7fd8612d25b2a63de8aefb30e2c6f9b5ce7b4a0f44b0834c26a40bdeff628878",
+      "hardwareVerified": false
+    },
+    {
+      "source": "output/browser/native-batch-20260909/scyrox-independent-initial.json",
+      "preservedPath": "research/artifacts/scyrox-independent-initial-20260909.json",
+      "bytes": 23053,
+      "sha256": "8242891a0724d3879b49dcf904f5055f8ea24d5ced4cd39e7ee6c8dcf5ea48b9",
+      "hardwareVerified": false
+    },
+    {
+      "source": "output/browser/native-batch-20260909/scyrox-independent-final.json",
+      "preservedPath": "research/artifacts/scyrox-independent-final-20260909.json",
+      "bytes": 51339,
+      "sha256": "1d7e2ff79a839b282b982167de848ad0e9a13c904e6b5dcbcd488c588bf1d266",
+      "hardwareVerified": false
+    },
+    {
+      "source": "output/reviews/brand-parallel-20260912/pro/arbiterstudio-r01/SOURCE_EVIDENCE.json",
+      "preservedPath": "research/artifacts/arbiterstudio-r01/source-evidence.json",
+      "bytes": 34308,
+      "sha256": "a57adf62919bf918697b1fe851d3a1d38654c419edd2ca8bd71b50c4294bdc39",
+      "hardwareVerified": false
+    },
+    {
+      "source": "output/reviews/brand-parallel-20260912/pro/arbiterstudio-r01/UI_EVIDENCE.json",
+      "preservedPath": "research/artifacts/arbiterstudio-r01/ui-evidence.json",
+      "bytes": 30588,
+      "sha256": "52eb1e9da23b95efaf6d6519d77a35478f4750293e403c0a72cec5cd903b8016",
+      "hardwareVerified": false
+    },
+    {
+      "source": "output/reviews/brand-parallel-20260912/two-hour-195816/requests/arbiterstudio-r01/SOURCES.json",
+      "preservedPath": "research/artifacts/arbiterstudio-r01/sources.json",
+      "bytes": 25276,
+      "sha256": "59ff7e4a8382fbf2bf13dda260251362211f8c53ff5f275d83faad8d421fe964",
+      "hardwareVerified": false
+    },
+    {
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "preservedPath": "research/artifacts/arbiterstudio-r01/index-b6684ca8.js.txt",
+      "bytes": 1694594,
+      "sha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "hardwareVerified": false
+    },
+    {
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "preservedPath": "research/artifacts/arbiterstudio-r01/index-055117d9.js.txt",
+      "bytes": 474314,
+      "sha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "hardwareVerified": false
+    },
+    {
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/Config/env-models.json",
+      "preservedPath": "research/artifacts/arbiterstudio-r01/env-models.json",
+      "bytes": 11264,
+      "sha256": "3195a928fb2d538be1dcceea30ed846ad84e6d94658d2a4d5b1c743c4b3c58fe",
+      "hardwareVerified": false
+    },
+    {
+      "source": "output/reviews/brand-parallel-20260912/pro/sharkoon/static/package-00/expanded/app/DefaultProfile.bin",
+      "preservedPath": "research/artifacts/sharkoon-sgm25w/DefaultProfile.bin",
+      "bytes": 10453,
+      "sha256": "c3bf1a64c3738c1c6943b2c02fa2c60cfe95330f62232e563e4343454be27c15",
+      "hardwareVerified": false
+    },
+    {
+      "source": "output/reviews/brand-parallel-20260912/pro/sharkoon/static/package-00/expanded/userappdata/J Gaming Mouse/SKILLER SGM25W/Configs/Profile/DefaultProfile.prof",
+      "preservedPath": "research/artifacts/sharkoon-sgm25w/DefaultProfile.prof",
+      "bytes": 258542,
+      "sha256": "17cfaf4d145abf9fbf7e3482c001cbee709d2c7446d225635f34a2661e617f05",
+      "hardwareVerified": false
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "date": "2026-10-20",
+  "timezone": "America/Chicago",
+  "purpose": "Fresh cloud OpenMouse review and correction of firmware/source crosswalk",
+  "repositories": [
+    {
+      "name": "mouse-protocol",
+      "commit": "bac031567b28f2a55c616fc525b03f2d5fa452cc",
+      "commitDate": "2026-10-19T18:40:50Z",
+      "headURL": "https://api.github.com/repos/OpenMouse-Project/mouse-protocol/commits/HEAD",
+      "sourceURL": "https://codeload.github.com/OpenMouse-Project/mouse-protocol/tar.gz/bac031567b28f2a55c616fc525b03f2d5fa452cc",
+      "commitCountSinceOct11": 81,
+      "changedFileCount": 136,
+      "headResponse": {
+        "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol-head.json",
+        "sha256": "75f9b92c6f7255b2a5056d4f1db5f1f497e67d5dc36c7c5d3c2983f581ec23eb",
+        "bytes": 7668
+      },
+      "compareResponse": {
+        "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol-compare.json",
+        "sha256": "efb8adc224e02683d4e7db12fc26aeeabe63c9c341bc2f74dbd05b698a27e0c6",
+        "bytes": 1317958
+      },
+      "sourceArchive": {
+        "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol.tar.gz",
+        "sha256": "2e6511fd1252ba197b8ab9afc1b501d6ec39b28a69ab57fcfeab9bd07c8fb379",
+        "bytes": 1527344
+      }
+    },
+    {
+      "name": "openmouse",
+      "commit": "c942669cf451824272fc070738ee0df78e3227ef",
+      "commitDate": "2026-10-20T22:05:35Z",
+      "headURL": "https://api.github.com/repos/OpenMouse-Project/openmouse/commits/HEAD",
+      "sourceURL": "https://codeload.github.com/OpenMouse-Project/openmouse/tar.gz/c942669cf451824272fc070738ee0df78e3227ef",
+      "commitCountSinceOct11": 71,
+      "changedFileCount": 227,
+      "headResponse": {
+        "path": ".mouselab-local/openmouse-refresh-20261020/openmouse-head.json",
+        "sha256": "cfff509bc87a9a0125c1c12c271db4d506980aa345fb78b4332d2ecd26e7fb4c",
+        "bytes": 13888
+      },
+      "compareResponse": {
+        "path": ".mouselab-local/openmouse-refresh-20261020/openmouse-compare.json",
+        "sha256": "c07cc0baf6d636bd367b0ca6f77249c09774128c01bf07e863a495244d1fe149",
+        "bytes": 1518146
+      },
+      "sourceArchive": {
+        "path": ".mouselab-local/openmouse-refresh-20261020/openmouse.tar.gz",
+        "sha256": "ab61db589a3ace34ceb35daf850e6a0fa62ef84c17f6a9c71bf0911e7f71026a",
+        "bytes": 2105637
+      }
+    }
+  ],
+  "publishedPackageValidation": {
+    "status": "passed",
+    "version": "0.45.2",
+    "gitHead": "bac031567b28f2a55c616fc525b03f2d5fa452cc",
+    "lockAndRegistryIntegrityMatch": true,
+    "tarballIntegrityVerified": true,
+    "bytes": 1566001,
+    "sha256": "444f766cdf1ae526865be1049760b795ca3dc39295571813d4ce324b1bdc1687"
+  },
+  "fourTargetSourceFreshness": [
+    {
+      "path": "src/drivers/atk/hid.ts",
+      "sameAsOct11": true,
+      "oldSha256": "dba643cad8e2823df5d860501c6b47a8972488282cb1d6e2991c19a7d411c336",
+      "newSha256": "dba643cad8e2823df5d860501c6b47a8972488282cb1d6e2991c19a7d411c336"
+    },
+    {
+      "path": "src/atk/index.ts",
+      "sameAsOct11": true,
+      "oldSha256": "2a08a493b811a529a0dc0fcb780810740ab35ffcbe6db79f340d938ce6ab6dbc",
+      "newSha256": "2a08a493b811a529a0dc0fcb780810740ab35ffcbe6db79f340d938ce6ab6dbc"
+    },
+    {
+      "path": "src/pulsar/index.ts",
+      "sameAsOct11": true,
+      "oldSha256": "115274c3399be4dcb24f702f676a0375713145527cf4e89246b69045bcd84699",
+      "newSha256": "115274c3399be4dcb24f702f676a0375713145527cf4e89246b69045bcd84699"
+    },
+    {
+      "path": "src/drivers/pulsar/pulsar-hid.ts",
+      "sameAsOct11": true,
+      "oldSha256": "302c4734bb8c2d394908ac20dcd2602fc4b4802f4efe7edfbebeab768103a795",
+      "newSha256": "302c4734bb8c2d394908ac20dcd2602fc4b4802f4efe7edfbebeab768103a795"
+    },
+    {
+      "path": "src/mchose/v3.ts",
+      "sameAsOct11": true,
+      "oldSha256": "5835d6fc1ff63ebc6b12fbe9212fbe97b21af46ad925690d2d647620d9e64f9d",
+      "newSha256": "5835d6fc1ff63ebc6b12fbe9212fbe97b21af46ad925690d2d647620d9e64f9d"
+    },
+    {
+      "path": "src/keychron/index.ts",
+      "sameAsOct11": true,
+      "oldSha256": "384c6819c0ee956a4f744d82deb5ad7435e2c7a76d4a64f54de7a36fd8fe8aeb",
+      "newSha256": "384c6819c0ee956a4f744d82deb5ad7435e2c7a76d4a64f54de7a36fd8fe8aeb"
+    },
+    {
+      "path": "src/drivers/keychron/launcher-mouse.ts",
+      "sameAsOct11": true,
+      "oldSha256": "bd560b2788097439df0dbd8696190fcc46eff0723722c883924963770afbb5fb",
+      "newSha256": "bd560b2788097439df0dbd8696190fcc46eff0723722c883924963770afbb5fb"
+    }
+  ],
+  "correction": "Existing ATK/Pulsar/MCHOSE/Keychron HID mappings were omitted from the previous broad missing-mapping framing; the selected KFW inner-image decoder and exact-firmware/hardware boundaries remain unresolved.",
+  "liveWebsite": {
+    "homepage": "https://openmouse.app/",
+    "homepageObserved": true,
+    "controlURLObserved": "https://control.openmouse.app/",
+    "controlPanelDeployedCommitVerified": false,
+    "controlPanelInteraction": "Stopped because Ego taskspace2 became user-controlled; no alternate browser/control path attempted"
+  },
+  "findings": {
+    "existingSourceMappings": [
+      "ATK report8/write7/read8/register/DPI layout",
+      "Pulsar14/15=enable+threeRGBtriples candidate for ten-byte native record",
+      "MCHOSE4d63bytebody/A5V3Pro4035",
+      "KeychronM6HIDsettings; not KFWinnerbodydecode"
+    ],
+    "latestDeltaPriorities": [
+      "Logitech8061link-specific GET parameters",
+      "SLX fixed polling/MotionSync UI capabilities",
+      "EndgameOT63/64byte framing reconciliation",
+      "12 new SteelSeries families with default-backed writer limits",
+      "G-WolvesextraXVI-newPIDs without replacing richerGW_056branch"
+    ],
+    "alreadyPresentLocally": [
+      "FinalmouseSLX16/17replydecoder",
+      "Razerextendedrate two-write commit"
+    ]
+  },
+  "report": {
+    "path": "docs/reverse-engineering/openmouse-cloud-recheck-20261020.md",
+    "sha256": "31e90543cffb8002c27a6b8030e26db62e372c5f737b1dac3f3d1619b55731dc",
+    "bytes": 9556
+  },
+  "files": [
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/firmware-crosswalk-review.md",
+      "sha256": "45db284af000a7f5d8e6fa7c951330928f79effce5ed649ab9b33e307bc47165",
+      "bytes": 10615
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/four-target-freshness.json",
+      "sha256": "f78d205880ab3055313e8bbb05c05dfcc6920757665158d67d03cd11130cba43",
+      "bytes": 1700
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/landing-snapshot.txt",
+      "sha256": "dce0513e138cd2eed970b8613158a944756e6868006ae223b724b7845cf2aeae",
+      "bytes": 3343
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/captures/vancer-akitsu-medium/wired.json",
+      "sha256": "7df9d178799c3c27290a9b709f6e7acdc60c9821fadb2f0fcdf761bca4183040",
+      "bytes": 5958
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/docs/endgame-gear-devices.md",
+      "sha256": "19a0ea93375b187dc5653797f64ad4269a14d24542849ef885dd9eed378e5d0e",
+      "bytes": 2963
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/docs/endgame-gear-ot.md",
+      "sha256": "9494a936849ed94efe86ecbd02f53a481f7a6bf5851a0a867d064fb21f27acdc",
+      "bytes": 2770
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/docs/finalmouse-testing.md",
+      "sha256": "9cf4af107c9d28358d68190c6cb8f9d44b6974c6e2a0cb267ff4fcbbf5000f83",
+      "bytes": 3348
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/docs/glorious-o2-pro-4k8k.md",
+      "sha256": "07ca72c50d309b6e24c8a8e634b0fd5fc96c658fe900f087a513c7afa8142906",
+      "bytes": 5376
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/docs/gwolves-devices.md",
+      "sha256": "53efd53961bddeaaebd485e3836042511fefc0ffecf851bb865ff88ca0b9ad36",
+      "bytes": 6448
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/docs/vancer-akitsu.md",
+      "sha256": "0a9cdf871bd932af20d1a2096bf229109e9b0c79b4e4c85a800ebf2d2bf39a8c",
+      "bytes": 6780
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/atk/index.ts",
+      "sha256": "2a08a493b811a529a0dc0fcb780810740ab35ffcbe6db79f340d938ce6ab6dbc",
+      "bytes": 29230
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/atk/device-catalog.generated.ts",
+      "sha256": "63c46d01b15374339a35d6f919e0bc3a43ae98b84bbaf7648781a169a1e895bc",
+      "bytes": 57565
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/atk/hid.ts",
+      "sha256": "dba643cad8e2823df5d860501c6b47a8972488282cb1d6e2991c19a7d411c336",
+      "bytes": 75435
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/endgame/egg-ot-hid.test.ts",
+      "sha256": "cc8a167e930e70592914843e651f92e0dfba76c4cf0309c0a8c7b4ebef886a92",
+      "bytes": 13599
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/endgame/egg-ot-hid.ts",
+      "sha256": "954291b9f56f7778782e4f3c85cbf0ef2e9c0b565a81eefb92ca4098ae939c61",
+      "bytes": 22863
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/finalmouse/hid.ts",
+      "sha256": "e086cbc065b65c3adea1bdc1298474c57a4f4bfffc5aa15c1de6161831d10964",
+      "bytes": 20085
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/finalmouse/protocol.test.ts",
+      "sha256": "03ce213992ca924128c8a2005871b2e81519b06d07711d977fded949e3152a31",
+      "bytes": 13612
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/gwolves/products.ts",
+      "sha256": "f6e513e35ff49f5cfe5862a02b2cdc68fbbe349afbf5b2cdcf62ed0604c4e5d7",
+      "bytes": 9245
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/gwolves/xvi-new-hid.test.ts",
+      "sha256": "38ec6e02b1c57938ed1446dc8b183450cfd283eebe41db72778dfada00d73a67",
+      "bytes": 11997
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/gwolves/xvi-new-hid.ts",
+      "sha256": "50487163be0c312c8abb5d8d973eacacc836553caa37e0abbc77cd36386ff677",
+      "bytes": 21322
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/keychron/launcher-mouse.ts",
+      "sha256": "bd560b2788097439df0dbd8696190fcc46eff0723722c883924963770afbb5fb",
+      "bytes": 20507
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/keychron/mouse-8k-hid.ts",
+      "sha256": "2ff3b889ed1521202bd7877e49b57b0370e456965e97e1fbf3b1cb4ceaaddc55",
+      "bytes": 39314
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/logitech/hidpp.test.ts",
+      "sha256": "006792dc499276b6c494b4ec0c133c943344e20b1389aefe3043bab3b0d10c3e",
+      "bytes": 37840
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/logitech/hidpp.ts",
+      "sha256": "b087466f8339f56dbdeddbc01d54cbf3aefe747f84e74ed4189b2776e55d185e",
+      "bytes": 159088
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/logitech/onboard-profiles.ts",
+      "sha256": "8a4dd1bf91ea4f7ce0a33be48f18fa141155b538026f995f1279f2fe655155b6",
+      "bytes": 58488
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/mchose/hid.ts",
+      "sha256": "3eedea88cc4d6209487a161218a252c57daf62f713c54bef33710dea573f8d94",
+      "bytes": 27498
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/pulsar/pulsar-hid.ts",
+      "sha256": "302c4734bb8c2d394908ac20dcd2602fc4b4802f4efe7edfbebeab768103a795",
+      "bytes": 20787
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/registry.ts",
+      "sha256": "b43fc7e6aa758c1896059b5bc65d0d20dd65b7b76869a14f0d9c227dbc81f290",
+      "bytes": 26731
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/steelseries/rival-300-hid.test.ts",
+      "sha256": "3b48bb2cccc963d4b47e6ca1b1091822b060c6289fa319f8f23907003da40ecf",
+      "bytes": 6405
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/steelseries/sensei-rival-pro-hid.ts",
+      "sha256": "17f3adedee99d74cd084f2277602d825f5701ebdbef2ca9b35f6494bc4e83588",
+      "bytes": 6044
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/drivers/vendors.ts",
+      "sha256": "93b9b24dcb7ff8bbe57feb922dca1a5d2b3e1b83b7a70b884a4686d598a0bf84",
+      "bytes": 47666
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/endgame-gear/ot.ts",
+      "sha256": "cf4ef86ea5183e4a73a4124f66b1b9404f449422b8c1e0864b1102c34145dfc7",
+      "bytes": 24724
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/endgame-gear/wireless.ts",
+      "sha256": "73c1c7c4d66f3a5b6c9e58d39b2df54a7f67740237b5b8b099fd41adad5aff63",
+      "bytes": 10152
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/finalmouse/index.ts",
+      "sha256": "007af1a7255aea1aa84320f337be35ad29989e72dc1fbd93f9a7796fa8c7a988",
+      "bytes": 19291
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/keychron/index.ts",
+      "sha256": "384c6819c0ee956a4f744d82deb5ad7435e2c7a76d4a64f54de7a36fd8fe8aeb",
+      "bytes": 32971
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/logitech/index.ts",
+      "sha256": "ab177ba18c07a76c6966466a695010e52d221bd49b84a1d3b8821c6352bbc479",
+      "bytes": 15242
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/mchose/a5-gen1.ts",
+      "sha256": "88ea01518cb848ead9347f4efefd6ca6e74cde2abfaedac0c0299aa49d15c9d6",
+      "bytes": 3458
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/mchose/index.ts",
+      "sha256": "929ade23a9cadbda2be3122bf62f9b374d3d2367a8ea5add0238f2458773a6bc",
+      "bytes": 21840
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/mchose/v3.ts",
+      "sha256": "5835d6fc1ff63ebc6b12fbe9212fbe97b21af46ad925690d2d647620d9e64f9d",
+      "bytes": 31706
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/pulsar/index.ts",
+      "sha256": "115274c3399be4dcb24f702f676a0375713145527cf4e89246b69045bcd84699",
+      "bytes": 7525
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/razer/devices.ts",
+      "sha256": "fb96621e459c79cd79ada10abab79e9b303e165c3f609d2260d1b6cefaa51012",
+      "bytes": 36861
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/steelseries/devices.ts",
+      "sha256": "d44314d48c24d2eec4a7cb2ad9a4c3d531ed2dce6654b3873917dc9ad707880c",
+      "bytes": 27679
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/steelseries/prime-mini.ts",
+      "sha256": "6549da66801161366dca187ff632df848683b37e79542c07b6e22dfc4750dbce",
+      "bytes": 13225
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/steelseries/rival-3-v2.ts",
+      "sha256": "1e2b843f0b178525cc327cc4ae1213baaddbb71722502faef561aa256cc52094",
+      "bytes": 12269
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/steelseries/sensei-rival-pro.ts",
+      "sha256": "a36c1ff540cf101e8cf37d878d8ca13402265b53b549d31df1fbc1267974e174",
+      "bytes": 15424
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/mouse-protocol/src/wallhack/index.ts",
+      "sha256": "ba50188c12ddfbbb022b7bfaef192a8f566aec351fd51658c12d18d3e57e01fb",
+      "bytes": 43782
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/npm-protocol-0.45.2.json",
+      "sha256": "7c83be3a9104fd3d7a6f1dd3d8a35742b053aa385ea0712a1c32d4115d1aa5ba",
+      "bytes": 6726
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/openmouse/package-lock.json",
+      "sha256": "b9c45b38ea04ef70566ea21703cc3cf87199677af770605a46578a18736ad098",
+      "bytes": 38210
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/openmouse/package.json",
+      "sha256": "c879a3e8f68e3f8657a02d6cf4496b7b4cd0a2084a69853d14a80693b3ca75e7",
+      "bytes": 655
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/openmouse/src/device/controller.ts",
+      "sha256": "48dd1b7d82fea4b5d6cfcbf9d69ae08cea19aabc92eb6894087b3810a2cd8f40",
+      "bytes": 284623
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/openmouse/src/features/devices/cards/DpiCard.tsx",
+      "sha256": "629142ba5268acb56a30086e71e83f17c43982655c61e87fca8aee8213a87791",
+      "bytes": 32575
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/openmouse/src/features/devices/cards/availability.ts",
+      "sha256": "95d514f211407e0fc552a168c7c88699ccb0a012c9b2e9c6458c8b3f7c9ce230",
+      "bytes": 11084
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/package-validation.json",
+      "sha256": "de9f1f661c212ce5be8c798c39b48bd02191a2c53029cf902b451e868676d815",
+      "bytes": 282
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/protocol-0.45.2.tgz",
+      "sha256": "444f766cdf1ae526865be1049760b795ca3dc39295571813d4ce324b1bdc1687",
+      "bytes": 1566001
+    },
+    {
+      "path": ".mouselab-local/openmouse-refresh-20261020/protocol-delta-review.md",
+      "sha256": "6cfecc778ba5d26ba73488d2026ad53bfbe2198005dacb5c5dc46873fe37f259",
+      "bytes": 11987
+    },
+    {
+      "path": "docs/reverse-engineering/atk-mouse-settings-20261016.md",
+      "sha256": "c7d2fd4e41799a48e761e3006e387f8f4c5a04b6d4ae30a3592822493ee9540c",
+      "bytes": 8179
+    },
+    {
+      "path": "docs/reverse-engineering/endgame-profile-support.md",
+      "sha256": "94337821b2d3be1923b89051c659b42a4e85388cde047e09638d8766a1e53236",
+      "bytes": 5238
+    },
+    {
+      "path": "docs/reverse-engineering/keychron-payload-decoding-20261016.md",
+      "sha256": "d637a3610eb77e0362282810a863aa94230b1251276a726e7690179522595655",
+      "bytes": 5852
+    },
+    {
+      "path": "docs/reverse-engineering/mchose-usb-bridge-20261016.md",
+      "sha256": "88e5cfae338042c878461d3d7b4021b86dff7a9b42f3acdc360ad367b8e1fe44",
+      "bytes": 8007
+    },
+    {
+      "path": "docs/reverse-engineering/pulsar-receiver-native-20261016.md",
+      "sha256": "ef04d727f9b3464d5d211f3b6c8ef30331258531f741b3d5a21e9ab11a1cd5d6",
+      "bytes": 8931
+    },
+    {
+      "path": "lib/protocols/README.md",
+      "sha256": "ec2dd6741d6cd3e89990fcaac89bce3d3e05e0f6ee6d33df375df90f82b9781e",
+      "bytes": 25991
+    },
+    {
+      "path": "lib/protocols/endgame-profile-candidates.ts",
+      "sha256": "d9e20c6adef8142678c949180b92103f1282fb75fe700461b24b1562323c4f39",
+      "bytes": 1336
+    },
+    {
+      "path": "lib/protocols/endgame-profile-session.ts",
+      "sha256": "09b2dba33141c0388f36401549ccfb3ad6550a60ca10aab04b45f8fe198f5105",
+      "bytes": 15290
+    },
+    {
+      "path": "lib/protocols/finalmouse-codec.ts",
+      "sha256": "1a9ad47c61cf93d17d9ec6cee060ee41895ed0a25fd21b743386c50d41e54f8e",
+      "bytes": 10761
+    },
+    {
+      "path": "lib/protocols/finalmouse-session.ts",
+      "sha256": "1356574b30282d13c737e9aef3174cd07ee0de2709bdbcefe88ebac2fcec9735",
+      "bytes": 40258
+    },
+    {
+      "path": "lib/protocols/razer-candidates.ts",
+      "sha256": "fd2a8c7bc11694da2455f7c4e42718da3fd8e451180577f6a81e1ca420b64681",
+      "bytes": 9662
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "sha256": "554d36c5ecb8b7c12460469e19e79d5e7efcd9e9a6d315d8c4779d695800c463",
+      "bytes": 40067
+    },
+    {
+      "path": "lib/protocols/runtime.ts",
+      "sha256": "d3e3959e71851eb2ce6222a268dad05617c9dc9435dedbadc9327bc844b37b54",
+      "bytes": 38092
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox-codec.ts",
+      "sha256": "a4a4d4b0c9c769d8aea1ca34d5cf8e15a08ed4bcc752d8b493dfa1019bf98782",
+      "bytes": 6058
+    },
+    {
+      "path": "lib/protocols/steelseries-candidates.ts",
+      "sha256": "8152852d270aa24a9e57669e3b31e37055e90b0a2f3fd366fc9e772e76e24022",
+      "bytes": 1037
+    },
+    {
+      "path": "lib/protocols/wallhack-m001-codec.ts",
+      "sha256": "98e2001e83153ac5a4ab17ba1eec7d615bc4841ed9ae6e63823553f426dd6e65",
+      "bytes": 8093
+    },
+    {
+      "path": "lib/protocols/wallhack-m001-session.ts",
+      "sha256": "9a0380b3c7049bc0e3656ef3910065249bbd4ba0f5d6561f31882ff468a60bba",
+      "bytes": 12188
+    }
+  ],
+  "scope": [
+    "Review only",
+    "No production changes",
+    "No hardware or vendor execution",
+    "No tests executed; upstream test source reviewed",
+    "No live control-panel deployment version claim"
+  ]
+}

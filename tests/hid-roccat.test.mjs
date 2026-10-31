@@ -2,69 +2,15 @@ import assert from 'node:assert/strict';
 import test, {after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
+import {Device, checksum, fixture, descriptor, view} from './helpers/roccat-native-device.mjs';
 
 const vite = await createServer({root: fileURLToPath(new URL('..', import.meta.url)), configFile: false,
-  appType: 'custom', optimizeDeps: {noDiscovery: true, include: []}, server: {middlewareMode: true, hmr: false}});
+  appType: 'custom', optimizeDeps: {noDiscovery: true, include: []}, server: {middlewareMode: true, hmr: false, ws: false, watch: null}});
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/roccat-codec.ts');
 const {createRoccatSession, matchRoccatAdapter} = await vite.ssrLoadModule('/lib/protocols/roccat-session.ts');
 const consent = {confirm: true};
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
-const descriptor = () => ({usagePage: 0xff00, usage: 1, children: [], inputReports: [], outputReports: [],
-  featureReports: [4, 5, 6].map(reportId => ({reportId, items: [{reportSize: 8, reportCount: reportId === 6 ? 40 : 2}]}))});
-function checksum(bytes) {
-  const value = bytes.slice(0, -2).reduce((sum, byte) => sum + byte, 0);
-  bytes[bytes.length - 2] = value & 255; bytes[bytes.length - 1] = value >> 8;
-  return bytes;
-}
-function fixture(profile = 2) {
-  // Independent wire fixture: the native source's 41-byte packed report.
-  return Uint8Array.from(checksum([6, 41, profile, 0, 6, 6, 31,
-    3, 7, 15, 23, 31, 3, 9, 17, 23, 31, 2, 3, 0xa5, 1, 2, 3,
-    30, 1, 2, 3, 30, 23, 45, 67, 30, 89, 123, 147, 30, 201, 210, 220, 0, 0]));
-}
-function view(bytes) {
-  const backing = new Uint8Array(bytes.length + 9); backing.fill(0xcc); backing.set(bytes, 4);
-  return new DataView(backing.buffer, 4, bytes.length);
-}
-class Device extends EventTarget {
-  vendorId = 0x1e7d; productId = 0x2e24; productName = 'Synthetic Kone EMP'; collections = [descriptor()];
-  opened = false; opens = 0; closes = 0; activeProfile = 2; selected = -1;
-  reports = Array.from({length: 5}, (_, index) => fixture(index));
-  io = []; writes = []; statuses = []; prefixed = true; settingsReads = 0; profileReads = 0;
-  async open() {this.opens++; if (this.onOpen) await this.onOpen(); this.opened = true;}
-  async close() {this.closes++; if (this.failClose) {this.failClose--; throw new Error('Synthetic close failure');} this.opened = false;}
-  async sendFeatureReport(id, payload) {
-    assert.equal(this.opened, true);
-    const data = [...new Uint8Array(payload.buffer ?? payload, payload.byteOffset ?? 0, payload.byteLength)];
-    this.io.push({operation: 'send', id, data});
-    if (id === 4) {
-      assert.equal(data.length, 2); assert.equal(data[1], 0x80); assert.ok(data[0] <= 4);
-      this.selected = data[0];
-    } else {
-      assert.equal(id, 6, 'Only read-bank selection and settings writes are allowed');
-      assert.equal(data.length, 40, 'Numbered WebHID payload must exclude report ID');
-      const raw = Uint8Array.from([id, ...data]);
-      assert.deepEqual(raw.slice(-2), Uint8Array.from(checksum([...raw])).slice(-2));
-      assert.equal(raw[1], 41); assert.ok(raw[2] <= 4);
-      this.writes.push(raw);
-      if (!this.ignoreWrites) this.reports[raw[2]] = raw.slice();
-    }
-    await this.onSend?.(id, data);
-  }
-  async receiveFeatureReport(id) {
-    assert.equal(this.opened, true); this.io.push({operation: 'receive', id});
-    let raw;
-    if (id === 4) raw = Uint8Array.of(4, this.statuses.shift() ?? 1, 0);
-    else if (id === 5) {this.profileReads++; raw = Uint8Array.of(5, 3, this.activeProfile);}
-    else {
-      assert.equal(id, 6); assert.ok(this.selected >= 0); this.settingsReads++;
-      raw = this.reports[this.selected].slice();
-    }
-    if (this.onRead) raw = await this.onRead(id, raw);
-    return view(this.prefixed ? raw : raw.slice(1));
-  }
-}
 const session = (device, extra = {}) => createRoccatSession(device, {confirmRead: true, timeoutMs: 80, pollIntervalMs: 0, busyDelayMs: 0, ...extra});
 
 test('EMP wire fields, nonzero DataView offsets and exact report-prefix forms', () => {
@@ -90,7 +36,7 @@ test('EMP wire fields, nonzero DataView offsets and exact report-prefix forms', 
   assert.throws(() => codec.decodeRoccatSettings(raw, 1));
 });
 
-test('only EMP VID/PID and unique vendor feature 4/5/6 capacities match', async () => {
+test('only EMP VID/PID and the exact original top-level Feature map match', async () => {
   for (const change of [d => d.productId = 0x2e22, d => d.productId = 0x2dc2, d => d.vendorId = 0x1e7e,
     d => d.collections[0].usagePage = 1, d => d.collections[0].featureReports.pop(),
     d => d.collections[0].featureReports[2].items[0].reportCount = 41,
@@ -114,14 +60,14 @@ test('connect performs only read-bank selection and repeated profile-bracketed s
       assert.equal(state.dpi.current, 1600); assert.equal(state.dpi.axes, 'x');
       assert.deepEqual(state.dpi.stageAxes, {1: 'xy', 2: 'x', 3: 'x', 4: 'xy', 5: 'xy'});
       assert.equal(state.telemetry.dpiY, 1800); assert.equal(state.pollingRate.current, 1000);
-      assert.equal(d.settingsReads, 2); assert.equal(d.profileReads, 4); assert.equal(d.writes.length, 0);
+      assert.equal(d.settingsReads, 2); assert.equal(d.profileReads, 4); assert.equal(d.identityReads, 4); assert.equal(state.telemetry.firmware, '1.17'); assert.equal(d.writes.length, 0);
       assert.deepEqual(d.io.filter(row => row.operation === 'send').map(row => [row.id, ...row.data]), [[4, 2, 128], [4, 2, 128]]);
       state.telemetry.dpiStages[2].x = 9999; await s.setDpi(2000, consent); assert.equal(d.writes[0][9], 19);
     } finally {await s.disconnect();}
   }
 });
 
-test('single settings writes preserve lighting, sensitivities, inactive profiles and independent Y', async () => {
+test('single settings writes preserve lighting, sensitivities, inactive profiles and the second stored axis', async () => {
   const d = new Device(), s = session(d); const original = d.reports.map(row => row.slice());
   try {
     await s.connect(); const readsBefore = d.settingsReads;
@@ -268,4 +214,29 @@ test('a failed close remains owned until explicit disconnect retry succeeds', as
   s.cancel(); await tick(); assert.equal(d.opened, true);
   const other = session(d); await assert.rejects(other.connect(), /already in use/); assert.equal(d.closes, 1);
   await s.disconnect(); assert.equal(d.opened, false); assert.equal(d.closes, 2); await other.disconnect();
+});
+
+for (const operation of ['connect', 'read', 'write', 'no-op']) test(operation === 'no-op' ? 'unchanged ROCCAT polling returns without a state publication or settings write' : 'publication cancellation rejects '+operation+' after a state subscriber closes the session', async () => {
+  const device = new Device(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = session(device, {timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; current.cancel(); }, {once: true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read()
+      : current.setPollingRate(operation === 'no-op' ? state.pollingRate.current : state.pollingRate.current === 500 ? 1000 : 500, {confirm: true});
+    if (operation === 'no-op') {
+      const result = await pending;
+      assert.equal(result.pollingRate.current, state.pollingRate.current);
+      assert.equal(published, 0); assert.equal(disconnected, 0); assert.equal(device.writes.length, 0);
+      return;
+    }
+    await assert.rejects(pending, /cancel/i);
+    const stoppedAt = io; await assert.rejects(current.read(), /cancel/i);
+    assert.equal(io, stoppedAt); assert.equal(published, 1); assert.equal(disconnected, 1);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
 });

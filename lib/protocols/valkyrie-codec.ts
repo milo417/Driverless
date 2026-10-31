@@ -30,7 +30,34 @@ export function valkyrieDpiKey(dpi:ValkyrieDpi):string{return `${dpi.active}:${A
 export function validValkyrieDpi(value:number,candidate:ValkyrieCandidate):boolean{return Number.isInteger(value)&&value>=50&&value<=candidate.dpiMax&&value%50===0;}
 /** The official UI writes a six-slot count. Never collapse live slots 7 or 8. */
 export function valkyrieDpiWritable(dpi:ValkyrieDpi,candidate:ValkyrieCandidate):boolean {
-  return dpi.active<6&&validValkyrieDpi(dpi.stages[dpi.active].x,candidate)&&dpi.stages.slice(6).every(stage=>stage.x===0&&stage.y===0)&&dpi.stages.slice(0,6).some(stage=>stage.rgb!==0);
+  return dpi.active<6&&validValkyrieDpi(dpi.stages[dpi.active].x,candidate)&&dpi.stages.slice(6).every(stage=>stage.x===0&&stage.y===0&&stage.rgb===0)&&dpi.stages.slice(0,6).some(stage=>stage.rgb!==0);
+}
+/** Complete tables are limited to the original zero-tail six-record packet shape. */
+export function valkyrieDpiTableWritable(dpi:ValkyrieDpi,candidate:ValkyrieCandidate):boolean {
+  return dpi.raw.length===64&&dpi.stages.length===8&&Number.isInteger(dpi.active)&&dpi.active>=0&&dpi.active<6
+    &&dpi.stages.slice(0,6).every(stage=>validValkyrieDpi(stage.x,candidate)&&validValkyrieDpi(stage.y,candidate)&&(candidate.independentAxes||stage.x===stage.y))
+    &&dpi.stages.slice(0,6).some(stage=>stage.rgb!==0)
+    &&[20,21,22,23,36,37,38,39,58,59,60,61,62,63].every(offset=>dpi.raw[offset]===0);
+}
+/** Capture the outer row list before reading any caller axis accessors. */
+export function copyValkyrieDpiTable(stages:unknown,candidate:ValkyrieCandidate):{x:number;y:number}[] {
+  if(!Array.isArray(stages)||stages.length!==6||Reflect.ownKeys(stages).length!==7||Array.from({length:6},(_,index)=>index).some(index=>!Object.hasOwn(stages,index)))throw new Error('Valkyrie requires exactly six DPI rows.');
+  const rows=Array.from({length:6},(_,index)=>stages[index]) as unknown[];
+  return rows.map(row=>{
+    if(!row||typeof row!=='object'||Reflect.ownKeys(row).length!==2||!Object.hasOwn(row,'x')||!Object.hasOwn(row,'y'))throw new Error('Unsupported Valkyrie DPI row.');
+    const {x,y}=row as {x:number;y:number};
+    if(!validValkyrieDpi(x,candidate)||!validValkyrieDpi(y,candidate)||!candidate.independentAxes&&x!==y)throw new Error('Unsupported Valkyrie DPI table values.');
+    return {x,y};
+  });
+}
+export function patchValkyrieDpiTable(dpi:ValkyrieDpi,stages:readonly {x:number;y:number}[],candidate:ValkyrieCandidate):ValkyrieDpi {
+  const copied=copyValkyrieDpiTable(stages,candidate);
+  if(!valkyrieDpiTableWritable(dpi,candidate))throw new Error('Valkyrie complete DPI table is outside the confirmed write scope.');
+  const raw=Uint8Array.from(dpi.raw),view=new DataView(raw.buffer);
+  for(const [index,stage] of copied.entries()){view.setUint16(8+index*2,stage.x,true);view.setUint16(24+index*2,stage.y,true);}
+  const patched=decodeValkyrieDpi(raw);
+  if(!valkyrieDpiTableWritable(patched,candidate))throw new Error('Unsupported Valkyrie complete DPI table.');
+  return patched;
 }
 export function valkyrieDpiPacket(dpi:ValkyrieDpi,profile:number,candidate:ValkyrieCandidate):Uint8Array<ArrayBuffer>{
   if(!Number.isInteger(profile)||profile<0||profile>7||!valkyrieDpiWritable(dpi,candidate))throw new Error('Valkyrie DPI table is outside the confirmed six-stage write scope.');

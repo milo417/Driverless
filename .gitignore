@@ -68,3 +68,8 @@ __pycache__/
 # Research run logs. The rest of research/ holds fixtures the test suite
 # reads, so it stays tracked.
 /research/runs/
+
+# Local caches and third-party tool copies
+__pycache__/
+/tmp/
+/rea/

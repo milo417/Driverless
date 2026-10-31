@@ -1,0 +1,1596 @@
+{
+  "schema": 1,
+  "date": "2026-10-21",
+  "model": "SteelSeries Rival 3 Gen 2 wired",
+  "authority": "original-retained-vendor-firmware-static",
+  "hardware_observed": false,
+  "vendor_or_firmware_executed": false,
+  "sources": [
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111728/firmware-rival-3-v2-v1.1.6+e57ff6a1.bin",
+      "sha256": "1788f196ba12fd74b7e81c296d390693ef3d3afd7989c4cf5912531d78476863",
+      "size": 47104
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-3-v2.scm",
+      "sha256": "924bb94a07688bdffce47760c49a0b96c0c6079022a14ec339e02586f88c85ce",
+      "size": 24900
+    },
+    {
+      "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111728/version.json",
+      "sha256": "1c1a9a5fd10129d67ad0bfd9a9a0324e1947448726cbc556352fbe9ffc36f31d",
+      "size": 82
+    }
+  ],
+  "base_address": "0x3800",
+  "identity": {
+    "vid": "1038",
+    "pid": "1870",
+    "bootloader_pid_excluded": "1871",
+    "firmware": "1.1.6 +e57ff6a1"
+  },
+  "device_descriptor": {
+    "address": "0x929c",
+    "hex": "12 01 00 02 00 00 00 40 38 10 70 18 01 01 01 02 00 01"
+  },
+  "configuration_descriptors": [
+    {
+      "address": "0x922c",
+      "type": 2,
+      "hex": "09 02 6d 00 04 01 00 a0 c8"
+    },
+    {
+      "address": "0x9235",
+      "type": 4,
+      "hex": "09 04 00 00 01 03 01 02 00"
+    },
+    {
+      "address": "0x923e",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 62 00"
+    },
+    {
+      "address": "0x9247",
+      "type": 5,
+      "hex": "07 05 81 03 0c 00 01"
+    },
+    {
+      "address": "0x924e",
+      "type": 4,
+      "hex": "09 04 01 00 01 03 00 00 00"
+    },
+    {
+      "address": "0x9257",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 5e 00"
+    },
+    {
+      "address": "0x9260",
+      "type": 5,
+      "hex": "07 05 82 03 10 00 01"
+    },
+    {
+      "address": "0x9267",
+      "type": 4,
+      "hex": "09 04 02 00 01 03 00 00 00"
+    },
+    {
+      "address": "0x9270",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 1e 00"
+    },
+    {
+      "address": "0x9279",
+      "type": 5,
+      "hex": "07 05 83 03 40 00 01"
+    },
+    {
+      "address": "0x9280",
+      "type": 4,
+      "hex": "09 04 03 00 01 03 00 00 00"
+    },
+    {
+      "address": "0x9289",
+      "type": 33,
+      "hex": "09 21 11 01 00 01 22 25 00"
+    },
+    {
+      "address": "0x9292",
+      "type": 5,
+      "hex": "07 05 84 03 40 00 01"
+    }
+  ],
+  "control_report_descriptor": {
+    "address": "0x9204",
+    "hex": "06 c0 ff 09 01 a1 01 06 c1 ff 15 00 26 ff 00 75 08 09 f0 95 40 81 02 09 f1 95 40 91 02 09 f2 96 02 02 b1 02 c0",
+    "items": [
+      {
+        "offset": 0,
+        "type": 1,
+        "tag": 0,
+        "value": 65472
+      },
+      {
+        "offset": 3,
+        "type": 2,
+        "tag": 0,
+        "value": 1
+      },
+      {
+        "offset": 5,
+        "type": 0,
+        "tag": 10,
+        "value": 1
+      },
+      {
+        "offset": 7,
+        "type": 1,
+        "tag": 0,
+        "value": 65473
+      },
+      {
+        "offset": 10,
+        "type": 1,
+        "tag": 1,
+        "value": 0
+      },
+      {
+        "offset": 12,
+        "type": 1,
+        "tag": 2,
+        "value": 255
+      },
+      {
+        "offset": 15,
+        "type": 1,
+        "tag": 7,
+        "value": 8
+      },
+      {
+        "offset": 17,
+        "type": 2,
+        "tag": 0,
+        "value": 240
+      },
+      {
+        "offset": 19,
+        "type": 1,
+        "tag": 9,
+        "value": 64
+      },
+      {
+        "offset": 21,
+        "type": 0,
+        "tag": 8,
+        "value": 2
+      },
+      {
+        "offset": 23,
+        "type": 2,
+        "tag": 0,
+        "value": 241
+      },
+      {
+        "offset": 25,
+        "type": 1,
+        "tag": 9,
+        "value": 64
+      },
+      {
+        "offset": 27,
+        "type": 0,
+        "tag": 9,
+        "value": 2
+      },
+      {
+        "offset": 29,
+        "type": 2,
+        "tag": 0,
+        "value": 242
+      },
+      {
+        "offset": 31,
+        "type": 1,
+        "tag": 9,
+        "value": 514
+      },
+      {
+        "offset": 34,
+        "type": 0,
+        "tag": 11,
+        "value": 2
+      },
+      {
+        "offset": 36,
+        "type": 0,
+        "tag": 12,
+        "value": 0
+      }
+    ],
+    "report_ids": [],
+    "usage_page": "0xffc0",
+    "usage": "0x0001",
+    "input_bytes": 64,
+    "output_bytes": 64,
+    "feature_bytes": 514
+  },
+  "command_table": {
+    "address": "0x9058",
+    "record_bytes": 12,
+    "rows": [
+      {
+        "command": "0x1",
+        "get": "0x4b2c",
+        "set": "0x52fc"
+      },
+      {
+        "command": "0x6",
+        "get": "0x4b2c",
+        "set": "0x502c"
+      },
+      {
+        "command": "0x7",
+        "get": "0x52d4",
+        "set": "0x52c0"
+      },
+      {
+        "command": "0x8",
+        "get": "0x4b2c",
+        "set": "0x52a0"
+      },
+      {
+        "command": "0x10",
+        "get": "0x5284",
+        "set": "0x4b2c"
+      },
+      {
+        "command": "0x11",
+        "get": "0x4b2c",
+        "set": "0x5160"
+      },
+      {
+        "command": "0x13",
+        "get": "0x4b2c",
+        "set": "0x525c"
+      },
+      {
+        "command": "0x20",
+        "get": "0x5034",
+        "set": "0x5180"
+      },
+      {
+        "command": "0x21",
+        "get": "0x4b2c",
+        "set": "0x4ec4"
+      },
+      {
+        "command": "0x22",
+        "get": "0x4b2c",
+        "set": "0x4f04"
+      },
+      {
+        "command": "0x23",
+        "get": "0x4f30",
+        "set": "0x4f44"
+      },
+      {
+        "command": "0x26",
+        "get": "0x4f60",
+        "set": "0x4f98"
+      },
+      {
+        "command": "0x27",
+        "get": "0x4b2c",
+        "set": "0x4fdc"
+      },
+      {
+        "command": "0x29",
+        "get": "0x4ba0",
+        "set": "0x4bc4"
+      },
+      {
+        "command": "0x2a",
+        "get": "0x4be8",
+        "set": "0x4c20"
+      },
+      {
+        "command": "0x2b",
+        "get": "0x4b70",
+        "set": "0x4b84"
+      },
+      {
+        "command": "0x2c",
+        "get": "0x4c54",
+        "set": "0x4c84"
+      },
+      {
+        "command": "0x2d",
+        "get": "0x4cb8",
+        "set": "0x4ce8"
+      },
+      {
+        "command": "0x2e",
+        "get": "0x4d2c",
+        "set": "0x4d40"
+      },
+      {
+        "command": "0x2f",
+        "get": "0x4d60",
+        "set": "0x4d80"
+      },
+      {
+        "command": "0x30",
+        "get": "0x4ff8",
+        "set": "0x500c"
+      },
+      {
+        "command": "0x33",
+        "get": "0x4dc0",
+        "set": "0x4df8"
+      },
+      {
+        "command": "0x34",
+        "get": "0x4e38",
+        "set": "0x4e74"
+      },
+      {
+        "command": "0x31",
+        "get": "0x4b34",
+        "set": "0x5124"
+      },
+      {
+        "command": "0x32",
+        "get": "0x4b2c",
+        "set": "0x4b54"
+      }
+    ]
+  },
+  "contract": {
+    "dispatcher": "0x5350",
+    "normal_input_endpoint": "0x84",
+    "read_opcode_mask": "0x80",
+    "payload_bytes": 64,
+    "host_hidio_bytes_including_report_zero": 65,
+    "read_xy_batch": {
+      "request": "b4",
+      "reply": "b4 count active x0 y0 x1 y1 x2 y2 x3 y3 x4 y4",
+      "get": "0x4e38"
+    },
+    "read_xy_slot": {
+      "request": "b3 index",
+      "reply": "b3 enabled x y",
+      "get": "0x4dc0"
+    },
+    "read_x_batch": {
+      "request": "ad",
+      "reply": "ad count active x0 x1 x2 x3 x4",
+      "get": "0x4cb8"
+    },
+    "read_active": {
+      "request": "ae",
+      "reply": "ae active",
+      "get": "0x4d2c"
+    },
+    "polling": {
+      "request_get": "ab",
+      "request_set": "2b selector",
+      "get": "0x4b70",
+      "set": "0x4b84",
+      "selector_hz": {
+        "1": 1000,
+        "2": 500,
+        "3": 250,
+        "4": 125
+      }
+    },
+    "scalar_dpi_semantics": "Edit X and preserve a distinct observed Y; keep an observed equal X/Y pair coupled. Publish axes and stageAxes from observed equality.",
+    "write_xy_batch": {
+      "request": "34 count active x0 y0 x1 y1 x2 y2 x3 y3 x4 y4",
+      "set": "0x4e74"
+    },
+    "write_active": {
+      "request": "2e index",
+      "set": "0x4d40"
+    },
+    "save": {
+      "request": "11",
+      "set": "0x5160"
+    },
+    "firmware": {
+      "request": "90",
+      "get": "0x5284",
+      "literal_address": "0x9048",
+      "response_hex": "90 31 2e 31 2e 36 20 2b 65 35 37 66 66 36 61 31 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    },
+    "ack": "command 00 plus zero padding; rejected arguments can produce same ACK"
+  },
+  "vendor_dpi_table": [
+    {
+      "raw": 4,
+      "dpi": 200
+    },
+    {
+      "raw": 6,
+      "dpi": 300
+    },
+    {
+      "raw": 8,
+      "dpi": 400
+    },
+    {
+      "raw": 11,
+      "dpi": 500
+    },
+    {
+      "raw": 13,
+      "dpi": 600
+    },
+    {
+      "raw": 15,
+      "dpi": 700
+    },
+    {
+      "raw": 18,
+      "dpi": 800
+    },
+    {
+      "raw": 20,
+      "dpi": 900
+    },
+    {
+      "raw": 22,
+      "dpi": 1000
+    },
+    {
+      "raw": 25,
+      "dpi": 1100
+    },
+    {
+      "raw": 27,
+      "dpi": 1200
+    },
+    {
+      "raw": 29,
+      "dpi": 1300
+    },
+    {
+      "raw": 32,
+      "dpi": 1400
+    },
+    {
+      "raw": 34,
+      "dpi": 1500
+    },
+    {
+      "raw": 36,
+      "dpi": 1600
+    },
+    {
+      "raw": 39,
+      "dpi": 1700
+    },
+    {
+      "raw": 41,
+      "dpi": 1800
+    },
+    {
+      "raw": 43,
+      "dpi": 1900
+    },
+    {
+      "raw": 46,
+      "dpi": 2000
+    },
+    {
+      "raw": 48,
+      "dpi": 2100
+    },
+    {
+      "raw": 50,
+      "dpi": 2200
+    },
+    {
+      "raw": 52,
+      "dpi": 2300
+    },
+    {
+      "raw": 55,
+      "dpi": 2400
+    },
+    {
+      "raw": 57,
+      "dpi": 2500
+    },
+    {
+      "raw": 59,
+      "dpi": 2600
+    },
+    {
+      "raw": 62,
+      "dpi": 2700
+    },
+    {
+      "raw": 64,
+      "dpi": 2800
+    },
+    {
+      "raw": 66,
+      "dpi": 2900
+    },
+    {
+      "raw": 69,
+      "dpi": 3000
+    },
+    {
+      "raw": 71,
+      "dpi": 3100
+    },
+    {
+      "raw": 73,
+      "dpi": 3200
+    },
+    {
+      "raw": 76,
+      "dpi": 3300
+    },
+    {
+      "raw": 78,
+      "dpi": 3400
+    },
+    {
+      "raw": 80,
+      "dpi": 3500
+    },
+    {
+      "raw": 83,
+      "dpi": 3600
+    },
+    {
+      "raw": 85,
+      "dpi": 3700
+    },
+    {
+      "raw": 87,
+      "dpi": 3800
+    },
+    {
+      "raw": 90,
+      "dpi": 3900
+    },
+    {
+      "raw": 92,
+      "dpi": 4000
+    },
+    {
+      "raw": 94,
+      "dpi": 4100
+    },
+    {
+      "raw": 97,
+      "dpi": 4200
+    },
+    {
+      "raw": 99,
+      "dpi": 4300
+    },
+    {
+      "raw": 101,
+      "dpi": 4400
+    },
+    {
+      "raw": 104,
+      "dpi": 4500
+    },
+    {
+      "raw": 106,
+      "dpi": 4600
+    },
+    {
+      "raw": 108,
+      "dpi": 4700
+    },
+    {
+      "raw": 111,
+      "dpi": 4800
+    },
+    {
+      "raw": 113,
+      "dpi": 4900
+    },
+    {
+      "raw": 115,
+      "dpi": 5000
+    },
+    {
+      "raw": 118,
+      "dpi": 5100
+    },
+    {
+      "raw": 120,
+      "dpi": 5200
+    },
+    {
+      "raw": 122,
+      "dpi": 5300
+    },
+    {
+      "raw": 125,
+      "dpi": 5400
+    },
+    {
+      "raw": 127,
+      "dpi": 5500
+    },
+    {
+      "raw": 129,
+      "dpi": 5600
+    },
+    {
+      "raw": 132,
+      "dpi": 5700
+    },
+    {
+      "raw": 134,
+      "dpi": 5800
+    },
+    {
+      "raw": 136,
+      "dpi": 5900
+    },
+    {
+      "raw": 139,
+      "dpi": 6000
+    },
+    {
+      "raw": 141,
+      "dpi": 6100
+    },
+    {
+      "raw": 143,
+      "dpi": 6200
+    },
+    {
+      "raw": 146,
+      "dpi": 6300
+    },
+    {
+      "raw": 148,
+      "dpi": 6400
+    },
+    {
+      "raw": 150,
+      "dpi": 6500
+    },
+    {
+      "raw": 153,
+      "dpi": 6600
+    },
+    {
+      "raw": 155,
+      "dpi": 6700
+    },
+    {
+      "raw": 157,
+      "dpi": 6800
+    },
+    {
+      "raw": 160,
+      "dpi": 6900
+    },
+    {
+      "raw": 162,
+      "dpi": 7000
+    },
+    {
+      "raw": 164,
+      "dpi": 7100
+    },
+    {
+      "raw": 167,
+      "dpi": 7200
+    },
+    {
+      "raw": 169,
+      "dpi": 7300
+    },
+    {
+      "raw": 171,
+      "dpi": 7400
+    },
+    {
+      "raw": 173,
+      "dpi": 7500
+    },
+    {
+      "raw": 176,
+      "dpi": 7600
+    },
+    {
+      "raw": 178,
+      "dpi": 7700
+    },
+    {
+      "raw": 180,
+      "dpi": 7800
+    },
+    {
+      "raw": 183,
+      "dpi": 7900
+    },
+    {
+      "raw": 185,
+      "dpi": 8000
+    },
+    {
+      "raw": 188,
+      "dpi": 8100
+    },
+    {
+      "raw": 190,
+      "dpi": 8200
+    },
+    {
+      "raw": 192,
+      "dpi": 8300
+    },
+    {
+      "raw": 195,
+      "dpi": 8400
+    },
+    {
+      "raw": 197,
+      "dpi": 8500
+    }
+  ],
+  "sensor_table_limit": "Original vendor table is host authority for 200..8500/100 targets. It disagrees with rivalcfg/OpenMouse legacy table at 23 values; native byte storage alone cannot prove physical sensitivity. No fallback raw*50 targets used.",
+  "verification": {
+    "script": ".mouselab-local/strengthen-goal-20261021/rival3gen2/verify_native.py",
+    "disassembly": ".mouselab-local/strengthen-goal-20261021/rival3gen2/thumb-disassembly.txt",
+    "asserted_native_instruction_bytes": {
+      "0x5284": "10b50800140004494022",
+      "0x4e62": "0c230120136010bd",
+      "0x4dec": "03231360",
+      "0x4cdc": "072301202360",
+      "0x53a4": "01aa7b6801319847",
+      "0x53e6": "402202a90420",
+      "0x5162": "0020140001f093fc"
+    },
+    "response_fixture_kind": "statically constructed expected response, not capture"
+  },
+  "limitations": [
+    "No hardware I/O, physical acceptance, sensor measurements, cadence measurements, OS/browser trace or power-cycle persistence verification.",
+    "One original wired image only; other builds, wireless and bootloader excluded.",
+    "No advanced button actions, CPI/wheel remapping, lighting, debounce, angle snapping, firmware or bootloader operations implemented."
+  ],
+  "basic_button_extension": {
+    "status": "implemented-experimental-source-reviewed-synthetic-tested",
+    "hardware_observed": false,
+    "firmware_sha256": "1788f196ba12fd74b7e81c296d390693ef3d3afd7989c4cf5912531d78476863",
+    "verification_script": ".mouselab-local/strengthen-goal-20261021/rival3-gen2-buttons-native/verify.py",
+    "native_proof": ".mouselab-local/strengthen-goal-20261021/rival3-gen2-buttons-native/evidence.json",
+    "commands": {
+      "GET": "aa",
+      "SET": "2a",
+      "SAVE": "11"
+    },
+    "mapping_bytes": 40,
+    "records": 8,
+    "record_bytes": 5,
+    "physical_records": 6,
+    "editable_records": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "editable_functions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "preservation": "target auxiliary bytes and all peer records; full mapping participates in every old/new write snapshot",
+    "limits": [
+      "No hardware capture or power-cycle persistence claim",
+      "Not a readback of the entire flash page or unrelated settings",
+      "Native setter has no last-primary guard; client policy does",
+      "Boot protocol may clamp button output to the first three bits",
+      "SCM comment says35bytes; struct and original native copy lengths both prove40bytes"
+    ],
+    "native_spans": [
+      {
+        "id": "full-mapping-get",
+        "addressRange": [
+          "0x4be8",
+          "0x4c20"
+        ],
+        "fileRange": [
+          5096,
+          5152
+        ],
+        "sha256": "9eff3651f70333fb750b83887e74e4df6aa47f386bd106922df8d503bfa69f39",
+        "hex": "f8b50c4e0c0031001e273531150020003a00ff3104f07df9310053312f60e0190a22ff3104f075f92b6801200a332b60f8bdc04678090020",
+        "claim": "AA getter only memcpy30+10 bytes from live mapping, response body length40"
+      },
+      {
+        "id": "full-mapping-set",
+        "addressRange": [
+          "0x4c20",
+          "0x4c54"
+        ],
+        "fileRange": [
+          5152,
+          5204
+        ],
+        "sha256": "10176131a45b8f4700d46f39b67d1f618aa4246c4986b81108de1a3eab97149f",
+        "hex": "70b50b4e0400411c300035301500ff301e2204f062f93000210053300a221f31ff3004f05af9002301202b6070bdc04678090020",
+        "claim": "2A setter copies all40 bytes back unchanged except whatever caller edits; no action/last-left validation"
+      },
+      {
+        "id": "plain-byte-copy",
+        "addressRange": [
+          "0x8efa",
+          "0x8f0c"
+        ],
+        "fileRange": [
+          22266,
+          22284
+        ],
+        "sha256": "05508cada1cce08a14d3a0b7aac6c14bab56f11f7da13eea7f4956a51fd0cfdf",
+        "hex": "002310b59a4200d110bdcc5cc4540133f8e7",
+        "claim": "Byte copy helper writes only destination buffer"
+      },
+      {
+        "id": "normal-dispatch",
+        "addressRange": [
+          "0x5350",
+          "0x541c"
+        ],
+        "fileRange": [
+          6992,
+          7196
+        ],
+        "sha256": "71bac40943da83a095468aa4d6abfad06d175731a02424b4a0eeb06ece805511",
+        "hex": "f0b5002493b03c22210003a80294fff72df9274b1a68a24225d01c60254b1b78a34222d1402302a901937f2300222248224e05782b400c275743bc466446345dbf199c422dd16db2002d11da8022524213430b7001aa7b6801319847019b01330193002821d113b0f0bd154b1549dbe70b70002301aa4b70bb689847022301930028f0d00b4b1b78002becd102a940220d4803f08afd402202a9042003f002fde1e70132192ac6d1dde7002bdbd0e9e7200300201e0300201c0100205890000002020000280300202c050020",
+        "claim": "Readmask80 selects GET; response64 zero-filled; SET2A reply opcode00; generic ACK"
+      },
+      {
+        "id": "mapping-command-record",
+        "addressRange": [
+          "0x9100",
+          "0x910c"
+        ],
+        "fileRange": [
+          22784,
+          22796
+        ],
+        "sha256": "7080f2dffe5eb572969429b1057dae0e5549bd9d7bc42714cf7cd9d8ac9af5b7",
+        "hex": "2a000000e94b0000214c0000",
+        "claim": "Original command2A table entry GET4be9 SET4c21"
+      },
+      {
+        "id": "save-command",
+        "addressRange": [
+          "0x5160",
+          "0x5180"
+        ],
+        "fileRange": [
+          6496,
+          6528
+        ],
+        "sha256": "9b3e2d725d609ec7bdd713c64530e7936dd99bd473b60c51aba9bdf39b00c88f",
+        "hex": "10b50020140001f093fc012001f090fc022001f08dfc00230120236010bd0000",
+        "claim": "11 invokes save routes0,1,2 then returns generic success flag"
+      },
+      {
+        "id": "save-range-wrapper",
+        "addressRange": [
+          "0x6a90",
+          "0x6a9c"
+        ],
+        "fileRange": [
+          12944,
+          12956
+        ],
+        "sha256": "c4c3e104c4e1bf9b065197d7570aab966eee2e2fedf937bae517e7f8c61d3571",
+        "hex": "10b5022801d8fff77bff10bd",
+        "claim": "Bounded route0..2 invokes actual flash save"
+      },
+      {
+        "id": "save-checksum-and-pages",
+        "addressRange": [
+          "0x6990",
+          "0x6a54"
+        ],
+        "fileRange": [
+          12688,
+          12884
+        ],
+        "sha256": "992687792c05210ac49802256f7892d9fd32fd17a97af90a7e89b394d26a1121",
+        "hex": "f0b5050078356d02060085b0280001f021fe002845d1284c012e1cd0022e21d030212000ff31fff7d1ff23003033ff331870020a5a70020c000e9a70d87080239b00eb180193002e18d10422210003a802f08bfa18e03c211848fff7b7ff23007033e4e720211648fff7b0ff9423ff33e05423009433020aff33dbe7012e12d0022e15d000230393039f2800390001f0edfd2b689f4204d1019b043504349d42d1d105b0f0bd210004223431ff31cee7210004227431f9e778090020ab0a0020eb0a0020",
+        "claim": "Route1 checksum60B atRAM20000aab, payload sourced from that block; programs/verifies flashpagef200..f3ff"
+      },
+      {
+        "id": "flash-erase",
+        "addressRange": [
+          "0x85e4",
+          "0x85fc"
+        ],
+        "fileRange": [
+          19940,
+          19964
+        ],
+        "sha256": "b4060ac2370f711e210cb631a8a6e0e3b8aa530e1b8ecac66a8a9625287206a7",
+        "hex": "082210b5034b1860da600c321a61fff7d1ff10bd00000840",
+        "claim": "Original flash sector erase"
+      },
+      {
+        "id": "flash-program-word",
+        "addressRange": [
+          "0x85fc",
+          "0x862a"
+        ],
+        "fileRange": [
+          19964,
+          20010
+        ],
+        "sha256": "0f916678f53d66cc23b32eabb78fec1bb618e07edbe054f675fbcec471cdd564",
+        "hex": "042210b5044b18605960da6010321a61fff7c4ff10bdc046000008400368002a02d01943016070478b430360fbe7",
+        "claim": "Original flash word program"
+      },
+      {
+        "id": "storage-init-physical-pointers",
+        "addressRange": [
+          "0x6b64",
+          "0x6bf4"
+        ],
+        "fileRange": [
+          13156,
+          13300
+        ],
+        "sha256": "e905d5099170a215390c09660056ed75f6b16e84f38044c0e50bdba981321925",
+        "hex": "0120fff775ff06232b601c4b1c496b601c4b1d4aab600023eb60f4231b021878c85401339342fad17423ff33e35c032b16d120211548fff7dffeca2294235200a15cff33e35c090219439623ff33e25c0133e35c120411431b060b43834202d00220fff745fffff749fef8bd78090020ab18ff1f40f20000ab0a0020ac0a0020eb16ff1fca0a002024f40000eb0a0020",
+        "claim": "Initializer sets physical count6, physical mapping20000aac and wheel mapping20000aca"
+      },
+      {
+        "id": "normal-main-init-mapper",
+        "addressRange": [
+          "0x46e8",
+          "0x4700"
+        ],
+        "fileRange": [
+          3816,
+          3840
+        ],
+        "sha256": "9a999ea26674a7b5f4727b39cc8d1fa01fb77890b03d6cc656bd5cbc26580624",
+        "hex": "0aa802f0ebf901f039fd01f01bfd684b1e681f6800230593",
+        "claim": "Initializer is called on stack mapper state before main loop"
+      },
+      {
+        "id": "normal-main-mapping-call",
+        "addressRange": [
+          "0x47ce",
+          "0x47f8"
+        ],
+        "fileRange": [
+          4046,
+          4088
+        ],
+        "sha256": "d86427be26caa1371ddd2673a345f9e469c2cbdd2c18d4b12216b4114be2d958",
+        "hex": "08ad280002f059f8ae232e4f5b00fb5c2900013bdbb218aa0aa802f094ff013c18a801f090ffe4b22800",
+        "claim": "Raw GPIO input then live mapper7714, then CPI action processing"
+      },
+      {
+        "id": "raw-physical-input",
+        "addressRange": [
+          "0x6888",
+          "0x68fc"
+        ],
+        "fileRange": [
+          12424,
+          12540
+        ],
+        "sha256": "6773e45f6153023fe6d00fdae0f4dd6f01406432704566529b56a464260dc0be",
+        "hex": "70b5002405002600e0b20138042804d8fdf732f81b1e202225000121114801f0f8fe43425841c1b20f48a300c01800f0e9ffa04001340643062ce5d10b4b2e601a782a7100221a7070bd10210848e6e70821fbe74021f9e780214900f6e72021f4e7c04600400b40390900205f09002000200b40",
+        "claim": "Six physical inputs map bits0..5 in native order; wheel separate"
+      },
+      {
+        "id": "physical-map-loop",
+        "addressRange": [
+          "0x7714",
+          "0x7880"
+        ],
+        "fileRange": [
+          16148,
+          16512
+        ],
+        "sha256": "9599509fb8f3bd338a3cf7478d94e4a5a10eef7cbad60d7029050f4e026be586",
+        "hex": "f0b587b003931300002634331e70170016630a680191110003690400994353400291190091439a4303000492019a0591103303ca03c300962568b54245d8019b1b795bb2002b62dda6683b00320029002000fff75fff39003000fff703ff3b00320029002000fff794ff01230093e068002802d0390000f052fa00250126029bbb632368ab4248d82200343211783b6b00295ad03449002b50d0e38e0133e38600233b630b78002b4dd096239b00039803413625605f9bb2984203db0023e3860b701370009807b0f0bd0123b340029a1a4211d005257543636831005a1920003b00fff717ff636839005819fff7bafe0123009301369fe7049a1342fad005207043636839001818fff7acfef2e7002badd0a36801355e1d97e73300ab40059a1a4209d005226a43636829009a1820003b00fff72eff00960135a2e7e386137001230b70ace74023b1e70121002b07d0117001dd3963b5e701235b423b63b1e7014b1970aee7c0469c000020",
+        "claim": "Each physical input selects pointer+5*index; calls press, held-action, release paths"
+      },
+      {
+        "id": "held-action-mouse-buttons",
+        "addressRange": [
+          "0x7578",
+          "0x7628"
+        ],
+        "fileRange": [
+          15736,
+          15912
+        ],
+        "sha256": "551611cf7976d64b07859b60959ad059a9696b2397ee50121468674de1c4888b",
+        "hex": "037870b50c00512b29d00cd8332b22d004d8013bdab2072a16d970bd342bfcd10b6b013319e0622b2dd0732b31d0612bf3d14378200000212830425c002a1cd1611828310b70e8e701229a4013000a6813430b60e1e70b6b013b2363dde7451c461d2878002804d0210020220831fff775ff0135ae42f4d1cfe79a42cdd001310429dad1c9e78378012bc6d1fff79fffc3e782784478c3781202007914431b042343000604222c311843fff757ffb4e7",
+        "claim": "Functions1..8 OR1<<(function-1), without using four opaque record bytes"
+      },
+      {
+        "id": "press-action-dispatch",
+        "addressRange": [
+          "0x7628",
+          "0x76a6"
+        ],
+        "fileRange": [
+          15912,
+          16038
+        ],
+        "sha256": "272d7fe0c22ced22dab8d7928dd820964337f1d5f268665dfc89f1f071bcedc7",
+        "hex": "10b50c0019001378622b31d006d8312b17d0322b19d0302b1ad010bd712b1bd0722bfad1c86e0028f7d09378002bf4d168310b783d2bf0d85278c2540b78013308e00b7901330b71e7e70b79013bfae7012334310b70e0e7c0680028ddd0d3781279e1b212021a43012300f06cfad4e79378002bd1d11000fff751ffcde7",
+        "claim": "Only special funcs30/31/32/62/71/72; basic1..5 return with no extra action"
+      },
+      {
+        "id": "release-action-dispatch",
+        "addressRange": [
+          "0x76a6",
+          "0x7714"
+        ],
+        "fileRange": [
+          16038,
+          16148
+        ],
+        "sha256": "52e5651aeddeadd87a38703d4d5e37d68fd480f684ca939dacd81781c87c8a5f",
+        "hex": "10b50c0019001378622b28d003d8333b012b15d910bd712b15d0722bfad1c86e0028f7d09378012bf4d10b00683319783d29efd8527842541a7801321a70e9e70023c386e6e7c0680028e3d0d3781279e1b212021a43002300f036fadae79378022bd7d11000fff71bffd3e70000",
+        "claim": "Only special funcs33/34/62/71/72; basic1..5 return with no extra action"
+      },
+      {
+        "id": "mouse-report-builder",
+        "addressRange": [
+          "0x78bc",
+          "0x79b4"
+        ],
+        "fileRange": [
+          16572,
+          16820
+        ],
+        "sha256": "f4c658ace15335576c1f74c3feb01d7947f29904602d43299a98b7e8e16ad936",
+        "hex": "f0b585b003930c9b06000a9d00200b9c0c2b48d80c98374bc3400120984300d066e00b6801932b68029333789c46019b634516d10423cb56002b12d10027d35f002b0ed10227d35f002b0ad1039b002b07d17368029fbb4203d10423eb56002b21d06b4602981b7970600c98337003281bd107210b4023700023d15e7f23994204dc08000133803000dbcbb263700223d25e7f239a4204dc11000133803100dbd3b2a370012005b0f0bd2370138863700123d356a3705388e3700323d35623710b796371039ba3710c9b0c2b07d104222900e01d01f0b3fa2b79e372e2e70c9b0120092bdfd12b68e3712b792372dae70020d8e708120000",
+        "claim": "Native report mode includes full button byte; boot protocol mode3 masks three low bits"
+      },
+      {
+        "id": "mouse-report-descriptor",
+        "addressRange": [
+          "0x97f4",
+          "0x9856"
+        ],
+        "fileRange": [
+          24564,
+          24662
+        ],
+        "sha256": "ca5078538c12ffac0bef35814958552e05dcd8aa42c3fc82c5ef146fee40cba1",
+        "hex": "05010902a1010901a100a1020509190129081500250195087501810205010930093116018026ff7f75109502810609381581257f750895018106c0a102050c0a38021581257f750895018106c0a10206c1ff150026ff00750809f095058102c0c0c0",
+        "claim": "Original USB mouse descriptor declares Button usage1..8"
+      },
+      {
+        "id": "default-mapping",
+        "addressRange": [
+          "0x9780",
+          "0x97a8"
+        ],
+        "fileRange": [
+          24448,
+          24488
+        ],
+        "sha256": "79e4f2778cd4ccbdb4922b9abd28c02c5ce1f888428bbbe97ae2286e22530a04",
+        "hex": "01000000000200000000030000000004000000000500000000300000000031000000003200000000",
+        "claim": "Default six physical funcs1,2,3,4,5,30 then wheel31,32; data only, never runtime baseline"
+      },
+      {
+        "id": "firmware-literal",
+        "addressRange": [
+          "0x9048",
+          "0x9058"
+        ],
+        "fileRange": [
+          22600,
+          22616
+        ],
+        "sha256": "128a4be732c36d85d13549f032d8bee5b3802a6e6ff117dc82bed7cebee7002e",
+        "hex": "312e312e36202b653537666636613100",
+        "claim": "Exact reviewed full firmware string and terminator"
+      },
+      {
+        "id": "USB-device-identity",
+        "addressRange": [
+          "0x929c",
+          "0x92ae"
+        ],
+        "fileRange": [
+          23196,
+          23214
+        ],
+        "sha256": "71ae0ad0202f3bcb0f674d7c71fa20d983c7cc38a068d4f5fd02e1800b61d297",
+        "hex": "120100020000004038107018010101020001",
+        "claim": "Native direct1038:1870 identity"
+      },
+      {
+        "id": "control-descriptor",
+        "addressRange": [
+          "0x9204",
+          "0x9229"
+        ],
+        "fileRange": [
+          23044,
+          23081
+        ],
+        "sha256": "36f0f8589f0873e7dc962d533f7da142a8511050a6a72991bc66e75f1249849c",
+        "hex": "06c0ff0901a10106c1ff150026ff00750809f09540810209f19540910209f2960202b102c0",
+        "claim": "Original37B Input64 Output64 Feature514 control shape"
+      }
+    ],
+    "source_evidence": {
+      "date": "2026-10-21",
+      "status": "source-closed for complete mapping AA GET,2A SET and native basicmouse funcs1..5; no product/test/public edits",
+      "firmwareExecuted": false,
+      "vendorExecuted": false,
+      "hardwareIO": false,
+      "base": "0x3800",
+      "sources": [
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111728/firmware-rival-3-v2-v1.1.6+e57ff6a1.bin",
+          "bytes": 47104,
+          "sha256": "1788f196ba12fd74b7e81c296d390693ef3d3afd7989c4cf5912531d78476863"
+        },
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/decrypted-descriptors/rival-3-v2.scm",
+          "bytes": 24900,
+          "sha256": "924bb94a07688bdffce47760c49a0b96c0c6079022a14ec339e02586f88c85ce"
+        },
+        {
+          "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111728/version.json",
+          "bytes": 82,
+          "sha256": "1c1a9a5fd10129d67ad0bfd9a9a0324e1947448726cbc556352fbe9ffc36f31d"
+        }
+      ],
+      "scope": {
+        "vendorId": 4152,
+        "productId": 6256,
+        "firmware": "1.1.6 +e57ff6a1",
+        "otherModelsOrFirmwareProven": false
+      },
+      "nativeSpans": [
+        {
+          "id": "full-mapping-get",
+          "addressRange": [
+            "0x4be8",
+            "0x4c20"
+          ],
+          "fileRange": [
+            5096,
+            5152
+          ],
+          "sha256": "9eff3651f70333fb750b83887e74e4df6aa47f386bd106922df8d503bfa69f39",
+          "hex": "f8b50c4e0c0031001e273531150020003a00ff3104f07df9310053312f60e0190a22ff3104f075f92b6801200a332b60f8bdc04678090020",
+          "claim": "AA getter only memcpy30+10 bytes from live mapping, response body length40"
+        },
+        {
+          "id": "full-mapping-set",
+          "addressRange": [
+            "0x4c20",
+            "0x4c54"
+          ],
+          "fileRange": [
+            5152,
+            5204
+          ],
+          "sha256": "10176131a45b8f4700d46f39b67d1f618aa4246c4986b81108de1a3eab97149f",
+          "hex": "70b50b4e0400411c300035301500ff301e2204f062f93000210053300a221f31ff3004f05af9002301202b6070bdc04678090020",
+          "claim": "2A setter copies all40 bytes back unchanged except whatever caller edits; no action/last-left validation"
+        },
+        {
+          "id": "plain-byte-copy",
+          "addressRange": [
+            "0x8efa",
+            "0x8f0c"
+          ],
+          "fileRange": [
+            22266,
+            22284
+          ],
+          "sha256": "05508cada1cce08a14d3a0b7aac6c14bab56f11f7da13eea7f4956a51fd0cfdf",
+          "hex": "002310b59a4200d110bdcc5cc4540133f8e7",
+          "claim": "Byte copy helper writes only destination buffer"
+        },
+        {
+          "id": "normal-dispatch",
+          "addressRange": [
+            "0x5350",
+            "0x541c"
+          ],
+          "fileRange": [
+            6992,
+            7196
+          ],
+          "sha256": "71bac40943da83a095468aa4d6abfad06d175731a02424b4a0eeb06ece805511",
+          "hex": "f0b5002493b03c22210003a80294fff72df9274b1a68a24225d01c60254b1b78a34222d1402302a901937f2300222248224e05782b400c275743bc466446345dbf199c422dd16db2002d11da8022524213430b7001aa7b6801319847019b01330193002821d113b0f0bd154b1549dbe70b70002301aa4b70bb689847022301930028f0d00b4b1b78002becd102a940220d4803f08afd402202a9042003f002fde1e70132192ac6d1dde7002bdbd0e9e7200300201e0300201c0100205890000002020000280300202c050020",
+          "claim": "Readmask80 selects GET; response64 zero-filled; SET2A reply opcode00; generic ACK"
+        },
+        {
+          "id": "mapping-command-record",
+          "addressRange": [
+            "0x9100",
+            "0x910c"
+          ],
+          "fileRange": [
+            22784,
+            22796
+          ],
+          "sha256": "7080f2dffe5eb572969429b1057dae0e5549bd9d7bc42714cf7cd9d8ac9af5b7",
+          "hex": "2a000000e94b0000214c0000",
+          "claim": "Original command2A table entry GET4be9 SET4c21"
+        },
+        {
+          "id": "save-command",
+          "addressRange": [
+            "0x5160",
+            "0x5180"
+          ],
+          "fileRange": [
+            6496,
+            6528
+          ],
+          "sha256": "9b3e2d725d609ec7bdd713c64530e7936dd99bd473b60c51aba9bdf39b00c88f",
+          "hex": "10b50020140001f093fc012001f090fc022001f08dfc00230120236010bd0000",
+          "claim": "11 invokes save routes0,1,2 then returns generic success flag"
+        },
+        {
+          "id": "save-range-wrapper",
+          "addressRange": [
+            "0x6a90",
+            "0x6a9c"
+          ],
+          "fileRange": [
+            12944,
+            12956
+          ],
+          "sha256": "c4c3e104c4e1bf9b065197d7570aab966eee2e2fedf937bae517e7f8c61d3571",
+          "hex": "10b5022801d8fff77bff10bd",
+          "claim": "Bounded route0..2 invokes actual flash save"
+        },
+        {
+          "id": "save-checksum-and-pages",
+          "addressRange": [
+            "0x6990",
+            "0x6a54"
+          ],
+          "fileRange": [
+            12688,
+            12884
+          ],
+          "sha256": "992687792c05210ac49802256f7892d9fd32fd17a97af90a7e89b394d26a1121",
+          "hex": "f0b5050078356d02060085b0280001f021fe002845d1284c012e1cd0022e21d030212000ff31fff7d1ff23003033ff331870020a5a70020c000e9a70d87080239b00eb180193002e18d10422210003a802f08bfa18e03c211848fff7b7ff23007033e4e720211648fff7b0ff9423ff33e05423009433020aff33dbe7012e12d0022e15d000230393039f2800390001f0edfd2b689f4204d1019b043504349d42d1d105b0f0bd210004223431ff31cee7210004227431f9e778090020ab0a0020eb0a0020",
+          "claim": "Route1 checksum60B atRAM20000aab, payload sourced from that block; programs/verifies flashpagef200..f3ff"
+        },
+        {
+          "id": "flash-erase",
+          "addressRange": [
+            "0x85e4",
+            "0x85fc"
+          ],
+          "fileRange": [
+            19940,
+            19964
+          ],
+          "sha256": "b4060ac2370f711e210cb631a8a6e0e3b8aa530e1b8ecac66a8a9625287206a7",
+          "hex": "082210b5034b1860da600c321a61fff7d1ff10bd00000840",
+          "claim": "Original flash sector erase"
+        },
+        {
+          "id": "flash-program-word",
+          "addressRange": [
+            "0x85fc",
+            "0x862a"
+          ],
+          "fileRange": [
+            19964,
+            20010
+          ],
+          "sha256": "0f916678f53d66cc23b32eabb78fec1bb618e07edbe054f675fbcec471cdd564",
+          "hex": "042210b5044b18605960da6010321a61fff7c4ff10bdc046000008400368002a02d01943016070478b430360fbe7",
+          "claim": "Original flash word program"
+        },
+        {
+          "id": "storage-init-physical-pointers",
+          "addressRange": [
+            "0x6b64",
+            "0x6bf4"
+          ],
+          "fileRange": [
+            13156,
+            13300
+          ],
+          "sha256": "e905d5099170a215390c09660056ed75f6b16e84f38044c0e50bdba981321925",
+          "hex": "0120fff775ff06232b601c4b1c496b601c4b1d4aab600023eb60f4231b021878c85401339342fad17423ff33e35c032b16d120211548fff7dffeca2294235200a15cff33e35c090219439623ff33e25c0133e35c120411431b060b43834202d00220fff745fffff749fef8bd78090020ab18ff1f40f20000ab0a0020ac0a0020eb16ff1fca0a002024f40000eb0a0020",
+          "claim": "Initializer sets physical count6, physical mapping20000aac and wheel mapping20000aca"
+        },
+        {
+          "id": "normal-main-init-mapper",
+          "addressRange": [
+            "0x46e8",
+            "0x4700"
+          ],
+          "fileRange": [
+            3816,
+            3840
+          ],
+          "sha256": "9a999ea26674a7b5f4727b39cc8d1fa01fb77890b03d6cc656bd5cbc26580624",
+          "hex": "0aa802f0ebf901f039fd01f01bfd684b1e681f6800230593",
+          "claim": "Initializer is called on stack mapper state before main loop"
+        },
+        {
+          "id": "normal-main-mapping-call",
+          "addressRange": [
+            "0x47ce",
+            "0x47f8"
+          ],
+          "fileRange": [
+            4046,
+            4088
+          ],
+          "sha256": "d86427be26caa1371ddd2673a345f9e469c2cbdd2c18d4b12216b4114be2d958",
+          "hex": "08ad280002f059f8ae232e4f5b00fb5c2900013bdbb218aa0aa802f094ff013c18a801f090ffe4b22800",
+          "claim": "Raw GPIO input then live mapper7714, then CPI action processing"
+        },
+        {
+          "id": "raw-physical-input",
+          "addressRange": [
+            "0x6888",
+            "0x68fc"
+          ],
+          "fileRange": [
+            12424,
+            12540
+          ],
+          "sha256": "6773e45f6153023fe6d00fdae0f4dd6f01406432704566529b56a464260dc0be",
+          "hex": "70b5002405002600e0b20138042804d8fdf732f81b1e202225000121114801f0f8fe43425841c1b20f48a300c01800f0e9ffa04001340643062ce5d10b4b2e601a782a7100221a7070bd10210848e6e70821fbe74021f9e780214900f6e72021f4e7c04600400b40390900205f09002000200b40",
+          "claim": "Six physical inputs map bits0..5 in native order; wheel separate"
+        },
+        {
+          "id": "physical-map-loop",
+          "addressRange": [
+            "0x7714",
+            "0x7880"
+          ],
+          "fileRange": [
+            16148,
+            16512
+          ],
+          "sha256": "9599509fb8f3bd338a3cf7478d94e4a5a10eef7cbad60d7029050f4e026be586",
+          "hex": "f0b587b003931300002634331e70170016630a680191110003690400994353400291190091439a4303000492019a0591103303ca03c300962568b54245d8019b1b795bb2002b62dda6683b00320029002000fff75fff39003000fff703ff3b00320029002000fff794ff01230093e068002802d0390000f052fa00250126029bbb632368ab4248d82200343211783b6b00295ad03449002b50d0e38e0133e38600233b630b78002b4dd096239b00039803413625605f9bb2984203db0023e3860b701370009807b0f0bd0123b340029a1a4211d005257543636831005a1920003b00fff717ff636839005819fff7bafe0123009301369fe7049a1342fad005207043636839001818fff7acfef2e7002badd0a36801355e1d97e73300ab40059a1a4209d005226a43636829009a1820003b00fff72eff00960135a2e7e386137001230b70ace74023b1e70121002b07d0117001dd3963b5e701235b423b63b1e7014b1970aee7c0469c000020",
+          "claim": "Each physical input selects pointer+5*index; calls press, held-action, release paths"
+        },
+        {
+          "id": "held-action-mouse-buttons",
+          "addressRange": [
+            "0x7578",
+            "0x7628"
+          ],
+          "fileRange": [
+            15736,
+            15912
+          ],
+          "sha256": "551611cf7976d64b07859b60959ad059a9696b2397ee50121468674de1c4888b",
+          "hex": "037870b50c00512b29d00cd8332b22d004d8013bdab2072a16d970bd342bfcd10b6b013319e0622b2dd0732b31d0612bf3d14378200000212830425c002a1cd1611828310b70e8e701229a4013000a6813430b60e1e70b6b013b2363dde7451c461d2878002804d0210020220831fff775ff0135ae42f4d1cfe79a42cdd001310429dad1c9e78378012bc6d1fff79fffc3e782784478c3781202007914431b042343000604222c311843fff757ffb4e7",
+          "claim": "Functions1..8 OR1<<(function-1), without using four opaque record bytes"
+        },
+        {
+          "id": "press-action-dispatch",
+          "addressRange": [
+            "0x7628",
+            "0x76a6"
+          ],
+          "fileRange": [
+            15912,
+            16038
+          ],
+          "sha256": "272d7fe0c22ced22dab8d7928dd820964337f1d5f268665dfc89f1f071bcedc7",
+          "hex": "10b50c0019001378622b31d006d8312b17d0322b19d0302b1ad010bd712b1bd0722bfad1c86e0028f7d09378002bf4d168310b783d2bf0d85278c2540b78013308e00b7901330b71e7e70b79013bfae7012334310b70e0e7c0680028ddd0d3781279e1b212021a43012300f06cfad4e79378002bd1d11000fff751ffcde7",
+          "claim": "Only special funcs30/31/32/62/71/72; basic1..5 return with no extra action"
+        },
+        {
+          "id": "release-action-dispatch",
+          "addressRange": [
+            "0x76a6",
+            "0x7714"
+          ],
+          "fileRange": [
+            16038,
+            16148
+          ],
+          "sha256": "52e5651aeddeadd87a38703d4d5e37d68fd480f684ca939dacd81781c87c8a5f",
+          "hex": "10b50c0019001378622b28d003d8333b012b15d910bd712b15d0722bfad1c86e0028f7d09378012bf4d10b00683319783d29efd8527842541a7801321a70e9e70023c386e6e7c0680028e3d0d3781279e1b212021a43002300f036fadae79378022bd7d11000fff71bffd3e70000",
+          "claim": "Only special funcs33/34/62/71/72; basic1..5 return with no extra action"
+        },
+        {
+          "id": "mouse-report-builder",
+          "addressRange": [
+            "0x78bc",
+            "0x79b4"
+          ],
+          "fileRange": [
+            16572,
+            16820
+          ],
+          "sha256": "f4c658ace15335576c1f74c3feb01d7947f29904602d43299a98b7e8e16ad936",
+          "hex": "f0b585b003930c9b06000a9d00200b9c0c2b48d80c98374bc3400120984300d066e00b6801932b68029333789c46019b634516d10423cb56002b12d10027d35f002b0ed10227d35f002b0ad1039b002b07d17368029fbb4203d10423eb56002b21d06b4602981b7970600c98337003281bd107210b4023700023d15e7f23994204dc08000133803000dbcbb263700223d25e7f239a4204dc11000133803100dbd3b2a370012005b0f0bd2370138863700123d356a3705388e3700323d35623710b796371039ba3710c9b0c2b07d104222900e01d01f0b3fa2b79e372e2e70c9b0120092bdfd12b68e3712b792372dae70020d8e708120000",
+          "claim": "Native report mode includes full button byte; boot protocol mode3 masks three low bits"
+        },
+        {
+          "id": "mouse-report-descriptor",
+          "addressRange": [
+            "0x97f4",
+            "0x9856"
+          ],
+          "fileRange": [
+            24564,
+            24662
+          ],
+          "sha256": "ca5078538c12ffac0bef35814958552e05dcd8aa42c3fc82c5ef146fee40cba1",
+          "hex": "05010902a1010901a100a1020509190129081500250195087501810205010930093116018026ff7f75109502810609381581257f750895018106c0a102050c0a38021581257f750895018106c0a10206c1ff150026ff00750809f095058102c0c0c0",
+          "claim": "Original USB mouse descriptor declares Button usage1..8"
+        },
+        {
+          "id": "default-mapping",
+          "addressRange": [
+            "0x9780",
+            "0x97a8"
+          ],
+          "fileRange": [
+            24448,
+            24488
+          ],
+          "sha256": "79e4f2778cd4ccbdb4922b9abd28c02c5ce1f888428bbbe97ae2286e22530a04",
+          "hex": "01000000000200000000030000000004000000000500000000300000000031000000003200000000",
+          "claim": "Default six physical funcs1,2,3,4,5,30 then wheel31,32; data only, never runtime baseline"
+        },
+        {
+          "id": "firmware-literal",
+          "addressRange": [
+            "0x9048",
+            "0x9058"
+          ],
+          "fileRange": [
+            22600,
+            22616
+          ],
+          "sha256": "128a4be732c36d85d13549f032d8bee5b3802a6e6ff117dc82bed7cebee7002e",
+          "hex": "312e312e36202b653537666636613100",
+          "claim": "Exact reviewed full firmware string and terminator"
+        },
+        {
+          "id": "USB-device-identity",
+          "addressRange": [
+            "0x929c",
+            "0x92ae"
+          ],
+          "fileRange": [
+            23196,
+            23214
+          ],
+          "sha256": "71ae0ad0202f3bcb0f674d7c71fa20d983c7cc38a068d4f5fd02e1800b61d297",
+          "hex": "120100020000004038107018010101020001",
+          "claim": "Native direct1038:1870 identity"
+        },
+        {
+          "id": "control-descriptor",
+          "addressRange": [
+            "0x9204",
+            "0x9229"
+          ],
+          "fileRange": [
+            23044,
+            23081
+          ],
+          "sha256": "36f0f8589f0873e7dc962d533f7da142a8511050a6a72991bc66e75f1249849c",
+          "hex": "06c0ff0901a10106c1ff150026ff00750809f09540810209f19540910209f2960202b102c0",
+          "claim": "Original37B Input64 Output64 Feature514 control shape"
+        }
+      ],
+      "originalSCMSpan": {
+        "fileRange": [
+          6311,
+          7641
+        ],
+        "sha256": "b48598e6beb82854a57719059a02cfe113a3e60483cc484b1df82dab6ad04a43",
+        "text": "    ;; mouse button mapping table\r\n    (struct mapping\r\n        (field function uint8 (values\r\n            0x00            ; unbound\r\n            0x01            ; mouse button 1\r\n            0x02            ; mouse button 2\r\n            0x03            ; mouse button 3\r\n            0x04            ; mouse button 4\r\n            0x05            ; mouse button 5\r\n            0x06            ; mouse button 6\r\n            0x07            ; mouse button 7\r\n            0x08            ; mouse button 8\r\n            0x31            ; wheel scroll up\r\n            0x32            ; wheel scroll down\r\n            0x33            ; ac pan left\r\n            0x34            ; ac pan right\r\n            0x51            ; keyboard\r\n            0x61            ; consumer\r\n            0x62            ; meta key\r\n            0x30            ; CPI\r\n            0x71            ; macro key\r\n        ))\r\n        (field key_codes bytearray (size 4)))\r\n\r\n    ;; 35 bytes\r\n    (struct button_mapping_data\r\n        (field buttons mapping (repeat 8)))\r\n\r\n    (struct button_mappings\r\n        (field report_id uint8 (constant 0x00))\r\n        (field op_code uint8 (constant (write-op button_mapping_op)))\r\n        (fields-from-struct button_mapping_data))\r\n    (api button_mappings\r\n        (api-write HID (chunk HIDIO io-report-size payload)))\r\n\r\n"
+      },
+      "mapping": {
+        "getOpcode": 170,
+        "setOpcode": 42,
+        "payloadBytes": 64,
+        "responseUsedBytes": 41,
+        "recordCount": 8,
+        "recordBytes": 5,
+        "physicalCount": 6,
+        "physicalIndicesEditable": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "mappingRAM": "0x20000aac",
+        "wheelRAM": "0x20000aca",
+        "rawBytes": 40,
+        "saveBlock": 1,
+        "saveBlockBase": "0x20000aab",
+        "saveChecksumInputBytes": 60,
+        "saveChecksumOffset": 60,
+        "savePage": "0xf200..0xf3ff",
+        "opaqueRule": "For first5 physical buttons, change only record[0] to basic action1..5. Preserve targetrecord[1..4], every other record incl physical6 and wheels7/8, complete raw DPI/count/active and polling snapshots. Do not regenerate from defaults."
+      },
+      "GETsideEffects": "AA handler only writes caller reply bytes and response length. Shared transport flags are consumed by generic dispatcher as for existing GETs; no mapping/config/flash/CPI state mutation occurs in AA.",
+      "ackLimit": "2A copies without validation and returns generic success;11 ignores flash-save result. ACK is not independent acceptance or persistence proof. Require independent full snapshot before SAVE and after SAVE.",
+      "execution": "Native main loop uses live mapping pointers for6 physical bits, recordstride5. Functions1..8 synthesizebit1<<(function-1); first5 basic edit actions1..5 use no auxbytes and no press/release special action. GPIO/order and original defaultrecords independently bind first5 physicalslots; no PrimeMini inference.",
+      "runtimeReview": {
+        "paths": [
+          "lib/protocols/steelseries-rival3-gen2-session.ts",
+          "lib/protocols/steelseries-rival3-gen2-codec.ts"
+        ],
+        "currentSnapshot": "Only DPI fulltable plus polling; mapping not yet observed or compared",
+        "feasibleExtension": "Add complete AA frame to every readConfig, sameConfig and all expected snapshot clones. This automatically includes two display snapshots, preflight, preSAVE and postSAVE for every existing setter. Parse AA+40rawB+23zeroB; no extra state-changing GET required.",
+        "futureWriter": "Single2A full40B copied from displayed snapshot, one function byte changed; full existing preflight/ACK/live/preSAVE/SAVE/post sequence. No indexed partial-write framing inferred.",
+        "safetyPolicy": "Native has no last-left-click safeguard. Any UI/API protection preserving a usable known left-click mapping is application policy, not an asserted original guarantee."
+      },
+      "limits": [
+        "No hardware/browser/OS observation, transport timing, acceptance, powercycle persistence or wear evidence",
+        "Only reviewed wired exact image; bootloader1871/wireless/PrimeMini excluded",
+        "Save11 writes all three original configuration routes; mapping AA does not expose every unrelated device setting. Do not claim all firmware configuration/flash bytes were read or compared",
+        "Mouse output in boot protocol mode3 masks buttonbits to3; normal report modes carry8. No universal claim about all host boot/protocol modes",
+        "Action ids6..8, CPI, scrolling, keyboard, consumer, macros and extra physical/wheel edits remain outside proposed runtime capability"
+      ]
+    },
+    "synthetic_tests": 32
+  },
+  "runtime_firmware_refresh_20261021": {
+    "authority": "existing-model-specific-original-firmware-qualification; runtime-boundary-repair",
+    "native_qualification_changed": false,
+    "hardware_observed": false,
+    "original_or_firmware_executed": false,
+    "request_prefix": [
+      144,
+      0
+    ],
+    "request_payload_bytes": 64,
+    "response_bytes": 64,
+    "identity": "existing exact full version/build constant with this model own decoder; not image authentication",
+    "per_configuration_cycle": "full firmware GET -> complete existing settings reads -> full firmware GET; raw frames equal",
+    "stable_snapshot_cycles": 2,
+    "firmware_gets_per_stable_snapshot": 4,
+    "write_windows": [
+      "fresh preSET/stale-display preflight",
+      "independent postSET/preSAVE",
+      "independent postSAVE"
+    ],
+    "raw_preservation": "all previously included model-specific raw fields remain in complete snapshot clones",
+    "new_test": "tests/hid-steelseries-firmware-refresh.test.mjs",
+    "new_test_count_all_families": 123,
+    "negative_control": "PrimePlus already implemented this behavior and remains unchanged",
+    "existing_family_validation": "338 cases:336 initial passes; two exact command-offset assertions updated for expanded cycles and passed targeted rerun",
+    "limits": [
+      "No real firmware change without disconnect demonstrated",
+      "No flash image authentication or atomic identity guarantee",
+      "AfterSAVE identity mismatch cannot undo already-issued SET/SAVE; it rejects completion/publication"
+    ],
+    "local_evidence": ".mouselab-local/strengthen-goal-20261021/steelseries-firmware-refresh/"
+  }
+}

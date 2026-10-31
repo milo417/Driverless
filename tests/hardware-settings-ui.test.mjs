@@ -311,3 +311,150 @@ test('per-button macro slots and explicit physical labels constrain the assignme
   assert.equal(slots.length, 1);
   assert.doesNotMatch(slots[0], /disabled=""/);
 });
+
+
+test('nonuniform whole-table DPI drafts accept explicit values without native browser step mismatch', async () => {
+  const { createDpiDraftStore, dpiTableSource } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
+  const values = [100, 110, 400, 500, 800, 900, 1600, 10000, 10050, 30000, 30100, 42000];
+  const state = { ...fixture, dpiTable: { ...fixture.dpiTable, max: 42000, values } };
+  const source = dpiTableSource(state, 'nonuniform', { stage: 2, axis: 'x' });
+  for (const [raw, accepted] of [['110', true], ['10050', true], ['30100', true], ['10010', false], ['30050', false], ['111', false], ['', false]]) {
+    const store = createDpiDraftStore(); store.dispatch({ type: 'edit', source, raw });
+    const html = render(state, { dpiDraftStore: store, dpiSessionId: 'nonuniform' });
+    const x = inputs(html).find(input => input.includes('aria-label="档位 2 X"'));
+    assert.match(x, /step="1"/); assert.match(x, new RegExp(`value="${raw}"`));
+    const save = buttons(html).find(button => button.includes('保存全部'));
+    assert.equal(x.includes('aria-invalid="true"'), !accepted);
+    assert.equal(save.includes('disabled=""'), !accepted);
+    assert.equal(inputs(html).filter(input => input.includes('type="number"')).length, 2, 'The explicit list stays a compact numeric editor');
+  }
+  const uniform = inputs(render(fixture)).find(input => input.includes('aria-label="档位 2 X"'));
+  assert.match(uniform, /step="100"/);
+  for (const props of [{ busy: true }, { readbackStale: true }]) {
+    const html = render(state, props);
+    assert.ok(inputs(html).every(input => input.includes('disabled=""')));
+  }
+});
+
+test('changed explicit DPI values retain a draft for review and block the old submission', async () => {
+  const { createDpiDraftStore, dpiTableSource } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
+  const values = [100, 110, 400, 500, 800, 900, 1600, 10050];
+  const state = { ...fixture, dpiTable: { ...fixture.dpiTable, values } };
+  const store = createDpiDraftStore(), source = dpiTableSource(state, 'capability-change', { stage: 2, axis: 'x' });
+  store.dispatch({ type: 'edit', source, raw: '110' });
+  const props = { dpiDraftStore: store, dpiSessionId: 'capability-change' };
+  assert.doesNotMatch(buttons(render(state, props)).find(button => button.includes('保存全部')), /disabled=""/);
+  // Keep the draft value allowed: a changed capability still requires deliberate review.
+  const changed = { ...state, dpiTable: { ...state.dpiTable, values: [...values, 10100] } };
+  const html = render(changed, props), field = inputs(html).find(input => input.includes('aria-label="档位 2 X"'));
+  assert.match(field, /value="110"/); assert.match(field, /aria-invalid="true"/);
+  assert.match(html, /设备值或编辑规则已改变，草稿仍保留/);
+  assert.match(buttons(html).find(button => button.includes('保存全部')), /disabled=""/);
+  const missingCurrent = { ...state, dpiTable: { ...state.dpiTable, values: values.filter(value => value !== 900) } };
+  assert.match(buttons(render(missingCurrent, props)).find(button => button.includes('保存全部')), /disabled=""/);
+});
+
+test('malformed explicit DPI metadata marks edited fields invalid and prevents saving', async () => {
+  const { createDpiDraftStore, dpiTableSource } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
+  for (const values of [[], null, [400, 500, 800, 900, 1600, 1600], [500, 400, 800, 900, 1600], [400, 500, 800, 900, 1600, NaN]]) {
+    const state = { ...fixture, dpiTable: { ...fixture.dpiTable, values } };
+    const store = createDpiDraftStore(), source = dpiTableSource(state, 'bad-values', { stage: 2, axis: 'x' });
+    store.dispatch({ type: 'edit', source, raw: '400' });
+    const html = render(state, { dpiDraftStore: store, dpiSessionId: 'bad-values' });
+    assert.match(inputs(html).find(input => input.includes('aria-label="档位 2 X"')), /aria-invalid="true"/);
+    assert.match(buttons(html).find(button => button.includes('保存全部')), /disabled=""/);
+  }
+});
+
+test('fixed linked tables without active telemetry select stored rows without an Active badge', async () => {
+  const { createDpiDraftStore, dpiTableSource } = await vite.ssrLoadModule('/lib/protocols/dpi-drafts.ts');
+  const state = { ...fixture, activeDpiStage: undefined, dpiColors: undefined, settingGroups: [],
+    dpiTable: { min: 100, max: 16000, step: 100, minStages: 4, maxStages: 4, axes: 'linked' },
+    telemetry: { dpiStages: [400, 800, 1600, 3200].map(x => ({ x, y: x })) } };
+  const store = createDpiDraftStore();
+  for (const axis of ['x', 'y']) store.dispatch({ type: 'edit', source: dpiTableSource(state, 'fixed-unknown-active', { stage: 1, axis }), raw: '1200' });
+  const html = render(state, { dpiDraftStore: store, dpiSessionId: 'fixed-unknown-active' });
+  const rows = stageButtons(html); assert.equal(rows.length, 4);
+  assert.match(rows[0], /aria-pressed="true"/); assert.ok(rows.every(row => !/当前|Active/.test(row)));
+  assert.equal(inputs(html).filter(input => input.includes('type="number"')).length, 1);
+  assert.match(inputs(html).find(input => input.includes('type="number"')), /aria-label="档位 1 X"[^>]*value="1200"/);
+  assert.doesNotMatch(buttons(html).find(button => button.includes('保存全部')), /disabled=""/);
+  assert.match(buttons(html).find(button => button.includes('添加档位')), /disabled=""/);
+  assert.doesNotMatch(html, /删除档位|删除末档/);
+});
+
+test('mounted fixed-table editor saves a selected stored stage without inventing active DPI', async () => {
+  const { JSDOM } = await import('jsdom');
+  const dom = new JSDOM('<!doctype html><html><body><main id="fixed-table"></main></body></html>', { url: 'https://fixed-table.invalid/' });
+  const globalKeys = ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'Event', 'Node', 'navigator', 'IS_REACT_ACT_ENVIRONMENT'];
+  const originals = new Map(globalKeys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  let mounted;
+  try {
+    for (const key of globalKeys) Object.defineProperty(globalThis, key, { configurable: true, writable: true, value: key === 'IS_REACT_ACT_ENVIRONMENT' ? true : dom.window[key] });
+    const { createRoot } = await import('react-dom/client');
+    const { DpiTableControl } = await vite.ssrLoadModule('/components/mouse-controls/hardware-settings.tsx');
+    const state = { adapterId: 'asus-wired-config', model: 'Synthetic ASUS Keris', protocolVersion: 'fixture', hardwareVerified: false, writeMode: 'experimental-device',
+      dpiTable: { min: 100, max: 16000, step: 100, minStages: 4, maxStages: 4, axes: 'linked' },
+      telemetry: { dpiStages: [400, 800, 1600, 3200].map(x => ({ x, y: x })) } };
+    const commands = [], selections = [];
+    const props = { state, enabled: true, onApply: async command => {
+      commands.push(structuredClone(command)); return { ...state, telemetry: { dpiStages: structuredClone(command.stages) } };
+    }, onApplyValue: (...args) => selections.push(args) };
+    const rootNode = dom.window.document.getElementById('fixed-table'); mounted = createRoot(rootNode);
+    await React.act(async () => mounted.render(React.createElement(DpiTableControl, props)));
+    const stage = rootNode.querySelector('[data-stage="3"]');
+    await React.act(async () => stage.click());
+    assert.equal(stage.getAttribute('aria-pressed'), 'true'); assert.equal(selections.length, 0);
+    assert.ok([...rootNode.querySelectorAll('.mc-stage-state')].every(item => !/当前|Active/.test(item.textContent)));
+    const input = rootNode.querySelector('input[aria-label="档位 3 X"]'); assert.ok(input); assert.equal(input.value, '1600'); assert.equal(input.disabled, false);
+    await React.act(async () => {
+      Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, 'value').set.call(input, '2400');
+      input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    });
+    const save = [...rootNode.querySelectorAll('button')].find(item => /保存全部|Save all/.test(item.textContent));
+    assert.equal(save.disabled, false); assert.equal(commands.length, 0);
+    await React.act(async () => save.click());
+    assert.deepEqual(commands, [{ kind: 'dpiTable', stages: [400, 800, 2400, 3200].map(x => ({ x, y: x })) }]);
+    assert.equal(selections.length, 0); assert.equal(save.disabled, true);
+    assert.ok([...rootNode.querySelectorAll('.mc-stage-state')].every(item => !/当前|Active/.test(item.textContent)));
+  } finally {
+    if (mounted) await React.act(async () => mounted.unmount());
+    for (const [key, descriptor] of originals) { if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key]; }
+    dom.window.close();
+  }
+});
+
+
+test('adapter modifier category labels preserve exact bits in both editor forms', () => {
+  const modifierLabels = { 1: { zh: 'Ctrl', en: 'Ctrl' }, 2: { zh: 'Shift', en: 'Shift' }, 4: { zh: 'Alt', en: 'Alt' }, 8: { zh: 'Win / ⌘', en: 'Win / ⌘' } };
+  const state = { ...fixture, buttonActions: {
+    actions: [{ id: 'keyboard.combo', label: { zh: '键盘组合', en: 'Keyboard shortcut' }, category: 'keyboard' }],
+    keyboard: { actionId: 'keyboard.combo', modifierMask: 15, modifierLabels, usages: [{ usage: 4, label: { zh: 'A', en: 'A' } }] },
+    buttons: [{ id: 4, current: 'keyboard.combo', options: ['keyboard.combo'], keyboard: { usage: 4, modifiers: 3 } }],
+  } };
+  const html = render(state, { initialTab: 'buttons' });
+  assert.match(html, /aria-label="侧后键 Ctrl" checked=""/);
+  assert.match(html, /aria-label="侧后键 Shift" checked=""/);
+  assert.equal(inputs(html).filter(input => input.includes('type="checkbox"')).length, 4);
+  assert.doesNotMatch(html, /左 Ctrl|左 Shift|右 Ctrl|Left Ctrl|Right Ctrl/);
+  const finite = render({ ...state, buttonActions: { ...state.buttonActions, keyboard: { ...state.buttonActions.keyboard, modifierOptions: [0, 1, 3] } } }, { initialTab: 'buttons' });
+  assert.match(finite, /<option value="3" selected="">Ctrl \+ Shift<\/option>/);
+  assert.doesNotMatch(finite, /type="checkbox"|左 Ctrl|左 Shift/);
+});
+
+test('a preserved keyboard assignment cannot edit its binding when only repair is allowed', () => {
+  const state = { ...fixture, buttonActions: {
+    actions: [{ id: 'keyboard.combo', label: { zh: '键盘组合', en: 'Keyboard shortcut' }, category: 'keyboard' }, { id: 'left-click', label: { zh: '左键', en: 'Left click' }, category: 'mouse' }],
+    keyboard: { actionId: 'keyboard.combo', modifierMask: 15, usages: [{ usage: 4, label: { zh: 'A', en: 'A' } }] },
+    buttons: [{ id: 4, current: 'keyboard.combo', options: ['left-click'], keyboard: { usage: 4, modifiers: 1 } }],
+  } };
+  const html = render(state, { initialTab: 'buttons' });
+  assert.match(html, /aria-label="侧后键键盘按键"[^>]*disabled=""/);
+  assert.match(html, /<fieldset class="hc-keyboard-modifiers" disabled=""/);
+  const action = inputs(html).find(input => input.startsWith('<select') && !input.includes('键盘按键'));
+  assert.ok(action);
+  assert.doesNotMatch(action, /disabled/);
+  assert.match(html, /<option value="left-click">左键<\/option>/);
+  const finite = render({ ...state, buttonActions: { ...state.buttonActions, keyboard: { ...state.buttonActions.keyboard, modifierOptions: [0, 1] } } }, { initialTab: 'buttons' });
+  assert.match(finite, /aria-label="侧后键修饰键"[^>]*disabled=""/);
+});

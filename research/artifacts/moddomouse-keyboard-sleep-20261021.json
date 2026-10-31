@@ -1,0 +1,147 @@
+{
+  "date": "2026-10-21",
+  "status": "implemented and independently reviewed; parent reproduced",
+  "adapter": "moddomouse-config",
+  "hardwareVerified": false,
+  "vendorExecuted": false,
+  "sourceAssertions": 80,
+  "independentSourceAssertions": 1102,
+  "independentSourcePins": {
+    "main": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/3f923ae93c354a59-main.js",
+      "sha256": "3f923ae93c354a592cfa6e02378f5f56515f3e10627df7da8d15445e9118624f"
+    },
+    "constants": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/a3814b1d98c9562f-constants.js",
+      "sha256": "a3814b1d98c9562fe83453bf469fda37d1b2fa5efabee521f133504437e9d69a"
+    },
+    "keymap": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/02fb71bf74f70af2-keymap.js",
+      "sha256": "02fb71bf74f70af2ad0d5325a5f8145c6c67f55afb82746c3c6c92901fb03034"
+    },
+    "templates": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/ea8f7e38e434a8e6-templates.js",
+      "sha256": "ea8f7e38e434a8e618e84c1c8c8eaae1e6b5140525e7be185d55a6d731fa84ef"
+    },
+    "html": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/5a391277c44abdb1-index.html",
+      "sha256": "5a391277c44abdb1ab4104ae73ad0e380774f5a9f1b8c490f340bc00d7ce03a5"
+    },
+    "firmware": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/31b2bdcd3cbca730-firmware.js",
+      "sha256": "31b2bdcd3cbca73077e6d455ffc0dbdd1fccce9084519f42a6881e33f44afe82"
+    },
+    "releases": {
+      "path": ".mouselab-local/oem-expansion-20260912/moddomouse/raw/97407427bbd015de-releases",
+      "sha256": "97407427bbd015de77f49adf1830c3c9b04e773fc7028c59556c783e85534b4c"
+    }
+  },
+  "implementation": {
+    "status": "applied after explicit parent full10 freeze lift",
+    "sourceReleaseSha256": "652a7aa36e8e1e5d4dad34294f74f66ce8eba4ba272407724ef87ed0dbcc6a42",
+    "sourcePatchSha256": "03647bbd4bafe4ae04f13c6cd59bc76373ad8068b3093959666895d938aabe99",
+    "files": {
+      "lib/protocols/moddomouse-codec.ts": "9f52c8481cad39c715e20d8a90d23a715c02c0ab989591ff022af4d155f125f4",
+      "lib/protocols/moddomouse-native-session.ts": "17208ef9fa497cf855fb4d5fde1089ccc58c5c81ccc9654c1ad26df9bd10ff12",
+      "tests/helpers/moddomouse-native-buttons-device.mjs": "41ffbd7bf36db4a8bba086bc1619adec7f592513abff8638b3e81460d24d1785",
+      "tests/hid-moddomouse-native-buttons.test.mjs": "6fcf4474f7e4e71f12eb55f6fbb6b2cb23a516275ae7b1eb447b4eb15e7977e8",
+      "tests/hid-moddomouse-native.test.mjs": "a22d77d36873029f0b8cefe146a27fa9517f9083aca3007159e1f1ca85dd19e2",
+      "tests/hid-moddomouse-keyboard-sleep.test.mjs": "86a198ee6a08ad8eff76b16f4677d9ae73c3ab1403c727eec4668688a6d3f3c8"
+    },
+    "checks": {
+      "targetedTests": "143/143 pass",
+      "appliedTestsLogSha256": "51759c09b66185a4a0ddba4030f9569bffa18793f98913eb5c61f91302ad13b5",
+      "typecheck": "npm run check:types pass",
+      "eslint": "targeted production ESLint pass",
+      "diffCheck": "git diff --check target files pass"
+    },
+    "hardwareVerified": false
+  },
+  "policy": {
+    "keyboardUsages": 93,
+    "modifierMask": 255,
+    "clickReport": 13,
+    "clickBytes": 15,
+    "slotCount": 5,
+    "unknownRows": "opaque",
+    "lastPrimary": "preserve; permit canonical-row repair",
+    "sleepReport": 2,
+    "sleepByte": 10,
+    "sleepValues": "0..255 integer minutes; zero disables deep sleep",
+    "sleepVersionGate": "existing writable1.x policy and mouse minor>=2"
+  },
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/moddomouse-keyboard-sleep-implementation",
+  "independentRuntimeReview": {
+    "releaseSha256": "49917900d288a88657f9ab0760fb246872c3dddb68d309df965ae525bc8f0baf",
+    "sourcePins": {
+      "lib/protocols/moddomouse-codec.ts": "9f52c8481cad39c715e20d8a90d23a715c02c0ab989591ff022af4d155f125f4",
+      "lib/protocols/moddomouse-native-session.ts": "17208ef9fa497cf855fb4d5fde1089ccc58c5c81ccc9654c1ad26df9bd10ff12",
+      "tests/helpers/moddomouse-native-buttons-device.mjs": "41ffbd7bf36db4a8bba086bc1619adec7f592513abff8638b3e81460d24d1785",
+      "tests/hid-moddomouse-native-buttons.test.mjs": "6fcf4474f7e4e71f12eb55f6fbb6b2cb23a516275ae7b1eb447b4eb15e7977e8",
+      "tests/hid-moddomouse-native.test.mjs": "a22d77d36873029f0b8cefe146a27fa9517f9083aca3007159e1f1ca85dd19e2",
+      "tests/hid-moddomouse-keyboard-sleep.test.mjs": "86a198ee6a08ad8eff76b16f4677d9ae73c3ab1403c727eec4668688a6d3f3c8",
+      "lib/protocols/registry.ts": "8a267b72b607ebae816f2a28f84a6cbab78187ca08528660f3b16049b12cb094",
+      "lib/protocols/hardware-commands.ts": "1a1cf967f8799d6528778a60098bcb22cd49ef3ebcc4685744c1bcf857f3fe08",
+      "lib/protocols/settings-types.ts": "a606765582de97cc7ff86fcf2a3a462f3814db4da830b100b4dccc0bcb67f6be",
+      "lib/protocols/runtime.ts": "b30ef505d7fad507e75bf546e277e7facb7d9c3f8d36799010231636112d08e5",
+      "components/mouse-controls/hardware-controls.tsx": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac",
+      "components/mouse-controls/hardware-settings.tsx": "7a42202293e9359c2d0b8ca8048c836a33406aeee0605222c24668ada4ef7241",
+      "lib/protocols/button-drafts.ts": "7dd8ffc24de66a333018653c7a507a303ac317771f9940262e76148a8decbb3f",
+      "lib/protocols/setting-drafts.ts": "eca50fea2d50321a4d5045747a4f33bdaa75cf2042d1eb699e2240f9f0edf5a0"
+    },
+    "artifactPins": {
+      "PLAN.md": "d6c07c36a3ea7338b0677aa29dd34ecdcee9947595e57a963ee64a05027b9d61",
+      "REPORT.md": "efec467bebbead660724d760d8ef50f8be59e0294b98c016835f9c9565669a2b",
+      "applied-pins.json": "f50f7729867c633f768200d52426d651abcb876ad467eec322991fdaf6a103e2",
+      "boundary-replay.mjs": "0f6fa0e6bda6fffc6d88107435a79a6b12684f0989a136a2f307cbecf3f3563a",
+      "boundary-result.json": "cbfc0aeb122488cf654679db6dbe21d3e9df9a3483b74f8744a441895e4b9615",
+      "boundary.log": "eb26ff86249c42a2f32334c5a569235cd7fd193e21b82b24719cbad9b4d9c855",
+      "literal-peer.mjs": "286121e2ebbe1b965f3392aed7c826abeb0c5c9ac139583bf5bef8572f4d0d05",
+      "owner-receipts.json": "983d9c4c74a73dd5490ae7a4e403c80eca1f2af9363f713292299b1b4dbcdfcf",
+      "peer-self-check.mjs": "00bc7413d363db5686f5bf903eb3310a4d30b12d197c05c33c15762fcd0b7d26",
+      "pid1-keyboard.html": "153203f9a2e24a3fe3f5d3d82fb4edb04890a03497295c3eea23764f884e08e9",
+      "pid1-repair.html": "6d2f9a0a199b74ce74fbeccb2b0a54d8ccf3644ecb8ae39c61dd7ea164f3c390",
+      "pid1-sleep.html": "a35df2c72ac1b6b91b7236631b707e3c7ed97ff8594c7168a3b3817efa391961",
+      "pid2-keyboard.html": "6af1cd25c53e99218bfe3c1fe7b8c836352cddff46940254a85894ca047b5915",
+      "pid2-repair.html": "934f304767c363396ad82dd64630269cd4e1485a04ebfbd2d33c72eaf917442f",
+      "pid2-sleep.html": "27ac68369a743b544a5c336f1d7c899a3a0fa33defacc3d01bd785e360e87971",
+      "prepared-check.log": "4a1f48a73e2820c9d6e6e9329616461ea73c08d70a5737e61d68d005de42d42b",
+      "prepared-manifest.json": "541bf754702ef9c203d0e89e54128f5cea1ff5a15224a2383c8f721a4ba0fd42",
+      "replay.mjs": "1394251427cc6e8354abf88b9a09506c58cbb319df0d0d6d0e813461a207c90e",
+      "runtime-result.json": "e2c3119c9d1c4f121fa1c271e63e433681cda756d32b53ce5f006789c30bc898",
+      "runtime.log": "8d003a293976e77b1ab6ab1d7776f2f461f2a11405f6fbc8b190a384655d4e6e",
+      "source-oracle.json": "3850e3b436fbdadbac9b5a43cbf06314d97dc9474973eb969457c7e4a4571ab6",
+      "ui-replay.mjs": "77f33e290d2a47f4ef2968a0492d16e8476a4841f1480bcda1f4aa8d576a8ba7",
+      "ui-result.json": "ce6e83c1dc1c37b670c8e92c8d655a963a104b2e23f954a42f2d34160df9227c",
+      "ui.log": "5249515979c10cc965eb66f9d2c9700ee61d8090faa10714e43e70b60b73daee"
+    },
+    "runtimeScenarios": 58,
+    "supplementalSessionScenarios": 20,
+    "codecMatrix": 119040,
+    "mountedUIComposites": 10,
+    "parentReproduced": true,
+    "parentReplayDirectory": ".mouselab-local/strengthen-goal-20261021/moddomouse-keyboard-sleep-parent-replay"
+  },
+  "sharedIntegrationChecks": {
+    "combinedInitial": {
+      "tests": 72,
+      "pass": 71,
+      "fail": 1,
+      "reason": "moddo metadata assertions still expected keyboard unavailable and lowercase sentence"
+    },
+    "correctedParityRun": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0
+    },
+    "otherInventoryChecks": {
+      "tests": 46,
+      "pass": 46,
+      "fail": 0
+    },
+    "generatedCoverage": "48 drivers / 54 adapters / 457 USB candidates",
+    "researchCheck": "pass",
+    "sharedLint": "zero errors/warnings",
+    "note": "Separate targeted runs, not one full-project verification"
+  }
+}

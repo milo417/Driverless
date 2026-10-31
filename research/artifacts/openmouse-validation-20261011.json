@@ -1,0 +1,735 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-11T06:11:53.284962+00:00",
+  "scope": "OpenMouse fixed-source validation and independent comparison; no HID, vendor code execution or Driverless production edits",
+  "snapshots": {
+    "appCommit": "bfc5d81be482a46d34616641336720f88ce3cdad",
+    "protocolCommit": "a2e4aa5fc21a844601fba1fe3611f1dc368f2a94",
+    "integrationBoundary": {
+      "appCommit": "bfc5d81be482a46d34616641336720f88ce3cdad",
+      "appProtocolDependency": "0.31.0",
+      "appProtocolTagCommit": "83e59811fc46a56137a22b8e5674258399613126",
+      "protocolHeadCommit": "a2e4aa5fc21a844601fba1fe3611f1dc368f2a94",
+      "protocolHeadPackageJsonVersion": "0.1.0",
+      "protocolLatestRelease": "v0.33.0",
+      "protocolLatestReleaseCommit": "a2e4aa5fc21a844601fba1fe3611f1dc368f2a94",
+      "appDependencyBehindProtocolHeadCommits": 2,
+      "unintegratedChanges": [
+        "ATK A9 Plus Nearlink identity and wired/receiver support",
+        "ATK A9 Plus Nearlink sensor mode"
+      ],
+      "cannotAssumeHeadsIntegrated": true
+    }
+  },
+  "environment": {
+    "node": "v22.19.0",
+    "npm": "10.9.2",
+    "dependencyInstallScripts": "ignored",
+    "testTimers": "upstream fast-test-timers shim caps most mock worker waits to1ms; does not validate real firmware latency"
+  },
+  "checks": [
+    {
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "project": "mouse-protocol",
+      "exitCode": 0,
+      "packages": 306
+    },
+    {
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "project": "openmouse",
+      "exitCode": 0,
+      "packages": 20
+    },
+    {
+      "command": "npm run build",
+      "project": "mouse-protocol",
+      "exitCode": 0
+    },
+    {
+      "command": "npm test (initial, overlapped build)",
+      "project": "mouse-protocol",
+      "exitCode": 1,
+      "pass": 1543,
+      "fail": 53,
+      "cause": "Analyst sequencing error: build cleans dist while tests self-import package exports. Not an upstream failure."
+    },
+    {
+      "command": "npm test (after build completion)",
+      "project": "mouse-protocol",
+      "exitCode": 0,
+      "tests": 2330,
+      "pass": 2330,
+      "fail": 0
+    },
+    {
+      "command": "./node_modules/.bin/tsx --import ./scripts/fast-test-timers.mjs --test src/incott/index.test.ts src/drivers/incott/hid.test.ts src/mchose/*.test.ts src/drivers/mchose/*.test.ts src/drivers/logitech/onboard-profiles.test.ts src/drivers/logitech/hidpp.test.ts src/drivers/atk/hid.test.ts src/drivers/registry.test.ts",
+      "project": "mouse-protocol",
+      "exitCode": 0,
+      "tests": 605,
+      "pass": 605,
+      "fail": 0
+    },
+    {
+      "command": "npm run check",
+      "project": "openmouse",
+      "exitCode": 0,
+      "tests": 374,
+      "pass": 374,
+      "fail": 0,
+      "warnings": [
+        "lucide use client directives ignored",
+        "main bundle1.72MB exceeds Vite500KB chunk warning"
+      ]
+    },
+    {
+      "command": "npm pack --dry-run",
+      "project": "mouse-protocol",
+      "exitCode": 0,
+      "files": 748
+    },
+    {
+      "command": "node ../validation-logs/incott-short-frame-replay.mjs",
+      "project": "mouse-protocol",
+      "exitCode": 0,
+      "kind": "asserted reproduction of robustness gap"
+    },
+    {
+      "command": "node --input-type=module (ATK products comparison)",
+      "project": "mouse-protocol",
+      "exitCode": 0
+    }
+  ],
+  "rea": {
+    "incott": {
+      "evidenceId": "ev_1886c094c443003cd24434af563de3abae24fa0a9589892244a1b33a6214996f",
+      "summaryEvidenceId": "ev_16fd359d36f03c8456f56573cb3d7b0260c429f13df45c17f8fa88cf901abae5",
+      "artifact": {
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/openmouse/rea-selected/incott",
+        "sha256": "c605b12a6956f023d364f8f9a06f71aa0df1690a36b05cdfde2c528229aead1a"
+      },
+      "statistics": {
+        "relevant_files": 2,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 145624,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 2,
+        "visited_ast_nodes": 7633,
+        "findings": 219,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "applicationCoverage": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 1208
+    },
+    "mchose": {
+      "evidenceId": "ev_3ae54d11121437cf380aac5102c1986ccd1efefb9e7eb9c16fe30d76ace77223",
+      "summaryEvidenceId": "ev_d3589a05bb87f13b2bd1b1ece139784cb98ddd9615d2911f77745be541398987",
+      "artifact": {
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/openmouse/rea-selected/mchose",
+        "sha256": "20faf48cd05a41bf0531c2fdd48accafe5b05fe279bb396a9d188fe319b8a96a"
+      },
+      "statistics": {
+        "relevant_files": 4,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 99527,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 4,
+        "visited_ast_nodes": 10981,
+        "findings": 172,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "applicationCoverage": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 2118
+    },
+    "logitech": {
+      "evidenceId": "ev_21b3aeb9bd0f135cb611e68e275b44ae4e6e84ca00d86adbd16c094be8f023dc",
+      "summaryEvidenceId": "ev_9f2b14e91ec63ca4a0c4b37ca89016d4e14e287348e9d95cc50c51b00a2dde2b",
+      "artifact": {
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/openmouse/rea-selected/logitech",
+        "sha256": "686096d3f9633f6bf240b640b6a6f69fd98aac0812064bfae78698c6ffc1f813"
+      },
+      "statistics": {
+        "relevant_files": 1,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 58471,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 1,
+        "visited_ast_nodes": 6343,
+        "findings": 46,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "applicationCoverage": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 959
+    },
+    "atk": {
+      "evidenceId": "ev_ba388f019b7b1e11778cadc69d5b29755ec4b0dd7aea38493e75315dcfd5d3d3",
+      "summaryEvidenceId": "ev_054e9eab39006891d1db3fe6f0b5c1da414461d1405c157bfeda6f5c3af82c6e",
+      "artifact": {
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/openmouse/rea-selected/atk",
+        "sha256": "d32f965b0ac9801385dd85977b3fe974d9fb62d995b587e3be704fd9c737238f"
+      },
+      "statistics": {
+        "relevant_files": 1,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 75435,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 1,
+        "visited_ast_nodes": 9995,
+        "findings": 59,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "applicationCoverage": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 2259
+    },
+    "bridge": {
+      "evidenceId": "ev_c0965271e1b6c130414459d9f39adf563de3e345eda2d01ba6f0df26a757d7a4",
+      "summaryEvidenceId": "ev_0c81be1719f136518c201a0067d9fb1b4ba201f8ab76d4a0c343caafe78db415",
+      "artifact": {
+        "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/rea-refresh-20261011/openmouse/rea-selected/bridge",
+        "sha256": "b02d57f5944e5451eede2b7ddba7f1f28ba98403a09acca53cc2f7ec99e9a998"
+      },
+      "statistics": {
+        "relevant_files": 2,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 29111,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 2,
+        "visited_ast_nodes": 4099,
+        "findings": 22,
+        "modules": 0,
+        "parse_failures": 0
+      },
+      "applicationCoverage": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 690
+    }
+  },
+  "findings": [
+    {
+      "id": "OM-01",
+      "priority": "P2",
+      "kind": "controlled-replay-robustness-gap",
+      "title": "Incott short replies are zero-padded into plausible settings",
+      "observed": {
+        "receivedBytes": 2,
+        "fixtureHex": "09 81",
+        "acceptedBytes": 64,
+        "decodedPollingRateHz": 1000
+      },
+      "scope": "Synthetic malformed FeatureTransport; no claim that genuine fixed-size WebHID reports trigger this.",
+      "portable": "Keep Driverless strict 8/9 byte reply gate; carry report-ID normalization explicitly.",
+      "evidence": [
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/incott/hid.ts",
+          "lines": [
+            217,
+            225
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/incott/index.ts",
+          "lines": [
+            1145,
+            1164,
+            1245,
+            1248
+          ]
+        },
+        {
+          "path": "lib/protocols/incott-codec.ts",
+          "lines": [
+            89,
+            101
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/incott-short-frame-replay.log"
+        }
+      ]
+    },
+    {
+      "id": "OM-02",
+      "priority": "P2",
+      "kind": "protocol-support-boundary",
+      "title": "MCHOSE has incompatible A5 Gen1, V2, V3 and dock transports",
+      "observed": {
+        "A5Gen1": "VID2023, feature64, usageFFFF; F019/F013 verified upstream, F015 not verified",
+        "V2": "inverted feature11/12, usageFF01/1; excludes known V3 PIDs",
+        "V3": "report4D output63/input, command LE and checksum; real receiver reads asserted upstream, writes explicitly untested on hardware",
+        "V3WriteSettleMs": 400
+      },
+      "portable": "Implement separate matcher/codec/session; preserve unknown bytes and whole-block readback. Do not label all MCHOSE endpoints writable.",
+      "evidence": [
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/mchose/a5-gen1.ts",
+          "lines": [
+            1,
+            25
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/mchose/hid.ts",
+          "lines": [
+            95,
+            109
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/mchose/v3-hid.ts",
+          "lines": [
+            47,
+            78,
+            116,
+            124
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/mchose/v3.ts",
+          "lines": [
+            9,
+            30,
+            539,
+            555
+          ]
+        },
+        {
+          "path": "lib/protocols/mchose-session.ts",
+          "lines": [
+            20,
+            38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OM-03",
+      "priority": "P2",
+      "kind": "protocol-support-boundary",
+      "title": "Logitech format8 confirms a codec, not all model/write/initialization combinations",
+      "observed": {
+        "verifiedAndWritableFormats": [
+          2,
+          3,
+          4,
+          7,
+          8
+        ],
+        "fullRateUsbTransportIds": [
+          "C0A9"
+        ],
+        "C0A8UsbMaxHz": 1000,
+        "C0A9UsbMaxHz": 8000,
+        "factoryDirectoryGate": "format8, sector255",
+        "blankInitialization": "captured linked-device reset sequence, never-linked hardware untested upstream"
+      },
+      "portable": "Port CRC/byte-preservation model and product/link feature intersection. Keep factory initialization as separate unverified hardware operation.",
+      "evidence": [
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/logitech/onboard-profiles.ts",
+          "lines": [
+            43,
+            74,
+            651,
+            705,
+            807,
+            861,
+            950,
+            1007
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/logitech/hidpp.ts",
+          "lines": [
+            1540,
+            1608,
+            1623,
+            1655
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/logitech/onboard-profiles.test.ts",
+          "lines": [
+            1063,
+            1108,
+            1296,
+            1324,
+            1372,
+            1398
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OM-04",
+      "priority": "P2",
+      "kind": "integration-boundary",
+      "title": "Application dependency0.31 does not include protocol HEAD Nearlink overrides",
+      "observed": {
+        "appProtocolPackageInstalled": "0.31.0",
+        "headRelease": "v0.33.0",
+        "headSourcePackageVersion": "0.1.0",
+        "cidMid": "2,83",
+        "headOverride": "A9 Plus Nearlink / PAW3395 / maxPolling1000",
+        "app031ExplicitOverride": null,
+        "catalogCaveat": "0.31 already contains A9 Plus NK catalog record; dedicated override and driver branches are the new part"
+      },
+      "portable": "Reuse captured identity, PAW3395 conversion,1K ceiling and checksum/readback tests only as controlled evidence; do not infer deployed UI from repository HEAD.",
+      "evidence": [
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/package.json",
+          "lines": [
+            16,
+            20
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/package-lock.json"
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/atk/products.ts",
+          "lines": [
+            66
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/atk/hid.ts",
+          "lines": [
+            245,
+            280
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/atk/hid.test.ts",
+          "lines": [
+            823,
+            872,
+            921,
+            1021
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/atk-integration-boundary.log"
+        }
+      ]
+    },
+    {
+      "id": "OM-05",
+      "priority": "P2",
+      "kind": "transport-authorization-boundary",
+      "title": "Bridge HID resembles WebHID API but has a different trust and browser deployment boundary",
+      "observed": {
+        "rest": "http://127.0.0.1:17846",
+        "socket": "ws://127.0.0.1:17846/v1/hid",
+        "grants": "getDevices auto-enumerates supported vendors; upstream states server origin allowlist instead of browser per-site grant",
+        "browserCaveat": "source says Safari HTTPS blocks loopback websocket as mixed content; needs app served over loopback",
+        "automationCaveat": "snapshot settings beyond native DPI/polling need an open OpenMouse tab"
+      },
+      "portable": "Reuse adapter shape/reconnect logic only with native-server descriptor/origin audit and actual browser validation.",
+      "evidence": [
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/src/bridge-hid.ts",
+          "lines": [
+            1,
+            31,
+            444,
+            470
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/src/bridge.ts",
+          "lines": [
+            3,
+            4,
+            51,
+            57
+          ]
+        },
+        {
+          "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/src/bridge-hid.test.ts",
+          "lines": [
+            35,
+            172
+          ]
+        }
+      ]
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/incott/hid.ts",
+      "sha256": "6a94f4a2ea45c90e5d1cd0f18e968b87cce953badd38a0193e22f5952214bbf3",
+      "lines": [
+        217,
+        225
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/incott/index.ts",
+      "sha256": "9ea90211e4a9a41c5c0fd3a62b4ff58739f05c6ae2ebad7d0e56cbbd12480406",
+      "lines": [
+        1145,
+        1164,
+        1245,
+        1248
+      ]
+    },
+    {
+      "path": "lib/protocols/incott-codec.ts",
+      "sha256": "2ae9861319986fa7488403ca82fc60cf20afbea6019ed38bcdcbeb8c33249a9a",
+      "lines": [
+        89,
+        101
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/incott-short-frame-replay.log",
+      "sha256": "64a24817357a6ac6d44a289f2930bd7bd979f3475fb09e6faf07dac874c3b515"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/mchose/a5-gen1.ts",
+      "sha256": "88ea01518cb848ead9347f4efefd6ca6e74cde2abfaedac0c0299aa49d15c9d6",
+      "lines": [
+        1,
+        25
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/mchose/hid.ts",
+      "sha256": "3eedea88cc4d6209487a161218a252c57daf62f713c54bef33710dea573f8d94",
+      "lines": [
+        95,
+        109
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/mchose/v3-hid.ts",
+      "sha256": "033c8187e519a92621a55d77a17102cd6ea6ca830ed56a4939fe1826d81975e7",
+      "lines": [
+        47,
+        78,
+        116,
+        124
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/mchose/v3.ts",
+      "sha256": "5835d6fc1ff63ebc6b12fbe9212fbe97b21af46ad925690d2d647620d9e64f9d",
+      "lines": [
+        9,
+        30,
+        539,
+        555
+      ]
+    },
+    {
+      "path": "lib/protocols/mchose-session.ts",
+      "sha256": "0dfa1d8b56e3b657098cd8d53a3bd1ddd31af32c4d1ff2832343db28c9fa5035",
+      "lines": [
+        20,
+        38
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/logitech/onboard-profiles.ts",
+      "sha256": "fb7002a0657bc7f2f6fc952f523531227c4cebe75ce482a7615eff376d7da337",
+      "lines": [
+        43,
+        74,
+        651,
+        705,
+        807,
+        861,
+        950,
+        1007
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/logitech/hidpp.ts",
+      "sha256": "9ce4dc3d933368aefe1c448a31f0f886b60f8d6bc6e6652e81dea27bd20421a3",
+      "lines": [
+        1540,
+        1608,
+        1623,
+        1655
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/logitech/onboard-profiles.test.ts",
+      "sha256": "02f68f930feef22c99bd61382b414665961426550872242c9cf7ca6206d9e72a",
+      "lines": [
+        1063,
+        1108,
+        1296,
+        1324,
+        1372,
+        1398
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/package.json",
+      "sha256": "7584aa2d1a63b47a57530702de459d96a824e77cf39e57bd1315552265502329",
+      "lines": [
+        16,
+        20
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/package-lock.json",
+      "sha256": "8976d085cd40392b56523719592b2bf719221d8f09a651f833353d3223d91feb"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/atk/products.ts",
+      "sha256": "e6ee212b8c8d213320900bb761efe566a81f6851b6eb2bb311ec87bfefe60e50",
+      "lines": [
+        66
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/atk/hid.ts",
+      "sha256": "dba643cad8e2823df5d860501c6b47a8972488282cb1d6e2991c19a7d411c336",
+      "lines": [
+        245,
+        280
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/mouse-protocol/src/drivers/atk/hid.test.ts",
+      "sha256": "6b7ef3a7c028dbf8b28524fc322bc01b53620aa4ecbddfaa60783a48680ef4ea",
+      "lines": [
+        823,
+        872,
+        921,
+        1021
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/atk-integration-boundary.log",
+      "sha256": "18d1c521fe99bf7556a015c80cef12de73298ad65d9de37ea4c1b6605eaf299d"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/src/bridge-hid.ts",
+      "sha256": "692e76f7fa7c638b7ca632c8171a8ac9b5d7b4df72b66ebc8a9ff353d29ec045",
+      "lines": [
+        1,
+        31,
+        444,
+        470
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/src/bridge.ts",
+      "sha256": "9847a0b3008723a637139890e4c19ceefb65255590a3ca48ff1db52e9bc6b498",
+      "lines": [
+        3,
+        4,
+        51,
+        57
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/openmouse/src/bridge-hid.test.ts",
+      "sha256": "0127de2d3632bfaf11d17b7faa23e60e12ed4473d381a6ec4a7ebb5a73b52a4f",
+      "lines": [
+        35,
+        172
+      ]
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/protocol-install.log",
+      "sha256": "159b01ebb083a9e77173d695dbaddc9b189331f8036ddfcce8f4d27ab04e12b1"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/app-install.log",
+      "sha256": "df9a5f74f9c6f0091535a38eebca1116d6f116e043e5d52197da72f3a121bf8d"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/protocol-build.log",
+      "sha256": "aceaa5f7d30cea2aae1fed25d89fdfeccb9418e5b716af9cdb53085852b92c5a"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/protocol-test.log",
+      "sha256": "bd733301cbd58d3a85fb93da958bc44c27155a956058c5dce610f6646838ba89"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/protocol-test-after-build.log",
+      "sha256": "1109d7ddbb0fd7cbd3ff14ad9d54c145b73ddf77e36b665416f7006f16a04618"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/protocol-focused-test.log",
+      "sha256": "326d884a682d857510682ed8cebb0b79756639b0dde424f8f13303d97053cf06"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/app-check.log",
+      "sha256": "4a93438526a024e72fc6a46dbe0ceb51936a00b7e828d52272d6c42fc432b76c"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/protocol-pack.log",
+      "sha256": "b7f5a98f2e7c70502b4de9403fbe63059d6defad070f1933b56d5764a7f211d0"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/incott-short-frame-replay.mjs",
+      "sha256": "69b7d20e07ea3a3d71b742d329a2fa1ae18255fde188d456bae8f4e85ee6f018"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/validation-logs/rea-summary.json",
+      "sha256": "0cb4b0dd65958ef1de19884ac9a508dabee79577e5ba2db938ac8fc735712d9a"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/manifest.json",
+      "sha256": "8d465250d1859cb7f10c810e3f00704148e9d889f690436b55b7e080859b68a6"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/comparison.json",
+      "sha256": "670cd15aff0cac15bd1a5b8e0d03d98cf77c9e297a1c471a3ee01f3e0487d2a8"
+    },
+    {
+      "path": ".mouselab-local/rea-refresh-20261011/openmouse/rea-selected/manifest.json",
+      "sha256": "9dedb436a70f3e2324b046bcfa15f29128f4f483352776d345139bfa0fe5043e"
+    }
+  ],
+  "notVerified": [
+    "Physical HID transport or firmware state",
+    "Browser interaction or Safari mixed-content behavior",
+    "Bridge server origin allowlist/descriptor parser implementation (different repository)",
+    "MCHOSE V3 hardware writes/settle timing",
+    "Logitech never-linked blank-profile hardware initialization",
+    "ATK Nearlink firmware variants beyond bundled captures"
+  ],
+  "notes": [
+    "All new conclusions anchored to already downloaded fixed upstream source bytes; no unstated current external claim was introduced.",
+    "Incott capture README includes stale early interpretations; current source/tests and dated raw capture bytes take precedence.",
+    "REA selected copies are byte-identical; parsing is complete only within10-file subset, semantic coverage remains unknown."
+  ]
+}

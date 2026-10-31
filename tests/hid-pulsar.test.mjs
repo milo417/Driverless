@@ -18,6 +18,7 @@ after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/pulsar-vmouse-codec.ts');
 const { matchPulsarVAdapter, createPulsarVSession } = await vite.ssrLoadModule('/lib/protocols/pulsar-vmouse-session.ts');
 const {canApplyHardwareCommand,canDispatchHardwareCommand,performHardwareCommand}=await vite.ssrLoadModule('/lib/protocols/hardware-commands.ts');
+const {canApplyHardwareValue,canDispatchHardwareWrite,performHardwareWrite}=await vite.ssrLoadModule('/lib/protocols/control-actions.ts');
 const {HardwareControls}=await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 
 function channel() {
@@ -76,6 +77,7 @@ class Receiver extends EventTarget {
     if(data[2]===2&&!this.ignoreWrite){
       if(data[1]===3)this.colors[data[4]-1]=[...data.slice(4,8)];
       else if(data[1]===4)this.stages[data[4]-1]=[...data.slice(4,10)];
+      else if(data[1]===5)this.debounce=data[4];
       else if(data[1]===7)this.rate=data[4];
       else if(data[1]===8)this.sensorSettings=[...data.slice(4,6)];
       else if(data[1]===9)this.lod=data[4];
@@ -96,6 +98,7 @@ class Receiver extends EventTarget {
   }
   response(query) {
     const stages = this.stages;
+    if(query[1]===5)return reply(query,this.debounce===undefined?[]:[this.debounce],this.debounce===undefined?4:0);
     if(query[1]===30||query[1]===31){
       const value=query[1]===30?(this.dongleLed===undefined?undefined:[this.dongleLed]):this.mouseLed;
       return reply(query,value??[],value?0:4);
@@ -127,6 +130,146 @@ const sessionFor = (device, options = {}) => createPulsarVSession(device, {
   timeoutMs: 100,
   commandIntervalMs: 0,
   ...options,
+});
+
+test('Pulsar debounce source vectors retain only the three consistent UI mappings',()=>{
+  const get=new Uint8Array(63);get.set([0xa5,5,1,1]);
+  assert.deepEqual(codec.encodePulsarVRead({operation:'debounce'}),get);
+  for(const [ms,raw] of [[0,0],[2,1],[4,2]]){
+    const set=new Uint8Array(63);set.set([0xa5,5,2,1,raw]);
+    assert.deepEqual(codec.encodePulsarVDebounceWrite(ms),set);
+    assert.equal(codec.decodePulsarVDebounce(Uint8Array.of(raw)),ms);
+  }
+  // Initial fetch and post-write fetch disagree about codes 3/4. Neither is a default.
+  for(const raw of [3,4,5,255])assert.equal(codec.decodePulsarVDebounce(Uint8Array.of(raw)),undefined);
+  for(const raw of [[],[0,0]])assert.equal(codec.decodePulsarVDebounce(Uint8Array.from(raw)),undefined);
+  for(const ms of [-1,1,3,6,255,2.5,NaN,Infinity,'2',null,undefined])assert.throws(()=>codec.encodePulsarVDebounceWrite(ms));
+});
+
+for(const connection of ['wired','receiver'])test(`Pulsar debounce ${connection} dispatches exact values and independently verifies full settings`,async()=>{
+  const d=new Receiver();if(connection==='wired')d.productId=0x9604;
+  d.debounce=0;d.mouseLed=[1,7];d.dongleLed=1;
+  const s=sessionFor(d);try{
+    let state=await s.connect();
+    assert.deepEqual(state.debounce,{current:0,min:0,max:4,step:2,values:[0,2,4]});
+    assert.equal(state.hardwareVerified,false);
+    const original=structuredClone(state.telemetry);delete original.debounceRaw;
+    for(const [ms,raw] of [[4,2],[2,1],[0,0]]){
+      const start=d.sends.length;
+      assert.equal(canApplyHardwareValue(state,'debounce',ms),true);
+      assert.equal(canDispatchHardwareWrite(state,s,'debounce',ms),true);
+      state=await performHardwareWrite(s,'debounce',ms);
+      assert.equal(state.debounce.current,ms);assert.equal(state.telemetry.debounceRaw,raw);
+      const sent=d.sends.slice(start),sets=sent.filter(frame=>frame[2]===2);
+      const expected=new Uint8Array(63);expected.set([0xa5,5,2,1,raw]);
+      assert.deepEqual(sets,[[...expected]]);
+      const setIndex=sent.findIndex(frame=>frame[2]===2);
+      assert.equal(sent.slice(setIndex+1).filter(frame=>frame[1]===5&&frame[2]===1).length,2);
+      const retained=structuredClone(state.telemetry);delete retained.debounceRaw;assert.deepEqual(retained,original);
+      const writes=d.sends.filter(frame=>frame[2]===2).length;
+      await s.setDebounce(ms,{confirm:true});assert.equal(d.sends.filter(frame=>frame[2]===2).length,writes);
+    }
+  }finally{await s.disconnect();}
+});
+
+test('Pulsar debounce unknown or missing replies hide only the control and preserve observed bytes',async()=>{
+  for(const raw of [undefined,3,4,255]){
+    const d=new Receiver();d.debounce=raw;const s=sessionFor(d);
+    try{
+      const state=await s.connect(),count=d.sends.length;
+      assert.equal(state.debounce,undefined);assert.equal(state.telemetry.debounceRaw,raw);
+      assert.equal(canApplyHardwareValue(state,'debounce',2),false);
+      await assert.rejects(s.setDebounce(2,{confirm:true}),/unavailable/);assert.equal(d.sends.length,count);
+      const changed=await s.setPollingRate(500,{confirm:true});
+      assert.equal(changed.pollingRate.current,500);assert.equal(changed.telemetry.debounceRaw,raw);assert.equal(d.debounce,raw);
+    }finally{await s.disconnect();}
+  }
+});
+
+test('Pulsar debounce validation and consent precede all I/O',async()=>{
+  const d=new Receiver();d.debounce=0;const s=sessionFor(d);
+  try{
+    await s.connect();const count=d.sends.length;
+    for(const value of [-1,1,3,6,255,2.5,NaN,Infinity,'2',null])await assert.rejects(s.setDebounce(value,{confirm:true}));
+    await assert.rejects(s.setDebounce(2));assert.equal(d.sends.length,count);assert.equal(d.opened,true);
+  }finally{await s.disconnect();}
+});
+
+test('Pulsar debounce renders only source-defined milliseconds and respects busy state',async()=>{
+  const d=new Receiver();d.debounce=1;const s=sessionFor(d);try{
+    const state=await s.connect(),count=d.sends.length,neverWrite=()=>assert.fail('Rendering must not write');
+    const render=extra=>visibleMarkup(renderToStaticMarkup(React.createElement(HardwareControls,{state,connected:true,onApply:neverWrite,onApplyCommand:neverWrite,...extra})));
+    const html=render({});assert.match(html,/按键去抖/);
+    for(const value of [0,2,4])assert.match(html,new RegExp('>'+value+' ms<'));
+    for(const value of [1,3,6])assert.doesNotMatch(html,new RegExp('>'+value+' ms<'));
+    const choices=(render({busy:true}).match(/<button\b[^>]*>[^<]* ms<\/button>/g)||[]);
+    assert.equal(choices.length,3);assert.ok(choices.every(tag=>tag.includes('disabled=""')));assert.equal(d.sends.length,count);
+  }finally{await s.disconnect();}
+});
+
+for(const fault of ['length','status','pending','command'])test(`Pulsar debounce optional ${fault} reply does not erase other capabilities`,async()=>{
+  const d=new Receiver();d.debounce=0;
+  d.onRead=q=>q[1]!==5?d.response(q):fault==='length'?reply(q,[0,0]):fault==='status'?reply(q,[0],4):fault==='pending'?reply(q,[],3):reply([0,99],[0]);
+  const s=sessionFor(d);try{
+    const state=await s.connect();assert.equal(state.debounce,undefined);assert.equal(state.dpi.current,1600);
+    assert.equal((await s.setLiftOffDistance(1.2,{confirm:true})).liftOffDistance.current,1.2);
+    assert.equal(d.sends.some(q=>q[1]===5&&q[2]===2),false);
+  }finally{await s.disconnect();}
+});
+
+for(const drift of ['value','availability','unknown'])test(`Pulsar debounce repeated-read ${drift} drift fails before publishing`,async()=>{
+  const d=new Receiver();d.debounce=drift==='unknown'?3:0;let reads=0;
+  d.onRead=q=>{
+    if(q[1]===5&&++reads===2)return drift==='availability'?reply(q,[],4):reply(q,[drift==='unknown'?4:1]);
+    return d.response(q);
+  };
+  const s=sessionFor(d);let published=0;s.addEventListener('statechange',()=>published++);
+  try{await assert.rejects(s.connect(),/debounce changed/);assert.equal(published,0);assert.equal(d.sends.some(q=>q[2]===2),false);}finally{await s.disconnect();}
+});
+
+for(const fault of ['stale','profile','identity','ignored','other-dpi','lighting','unavailable'])test(`Pulsar debounce ${fault} cannot publish an unverified write`,async()=>{
+  const d=new Receiver();d.debounce=0;d.mouseLed=[1,7];const s=sessionFor(d);
+  try{
+    await s.connect();let published=0;s.addEventListener('statechange',()=>published++);
+    if(fault==='stale')d.debounce=1;
+    else if(fault==='profile')d.profile=2;
+    else if(fault==='identity')d.mousePid=0x9605;
+    else if(fault==='ignored')d.ignoreWrite=true;
+    else d.onSend=q=>{if(q[2]===2){if(fault==='other-dpi')d.stages[0][2]++;else if(fault==='lighting')d.mouseLed[1]=6;else d.debounce=undefined;}};
+    await assert.rejects(s.setDebounce(4,{confirm:true}));assert.equal(published,0);assert.equal(d.opened,false);
+    assert.equal(d.sends.filter(q=>q[2]===2).length,['stale','profile','identity'].includes(fault)?0:1);
+  }finally{await s.disconnect();}
+});
+
+test('Pulsar debounce queues bind to the displayed snapshot',async()=>{
+  const d=new Receiver();d.debounce=0;const s=sessionFor(d);try{
+    await s.connect();const results=await Promise.allSettled([s.setDebounce(2,{confirm:true}),s.setDebounce(4,{confirm:true})]);
+    assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');
+    assert.equal(d.debounce,1);assert.equal(d.sends.filter(q=>q[2]===2).length,1);
+  }finally{await s.disconnect();}
+});
+
+for(const phase of ['preflight','readback'])test(`Pulsar late optional reads cannot hide debounce drift during ${phase}`,async()=>{
+  const d=new Receiver();d.debounce=0;d.mouseLed=[1,7];const s=sessionFor(d);try{
+    await s.connect();let lightingReads=0,published=0;s.addEventListener('statechange',()=>published++);
+    d.onRead=q=>{
+      const response=d.response(q),written=d.sends.some(frame=>frame[2]===2);
+      if(q[1]===31&&(phase==='preflight'?!written:written)&&++lightingReads===2)d.debounce=1;
+      return response;
+    };
+    await assert.rejects(s.setPollingRate(500,{confirm:true}),/debounce changed/);
+    assert.equal(published,0);assert.equal(d.sends.filter(q=>q[2]===2).length,phase==='preflight'?0:1);
+  }finally{await s.disconnect();}
+});
+
+for(const transport of ['send','receive'])test(`Pulsar debounce hung ${transport} is terminal`,async()=>{
+  const d=new Receiver();d.debounce=0;
+  if(transport==='send')d.onSend=q=>q[1]===5?new Promise(()=>{}):undefined;
+  else d.onRead=q=>q[1]===5?new Promise(()=>{}):d.response(q);
+  const s=sessionFor(d,{timeoutMs:25});try{
+    await assert.rejects(s.connect(),/timed out/);assert.equal(d.sends.at(-1)[1],5);assert.equal(d.opened,false);
+    const count=d.sends.length;await assert.rejects(s.read());assert.equal(d.sends.length,count);
+  }finally{await s.disconnect();}
 });
 
 test('Pulsar lighting codec reproduces exact native LED frames without fallback defaults',()=>{
@@ -900,4 +1043,49 @@ test('Pulsar late color reads cannot hide firmware, non-target DPI or polling dr
       assert.equal(armed,true);assert.equal(d.sends.filter(q=>q[2]===2).length,phase==='preflight'?0:1);assert.equal(published,0);assert.equal(d.opened,false);
     }finally{await s.disconnect();}
   })))));
+});
+
+for (const operation of ['connect', 'read', 'write', 'no-op']) test('publication cancellation '+operation+' preserves terminal lifecycle', async () => {
+  const device = new Receiver(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = sessionFor(device, {confirmRead: true, timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0, cancelIo;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; cancelIo = io; current.cancel(); }, {once:true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read() : current.setPollingRate(operation === 'no-op' ? state.pollingRate.current : state.pollingRate.options.find(value => value !== state.pollingRate.current), {confirm:true});
+    const [result] = await Promise.allSettled([pending]);
+    if (operation === 'no-op' && published === 0) {
+      assert.equal(result.status, 'fulfilled'); assert.equal(disconnected, 0); return;
+    }
+    assert.equal(published, 1); assert.equal(result.status, 'rejected'); assert.match(result.reason.message, /cancel/i);
+    assert.equal(disconnected, 1); assert.equal(io, cancelIo);
+    await assert.rejects(current.read(), /cancel/i); assert.equal(io, cancelIo);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+for (const unchanged of [false, true]) test(`publication cancellation rejects Pulsar color ${unchanged ? 'no-op' : 'write'}`, async () => {
+  const device = new Receiver(), current = sessionFor(device);
+  try {
+    const before = await current.connect(); let published = 0, stoppedAt;
+    current.addEventListener('statechange', () => { published++; stoppedAt = device.sends.length; current.cancel(); }, {once:true});
+    await assert.rejects(current.setDpiColor(1, unchanged ? {...before.dpiColors.colors[0]} : {r:1,g:2,b:3}, {confirm:true}), /cancel/i);
+    assert.equal(published, 1); assert.equal(device.sends.length, stoppedAt);
+    await assert.rejects(current.read(), /cancel/i); assert.equal(device.sends.length, stoppedAt);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+for (const unchanged of [false, true]) test(`publication cancellation rejects Pulsar lighting ${unchanged ? 'no-op' : 'write'}`, async () => {
+  const device = new Receiver(); device.mouseLed = [1,7]; device.dongleLed = 1;
+  const current = sessionFor(device);
+  try {
+    await current.connect(); let published = 0, stoppedAt;
+    current.addEventListener('statechange', () => { published++; stoppedAt = device.sends.length; current.cancel(); }, {once:true});
+    await assert.rejects(current.setSettingGroup('mouseLed', {enabled:unchanged ? 1 : 0,brightness:unchanged ? 7 : 3}, {confirm:true}), /cancel/i);
+    assert.equal(published, 1); assert.equal(device.sends.length, stoppedAt);
+    await assert.rejects(current.read(), /cancel/i); assert.equal(device.sends.length, stoppedAt);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
 });

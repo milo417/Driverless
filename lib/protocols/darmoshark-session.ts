@@ -1,10 +1,11 @@
+export { matchDarmosharkAdapter } from './darmoshark-match';
 import type { HidApi, HidDevice } from '../hid';
 import { createHidCloser } from './hid-close';
-import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
-import { DARMOSHARK_DPI_SOURCE, DARMOSHARK_SENSOR_SOURCE, DARMOSHARK_SOURCE, getDarmosharkCandidate, getDarmosharkTransport, type DarmosharkCandidate } from './darmoshark-candidates';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
+import { getDarmosharkCandidate, getDarmosharkTransport, type DarmosharkCandidate } from './darmoshark-candidates';
 import {DARMOSHARK_BUTTON_ACTIONS,DARMOSHARK_KEYBOARD_USAGES,darmosharkActionRecord,darmosharkButtonCurrent,darmosharkButtonLayout,darmosharkKeepsLeft} from './darmoshark-button-codec';
 import type {DeviceKeyboardBinding,DeviceMacroBinding} from './settings-types';
-import {DARMOSHARK_LIGHT_PIDS,DARMOSHARK_COLOR_EFFECTS,darmosharkLightColor,planDarmosharkLightColor,decodeDarmosharkLightMode,encodeDarmosharkLightRead,encodeDarmosharkLightMode,expectedDarmosharkLightMode,sameDarmosharkLights,type DarmosharkLightPages} from './darmoshark-light-codec';
+import {DARMOSHARK_LIGHT_PIDS,DARMOSHARK_COLOR_EFFECTS,DARMOSHARK_LIGHT_CONTROLS,darmosharkLightControl,planDarmosharkLightControl,darmosharkLightColor,planDarmosharkLightColor,decodeDarmosharkLightMode,encodeDarmosharkLightRead,encodeDarmosharkLightMode,expectedDarmosharkLightMode,sameDarmosharkLights,type DarmosharkLightPages,type DarmosharkLightControl} from './darmoshark-light-codec';
 import {DarmosharkMacroReader,encodeDarmosharkMacroRead,sameDarmosharkMacros,darmosharkMacroStore,decodeDarmosharkMacroBinding,type DarmosharkMacroTable} from './darmoshark-macro-codec';
 import {
   DARMOSHARK_SLEEP_MINUTES, decodeDarmosharkPower, decodeDarmosharkReply, decodeDarmosharkSettings,
@@ -20,14 +21,6 @@ interface InputReport extends Event {device:HidDevice;reportId:number;data:DataV
 const OWNERS=new WeakMap<object,symbol>();
 class StaleDarmosharkSettings extends Error {}
 class OptionalDarmosharkRead extends Error {}
-export function matchDarmosharkAdapter(device:HidDevice):RuntimeAdapterMatch|null {
-  const candidate=device&&getDarmosharkCandidate(device.vendorId,device.productId);
-  return candidate&&getDarmosharkTransport(device)?{
-    adapterId:'darmoshark-config',model:candidate.model,vendorId:candidate.vendorId,productId:candidate.productId,
-    connection:'wired',discovery:'protocol-handshake',hardwareVerified:false,writeMode:'experimental-device',
-    evidence:[DARMOSHARK_SOURCE,DARMOSHARK_DPI_SOURCE,DARMOSHARK_SENSOR_SOURCE,candidate.productSource,candidate.definitionSource],
-  }:null;
-}
 class Session extends EventTarget implements MouseSession {
   private readonly token=Symbol('darmoshark-session');
   private readonly aborter=new AbortController();
@@ -218,6 +211,20 @@ class Session extends EventTarget implements MouseSession {
     });
     if(this.lightReadIssue)state.featureIssues=[...(state.featureIssues??[]),{feature:'lighting',message:this.lightReadIssue}];
     if(snapshot.lightPages){
+      const effects=[{zh:'常亮',en:'Static'},{zh:'全彩循环',en:'Color cycle'},{zh:'呼吸',en:'Breathing'}];
+      let unavailableControls=false;
+      for(const control of DARMOSHARK_LIGHT_CONTROLS)for(const mode of control.modes){
+        const current=darmosharkLightControl(snapshot.lightPages,mode,control.key);
+        if(current===undefined){unavailableControls=true;continue;}
+        state.settingGroups!.push({id:`darmoshark-light-${control.key}-${mode}`,section:'lighting',
+          label:{zh:`${effects[mode].zh}${control.label.zh}`,en:`${effects[mode].en} ${control.label.en.toLowerCase()}`},
+          description:{zh:'修改该灯效已存储的档位，保留当前灯效及其他设置。',en:'Edit the stored effect level while preserving the active effect and other settings.'},
+          fields:[{key:control.key,kind:'number',label:{...control.label},current,min:0,max:control.max,step:1}],
+        });
+      }
+      if(unavailableControls)state.featureIssues=[...(state.featureIssues??[]),{feature:'lighting',kind:'limitation',
+        message:'Some stored effect levels or record fields are unverified. Only their corresponding brightness or speed controls are unavailable.',
+        label:{zh:'部分已存储灯效档位或记录尚未确认，暂不提供对应亮度或速度编辑。',en:'Some stored effect levels or records are unverified; their brightness or speed editors are unavailable.'}}];
       let unavailable=false;
       for(const effect of DARMOSHARK_COLOR_EFFECTS){
         const color=darmosharkLightColor(snapshot.lightPages,effect.mode);
@@ -230,7 +237,7 @@ class Session extends EventTarget implements MouseSession {
       if(unavailable)state.featureIssues=[...(state.featureIssues??[]),{feature:'lighting',kind:'limitation',message:'Some effect records have unverified fixed fields; their color editors are unavailable.',
         label:{zh:'部分灯效记录尚未确认，暂不提供对应颜色编辑。模式切换仍可用。',en:'Some effect records are unverified. Their color editors are unavailable; mode selection remains available.'}}];
     }
-    this.displayed=structuredClone(snapshot);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.displayed=structuredClone(snapshot);this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected();return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{
     if(!this.owned){
@@ -261,13 +268,14 @@ class Session extends EventTarget implements MouseSession {
       return this.publish(after);
     });
   }
-  private changeLight(mode:number,consent?:{confirm:true},color?:{r:number;g:number;b:number}):Promise<DeviceRuntimeState> {
+  private changeLight(mode:number,consent?:{confirm:true},color?:{r:number;g:number;b:number},control?:{key:DarmosharkLightControl;value:number}):Promise<DeviceRuntimeState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for Darmoshark writes.'));
     if(!this.displayed?.lightPages||this.displayed.variant!=='dms_v2'||!DARMOSHARK_LIGHT_PIDS.includes(this.candidate.productId))return Promise.reject(new Error('Read the supported Darmoshark lighting mode before editing.'));
     const shown=structuredClone(this.displayed);
     let packet:Uint8Array,expected:DarmosharkLightPages;
     try{
-      if(color)({packet,expected}=planDarmosharkLightColor(shown.lightPages!,mode,color));
+      if(control)({packet,expected}=planDarmosharkLightControl(shown.lightPages!,mode,control.key,control.value));
+      else if(color)({packet,expected}=planDarmosharkLightColor(shown.lightPages!,mode,color));
       else {packet=encodeDarmosharkLightMode(mode);expected=expectedDarmosharkLightMode(shown.lightPages!,mode);}
     }catch(error){return Promise.reject(error);}
     return this.enqueue(async()=>{
@@ -317,6 +325,11 @@ class Session extends EventTarget implements MouseSession {
   setSleepTimeout(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.change({kind:'sleep',value},consent);}
   setDpiColor(stage:number,color:{r:number;g:number;b:number},consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.change({kind:'color',stage,color},consent);}
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    for(const control of DARMOSHARK_LIGHT_CONTROLS)for(const mode of control.modes){
+      if(id!==`darmoshark-light-${control.key}-${mode}`)continue;
+      if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,control.key))return Promise.reject(new Error('Invalid Darmoshark effect control selection.'));
+      return this.changeLight(mode,consent,undefined,{key:control.key,value:values[control.key]});
+    }
     if(id==='darmoshark-light-mode'){
       if(!values||Object.getPrototypeOf(values)!==Object.prototype||Object.keys(values).length!==1||!Object.hasOwn(values,'mode'))return Promise.reject(new Error('Invalid Darmoshark lighting selection.'));
       return this.changeLight(values.mode,consent);

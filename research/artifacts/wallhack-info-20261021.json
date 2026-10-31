@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "date": "2026-10-21",
+  "scope": "WALLHACK M-001 live identity+firmware information only; unregistered new runtimefactory",
+  "authority": "retained-original-official-Terminal-static",
+  "hardware_observed": false,
+  "vendor_or_firmware_executed": false,
+  "source": {
+    "url": "https://terminal.wallhack.com/assets/index-CoWlRbk1.js",
+    "path": ".mouselab-local/oem-expansion-20260912/wallhack/web/75fd0ef8964b-index-CoWlRbk1.js",
+    "sha256": "9e35366bfa2c0649d2699982cf2945c9c0f3b71ac0b967cd53e6b1e3b2d795ee",
+    "size": 1409996
+  },
+  "byte_spans": [
+    {
+      "name": "Exact original mouse selector and mouse/keyboard classification",
+      "startByte": 536494,
+      "endByte": 537399,
+      "sha256": "485b1d5d5f0f6b768bda5cadf53faf48747ab0bfe6fc88e8cd4b97f80a8af742",
+      "text": "const O9=[{vendorId:14457,productId:4368,usagePage:65308,usage:146}],Nh=[{vendorId:14457,productId:2054},{vendorId:7338,productId:2054}];[...O9,...Nh];const q9=O9,P9=Nh,G9=Nh;function E5(t,e){return!(e.vendorId!==void 0&&t.vendorId!==e.vendorId||e.productId!==void 0&&t.productId!==e.productId)}function ed(t){for(const e of q9)if(E5(t,e))return\"mouse\";for(const e of P9)if(E5(t,e))return\"keyboard\";return\"unknown\"}const jT=[...q9,...P9],IT={mouse:65308,keyboard:65440};function hu(t,e){const n=IT[e];return t.collections?.some(a=>a.usagePage===n)??!1}function y2(t){return`${t.vendorId}:${t.productId}`}async function U9(t){const e=ed(t);if(e===\"unknown\"||hu(t,e))return t;const n=y2(t);return(await navigator.hid.getDevices()).find(o=>y2(o)===n&&hu(o,e))??t}function KT(t){const e=new Map;for(const n of t){if(ed(n)===\"unknown\")continue;const a=y2(n);e.has(a)||e.set(a,n)}return[...e.values()]}const X9="
+    },
+    {
+      "name": "Normal report4 and63-byte payload, command enumeration",
+      "startByte": 1098552,
+      "endByte": 1099122,
+      "sha256": "3ffbdbe341f30a9b300544da3ed7cba125a526abcf1838db70ef8f9b2e76e945",
+      "text": "const Ea=4,Yi=30,Cu=65535,A2=[125,250,500,1e3,1500,2e3,2500,3e3,3500,4e3,4500,5e3,5500,6e3,6500,7e3,7500,8e3],fK=[.7,1,2],E2=100,_2=3e4,h4=50,mK=1,hK=30,p4=1,T2=-30,Z2=30,pK=1,y4=7,g4=4,yK=3,gK=63,gt={CHECK_CONN:160,FAST_BEGIN:161,FAST_END:162,GET_BASIC_INFO:163,READ_FUNCTION_AREA:164,WRITE_FUNCTION_AREA:165,GET_DEFAULT_KEYS:166,GET_KEYS:167,SET_KEYS:168,GET_LIGHTING:169,SET_LIGHTING:170,FACTORY_RESET:171,GET_MACRO:172,SET_MACRO:173,PAIR:174,CLEAR_PAIRING:175,TEST_COLOR:176,READ_MOUSE_CHIP_ID:184,READ_DONGLE_CHIP_ID:185,BATTERY:186,READ_VERSION:188};function bK(t)"
+    },
+    {
+      "name": "Zero padding and ordinary frame header",
+      "startByte": 1099252,
+      "endByte": 1099527,
+      "sha256": "6a63b82f1d45354953d0300891ccafd13333e11e2da843f4c4505cc0ad730961",
+      "text": "function Ia(t){const e=new Uint8Array(gK);return e.set(t,0),e}function wt(t,e,n,a){const r=t?gt.WRITE_FUNCTION_AREA:gt.READ_FUNCTION_AREA,o=e&255,l=e>>8&255,u=[0,0,r,n,o,l,0],d=new Uint8Array(u.length+(a?.length||0));return d.set(u,0),a&&d.set(a,u.length),Ia(d)}function Wi(t"
+    },
+    {
+      "name": "A3 GET builder and actual basic identity decoder",
+      "startByte": 1099951,
+      "endByte": 1100313,
+      "sha256": "47b27838cecdac46ec6643934e3308596f0ca3cfef3d03d17c3a5ff6d3623df1",
+      "text": "function MK(){return Ia(new Uint8Array([0,0,gt.GET_BASIC_INFO]))}function SK(t){if(t.length<32)return null;const n=t.subarray(7);return{valid:n[0]===170&&n[1]===85,deviceSequenceId:bn(n,2,2),matrixSize:n[5],macroSpaceBytes:n[6]*128,deviceType:n[8],sensorModel:bn(n,9,2),vid:bn(n,21,2),pid:bn(n,23,2),raw:Array.from(n.subarray(0,Math.min(wK,n.length)))}}const He="
+    },
+    {
+      "name": "BC GET version builder",
+      "startByte": 1103889,
+      "endByte": 1103975,
+      "sha256": "1de1ebd77467ecc047e92a2599eaa03223748d59a3354e19a2690ccfcd150828",
+      "text": "function S4(){const t=[0,0,gt.READ_VERSION];return Ia(new Uint8Array(t))}function qK()"
+    },
+    {
+      "name": "Three actual chip versions from bytes7..12 big-endian",
+      "startByte": 1104488,
+      "endByte": 1104601,
+      "sha256": "d2025870a0e4922f6e61e7aaa89e602ddf8f2b4759b2c78a38039223ce96e831",
+      "text": "function XK(t){return t.length<13?null:{mouse:t[7]<<8|t[8],dongle:t[9]<<8|t[10],nxp5516:t[11]<<8|t[12]}}const Jx="
+    },
+    {
+      "name": "Actual Output send and serialized pending read path",
+      "startByte": 1133486,
+      "endByte": 1134185,
+      "sha256": "5f0cadf5ff9200fe0018eb2b0978be889a83b4474f6e6035f27ecf7cff5a96d9",
+      "text": "K=$=>t.sendReport(g4,$),Y=async()=>{for(;;){const $=f-Date.now();if($<=0)return;await Di($)}},X=($=Z4)=>{f=Math.max(f,Date.now()+$)},Q=$=>{const F=l,ve=async()=>{if(F!==l)throw new J1(\"Mouse command cancelled - port disconnected\");if(await Y(),F!==l)throw new J1(\"Mouse command cancelled - port disconnected\");return $()},Ce=u.then(ve,ve);return u=Ce.then(()=>{},()=>{}),Ce},pe=async($,F,ve={})=>{const Ce=ve.attempts??ki;let Le;for(let je=1;je<=Ce;je++){const ft=n.wait($,H2[Math.min(je,H2.length)-1]);ft.catch(()=>{}),n.noteSent($),await K(F);try{return await ft,je}catch(Ge){if(!(Ge instanceof Gn))throw Ge;Le=Ge,je<Ce&&ve.onRetry?.(je+1)}}throw Le??new Gn(\"No response from device\")},q=async()=>"
+    },
+    {
+      "name": "Direct GET queue invokes normal send, not FAST_BEGIN",
+      "startByte": 1141098,
+      "endByte": 1141220,
+      "sha256": "53df2158025b8258112ea0af32618f3e37b541e19f3682bcce825d3f23b2759d",
+      "text": "ie=($,F)=>Q(async()=>{await pe($,F,{onRetry:ve=>Yt(`  read ${$} timed out \u2014 retransmit ${ve}/${ki}`)})}),oe=async($,F)=>"
+    },
+    {
+      "name": "Direct public version/basic GET methods",
+      "startByte": 1145204,
+      "endByte": 1145793,
+      "sha256": "ea022b3071bb8e21189600b49f0fac9c2fa6c2bf20da679ea6c9b009de2a3375",
+      "text": "connect:async()=>(r||(r=t.subscribe(({reportId:$,data:F})=>W($,F))),e.hydrateOnConnect!==!1&&await nt(),Je()),disconnect:()=>{o++,l++,d.clear(),h=!0,p=!0,b=!0,r?.(),r=null,n.cancelAll()},readSetting:async $=>{await ie(`offset:${Lr[$].offset}`,Lr[$].read());const F=w[$];if(F===void 0)throw new Error(`No value returned for ${$}`);return F},readVersion:async()=>{if(await ie(\"version\",S4()),!S)throw new Error(\"No version returned from device\");return S},readBasicInfo:async()=>{if(await ie(\"cmd:a3\",MK()),!k)throw new Error(\"No basic info returned from device\");return k},readKeyData:async"
+    },
+    {
+      "name": "Normal WebHID Output/inputreport transport adapter",
+      "startByte": 1146868,
+      "endByte": 1147112,
+      "sha256": "cbf42fabee80a6b0f174b6e61442fc5843f8bf76d94888eb16ebe743c2bc8a29",
+      "text": "function lB(t){return{sendReport:(e,n)=>t.sendReport(e,n),subscribe:e=>{const n=a=>{e({reportId:a.reportId,data:new Uint8Array(a.data.buffer)})};return t.addEventListener(\"inputreport\",n),()=>{t.removeEventListener(\"inputreport\",n)}}}}function "
+    },
+    {
+      "name": "Original combined read triggers unwanted ripple write; deliberately excluded",
+      "startByte": 1140597,
+      "endByte": 1140840,
+      "sha256": "8d295075d6e38dd51a3d5df53b2e3ff49d06b8c2a57012ed380a5e0d1cf3510f",
+      "text": "F.rippleControl&&G(\"setting:rippleControl\",()=>({label:\"rippleControl\",command:j8(!1),verify:()=>B(\"rippleControl\",!1)})).catch(Le=>{console.error(\"[mouse] ripple-control force-off failed\",Le)}),I(\"settingValue\",{key:\"rippleControl\",value:!1})"
+    },
+    {
+      "name": "Version manifest exact latest57/40/53 tuple",
+      "startByte": 1095074,
+      "endByte": 1095172,
+      "sha256": "c27bd2eb90d94dd024aface2818bbdb593970820d3ac7b7787011fdb67d952b9",
+      "text": "y8=[{date:\"2026-09-04\",version:\"1.16.0\",mouseNordic:57,receiverNordic:40,receiverNxp:53,changelog:"
+    },
+    {
+      "name": "Function area storage addresses differ for receiver and USB polling",
+      "startByte": 1100304,
+      "endByte": 1100723,
+      "sha256": "bf4777ff65ec93624ed177b95093c6a6b4f5f7a27c2bb18cd1c3eb5cefee8e55",
+      "text": "const He={profile_index:0,led_mode:1,led_light:2,report_esb:10,report_usb:11,dpi_rank:12,dpi_8_block:77,report_user:104,sleep_time:105,deep_sleep_time:107,key_debounce_time:109,silent_height:110,angle_snap_enable:111,ripple_control_enable:112,motion_sync_enable:113,turn_off_automatic_sleep:114,angle_tune_value:115,game_mode:116,dynamic_dpi_enable:117,dynamic_dpi_mode:118,dynamic_dpi_coordinate_report_enable:119},CK="
+    }
+  ],
+  "admission": {
+    "vid": "3879",
+    "pid": "1110",
+    "usage_page": "ff1c",
+    "usage": "92",
+    "report_id": 4,
+    "input_payload_bytes": 63,
+    "output_payload_bytes": 63,
+    "feature_only_rejected": true,
+    "protected_ancestor_rejected": true,
+    "identity_get": "a3",
+    "identity_signature": "aa55",
+    "identity_bytes": 30,
+    "matrix_size": 8,
+    "actual_vid_offset": 21,
+    "actual_pid_offset": 23,
+    "version_get": "bc",
+    "version_bytes": 6,
+    "version_byte_order": "three uint16 big-endian values",
+    "exact_firmware_tuple": [
+      57,
+      40,
+      53
+    ],
+    "connection": "unknown"
+  },
+  "descriptor_evidence_limit": "Exact selector, Output report4,63-byte requests and report4 input callback are original source facts. No raw USB/HID descriptor was retained or captured. Input/Output report4 each63bytes is a conservative runtime compatibility gate; no exact native descriptor is claimed.",
+  "wire": {
+    "requests": {
+      "basic": "00 00 a3 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "version": "00 00 bc 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    },
+    "reply": "63byte report4 data, header00 00 command length addressLo addressHi status, payload starts7; status0 required; A3first30payloadbytes and BCfirst6 used. No API reportID inserted into payload."
+  },
+  "read_boundary": "Only A3 and BC can be constructed. Two complete actual A3/BC snapshots must agree before publication. Full30basicbytes including unknown fields and full6versionbytes are compared. No FAST_BEGIN/FAST_END/config/macro/reset/pairing request path exists.",
+  "excluded_config_projection": "Stored customDPI at77 and receiverpollingrank10 versusUSBpolling11 do not establish current active settings with unknownconnection and dynamicmode. No DPI/polling controls or invented telemetry. Original combinedUIhydrate forcesrippleoff; originalstore may disable speed reporting. Neither path is evaluated or reused.",
+  "validation": {
+    "tests": "node --test tests/hid-wallhack-info.test.mjs",
+    "passed": 31,
+    "failed": 0,
+    "fixture_kind": "independent source-derived synthetic Output/inputreport device; not hardware capture",
+    "log": ".mouselab-local/strengthen-goal-20261021/wallhack/targeted-tests.log"
+  },
+  "limitations": [
+    "No real hardware, native firmware dispatch, USB descriptor capture, OS/browser trace, or power-cycle persistence evidence.",
+    "One exact version tuple only; other versions, keyboard/demo/adjacentPID and other collection shapes rejected.",
+    "Reads do not prove cryptographic identity or atomic state; protocol has no transactionID.",
+    "No registration or metadata edits; old injected WallhackResearchSession and its write/recovery limitations remain unchanged."
+  ]
+}

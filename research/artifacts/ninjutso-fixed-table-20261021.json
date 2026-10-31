@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Existing nine Ninjutso candidates, two report formats, fixed observed1..4 linked table with zero dormant words; observed50 scalar UI repair preserves public write minimum100",
+  "hardwareVerified": false,
+  "identityVerified": false,
+  "postdatesWholeProjectWave15": true,
+  "validation": {
+    "parentFocusedTests": 903,
+    "newTableSuiteTests": 635,
+    "independentV1Groups": 69,
+    "independentV1MatrixCombinations": 540,
+    "independentV2Groups": 12,
+    "independentV2ReactMounts": 8,
+    "parentCopiedV1AndV2Replay": "exact JSON matches",
+    "sourceOriginals": 9,
+    "sourceSpans": 17,
+    "sourceAsarMembers": 2,
+    "pureConverterGridValues": 599,
+    "active50Before": {
+      "tests": 12,
+      "passed": 4,
+      "failed": 8
+    },
+    "active50After": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "types": "pass",
+    "changedFileLint": "pass",
+    "parentRuntimeInventoryTests": 11,
+    "parentCatalogAndResearchTests": 71,
+    "generatedChecks": "research, driver coverage and runtime surface pass"
+  },
+  "codeHashes": {
+    "lib/protocols/ninjutso-session.ts": "21b77b3c8a498f45d6c809937574e99f685e68234054422b561f83bc416b2610",
+    "tests/hid-ninjutso-fixed-table.test.mjs": "d196d775b2a11d65122e3f02f8a8ee298f26f689cf5ed85411844bca2f31b24c"
+  },
+  "records": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-table-source/report.md",
+      "sha256": "ac163f14910ec76d4a06965ebd1b56027d336ff863aca333f50c3bad5f12a12a",
+      "bytes": 11389
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-table-source/source-pins.json",
+      "sha256": "a73059e99ecba5b4726f5258a327822485dbf821cf0c559f1525711359082bde",
+      "bytes": 6751
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged/MANIFEST.json",
+      "sha256": "fb5f39147f3195cc693c8e7d092281ae40c7aa9b1cca0e151f9d124ceb346a33",
+      "bytes": 6100
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged/FREEZE.json",
+      "sha256": "1ac76b149ed4f48217cd1127a18bb34048e0bcf761cdbb259faceaaeb2a6a219",
+      "bytes": 318
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged/report.md",
+      "sha256": "2985bd7e3db6d967df507f7c3302288c432ac9700b56dcbaf3e81038291d4338",
+      "bytes": 5504
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/MANIFEST.json",
+      "sha256": "3f8b21d3587de5994aa31c59502c26116c1f36f2fbed13ff50dadec19222e0e8",
+      "bytes": 8306
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/FREEZE.json",
+      "sha256": "9bb74e9e9de8b44c221250ecf34ba22ead075d54f81374aca067b186d5747221",
+      "bytes": 496
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/report.md",
+      "sha256": "ae3c08b51c87158eed9a3b4b321be288774fe0f1343fb121a2e869710afaf3cd",
+      "bytes": 4705
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/verification.json",
+      "sha256": "a2cf1a73d79f34b819299fe2b0d0bf2c07e2ab46e871f70801a0317ed830d549",
+      "bytes": 1968
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/review.patch",
+      "sha256": "4fb042e6fe34f1bd392b50e9fa0e506fabdbe82361d24c5a0c0a0594f3094a4a",
+      "bytes": 35869
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/v1-to-v2.patch",
+      "sha256": "09ac845c857f9581441ceb5e9d169d1bbf32037ad0c16c659fc3fa3be01c1c4c",
+      "bytes": 9389
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/v1-active50-regression.log",
+      "sha256": "b51344b9223659af02d929b627e2743d91dcfc6468c3af7a160d92ea26d21f43",
+      "bytes": 8971
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/v2-active50-regression.log",
+      "sha256": "18123b641d9699e3ffc2fff1a05b96f6f96605e6fcd7eb8cef220d2cefc45aa1",
+      "bytes": 2761
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/verification-tests.log",
+      "sha256": "82204edfe460871e3e89db6f5b383e9848cc5449076a2950d328fbcdb991a779",
+      "bytes": 182662
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-staged-v2/verify_artifact.py",
+      "sha256": "a6f743ff44ce9ed6214ade7a0c26dd9cf9e0f02c3236985412c51e684888bd99",
+      "bytes": 2849
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent/MANIFEST.json",
+      "sha256": "83d43d39a6d566aef0f0d6480df1882aea5e8b4f125d7a64ee4c92c0a44e8c36",
+      "bytes": 2736
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent/report.md",
+      "sha256": "91896b0f7d3c870062096745356657cb8f7190c7d7f00b7e59cf3f9123ad1489",
+      "bytes": 11094
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent/verify.mjs",
+      "sha256": "52efed0feccbf69a7421b3e68f076783055111deb0d37bb50f4d66f145c95d53",
+      "bytes": 27203
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent/verify_review.py",
+      "sha256": "3b3c7b3d4ff85b148e1702ac62a7d4aa8483d9175a70a1846ed467f62154a1c8",
+      "bytes": 1160
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent/verify_pins.py",
+      "sha256": "1669276204a33c214acabf1e644d11885185202d9bb52f71e9438d76654795ba",
+      "bytes": 3077
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent/results.json",
+      "sha256": "69d5bced5c38939accedc1c75b5f9994c3d514705cad13c8181686049e319d4b",
+      "bytes": 37491
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent-parent-replay/results.json",
+      "sha256": "69d5bced5c38939accedc1c75b5f9994c3d514705cad13c8181686049e319d4b",
+      "bytes": 37491
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent-parent-replay/parent-replay.log",
+      "sha256": "23e7cd2dd485428b3f31f663c6f3742cefe0105851a1b9646e3cbf63fb49d70e",
+      "bytes": 82
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent-v2/MANIFEST.json",
+      "sha256": "fbaf37b3c7aadf901f5464eea1771f2b4ba092489e3c7b34516d892f1db5d60d",
+      "bytes": 1378
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent-v2/report.md",
+      "sha256": "bf67ae23b460ab9bea312c00ad8f47a83cc91056a11e1ec578bfab1c5369f435",
+      "bytes": 4438
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent-v2/verify.mjs",
+      "sha256": "1eb9828a018fabd719a4c6b21f6b8f3c478ebab160e0d9219666e4682fbabc00",
+      "bytes": 12534
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent-v2/verify_review.py",
+      "sha256": "043fd99006b4be05160eb2dea891699d4b1b4a1ee2b2684bf703aad8d217e0b5",
+      "bytes": 2650
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent-v2/results.json",
+      "sha256": "c8d7cc3e89ffb5d4882630f258d643947d7043e3e83a9282f45bdebfdbcd41ef",
+      "bytes": 30875
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent-v2-parent-replay/results.json",
+      "sha256": "c8d7cc3e89ffb5d4882630f258d643947d7043e3e83a9282f45bdebfdbcd41ef",
+      "bytes": 30875
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-independent-v2-parent-replay/parent-replay.log",
+      "sha256": "a3e89673b690bcc7c094ebf4926383f2b4678127a63cfc9e064cf729c016e907",
+      "bytes": 100
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-parent/before.json",
+      "sha256": "6f571473941b8855cde843c509d799c6b26ce69b7625ac465c16dc4f9980db8c",
+      "bytes": 729
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-parent/applied.json",
+      "sha256": "197f5c6b0191d206e910bc25be59151a2f9221fcf26da7f85571c3aeed8f6400",
+      "bytes": 287
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-parent/tests.log",
+      "sha256": "45a9a063ef8be8d130c27819b5d435dea9c642f7dc66120adfe24ad1e0d3b0fe",
+      "bytes": 479337
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-parent/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ninjutso-fixed-table-parent/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-ninjutso-inventory-tests.log",
+      "sha256": "16563064d8b8e286e935773d9fdd6f7cf6d969753c7116d192dfa433e8d05ada",
+      "bytes": 2705
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-ninjutso-catalog-tests.log",
+      "sha256": "faa549fd74b0d29b6b29706042ce52c2e929180a2ed1d2f783f15bc35e244c79",
+      "bytes": 16656
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-ninjutso-research-check.log",
+      "sha256": "d691e072fc61b45a2694a8145e558f6c67e6ca1bd6527695210009bb943eb0eb",
+      "bytes": 66
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-ninjutso-coverage-check.log",
+      "sha256": "c3ce7991cb4ab435ca9274287cd24af78a001b7fea0d695699fd5bedd9b51be8",
+      "bytes": 696
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-ninjutso-surface-check.log",
+      "sha256": "fd33a7b8ade852bdffdb7bde6c918735fcd7518bcee0f5d0d5cb220ab8aeb071",
+      "bytes": 112
+    }
+  ],
+  "limits": [
+    "No new count/profile/active editor or commit operation.",
+    "Repeated full reads do not prove physical freshness of identical stale valid replies.",
+    "No physical device, persistent/atomic storage or power-loss verification.",
+    "A failed or mismatched write is not retried or rolled back."
+  ]
+}

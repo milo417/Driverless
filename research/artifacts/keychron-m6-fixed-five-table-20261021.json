@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Exact existing M6 D060/D029; fixed-five linked DPI table preserving order, current index and all status peers",
+  "hardwareVerified": false,
+  "postdatesWholeProjectWave15": true,
+  "validation": {
+    "parentKeychronTests": 272,
+    "newTests": 61,
+    "parentRelatedWithTestCleanup": 475,
+    "independentChecks": 93,
+    "parentCopiedIndependentReplay": "exact JSON match",
+    "sourcePacketVectors": 20,
+    "exactResetCaller": 1,
+    "optionalSortCounterexample": 1,
+    "types": "pass",
+    "lint": "pass",
+    "additionalParentSharedAndInventoryTests": 77,
+    "generatedChecks": "research, driver coverage and runtime surface pass"
+  },
+  "codeHashes": {
+    "lib/protocols/keychron-codec.ts": "10b4a88eb7496711ed377a5e0212cf691e05945e99962414886d1cbb7a9d38ea",
+    "lib/protocols/keychron-session.ts": "b53027b6e21493d45fec7169c9602963c6185e8dd08168ff42441cffe1f625f5",
+    "scripts/verify-keychron-fixed-five-source.mjs": "e886f22aec4c0cd5dfa0ec3ad2f76d7459175b0597cc8b7de8a51f6006eafec5",
+    "tests/fixtures/keychron-fixed-five-source.json": "d3ffbdbc5816ba4656f8dea2dab6d988c656227cfaeb107d55829ab9cb45b0b5",
+    "tests/hid-keychron-fixed-five.test.mjs": "9bdbae6221c52351c7a717e599894c6192150bd5a7a1439cf6a68a684354b607"
+  },
+  "records": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-staged/REPORT.md",
+      "sha256": "17d011646269bd670a7508f3117514a20db67fb6260a394cfec1b9eca31736c8",
+      "bytes": 9597
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-staged/freeze-code.json",
+      "sha256": "a9f53d0c2c4ca240120dcdb7201cb275ca1cc4456862a41163cc95bdd9c5c155",
+      "bytes": 1503
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-staged/integration.patch",
+      "sha256": "fe6482a735c9754873355ca346e5454c3085d0eb835e0a7f00b7f18fee4017dc",
+      "bytes": 42221
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-independent/report.md",
+      "sha256": "e93c8915d39dbf643d9de0f7ce620ea5b36f4f5543e5ef9298e6fb0a6ec4524d",
+      "bytes": 8294
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-independent/verification-results.json",
+      "sha256": "a5ca3bb668cd0cc6603cfeb035f6c9a3454f81b8a0f67c33b3b66959b6567242",
+      "bytes": 11438
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-independent/verify.mjs",
+      "sha256": "5f22e01a886768868d726c210015b50751260d40cd29adede0a52d35af8333a1",
+      "bytes": 14544
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-independent/source-oracle.mjs",
+      "sha256": "af1075bfda9dfdcd234d70a6fc00cc0f2899e9cf12e8d7c1962b75b6c09f97b2",
+      "bytes": 5231
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-independent/source-vectors.json",
+      "sha256": "c8c89d2cc91c0df4e218ccd110176742ddf74c20378dd7473acc7bba6bdd49b1",
+      "bytes": 8966
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-independent/output-hashes.json",
+      "sha256": "665f6884b4d0267d83eb1ef82e2ed6c059f9bf6d56638037c3d24d38c42aaa38",
+      "bytes": 2640
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-independent-parent-replay/verify.mjs",
+      "sha256": "5f22e01a886768868d726c210015b50751260d40cd29adede0a52d35af8333a1",
+      "bytes": 14544
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-independent-parent-replay/verification-results.json",
+      "sha256": "a5ca3bb668cd0cc6603cfeb035f6c9a3454f81b8a0f67c33b3b66959b6567242",
+      "bytes": 11438
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-independent-parent-replay/replay.log",
+      "sha256": "f842594fd393be1a8de01058ab6c8514f47972e64c10885531a92e877a9c2844",
+      "bytes": 5533
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-source-parent-replay/scripts/verify-keychron-fixed-five-source.mjs",
+      "sha256": "e886f22aec4c0cd5dfa0ec3ad2f76d7459175b0597cc8b7de8a51f6006eafec5",
+      "bytes": 6290
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-source-parent-replay/tests/fixtures/keychron-fixed-five-source.json",
+      "sha256": "d3ffbdbc5816ba4656f8dea2dab6d988c656227cfaeb107d55829ab9cb45b0b5",
+      "bytes": 11776
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-parent/applied.json",
+      "sha256": "a26abfd7abd923550d7c79b42c90bc0dcf3d002cf7d2352a698e236ec639228f",
+      "bytes": 1334
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-parent/tests.log",
+      "sha256": "a334968928d3677c6c37b0b49a8bba4d1eb3509ef4ad5c7744fe9e5186eab099",
+      "bytes": 101755
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-parent/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-five-parent/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/post-tables-shared-tests.log",
+      "sha256": "1c14c079b9ae1a785ed70d6168685893d3e8f9eace8960f5e35e35bdfe264b73",
+      "bytes": 322672
+    }
+  ],
+  "limitations": [
+    "No new count, XY plane, model, metadata fallback or transport scope.",
+    "Opaque E4/40 notification is not proof of success; complete GET readback remains required.",
+    "No hardware, physical persistence or arbitrary delayed reply guarantee."
+  ]
+}

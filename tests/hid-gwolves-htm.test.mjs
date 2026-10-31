@@ -143,3 +143,56 @@ test('close failure remains retryable without closing a replacement session',asy
   await assert.rejects(first.disconnect(),/refused/);assert.equal(d.opened,true);d.close=finish;await first.disconnect();
   const next=session(d);await next.connect();await first.disconnect();assert.equal(d.opened,true);await next.disconnect();
 });
+
+// A synchronous publication subscriber can invalidate this session before the pending operation returns.
+for(const operation of ["connect", "read"])test('gwolves-htm-session synchronous statechange cancellation rejects '+operation,async()=>{
+  const d=new Device(),s=session(d);let state,published=0,disconnected=0,stoppedAt=0;
+  const io=()=> (d.sends?.length??d.sent?.length??0)+(d.reads?.length??d.receiveCount??0);
+  const writes=()=>0;
+  try{
+    if(operation!=='connect')state=await s.connect();
+    const beforeWrites=writes();s.addEventListener('disconnect',()=>disconnected++);
+    s.addEventListener('statechange',()=>{published++;s.cancel();stoppedAt=io();},{once:true});
+    const pending=operation==='connect'?s.connect():operation==='read'?s.read():s.setDpi(operation === 'noop' ? state.dpi.current : state.dpi.current === 800 ? 1600 : 800, {confirm:true});
+    const queued=s.read();void queued.catch(()=>undefined);
+    await assert.rejects(pending,/cancel|closed/i);await assert.rejects(queued,/cancel|closed/i);
+    assert.equal(published,1);assert.equal(disconnected,1);assert.equal(io(),stoppedAt);
+    if(operation==='noop')assert.equal(writes(),beforeWrites);
+    if(operation==='write')assert.ok(writes()>beforeWrites);
+    await assert.rejects(s.read(),/cancel|closed/i);assert.equal(io(),stoppedAt);
+  }finally{await s.disconnect();assert.equal(d.opened,false);assert.equal(d.closes,1);}
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new Device(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = session(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('HTM observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});

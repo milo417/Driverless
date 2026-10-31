@@ -1,0 +1,174 @@
+{
+  "date": "2026-10-21",
+  "status": "implemented, integrated and independently reviewed; parent replay passed",
+  "hardwareVerified": false,
+  "productIds": [
+    "3367:1964",
+    "3367:1980"
+  ],
+  "fields": {
+    "physicalLeftMulticlick": {
+      "offset": 61,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        241,
+        240
+      ],
+      "unit": null
+    },
+    "physicalRightMulticlick": {
+      "offset": 68,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        241,
+        240
+      ],
+      "unit": null
+    },
+    "gxModes": {
+      "241": "GX Speed",
+      "240": "GX Safe"
+    },
+    "xm2ExistingAcknowledgment": {
+      "offset": 114,
+      "requiredValue": 1,
+      "editable": false
+    },
+    "slamclick": {
+      "offset": 6,
+      "mask": 1,
+      "op1AllowedCurrentBytes": [
+        0,
+        1,
+        16,
+        17
+      ],
+      "xm2PreserveOtherBits": true
+    }
+  },
+  "snapshotBytes": 1024,
+  "sourceReviews": {
+    "endgame-click-settings-admission": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-click-settings-admission/release.json",
+      "sha256": "795976b3be211449f14379d77f2c13d43a664c7e423fd4a28a961f59a24ce777"
+    },
+    "endgame-click-settings-independent": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-click-settings-independent/release.json",
+      "sha256": "b3e95467194ff925a0ea117da7cdcc3f2daf77b893cb1f2dc2206601f427840a"
+    },
+    "endgame-click-parent-native": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-click-parent-native/release.json",
+      "sha256": "edaa14e99397cf301eda345b3fc202c67fd1e2f32be643c27f747d78040375a8"
+    },
+    "endgame-click-settings-implementation": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-click-settings-implementation/release.json",
+      "sha256": "6f476f5e2170cf4fe3047b50c1ef49de6c77261551fae00ae3806c1949c51a57"
+    },
+    "endgame-click-runtime-independent": {
+      "manifest": ".mouselab-local/strengthen-goal-20261021/endgame-click-runtime-independent/release.json",
+      "sha256": "ee84ca20185a183c1e94b4a77d596f2cb9b78af165a56f98e1ab53efa0b88baf"
+    }
+  },
+  "validation": {
+    "originalAdmissionAssertions": 646,
+    "independentOriginalAssertions": 221,
+    "parentNativeCallbackSpans": 5,
+    "parentNativeCallbackInstructions": 185,
+    "finalNewTests": 28,
+    "existingTests": 115,
+    "types": "passed",
+    "lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "parentIntegration": {
+      "tests": 89,
+      "pass": 89,
+      "fail": 0,
+      "skipped": 0,
+      "lintErrors": 0,
+      "lintWarnings": 0
+    },
+    "independentRuntime": {
+      "sessionScenarios": 36,
+      "filterCodecCases": 112,
+      "slamCodecCases": 520,
+      "mountedReactScenarios": 9,
+      "parentReproduced": true,
+      "materialFindings": 0
+    },
+    "originalAdmissionBreakdown": {
+      "staticOriginalChecks": 77,
+      "evidenceComparison": 1,
+      "literalPreservationWitnesses": 568,
+      "rawSpans": 32
+    },
+    "releasePinChecks": {
+      "implementation": 27,
+      "independentRuntime": 39
+    }
+  },
+  "sourcePins": {
+    "lib/protocols/endgame-codec.ts": "ba7973bf43af1d843392cccdd4316f876ec9dfecd9b11c3f9c3d879cc5f323ef",
+    "lib/protocols/endgame-session.ts": "e97eeff2b759216b1db2acd0c360944ad0c644dbda852321b3d2c8f5716ff6ac",
+    "tests/hid-endgame-click-settings.test.mjs": "b14fbe9008a5c1f6b7ded4d08e5153e67888eb099015ced2b02363bddb22c43b"
+  },
+  "bounds": [
+    "Static native-host and synthetic evidence only",
+    "No implicit XM2 acknowledgment or firmware authentication",
+    "No filter latency or millisecond claim",
+    "Unknown channel remains unavailable independently",
+    "No new capability for other Endgame PIDs",
+    "Postdates full-project verification wave9"
+  ]
+}

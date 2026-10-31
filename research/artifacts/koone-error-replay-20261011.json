@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "sourceCaptureSha256": "c7629be3efec734816a872f93fd6084307e72d6126f76d01999c051854e7dd30",
+  "kind": "Strict replay of one real error response; no physical I/O",
+  "logicalGets": 1,
+  "logicalSettingWrites": 0,
+  "rejection": "Unknown CompX response status.",
+  "deviceClosed": true,
+  "fullReadValidated": false
+}

@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-14",
+  "scope": "Direct native REA/Ghidra analysis of historical original GW056 nRF54L15 mouse firmware0.0.9.4; static only; no firmware, updater, HID, or device execution.",
+  "sourceVerification": {
+    "package": {
+      "path": ".mouselab-local/gw056-lifecycle-20260909/HTX_Ultra_54XG.zip",
+      "sha256": "e09b2aafad534fce139469f7ff6845c0a0cf1e261d6c318aa30eb59cbe2e3c0f",
+      "bytes": 10396488
+    },
+    "updater": {
+      "member": "HTX_Ultra_54XG/HTX_Ultra_8K_0.9.04/Step2-HTX_Ultra_Mouse_09.04.exe",
+      "sha256": "aede9a70a8d9675acc4214dbf2b6028087fdeb86431e397ff7668f188c2270ee",
+      "bytes": 2260288
+    },
+    "embeddedZip": {
+      "path": ".mouselab-local/gw056-lifecycle-20260909/updater-0904/XVI.zip",
+      "sha256": "140451d64747388940cfa33b804d5e8a384fedea56bdcd144e21a728d9a5ed1f",
+      "members": [
+        "Config.ini",
+        "log4net.config",
+        "SnxHidLib.DLL",
+        "logo.ico",
+        "GW_54_056_HTX_Ultra_8K_Mouse_405_App_v0.00.09.04_20260515.hex",
+        "GW_54_056_HTX_Ultra_8K_Mouse_54L15_App_v0.00.09.04_20260515.hex"
+      ],
+      "reextractedFromOriginalUpdater": true,
+      "reextractedSha256": "140451d64747388940cfa33b804d5e8a384fedea56bdcd144e21a728d9a5ed1f",
+      "configAndSelectedHexByteIdentical": true,
+      "passwordSource": "Static UTF-16 string adjacent to XVI.zip in updater-0904/FirmwareUpdate.exe",
+      "innerUpdaterSha256": "c310609d91f7ffbe9d69ace97e2b4a8c034fe7fc287d5435b934af10ade477dc",
+      "innerUpdaterReextractedByteIdentical": true
+    },
+    "hex": {
+      "path": ".mouselab-local/gw056-lifecycle-20260909/firmware-0904/GW_54_056_HTX_Ultra_8K_Mouse_54L15_App_v0.00.09.04_20260515.hex",
+      "sha256": "6da53a73cd82f84b8e638169c9c8c7e42fa579de8d729571e0a76e69f00eb7a7",
+      "bytes": 291451,
+      "validatedRecords": 6479,
+      "base": "0x21000",
+      "endExclusive": "0x3a4b8",
+      "contiguous": true
+    },
+    "decoded": {
+      "sha256": "60929c8b33536880b29c0ae17fa600b9a4c9b6a03272697d7a6a04ae60ea00d0",
+      "bytes": 103608,
+      "byteIdenticalToExistingBin": true
+    },
+    "app": {
+      "path": ".mouselab-local/gw056-lifecycle-20260909/firmware-0904/mouse-app-0904.bin",
+      "sha256": "35b74a5c495596bb0c6a2ae551f6e06ad0270798ca7d087b5f1cb6a7fd2a673a",
+      "bytes": 101560,
+      "sourceOffset": 2048,
+      "runtimeBase": "0x21800",
+      "stackPointer": "0x2000ee48",
+      "resetVector": "0x2be31",
+      "exactSuffixOfDecodedImage": true
+    },
+    "config": {
+      "path": ".mouselab-local/gw056-lifecycle-20260909/firmware-0904/Config.ini",
+      "sha256": "19cee7da4e2757aaebc1d04871e32d784524ae0550d6bae92db04c690439df15",
+      "binding": {
+        "updaterType": "Nordic",
+        "section": "Nordic",
+        "selectedKey": "FWFile2",
+        "selectedValue": "GW_54_056_HTX_Ultra_8K_Mouse_54L15_App_v0.00.09.04_20260515.hex",
+        "version": "00.00.09.04",
+        "newVID": "33E4",
+        "newPID": "5608",
+        "note": "ChipName00052840 belongs to shared updater metadata, not sufficient by itself to identify secondary54L15."
+      }
+    },
+    "historicalManifest": "research/protocol-extraction/gwolves/gw056-macro-firmware-0904.json"
+  },
+  "analysisWrapper": {
+    "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/gw056-lifecycle-20260909/firmware-0904/mouse-app-0904.bin",
+    "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round2-20261014/gwolves/gw056-app-analysis.elf",
+    "inputSha256": "35b74a5c495596bb0c6a2ae551f6e06ad0270798ca7d087b5f1cb6a7fd2a673a",
+    "outputSha256": "261eedfa0c2d6fe28043bc43f9cdaab569813bd70739f424506c50e448872c18",
+    "payloadBytes": 101560,
+    "payloadFileOffset": 4096,
+    "runtimeBase": "0x21800",
+    "entry": "0x2be31",
+    "architecture": "ARM little-endian Thumb, caller-supplied",
+    "sourcePayloadUnchanged": true,
+    "sourceSymbolsRecovered": false,
+    "vectorDerivedSymbols": 6,
+    "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/cortex-m33-metadata.o",
+    "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+    "limitations": [
+      "Derived analysis container, not original firmware format",
+      "RAM and peripheral memory are not mapped",
+      "Entry/vector symbols are analyst annotations",
+      "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+    ]
+  },
+  "method": {
+    "engine": "Installed REA createBinarySession + executeFunctionAnalysisEvidence",
+    "provider": "Ghidra12.1.2",
+    "languageId": "ARM:LE:32:v8-m",
+    "seeds": "Historical gw056-macro-firmware-0904.json supplied0x28b24,0x28e68,0x29818; current callers/callees supplied subsequent entries",
+    "initialBatchSession": "Noninteractive batch completed and closed on stdin EOF",
+    "interactiveSession": 22784,
+    "interactiveSessionCloseRequested": true,
+    "rawEvidence": [
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x28124.json",
+        "sha256": "e53e5afd7c2b7d5c0356a215486a9239dc31269e4c46d1c27cecb178ddb511df",
+        "bytes": 5313242,
+        "ok": true,
+        "evidenceId": "ev_ac41e19e8ada7f033e5b5f04b2115095f1ba502d00196d181609ac028f9ea8c6",
+        "requestedAddress": "0x28124",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x27554",
+              "end": "0x275cf"
+            },
+            {
+              "start": "0x27988",
+              "end": "0x279bb"
+            },
+            {
+              "start": "0x28124",
+              "end": "0x28157"
+            },
+            {
+              "start": "0x281cc",
+              "end": "0x281d5"
+            },
+            {
+              "start": "0x281fc",
+              "end": "0x28403"
+            },
+            {
+              "start": "0x28448",
+              "end": "0x28493"
+            },
+            {
+              "start": "0x29078",
+              "end": "0x29121"
+            },
+            {
+              "start": "0x29988",
+              "end": "0x29997"
+            }
+          ],
+          "total_bytes": 1020,
+          "span_bytes": 9284,
+          "non_contiguous": true,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x28498.json",
+        "sha256": "999ae0aa80557aa90713a933379e2077d4297a056a4b2ce7965089d57d38ffbf",
+        "bytes": 6495344,
+        "ok": true,
+        "evidenceId": "ev_ad57fa73ec32065cd0f26742f52e73e9be4ab96bfef4cc2f29343c805f0c1204",
+        "requestedAddress": "0x28498",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x28498",
+              "end": "0x284ab"
+            },
+            {
+              "start": "0x284d6",
+              "end": "0x284dd"
+            },
+            {
+              "start": "0x28508",
+              "end": "0x286dd"
+            },
+            {
+              "start": "0x28704",
+              "end": "0x289c9"
+            },
+            {
+              "start": "0x289dc",
+              "end": "0x28b1b"
+            }
+          ],
+          "total_bytes": 1528,
+          "span_bytes": 1668,
+          "non_contiguous": true,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x28b24.json",
+        "sha256": "9034cff278fb11548d59cc8a6bb1b8e92a169f8a92c58e67e1bb04168bf27297",
+        "bytes": 1284486,
+        "ok": true,
+        "evidenceId": "ev_73ff6c1505b6d05332921a02dc79361a713a00a0093eee6e1b20d202f995283d",
+        "requestedAddress": "0x28b24",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x28b24",
+              "end": "0x28cf9"
+            }
+          ],
+          "total_bytes": 470,
+          "span_bytes": 470,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x28d10.json",
+        "sha256": "27db5b5e4f55015826dea8037f4d47cb087154daa21bcf25b62ea55986fad995",
+        "bytes": 1342072,
+        "ok": true,
+        "evidenceId": "ev_8ee98801e42c43812f2a45829a7cd9df70184eee8bcb66286183c044a3267646",
+        "requestedAddress": "0x28d10",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x28d10",
+              "end": "0x28d23"
+            },
+            {
+              "start": "0x28d28",
+              "end": "0x28d31"
+            },
+            {
+              "start": "0x28d36",
+              "end": "0x28e43"
+            }
+          ],
+          "total_bytes": 300,
+          "span_bytes": 308,
+          "non_contiguous": true,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x28e68.json",
+        "sha256": "8420ebec5e273b7754499434f92de8ca4359f256d440a978ec0eafda41bfb68f",
+        "bytes": 1326530,
+        "ok": true,
+        "evidenceId": "ev_a9ead9f3ad2b6f4c4b8e6793d5bbb5287ed21d3ba8a6d90b55be3119d7ed6f11",
+        "requestedAddress": "0x28e68",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x26bd0",
+              "end": "0x26c31"
+            },
+            {
+              "start": "0x28e68",
+              "end": "0x28e7d"
+            },
+            {
+              "start": "0x28e84",
+              "end": "0x28e8b"
+            },
+            {
+              "start": "0x28e94",
+              "end": "0x28fa5"
+            }
+          ],
+          "total_bytes": 402,
+          "span_bytes": 9174,
+          "non_contiguous": true,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x28fbc.json",
+        "sha256": "c99461ea0def5b2d31048ef932e233b3a7d6f792bb191de9d3f824d2f70826b0",
+        "bytes": 598398,
+        "ok": true,
+        "evidenceId": "ev_15880f0c142db81273eb88842cc1703ffb01059b967634b643923c25e23cd678",
+        "requestedAddress": "0x28fbc",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x28fbc",
+              "end": "0x28fdf"
+            },
+            {
+              "start": "0x28fe6",
+              "end": "0x2905b"
+            }
+          ],
+          "total_bytes": 154,
+          "span_bytes": 160,
+          "non_contiguous": true,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x29744.json",
+        "sha256": "be37637ecb67bc3cee6a49e066c8ad151ed008f07fe6e5dd2e15346d241dfa38",
+        "bytes": 44738,
+        "ok": true,
+        "evidenceId": "ev_874cb2bdc806c058dc6adcf3f425c3a03e396b1d3cfbc709a6856bb44153d35a",
+        "requestedAddress": "0x29744",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x29744",
+              "end": "0x2975d"
+            }
+          ],
+          "total_bytes": 26,
+          "span_bytes": 26,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x29768.json",
+        "sha256": "9d57fca80f4a730f9dda69dc1e2196fd5adbe09005c35e0424c233dbfab225bc",
+        "bytes": 335,
+        "ok": false,
+        "evidenceId": null,
+        "requestedAddress": "0x29768",
+        "body": null,
+        "provider": null,
+        "languageId": null
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x29798.json",
+        "sha256": "d6cc86d064bc378e1af6357e672e7abc4bb3caf8b6b9998c8ae50352573375b8",
+        "bytes": 163890,
+        "ok": true,
+        "evidenceId": "ev_017a1996895770b3d6d68feea4fb60cef1b04bfe263ad58c32f99a2ad4cd6c73",
+        "requestedAddress": "0x29798",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x29798",
+              "end": "0x297ad"
+            }
+          ],
+          "total_bytes": 22,
+          "span_bytes": 22,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x29818.json",
+        "sha256": "ae3caffc7e77dd0cb65d9dd758d8798166016d74876c38045bbd9f990495d861",
+        "bytes": 195242,
+        "ok": true,
+        "evidenceId": "ev_95f303339051b6edbe42adba0b42712ddfba4cb3816fc33f4f7fda2b2d70469c",
+        "requestedAddress": "0x29818",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x29818",
+              "end": "0x29873"
+            }
+          ],
+          "total_bytes": 92,
+          "span_bytes": 92,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x29968.json",
+        "sha256": "156258213276f675eabc49742f1df6928cd1a7f821e133bfcc5dc0d63d3dd77f",
+        "bytes": 41278,
+        "ok": true,
+        "evidenceId": "ev_3c8de93f678dd832230ba5167ce8196ff228d7be881e597976dd01639aa39971",
+        "requestedAddress": "0x29968",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x29968",
+              "end": "0x2996f"
+            }
+          ],
+          "total_bytes": 8,
+          "span_bytes": 8,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x299ac.json",
+        "sha256": "a57dfe03af6cd8980780a4ff6d80c75ac365a330c5fbd4f30060082bf7be7f20",
+        "bytes": 106788,
+        "ok": true,
+        "evidenceId": "ev_d0d3579e3ee0cb8eddcd6f0ad0dac86c665f66d6f3cdcf0fd0b319e97a658158",
+        "requestedAddress": "0x299ac",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x29978",
+              "end": "0x2997f"
+            },
+            {
+              "start": "0x299ac",
+              "end": "0x299dd"
+            }
+          ],
+          "total_bytes": 58,
+          "span_bytes": 102,
+          "non_contiguous": true,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x299e8.json",
+        "sha256": "364f0d4fbab7573b7927bc97eee6bdd44014bbd4675a9609459fd42da34ab5af",
+        "bytes": 213396,
+        "ok": true,
+        "evidenceId": "ev_c802acd51fc29e7728161d5739f057e0e1f0be00b15ccb164cb2aa69d7915085",
+        "requestedAddress": "0x299e8",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x299e8",
+              "end": "0x29a3f"
+            }
+          ],
+          "total_bytes": 88,
+          "span_bytes": 88,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x33460.json",
+        "sha256": "6d06c68ca8a94a9781e30cf79f42460e0999e913cc262ca8bc9073740d15d7ea",
+        "bytes": 158960,
+        "ok": true,
+        "evidenceId": "ev_b739b8fe5856f848888b0801eb771b4ed190ad8ad11496f67243ef1d990b6a9e",
+        "requestedAddress": "0x33460",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x33460",
+              "end": "0x33495"
+            }
+          ],
+          "total_bytes": 54,
+          "span_bytes": 54,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      },
+      {
+        "path": ".mouselab-local/firmware-mining-round2-20261014/gwolves/rea/function-0x34c76.json",
+        "sha256": "077ee96733319c56814bf6325c79b4849394b50ba10f408239cce0ed85923d96",
+        "bytes": 169362,
+        "ok": true,
+        "evidenceId": "ev_e6e5794ca09234c1c0eff32b84087afc34ee4c347708e9536dcec1fee65f2ac5",
+        "requestedAddress": "0x34c76",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x34c76",
+              "end": "0x34c8d"
+            }
+          ],
+          "total_bytes": 24,
+          "span_bytes": 24,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.2"
+        },
+        "languageId": "ARM:LE:32:v8-m"
+      }
+    ],
+    "anchors": [
+      {
+        "label": "page dispatcher",
+        "virtualStart": "0x28fbc",
+        "virtualEndExclusive": "0x2905c",
+        "appFileOffset": 30652,
+        "decodedBinFileOffset": 32700,
+        "bytes": 160,
+        "sha256": "c9b7fa866d72ce5474d0c46a6ba10fbdabbb2598b1a73e20f71e54ae151b1d20"
+      },
+      {
+        "label": "DPI count clamp and original-count loop",
+        "virtualStart": "0x2858c",
+        "virtualEndExclusive": "0x285b6",
+        "appFileOffset": 28044,
+        "decodedBinFileOffset": 30092,
+        "bytes": 42,
+        "sha256": "fc9d9b08729d3488a8b3994626b9f204d17f23fbf0ad68677fe8b859b18ce846"
+      },
+      {
+        "label": "DPI pair stores",
+        "virtualStart": "0x28628",
+        "virtualEndExclusive": "0x28650",
+        "appFileOffset": 28200,
+        "decodedBinFileOffset": 30248,
+        "bytes": 40,
+        "sha256": "74f10dce0c93daa4c9e0351f99cba88ec7c28231af8e425dd3070c8e365eefbe"
+      },
+      {
+        "label": "DPI sensor callback",
+        "virtualStart": "0x285bc",
+        "virtualEndExclusive": "0x2860e",
+        "appFileOffset": 28092,
+        "decodedBinFileOffset": 30140,
+        "bytes": 82,
+        "sha256": "d5d82a6e4d18253ae184e542c4429f6284275c4b248dabeaff16f2545b67789b"
+      },
+      {
+        "label": "profile selector collapse",
+        "virtualStart": "0x282ca",
+        "virtualEndExclusive": "0x282f2",
+        "appFileOffset": 27338,
+        "decodedBinFileOffset": 29386,
+        "bytes": 40,
+        "sha256": "553bb50b5c450f0ae912d7c26cd6ed75f7c31bad8138d51f2a03e9138c6a1630"
+      },
+      {
+        "label": "delayed persistent update",
+        "virtualStart": "0x29818",
+        "virtualEndExclusive": "0x29874",
+        "appFileOffset": 32792,
+        "decodedBinFileOffset": 34840,
+        "bytes": 92,
+        "sha256": "bf943d766ad46f62b4257a35b8535e53fdfa6494eaf2e46f7b28edf44392c477"
+      },
+      {
+        "label": "work item callback registration",
+        "virtualStart": "0x29968",
+        "virtualEndExclusive": "0x29970",
+        "appFileOffset": 33128,
+        "decodedBinFileOffset": 35176,
+        "bytes": 8,
+        "sha256": "d04f28949d98bfd1329e14ed20eb247e3b8b325dffbfdf4556b554f6cae36b58"
+      },
+      {
+        "label": "CRC helper",
+        "virtualStart": "0x33460",
+        "virtualEndExclusive": "0x33496",
+        "appFileOffset": 72800,
+        "decodedBinFileOffset": 74848,
+        "bytes": 54,
+        "sha256": "12ca406a83e28f9180d3578a44933029039f68150dab934c3979272c5e1eb3ba"
+      }
+    ],
+    "interactiveSessionClosed": {
+      "ok": true,
+      "value": null
+    },
+    "cleanupEvidence": "write_stdin session22784 returned CLOSED {\"ok\":true,\"value\":null}"
+  },
+  "findings": {
+    "dpiCopyBoundMismatch": {
+      "page": 1,
+      "command": 1,
+      "profileByte": "request[6]",
+      "receivedCount": "request[7], r7",
+      "storedCount": "min(receivedCount,7) at0x20006c81 for settingsIndex1",
+      "copyCount": "receivedCount, not storedCount",
+      "tableStart": "0x20006c83",
+      "sevenPairEndExclusive": "0x20006c9f",
+      "eighthPairMemoryBytes": [
+        {
+          "address": "0x20006c9f",
+          "source": "eighth X low byte",
+          "field": "polling-rate code (page1 GET80/SET00)"
+        },
+        {
+          "address": "0x20006ca0",
+          "source": "eighth X high byte",
+          "field": "Motion Sync (GET89/SET09)"
+        },
+        {
+          "address": "0x20006ca1",
+          "source": "eighth Y low byte",
+          "field": "angle snapping (GET84/SET04)"
+        },
+        {
+          "address": "0x20006ca2",
+          "source": "eighth Y high byte",
+          "field": "native ripple flag (GET8a/SET0a), host UI support not inferred"
+        }
+      ],
+      "observedBehavior": "Static instruction path only; malformed packets were not sent or synthesized.",
+      "consequence": "Firmware advertised/clamped stage count does not bound copy; packet count>7 can overwrite neighboring persisted settings."
+    },
+    "axisSemantics": {
+      "requestEncoding": "X BE16, Y BE16 for each stage",
+      "ramEncoding": "Separate native little-endian X/Y halfwords",
+      "activeSelection": "Stored active index0x20006c82, also mirrored to0x20007c98; setter does not clamp active index to newly reduced count",
+      "sensorDispatch": "If selected settings index matches current zero-based index0x20006c68, retrieves active X/Y and invokes function pointer at[*(0x20006c60)+0x10] with both axes. Concrete sensor implementation is unresolved.",
+      "xyFlag": "Page1 SET0d stores bool at0x20006ca4, but DPI pair copy/callback path does not test it. This does not prove its meaning elsewhere."
+    },
+    "profileAndPersistence": {
+      "settingsStride": 195,
+      "profileSelector": "Page0 SET05 clamps every nonzero requested profile to native zero-based0;0 wraps to0xff and is outside supported host scope. GET85 returns stored index+1.",
+      "settingsHandlerChecks": "DPI and button handlers check settings selector!=0 but do not establish upper bound before(selector-1)*195. This is not proof of extra valid profiles.",
+      "buttonBounds": "Page3 handler scans seven16-byte button records; each mode offset is requestMode*7. Static handler contains no upper bound on mode or settings selector.",
+      "userRecordAddress": "0x20006c64",
+      "userRecordBytes": 203,
+      "crc": "CRC16 helper0x33460 over first201 bytes, initial0xffff; result stored at RAM+201",
+      "scheduling": "SET calls0x299e8(8); sets dirty bit4 and schedules work item0x20003b10 through0x30928.0x29968 registers callback0x29819;0x29818 writes203 bytes to nonvolatile memory via0x29798.",
+      "persistenceLimit": "Source-derived static path; reconnect and power-cycle durability unverified.",
+      "nonvolatileSettingsAddress": "0x11e000"
+    },
+    "hostAlreadyProtects": {
+      "codec": "lib/protocols/compx-codec.ts:140 fixes G-Wolves settingsIndex1;144 requires1..7 stages and valid independent X/Y;149 writes BE16 pairs.",
+      "session": "lib/protocols/compx-session.ts:881 enforces model min/maxStages and retains active stage.",
+      "model": "lib/protocols/compx-candidates.ts:58 declares7 maximum stages;59 fixes settingsIndex1.",
+      "productionChangeNeededForObservedBounds": "No; current guarded encoder/session already excludes the malformed count/profile paths."
+    }
+  },
+  "limitations": [
+    "No dynamic hardware, power-cycle, RF, USB, or sensor register validation.",
+    "Original firmware payload is unmodified; ELF wrapper is derived metadata and must never be flashed.",
+    "Only app suffix mapped;0x800-byte package prefix excluded after byte-exact provenance verification.",
+    "No speculative RAM or peripheral segments mapped; RAM labels are instruction operands and analyst field interpretations.",
+    "Ghidra tail-call merging creates noncontiguous bodies in some handlers; local assembly anchors corroborate count, copy, callback, selector, and write claims.",
+    "Direct0x29768 analyze_function returned no procedure; surrounding0x299e8 decompile resolves the scheduler tail; failed evidence retained.",
+    "Historical macro seeds were used; this is focused native re-analysis, not exhaustive discovery or an independent from-zero reconstruction.",
+    "Native unsupported ripple/dpi-xy branches do not authorize host UI expansion."
+  ]
+}

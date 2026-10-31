@@ -1,0 +1,104 @@
+{
+  "date": "2026-10-16",
+  "scope": "Fourth original-firmware research batch; documents and evidence only",
+  "prior": {
+    "path": "research/artifacts/firmware-mining-round3-20261015.json",
+    "sha256": "05585b5b2fac5d1c13d7910ce1c30fc9657ba996d84df7edb3b75dd378393578",
+    "bytes": 4087
+  },
+  "targets": [
+    {
+      "name": "atk-mouse-settings-20261016",
+      "report": {
+        "path": "docs/reverse-engineering/atk-mouse-settings-20261016.md",
+        "sha256": "c7d2fd4e41799a48e761e3006e387f8f4c5a04b6d4ae30a3592822493ee9540c",
+        "bytes": 8179
+      },
+      "artifact": {
+        "path": "research/artifacts/atk-mouse-settings-20261016.json",
+        "sha256": "e031cd44c21fff26b87ce66ed73f98e130ae1cac48859d871e5bcfd2d0416212",
+        "bytes": 47616
+      }
+    },
+    {
+      "name": "pulsar-receiver-native-20261016",
+      "report": {
+        "path": "docs/reverse-engineering/pulsar-receiver-native-20261016.md",
+        "sha256": "ef04d727f9b3464d5d211f3b6c8ef30331258531f741b3d5a21e9ab11a1cd5d6",
+        "bytes": 8931
+      },
+      "artifact": {
+        "path": "research/artifacts/pulsar-receiver-native-20261016.json",
+        "sha256": "4a095b2d6d625a611c80c5c10eb59a6e2f0b2c6df36ad371743816f43fc2d8f5",
+        "bytes": 91210
+      }
+    },
+    {
+      "name": "mchose-usb-bridge-20261016",
+      "report": {
+        "path": "docs/reverse-engineering/mchose-usb-bridge-20261016.md",
+        "sha256": "88e5cfae338042c878461d3d7b4021b86dff7a9b42f3acdc360ad367b8e1fe44",
+        "bytes": 8007
+      },
+      "artifact": {
+        "path": "research/artifacts/mchose-usb-bridge-20261016.json",
+        "sha256": "d829ec77d3f97e3c4ee9f74c6ed7908a8e160c1a7a6b32399c295be5992df724",
+        "bytes": 98665
+      }
+    },
+    {
+      "name": "keychron-payload-decoding-20261016",
+      "report": {
+        "path": "docs/reverse-engineering/keychron-payload-decoding-20261016.md",
+        "sha256": "d637a3610eb77e0362282810a863aa94230b1251276a726e7690179522595655",
+        "bytes": 5852
+      },
+      "artifact": {
+        "path": "research/artifacts/keychron-payload-decoding-20261016.json",
+        "sha256": "7fb1897479f866bcd52fadfc26d1ecf58594aac84dcef2e5fc919a7bc4acb4d2",
+        "bytes": 53283
+      }
+    }
+  ],
+  "validation": {
+    "artifactCount": 4,
+    "uniqueFilesHashed": 229,
+    "evidenceIdChecks": 102,
+    "newFilesByArtifact": {
+      "keychron-payload-decoding": 40,
+      "atk-mouse-settings": 71,
+      "pulsar-receiver-native": 94,
+      "mchose-usb-bridge": 24
+    },
+    "errors": []
+  },
+  "integrityScript": {
+    "path": ".mouselab-local/firmware-mining-round4-20261016/verify_round4.py",
+    "sha256": "826f57a91dc2227f086d52a7fc6fbe6e961ed189374e7825dd74038d6e96ba12",
+    "bytes": 2350
+  },
+  "integrityResult": {
+    "path": ".mouselab-local/firmware-mining-round4-20261016/integrity-validation.json",
+    "sha256": "b926e1e61ddd2d9250470af68729e3d023b646e5f7503a6511b4caf7234a51b5",
+    "bytes": 68019
+  },
+  "summaryReport": {
+    "path": "docs/reverse-engineering/firmware-mining-round4-20261016.md",
+    "sha256": "d00a10743022121258128088a9911f9a04c9530e1c3dd85cca6cdc94f16fd83c",
+    "bytes": 4342
+  },
+  "boundaries": [
+    "No production capability enabled from static research",
+    "No vendor/firmware execution, physical HID, flashing, commit or deployment",
+    "ATK durable-write success and full external bridge unresolved",
+    "Pulsar setting meanings and complete pairing call graph unresolved",
+    "MCHOSE native SPI sends64bytes after63byte staging; no full frame preservation claim",
+    "Keychron M6 body undecoded; no guessed key or architecture"
+  ],
+  "review": {
+    "atk": "Independent source/hash and sampled native review; fixed8bit stage offset and symbol provenance labels",
+    "pulsar": "Independent initializer replay/descriptors and sampled persistence/association review; no actionable findings",
+    "mchose": "Independent USB and SPI original-byte reviews; preserved63/64boundary and corrected prose buffer address",
+    "keychron": "Independent primary-source/header/CRC/block-statistics review; no actionable findings"
+  }
+}

@@ -3,7 +3,7 @@ import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
-const vite = await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false}});
+const vite = await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false,watch:null}});
 after(()=>vite.close());
 const codec=await vite.ssrLoadModule('/lib/protocols/eeprom16-codec.ts');
 const advanced=await vite.ssrLoadModule('/lib/protocols/eeprom16-buttons-macros.ts');
@@ -573,4 +573,84 @@ test('ATK rechecks the whole slot before restoring each of multiple references',
 for(const family of ['atk','vgn'])test(`${family} seventy-record macro still verifies the final slot byte`,async()=>{
   const d=new Mouse();if(family==='atk')Object.assign(d,atkOptions);putMacro(d,4);const raw=new Uint8Array(352);raw[0]=70;for(let i=0;i<70;i++)raw.set([129,4,0,0,1],1+i*5);raw[351]=(85-raw.slice(0,351).reduce((sum,byte)=>sum+byte,0))&255;d.memory.set(raw,1951);d.memory[2303]=0xa6;d.memory.set([6,3,254,78],108);const s=sessionFor(d);let changed=false;
   try{await s.connect();d.afterWrite=q=>{const at=q[2]*256+q[3];if(!changed&&at>=1920&&at<2304){changed=true;d.memory[2303]^=1;}};const events=Array.from({length:70},()=>[{type:'key',usage:6,pressed:true},{type:'delay',milliseconds:1}]).flat();await assert.rejects(s.setMacro(4,events,consent),/slot/i);assert.equal(changed,true);assert.equal(d.writes().some(q=>q[2]*256+q[3]===108&&q[5]===6),false);}finally{await s.disconnect();}
+});
+
+// Synchronous publication callbacks may close the session before the method returns.
+for (const [publicationModel, publicationOptions] of [['VGN', {}], ['ATK', {productId:0xf502,cid:2,mid:1}]]) for (const operation of ['connect', 'read', 'write', 'no-op']) test(`${publicationModel} publication cancellation wave5 ${operation}`, async () => {
+  const device = new Mouse(); Object.assign(device, publicationOptions);
+  const metrics = {io:0, closes:0, disconnects:0, published:0, cancelledAt:0};
+  const mutations = () => device.writes().length;
+  const edit = (s, state, changed) => s.setDpi(changed ? 1200 : state.dpi.current, {confirm:true});
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { metrics.io++; return original(...args); };
+  }
+  const close = device.close.bind(device); device.close = (...args) => { metrics.closes++; return close(...args); };
+  const s = sessionFor(device);
+  s.addEventListener('disconnect', () => metrics.disconnects++);
+  let state;
+  try {
+    if (operation !== 'connect') state = await s.connect();
+    const writesBefore = mutations();
+    s.addEventListener('statechange', event => { state ??= event.detail; metrics.published++; metrics.cancelledAt = metrics.io; s.cancel(); });
+    const pending = operation === 'connect' ? s.connect() : operation === 'read' ? s.read() : edit(s, state, operation === 'write');
+    await assert.rejects(pending, /cancel/i);
+    assert.equal(metrics.published, 1); assert.equal(metrics.disconnects, 1);
+    assert.equal(metrics.io, metrics.cancelledAt, 'No protocol I/O after publication cancellation');
+    if (operation === 'write') assert.ok(mutations() > writesBefore, 'Changed intent exercises native SET');
+    else assert.equal(mutations(), writesBefore, 'Connect/read/no-op do not issue setting writes');
+    const stoppedAt = metrics.io;
+    await assert.rejects(s.read(), /cancel/i); await assert.rejects(s.connect(), /cancel/i);
+    if (state) await assert.rejects(edit(s, state, true));
+    s.cancel(); await s.disconnect(); await s.disconnect();
+    assert.equal(metrics.io, stoppedAt); assert.equal(metrics.published, 1);
+    assert.equal(metrics.disconnects, 1); assert.equal(metrics.closes, 1); assert.equal(device.opened, false);
+  } finally { await s.disconnect(); }
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new Mouse(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = sessionFor(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('EEPROM16 observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('EEPROM16 observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setDpi(changed ? state.dpi.current === 1200 ? 1600 : 1200 : state.dpi.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
 });

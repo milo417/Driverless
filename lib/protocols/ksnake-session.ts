@@ -1,40 +1,12 @@
-import type {HidApi,HidCollection,HidDevice,HidReport} from '../hid';
-import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import { type KsnakeAdapterMatch, matchKsnakeAdapter } from './ksnake-match';
+export { type KsnakeAdapterMatch, matchKsnakeAdapter } from './ksnake-match';
+import type { HidApi, HidDevice } from '../hid';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
 import {createHidCloser} from './hid-close';
-import {KSNAKE_CANDIDATES,KSNAKE_HARDWARE_SOURCE,KSNAKE_MODEL_SOURCE,KSNAKE_PANEL_SOURCE} from './ksnake-candidates';
-import {KSNAKE_BUTTON_ACTIONS,KSNAKE_DPI,decodeKsnakeBattery,decodeKsnakeButtons,decodeKsnakeConfig,decodeKsnakeFirmware,encodeKsnakeButtons,encodeKsnakeConfig,encodeKsnakeRead,ksnakeActionId,ksnakeButtonEditKeepsLeftClick,ksnakeButtonsKey,ksnakeConfigurationKey,ksnakeScrollIsFixed,validKsnakeDpi,type KsnakeButtons,type KsnakeConfig,type KsnakeRead} from './ksnake-codec';
 
-export interface KsnakeAdapterMatch extends RuntimeAdapterMatch {
-  adapterId:'ksnake-x11-config';connection:'wired'|'receiver';writeMode:'experimental-device';
-  inputBytes:number;pollingRates:readonly number[];
-}
+import {KSNAKE_BUTTON_ACTIONS,KSNAKE_DPI,captureKsnakeDpiTable,ksnakeDpiTableWritable,decodeKsnakeBattery,decodeKsnakeButtons,decodeKsnakeConfig,decodeKsnakeFirmware,encodeKsnakeButtons,encodeKsnakeConfig,encodeKsnakeRead,ksnakeActionId,ksnakeButtonEditKeepsLeftClick,ksnakeButtonsKey,ksnakeConfigurationKey,ksnakeScrollIsFixed,validKsnakeDpi,type KsnakeButtons,type KsnakeConfig,type KsnakeRead} from './ksnake-codec';
 export interface KsnakeSessionOptions extends MouseSessionOptions {settleAfterWriteMs?:number}
 interface OutputDevice extends HidDevice,EventTarget {opened:boolean;open():Promise<void>;close():Promise<void>;sendReport(id:number,data:BufferSource):Promise<void>}
-function reportBytes(report:HidReport):number {
-  if(!report || !Array.isArray(report.items) || !report.items.length || report.items.length>64)return -1;
-  let bits=0;
-  for(const item of report.items){if(!item || !Number.isInteger(item.reportSize)||!Number.isInteger(item.reportCount)||item.reportSize<1||item.reportSize>32||item.reportCount<1||item.reportCount>1024)return -1;bits+=item.reportSize*item.reportCount;}
-  return bits%8?-1:bits/8;
-}
-export function matchKsnakeAdapter(device:HidDevice):KsnakeAdapterMatch|null {
-  const candidate=device&&KSNAKE_CANDIDATES.find(row=>row.vendorId===device.vendorId&&row.productId===device.productId);
-  if(!candidate || !Array.isArray(device.collections)||!device.collections.length||device.collections.length>64)return null;
-  const queue:{node:HidCollection;depth:number}[]=device.collections.map(node=>({node,depth:0}));
-  let visited=0,channels=0,inputBytes=0;
-  while(queue.length){
-    const {node,depth}=queue.shift()!;
-    if(++visited>64||depth>8||!node||!Array.isArray(node.children)||!Array.isArray(node.inputReports)||!Array.isArray(node.outputReports))return null;
-    if(node.usagePage===0xff01&&node.usage===0x10){
-      const inputs=node.inputReports.filter(report=>report?.reportId===0),outputs=node.outputReports.filter(report=>report?.reportId===0);
-      if(inputs.length!==1||outputs.length!==1||reportBytes(outputs[0])!==64)return null;
-      const length=reportBytes(inputs[0]);if(length<56||length>64)return null;
-      channels++;inputBytes=length;
-    }
-    queue.push(...node.children.map(node=>({node,depth:depth+1})));
-  }
-  if(channels!==1)return null;
-  return {...candidate,adapterId:'ksnake-x11-config',writeMode:'experimental-device',hardwareVerified:false,inputBytes,evidence:[KSNAKE_PANEL_SOURCE,KSNAKE_MODEL_SOURCE,KSNAKE_HARDWARE_SOURCE]};
-}
 
 class ReadTimeout extends Error {}
 class StaleSettings extends Error {}
@@ -147,6 +119,7 @@ class Session extends EventTarget implements MouseSession {
       ...([1,2].includes(config.lod)?{liftOffDistance:{current:config.lod,options:[1,2],levels:{1:'low' as const,2:'high' as const}}}:{}),
       telemetry:{dpiX:dpi,dpiY:dpi,dpiStages:stages.map(value=>({x:value,y:value})),activeStage:config.activeStage,pollingRateHz:config.rate,
         ...(this.battery?{batteryPercent:this.battery.percent,charging:this.battery.charging}:{}),...(this.firmware?{firmware:this.firmware}:{})}};
+    if(ksnakeDpiTableWritable(config))state.dpiTable={...KSNAKE_DPI,minStages:config.stageCount,maxStages:config.stageCount,axes:'linked'};
     if(this.buttons){
       const actions=KSNAKE_BUTTON_ACTIONS.map(({id,label,category})=>({id,label:{...label},category}));
       const editable=ksnakeScrollIsFixed(this.buttons);
@@ -158,7 +131,7 @@ class Session extends EventTarget implements MouseSession {
       state.buttonActions={actions:[...new Map(actions.map(action=>[action.id,action])).values()],buttons};
       state.telemetry!.buttonAssignments=this.buttons.bindings.map((binding,index)=>({id:index+1,type:binding[0],data:binding.slice(1)}));
     }
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected();return structuredClone(state);
   }
   private async refresh():Promise<DeviceRuntimeState>{
     const before=await this.config();await this.details();
@@ -178,20 +151,37 @@ class Session extends EventTarget implements MouseSession {
     // then issue new GET requests and compare the complete known configuration.
     await this.delay();
   }
+  private mutateConfig(displayed:string|undefined,change:(current:KsnakeConfig,expected:KsnakeConfig)=>void):Promise<DeviceRuntimeState>{
+    return this.enqueue(async()=>{
+      const current=await this.preflight(displayed),expected=structuredClone(current);change(current,expected);
+      if(ksnakeConfigurationKey(expected)===ksnakeConfigurationKey(current))return this.publish(current);
+      await this.sendWrite(encodeKsnakeConfig(expected));
+      const after=await this.config();if(ksnakeConfigurationKey(after)!==ksnakeConfigurationKey(expected))throw new Error('K-snake settings readback mismatch. Reconnect to read the device.');return this.publish(after);
+    });
+  }
   private setConfig(operation:'dpi'|'stage'|'polling'|'lod',value:number,consent?:{confirm:true},stage?:number):Promise<DeviceRuntimeState>{
     if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for K-snake writes.'));
     if(operation==='dpi'?!validKsnakeDpi(value):operation==='polling'?!this.match.pollingRates.includes(value):operation==='lod'?![1,2].includes(value):!Number.isInteger(value)||value<1||value>6)return Promise.reject(new Error('Unsupported K-snake setting value.'));
     if(stage!==undefined&&(!Number.isInteger(stage)||stage<1||stage>6))return Promise.reject(new Error('Invalid K-snake DPI stage.'));
     const displayed=this.snapshot?ksnakeConfigurationKey(this.snapshot):undefined;
-    return this.enqueue(async()=>{
-      const current=await this.preflight(displayed),expected=structuredClone(current);
+    return this.mutateConfig(displayed,(current,expected)=>{
       if(operation==='dpi'){const target=stage??current.activeStage;if(target>current.stageCount)throw new StaleSettings('The selected K-snake DPI stage is not enabled.');expected.stages[target-1]=value;}
       else if(operation==='stage'){if(value>current.stageCount)throw new StaleSettings('The selected K-snake DPI stage is not enabled.');expected.activeStage=value;}
       else if(operation==='polling')expected.rate=value;
       else{if(![1,2].includes(current.lod))throw new StaleSettings('The K-snake lift-off setting is unavailable.');expected.lod=value;}
-      if(ksnakeConfigurationKey(expected)===ksnakeConfigurationKey(current))return this.publish(current);
-      await this.sendWrite(encodeKsnakeConfig(expected));
-      const after=await this.config();if(ksnakeConfigurationKey(after)!==ksnakeConfigurationKey(expected))throw new Error('K-snake settings readback mismatch. Reconnect to read the device.');return this.publish(after);
+    });
+  }
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState>{
+    if(consent?.confirm!==true)return Promise.reject(new Error('Explicit confirmation is required for K-snake writes.'));
+    const config=this.snapshot;
+    let copied:number[],count:number,displayed:string;
+    try{
+      if(!config||!ksnakeDpiTableWritable(config))throw new Error('K-snake complete DPI table is outside the confirmed write scope.');
+      count=config.stageCount;copied=captureKsnakeDpiTable(stages,count);displayed=ksnakeConfigurationKey(config);
+    }catch(error){return Promise.reject(error);}
+    return this.mutateConfig(displayed,(_current,expected)=>{
+      if(expected.stageCount!==count||!ksnakeDpiTableWritable(expected))throw new StaleSettings('Refresh K-snake settings before editing the complete DPI table.');
+      copied.forEach((value,index)=>{expected.stages[index]=value;});
     });
   }
   setDpi(value:number,consent?:{confirm:true}):Promise<DeviceRuntimeState>{return this.setConfig('dpi',value,consent);}

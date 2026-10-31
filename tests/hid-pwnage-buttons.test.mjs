@@ -11,7 +11,7 @@ const oracle=JSON.parse(await readFile(new URL('./fixtures/pwnage-native-buttons
 const timeout=globalThis.setTimeout;globalThis.setTimeout=(fn,ms,...args)=>timeout(fn,ms===10?1:ms,...args);
 after(async()=>{globalThis.setTimeout=timeout;await vite.close();});
 const yes={confirm:true},hex=b=>Buffer.from(b).toString('hex');
-async function connect(d=new Device()){const s=createMouseSession(d,{confirmRead:true,timeoutMs:40});return{d,s,state:await s.connect()};}
+async function connect(d=new Device()){const s=createMouseSession(d,{confirmRead:true});return{d,s,state:await s.connect()};}
 for(const kind of [0,1,4,5,7,16,17,18])test(`Pwnage native button kind ${kind} complete wire/parser matrix`,()=>{
   for(const v of oracle.vectors.filter(v=>v.kind===kind)){
     const bytes=Uint8Array.from(Buffer.from(v.replyHex,'hex')),backing=new Uint8Array(79);backing.set(bytes,7);

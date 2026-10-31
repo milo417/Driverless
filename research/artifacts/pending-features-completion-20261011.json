@@ -1,0 +1,296 @@
+{
+  "scope": "MCHOSE stored Y DPI; Pulsar vMouse lighting; Valkyrie per-stage RGB and independent axes",
+  "completedAtUtc": "2026-10-12T02:10:22.088517+00:00",
+  "baseCommit": "6252a56a5de7431f44e9a3ef56f5f6bea0dafff1",
+  "previousFailuresFixed": 41,
+  "targetedChecks": [
+    {
+      "family": "mchose",
+      "previousFailuresFixed": 7,
+      "result": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "evidence": {
+        "path": ".mouselab-local/pending-features-20261011/mchose/tests-hid-mchose.log",
+        "bytes": 12091,
+        "sha256": "44710729b2341bbe85f0b37a4966cee25c3c953ba31876bba68e220a70ccd723"
+      }
+    },
+    {
+      "family": "pulsar",
+      "previousFailuresFixed": 12,
+      "result": {
+        "tests": 93,
+        "pass": 93,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "evidence": {
+        "path": ".mouselab-local/pending-features-20261011/pulsar/pulsar-after.tap",
+        "bytes": 19623,
+        "sha256": "71d5accb85a715fbdc2c10909a503fe51fc8841580651a3d592614e09b018a8b"
+      }
+    },
+    {
+      "family": "valkyrie",
+      "previousFailuresFixed": 22,
+      "result": {
+        "command": "node --test tests/hid-valkyrie.test.mjs",
+        "tests": 59,
+        "passed": 59,
+        "failed": 0,
+        "skipped": 0,
+        "exitCode": 0
+      },
+      "evidence": {
+        "path": ".mouselab-local/pending-features-20261011/valkyrie/validation.json",
+        "bytes": 1541,
+        "sha256": "b4e04b470e1c8a792f8ef1728d70362d0862d1884c0c9826116eb135e0b21780"
+      }
+    }
+  ],
+  "fullVerification": {
+    "run": {
+      "command": "npm run verify",
+      "isolatedPostgres": true,
+      "status": "passed",
+      "startedAtUtc": "2026-10-12T01:56:47.853505+00:00",
+      "postgresPort": 63234,
+      "exitCode": 0,
+      "timeout": false,
+      "elapsedSeconds": 810.671,
+      "postgresStopped": true,
+      "temporarySocketDirectoryRemoved": true
+    },
+    "applicationTests": {
+      "tests": 6282,
+      "pass": 6282,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "pythonTestsPassed": 35,
+    "stages": [
+      "TypeScript",
+      "VPS client",
+      "SSR test fixture",
+      "Application tests",
+      "Offline Python tests",
+      "Research snapshot",
+      "Driver coverage snapshot",
+      "Cloudflare production build"
+    ],
+    "realPostgresqlIntegration": "passed",
+    "log": {
+      "path": ".mouselab-local/pending-features-20261011/full-run/logs/verify-full.log",
+      "bytes": 1586469,
+      "sha256": "70e12b5334a1139a925a66440f178338b46f67e1764a60fba8304b2fdebffc0d"
+    }
+  },
+  "additionalChecks": [
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 18,
+      "log": {
+        "path": ".mouselab-local/pending-features-20261011/logs/lint-full.log",
+        "bytes": 3510,
+        "sha256": "73ae3d03e696a366a1745adbd35d7aa2e3c361f1767b49e393118a87cb57e083"
+      }
+    },
+    {
+      "command": "npm run research:protocols:check",
+      "exitCode": 0,
+      "log": {
+        "path": ".mouselab-local/pending-features-20261011/logs/protocols-check.log",
+        "bytes": 160,
+        "sha256": "be3ba58390df203dd6167037bb39f963eb7b28769d2bc7328a1aa674c5f6ed07"
+      }
+    },
+    {
+      "command": "node --test tests/hid-mchose-advanced.test.mjs",
+      "exitCode": 0,
+      "result": {
+        "tests": 59,
+        "pass": 59,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": {
+        "path": ".mouselab-local/pending-features-20261011/mchose/tests-hid-mchose-advanced.log",
+        "bytes": 9669,
+        "sha256": "6fd4aeff42a202aaa826b2e1bbe10745f909bdc0ca4399e8991d61866fd74d44"
+      }
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "lib/protocols/mchose-session.ts",
+      "bytes": 31515,
+      "sha256": "82d28cd8f6e31b563dc96d2f36495b8b750cc592cfd64b2af4160bdfeba48378"
+    },
+    {
+      "path": "lib/protocols/mchose-codec.ts",
+      "bytes": 14994,
+      "sha256": "19413c353d5bdf7a50fa9bddb79a07ae789c74d11cbeaf405a57ac6935b52eb1"
+    },
+    {
+      "path": "lib/protocols/pulsar-vmouse-session.ts",
+      "bytes": 35350,
+      "sha256": "38d445f3ce5379f337a67971f2f8be90aeab1a93e57930232ff1adc5164b8699"
+    },
+    {
+      "path": "lib/protocols/pulsar-vmouse-codec.ts",
+      "bytes": 9549,
+      "sha256": "f819cc6bcb0dfbba4343e5a7bf7b8ab25b33950c8e85872327ddfdbb8f8da01c"
+    },
+    {
+      "path": "lib/protocols/valkyrie-candidates.ts",
+      "bytes": 2824,
+      "sha256": "85457a0df93c470f2be6524b5750c7020c9a01564922ed7e793c163fc21da89d"
+    },
+    {
+      "path": "lib/protocols/valkyrie-session.ts",
+      "bytes": 21949,
+      "sha256": "37a7e90a39170cb07c0f92eaeba96749df429601520388010eb4286e60a96cd8"
+    },
+    {
+      "path": "lib/protocols/valkyrie-codec.ts",
+      "bytes": 4326,
+      "sha256": "c8ac267f80c5ae40771b0a919533b3b61accf6248af3a88d212b2dafbd5cf8af"
+    },
+    {
+      "path": "lib/protocols/adapter-metadata.ts",
+      "bytes": 35166,
+      "sha256": "38aa977f9aa4affef70c21bc099d134f0a9acf4c0d61f9ca6116440b207f452c"
+    }
+  ],
+  "originalFeatureTestsUnchanged": [
+    {
+      "path": "tests/hid-mchose.test.mjs",
+      "sha256": "368e8069f0ac247d4663df6b66c88d5a3ae3083c9b6685a178ba6999dc388a88"
+    },
+    {
+      "path": "tests/hid-pulsar.test.mjs",
+      "sha256": "ca09967240f01d58cff896c4e506ade36a9227b8ceb704ad81e529503aa339c2"
+    },
+    {
+      "path": "tests/hid-valkyrie.test.mjs",
+      "sha256": "e17ad9f9bf55139d6f3bb849a4641b45686f80771e6163a9ec0c7a4a398a470e"
+    }
+  ],
+  "verificationInputsStable": {
+    "filesChecked": 824,
+    "changes": [],
+    "manifest": {
+      "path": ".mouselab-local/pending-features-20261011/verification-inputs.json",
+      "bytes": 122887,
+      "sha256": "c4e7b475b69b1f1813e471e7dd2ced65e62afa83075b840308371823e8c0ef29"
+    }
+  },
+  "reaEvidence": {
+    "scope": "Three independent REA sessions; application analysis coverage is distinct from unresolved static semantics and hardware validation.",
+    "files": [
+      {
+        "family": "mchose",
+        "path": ".mouselab-local/pending-features-20261011/mchose/rea-evidence-bundle.json",
+        "bytes": 57030445,
+        "sha256": "e2029e553b6935862c6dcd6b6d38fd7166e58ea7ee7778257d5e089742f57124"
+      },
+      {
+        "family": "pulsar",
+        "path": ".mouselab-local/pending-features-20261011/pulsar/rea-evidence.json",
+        "bytes": 923929,
+        "sha256": "4c0e49b37a486314b5892d6b553667599a863a23873bbef9f70e50a2d070b1f2"
+      },
+      {
+        "family": "valkyrie",
+        "path": ".mouselab-local/pending-features-20261011/valkyrie/rea-evidence.json",
+        "bytes": 34813800,
+        "sha256": "0ea526ffd38e7caaf70a78c048ad77655b9c5cc3f3d8c636c58f1c6bfd625b06"
+      }
+    ]
+  },
+  "preservedSourceFacts": [
+    {
+      "path": "research/artifacts/pending-features-20261011/mchose-source-excerpts.json",
+      "sha256": "f6a2b549fa1b44074c69a15143a8b9857a8ef2dae06c9362447359e11c628167",
+      "bytes": 1417
+    },
+    {
+      "path": "research/artifacts/pending-features-20261011/mchose-source-layout.json",
+      "sha256": "bcb879cd51000c0ac67d232894a0e24ff6aff7e3b2397cc013254dfdf1bbf33a",
+      "bytes": 6243
+    },
+    {
+      "path": "research/artifacts/pending-features-20261011/pulsar-source-provenance.json",
+      "sha256": "f74581b48316a36b443f6581a2c00f97e8b162953430b5826f3e201c8e99923d",
+      "bytes": 2326
+    },
+    {
+      "path": "research/artifacts/pending-features-20261011/valkyrie-source-manifest.json",
+      "sha256": "4cc910a56c4fb9a9a509eecb8f8bf1d9f7f7470969b68f379d6a5bb7c1963ce5",
+      "bytes": 1930
+    },
+    {
+      "path": "research/artifacts/pending-features-20261011/valkyrie-source-ranges.json",
+      "sha256": "da1dc9e1202a64f66a524e4a62ea3cf24afdd7d058da777b71cc8dae48e62f29",
+      "bytes": 5473
+    }
+  ],
+  "independentReview": {
+    "status": "no-actionable-findings",
+    "independentFromImplementers": true,
+    "filesModified": false,
+    "physicalHidUsed": false,
+    "sourceRangesVerified": {
+      "mchose": 5,
+      "pulsar": 8,
+      "valkyrie": 9
+    },
+    "reviewed": [
+      "capability and exact identity/profile gates",
+      "values copied before queueing and displayed-snapshot fences",
+      "raw-byte preservation and independent complete readback",
+      "optional unsupported values and terminal transport timeout behavior",
+      "six-stage bounds and Lite independent-axis exclusion",
+      "generic settings UI field/color contracts",
+      "hardware verification flags remain false"
+    ],
+    "remainingLimits": [
+      "physical axis response and lighting appearance",
+      "power-cycle persistence",
+      "residual vendor static-analysis uncertainty"
+    ]
+  },
+  "hardware": {
+    "physicalDevicesAccessed": false,
+    "physicalSettingsWrites": 0,
+    "hardwareVerificationAdded": false,
+    "remaining": [
+      "MCHOSE wired/receiver Y effect and persistence",
+      "Pulsar wired/receiver lighting appearance, native brightness and persistence",
+      "Valkyrie four runtime identities RGB/axes behavior and persistence",
+      "Firmware interoperability for all three families"
+    ]
+  },
+  "setupAttempt": {
+    "outcome": "First isolated PostgreSQL setup exceeded macOS Unix socket path limit before application tests; retried with a short private /tmp socket directory.",
+    "result": {
+      "path": ".mouselab-local/pending-features-20261011/verify-result.json",
+      "bytes": 765,
+      "sha256": "d1d028c4e96b2d20d560bce16aa8c586f88727686e025b9501053256d4df6811"
+    }
+  }
+}

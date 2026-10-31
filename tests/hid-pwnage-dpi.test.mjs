@@ -8,11 +8,17 @@ import {PwnageMemoryDevice as Device} from './helpers/pwnage-memory-device.mjs';
 const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),configFile:false,appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
 const codec=await vite.ssrLoadModule('/lib/protocols/pwnage-dpi-codec.ts'),{createMouseSession}=await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const oracle=JSON.parse(await readFile(new URL('./fixtures/pwnage-native-dpi.json',import.meta.url),'utf8'));
-const timeout=globalThis.setTimeout;globalThis.setTimeout=(fn,ms,...args)=>timeout(fn,ms===10?1:ms,...args);
+// A positive `stall` blocks the thread once, right when the session schedules its 10 ms reply wait.
+// That is where an OS preemption under full-suite load lands after the per-I/O race timer is armed.
+let stall=0;
+const timeout=globalThis.setTimeout;globalThis.setTimeout=(fn,ms,...args)=>{
+  if(ms===10&&stall>0){const end=Date.now()+stall;stall=0;while(Date.now()<end){}}
+  return timeout(fn,ms===10?1:ms,...args);
+};
 after(async()=>{globalThis.setTimeout=timeout;await vite.close();});
 const yes={confirm:true},hex=b=>Buffer.from(b).toString('hex');
 const which=name=>name.includes('stages_info')?'table':name.includes('active_stage')?'active':name.includes('max_range')?'maximum':'colors';
-async function connected(d=new Device()){const s=createMouseSession(d,{confirmRead:true,timeoutMs:40});return{d,s,state:await s.connect()};}
+async function connected(d=new Device()){const s=createMouseSession(d,{confirmRead:true});return{d,s,state:await s.connect()};}
 for(const [i,v] of oracle.vectors.entries()){
   if(v.name==='set_device_dpi_max_range')continue;
   test(`Pwnage native DPI command ${i+1}`,()=>{
@@ -102,4 +108,9 @@ test('Pwnage unchanged edits and caller mutation cannot rewrite hidden stages',a
     const draft=[{x:1300,y:1400},{x:1500,y:1600}],pending=s.setDpiTable(draft,yes);draft[0].x=3300;await pending;assert.equal(d.profiles[0].stages[0].x,1300);
     const first=s.setDpiStage(1,1700,yes),second=s.setDpiColor(2,{r:1,g:2,b:3},yes),results=await Promise.allSettled([first,second]);assert.equal(results[0].status,'fulfilled');assert.equal(results[1].status,'rejected');assert.equal(d.writes().length,6);
   }finally{await s.disconnect();}
+});
+// The old 40 ms fixture timeout fails this test (evidence kept outside the suite, see
+// .mouselab-local/.../claude-architecture/global-deliverables/pwnage-stall-mutation.log).
+test('Pwnage default timeout survives a 60 ms scheduler stall during a DPI write',async()=>{
+  const {d,s}=await connected();try{stall=60;await s.setDpiStage(1,1200,yes);assert.equal(stall,0);assert.deepEqual(d.profiles[0].stages[0],{x:1200,y:1200});assert.equal(d.opened,true);}finally{await s.disconnect();}
 });

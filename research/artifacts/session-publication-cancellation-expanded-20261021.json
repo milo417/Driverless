@@ -1,0 +1,1540 @@
+{
+  "date": "2026-10-21",
+  "status": "integrated-and-targeted-verified",
+  "finding": "A synchronous statechange listener can cancel the session; the pending operation must reject instead of returning a successful state from a terminal session.",
+  "changedSessions": 39,
+  "registeredSessions": 43,
+  "staticPublicationSites": 65,
+  "staticInventoryIsBehavioralProof": false,
+  "negativeControls": [
+    "Rival310 already guarded",
+    "Sensei310 already guarded",
+    "be quiet information already guarded",
+    "KOONE has no statechange publication"
+  ],
+  "initialStudy": "research/artifacts/session-publication-cancellation-20261021.json",
+  "waves": {
+    "2": {
+      "status": "integrated-and-targeted-verified",
+      "wave": 2,
+      "families": [
+        "Aerox",
+        "ASUS",
+        "Keychron",
+        "ROCCAT",
+        "Razer"
+      ],
+      "regressionCases": 24,
+      "confirmedBaselineBugs": 23,
+      "negativeControl": "ROCCAT same-value no-op does not publish; it correctly resolves without setting writes.",
+      "validation": "First full 303 cases:302 pass,1 invalid no-op rejection expectation. Corrected negative-control expectation, then entire ROCCAT20/20 pass. Do not describe as a single303/303 run.",
+      "discardedObservations": "Baseline20th ROCCAT no-op failure was an invalid assertion. First fixed run also contained4 Keychron errors from wrong guard method; corrected to its own check(). Razer8 baseline covers two publication paths and overlaps initial4 Razer cases.",
+      "laterChange": "Aerox subsequently gained separately documented fresh firmware reads; current hash includes that change.",
+      "files": [
+        {
+          "path": "lib/protocols/steelseries-aerox-session.ts",
+          "beforeSha256": "0f5b38f2d15a0a6c150a7d811961a1018cae07ae2288dbe371262be267a9944e",
+          "afterSha256": "6facd2b66c4ab14d1aee2fb7169439d647e36890b3473934eaa98985d11510f6"
+        },
+        {
+          "path": "tests/hid-steelseries-aerox.test.mjs",
+          "beforeSha256": "89c84cf3d408752fc4a3aa4428ae5aa2ce8306432534fb95d536dc7a226d5e56",
+          "afterSha256": "0ef6a427d415a98511a836629f9b77416271df8d663f844692c991fbf6d898d9"
+        },
+        {
+          "path": "lib/protocols/asus-session.ts",
+          "beforeSha256": "ce0c54020dac2c24e415bad011cbc35c3075a9f5bdec9b4b66ae66afebc09eda",
+          "afterSha256": "837cad73d8456e46620ae36ba4a307aa752d771aaaa14ca0266ae70a51e9f96d"
+        },
+        {
+          "path": "tests/hid-asus.test.mjs",
+          "beforeSha256": "c48bdec3cb164dda936af95f3850a580ae226769a0693f4f5fd0119226a9bf24",
+          "afterSha256": "a79e2c00f1bcbc2ffd89101a57534db9898a6f317e355ac69f3f215c5ba01dc6"
+        },
+        {
+          "path": "lib/protocols/keychron-session.ts",
+          "beforeSha256": "8d49b6c77098fd180d8267b465de43d1b61a6a5f5a28cb9cde83f609acd12e27",
+          "afterSha256": "e5f08558425dc253093ddd83d627db68be549391200adcc324f2c8da9c4280e2"
+        },
+        {
+          "path": "tests/hid-keychron.test.mjs",
+          "beforeSha256": "a23c4f1239325e4202a487724feb61ff565b30312345a131eb70b645eaafd39f",
+          "afterSha256": "2f9949727fea1c4ef8fa08ee6605ba5a94f32ff146760c2f723a67f3687fc0ee"
+        },
+        {
+          "path": "lib/protocols/roccat-session.ts",
+          "beforeSha256": "76e7a4536ec83b7a83599ec12d90833775aaf85634cd5966cc107296c320aaaf",
+          "afterSha256": "fd2d17d9176ef922c778f7ee6b373b9028debba0d14063be0bb577ed9d0ad42f"
+        },
+        {
+          "path": "tests/hid-roccat.test.mjs",
+          "beforeSha256": "e5c21a760468fdc35453c31cb9834dd1700655c88a70b7a76295a542348efb28",
+          "afterSha256": "5e8300c1718956d7395f5e2187af5f25cbcf7fc5d90bd24aff42851cae9c7144"
+        },
+        {
+          "path": "lib/protocols/razer-session.ts",
+          "beforeSha256": "554d36c5ecb8b7c12460469e19e79d5e7efcd9e9a6d315d8c4779d695800c463",
+          "afterSha256": "a4bf2da05288d5b7441c0812afb6bf0b73569d9d54d940d9ad2f377fb9d13f00"
+        },
+        {
+          "path": "tests/hid-razer.test.mjs",
+          "beforeSha256": "89c9c32c529311e095498c36c9fc42f94519112e2cf4346dfaaa1f78465d59e1",
+          "afterSha256": "d4cd4d5dc97413e845a3f3c5d415a3b2ceb26b31c7b00c56e562fbc9a60acbc4"
+        }
+      ],
+      "logs": [
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave2/baseline-tests.log",
+          "sha256": "c56584103b1f6a4d87ec8c616240cdbbfdde8963dc5075ad25e2a5f226b1c449",
+          "counts": {
+            "tests": 20,
+            "pass": 0,
+            "fail": 20,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave2/fixed-tests.log",
+          "sha256": "8c3c3e3ddbf3bbbda8fd0fae8c07cfd6d7216f487ceabf7b7b69b5b67de695be",
+          "counts": {
+            "tests": 24,
+            "pass": 19,
+            "fail": 5,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave2/full-targeted-tests.log",
+          "sha256": "eb32dc74efe32916704ca055cbb3dd2805885f6d07259b242b2c411bfdf67935",
+          "counts": {
+            "tests": 303,
+            "pass": 302,
+            "fail": 1,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave2/keychron-fixed-tests.log",
+          "sha256": "f1e84f828e972f8bda98a1c221af7dafc05c3c76e4582597de0d49e717f8fb99",
+          "counts": {
+            "tests": 4,
+            "pass": 4,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave2/lint.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "counts": {}
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave2/razer-two-paths-baseline.log",
+          "sha256": "609146a198f148c3571504e7c758a709ded2b47a110088b15b231db2cabfe3d2",
+          "counts": {
+            "tests": 8,
+            "pass": 0,
+            "fail": 8,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave2/roccat-negative-control-retest.log",
+          "sha256": "1bab4beb1e795a8ab80781d27beb2156750cf6abd6afd2b7ac55b16de9152d16",
+          "counts": {
+            "tests": 20,
+            "pass": 20,
+            "fail": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "hardwareIO": false
+    },
+    "3": {
+      "status": "integrated-and-targeted-verified",
+      "wave": 3,
+      "families": [
+        "Pulsar cMouse",
+        "HID++",
+        "CompX"
+      ],
+      "regressionCases": 21,
+      "confirmedBaselineBugs": 11,
+      "negativeControl": "The initial HID++ changed-write case already rejected during a later I/O check. An additional case cancels its final publication.",
+      "validation": "Final full three-family execution315/315 passed, including21 cancellation cases.",
+      "discardedObservations": "Two added CompX button tests initially called a nonexistent test method; corrected to actual setButtonAction. Those test errors are not production defects.",
+      "files": [
+        {
+          "path": "lib/protocols/pulsar-cmouse-session.ts",
+          "beforeSha256": "00e10134e4bf866afd94c887b77449d1d877738d566cf6a8e9f95fe036bbf9df",
+          "afterSha256": "014000d685dc90bf06661d52caa45dd5a5f8381f7ba1b49ae9c26ec130673bbc"
+        },
+        {
+          "path": "tests/hid-pulsar-cmouse.test.mjs",
+          "beforeSha256": "0d512ec772ed7a8c548618d4395c706b0e11d098462b87ba9c7e00c36e129c99",
+          "afterSha256": "8422c986f0037eeda6228fd816a1f9455961ccd24bbf6e47376d23273acfc059"
+        },
+        {
+          "path": "lib/protocols/compx-session.ts",
+          "beforeSha256": "ae7e2356a8066f986c2df409dd92d83b4626950d7b6f74da7be615986e0dace9",
+          "afterSha256": "fe4c5d87c3360571f072f265b7ab395c09158e7762c47ad7df89865d14c13cc7"
+        },
+        {
+          "path": "tests/hid-compx.test.mjs",
+          "beforeSha256": "d5345691d7a04c64b60b4fb766efaaf28f5c9f3ccfe279133c56c9c62d4a3016",
+          "afterSha256": "105709675f4f287a2bb5a42bddbc6527759f3c81b21150d9bb03cdd086c0377d"
+        },
+        {
+          "path": "lib/protocols/runtime.ts",
+          "beforeSha256": "8d8ec4fc4067a749d16c81ab4b0b271ef1954a29dda21cfe84a8bf7b4d357a47",
+          "afterSha256": "caec61525c349660cdf48e7be7303311d54cbb8955644ba6eecc3c2fae42f410"
+        },
+        {
+          "path": "tests/hid-runtime.test.mjs",
+          "beforeSha256": "7a55abbc66163dc0c1a4d4aa713cbaf69f52af15623ce85fc8c192285967ff6f",
+          "afterSha256": "5ea51ec3f0d2501765597874be1d3822b719607556efc1e0ccc8f4902d2220d6"
+        }
+      ],
+      "logs": [
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave3/additional-path-tests.log",
+          "sha256": "ebf5abf251e0ec1b504f6269d4c960bbc766e8479256e6f59cc5f05035a67d07",
+          "counts": {
+            "tests": 9,
+            "pass": 7,
+            "fail": 2,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave3/baseline-tests.log",
+          "sha256": "fdeccb5c653f10debeb6cac24ddc62058abd31a562ad2aed8689ba35681fbb15",
+          "counts": {
+            "tests": 12,
+            "pass": 1,
+            "fail": 11,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave3/button-path-retest.log",
+          "sha256": "a3dd518cda69fdbc1c82d10b60f75ba84a6c121864a9c9abc77c9202ca0b9bcf",
+          "counts": {
+            "tests": 2,
+            "pass": 2,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave3/final-tests-lint.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "counts": {}
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave3/fixed-tests.log",
+          "sha256": "37f856ca302e69e63616f1997d456f0d7f86ecc6d1754c20c6a7f43d54aa2123",
+          "counts": {
+            "tests": 12,
+            "pass": 12,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave3/full-targeted-tests.log",
+          "sha256": "ff86098674ce07b57e936723b012aba348077cdc717054f051b126f52c008347",
+          "counts": {
+            "tests": 315,
+            "pass": 315,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave3/lint.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "counts": {}
+        }
+      ],
+      "hardwareIO": false
+    },
+    "4": {
+      "status": "implemented-and-validated",
+      "families": [
+        "AULA",
+        "Rapoo",
+        "Darmoshark",
+        "Pwnage",
+        "Scyrox",
+        "Glorious Eternal (not V2Pro)"
+      ],
+      "baseline": {
+        "tests": 24,
+        "failed": 24,
+        "failure": "Missing expected rejection after synchronous statechange listener cancel",
+        "sourceHashes": "baseline-hashes.json",
+        "testHashes": "baseline-test-hashes.json",
+        "log": "baseline-tests.log"
+      },
+      "change": {
+        "production": "One own lifecycle method call after statechange dispatch in each6publish methods; check() forAULA/Pwnage/Scyrox, connected() forRapoo/Darmoshark/Glorious. No protocol, registration or metadata change.",
+        "tests": "New shared24case matrix plus independentRapoo/Glorious writable fixture helper; existing4vendor fixture classes reused. Six existing coretestVite options disablews/watch only; assertions preserved.",
+        "files": [
+          {
+            "path": "lib/protocols/aula-session.ts",
+            "beforeSha256": "4b408de60289388731c6c4890cc6df3eea20a0f61f5f671477117a1e70fb59e4",
+            "afterSha256": "fe4d06eb5a5ace54619fca40c1fbb3b69dfeba578bfd87e8d17f3387c2c52adf"
+          },
+          {
+            "path": "lib/protocols/rapoo-session.ts",
+            "beforeSha256": "0a21c40f989ee4421d0d7c07e42f7ee057e72838f0da392e85541c349032b760",
+            "afterSha256": "74d5ae1b2e7de8831d31684f0166070c986062f92763604c32577f3ba6f9e4f4"
+          },
+          {
+            "path": "lib/protocols/darmoshark-session.ts",
+            "beforeSha256": "adfd8d93243aa500d8f7d670e60b6b86b0a2670494784780891fb12f8594e0a0",
+            "afterSha256": "0386d0e5580ea729d268917f245a4ae215e6c63e22e57606ed1f3405636d89e1"
+          },
+          {
+            "path": "lib/protocols/pwnage-session.ts",
+            "beforeSha256": "9c5288166c2359ee12fc62f0af9f21f8491c9972c305b7107f3867e026e3b4cf",
+            "afterSha256": "0420370110d8dcf1c715aff12223578ad118541c89c00118454d06d6b9d8698f"
+          },
+          {
+            "path": "lib/protocols/scyrox-session.ts",
+            "beforeSha256": "7dd89fbe889392996cb842ffa6d9373a798c7faf04e8d4200e8caa0ae6a41a7e",
+            "afterSha256": "6d04b02e0e67023eb20fa8fa45f5d0a367e66406d5e36e6b3055ca98ecfa785e"
+          },
+          {
+            "path": "lib/protocols/glorious-session.ts",
+            "beforeSha256": "4064b43a56f2e4a24bbd86f5bad21d1702e350c851abffb9c0690cedd154201f",
+            "afterSha256": "e95af6a454ef4ceae6889a379b7a7548c902bf30904ebfc36d7241edece84bdd"
+          },
+          {
+            "path": "tests/hid-aula-session.test.mjs",
+            "beforeSha256": "1afd64865e550e98f819f312f51ca97241f530d7e914f7bdeb442ddbdd0114e0",
+            "afterSha256": "d067bfec4f6afeb4a31b40732549b4e608325ce3b7d1dd5df8569a6b9ee48511"
+          },
+          {
+            "path": "tests/hid-rapoo.test.mjs",
+            "beforeSha256": "1be62279fe9fe1468abdca99ca3f2fb40529c25970dfeebd1ad0c34f97a429d5",
+            "afterSha256": "a4256cc07a25090189feffb78ea7c3de5b755acd755f9e2b8eff0dd94f1dc123"
+          },
+          {
+            "path": "tests/hid-darmoshark.test.mjs",
+            "beforeSha256": "28ab9d90ed1286346a086326e0933997926e0be411479834082a0b2ee7b2745d",
+            "afterSha256": "af8df7a6852d86e60127ca395cc74a574b5fc70307b5865c1162fd17dda58cc9"
+          },
+          {
+            "path": "tests/hid-pwnage.test.mjs",
+            "beforeSha256": "7ad0ce01f410a0b126806ef2053db99df86db21839415a7ef1eac45c1b60bb58",
+            "afterSha256": "cf670fe4538004179c5012301e3a8513931a62475150d87e781e5b84c3e0bb3c"
+          },
+          {
+            "path": "tests/hid-scyrox.test.mjs",
+            "beforeSha256": "d943e02cce44bc51b2c4cc32e37feacf26d9774b00ee138381e70829579ca806",
+            "afterSha256": "2b925bb4f7119fb4ca655e8ede40715e7fea304117413def9df82b504e7a9e7e"
+          },
+          {
+            "path": "tests/hid-glorious.test.mjs",
+            "beforeSha256": "6bf6e1f52876aa0e9bef8455caf6b5773b4d42e0ff7a7cc52889a6891671b24d",
+            "afterSha256": "6c007ee25b7348c3591bbb526bbb3295820bb0979f6bb44b9e8c5d1cda36d91c"
+          },
+          {
+            "path": "tests/hid-publication-wave4.test.mjs",
+            "beforeSha256": null,
+            "afterSha256": "51be7141e728ce905be1ba9aef9644907d4ba2511fe8b24a1114a41d0885a8ec"
+          },
+          {
+            "path": "tests/helpers/publication-wave4-devices.mjs",
+            "beforeSha256": null,
+            "afterSha256": "2a5c4f47a2398c7e62adb886c160663d958957079f6be211112e3c55d18642da"
+          }
+        ],
+        "patch": "changes.patch"
+      },
+      "validation": {
+        "newRegressionTests": 24,
+        "existingCoreTests": 511,
+        "targetedTotal": 535,
+        "passed": 535,
+        "failed": 0,
+        "skipped": 0,
+        "checks": [
+          "connect/read/changed-write/same-value-no-op all reject cancelled completion",
+          "changedwrite asserts realSET andno-op asserts zero settingwrites",
+          "one observed publication event triggers cancellation; completion rejects",
+          "zero protocolI/O from cancellation throughcompletion andlaterread/connect/write calls",
+          "exactlyone disconnect event andone ownedclose afterrepeatedcancel/disconnect",
+          "deviceopenedfalse"
+        ],
+        "lint": {
+          "files": 14,
+          "errors": 0,
+          "warnings": 1,
+          "preExistingWarning": "tests/hid-aula-session.test.mjs imports aulaFrame but does not use it; baseline has the same unused import."
+        },
+        "types": {
+          "diagnostics": 0,
+          "command": "node_modules/.bin/tsc --noEmit --incremental false"
+        },
+        "logs": [
+          "targeted-tests.log",
+          "lint.log",
+          "types.log"
+        ]
+      },
+      "scope": {
+        "hardwareIO": false,
+        "vendorCodeExecuted": false,
+        "browserE2E": false,
+        "sharedRegistryMetadataEdited": false,
+        "negativeControl": "All6families reproduced; none classified negative control."
+      }
+    },
+    "5": {
+      "status": "implemented-and-validated",
+      "families": [
+        "Incott",
+        "EEPROM16",
+        "Ksnake",
+        "Corsair",
+        "Zaunkoenig",
+        "Valkyrie"
+      ],
+      "eeprom16Adapters": [
+        {
+          "adapterId": "vgn-eeprom-config",
+          "vendorId": 13652,
+          "productId": 64343,
+          "cid": 109,
+          "mid": 28
+        },
+        {
+          "adapterId": "atk-eeprom-config",
+          "vendorId": 13652,
+          "productId": 62722,
+          "cid": 2,
+          "mid": 1
+        }
+      ],
+      "baseline": {
+        "entrypoints": [
+          "connect",
+          "read",
+          "changed write",
+          "same-value no-op"
+        ],
+        "cases": 28,
+        "failed": 28,
+        "failure": "Missing expected rejection after synchronous statechange listener cancel",
+        "log": "baseline-tests.log",
+        "hashes": "baseline-hashes.json"
+      },
+      "change": {
+        "production": "Exactlyone existing own guard inserted afterstatechange:Incott/EEPROM16 check();Ksnake/Corsair/Zaunkoenig/Valkyrie connected(). Wholefile comparison against baseline verifies no other source edits.",
+        "tests": "Append per-family actualfixture regression loops to6existing coretestfiles (EEPROM16 exercises2adapters). Original file prefixes/assertions retained except ws:false/watch:null serveroptions. No new duplicated fixture.",
+        "files": [
+          {
+            "path": "lib/protocols/incott-session.ts",
+            "beforeSha256": "d29296ed117475a24770db67e95c195c199d149a4712eb4dd3fef551f3b25bb2",
+            "afterSha256": "d50512a08e8b38a924f83ca379dc322c52dfd835e8a2f66151ad2a82a9f26169"
+          },
+          {
+            "path": "tests/hid-incott-session.test.mjs",
+            "beforeSha256": "96e2ec114ce7898debe084284e10c29f034baccac6751f66e10d4dac537a346f",
+            "afterSha256": "9ac299199c427091d12e0d6564583d0824fafd053936783330a2cad11a1aaec4"
+          },
+          {
+            "path": "lib/protocols/eeprom16-session.ts",
+            "beforeSha256": "2a194183ff936bcb9b608d8e9ce8565294fb1ecf08b9d8a90912691f4b1070b9",
+            "afterSha256": "27bce3db78b8b91e7039bf38e259ec7342e48b4ecaf87e37d0180dee1013bf25"
+          },
+          {
+            "path": "tests/hid-eeprom16.test.mjs",
+            "beforeSha256": "a3647e038af25c909d248343a3850c6ba4585deb085021ec78426cbac4581e7f",
+            "afterSha256": "62658fc54d5104b4a48f2ebf8463253a44b45d4bb2669484eaddd9a3451d2631"
+          },
+          {
+            "path": "lib/protocols/ksnake-session.ts",
+            "beforeSha256": "c405752e21f6e826ddc21f4f6a0826090442a0eec8df14c8e5a8723373e424ce",
+            "afterSha256": "2a3a6a43875258ba46eac2d0cbf8c08efb6083e49d902f747a19fb207cab3ee6"
+          },
+          {
+            "path": "tests/hid-ksnake.test.mjs",
+            "beforeSha256": "ef7f9865e9961f2a98bc8949f092c7f42adbd3b43d5782941872ad9da44cb8fd",
+            "afterSha256": "8fef9e24a53ff5d38f7e7d5f5b843233ccf2e198f3c82b2f549e5cda4343c7e7"
+          },
+          {
+            "path": "lib/protocols/corsair-session.ts",
+            "beforeSha256": "dfbe5e905078a9b09bccafb6da7f61928ef59a047c8ff3e94036cf158cb0d94d",
+            "afterSha256": "0032aa0c8bd98401ed88cf7554b4ed22caa22afbc943e4025d38cd799f5ffce5"
+          },
+          {
+            "path": "tests/hid-corsair.test.mjs",
+            "beforeSha256": "54c7ae6e67ecaeb991bcf616b9c5f52578c1bc75d2fd5cd454fd5949e64e6cee",
+            "afterSha256": "1781d5324dd19328b6a7f4aa573235cd70cd76f31e175119a2970ea7f9dd9d55"
+          },
+          {
+            "path": "lib/protocols/zaunkoenig-session.ts",
+            "beforeSha256": "9d644aa2b3615039b70e89f515f604f9260d8a6ffe760209d32bc4a79fa6730f",
+            "afterSha256": "000067263b355d5dacb784ec25723c1b451b3004d1884e41c56331c668cf93a3"
+          },
+          {
+            "path": "tests/hid-zaunkoenig.test.mjs",
+            "beforeSha256": "a116186d70a6988ba9d80e2c32b141249e4a6565240cf82ba660b57cf9f7c63d",
+            "afterSha256": "fbac61ea1415fdd93fc0fed77d8531fe17ad80faf6b85848b5c21ac33a01d734"
+          },
+          {
+            "path": "lib/protocols/valkyrie-session.ts",
+            "beforeSha256": "37a7e90a39170cb07c0f92eaeba96749df429601520388010eb4286e60a96cd8",
+            "afterSha256": "76b87fa7ba68385bdfe1606bcca7574cf4789d2ac488199b1bc6a5d739a77ade"
+          },
+          {
+            "path": "tests/hid-valkyrie.test.mjs",
+            "beforeSha256": "e17ad9f9bf55139d6f3bb849a4641b45686f80771e6163a9ec0c7a4a398a470e",
+            "afterSha256": "1ecdc8fab0d44588e5e815cbc6b5527c1b6811b637fa5e7c96ae39e8620dad9d"
+          }
+        ],
+        "patch": "changes.patch",
+        "negativeControls": "None of the chosen no-op paths are nondispatching; all28postfixcases observe exactlyone statechange event. A nondispatching successful no-op would not establish cancellation and is not classified as this bug."
+      },
+      "validation": {
+        "total": 374,
+        "passed": 374,
+        "failed": 0,
+        "skipped": 0,
+        "newRegressionCases": 28,
+        "existingCoreTests": 346,
+        "checks": [
+          "All4entrypoints reject cancelled completion",
+          "Actual changedintentSET versus no-op0settingwrites",
+          "Capture cancellation callback I/O count; no subsequent packet beforecompletion",
+          "Terminalread/connect/validsetter eachreject with0additionalprotocolI/O,includingconnectcaseusingcapturedpublishedstate",
+          "Exactly1observedpublication/1disconnect/1ownedclose acrossrepeatedcancel/disconnect",
+          "Closed device handle"
+        ],
+        "lint": {
+          "files": 12,
+          "errors": 0,
+          "warnings": 0
+        },
+        "types": {
+          "diagnostics": 0,
+          "command": "node_modules/.bin/tsc --noEmit --incremental false"
+        },
+        "logs": [
+          "targeted-tests.log",
+          "lint.log",
+          "types.log"
+        ]
+      },
+      "scope": {
+        "registryEdited": false,
+        "metadataEdited": false,
+        "publicDocsEdited": false,
+        "hardwareIO": false,
+        "vendorCodeExecuted": false,
+        "browserE2E": false
+      }
+    },
+    "6": {
+      "status": "integrated-and-targeted-verified",
+      "wave": 6,
+      "families": [
+        "Ninjutso",
+        "Pulsar V",
+        "Finalmouse",
+        "Nape"
+      ],
+      "regressionCases": 24,
+      "confirmedBaselineBugs": 16,
+      "validation": "Full Ninjutso/Finalmouse/Nape237/237 passed. Focused Pulsar11/11 passed (8 cancellation and3 existing cases). Extra branches exercise Ninjutso button/macro and Pulsar color/lighting write/no-op.",
+      "discardedObservations": "fixture-setup-error.log precedes valid baseline and only contains fixture naming failures; excluded from defect counts.",
+      "files": [
+        {
+          "path": "lib/protocols/ninjutso-session.ts",
+          "beforeSha256": "2609b55b645add106a474444568f90ba3cbcf24317bd472b05848e33780ca89c",
+          "afterSha256": "8f1fdefcdaf9ca03a957176e85f412b8b8ebecf854968cacfe6071fd7e81dcb3"
+        },
+        {
+          "path": "tests/hid-ninjutso.test.mjs",
+          "beforeSha256": "4fd294dae7c641757aaf8c08968a33b8669bff373c008a7341f09d899889b5aa",
+          "afterSha256": "4eaf49ba1a24c274d83f5f5967fca48485c486de7ddf283a0d48f709231012c0"
+        },
+        {
+          "path": "lib/protocols/pulsar-vmouse-session.ts",
+          "beforeSha256": "2d64a74f0c36cf6a394ace198e9691ab08d5c0d1967455af358d9d07f9449a46",
+          "afterSha256": "afea95a6d9c8e06bba545a9006a50fcf019fd430864536ee5dbab99d71177c54"
+        },
+        {
+          "path": "tests/hid-pulsar.test.mjs",
+          "beforeSha256": "dedaa1482a5c04bba69c831a67987e0108df1537af9ed356d173c4d6cc5e89d5",
+          "afterSha256": "0bb1cbe54198be435d43135ac8d1a3cd511cdb3e6aa055a1b79654323148794c"
+        },
+        {
+          "path": "lib/protocols/finalmouse-session.ts",
+          "beforeSha256": "a847509a6aec36df842db4a8672a37490ab2cbb913cee8827f78941d24675fe4",
+          "afterSha256": "876a03acd577dabdae16cbd398b502333fcd58e7127c307d25f268331f1ac9c7"
+        },
+        {
+          "path": "tests/hid-finalmouse.test.mjs",
+          "beforeSha256": "662a99abc298a5464708b8d91910b32e54fbe6822d859f06e9cbf7cf968dafe4",
+          "afterSha256": "6642e69569bdc516e420624cb799185d478ac07b768419e420d56bf21fa6ce85"
+        },
+        {
+          "path": "lib/protocols/nape-session.ts",
+          "beforeSha256": "ad3f1eb7b7578947fc4b1385b404abd197609f96d60deb847aefd935d938c0c3",
+          "afterSha256": "a2903cd15b4d6d98f26aea79c07e9c1af35b4cda458b0ee067a5d467a31162f0"
+        },
+        {
+          "path": "tests/hid-nape.test.mjs",
+          "beforeSha256": "e80ba3a0c08162365c62f4ba3964297ede2136975c212585427f1989a519f71c",
+          "afterSha256": "0f2606de7c2e20e7ee84d58afadaf5bbe00f79e8a4dc755169014681a902154c"
+        }
+      ],
+      "logs": [
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave6/baseline-tests.log",
+          "sha256": "fe586b665e187fecef2004ed87882da01f900fbb89fcc817f7ff22d2a67a9380",
+          "counts": {
+            "tests": 16,
+            "pass": 0,
+            "fail": 16,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave6/expanded-tests.log",
+          "sha256": "89d64fca9be38805603ffc5d69037a6d6a8a57cd11fa4a53809ebae209056e47",
+          "counts": {
+            "tests": 22,
+            "pass": 22,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave6/fixed-tests.log",
+          "sha256": "bb7a887cc1f42df9493089782e2d178053dc1c937d89c095c74bdc7585474b2b",
+          "counts": {
+            "tests": 16,
+            "pass": 16,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave6/fixture-setup-error.log",
+          "sha256": "1fba0a6ffc341e092e196c96cd5fb77340a7ad175210a16afae5ffca4b0b6106",
+          "counts": {
+            "tests": 16,
+            "pass": 0,
+            "fail": 16,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave6/full-three-family-tests.log",
+          "sha256": "d85b196245981dbf437a7597b17fa89f9b605e50ebec94cd151de5ddd9546478",
+          "counts": {
+            "tests": 237,
+            "pass": 237,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave6/lint.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "counts": {}
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave6/pulsar-focused-tests.log",
+          "sha256": "85e5eed3c48c8b66d1b5a153f49c294f823bb19c8a22da665c436553470083e4",
+          "counts": {
+            "tests": 11,
+            "pass": 11,
+            "fail": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "hardwareIO": false
+    }
+  },
+  "wave7": {
+    "validation": {
+      "baseline_observations": 26,
+      "reproduced_bad_paths": 22,
+      "koone_no_event_negative_controls": 4,
+      "new_regressions": 22,
+      "final_family_tests": 314,
+      "final_family_passed": 314,
+      "final_family_seconds": 47.413542375,
+      "typescript_exit": 0,
+      "eslint_exit": 0,
+      "eslint_existing_warning": "tests/hid-endgame-profile.test.mjs unused canDispatchHardwareWrite, present in preimage",
+      "koone_files_modified": false,
+      "released_files": 12,
+      "hardware": false,
+      "shared_or_public_files_modified": false
+    },
+    "files": [
+      {
+        "path": "lib/protocols/endgame-session.ts",
+        "before_sha256": "22bf38fc6ef1132e1befabfef0e3906f77afb175501704e991f6ed10e421fbc2",
+        "after_sha256": "8331c03c4228e079b559cb92f9888fcd7c69caef4f6820b5ffb4effc0224f8ee"
+      },
+      {
+        "path": "tests/hid-endgame.test.mjs",
+        "before_sha256": "dcb531d5bd8fd29b4bb39de9bff1d9a6c8186ec208d336837d9e3bd01a90f37a",
+        "after_sha256": "f22ec421480878fbdb8a28cfadbb6155bb75a2bb5a88a414ac46e0894619eca3"
+      },
+      {
+        "path": "lib/protocols/endgame-profile-session.ts",
+        "before_sha256": "09b2dba33141c0388f36401549ccfb3ad6550a60ca10aab04b45f8fe198f5105",
+        "after_sha256": "5c6cd59bcc42fdcc7ddb87edda7b4ba7db06204404bfcf123dcc98905ea014ca"
+      },
+      {
+        "path": "tests/hid-endgame-profile.test.mjs",
+        "before_sha256": "988983d3c676d0d70e5555bfb0721bc69b352a665439fc7fab35ec11aab55670",
+        "after_sha256": "7dc7c41d5d7a397e1ef29fcad70ae9f524252f238141a03d9014c648a66eccf3"
+      },
+      {
+        "path": "lib/protocols/gwolves-session.ts",
+        "before_sha256": "cc705860beac5a89e6d8c345af00e7095cf787c56e07b0671d883cc3205d9346",
+        "after_sha256": "9fec427aa6d8071ca1688d3c53088e7f24987f09ced21c1a6b76918c342ca892"
+      },
+      {
+        "path": "tests/hid-gwolves.test.mjs",
+        "before_sha256": "8de7e8e4062ed53690d842bf2a796c735c9f7ce61a1b28bcc48e51341e37bacd",
+        "after_sha256": "c9529454696774905fea7fa8789c0571770a3a2b7f62a7436d7613586bbe018f"
+      },
+      {
+        "path": "lib/protocols/gwolves-htm-session.ts",
+        "before_sha256": "ae6e87abb10fe8b78567a2dbf00b6211be67561cafb3e4c2095fbc6d42ea2a0f",
+        "after_sha256": "af8e898c5a744d89d01451733d40a98a25d4b3acf4ca975a6f458e89701e818c"
+      },
+      {
+        "path": "tests/hid-gwolves-htm.test.mjs",
+        "before_sha256": "d9a4eb4c94e18de55e8e0a6f80c7c6bbd18f1a83b735d25209675fcab3329dbc",
+        "after_sha256": "f1ff6446dd6cdda2fcac89f806f143a17fa59da4eb6737a0b01939ebc1cd1cab"
+      },
+      {
+        "path": "lib/protocols/steelseries-session.ts",
+        "before_sha256": "703e71006963109e7c065fa20e5e3eeedcbc9028aa376042787e8e1c412e04ed",
+        "after_sha256": "56f099cc819229b0ecd26a02e8ade8de61f8af1be2d49f7e4d042109f4e7912f"
+      },
+      {
+        "path": "tests/hid-steelseries.test.mjs",
+        "before_sha256": "f42f80aba0a83db3c1b679128bb7cd350fc272cd1b159c5b4fe6aea5f19e401e",
+        "after_sha256": "a3ce87268c9706c77d78ea4915a5663149e864d355b8faeaa484fa5e7c40d1cf"
+      },
+      {
+        "path": "lib/protocols/mchose-session.ts",
+        "before_sha256": "82d28cd8f6e31b563dc96d2f36495b8b750cc592cfd64b2af4160bdfeba48378",
+        "after_sha256": "c08fcefdad1a3a339d5e18853b5ebd6e1ae2e04b03ceb22c9e3ef8b0801ec475"
+      },
+      {
+        "path": "tests/hid-mchose.test.mjs",
+        "before_sha256": "368e8069f0ac247d4663df6b66c88d5a3ae3083c9b6685a178ba6999dc388a88",
+        "after_sha256": "e005a64b943c3faa17e5db626a4c1199ce46ec5d53968f599b1753a3af8c54e0"
+      }
+    ],
+    "logs": [
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave7/baseline-repros.log",
+        "sha256": "c7a19f587befbcd5233dbdfff1618e9689fa92fc22ed3c8c8ece61f3ee3cbc0a",
+        "counts": {
+          "tests": 26,
+          "pass": 26,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave7/family-suites-final.log",
+        "sha256": "2fc346c3171b3261ba767689e752981d0370804d635a165c30424c74ec7460d0",
+        "counts": {
+          "tests": 314,
+          "pass": 314,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave7/family-suites.log",
+        "sha256": "eacfb5dfb644fa466b5d491454659881f51fa4991a67f0b5041bc8bd67b60f33",
+        "counts": {
+          "tests": 350,
+          "pass": 349,
+          "fail": 1,
+          "skipped": 0
+        }
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave7/lint.log",
+        "sha256": "3bea6bd8e530974d393e059d0445b63f85df73c25c40c952dff944374622baff",
+        "counts": {}
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave7/targeted-publication.log",
+        "sha256": "b06a3f7d33f2004831d423c52b8b27945231e00127bb0d04ec8ef7721ee5f8af",
+        "counts": {
+          "tests": 22,
+          "pass": 22,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "path": ".mouselab-local/strengthen-goal-20261021/publication-audit-wave7/types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {}
+      }
+    ]
+  },
+  "releaseVerification": [
+    {
+      "wave": 4,
+      "files": 14,
+      "allReleaseHashesMatch": true
+    },
+    {
+      "wave": 5,
+      "files": 12,
+      "allReleaseHashesMatch": true
+    },
+    {
+      "wave": 7,
+      "files": 12,
+      "allReleaseHashesMatch": true
+    }
+  ],
+  "currentStaticInventory": [
+    {
+      "path": "lib/protocols/asus-session.ts",
+      "sha256": "837cad73d8456e46620ae36ba4a307aa752d771aaaa14ca0266ae70a51e9f96d",
+      "publicationSites": [
+        {
+          "line": 117,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Dev"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/aula-session.ts",
+      "sha256": "fe4d06eb5a5ace54619fca40c1fbb3b69dfeba578bfd87e8d17f3387c2c52adf",
+      "publicationSites": [
+        {
+          "line": 159,
+          "guardFollows": true,
+          "following": "this.check();return state;\n  }\n  connect():Promise<DeviceRuntimeState>{retu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/bequiet-info-session.ts",
+      "sha256": "bb21b22e3d6d8731cddd7d57e83f2df2616b04f28dda4e6b4e977b75520ce366",
+      "publicationSites": [
+        {
+          "line": 92,
+          "guardFollows": true,
+          "following": "this.check();return structuredClone(state);\n  }\n  connect():Promise<DeviceR"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/compx-session.ts",
+      "sha256": "fe4c5d87c3360571f072f265b7ab395c09158e7762c47ad7df89865d14c13cc7",
+      "publicationSites": [
+        {
+          "line": 327,
+          "guardFollows": true,
+          "following": "this.check();\n    return structuredClone(state);\n  }\n\n  private async class"
+        },
+        {
+          "line": 403,
+          "guardFollows": true,
+          "following": "this.check();return before;}\n      const expected=structuredClone(before);\n"
+        },
+        {
+          "line": 430,
+          "guardFollows": true,
+          "following": "this.check();return after;\n    });\n  }\n  private classicMacroBind(button:nu"
+        },
+        {
+          "line": 462,
+          "guardFollows": true,
+          "following": "this.check();return after;\n    });\n  }\n\n  private async macroOperation(oper"
+        },
+        {
+          "line": 564,
+          "guardFollows": true,
+          "following": "this.check();return before;\n      }\n      const expected=structuredClone(be"
+        },
+        {
+          "line": 602,
+          "guardFollows": true,
+          "following": "this.check();return after;\n    });\n  }\n  setMacro(slot:number,events:Device"
+        },
+        {
+          "line": 636,
+          "guardFollows": true,
+          "following": "this.check();return after;\n    });\n  }\n  private async readAdvanced(profile"
+        },
+        {
+          "line": 834,
+          "guardFollows": true,
+          "following": "this.check();\n        return before;\n      }\n      await this.verifyReceive"
+        },
+        {
+          "line": 844,
+          "guardFollows": true,
+          "following": "this.check();\n      return after;\n    });\n  }\n  // Structured operations us"
+        },
+        {
+          "line": 872,
+          "guardFollows": true,
+          "following": "this.check();return after;\n      }\n      this.state=structuredClone(before)"
+        },
+        {
+          "line": 874,
+          "guardFollows": true,
+          "following": "this.check();return before;\n    });\n  }\n  setDpiTable(stages:{x:number;y:nu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/corsair-session.ts",
+      "sha256": "0032aa0c8bd98401ed88cf7554b4ed22caa22afbc943e4025d38cd799f5ffce5",
+      "publicationSites": [
+        {
+          "line": 121,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Dev"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/darmoshark-session.ts",
+      "sha256": "0386d0e5580ea729d268917f245a4ae215e6c63e22e57606ed1f3405636d89e1",
+      "publicationSites": [
+        {
+          "line": 247,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Dev"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/eeprom16-session.ts",
+      "sha256": "27bce3db78b8b91e7039bf38e259ec7342e48b4ecaf87e37d0180dee1013bf25",
+      "publicationSites": [
+        {
+          "line": 258,
+          "guardFollows": true,
+          "following": "this.check();return structuredClone(state);\n  }\n  connect():Promise<DeviceR"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/endgame-profile-session.ts",
+      "sha256": "5c6cd59bcc42fdcc7ddb87edda7b4ba7db06204404bfcf123dcc98905ea014ca",
+      "publicationSites": [
+        {
+          "line": 147,
+          "guardFollows": true,
+          "following": "this.check();\n    return structuredClone(state);\n  }\n  connect():Promise<De"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/endgame-session.ts",
+      "sha256": "8331c03c4228e079b559cb92f9888fcd7c69caef4f6820b5ffb4effc0224f8ee",
+      "publicationSites": [
+        {
+          "line": 219,
+          "guardFollows": true,
+          "following": "this.connected();\n    return structuredClone(state);\n  }\n\n  connect():Promi"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/finalmouse-session.ts",
+      "sha256": "876a03acd577dabdae16cbd398b502333fcd58e7127c307d25f268331f1ac9c7",
+      "publicationSites": [
+        {
+          "line": 380,
+          "guardFollows": true,
+          "following": "this.check();\n    return structuredClone(state);\n  }\n\n  connect():Promise<F"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/glorious-session.ts",
+      "sha256": "e95af6a454ef4ceae6889a379b7a7548c902bf30904ebfc36d7241edece84bdd",
+      "publicationSites": [
+        {
+          "line": 114,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Dev"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/glorious-v2pro-session.ts",
+      "sha256": "2a92f4639af263a5debac1517986de091ed34e257856b00b2c89a8a3e853deed",
+      "publicationSites": [
+        {
+          "line": 80,
+          "guardFollows": true,
+          "following": "this.check();return state;\n  }\n  connect():Promise<DeviceRuntimeState>{retu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/gwolves-htm-session.ts",
+      "sha256": "af8e898c5a744d89d01451733d40a98a25d4b3acf4ca975a6f458e89701e818c",
+      "publicationSites": [
+        {
+          "line": 123,
+          "guardFollows": true,
+          "following": "this.check();return state;\n  }\n  connect():Promise<DeviceRuntimeState>{retu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/gwolves-session.ts",
+      "sha256": "9fec427aa6d8071ca1688d3c53088e7f24987f09ced21c1a6b76918c342ca892",
+      "publicationSites": [
+        {
+          "line": 190,
+          "guardFollows": true,
+          "following": "this.connected(); return structuredClone(state);\n  }\n  connect():Promise<Gw"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/incott-session.ts",
+      "sha256": "d50512a08e8b38a924f83ca379dc322c52dfd835e8a2f66151ad2a82a9f26169",
+      "publicationSites": [
+        {
+          "line": 203,
+          "guardFollows": true,
+          "following": "this.check();return state;\n  }\n  connect():Promise<DeviceRuntimeState>{retu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/inzone-info-session.ts",
+      "sha256": "cc79682f727e062a8308e7e64dbf5de0c69ef1374fa14f5f6729cac8cfa0eebc",
+      "publicationSites": [
+        {
+          "line": 117,
+          "guardFollows": true,
+          "following": "this.check();return state;\n  }\n  connect():Promise<DeviceRuntimeState>{retu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/keychron-session.ts",
+      "sha256": "e5f08558425dc253093ddd83d627db68be549391200adcc324f2c8da9c4280e2",
+      "publicationSites": [
+        {
+          "line": 208,
+          "guardFollows": true,
+          "following": "this.check();return structuredClone(state);\n  }\n  connect():Promise<DeviceR"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/koone-session.ts",
+      "sha256": "3dacc69a60a7661a89154bd478e9c0579f2b3be31774a625b2487942fce101e4",
+      "publicationSites": []
+    },
+    {
+      "path": "lib/protocols/ksnake-session.ts",
+      "sha256": "2a3a6a43875258ba46eac2d0cbf8c08efb6083e49d902f747a19fb207cab3ee6",
+      "publicationSites": [
+        {
+          "line": 161,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  private async refresh"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/mchose-session.ts",
+      "sha256": "c08fcefdad1a3a339d5e18853b5ebd6e1ae2e04b03ceb22c9e3ef8b0801ec475",
+      "publicationSites": [
+        {
+          "line": 199,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  private validDpi(valu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/moddomouse-native-session.ts",
+      "sha256": "352d0002d391c336f63b29a45eff16aa66fcbc71a46e21c93a8c1bead1690b09",
+      "publicationSites": [
+        {
+          "line": 168,
+          "guardFollows": true,
+          "following": "this.connected(); return structuredClone(state);\n  }\n  connect(): Promise<D"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/nape-session.ts",
+      "sha256": "a2903cd15b4d6d98f26aea79c07e9c1af35b4cda458b0ee067a5d467a31162f0",
+      "publicationSites": [
+        {
+          "line": 293,
+          "guardFollows": true,
+          "following": "this.check();\n    return structuredClone(state);\n  }\n\n  connect():Promise<N"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/ninjutso-session.ts",
+      "sha256": "8f1fdefcdaf9ca03a957176e85f412b8b8ebecf854968cacfe6071fd7e81dcb3",
+      "publicationSites": [
+        {
+          "line": 266,
+          "guardFollows": true,
+          "following": "this.check();\n    }\n    return snapshot;\n  }\n  connect():Promise<DeviceRunt"
+        },
+        {
+          "line": 310,
+          "guardFollows": true,
+          "following": "this.check();\n        return before.state;\n      }\n      const expected=str"
+        },
+        {
+          "line": 336,
+          "guardFollows": true,
+          "following": "this.check();return after.state;\n    });\n  }\n  setDpi(value:number,consent?"
+        },
+        {
+          "line": 369,
+          "guardFollows": true,
+          "following": "this.check();return before.state;\n      }\n      const expected=structuredCl"
+        },
+        {
+          "line": 386,
+          "guardFollows": true,
+          "following": "this.check();return after.state;\n    });\n  }\n  setButtonAction(button:numbe"
+        },
+        {
+          "line": 421,
+          "guardFollows": true,
+          "following": "this.check();return before.state;\n      }\n      const expected=structuredCl"
+        },
+        {
+          "line": 441,
+          "guardFollows": true,
+          "following": "this.check();return after.state;\n    });\n  }\n  setMacro(slot:number,events:"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/pulsar-cmouse-session.ts",
+      "sha256": "014000d685dc90bf06661d52caa45dd5a5f8381f7ba1b49ae9c26ec130673bbc",
+      "publicationSites": [
+        {
+          "line": 176,
+          "guardFollows": true,
+          "following": "this.check();return structuredClone(this.state);\n  }\n  connect():Promise<Pu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/pulsar-vmouse-session.ts",
+      "sha256": "afea95a6d9c8e06bba545a9006a50fcf019fd430864536ee5dbab99d71177c54",
+      "publicationSites": [
+        {
+          "line": 474,
+          "guardFollows": true,
+          "following": "this.check();\n    }\n    return structuredClone(state);\n  }\n  read(): Promis"
+        },
+        {
+          "line": 524,
+          "guardFollows": true,
+          "following": "this.check();\n        return before;\n      }\n      const expected=structure"
+        },
+        {
+          "line": 565,
+          "guardFollows": true,
+          "following": "this.check();return after;\n    });\n  }\n  setDpi(value:number,consent?:{conf"
+        },
+        {
+          "line": 615,
+          "guardFollows": true,
+          "following": "this.check();return after;\n      }\n      this.state=structuredClone(before)"
+        },
+        {
+          "line": 617,
+          "guardFollows": true,
+          "following": "this.check();return before;\n    });\n  }\n\n  setDpiColor(stage:number,values:"
+        },
+        {
+          "line": 631,
+          "guardFollows": true,
+          "following": "this.check();return before;\n      }\n      const expected=structuredClone(be"
+        },
+        {
+          "line": 637,
+          "guardFollows": true,
+          "following": "this.check();return after;\n    });\n  }\n\n  cancel(): void {\n    this.fail(ne"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/pwnage-session.ts",
+      "sha256": "0420370110d8dcf1c715aff12223578ad118541c89c00118454d06d6b9d8698f",
+      "publicationSites": [
+        {
+          "line": 188,
+          "guardFollows": true,
+          "following": "this.check();return state;\n  }\n  connect():Promise<DeviceRuntimeState>{retu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/rapoo-session.ts",
+      "sha256": "74d5ae1b2e7de8831d31684f0166070c986062f92763604c32577f3ba6f9e4f4",
+      "publicationSites": [
+        {
+          "line": 161,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Dev"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/razer-session.ts",
+      "sha256": "a4bf2da05288d5b7441c0812afb6bf0b73569d9d54d940d9ad2f377fb9d13f00",
+      "publicationSites": [
+        {
+          "line": 256,
+          "guardFollows": true,
+          "following": "this.check();\n    return structuredClone(state);\n  }\n\n  private async famil"
+        },
+        {
+          "line": 371,
+          "guardFollows": true,
+          "following": "this.check();\n    return structuredClone(state);\n  }\n\n  private smartTracki"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/roccat-session.ts",
+      "sha256": "fd2d17d9176ef922c778f7ee6b373b9028debba0d14063be0bb577ed9d0ad42f",
+      "publicationSites": [
+        {
+          "line": 216,
+          "guardFollows": true,
+          "following": "this.connected(); return state;\n  }\n  connect(): Promise<DeviceRuntimeState"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/runtime.ts",
+      "sha256": "caec61525c349660cdf48e7be7303311d54cbb8955644ba6eecc3c2fae42f410",
+      "publicationSites": [
+        {
+          "line": 250,
+          "guardFollows": true,
+          "following": "this.check();\n    return structuredClone(state);\n  }\n\n  private async featu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/scyrox-session.ts",
+      "sha256": "6d04b02e0e67023eb20fa8fa45f5d0a367e66406d5e36e6b3055ca98ecfa785e",
+      "publicationSites": [
+        {
+          "line": 244,
+          "guardFollows": true,
+          "following": "this.check(); return structuredClone(state);\n  }\n  connect(): Promise<Devic"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/steelseries-aerox-session.ts",
+      "sha256": "6facd2b66c4ab14d1aee2fb7169439d647e36890b3473934eaa98985d11510f6",
+      "publicationSites": [
+        {
+          "line": 214,
+          "guardFollows": true,
+          "following": "this.connected();\n    return structuredClone(state);\n  }\n  connect(): Promi"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-mini-session.ts",
+      "sha256": "2eae8d643d90d6d858640dcdd7a21dae772a8621a71cb336289d7f6ab5ca195b",
+      "publicationSites": [
+        {
+          "line": 223,
+          "guardFollows": true,
+          "following": "this.connected();\n    return structuredClone(state);\n  }\n  connect(): Promi"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-plus-session.ts",
+      "sha256": "264a881251923333c8ec5ca6c35b4bd2f27e672e220ccb6b279a388521efd8b7",
+      "publicationSites": [
+        {
+          "line": 215,
+          "guardFollows": true,
+          "following": "this.connected();\n    return structuredClone(state);\n  }\n  connect(): Promi"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/steelseries-prime-wired-session.ts",
+      "sha256": "296a923eadca363bd54117020e4f2184343636362ec4c5e0e00f5ec55d237931",
+      "publicationSites": [
+        {
+          "line": 215,
+          "guardFollows": true,
+          "following": "this.connected();\n    return structuredClone(state);\n  }\n  connect(): Promi"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/steelseries-rival3-gen2-session.ts",
+      "sha256": "0f5bdd526f86f1da620242d723602cb35ce406655717a61542b1fe5da03c202f",
+      "publicationSites": [
+        {
+          "line": 223,
+          "guardFollows": true,
+          "following": "this.connected();\n    return structuredClone(state);\n  }\n  connect(): Promi"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/steelseries-rival310-session.ts",
+      "sha256": "5c3478c6fdd048452db1480b665a4e2020f64a1d0c6d377124e1f99a1572d209",
+      "publicationSites": [
+        {
+          "line": 121,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Dev"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/steelseries-rival5-session.ts",
+      "sha256": "9f0c0d546ad64fb0e88ddaa2e1090f3311be72d0b66fec5a7c256f1ac6ce35c6",
+      "publicationSites": [
+        {
+          "line": 230,
+          "guardFollows": true,
+          "following": "this.connected();\n    return structuredClone(state);\n  }\n  connect(): Promi"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/steelseries-sensei310-session.ts",
+      "sha256": "20e6a323e84fb9c8a95e0d5121ae29c6b2a30409855e21534f1207c9d31972fc",
+      "publicationSites": [
+        {
+          "line": 121,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Dev"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/steelseries-session.ts",
+      "sha256": "56f099cc819229b0ecd26a02e8ade8de61f8af1be2d49f7e4d042109f4e7912f",
+      "publicationSites": [
+        {
+          "line": 138,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Ste"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/valkyrie-session.ts",
+      "sha256": "76b87fa7ba68385bdfe1606bcca7574cf4789d2ac488199b1bc6a5d739a77ade",
+      "publicationSites": [
+        {
+          "line": 117,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Dev"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/wallhack-info-session.ts",
+      "sha256": "0b9907c346fd6ca09d03bf759b5e411e5d4e362e17ff6feae2579975538a12fe",
+      "publicationSites": [
+        {
+          "line": 116,
+          "guardFollows": true,
+          "following": "this.check();return state;\n  }\n  connect():Promise<DeviceRuntimeState>{retu"
+        }
+      ]
+    },
+    {
+      "path": "lib/protocols/zaunkoenig-session.ts",
+      "sha256": "000067263b355d5dacb784ec25723c1b451b3004d1884e41c56331c668cf93a3",
+      "publicationSites": [
+        {
+          "line": 115,
+          "guardFollows": true,
+          "following": "this.connected();return structuredClone(state);\n  }\n  connect():Promise<Dev"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Source-derived synthetic transport tests; no physical HID or vendor code execution.",
+    "No device commands, firmware scope or timing policy added by cancellation fix.",
+    "Cancellation cannot retract commands already sent before the listener ran.",
+    "65 static sites do not prove every branch or every device; targeted behavior tests and prior full runs have distinct scopes.",
+    "Whole-project wave5 passed with7737 application/service tests,35 Python tests and1136 frozen inputs unchanged; see project-strengthening artifact."
+  ],
+  "hardwareIO": false,
+  "wholeProjectValidation": {
+    "kind": "whole-project-verify-with-isolated-real-postgresql",
+    "startedAt": "2026-10-21T10:24:01.453Z",
+    "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+    "steps": [
+      {
+        "name": "version",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "initdb",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "start",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "integration",
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "name": "stop",
+        "exitCode": 0,
+        "signal": null
+      }
+    ],
+    "passed": true,
+    "stopped": true,
+    "removed": true,
+    "manifestFiles": 1136,
+    "changedFiles": [],
+    "manifestUnchanged": true,
+    "finishedAt": "2026-10-21T10:38:36.366Z",
+    "testCounts": {
+      "tests": 7737,
+      "pass": 7737,
+      "fail": 0,
+      "skipped": 0
+    },
+    "offlinePythonTests": {
+      "pass": 35,
+      "fail": 0
+    },
+    "lint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 18,
+      "log": ".mouselab-local/strengthen-goal-20261021/full-verify-wave5/lint.log"
+    }
+  },
+  "independentAudit": {
+    "status": "review-complete-no-concrete-finding",
+    "scope": "Independent read-only audit; tasklocal files only; no production/tests/public/generated modifications.",
+    "static": {
+      "registeredDrivers": 43,
+      "adapterIds": 49,
+      "returnedFactoryClasses": 43,
+      "factorySources": 43,
+      "statechangePublications": 65,
+      "publicConnectReadSetGetRawMethodsInspected": 401,
+      "inventoryCoverage": "Independent AST registry reconstruction and whole-module event scan exactly match supplied65publication line entries; no missing/extra registered source or line drift.",
+      "aliases": "No dispatchEvent extraction/bracket aliases, dynamic direct event names or public arrow method bindings in registered factory sources.",
+      "conditionalGuard": [
+        {
+          "path": "lib/protocols/compx-session.ts",
+          "line": 327,
+          "guard": "this.check();"
+        }
+      ],
+      "ownTerminalGuards": "All43check() bodies first test and throw their own terminalError field. Each cancel constructs Error and calls own end/stop/fail, which is the sole assignment to that same field. Every65statechange path has immediate check or connected→check, including post-if guard.",
+      "cache": "Local syntax/control-flow review of401public methods found no unguarded direct cached-state/empty success return;2getRawSnapshot methods explicitlycheck. Publicmethods route through guarded queue/private helpers or reject; MCHOSE structured bridge separately replayed.",
+      "relativeValueImportClosureFiles": 144,
+      "additionalStatechangeSources": [],
+      "otherImportedEvent": "write-progress.ts emits writephasechange only; it is not a missed statechange publication.",
+      "hashRecheck": "All144relativevalueclosurefiles,registry,suppliedinventory and3fixtureorigins unchanged afterreplays."
+    },
+    "behavior": {
+      "status": "pass",
+      "paths": [
+        {
+          "path": "MCHOSE public setDpiStage structured-result wrapper",
+          "status": "pass",
+          "rejectedAfterPublicationCancel": true,
+          "terminalExtraIO": 0,
+          "events": 1,
+          "disconnects": 1,
+          "ownedCloses": 1
+        },
+        {
+          "path": "KOONE event-free connect/read/no-op",
+          "status": "negative-control-pass",
+          "normalSuccessWithoutSubscriberCancellation": true,
+          "statechangeEvents": 0,
+          "manualCancelThenTerminalExtraIO": 0,
+          "ownedCloses": 1
+        },
+        {
+          "path": "ROCCAT nondispatching same-image no-op",
+          "status": "negative-control-pass",
+          "normalSuccessWithoutSubscriberCancellation": true,
+          "statechangeEvents": 0,
+          "manualCancelThenTerminalExtraIO": 0,
+          "ownedCloses": 1
+        }
+      ],
+      "fixtureKind": "Existing source-derived synthetic fixtures copied/extracted into tasklocal file; no hardware",
+      "pacing": "Only isolated20/100ms waits shortened;1000ms deadlines unchanged",
+      "productionEdits": false,
+      "hardwareIO": false,
+      "browserE2E": false
+    },
+    "findings": [],
+    "limitations": [
+      "Static matching, local guard-chain/control-flow evidence and3focused behavioral replays are distinguished; this is not exhaustive behavioral proof across43families/models.",
+      "No-event KOONE paths and nondispatchingROCCAT no-op can fulfill normally because subscribercancel did not happen. Explicitmanualcancel then rejectsconnect/read/write with0I/O in both replays.",
+      "No physicalHID/vendorcode/firmware execution, browser/E2E, external writes or fullsuite rerun.",
+      "A statechange event already emitted before cancellation is not undone; scope is completion semantics and terminal followup, not atomic event delivery."
+    ],
+    "files": {
+      "registryAST": "ast-inventory.json",
+      "guardFlow": "flow-review.json",
+      "importClosure": "import-closure.json",
+      "focusedReplay": "replay-result.json",
+      "fixtureProvenance": "fixture-provenance.json"
+    }
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-14",
+  "scope": "Static native REA of exact MCHOSE A5 V3 Pro V0004; source download/hash validation only, no firmware/vendor execution, physical HID, flashing, production or test edits",
+  "source": {
+    "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/mchose/b789c526ecd0-A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+    "bytes": 276692,
+    "sha256": "0fbaccbbfbdeb9f8b36425aca2b334264302b594e411c4ae72c8648b9c3ec987"
+  },
+  "sourceProvenance": {
+    "schemaVersion": 1,
+    "observedAt": "2026-10-15T00:11:26.734721+00:00",
+    "scope": "Read-only source and model provenance; original historical binary unchanged; no firmware/vendor code execution.",
+    "conclusion": "Historical successful official download and fresh HTTPS body are byte-identical to selected retained original; decoded official configuration explicitly associates it with MCHOSE A5 V3 Pro mouse main version4.",
+    "historicalBinary": {
+      "path": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/mainstream-drivers-20260911/gaming-brands/web/mchose/b789c526ecd0-A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+      "bytes": 276692,
+      "sha256": "0fbaccbbfbdeb9f8b36425aca2b334264302b594e411c4ae72c8648b9c3ec987",
+      "manifestPath": "output/reviews/mainstream-driver-library-20260911/gaming-brands/manifest.json",
+      "manifestSha256": "7d1e6e435ae13e5efdd0c7293d5eeddc8a049bc44830cc6a15a1ca13972540ee",
+      "jsonPointer": "/artifacts/2405",
+      "sourceObservation": {
+        "brand": "MCHOSE",
+        "url": "https://cdn.mchose.com.cn/configCenter/static/binaries/A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+        "sourceUrl": "https://cdn.mchose.com.cn/configCenter/custom/newMouseConfig.json",
+        "kind": "web-firmware",
+        "label": "MCHOSE A5 V3 Pro Mouse_Main",
+        "models": [
+          "MCHOSE A5 V3 Pro"
+        ],
+        "modelsEvidence": "Mouse_Main",
+        "connectionForms": [
+          "mouse"
+        ],
+        "originalUrl": "https://cdn.mchose.com.cn/configCenter/static/binaries/A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+        "fetchedAt": "2026-09-11T04:59:31.152897+00:00",
+        "version": null,
+        "httpStatus": 200,
+        "finalUrl": "https://cdn.mchose.com.cn/configCenter/static/binaries/A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+        "contentType": "application/octet-stream",
+        "status": "downloaded",
+        "error": "08 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:11 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:12 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:13 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:14 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:15 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:16 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:17 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:18 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:19 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:20 --:--:--     0\ncurl: (28) SSL connection timeout\n",
+        "absolutePath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/mainstream-drivers-20260911/gaming-brands/web/mchose/b789c526ecd0-A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+        "path": "web/mchose/b789c526ecd0-A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+        "bytes": 276692,
+        "sha256": "0fbaccbbfbdeb9f8b36425aca2b334264302b594e411c4ae72c8648b9c3ec987",
+        "magic": null,
+        "hashVerified": true
+      },
+      "earlierFailureJsonPointers": [
+        "/artifacts/2318"
+      ]
+    },
+    "officialModelAssociation": {
+      "modelKey": "MCHOSE A5 V3 Pro",
+      "modelEntry": {
+        "Mouse_Version": 4,
+        "Mouse_Main": "configCenter/static/binaries/A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+        "Mouse_Sub": "configCenter/static/binaries/A5V3Pro_Mouse_Sub_V0004_xq75fwohn19u80o8.bin",
+        "Dongle_Version": 6,
+        "Dongle_Main": "configCenter/static/binaries/Mchose_Dongle_Main_V0006_0l241tvam259pzly.bin",
+        "Dongle_Sub": "configCenter/static/binaries/Mchose_Dongle_Sub_V0006_vef43frqhr5xyd63.bin",
+        "Dongle_Version_Low": 6,
+        "Dongle_Main_Low": "configCenter/static/binaries/MCHOSE_DONGLE_MAIN_V0006_0l241tvam259pzly.bin",
+        "Dongle_Sub_Low": "configCenter/static/binaries/Mchose_Dongle_Sub_564C_V0006_bqyzbccqdgdojn12.bin"
+      },
+      "configUrl": "https://cdn.mchose.com.cn/configCenter/custom/newMouseConfig.json",
+      "compressedConfigPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/driver-downloads-20260910/web/mchose/e37eb2bdd64b2651.json",
+      "compressedConfigBytes": 1169,
+      "compressedConfigSha256": "e37eb2bdd64b26515acf82bb386f58edeeb6e14888c7f4311f6ee026817045e2",
+      "configSourceManifestJsonPointer": "/artifacts/2249",
+      "configSourceObservation": {
+        "brand": "MCHOSE",
+        "url": "https://cdn.mchose.com.cn/configCenter/custom/newMouseConfig.json",
+        "sourceUrl": "https://www.mchose.com.cn/",
+        "parentUrl": "https://www.mchose.com.cn/assets/main-BOxn0A4h.js",
+        "kind": "web-device-table",
+        "label": "official mouse configuration newMouseConfig",
+        "originalUrl": "https://cdn.mchose.com.cn/configCenter/custom/newMouseConfig.json",
+        "fetchedAt": "2026-09-11T04:51:13.756206+00:00",
+        "connectionForms": [
+          "not established by acquisition"
+        ],
+        "version": null,
+        "bytes": 1169,
+        "sha256": "e37eb2bdd64b26515acf82bb386f58edeeb6e14888c7f4311f6ee026817045e2",
+        "finalUrl": "https://cdn.mchose.com.cn/configCenter/custom/newMouseConfig.json",
+        "contentType": "application/json",
+        "magic": null,
+        "status": "reused-verified",
+        "absolutePath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/driver-downloads-20260910/web/mchose/e37eb2bdd64b2651.json",
+        "path": "../../driver-downloads-20260910/web/mchose/e37eb2bdd64b2651.json",
+        "reusedFrom": "web/manifest.json",
+        "hashVerified": true
+      },
+      "transformation": "JSON.__compressBase64__ -> base64 decode -> ZIP member data.json; independently performed without executing vendor JavaScript",
+      "decodedConfigPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/mainstream-drivers-20260911/gaming-brands/web/mchose/newMouseConfig.decoded.json",
+      "decodedConfigBytes": 6163,
+      "decodedConfigSha256": "ef6bdc0c14a187b2ade44ef26a1c987fd296f455c0a02c21e7d229b8d5887903",
+      "byteIdenticalToSavedDecodedConfig": true,
+      "resolvedMouseMainUrl": "https://cdn.mchose.com.cn/configCenter/static/binaries/A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin"
+    },
+    "freshFetch": {
+      "url": "https://cdn.mchose.com.cn/configCenter/static/binaries/A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+      "effectiveUrl": "https://cdn.mchose.com.cn/configCenter/static/binaries/A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+      "httpStatus": 200,
+      "contentType": "application/octet-stream",
+      "tlsCertificateVerificationResult": 0,
+      "bodyPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round2-20261014/mchose/source-fresh.bin",
+      "bytes": 276692,
+      "sha256": "0fbaccbbfbdeb9f8b36425aca2b334264302b594e411c4ae72c8648b9c3ec987",
+      "byteIdenticalToHistoricalOriginal": true,
+      "headersPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round2-20261014/mchose/source-fresh.headers",
+      "headersSha256": "90b767778c5b5c897d03a1ae7b90401c3961df34d293f569637a432f57d2d24f",
+      "transferMetadataPath": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round2-20261014/mchose/source-fresh.transfer.json",
+      "transferMetadataSha256": "d504418f1128da6318272a835fcd8b35adb01009ee751a8eec31e8527622e3d6",
+      "responseDateHeader": "Thu, 15 Oct 2026 00:10:59 GMT",
+      "method": "curl --fail --location --connect-timeout15 --max-time60; no TLS verification bypass"
+    },
+    "limits": [
+      "Historical success row retains an old SSL timeout error string copied from the earlier failed seed; its downloaded status, HTTP200, retained file hash, and fresh exact body verification independently establish success.",
+      "No inference that all same-name/config variants share firmware; exact Mouse_Main entry only.",
+      "No native firmware behavior, device compatibility, hardware execution, HID, flashing, or release-date verification performed.",
+      "Fresh matching CDN body proves current byte availability at observation time, not historical server signing or the original acquisition transport beyond retained manifest."
+    ]
+  },
+  "sourceProvenanceFile": {
+    "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/source-provenance.json",
+    "bytes": 8370,
+    "sha256": "e0a56020b1a2727e2abd1479729f9f609f68ce67a4818008178ace63524d2ce0"
+  },
+  "analysisWrapper": {
+    "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/mainstream-drivers-20260911/gaming-brands/web/mchose/b789c526ecd0-A5V3Pro_Mouse_Main_V0004_s5s9r5k1t6pu37v6.bin",
+    "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round2-20261014/mchose/a5v3pro-base10000.elf",
+    "inputSha256": "0fbaccbbfbdeb9f8b36425aca2b334264302b594e411c4ae72c8648b9c3ec987",
+    "outputSha256": "d516c8b6db031e821352e31fa6972e538c5166c19da56ef9dc6d0420f30f3a91",
+    "payloadBytes": 276692,
+    "payloadFileOffset": 4096,
+    "runtimeBase": "0x10000",
+    "entry": "0x2d395",
+    "architecture": "ARM little-endian Thumb, caller-supplied",
+    "sourcePayloadUnchanged": true,
+    "sourceSymbolsRecovered": false,
+    "vectorDerivedSymbols": 1,
+    "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/cortex-m33-metadata.o",
+    "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+    "limitations": [
+      "Derived analysis container, not original firmware format",
+      "RAM and peripheral memory are not mapped",
+      "Entry/vector symbols are analyst annotations",
+      "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+    ]
+  },
+  "wrapperValidation": {
+    "originalBytesPreserved": true,
+    "vectorFileOffset": "0x800",
+    "initialSP": "0x200101b8",
+    "resetVector": "0x2d395",
+    "nativeVTOR": "0x10800",
+    "provider": "Ghidra12.1.2",
+    "language": "ARM:LE:32:v8-m",
+    "rejectedBase": "0x21000"
+  },
+  "reaRecords": [
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x1f2a4.json",
+      "bytes": 153187,
+      "sha256": "9f14835f97a6dda9aa1b1df5ec98dcd7e93f086f18f4354c4f8a1272124a859d",
+      "evidenceId": "ev_297a80ede0ae5f2ba9aab8fef88f8a8b0c67bd947716d4d93f3ca806d6abfb17",
+      "procedure": "0x1f2a4",
+      "requestedProcedure": "0x1f2a4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x23184.json",
+      "bytes": 424105,
+      "sha256": "250ee396c36d88fe690198486ea412f0db079d03250de389957fda030258990a",
+      "evidenceId": "ev_85e44360d153966a8226552612032bb129cb48bc05703e078905bbeb09ddf85f",
+      "procedure": "0x23184",
+      "requestedProcedure": "0x23184"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x23e68.json",
+      "bytes": 84737,
+      "sha256": "69b1da96cab58223ef13c176fd028073934a3e0f6c5bc9e4b9c7ba3b1d0ed33c",
+      "evidenceId": "ev_dd16ea470b39116d081ba7b89e0206b6bef1e092a41b21133648303372a0ef3e",
+      "procedure": "0x23e68",
+      "requestedProcedure": "0x23e68"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x24334.json",
+      "bytes": 117673,
+      "sha256": "6506a1f0bfee7ab928d3f58ac2c89365a4758fda66010aba2392495d4b7b2c8f",
+      "evidenceId": "ev_cb7d16b6a1f2b5963520d8c81ed0ed65b2c33fab7482f92228e4d01a404c5875",
+      "procedure": "0x24334",
+      "requestedProcedure": "0x24334"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x2469c.json",
+      "bytes": 264481,
+      "sha256": "dbfdff20b32062dd2e74fce7ffba561d0732db8ab61f5fad8eee2b240ec18564",
+      "evidenceId": "ev_cfd820d0847a44e1667d09df9aefe86d13c2a1d2eff1606262f575a386467b4c",
+      "procedure": "0x2469c",
+      "requestedProcedure": "0x2469c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x2469e.json",
+      "bytes": 264481,
+      "sha256": "b5506d74747d1ed8bc380a922f2896d5c0551849105ca7a21fcfa2602e64799c",
+      "evidenceId": "ev_eaf5a4024a5a1d942b6a117ec687191c354e3a44f7fe6215e0d072190ab1960f",
+      "procedure": "0x2469c",
+      "requestedProcedure": "0x2469e"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x24714.json",
+      "bytes": 97881,
+      "sha256": "329534960fea694ace82b467f2eaf69706a8dee8577dc76ad734fc5b805dcc41",
+      "evidenceId": "ev_d382cd679d15ffa01e03b28e24bce5d1bfb93737c3cb11a1f0f8d0466edbc129",
+      "procedure": "0x24714",
+      "requestedProcedure": "0x24714"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x2490c.json",
+      "bytes": 166927,
+      "sha256": "ac5c49b3f98ce538d48172701233277aa0d7bf37e7eceff4a9c526598c0362cf",
+      "evidenceId": "ev_6c35a1d9cfa7a47f72cf91d7ef350f5ef3645de0875becdc7fda29947d519c42",
+      "procedure": "0x2490c",
+      "requestedProcedure": "0x2490c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x24974.json",
+      "bytes": 614741,
+      "sha256": "fd1425c6d1a774208841465d46b54fa2ce79bf050092dc69edf4386d7e8b82db",
+      "evidenceId": "ev_3c0a23f958da5eca6179a2b83f0971ee784b3cf2fc7ad8d3497fbe23e37e1e1f",
+      "procedure": "0x24974",
+      "requestedProcedure": "0x24974"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x24a80.json",
+      "bytes": 64945,
+      "sha256": "18f86f4d0f09152b1632667287cc04b8f441db693bfe31a5f34bf9455a4a5583",
+      "evidenceId": "ev_4325b5cc4a252c43e5e544d83a327aafeb8f6fcec79b929659c323232762fbe0",
+      "procedure": "0x24a80",
+      "requestedProcedure": "0x24a80"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x24aec.json",
+      "bytes": 207911,
+      "sha256": "98412333d5b5e76131902e7511208c211c5fb6d131e787793ec22887ce515641",
+      "evidenceId": "ev_4a9f1ddf493534ce0958c837001f74407e17421446b81c9330807640840df36d",
+      "procedure": "0x24aec",
+      "requestedProcedure": "0x24aec"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x24b6c.json",
+      "bytes": 281037,
+      "sha256": "320fe439f8b3a0ac9a472dd213cd0904002cd58c851f19328b5e358b96e69fa5",
+      "evidenceId": "ev_4a96d06322989913cb08f5eaa4e274aa50b477034e62b26ebbedb9b707915c97",
+      "procedure": "0x24b6c",
+      "requestedProcedure": "0x24b6c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x24be0.json",
+      "bytes": 98255,
+      "sha256": "26a6b4f3e3a4301d99f59fd0ec88cdaa205b3abccbb7272a7f0f66a2ad5c4cf5",
+      "evidenceId": "ev_8342d88f29a06b83be22aaa69f81986ec4c61b87f4a23113851662b18778f3fc",
+      "procedure": "0x24be0",
+      "requestedProcedure": "0x24be0"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x24c04.json",
+      "bytes": 729977,
+      "sha256": "398d9832752fd17ee509f5f63509715fd2e3784dfd663c45d848e906b7ad49bf",
+      "evidenceId": "ev_47199f46f828309c49785a9631ba22d71e399fe4ccc2ecc2ed7e5b43caabfbbd",
+      "procedure": "0x24c04",
+      "requestedProcedure": "0x24c04"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x24eac.json",
+      "bytes": 353889,
+      "sha256": "b0a50966751ded1d146eb5776d8f1066d075aaecb3ba4219011f58d5a93027a6",
+      "evidenceId": "ev_1333331b5e21c00a061045cc23f18188457e3aa3c66dadc7211b44bde2d43662",
+      "procedure": "0x24eac",
+      "requestedProcedure": "0x24eac"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x27ed8.json",
+      "bytes": 17558993,
+      "sha256": "1b60b2a4b92720e672dd373a198f3f9d5e15604ad65458d94c0133e849f0e7d8",
+      "evidenceId": "ev_2bc2a098a1309ea002653e0e95b5a096363da653519631e1ea6bb6010b9e9502",
+      "procedure": "0x27ed8",
+      "requestedProcedure": "0x27ed8"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x2d394.json",
+      "bytes": 210253,
+      "sha256": "76723667addf28f86fdaf84556f1edd01dcfd7c611f0627b91bc451bbebd07d2",
+      "evidenceId": "ev_bdf6c74c7bb3f66f592d77172b553341a3ac86efb446723a3ee9ec609d96c1e5",
+      "procedure": "0x2d394",
+      "requestedProcedure": "0x2d394"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x2d418.json",
+      "bytes": 96343,
+      "sha256": "e7ec99285fe3d87067187b5df9926c6e815e6e86cb217d33442528b26108d1d1",
+      "evidenceId": "ev_6fa650d4c0010b5d79cdc6c079d4c1a7331e35279c3e2fffa52ce4e54eafc0c4",
+      "procedure": "0x2d418",
+      "requestedProcedure": "0x2d418"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x2d5d0.json",
+      "bytes": 39841,
+      "sha256": "bd461c2b2ed056e095b1ac4e14393df46ae545b9cf7b909be8aa8d6c3b7a1088",
+      "evidenceId": "ev_91dea156dab933d6797ce4b8fa342d593c7470b0f36c2020a563de10f1b6dc6c",
+      "procedure": "0x2d5d0",
+      "requestedProcedure": "0x2d5d0"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x2d5ec.json",
+      "bytes": 80989,
+      "sha256": "bf444b5e8bf09bef6cff7986085f832adba2e72cf5f2d3fe08923912c707741e",
+      "evidenceId": "ev_679d1dc975e05a9984814a482b481c6c9d34c21a615a23058b9040de063799c1",
+      "procedure": "0x2d5ec",
+      "requestedProcedure": "0x2d5ec"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x2d698.json",
+      "bytes": 48293,
+      "sha256": "e8935f74ec0b7f377fa57428266909e6e1ca2aeb584673fca08d82c8e1e6d67d",
+      "evidenceId": "ev_32c31f1330fb42aaad9259751f3a9b75cb6e36a6a18ab8937cd580b90bd8775a",
+      "procedure": "0x2d698",
+      "requestedProcedure": "0x2d698"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x37628.json",
+      "bytes": 710875,
+      "sha256": "8235d49d42dddf25b69196867d2a790d6a127f1c8f599757932ef199ac6bf1d0",
+      "evidenceId": "ev_5e734faa7facf32e6aa1a051813784c6f710bd876c1e63cb2e3bac7c65749cda",
+      "procedure": "0x37628",
+      "requestedProcedure": "0x37628"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x3a200.json",
+      "bytes": 625183,
+      "sha256": "9c5847883e9222c0a4dad4a0800a485e6173b529efbef149f8beaf0009beec44",
+      "evidenceId": "ev_e94ba220300aed1fbbec24e412e034ac6ca910fa54fb19867937968e8d28d144",
+      "procedure": "0x3a200",
+      "requestedProcedure": "0x3a200"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x40192.json",
+      "bytes": 290953,
+      "sha256": "9bf1a3d028a253b9dbc3015ca5c2478c88dede487553167a8eae8e9b424fd93c",
+      "evidenceId": "ev_bab91f6a4b9225a57a106f7d136a7edb9eeb435860c17af55980b0b866985f9d",
+      "procedure": "0x40192",
+      "requestedProcedure": "0x40192"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x401b6.json",
+      "bytes": 37357,
+      "sha256": "f4b3f2d775a9787fcac0a427d07f97c52ef4ac8bf8ff914c974582031362ced5",
+      "evidenceId": "ev_4a593550ff56821c30d473d4225645f8bd6871376eb35c1bd0742f3f3c4e0b45",
+      "procedure": "0x401b6",
+      "requestedProcedure": "0x401b6"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x406b2.json",
+      "bytes": 39837,
+      "sha256": "b29df96fd7435ea3a20b36a370d0a770606f6395a5458c86b8ca18bb4e05f631",
+      "evidenceId": "ev_72f36b68e1d7b0118bfe5e027c24d3c32a4e2e872cdc17513ca98e7239b09da9",
+      "procedure": "0x406b2",
+      "requestedProcedure": "0x406b2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x43b1c.json",
+      "bytes": 225985,
+      "sha256": "49eb4f5504ff5e1b52533bc4a72a201bdcecd526da09275589ee1bea97aba0a7",
+      "evidenceId": "ev_0b680cf50654ab361c016caa455698a1a781be26a74ba0c5f5d59164afb873b6",
+      "procedure": "0x43b1c",
+      "requestedProcedure": "0x43b1c"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x43d56.json",
+      "bytes": 122679,
+      "sha256": "8fae5385b6bd6127d9ab26672ff69420ea286d99ed490824d1f254d808bf31ae",
+      "evidenceId": "ev_d4a88d66616539d51d80e7d3b527cf166dc49dcb5936a381b1baef28561cac6d",
+      "procedure": "0x43d56",
+      "requestedProcedure": "0x43d56"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x4427a.json",
+      "bytes": 680615,
+      "sha256": "0b45c0628b3553298a182e0198aa0fc3f41aa0e01b36b3e2a6edded41cba73dc",
+      "evidenceId": "ev_c1b8f0fe5db8f956211c82d8fe2dc492d877aa393a43adfe9b513dd431f2817d",
+      "procedure": "0x4427a",
+      "requestedProcedure": "0x4427a"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x497f0.json",
+      "bytes": 20519,
+      "sha256": "ef5739a9428eb975d3031d12033b15e1b570270d16027451349d4b16fd13c2a0",
+      "evidenceId": "ev_fad5a8876ef7a61b86b9cb2196c3f1e6da63526404b7f8691ec1ab0b6b2d47fb",
+      "procedure": "0x497f0",
+      "requestedProcedure": "0x497f0"
+    }
+  ],
+  "reaRecordCount": 30,
+  "uniqueProcedures": 29,
+  "failedQueries": [
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/rea-base10000/function-0x3a0c0.json",
+      "bytes": 335,
+      "sha256": "ca781cc062875d8bdbcb868b90700a9af48b46f16242ceddafea1f67b29a942f"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "DPI cycle, apply and gated save",
+      "procedures": [
+        "0x2469c",
+        "0x406b2",
+        "0x24be0",
+        "0x1f2a4"
+      ],
+      "evidenceIds": [
+        "ev_eaf5a4024a5a1d942b6a117ec687191c354e3a44f7fe6215e0d072190ab1960f",
+        "ev_72f36b68e1d7b0118bfe5e027c24d3c32a4e2e872cdc17513ca98e7239b09da9",
+        "ev_8342d88f29a06b83be22aaa69f81986ec4c61b87f4a23113851662b18778f3fc",
+        "ev_297a80ede0ae5f2ba9aab8fef88f8a8b0c67bd947716d4d93f3ca806d6abfb17"
+      ]
+    },
+    {
+      "claim": "Six stages, independent axes, inclusive 50..42000 normalization",
+      "procedures": [
+        "0x24b6c",
+        "0x24a80",
+        "0x24c04"
+      ],
+      "evidenceIds": [
+        "ev_4a96d06322989913cb08f5eaa4e274aa50b477034e62b26ebbedb9b707915c97",
+        "ev_4325b5cc4a252c43e5e544d83a327aafeb8f6fcec79b929659c323232762fbe0",
+        "ev_47199f46f828309c49785a9631ba22d71e399fe4ccc2ecc2ed7e5b43caabfbbd"
+      ]
+    },
+    {
+      "claim": "Sensor clamp26000, encoding floor((DPI-50)/50), bank0 register48..4b then47=1",
+      "procedures": [
+        "0x24aec",
+        "0x401b6",
+        "0x40192",
+        "0x23184"
+      ],
+      "evidenceIds": [
+        "ev_4a9f1ddf493534ce0958c837001f74407e17421446b81c9330807640840df36d",
+        "ev_4a593550ff56821c30d473d4225645f8bd6871376eb35c1bd0742f3f3c4e0b45",
+        "ev_bab91f6a4b9225a57a106f7d136a7edb9eeb435860c17af55980b0b866985f9d",
+        "ev_85e44360d153966a8226552612032bb129cb48bc05703e078905bbeb09ddf85f"
+      ]
+    },
+    {
+      "claim": "Per-axis requestedDPI/26000 software scaling with remainder, motion-consumer call",
+      "procedures": [
+        "0x2490c",
+        "0x24974",
+        "0x24eac"
+      ],
+      "evidenceIds": [
+        "ev_6c35a1d9cfa7a47f72cf91d7ef350f5ef3645de0875becdc7fda29947d519c42",
+        "ev_3c0a23f958da5eca6179a2b83f0971ee784b3cf2fc7ad8d3497fbe23e37e1e1f",
+        "ev_1333331b5e21c00a061045cc23f18188457e3aa3c66dadc7211b44bde2d43662"
+      ]
+    },
+    {
+      "claim": "Gated 32-byte storage request key0x1000; indirect backend physical address unresolved",
+      "procedures": [
+        "0x1f2a4",
+        "0x23e68",
+        "0x4427a",
+        "0x43d56",
+        "0x43b1c"
+      ],
+      "evidenceIds": [
+        "ev_297a80ede0ae5f2ba9aab8fef88f8a8b0c67bd947716d4d93f3ca806d6abfb17",
+        "ev_dd16ea470b39116d081ba7b89e0206b6bef1e092a41b21133648303372a0ef3e",
+        "ev_c1b8f0fe5db8f956211c82d8fe2dc492d877aa393a43adfe9b513dd431f2817d",
+        "ev_d4a88d66616539d51d80e7d3b527cf166dc49dcb5936a381b1baef28561cac6d",
+        "ev_0b680cf50654ab361c016caa455698a1a781be26a74ba0c5f5d59164afb873b6"
+      ]
+    },
+    {
+      "claim": "Runtime mapping confirmed by VTOR0x10800 and reset",
+      "procedures": [
+        "0x2d5d0",
+        "0x2d394"
+      ],
+      "evidenceIds": [
+        "ev_91dea156dab933d6797ce4b8fa342d593c7470b0f36c2020a563de10f1b6dc6c",
+        "ev_bdf6c74c7bb3f66f592d77172b553341a3ac86efb446723a3ee9ec609d96c1e5"
+      ]
+    }
+  ],
+  "limitations": [
+    "No physical CPI, latency, or persistence validation",
+    "Internal HAL opcodes are not USB command IDs",
+    "Indirect storage backend region unresolved; save caller ignores return status",
+    "Derived ELF has analyst metadata; no recovered source symbols, RAM or peripheral mapping",
+    "Rejected base21000 analysis is retained separately, excluded from findings",
+    "Some decompiler arguments and startup fall-through are unreliable; claims use smaller callees and assembly"
+  ],
+  "files": [
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/a5v3pro-base10000.provenance.json",
+      "bytes": 1274,
+      "sha256": "fc40cdb5e4de4ad080beb882c4e176c54653e66a7125ee309000c309ec4fd2e4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/a5v3pro-base21000.provenance.json",
+      "bytes": 1274,
+      "sha256": "75f96af93d727b2269004115e698db6cd5318fa21699c62cd89f0b718a90cad4"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round2-20261014/mchose/build_artifact.py",
+      "bytes": 3412,
+      "sha256": "7e41f0a02cb99b057d33eb643ec0e6a12a7386bea700a3663a86627cf58c0c23"
+    }
+  ]
+}

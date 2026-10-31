@@ -1,0 +1,88 @@
+{
+  "result": "PASS",
+  "changed_production_files": [
+    "lib/protocols/valkyrie-codec.ts",
+    "tests/hid-valkyrie.test.mjs"
+  ],
+  "changes": "central hidden RGB guard; corrected positive synthetic fixture; 21 focused tests",
+  "valkyrie_tests": 84,
+  "combined_tests": 266,
+  "test_failures": 0,
+  "types_exit": 0,
+  "lint_exit": 0,
+  "new_focused_tests": 21,
+  "independent_source_arithmetic": {
+    "pinned_files": 8,
+    "pinned_spans": 18,
+    "prior_mismatch_cases": 18,
+    "zero_tail_positive_cases": 3
+  },
+  "full_table_v2_preserved": true,
+  "docs_metadata_generated_edits": false,
+  "hardware_vendor_execution_network_commit_deploy": false,
+  "kind": "valkyrie-hidden-rgb-write-admission-repair",
+  "updatedAt": "2026-10-21T18:45:48.791356+00:00",
+  "hardwareVerified": false,
+  "parentTests": 213,
+  "parentSourceReplayMatches": true,
+  "files": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/before-hashes.json",
+      "bytes": 288,
+      "sha256": "6fe45dae464a5bde38c1a846eb15a89106249cd37718a6556992f72670da5205"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/after-hashes.json",
+      "bytes": 288,
+      "sha256": "122dde22991be4914cd02f2b11f8d4d09693393df7f3e1be790410da51246f21"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/implementation.patch",
+      "bytes": 4505,
+      "sha256": "fcd4ebae2c5e20aad36587d41c3a4a3ac8c891da81e2364625ff4fc6ebd19ff5"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/verification.json",
+      "bytes": 657,
+      "sha256": "e97cb1ee59f7263ae173cd26ecc3d7ac785140fddcb4da80a9235fe19792a0aa"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/verify_hidden_rgb.py",
+      "bytes": 2770,
+      "sha256": "022a6ece7a0d86b0a3c65458ce76cb37422ac9dee752a6c17776eaa2d55b0a58"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/source-arithmetic.json",
+      "bytes": 2686,
+      "sha256": "9ad30c9b7ba2c38b032085b6a3d85eb8ca5c21718836b3560324cb68ffc40473"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/verification-tests.log",
+      "bytes": 360965,
+      "sha256": "1fd07737d6edb9289cb8fde2a837b8607753f52ed6478cf23f404bfad7c2c7cf"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/parent-tests.log",
+      "bytes": 44349,
+      "sha256": "0a609170141b8f399e30ba5cec0893e2ec22b6399758cf724d70c8c3f1a2bde1"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/verification-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-guard/verification-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/valkyrie-hidden-rgb-parent-replay/parent-run.log",
+      "bytes": 2686,
+      "sha256": "9ad30c9b7ba2c38b032085b6a3d85eb8ca5c21718836b3560324cb68ffc40473"
+    }
+  ],
+  "cause": "Existing six-record SET copied nonzero hidden RGB into bytes58..63 despite the original zero-initialized six-row builder leaving those bytes zero.",
+  "repair": "Require both hidden raw decoded slots to have x=y=rgb=0; preserve and display observations, withhold all DPI packet operations. Do not clear unknown stored data.",
+  "limits": "Own host text and synthetic byte arithmetic/session checks only. No physical acceptance or persistence claim."
+}

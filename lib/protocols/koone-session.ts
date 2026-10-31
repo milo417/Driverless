@@ -1,23 +1,18 @@
+import { type KooneAdapterMatch, matchKooneAdapter } from './koone-match';
+export { matchKooneAdapter } from './koone-match';
 import { emitWritePhase } from './write-progress';
 import { createHidCloser } from './hid-close';
 import type { HidApi, HidDevice } from '../hid';
-import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
-import { matchCompxAdapter } from './compx-session';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
+
 import { decodeCompxReply, decodeCompxFirmware, decodeCompxProfile, decodeCompxDpiStages, decodeCompxActiveStage, decodeCompxPolling, decodeCompxBattery, encodeCompxRead, type CompxQuery } from './compx-codec';
 import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent } from './settings-types';
 import { KOONE_BUTTON_ACTIONS, KOONE_KEYBOARD_MODIFIERS, KOONE_KEYBOARD_USAGES, encodeKooneButtonAction, encodeKooneKeyboardBinding, kooneButtonActionId, kooneKeyboardBinding, kooneDpiLock, encodeKooneDpiLock } from './koone-button-codec';
 
 import { KOONE_MACRO_MAX_BYTES, KOONE_MACRO_MAX_EVENTS, KOONE_MACRO_MODIFIERS, encodeKooneMacroEvents, decodeKooneMacroEvents, encodeKooneMacroOperation, encodeKooneMacroBinding, kooneMacroBinding, validKooneMacroBinding } from './koone-macro-codec';
-
-// Writes: 373e:006a wired / 006b receiver, model marker 006a, profile 1.
-// Hardware evidence was recorded on FW 1.7.1.14; the version is not gated.
-// Live evidence: koone-live-write-verified-20260908.json and
-// koone-wired-write-verified-20260908.json under research/artifacts/.
-// 373e:006a wired reads target 2 (koone-wired-read-20260908.json), not the
-// target-0 candidate from old metadata.
-// The historical profile-0 capture remains read-only with its recorded indexing.
-const ID = 'koone-receiver-config';
-const WIRED_ID = 'koone-wired-config';
+// Original SET01 clamps the saved count to five but iterates the supplied
+// count. A sixth pair overlaps polling/motion/angle/ripple storage.
+const KOONE_MAX_DPI_STAGES = 5;
 const RATES:Record<number, number> = {125:8, 250:4, 500:2, 1000:1, 2000:32, 4000:64, 8000:128};
 const SETTING_READS = {
   debounce:{page:0,command:0x88,length:2},liftOffDistance:{page:1,command:0x88,length:2},
@@ -32,6 +27,8 @@ type KooneBasicSettings = {
   rippleControl:KooneOptionalRead;
   competitiveMode:KooneOptionalRead;
   wheelScroll:KooneOptionalRead;
+  hyperMode:KooneOptionalRead;
+  dpiAxes:KooneOptionalRead;
 };
 type KooneAssignment = {id:number;type:number;data:number[]};
 type KooneMacroSnapshot = {slots:{id:number;read:KooneOptionalRead;size?:number;data?:number[];unavailable?:KooneOptionalRead}[];bindings:{profile:number;id:number;read:KooneOptionalRead;assignment?:KooneAssignment}[]};
@@ -44,7 +41,6 @@ interface Device extends HidDevice {
   sendFeatureReport(id:number, data:BufferSource):Promise<void>;
   receiveFeatureReport(id:number):Promise<DataView>;
 }
-interface KooneAdapterMatch extends RuntimeAdapterMatch { target:0 | 2 }
 
 /**
  * Trailing bytes of the six-byte firmware reply. Bytes 0-3 are the version
@@ -54,24 +50,8 @@ interface KooneAdapterMatch extends RuntimeAdapterMatch { target:0 | 2 }
  */
 const KOONE_MODEL_ID = [0, 106] as const;
 
-export function matchKooneAdapter(device:HidDevice):KooneAdapterMatch | null {
-  const match = matchCompxAdapter(device);
-  if (!match || device.vendorId !== 0x373e || ![0x006a,0x006b].includes(device.productId)) return null;
-  // matchCompxAdapter already bounds traversal and rejects ambiguous/protected
-  // reports. Both KO-ONE modes additionally require the observed vendor usage.
-  const pending = [...device.collections];
-  while (pending.length) {
-    const collection = pending.shift()!;
-    if (collection.featureReports.some(report => report.reportId === 0) && (collection.usagePage !== 0xffff || collection.usage !== 0)) return null;
-    if (Array.isArray(collection.children)) pending.push(...collection.children);
-  }
-  const receiver = device.productId === 0x006b;
-  return {...match, target:2, adapterId:receiver ? ID : WIRED_ID, writeMode:'experimental-device',
-    evidence:['/docs/compatibility#docs-ko-one', 'https://panel.crdrako.com/']};
-}
-
 export function encodeKooneDpiTable(stages:{x:number; y:number}[]):Uint8Array<ArrayBuffer> {
-  if (stages.length < 1 || stages.length > 6) throw new Error('Invalid KO-ONE DPI table.');
+  if (stages.length < 1 || stages.length > KOONE_MAX_DPI_STAGES) throw new Error('Invalid KO-ONE DPI table.');
   const frame = new Uint8Array(64);
   frame.set([0, 0, 2, 26, 1, 1, 1, stages.length]);
   const view = new DataView(frame.buffer);
@@ -89,6 +69,16 @@ function sameSettings(a:DeviceRuntimeState, b:DeviceRuntimeState):boolean {
 
 function kooneSettings(state:DeviceRuntimeState):KooneBasicSettings | undefined {
   return (state as KooneState).telemetry?.kooneSettings;
+}
+
+function enabledStockFlag(state:DeviceRuntimeState,kind:'hyperMode'|'dpiAxes'):boolean {
+  const raw=kooneSettings(state)?.[kind];
+  return raw?.status===0xa1&&raw.payload.length===2&&raw.payload[0]===1&&raw.payload[1]===1;
+}
+
+function safeDpiStageCount(state:DeviceRuntimeState):boolean {
+  const count=state.telemetry?.dpiStages?.length;
+  return count!==undefined&&count>=1&&count<=KOONE_MAX_DPI_STAGES;
 }
 
 function validRgb(color:KooneRgb):boolean {
@@ -348,7 +338,9 @@ class KooneSession extends EventTarget implements MouseSession {
     // firmware, newer ones included, down the read-only path.
     const writable = [0x006a,0x006b].includes(this.match.productId) && profile === 1 && version.length === 6
       && KOONE_MODEL_ID.every((byte,index) => version[4 + index] === byte)
-      && stages.every(stage=>[stage.x,stage.y].every(value=>value>=50&&value<=dpiMax&&value%50===0));
+      // An anomalous sixth pair may itself contain adjacent setting bytes.
+      // Disable the DPI family below without losing unrelated model capabilities.
+      && (stages.length>KOONE_MAX_DPI_STAGES||stages.every(stage=>[stage.x,stage.y].every(value=>value>=50&&value<=dpiMax&&value%50===0)));
     const active = stages[activeStage-1];
     const result:DeviceRuntimeState = {adapterId:this.match.adapterId, model:this.match.connection === 'receiver' ? 'CRDRAKO KO-ONE 8K' : 'CRDRAKO KO-ONE', protocolVersion:'CompX / KO-ONE', hardwareVerified:writable,
       writeMode:writable ? 'experimental-device' : 'read-only',
@@ -398,6 +390,8 @@ class KooneSession extends EventTarget implements MouseSession {
         rippleControl:await this.readOptional(1,0x8a,2,20),
         competitiveMode:await this.readOptional(1,0x93,2,20),
         wheelScroll:await this.readOptional(0,0x99,4,20),
+        hyperMode:await this.readOptional(1,0x8b,2,20),
+        dpiAxes:await this.readOptional(1,0x8d,2,20),
       };
       (result as KooneState).telemetry!.kooneSettings=basicSettings;
       const colorPayload=basicSettings.dpiColors.payload;
@@ -408,6 +402,30 @@ class KooneSession extends EventTarget implements MouseSession {
       const ripple=basicSettings.rippleControl.payload;
       const wheel=basicSettings.wheelScroll.payload;
       const groups=[];
+      // Original sv get/setHyperMode and get/setDPIXYOnOff. Keep optional
+      // records in the same complete preflight/readback as all sibling settings.
+      const hyper=basicSettings.hyperMode,axes=basicSettings.dpiAxes;
+      if(hyper.status===0xa1&&hyper.payload.length===2&&[0,1].includes(hyper.payload[1])&&rate<=1000)groups.push({
+        id:'hyperMode',label:{zh:'Hyper 模式',en:'Hyper mode'},section:'performance' as const,
+        fields:[{key:'enabled',label:{zh:'启用',en:'Enabled'},kind:'boolean' as const,current:hyper.payload[1]}],
+      });
+      if(axes.status===0xa1&&axes.payload.length===2&&[0,1].includes(axes.payload[1])) {
+        const independent=axes.payload[1]===1,locked=independent&&stages.some(stage=>stage.x!==stage.y);
+        groups.push({id:'dpiAxes',label:{zh:'独立 X/Y DPI',en:'Independent X/Y DPI'},section:'performance' as const,
+          ...(locked?{description:{zh:'请先将每个 DPI 档的 X 和 Y 设为相同数值并应用，再关闭独立 X/Y。',en:'Set X and Y to the same value in every DPI stage and apply the table before disabling independent axes.'}}:{}),
+          fields:[{key:'independent',label:{zh:'启用',en:'Enabled'},kind:'boolean' as const,current:axes.payload[1],options:locked?[1]:[0,1]}]});
+        if(independent) {
+          result.dpi!.axes='x';
+          // Keep the validated active slot and stage count; no implicit stage
+          // selection or reduction accompanies an axis edit.
+          result.dpiTable={min:50,max:dpiMax,step:50,minStages:stages.length,maxStages:stages.length,axes:'independent',modeGroupId:'dpiAxes'};
+        }
+      } else if(stages.some(stage=>stage.x!==stage.y)) {
+        // An unknown mode cannot tell us whether linking the axes would discard
+        // an independently configured Y. Preserve every stored pair until the
+        // device reports a known mode; equal legacy pairs remain editable.
+        delete result.dpi;
+      }
       if(basicSettings.rippleControl.status===0xa1&&ripple.length===2&&ripple[0]===1&&[0,1].includes(ripple[1]))groups.push({
         id:'rippleControl',label:{zh:'涟漪控制',en:'Ripple control'},section:'performance' as const,
         fields:[{key:'enabled',label:{zh:'启用',en:'Enabled'},kind:'boolean' as const,current:ripple[1]}],
@@ -425,11 +443,13 @@ class KooneSession extends EventTarget implements MouseSession {
         ],
       });
       if(groups.length)result.settingGroups=groups;
+      if(!safeDpiStageCount(result)){delete result.dpi;delete result.dpiTable;delete result.activeDpiStage;}
       const macroStore=await this.readMacroStore(assignments);
       if(macroStore.slots.every(slot=>slot.data!==undefined)&&JSON.stringify(await this.readMacroStore(assignments))!==JSON.stringify(macroStore))throw new Error('KO-ONE macro contents or references changed during reading.');
       (result as KooneState).telemetry!.kooneMacroStore=macroStore;
       this.macroCapabilities(result,macroStore);
       const issues:NonNullable<DeviceRuntimeState['featureIssues']>=[];
+      if(!safeDpiStageCount(result))issues.push({feature:'dpi',message:'KO-ONE returned more than five DPI stages. The stored table is preserved, but DPI value, table, and stage selection writes are hidden to protect adjacent settings.'});
       if(assignments.length!==5||assignments.some(row=>kooneButtonActionId(row)===undefined&&kooneDpiLock(row)===undefined&&kooneMacroBinding(row)===undefined))issues.push({feature:'buttons',message:'Some KO-ONE button records could not be read or decoded. Raw replies are preserved.'});
       if(macroStore.slots.some(slot=>slot.data===undefined||decodeKooneMacroEvents(slot.data)===undefined)||macroStore.bindings.length!==15||macroStore.bindings.some(row=>!row.assignment||(kooneButtonActionId(row.assignment)===undefined&&kooneDpiLock(row.assignment)===undefined&&kooneMacroBinding(row.assignment)===undefined)))issues.push({feature:'macros',message:'Complete KO-ONE macro contents or all-profile button references could not be read. No empty slots or defaults were inferred.'});
       for(const kind of Object.keys(SETTING_READS) as Setting[]) {
@@ -473,7 +493,7 @@ class KooneSession extends EventTarget implements MouseSession {
     const valid = kind==='lod' ? [0.7,1,2].includes(value) : Number.isInteger(value) && (()=>{
       switch(kind) {
         case 'rate':return Object.hasOwn(RATES,value);
-        case 'stage':return value>=1&&value<=6;
+        case 'stage':return value>=1&&value<=KOONE_MAX_DPI_STAGES;
         case 'debounce':return value>=0&&value<=8;
         case 'motionSync':case 'angleSnapping':return value===0||value===1;
         case 'angleTuning':return value>=-30&&value<=30;
@@ -481,10 +501,13 @@ class KooneSession extends EventTarget implements MouseSession {
         default:return value>=50&&value<=(this.state?.dpi?.max??30000)&&value%50===0;
       }
     })();
-    if (!valid || (kind==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>6))) return Promise.reject(new Error('Invalid KO-ONE setting value.'));
+    if (!valid || (kind==='dpi-stage'&&(!Number.isInteger(stage)||stage!<1||stage!>KOONE_MAX_DPI_STAGES))) return Promise.reject(new Error('Invalid KO-ONE setting value.'));
     if (!this.state || this.state.writeMode !== 'experimental-device') return Promise.reject(new Error('Read a supported KO-ONE configuration before writing.'));
+    if(['dpi','dpi-stage','stage'].includes(kind)&&!safeDpiStageCount(this.state))return Promise.reject(new Error('KO-ONE DPI writes require a table of at most five stages.'));
+    if((kind==='dpi'||kind==='dpi-stage')&&!this.state.dpi)return Promise.reject(new Error('Read a known KO-ONE axis mode before editing unequal DPI axes.'));
     if (kind==='dpi-stage'&&!this.state.dpi?.editableStages?.includes(stage!)) return Promise.reject(new Error('This KO-ONE DPI stage cannot be edited.'));
     if (kind==='stage'&&!this.state.activeDpiStage?.options.includes(value)) return Promise.reject(new Error('KO-ONE stage selection is unavailable.'));
+    if(kind==='rate'&&value>1000&&enabledStockFlag(this.state,'hyperMode'))return Promise.reject(new Error('Disable KO-ONE Hyper mode before selecting a rate above 1000 Hz.'));
     if (kind==='lod'&&!this.state.liftOffDistance?.options.includes(value)) return Promise.reject(new Error('KO-ONE lift-off adjustment is unavailable.'));
     if (kind==='debounce'&&!this.state.debounce) return Promise.reject(new Error('KO-ONE debounce adjustment is unavailable.'));
     if (['motionSync','angleSnapping','angleTuning','sleepTimeout'].includes(kind)&&!this.state[kind as 'motionSync'|'angleSnapping'|'angleTuning'|'sleepTimeout']) return Promise.reject(new Error('This KO-ONE performance adjustment is unavailable.'));
@@ -494,14 +517,16 @@ class KooneSession extends EventTarget implements MouseSession {
       if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this edit was requested. Read again before writing.');
       if (!this.state || this.state.writeMode !== 'experimental-device') throw new Error('Read a supported KO-ONE configuration before writing.');
       const before = await this.snapshot();
+      if(['dpi','dpi-stage','stage'].includes(kind)&&!safeDpiStageCount(before))throw new Error('KO-ONE DPI writes require a table of at most five stages.');
       if (before.writeMode !== 'experimental-device' || !sameSettings(shown,before)) throw new Error('KO-ONE settings changed. Read again before applying the change.');
+      if((kind==='dpi'||kind==='dpi-stage')&&!before.dpi)throw new Error('Read a known KO-ONE axis mode before editing unequal DPI axes.');
       const expected = structuredClone(before);
       const telemetry = expected.telemetry!;
       let frame:Uint8Array<ArrayBuffer>;
       if (kind === 'dpi' || kind==='dpi-stage') {
         const index=kind==='dpi-stage'?stage!:telemetry.activeStage!;
         if(kind==='dpi-stage'&&!before.dpi?.editableStages?.includes(index)) throw new Error('This KO-ONE DPI stage cannot be edited.');
-        telemetry.dpiStages![index-1] = {x:value,y:value};
+        telemetry.dpiStages![index-1] = {x:value,y:enabledStockFlag(before,'dpiAxes')?telemetry.dpiStages![index-1].y:value};
         frame = encodeKooneDpiTable(telemetry.dpiStages!);
       } else if(kind==='rate') { telemetry.pollingRateHz = value; frame = new Uint8Array(64); frame.set([0,0,2,2,1,0,1,RATES[value]]); }
       else if(kind==='stage') {
@@ -690,8 +715,8 @@ class KooneSession extends EventTarget implements MouseSession {
   setSettingGroup(id:string,values:Record<string,number>,consent?:{confirm:true}):Promise<DeviceRuntimeState> {
     if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this KO-ONE write.'));
     const group=this.state?.settingGroups?.find(candidate=>candidate.id===id);
-    if(this.state?.writeMode!=='experimental-device'||!group||!['rippleControl','competitiveMode','wheelScroll'].includes(id))return Promise.reject(new Error('This KO-ONE setting group is unavailable.'));
-    if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==group.fields.length||group.fields.some(field=>!Object.hasOwn(values,field.key)||!Number.isInteger(values[field.key])||(field.kind==='boolean'?![0,1].includes(values[field.key]):!field.options?.includes(values[field.key]))))return Promise.reject(new Error('Invalid KO-ONE setting group. Supply exactly its complete fields.'));
+    if(this.state?.writeMode!=='experimental-device'||!group||!['rippleControl','competitiveMode','wheelScroll','hyperMode','dpiAxes'].includes(id))return Promise.reject(new Error('This KO-ONE setting group is unavailable.'));
+    if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==group.fields.length||group.fields.some(field=>!Object.hasOwn(values,field.key)||!Number.isInteger(values[field.key])||(field.kind==='boolean'?![0,1].includes(values[field.key]):!field.options?.includes(values[field.key]))||(field.options&&!field.options.includes(values[field.key]))))return Promise.reject(new Error('Invalid KO-ONE setting group. Supply exactly its complete fields.'));
     const captured=Object.fromEntries(group.fields.map(field=>[field.key,values[field.key]]));
     const shown=structuredClone(this.state);
     return this.enqueue(async()=>{
@@ -701,6 +726,8 @@ class KooneSession extends EventTarget implements MouseSession {
       if(before.writeMode!=='experimental-device'||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the change.');
       const current=before.settingGroups?.find(candidate=>candidate.id===id);
       if(!current)throw new Error('This KO-ONE setting group is no longer available.');
+      if(id==='hyperMode'&&before.telemetry!.pollingRateHz!>1000)throw new Error('KO-ONE Hyper mode is unavailable above 1000 Hz.');
+      if(id==='dpiAxes'&&captured.independent===0&&before.telemetry!.dpiStages!.some(stage=>stage.x!==stage.y))throw new Error('Synchronize X and Y before disabling independent axes.');
       if(current.fields.every(field=>field.current===captured[field.key]))return before;
       const expected=structuredClone(before),raw=kooneSettings(expected)!;
       const frame=new Uint8Array(64);
@@ -710,6 +737,10 @@ class KooneSession extends EventTarget implements MouseSession {
       } else if(id==='competitiveMode') {
         raw.competitiveMode.payload=[1,captured.enabled];
         frame.set([0,0,this.match.target,2,1,0x13,1,captured.enabled]);
+      } else if(id==='hyperMode'||id==='dpiAxes') {
+        const value=id==='hyperMode'?captured.enabled:captured.independent;
+        raw[id].payload=[1,value];
+        frame.set([0,0,this.match.target,2,1,id==='hyperMode'?0x0b:0x0d,1,value]);
       } else {
         raw.wheelScroll.payload=[1,captured.roller,captured.windowTime>>8,captured.windowTime&255];
         frame.set([0,0,this.match.target,4,0,0x19,1,captured.roller,captured.windowTime>>8,captured.windowTime&255]);
@@ -717,6 +748,36 @@ class KooneSession extends EventTarget implements MouseSession {
       const expectedGroup=expected.settingGroups!.find(candidate=>candidate.id===id)!;
       for(const field of expectedGroup.fields)field.current=captured[field.key];
       await this.write(frame,false,true);
+      emitWritePhase(this,'verifying');
+      const after=await this.snapshot();
+      if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');
+      return after;
+    });
+  }
+  setDpiTable(stages:{x:number;y:number}[],consent?:{confirm:true}):Promise<DeviceRuntimeState> {
+    if(consent?.confirm!==true)return Promise.reject(new Error('Confirm this KO-ONE write.'));
+    if(this.state&&!safeDpiStageCount(this.state))return Promise.reject(new Error('KO-ONE DPI writes require a table of at most five stages.'));
+    const limits=this.state?.dpiTable;
+    if(this.state?.writeMode!=='experimental-device'||!limits)return Promise.reject(new Error('Enable and read KO-ONE independent axes before editing the table.'));
+    let captured:{x:number;y:number}[];
+    try{
+      if(!Array.isArray(stages)||stages.length!==limits.minStages)throw new Error('Invalid KO-ONE DPI table.');
+      captured=Array.from(stages,stage=>{
+        if(!stage||Object.keys(stage).length!==2||!Object.hasOwn(stage,'x')||!Object.hasOwn(stage,'y'))throw new Error('Invalid KO-ONE DPI table.');
+        const {x,y}=stage;return {x,y};
+      });
+      if(captured.length!==limits.minStages||captured.some(stage=>[stage.x,stage.y].some(value=>!Number.isInteger(value)||value<limits.min||value>limits.max||value%limits.step!==0)))throw new Error('Invalid KO-ONE DPI table.');
+    }catch(error){return Promise.reject(error);}
+    const shown=structuredClone(this.state);
+    return this.enqueue(async()=>{
+      emitWritePhase(this,'checking');
+      if(!this.state||!sameSettings(shown,this.state))throw new Error('KO-ONE settings changed since this table edit was requested.');
+      const before=await this.snapshot();
+      if(!safeDpiStageCount(before))throw new Error('KO-ONE DPI writes require a table of at most five stages.');
+      if(before.writeMode!=='experimental-device'||!before.dpiTable||!sameSettings(shown,before))throw new Error('KO-ONE settings changed. Read again before applying the table.');
+      const expected=structuredClone(before);expected.telemetry!.dpiStages=captured;
+      if(sameSettings(before,expected))return before;
+      await this.write(encodeKooneDpiTable(captured),false);
       emitWritePhase(this,'verifying');
       const after=await this.snapshot();
       if(after.writeMode!=='experimental-device'||!sameSettings(expected,after))throw new Error('KO-ONE write readback did not match. Reconnect to inspect the device.');

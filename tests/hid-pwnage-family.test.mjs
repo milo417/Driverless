@@ -11,13 +11,13 @@ const codec=await vite.ssrLoadModule('/lib/protocols/pwnage-codec.ts');
 const {PWNAGE_MODELS}=await vite.ssrLoadModule('/lib/protocols/pwnage-models.ts');
 const {createMouseSession,matchRuntimeAdapter}=await vite.ssrLoadModule('/lib/protocols/registry.ts');
 const oracle=JSON.parse(await readFile(new URL('./fixtures/pwnage-native-family.json',import.meta.url),'utf8'));
-const yes={confirm:true},session=d=>createMouseSession(d,{confirmRead:true,timeoutMs:100});
+const yes={confirm:true},session=d=>createMouseSession(d,{confirmRead:true});
 test('shared family has exact native filters and unchanged common module references',()=>{
   assert.equal(PWNAGE_MODELS.length,oracle.models.length);
   for(const [index,row] of PWNAGE_MODELS.entries()){
     const source=oracle.models[index];assert.equal(row.model,'Pwnage '+source.title);assert.equal(row.wired,source.wired);assert.equal(row.receiver,source.receiver);assert.ok(source.sameTransport);
   }
-  for(const list of Object.values(oracle.modules))for(const module of oracle.common)assert.ok(list.includes(module));
+  for(const list of Object.values(oracle.modules))for(const moduleName of oracle.common)assert.ok(list.includes(moduleName));
 });
 test('angle and ripple frames equal independently executed native UI handlers',()=>{
   for(const row of oracle.vectors){

@@ -1,7 +1,8 @@
+export { matchGloriousV2ProInfo } from './glorious-v2pro-match';
 import type {HidApi,HidDevice} from '../hid';
 import {createHidCloser} from './hid-close';
-import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
-import {GLORIOUS_V2PRO_INFO_SOURCE,gloriousV2ProInfoCandidate,gloriousV2ProInfoTransport,encodeGloriousV2ProInfo,decodeGloriousV2ProFirmware,decodeGloriousV2ProBattery,type GloriousV2ProInfoCandidate} from './glorious-v2pro-info';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
+import { gloriousV2ProInfoCandidate, gloriousV2ProInfoTransport, encodeGloriousV2ProInfo, decodeGloriousV2ProFirmware, decodeGloriousV2ProBattery, type GloriousV2ProInfoCandidate } from './glorious-v2pro-info';
 
 interface FeatureDevice extends HidDevice {
   opened:boolean;open():Promise<void>;close():Promise<void>;
@@ -9,10 +10,6 @@ interface FeatureDevice extends HidDevice {
   receiveFeatureReport(id:number):Promise<DataView>;
 }
 const OWNERS=new WeakMap<object,symbol>();
-export function matchGloriousV2ProInfo(device:HidDevice):RuntimeAdapterMatch|null {
-  const candidate=gloriousV2ProInfoCandidate(device);
-  return candidate&&gloriousV2ProInfoTransport(device)?{...candidate,adapterId:'glorious-v2pro-info',hardwareVerified:false,writeMode:'read-only',discovery:'protocol-handshake',evidence:[GLORIOUS_V2PRO_INFO_SOURCE]}:null;
-}
 class Session extends EventTarget implements MouseSession {
   private readonly token=Symbol('glorious-v2pro-info');
   private readonly aborter=new AbortController();
@@ -77,7 +74,7 @@ class Session extends EventTarget implements MouseSession {
     const state:DeviceRuntimeState={adapterId:'glorious-v2pro-info',model:this.candidate.model,connection:'wired',protocolVersion:'CORE V2Pro information only',writeMode:'read-only',hardwareVerified:false,
       telemetry:{firmware,...(battery?{batteryPercent:battery.percent,...(battery.charging===undefined?{}:{charging:battery.charging})}:{})},
       featureIssues:[{feature:'sensor',kind:'limitation',message:'Only firmware and battery information are implemented. Configuration GET and independent write verification remain unconfirmed.',label:{zh:'当前仅读取固件版本和电量。DPI、回报率及配置写入尚未接入。',en:'Firmware and battery information only. DPI, polling and configuration writes are not implemented.'}},...(powerIssue?[{feature:'power' as const,message:'Battery response was invalid; no default value was substituted.'}]:[])]};
-    this.check();this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return state;
+    this.check();if(!this.device.opened)throw new Error('Glorious information device closed before publication.');this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.check();if(!this.device.opened)throw new Error('Glorious information device closed before publication.');return state;
   }
   connect():Promise<DeviceRuntimeState>{return this.enqueue(async()=>{
     if(!this.owned){if(this.device.opened||OWNERS.has(this.device))throw new Error('Glorious device is already open or opening.');OWNERS.set(this.device,this.token);this.owned=true;await this.io(()=>{this.opening=this.device.open();return this.opening;});}

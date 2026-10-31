@@ -47,10 +47,12 @@ WebHID 让网页在用户授权后访问设备开放的 HID 接口。鼠标本�
 | LAMZU Maya X / INCA 8K、指定 WLMOUSE 有线/专用 8K 接口 | 读取当前档，应用 DPI 或回报率 | 写前核对配置与接收器后方身份；修改当前 X/Y，其他档与配置保持；[精确清单](reverse-engineering/compx-write-support.md)之外不解锁 |
 | Razer `1532:00e5/00e6`、Finalmouse `361d:0100/0300/0301/0310/0311` | 读取并应用 DPI/回报率 | 独立 GET 一致后才更新；Razer 保持其他档，Finalmouse 未读到 8K 时不开放 8K |
 | Pulsar `3710:9604/5602` | 修改当前 DPI/回报率 | 独立 X/Y 时保留 Y；绑定时同步；其余档位、配置与绑定标志保持 |
-| Ninjutso `1915:ae11`–`ae16`、`ae1c/ae8c/ae8a` | 修改当前 DPI/回报率 | 接收器匹配已连鼠标；普通连接固定 1K；非零停用档数据时 DPI 只读 |
+| Ninjutso `1915:ae11`–`ae16`、`ae1c/ae8c/ae8a` | 当前/逐档 DPI、固定当前 1–4 档联动整表和回报率 | 接收器匹配已连鼠标；普通连接固定 1K；非零停用档禁值；观察到50时仅逐档修复至≥100，全部合法后才开放整表；[边界](reverse-engineering/ninjutso-fixed-table-20261021.md) |
 | ATK 指定 EEPROM 候选、VGN F2 Master `3554:fb56/fb57` | 修改当前/指定档 DPI、活动档位与回报率 | 必须识别内部型号/传输；其他 EEPROM 字节保持；配置或无线身份变化时不发送 SET；VGN 固定配置档不显示假配置编号 |
 | Endgame `3367:1964/1980` | 单独编辑已保存档位并应用，修改回报率 | 不显示当前活动档或当前 DPI，不提供档位切换；OP1 50–26000/步进 50，XM2 v2 10–10000/步进 10、10050–30000/步进 50；Glass 模式不开放回报率写入，OP1 开启 Motion Sync 时不开放 8K |
-| Keychron M6 `3434:d060/d029` 的 FFC1 接口 | 修改当前 DPI/回报率 | 必须四个控制报告匹配，完整状态两次一致；共享 Link-KM 的其他配对型号不推断支持 |
+| Endgame report0 `3367:1903/1906/1905` | 四槽均识别/启用/联动时保存固定整表 | 仅改变四个X字；全部隐藏Y、当前档及其他原始页保留。六页部分失败停止，不宣称原子性或回滚。见[整表契约](reverse-engineering/endgame-fixed-four-table-20261021.md)。 |
+| Keychron M6 `3434:d060/d029` 的 FFC1 接口 | 修改固定五档 DPI 整表/回报率 | 四个控制报告必须匹配，GET02 元数据与模式符合分支条件，完整状态两次一致；Link-KM 必须识别精确 M6 子设备。整表保留当前档、profile 和其他设置，见 [协议修复](reverse-engineering/keychron-m6-status-repair-20261021.md)及[整表范围](reverse-engineering/keychron-m6-fixed-five-table-20261021.md)。 |
+| Keychron Nape Pro `3434:0440` 与 `d026` 唯一活动0440子设备 | 修改当前1–5档联动整表 | 五槽须稳定可读，固定档数和活动档；逐档目标GET与两次完整快照保留隐藏字及已知配置，中途失败停止且不宣称回滚。见[整表契约](reverse-engineering/nape-fixed-table-20261021.md)。 |
 | G-Wolves HTX Ultra `33e4:5618` 有线 | 修改当前档双轴 DPI/回报率 | 唯一 FF02 报告 8；完整配置写前与显示一致，写后回读一致；`3854` 共享接收器仍不开放 |
 | VIA 协议 9 至 13 | 导入对应 PCB/固件 VIA JSON，再授权并读取 | VID/PID、Raw HID 描述符、层数和矩阵位置均应匹配；复杂布局明确显示矩阵回退 |
 | VIA 单键修改 | 选择层和位置、搜索基础键码、审阅并确认保存 | 写入前旧值相同，写后回读一致；保存会保留在键盘中，断开不会撤销 |
@@ -58,7 +60,7 @@ WebHID 让网页在用户授权后访问设备开放的 HID 接口。鼠标本�
 | 设备被其它程序占用 | 关闭占用程序后重连 | 打开失败不应永久锁住本页设备对象 |
 | 不匹配的接口或未知型号 | 查看页面 | 不发送猜测配置、刷写或对码命令 |
 
-新增的 Finalmouse、Razer、Pulsar、LAMZU、WLMOUSE、ATK、VGN、Ninjutso、Endgame、Keychron M6、G-Wolves HTX Ultra 有线范围仍需按上述步骤做实机验收。源码定位、公开第三方抓包和合成设备测试不等于本地硬件通过。KO-ONE 已有用户提供硬件上的限定写入/回读/恢复与有限浏览器观察，见 [实机记录](reverse-engineering/koone-live-debug.md)；不能推广到所有值、固件或其他品牌。VIA 的官方定义解析验证也不等于 PCB 实机通过。
+新增的 Finalmouse、Razer、Pulsar、LAMZU、WLMOUSE、ATK、VGN、Ninjutso、Endgame、Keychron M6、Nape Pro、G-Wolves HTX Ultra 有线范围仍需按上述步骤做实机验收。源码定位、公开第三方抓包和合成设备测试不等于本地硬件通过。KO-ONE 已有用户提供硬件上的限定写入/回读/恢复与有限浏览器观察，见 [实机记录](reverse-engineering/koone-live-debug.md)；不能推广到所有值、固件或其他品牌。VIA 的官方定义解析验证也不等于 PCB 实机通过。
 
 每次测试应记录 USB 身份、连接方式、固件、初始值、请求值与回读值。页面应用是该次写入指令；回读失败或取消时写入可能已经生效，应重新读取，不能靠断开会话假定恢复。配置写入可能持久保存，断电持久化需单独观察。
 

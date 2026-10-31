@@ -1,0 +1,124 @@
+{
+  "status": "released-clean-bounded-review",
+  "finding": null,
+  "cases": 6,
+  "passed": 6,
+  "sourcePins": [
+    {
+      "path": "components/hardware-session.tsx",
+      "sha256": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+      "size": 31038
+    },
+    {
+      "path": "components/device-panel.tsx",
+      "sha256": "943b5dec3c5c1350ea5821ea58a1bc092d376865991d37c62b470e6b4f83fca9",
+      "size": 16256
+    },
+    {
+      "path": "components/mouse-controls/hardware-controls.tsx",
+      "sha256": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac",
+      "size": 24778
+    },
+    {
+      "path": "components/mouse-controls/hardware-settings.tsx",
+      "sha256": "04d7b072d66bb54277d7fd158a921510a446f929cf2975de0295e5e69c26b74c",
+      "size": 30819
+    },
+    {
+      "path": "components/workbench.tsx",
+      "sha256": "3a34b2e2ad205369b166ef9a219365c011eb058097efb8bab80bbc87e2c9d6af",
+      "size": 4999
+    },
+    {
+      "path": "lib/protocols/session-cleanup.ts",
+      "sha256": "5e99ec8e6c3dadeda2823b3394c7ef37bc22067cc3e3d96750c6587dacd91f93",
+      "size": 716
+    },
+    {
+      "path": "lib/protocols/control-actions.ts",
+      "sha256": "8fbe69a6580a5b95f02489f5b6dadc57504d11df947ac7aaad28f87d56ffa8c5",
+      "size": 14404
+    },
+    {
+      "path": "lib/protocols/dpi-operations.ts",
+      "sha256": "941304a92e24187cb74516b788a53ec02226c49fc75bbf3257e67af39400f26c",
+      "size": 7080
+    },
+    {
+      "path": "lib/protocols/mchose-session.ts",
+      "sha256": "c08fcefdad1a3a339d5e18853b5ebd6e1ae2e04b03ceb22c9e3ef8b0801ec475",
+      "size": 31532
+    },
+    {
+      "path": "tests/hardware-session-ui.test.mjs",
+      "sha256": "96d21eb980351fa0aee9af3aff7ff3099ba889f08dc70e5038e97445f6937ee0",
+      "size": 59349
+    },
+    {
+      "path": "tests/mouse-workbench-session.test.mjs",
+      "sha256": "00df5c72755e5140b0772c7ae9da208c86ebe67ac1d7771a0ad0558ec0ffb28b",
+      "size": 10456
+    },
+    {
+      "path": "tests/hardware-device-tools-lifecycle.test.mjs",
+      "sha256": "af6666986f40f621c02ae5ca00e9f279eeb919d0791e541b05a6b02951230aeb",
+      "size": 7757
+    }
+  ],
+  "files": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/hardware-session-ui-audit/REPORT.md",
+      "sha256": "3f42f54ac18f275787e7a09d6391ef7d63746d68f3adc69dbb9f75962ee3524c",
+      "size": 5930
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/hardware-session-ui-audit/replay.log",
+      "sha256": "7cb3a3c56679d5297b471191ac7bf0f6ad1e2103e723fa0971a5e08f7897177d",
+      "size": 1041
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/hardware-session-ui-audit/replay.mjs",
+      "sha256": "527bc8d48ede7ebb4c232afe5ef310d41cdb736cddb24ebd4b5e977968be4bce",
+      "size": 9326
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/hardware-session-ui-audit/result.json",
+      "sha256": "7cb3a3c56679d5297b471191ac7bf0f6ad1e2103e723fa0971a5e08f7897177d",
+      "size": 1041
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/hardware-session-ui-audit/reviewed-source/device-panel.tsx",
+      "sha256": "943b5dec3c5c1350ea5821ea58a1bc092d376865991d37c62b470e6b4f83fca9",
+      "size": 16256
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/hardware-session-ui-audit/reviewed-source/hardware-controls.tsx",
+      "sha256": "8929dbcff9b03d174e981166108ec3f78fd6625d9e2b4406368460eb7ab77bac",
+      "size": 24778
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/hardware-session-ui-audit/reviewed-source/hardware-session.tsx",
+      "sha256": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+      "size": 31038
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/hardware-session-ui-audit/source-pins.json",
+      "sha256": "642109a9681a934a5e566f37772ecd152ef179d85d0fc6c9075ea2d7afd93a2c",
+      "size": 1918
+    }
+  ],
+  "productionModified": false,
+  "browserExecuted": false,
+  "hardwareIO": false,
+  "vendorExecuted": false,
+  "date": "2026-10-21",
+  "parentReproduced": true,
+  "releaseManifest": ".mouselab-local/strengthen-goal-20261021/hardware-session-ui-audit/release.json",
+  "releaseSha256": "d7a1c3fd83df1193b4458399cc46fd8aeb976a38ca555493560a427e31fbfcf9",
+  "scope": "Reviewed source snapshot before Endgame keyboard editor changes; six asynchronous actual React component flows",
+  "boundaries": [
+    "Synthetic HID chooser/session boundary and jsdom",
+    "No native browser, hardware or external API request",
+    "No new defect confirmed; not a universal lifecycle guarantee"
+  ]
+}

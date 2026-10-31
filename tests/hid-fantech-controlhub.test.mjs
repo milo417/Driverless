@@ -42,3 +42,13 @@ test('Fantech wired 1k connection enforces rate limit despite shared protocol', 
   await assert.rejects(session.applyEdits(snapshot, [{ kind: 'scalar', name: 'reportRate', value: 8000 }]), error => error.code === 'CONNECTION_RATE_LIMIT');
   assert.equal(port.writes.length, 0);
 });
+
+for (const [key, mid] of [['aria2Pro', 8], ['helios2ProS', 5]]) {
+  test(`Fantech ${key} rejects checksum-corrupt identity before accepting shared protocol state`, async () => {
+    const port = new MemoryPort({ cid: 13, mid });
+    port.after = (call, report) => { if (call.command === 1) report.data[10] ^= 1; return report; };
+    const session = createFantechExperimentalSession(port, key);
+    await assert.rejects(session.readSnapshot(), error => error.code === 'RESPONSE_CHECKSUM');
+    assert.equal(session.currentSnapshot, null); assert.equal(session.state, 'stale'); assert.equal(port.writes.length, 0);
+  });
+}

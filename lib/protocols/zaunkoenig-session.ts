@@ -1,7 +1,8 @@
+export { matchZaunkoenigAdapter } from './zaunkoenig-match';
 import type { HidApi, HidDevice } from '../hid';
 import { createHidCloser } from './hid-close';
-import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, RuntimeAdapterMatch } from './runtime';
-import { getZaunkoenigCandidate, getZaunkoenigTransport, ZAUNKOENIG_SOURCE, type ZaunkoenigCandidate } from './zaunkoenig-candidates';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
+import { getZaunkoenigCandidate, getZaunkoenigTransport, type ZaunkoenigCandidate } from './zaunkoenig-candidates';
 import { decodeZaunkoenigConfig, decodeZaunkoenigVersion, encodeZaunkoenigConfig, patchZaunkoenigConfig, zaunkoenigPollingOptions, type ZaunkoenigChange, type ZaunkoenigConfig } from './zaunkoenig-codec';
 
 interface FeatureDevice extends HidDevice {
@@ -15,13 +16,6 @@ interface Snapshot {version:string;config:ZaunkoenigConfig}
 const OWNERS=new WeakMap<object,symbol>();
 const sameSnapshot=(left:Snapshot,right:Snapshot):boolean=>left.version===right.version&&left.config.word===right.config.word;
 class StaleZaunkoenigSettings extends Error {}
-
-export function matchZaunkoenigAdapter(device:HidDevice):RuntimeAdapterMatch|null {
-  const candidate=device&&getZaunkoenigCandidate(device.vendorId,device.productId);
-  return candidate&&getZaunkoenigTransport(device) ? {adapterId:'zaunkoenig-m2k-m3k-config',model:candidate.model,
-    vendorId:candidate.vendorId,productId:candidate.productId,connection:'wired',discovery:'protocol-handshake',
-    hardwareVerified:false,writeMode:'experimental-device',evidence:[ZAUNKOENIG_SOURCE]} : null;
-}
 
 class Session extends EventTarget implements MouseSession {
   private readonly token=Symbol('zaunkoenig-session');
@@ -112,7 +106,7 @@ class Session extends EventTarget implements MouseSession {
         }}]}],
       telemetry:{firmware:snapshot.version,dpiX:config.dpi,dpiY:config.dpi,pollingRateHz:config.pollingRate}};
     this.displayed=structuredClone(snapshot);
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected();return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{
     if (!this.owned) {

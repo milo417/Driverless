@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-10-11",
+  "scope": "Bounded static transport review of vendor source-map sourcesContent. No native/vendor execution, hardware I/O, new driver, write-command reuse or runtime promotion.",
+  "authorityPolicy": {
+    "sourceClaims": "vendor-sourcesContent, static observation",
+    "familyRelationshipClaims": "analyst-inference from explicit packet fields",
+    "reaClaims": "shipped-artifact/derived static evidence; application completeness is not semantic completeness",
+    "hardwareVerified": false
+  },
+  "validation": {
+    "sdkFiles": 95,
+    "sdkLengthAndHashMismatches": 0,
+    "sdkSourceMaps": 18,
+    "sourceContentBindingMismatches": 0,
+    "additionalSourceBindingsChecked": 3
+  },
+  "inputs": [
+    {
+      "id": "freq/freqHidTransport.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/freq/freqHidTransport.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/freq/freqHidTransport.ts",
+      "sourceIndex": 0,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.994.e7a7a4c8dfedbe679597.js.map",
+      "sourceMapSha256": "75dccabc9be1a5a58b65ecaa84b6dc3e5a7d5d6662863ff235f20c454773a8a0",
+      "sha256": "dfbb2996f3c0f574c8ec93bad124cb8b275584d5b01886f09382df89e913de68",
+      "bytes": 3004
+    },
+    {
+      "id": "freq/freqProtocolShared.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/freq/freqProtocolShared.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/freq/freqProtocolShared.ts",
+      "sourceIndex": 7,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.994.e7a7a4c8dfedbe679597.js.map",
+      "sourceMapSha256": "75dccabc9be1a5a58b65ecaa84b6dc3e5a7d5d6662863ff235f20c454773a8a0",
+      "sha256": "1602e2c3a46b9944d8418a0ca21331d66aacb2b416fd41ecb40f79426e51bdcd",
+      "bytes": 4464
+    },
+    {
+      "id": "freq/freqProtocolSchemeA.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/freq/freqProtocolSchemeA.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/freq/freqProtocolSchemeA.ts",
+      "sourceIndex": 1,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.994.e7a7a4c8dfedbe679597.js.map",
+      "sourceMapSha256": "75dccabc9be1a5a58b65ecaa84b6dc3e5a7d5d6662863ff235f20c454773a8a0",
+      "sha256": "f3f0f595aa600e57a79468b283de6566c3a151347f84289effc443603b992016",
+      "bytes": 7943
+    },
+    {
+      "id": "freq/freqProtocolSchemeC.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/freq/freqProtocolSchemeC.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/freq/freqProtocolSchemeC.ts",
+      "sourceIndex": 2,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.994.e7a7a4c8dfedbe679597.js.map",
+      "sourceMapSha256": "75dccabc9be1a5a58b65ecaa84b6dc3e5a7d5d6662863ff235f20c454773a8a0",
+      "sha256": "cd87a1f6ec7e82d9e5c157068bb1201c6d1d90fef2f06116f9fdee2d6d08cb85",
+      "bytes": 10560
+    },
+    {
+      "id": "freq/deviceProtocol.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/freq/deviceProtocol.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/freq/deviceProtocol.ts",
+      "sourceIndex": 3,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.994.e7a7a4c8dfedbe679597.js.map",
+      "sourceMapSha256": "75dccabc9be1a5a58b65ecaa84b6dc3e5a7d5d6662863ff235f20c454773a8a0",
+      "sha256": "230dc4a5ed885117bf17e47bba64cc4d465dde0fcea872df4a1f51655f3089b4",
+      "bytes": 30729
+    },
+    {
+      "id": "freq/freqLinkScheme.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/freq/freqLinkScheme.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/freq/freqLinkScheme.ts",
+      "sourceIndex": 6,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.994.e7a7a4c8dfedbe679597.js.map",
+      "sourceMapSha256": "75dccabc9be1a5a58b65ecaa84b6dc3e5a7d5d6662863ff235f20c454773a8a0",
+      "sha256": "c0e495940c9472ea9ff296c34d3b0e942085ff303c544017cf39180676c73e0b",
+      "bytes": 4323
+    },
+    {
+      "id": "freq/macro.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/freq/macro.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/freq/macro.ts",
+      "sourceIndex": 296,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.8764.450573e36f6548c4dee6.js.map",
+      "sourceMapSha256": "801f8dd32a4de01c297ad01dca04f34d05cd743f05e803aa2cfe126a0732a853",
+      "sha256": "73b25122993970a68647cc39fba5c0571afe8cd952cd7f73d4d883f7ca11db01",
+      "bytes": 9334
+    },
+    {
+      "id": "zhanli/deviceProtocol.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/zhanli/deviceProtocol.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/zhanli/deviceProtocol.ts",
+      "sourceIndex": 5,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.2313.a3a289180a67fac3c773.js.map",
+      "sourceMapSha256": "71746b4676b53614d46a9c7aeed165d5718ef432a8faf72bd0ea9c9fbdf05ccc",
+      "sha256": "e6d5286105c498e6e3f95461db71565815609f0eb7087b4372fb2e63ae098d57",
+      "bytes": 50138
+    },
+    {
+      "id": "zhanli/deviceConfig.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/zhanli/deviceConfig.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/zhanli/deviceConfig.ts",
+      "sourceIndex": 3,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.2313.a3a289180a67fac3c773.js.map",
+      "sourceMapSha256": "71746b4676b53614d46a9c7aeed165d5718ef432a8faf72bd0ea9c9fbdf05ccc",
+      "sha256": "e22b789f83ec1bae81dc73c682de4c95dcd4033d4c20808fca55665ce60150d7",
+      "bytes": 6302
+    },
+    {
+      "id": "zhanli/macro.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/zhanli/macro.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/zhanli/macro.ts",
+      "sourceIndex": 2,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.5170.3d718bdc7beb1096d285.js.map",
+      "sourceMapSha256": "f1a32f897bb3b851490f4df706c250c3b4e3a0035b786c2b38bd6a5eea7fdce7",
+      "sha256": "1a318bef22db333098bc7fa7fa194f0158e89aad817c93ae0b943d32f2c183ed",
+      "bytes": 15196
+    },
+    {
+      "id": "jiangmeng/JiangmengHIDDevice.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/jiangmeng/JiangmengHIDDevice.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/jiangmeng/JiangmengHIDDevice.ts",
+      "sourceIndex": 12,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.994.e7a7a4c8dfedbe679597.js.map",
+      "sourceMapSha256": "75dccabc9be1a5a58b65ecaa84b6dc3e5a7d5d6662863ff235f20c454773a8a0",
+      "sha256": "60f83d578032d50053e8e4183215b9071f3e84dc1445076d8a0701fffbeed5a7",
+      "bytes": 130033
+    },
+    {
+      "id": "jiangmeng/deviceConfigData.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/jiangmeng/deviceConfigData.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/jiangmeng/deviceConfigData.ts",
+      "sourceIndex": 17,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.994.e7a7a4c8dfedbe679597.js.map",
+      "sourceMapSha256": "75dccabc9be1a5a58b65ecaa84b6dc3e5a7d5d6662863ff235f20c454773a8a0",
+      "sha256": "d4e09fac1dbc5768b9d11c71d6f7ef424ca23cf1d571a27095e7d9baaae18b22",
+      "bytes": 1080
+    },
+    {
+      "id": "jiangmeng/macro.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/jiangmeng/macro.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/jiangmeng/macro.ts",
+      "sourceIndex": 21,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.994.e7a7a4c8dfedbe679597.js.map",
+      "sourceMapSha256": "75dccabc9be1a5a58b65ecaa84b6dc3e5a7d5d6662863ff235f20c454773a8a0",
+      "sha256": "8bf9597ee34e4ec9723713e961ec92643c71fcb1699adcc548da4a2da27ac416",
+      "bytes": 6985
+    },
+    {
+      "id": "beiying/basic.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/beiying/basic.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/beiying/basic.ts",
+      "sourceIndex": 0,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.1274.ec047b6abd679790b444.js.map",
+      "sourceMapSha256": "c8ab90b6c68c40261d4284ba3fc81ea9f856f6f4ce5696f601871a192e1ca332",
+      "sha256": "c0040886c127e1b95f4d0769136dfc79e4e799cd0b8d5e133d9d77b425c65108",
+      "bytes": 45365
+    },
+    {
+      "id": "beiying/macro.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/beiying/macro.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/beiying/macro.ts",
+      "sourceIndex": 5,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.2773.3589f38625b10595db40.js.map",
+      "sourceMapSha256": "f985cbb48bf69f4086ccb3acb4f2f2dd0593bc330078753bd91f8bca4b71cc93",
+      "sha256": "83503ac7944e9c5d074289ebab9842f078fb226ceba2a31657128d85e11e9577",
+      "bytes": 24306
+    },
+    {
+      "id": "beiying/board.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/beiying/board.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/beiying/board.ts",
+      "sourceIndex": 1,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.2773.3589f38625b10595db40.js.map",
+      "sourceMapSha256": "f985cbb48bf69f4086ccb3acb4f2f2dd0593bc330078753bd91f8bca4b71cc93",
+      "sha256": "16ce917507a4c60696ddd72ef498f27c3749485e0b51f49c17bb290491a4bfdf",
+      "bytes": 14287
+    },
+    {
+      "id": "beiying/boardconfig.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/beiying/boardconfig.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/beiying/boardconfig.ts",
+      "sourceIndex": 1,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.1274.ec047b6abd679790b444.js.map",
+      "sourceMapSha256": "c8ab90b6c68c40261d4284ba3fc81ea9f856f6f4ce5696f601871a192e1ca332",
+      "sha256": "e5324ffb9e27067878239af7b285d635e32585e7aac514166f040aa35c27e483",
+      "bytes": 9329
+    },
+    {
+      "id": "beiying/index.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/mouse-sdk/beiying/index.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/./src/sdkApi/mouse/beiying/index.ts",
+      "sourceIndex": 8,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.sdk-mouse-beiying.607c257e61cc4ac11500.js.map",
+      "sourceMapSha256": "7d0a5b6087a4bda4bfe1b91f87d15789dadfe0ec56ec6f35efdd653124c73a1c",
+      "sha256": "ad7b0729ea561b5fb5b4147f5d7b560d828bdc8fe9aceb89a86771a444f3c73b",
+      "bytes": 824
+    },
+    {
+      "id": "supportedDevices.data.ts",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/sources/38ecda31b002d7e2336d64b98562337c1842b8c869c9dfb05878d1125de186f5.ts",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/../shared-utils/src/main/supportedDevices.data.ts",
+      "sourceIndex": 343,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.4dc0f6874ce6f634a260.js.map",
+      "sourceMapSha256": "705b51481c52cb21138f6a786670132c36fd2456b1a8e8d48b7cec391cdfcf48",
+      "sha256": "38ecda31b002d7e2336d64b98562337c1842b8c869c9dfb05878d1125de186f5",
+      "bytes": 71938
+    },
+    {
+      "id": "@bytech/mouse-pix@1.11.1",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/sources/af55ccb3507a13093f4d2a6e2fb1fca285b136066f1ca9ccdb6b6e5befc6c533.js",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/../node_modules/.pnpm/@bytech+mouse-pix@1.11.1/node_modules/@bytech/mouse-pix/dist/index.esm.js",
+      "sourceIndex": 1,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.vendor-bytech.803cedc7e7fc4dcad3e3.js.map",
+      "sourceMapSha256": "bfc5d01dea33ae5c762121e24262d13ed6e035bca763d1e09b2b63adfe40de7b",
+      "sha256": "af55ccb3507a13093f4d2a6e2fb1fca285b136066f1ca9ccdb6b6e5befc6c533",
+      "bytes": 71648
+    },
+    {
+      "id": "@bytech/bull@1.4.0",
+      "authority": "vendor-sourcesContent",
+      "confidence": "observed-static-bytes",
+      "localPath": ".mouselab-local/driver-expansion-20261011/eweadn-dynamic/sources/d6cd8ecfb3b1842b97d43500c43e80703142049ef80a8f14c7f2aed4a94d323f.js",
+      "sourceName": "webpack://@eweadn-qiankun/main-app/../node_modules/.pnpm/@bytech+bull@1.4.0/node_modules/@bytech/bull/dist/index.esm.js",
+      "sourceIndex": 0,
+      "sourceMapUrl": "https://new-hub.eweadn.cn/main.vendor-bytech.803cedc7e7fc4dcad3e3.js.map",
+      "sourceMapSha256": "bfc5d01dea33ae5c762121e24262d13ed6e035bca763d1e09b2b63adfe40de7b",
+      "sha256": "d6cd8ecfb3b1842b97d43500c43e80703142049ef80a8f14c7f2aed4a94d323f",
+      "bytes": 45783
+    }
+  ],
+  "rea": [
+    {
+      "group": "sdk",
+      "summaryPath": ".mouselab-local/full-validation-20261011/eweadn-sdk-rea-summary.json",
+      "summarySha256": "c52bb65b732e5a9c1b015e5c5bf855aa4531b429c0138929ba805acc6039182b",
+      "evidenceId": "ev_6dbb2bdad6951a970bb1bc6aa26368097d92b60ad03e5de26810db568967c8f3",
+      "parentEvidenceId": "ev_8f36f5cbcb42d97fd9fcf0cf3516d8657682f1b33138a1fb89e061dad21dfc7a",
+      "inputDigest": "efe20d7cf42abbe321947925e919980d3d835bf16d09772e4d6ff1afb2d81ba5",
+      "parsedFiles": 95,
+      "parseFailures": 0,
+      "applicationCoverage": "partial",
+      "semanticCoverage": "partial",
+      "semanticUnknowns": 9268,
+      "authority": "shipped-artifact",
+      "confidence": "derived",
+      "hardwareEvidence": false
+    },
+    {
+      "group": "zhanli",
+      "summaryPath": ".mouselab-local/full-validation-20261011/eweadn-zhanli-rea-summary.json",
+      "summarySha256": "923736d3695968dfc2f8148c2f109576801a1ea306bf16110030250515d4cfa8",
+      "evidenceId": "ev_b34b7df5d596ecc8b29cfdd42f20a3f4f1d1aa4f33dc039ede893bf032fab01c",
+      "parentEvidenceId": "ev_4ae18fad112f6b756b7e58fc075a7964a72fdd5f4c13a2dcf34d9d72442145ab",
+      "inputDigest": "48cbe6ea45e3e0d9a6586307c61e08e6d0b73855592cb081476996a3d28ad597",
+      "parsedFiles": 3,
+      "parseFailures": 0,
+      "applicationCoverage": "complete",
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 1868,
+      "authority": "shipped-artifact",
+      "confidence": "derived",
+      "hardwareEvidence": false
+    },
+    {
+      "group": "freq",
+      "summaryPath": ".mouselab-local/full-validation-20261011/eweadn-freq-rea-summary.json",
+      "summarySha256": "163eafeb70811b1d84c6f00726e2f246cdd3e95cd4b00aa26312ab99f9189d72",
+      "evidenceId": "ev_f48aa0ea2593730708bdcdc4896153a9672d88d11f61d845d4c067fa2b66e101",
+      "parentEvidenceId": "ev_ab55d3019df023b9320076830ffb632cef54cec5fd32f76800791b1a384a005c",
+      "inputDigest": "6512bddc049ad0c555f811e16ee8bdb1cf2b9d86593b695688a9f7441bca56b6",
+      "parsedFiles": 2,
+      "parseFailures": 0,
+      "applicationCoverage": "complete",
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 166,
+      "authority": "shipped-artifact",
+      "confidence": "derived",
+      "hardwareEvidence": false
+    },
+    {
+      "group": "jiangmeng",
+      "summaryPath": ".mouselab-local/full-validation-20261011/eweadn-jiangmeng-rea-summary.json",
+      "summarySha256": "238dfefd3590139b5feadd794f5a3adcc3b89861fffa5308c25a1bc103caf087",
+      "evidenceId": "ev_edce2234d75ffbe6d01f6282907c9cfa86506629e311aa09883ceba429d5430e",
+      "parentEvidenceId": "ev_caf82699cd0678f29f6389f3335d2906552b8c73aff96bdab2752ef856fa9638",
+      "inputDigest": "69ec1c19d16e9d86c58b97f8c52f94a5158577c9ff21636e29a124d5bf7dd2e2",
+      "parsedFiles": 2,
+      "parseFailures": 0,
+      "applicationCoverage": "complete",
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 3291,
+      "authority": "shipped-artifact",
+      "confidence": "derived",
+      "hardwareEvidence": false
+    },
+    {
+      "group": "beiying",
+      "summaryPath": ".mouselab-local/full-validation-20261011/eweadn-beiying-rea-summary.json",
+      "summarySha256": "6a32906f3f32c16028646451c3fed5b7dc8783e109a4304c165344add9f67b86",
+      "evidenceId": "ev_9d7a26b7bbf84e8d7f9908f4db3228677b5dc05c8b65ac2627eef9ca8058cf54",
+      "parentEvidenceId": "ev_dfadf9f4b164040bd728591d7517c71d65fddc235bc76f9f0608096c26e56dbf",
+      "inputDigest": "a6f2304296cef7fe85d20a1d0b3401108e1fd9c94d4175fd6e82acba8dd8f438",
+      "parsedFiles": 5,
+      "parseFailures": 0,
+      "applicationCoverage": "complete",
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 2259,
+      "authority": "shipped-artifact",
+      "confidence": "derived",
+      "hardwareEvidence": false
+    },
+    {
+      "group": "beiying-mouse-pix",
+      "summaryPath": ".mouselab-local/full-validation-20261011/eweadn-beiying-mouse-pix-rea-summary.json",
+      "summarySha256": "f35fc563445384932d5ccf1719f030ebcec31585391c1ebec91243bb4337ae1b",
+      "evidenceId": "ev_b5bd1dbf4e7637b17a3088abca635bef90f0da3b44659dfec0f25c7c4ac3fda1",
+      "parentEvidenceId": "ev_305c49d03265907ff39becd06bb7ab5e021cbf437fc2d93d86b2058a374bc2c0",
+      "inputDigest": "170c2976aaece3f6aeef31fb4f40c3cc3f9c606e37420136be5653e9c2f8dcf2",
+      "parsedFiles": 1,
+      "parseFailures": 0,
+      "applicationCoverage": "complete",
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 6633,
+      "authority": "shipped-artifact",
+      "confidence": "derived",
+      "hardwareEvidence": false
+    },
+    {
+      "group": "beiying-bull",
+      "summaryPath": ".mouselab-local/full-validation-20261011/eweadn-beiying-bull-rea-summary.json",
+      "summarySha256": "358cb21a19257c8a2e791d216a934e3857e1c18ea8ae9bcbf2cf47b0e404bfce",
+      "evidenceId": "ev_404cb0138a0efa4baa18e7f57e146f9e4479cd4b8e49fef2e0b8673b5246baf3",
+      "parentEvidenceId": "ev_85d1d9ba4a5f9340fb5a9fd52b2819fcd9d10246b5d14c571185aebbf3fc6914",
+      "inputDigest": "126f7dd4472e13e33c5ae23e37706885a184140a87c1f7d7f6484158fa12be0d",
+      "parsedFiles": 1,
+      "parseFailures": 0,
+      "applicationCoverage": "complete",
+      "semanticCoverage": "unknown",
+      "semanticUnknowns": 4900,
+      "authority": "shipped-artifact",
+      "confidence": "derived",
+      "hardwareEvidence": false
+    }
+  ],
+  "claims": [
+    {
+      "id": "freq-variants",
+      "finding": "A and C have distinct HID framing; A config fields are related to K-snake but GET headers and tail offsets differ.",
+      "sourceRefs": [
+        {
+          "input": "freq/freqHidTransport.ts",
+          "lines": [
+            10,
+            41,
+            55,
+            92
+          ]
+        },
+        {
+          "input": "freq/deviceProtocol.ts",
+          "lines": [
+            170,
+            219,
+            351,
+            371
+          ]
+        },
+        {
+          "input": "freq/freqProtocolSchemeA.ts",
+          "lines": [
+            30,
+            133
+          ]
+        },
+        {
+          "input": "freq/freqProtocolSchemeC.ts",
+          "lines": [
+            22,
+            135
+          ]
+        }
+      ],
+      "existingCode": [
+        "lib/protocols/ksnake-codec.ts:26"
+      ],
+      "action": "Build separate read-only A/C byte oracles and validate unique descriptor channels.",
+      "missingEvidence": [
+        "per-model descriptor and scheme binding",
+        "request/response correlation",
+        "complete independent readback",
+        "distinguish fallback defaults from observed settings"
+      ]
+    },
+    {
+      "id": "jiangmeng-eeprom",
+      "finding": "Report8/16-byte EEPROM checksum/address framing matches the existing EEPROM encoding structure; ACK and long-macro handling remain insufficient.",
+      "sourceRefs": [
+        {
+          "input": "jiangmeng/JiangmengHIDDevice.ts",
+          "lines": [
+            886,
+            916,
+            1387,
+            1483,
+            1509,
+            1544,
+            1614,
+            1650,
+            1984,
+            2029,
+            2117,
+            2163,
+            2252,
+            2258,
+            2409,
+            2432
+          ]
+        }
+      ],
+      "existingCode": [
+        "lib/protocols/eeprom16-codec.ts:4"
+      ],
+      "action": "Build strict status/header/checksum and chunked macro read oracles before any session reuse.",
+      "missingEvidence": [
+        "exact model/CID/MID/firmware binding",
+        "status1 exception semantics",
+        "delayed-frame rejection and consistent header normalization",
+        "long macro completeness and read-failure propagation",
+        "independent post-write configuration readback"
+      ]
+    },
+    {
+      "id": "zhanli-separate",
+      "finding": "Independent authenticated 32/64-byte payload protocol with notification separation; reply-zero fallback and legacy uncorrelated reads remain gaps.",
+      "sourceRefs": [
+        {
+          "input": "zhanli/deviceProtocol.ts",
+          "lines": [
+            137,
+            144,
+            210,
+            245,
+            467,
+            490,
+            668,
+            708
+          ]
+        },
+        {
+          "input": "zhanli/macro.ts",
+          "lines": [
+            182,
+            196,
+            310,
+            318
+          ]
+        }
+      ],
+      "action": "Establish exact usage/USB plus identity GET and read-only session oracle; validate config/profile-name target correlation.",
+      "missingEvidence": [
+        "actual paired-mouse identity and firmware binding",
+        "zero-header fallback correlation",
+        "safe authentication expiry behavior without replaying writes",
+        "device macro action content readback"
+      ]
+    },
+    {
+      "id": "beiying-dependencies",
+      "finding": "Both MousePix1.11.1 and Bull1.4.0 original dependency bytes are recovered; framing and ACK remain limited by obfuscation and semantic unknowns.",
+      "sourceRefs": [
+        {
+          "input": "beiying/basic.ts",
+          "lines": [
+            13,
+            26,
+            48,
+            49,
+            564,
+            579,
+            895,
+            920
+          ]
+        },
+        {
+          "input": "beiying/macro.ts",
+          "lines": [
+            485,
+            489,
+            535,
+            580
+          ]
+        },
+        {
+          "input": "@bytech/mouse-pix@1.11.1",
+          "line": 1,
+          "utf16Offsets": {
+            "async getUUID": 2706,
+            "async getBasics": 3191,
+            "receiveDelay:100": 70381
+          }
+        },
+        {
+          "input": "@bytech/bull@1.4.0",
+          "line": 1,
+          "utf16Offsets": {
+            "sendReport": 15216,
+            "sendFeatureReport": 15278,
+            "receiveFeatureReport-string": 14170,
+            "createMousePixPlugin-export": 45612
+          }
+        }
+      ],
+      "action": "Statically normalize the MousePix Bull plugin and one ordinary readonly request/response, separating graph and OTA.",
+      "missingEvidence": [
+        "normal configuration payload size/checksum",
+        "response validation and ACK/status semantics",
+        "chunk boundaries",
+        "macro contents independent from local storage",
+        "exact hardware descriptor/firmware"
+      ]
+    },
+    {
+      "id": "catalog-identity",
+      "finding": "Shared USB identities span model and provider declarations; catalog identities cannot promote protocol or macro support.",
+      "sourceRefs": [
+        {
+          "input": "supportedDevices.data.ts",
+          "lines": [
+            2335,
+            2428,
+            2546,
+            2630
+          ]
+        },
+        {
+          "input": "freq/freqLinkScheme.ts",
+          "lines": [
+            15,
+            79
+          ]
+        }
+      ],
+      "action": "Bind each exact catalog source row to consented descriptor, actual identity and locked protocol variant; distinguish macro names, bindings, content and persistence.",
+      "missingEvidence": [
+        "exact per-model physical descriptor",
+        "actual receiver/paired-model identity",
+        "firmware and variant evidence",
+        "cold-start independent macro content reads"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Existing M6 D060 and identified D029; default8k status/control repair, conditional metadata admission, no new model or table editor",
+  "hardwareVerified": false,
+  "evidenceLevel": "original-source-reviewed-synthetic-tested",
+  "validation": {
+    "parentTests": 211,
+    "newTests": 44,
+    "defaultSystemSourceVectors": 64,
+    "independentChecks": 58,
+    "types": "pass",
+    "lint": "pass"
+  },
+  "parentCopiedReplaysActuallyRun": true,
+  "postdatesWholeProjectWave14": true,
+  "codeHashes": {
+    "lib/protocols/keychron-codec.ts": "a08e193a2cdc46738a04cad4e819e31bd07e657e6ab5c78195e22d12b87ceae9",
+    "lib/protocols/keychron-session.ts": "701641e0b3d500564110fb6f044bcecfcaf04b30544aef5d25de883048ea2d2c",
+    "tests/hid-keychron.test.mjs": "5e47614ca47b134a897a12c9bf28c1999b00c6771536816cd8fb93c4c4a1f2dd",
+    "tests/hid-keychron-m6-buttons.test.mjs": "a9c6575297d35c46dc1286133fa0fc582d1641f7b6a7e015d77cc34a232426e9",
+    "tests/helpers/keychron-buttons-device.mjs": "64ad0b1d85e65a95a81a06f99dc782df17518046f47720a6fe7b71a4d30f2a14",
+    "tests/hid-keychron-status-repair.test.mjs": "a1cc445c9c4d8d74b87185950d666f7ff5968e1492614d25cb03f341f9711bcb",
+    "tests/fixtures/keychron-m6-default-system.json": "38885591bcc3cb0104984e5452b97648c958cc1fc371984a9485999121a9ff5c",
+    "scripts/verify-keychron-default-system-source.mjs": "b59bffa95b87eb08097145b48c1719028c8370a3b98fa51f08480db89d1e1517"
+  },
+  "records": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-table-source/REPORT.md",
+      "sha256": "39b6fe7149edf9cab517bbc8f90cfd2512c0a971fbed69b5fa51dd004ac0bb79",
+      "bytes": 14932
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-table-source/artifact-hashes.json",
+      "sha256": "f0ff67796fb152100ea5e97a6870c546e3dd0a31712eedbc4b3499938b8f8887",
+      "bytes": 350
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-table-source/source-pins.json",
+      "sha256": "38c8839da12f7c16e454e9559b2a41cc3a3677ec00889147cf5ce41274487bf7",
+      "bytes": 78473
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-table-source/verify-final.log",
+      "sha256": "74476306c394d88fb45a866a57afd546a445d9fc3463bda5af9dd998a468acfa",
+      "bytes": 407
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-table-source/verify.log",
+      "sha256": "bc8795861cda165043d38613ab27e842b126d39e090d976d8aecaf605d383981",
+      "bytes": 5407
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-fixed-table-source/verify.mjs",
+      "sha256": "4406367790289a7f9e9d51450ce74f5168a85eb14ca8f1b3693dd149616d7d0f",
+      "bytes": 15319
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/extract.py",
+      "sha256": "dd3d1358657d0eb110c4caeae5554b09973109aeed94fb73ab0db23a9d59a21e",
+      "bytes": 3292
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/extraction-log.json",
+      "sha256": "3f4375a9218b3b725c66c0639f41c0b5ace6d7eb37f8def2b0e6d688118a5120",
+      "bytes": 6680
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/output-hashes.json",
+      "sha256": "c120c1405a3dd7c4115f3efe38fc2cf9099e3050011d9ab0ac4960bad8c3f3e1",
+      "bytes": 1105
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/rea-summary.json",
+      "sha256": "1a057cc40dbb835398217fe15fcd9ad70ab479443d5633eda8b65bfec02c440e",
+      "bytes": 12626
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/replay-results.json",
+      "sha256": "11f008fa99d4e3345b6f3fcea37af83029b03225ab193d32cf9de386a33cbf06",
+      "bytes": 4190
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/replay.log",
+      "sha256": "11f008fa99d4e3345b6f3fcea37af83029b03225ab193d32cf9de386a33cbf06",
+      "bytes": 4190
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/replay.mjs",
+      "sha256": "a79ab06fc7b52b580c707d132488be0f79444f83a9a5a2581220d45405b68522",
+      "bytes": 9628
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/report.md",
+      "sha256": "bac34cb5e06e3e74789ba87fdb78f9a9f418ccd624b2348dc59016c15cb8a6c0",
+      "bytes": 19164
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/source-excerpts.json",
+      "sha256": "43fe572a8e1137881069da6ebe3c50f6e96c9530f7167e7f36b5fcaf1e2724bf",
+      "bytes": 38675
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-independent/source-pins.json",
+      "sha256": "d59330aaf49a62f3116e14353b6e073758edd36a9ee8066368903f7c9c17f3dc",
+      "bytes": 1472
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/REPORT.json",
+      "sha256": "b455f266604c7af25a8f60dab8798f4f1188582c74a3acaedc7d159e276d1173",
+      "bytes": 5116
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/REPORT.md",
+      "sha256": "0c2bf09685bf36e64da7bbdc26ca2c346b57a8edc05d7b84043a2548b9b24709",
+      "bytes": 8357
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/artifact-hashes.json",
+      "sha256": "3227b6ebd9f9590265d3d4a873e67f954495370f776ee98d15caea0f0b1f817b",
+      "bytes": 723
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/corrected-tests.log",
+      "sha256": "c7b8c68d59633a89de9d2982be7e6745998cdf7ba1f42425942c20a12b72b11f",
+      "bytes": 49686
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/eslint.targeted.mjs",
+      "sha256": "546739e6eb72d3b96bd0b2dbc95cb0a74bcded45f106138e14dc3088d2065f9c",
+      "bytes": 213
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/final-tests.log",
+      "sha256": "f98c1e5da5f379accef6cf4ad3b0dff5b6555dc3e17836c3c7e0f9655a2deee9",
+      "bytes": 47273
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/freeze-code.json",
+      "sha256": "3e96af5a1002cd5a6718eea2160b585a1f78ac63b2bc14906786d48582aac9f2",
+      "bytes": 2474
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/initial-tests.log",
+      "sha256": "5c826d376afc4ecb8537c5dfa8c0990764026b267e0200830154d467c2c10100",
+      "bytes": 9404
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/integration.patch",
+      "sha256": "98fba9a02e06c3db7dc54465d4d18868dededcaba42bfc8246f1228e09210524",
+      "bytes": 81804
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/legacy-updated-tests.log",
+      "sha256": "b177870372a2b8ba99f20fed7fb61574ca0463748ef608e53f9042bb16a54064",
+      "bytes": 38674
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/patch-manifest.json",
+      "sha256": "192f21976cab794655a205fa6c271b20c8cd1ed2c4cc1090e28469b7d74a546e",
+      "bytes": 2128
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/preimages.json",
+      "sha256": "c36732718bc7692aa926b7584300ea6e6e4a619a32f2e31a6f685bf351046964",
+      "bytes": 45477
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/repair-tests.log",
+      "sha256": "93f6d3d1b6798d8655338c5fbcd9b506165f46f52bf14fbc8fbb79472f54daba",
+      "bytes": 47082
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/revision2-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/revision2-tests.log",
+      "sha256": "cbdecf29909fa86bc5b911cad4e01f284d9143475a75b5de6834797bb904973f",
+      "bytes": 48522
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/revision2-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/revision3-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/revision3-tests.log",
+      "sha256": "f37a3768308e90c0d576ae42b24457c6bc52efaf01d92a58aba3df6a768bfe81",
+      "bytes": 48726
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/revision3-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/tsconfig.targeted.json",
+      "sha256": "1fb6b2c009b1853a511d07e8d4b019a4de88b7553affcf20e67d969236b48147",
+      "bytes": 480
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-staged/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/README.md",
+      "sha256": "54d0d9d8ead5af9015a905bd51bcfd67eb94dec8f85c8820111f1187900f4bde",
+      "bytes": 2174
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/output-hashes.json",
+      "sha256": "24d1f18731f7c275b9d6887433de9cddb030e4491eb3afe3b992d8f3dbb5e625",
+      "bytes": 3155
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/polling-tail-replay-results.json",
+      "sha256": "bbca367fad17ad366b192788278ba38dd68f2e93c6d07e26d9d303ff345c2fbb",
+      "bytes": 1548
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/polling-tail-replay.log",
+      "sha256": "bbca367fad17ad366b192788278ba38dd68f2e93c6d07e26d9d303ff345c2fbb",
+      "bytes": 1548
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/prepared-fixture-pins.json",
+      "sha256": "827580aed62f9b646ec10b860373c64aab86f84c7f93055b9bd083a841d672e6",
+      "bytes": 178
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/replay-polling-tail.mjs",
+      "sha256": "959df7ebc81a692d3ca93d3ae1e54c07fdfee01986a56c97437a52f748d962f6",
+      "bytes": 3618
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/report.md",
+      "sha256": "ef7f9da8fe9df3ec29b61cec71917909af17cc7ed0caf4fa707b59bc2076a545",
+      "bytes": 8928
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/source-oracle.mjs",
+      "sha256": "af1075bfda9dfdcd234d70a6fc00cc0f2899e9cf12e8d7c1962b75b6c09f97b2",
+      "bytes": 5231
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/supplemental-source-excerpts.json",
+      "sha256": "4cc173ecdc6146b2d2751d0759a1ec6261f69e3243ca4a3c2431093b07e1c88d",
+      "bytes": 3932
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/verification-final.log",
+      "sha256": "b88df60f4b1c06440e11a3762a5877f20127e6b6d8dcc346cc9a5853cfdc012d",
+      "bytes": 3304
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/verification-initial46.log",
+      "sha256": "99cc1f97700bd13c775de0d8205cbd9d0c0a4b8f749428b2ea931d379df7651e",
+      "bytes": 2593
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/verification-results-initial46.json",
+      "sha256": "671e2c6117aca9a72247a74275213cba28df72e5dc708bffef81da77d39ba70c",
+      "bytes": 5351
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/verification-results.json",
+      "sha256": "8f0454931c4923d73afa17a804ba709298af7147046b1247e31ded8990caa59d",
+      "bytes": 7594
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/verification-v1-extended.log",
+      "sha256": "36a7c4fef6ee7154b5dc476aaadc292b96366279edbd856fb091c012429d6a75",
+      "bytes": 4363
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/verification-v2.log",
+      "sha256": "8b0111d7f81cd25f82089584839604e13eac7c72b6f38d9a4e9c665ec8db3269",
+      "bytes": 3297
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/verification.log",
+      "sha256": "97db6c791774fffad217a570785260d09baea3fcceb026f8269cab52a6df372e",
+      "bytes": 2713
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent/verify.mjs",
+      "sha256": "3717c992b83276b35f3100014c9bec45d8e78b16ff76efbc08118d5c8a244e9e",
+      "bytes": 16668
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent-parent-replay/replay.log",
+      "sha256": "b88df60f4b1c06440e11a3762a5877f20127e6b6d8dcc346cc9a5853cfdc012d",
+      "bytes": 3304
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent-parent-replay/source-oracle.mjs",
+      "sha256": "af1075bfda9dfdcd234d70a6fc00cc0f2899e9cf12e8d7c1962b75b6c09f97b2",
+      "bytes": 5231
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent-parent-replay/verification-results.json",
+      "sha256": "8f0454931c4923d73afa17a804ba709298af7147046b1247e31ded8990caa59d",
+      "bytes": 7594
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-independent-parent-replay/verify.mjs",
+      "sha256": "3717c992b83276b35f3100014c9bec45d8e78b16ff76efbc08118d5c8a244e9e",
+      "bytes": 16668
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-default-source-parent-replay/replay.log",
+      "sha256": "5efff551b251f230771cc6b0aa62a823aebc378791004f2138c3187e84ccebef",
+      "bytes": 197
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-parent/applied.json",
+      "sha256": "5451b2fb9a134e0418a79cae3fc3e81bfa674f89a19757f8a43436063b55c069",
+      "bytes": 2346
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-parent/before.json",
+      "sha256": "192f21976cab794655a205fa6c271b20c8cd1ed2c4cc1090e28469b7d74a546e",
+      "bytes": 2128
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-parent/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-parent/tests.log",
+      "sha256": "5b155624adc8ef60e66a942b64670dca12489616fe53330cfccf4923540de121",
+      "bytes": 48731
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-parent/tsconfig.targeted.json",
+      "sha256": "0b7a6e0b1b1243d3840b82f32660ad79f2ad17bf677209ec1a5bcfe110b2ae25",
+      "bytes": 556
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/keychron-status-repair-parent/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "limits": [
+    "No hardware, vendor application, firmware, deployment or commit operation.",
+    "Synthetic consistency does not establish physical acceptance, persistence, atomicity or arbitrary delayed reply correlation."
+  ]
+}

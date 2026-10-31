@@ -3,12 +3,12 @@ import type {HidCollection,HidDevice,HidReport} from '../hid';
 export const VALKYRIE_MODEL_SOURCE='https://vkhub.valkyrie.com.cn/js/index.a72343d0.js';
 export const VALKYRIE_PROTOCOL_SOURCE='https://vkhub.valkyrie.com.cn/js/54f33508.js';
 export const VALKYRIE_DPI_UI_SOURCE='https://vkhub.valkyrie.com.cn/js/66507183.js';
-export interface ValkyrieCandidate {readonly vendorId:0x374a;readonly productId:number;readonly model:string;readonly connection:'wired';readonly modelIds:readonly number[];readonly dpiMax:number;readonly pollingMax:number;readonly lod:readonly number[]}
+export interface ValkyrieCandidate {readonly vendorId:0x374a;readonly productId:number;readonly model:string;readonly connection:'wired';readonly modelIds:readonly number[];readonly dpiMax:number;readonly pollingMax:number;readonly independentAxes:boolean;readonly lod:readonly number[]}
 // Official USB chooser + runtime ID declarations, not receiver or Bluetooth IDs.
 export const VALKYRIE_CANDIDATES:readonly ValkyrieCandidate[]=Object.freeze([
-  {vendorId:0x374a,productId:0xa321,model:'Valkyrie VK M5',connection:'wired',modelIds:Object.freeze([2914]),dpiMax:26000,pollingMax:8000,lod:Object.freeze([1,2])},
-  {vendorId:0x374a,productId:0xa318,model:'Valkyrie VK M5 Lite',connection:'wired',modelIds:Object.freeze([3090]),dpiMax:24000,pollingMax:1000,lod:Object.freeze([])},
-  {vendorId:0x374a,productId:0xa328,model:'Valkyrie VK M5 Pro',connection:'wired',modelIds:Object.freeze([3395,3572]),dpiMax:42000,pollingMax:8000,lod:Object.freeze([0.7,1,2])},
+  {vendorId:0x374a,productId:0xa321,model:'Valkyrie VK M5',connection:'wired',modelIds:Object.freeze([2914]),dpiMax:26000,pollingMax:8000,independentAxes:true,lod:Object.freeze([1,2])},
+  {vendorId:0x374a,productId:0xa318,model:'Valkyrie VK M5 Lite',connection:'wired',modelIds:Object.freeze([3090]),dpiMax:24000,pollingMax:1000,independentAxes:false,lod:Object.freeze([])},
+  {vendorId:0x374a,productId:0xa328,model:'Valkyrie VK M5 Pro',connection:'wired',modelIds:Object.freeze([3395,3572]),dpiMax:42000,pollingMax:8000,independentAxes:true,lod:Object.freeze([0.7,1,2])},
 ].map(row=>Object.freeze(row as ValkyrieCandidate)));
 function reportBytes(report:HidReport):number {
   if(!report||!Array.isArray(report.items)||!report.items.length||report.items.length>64)return -1;let bits=0;

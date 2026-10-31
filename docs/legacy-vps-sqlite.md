@@ -61,7 +61,7 @@ docker compose logs --tail=50 app
 
 ## 5. 备份
 
-SQLite WAL 运行时不能只复制主文件。使用随附的一致性备份脚本，目标文件必须不存在：
+SQLite WAL 运行时不能只复制主文件。使用随附的一致性备份脚本，目标文件必须不存在。脚本先完成临时备份，再原子创建目标文件；即使其他进程在检查后创建同名文件，也不会覆盖它。目标文件权限为0600，目标文件系统须支持硬链接：
 
 ```bash
 docker compose exec app node server/backup.mjs /data/backup-2026-09-04.sqlite

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "status": "implemented-independently-reviewed-parent-reproduced",
+  "sourceHashes": {
+    "scripts/deploy-vps.mjs": "e1144970c528c500f8aa0b5a80241fd05c416620790253710427cedd2e35f3fe",
+    "tests/deploy-recovery.test.mjs": "39d47c44b78befd0df539adf2a9604fea0829e8f3abe1ccc4f655cb98b9a1bdf"
+  },
+  "author": {
+    "status": "implemented-targeted-verified-independent-review-pending",
+    "files": {
+      "scripts/deploy-vps.mjs": {
+        "sha256": "e1144970c528c500f8aa0b5a80241fd05c416620790253710427cedd2e35f3fe",
+        "bytes": 2771
+      },
+      "tests/deploy-recovery.test.mjs": {
+        "sha256": "39d47c44b78befd0df539adf2a9604fea0829e8f3abe1ccc4f655cb98b9a1bdf",
+        "bytes": 6679
+      }
+    },
+    "baseline": {
+      "passed": 5,
+      "failed": 12,
+      "log": "before.tap"
+    },
+    "regressionTests": 17,
+    "targeted": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "log": "targeted.tap"
+    },
+    "lint": "pass",
+    "types": "pass",
+    "backupAndImportAdditionalBugEstablished": false,
+    "realSshScpSystemctlExecuted": false,
+    "productionCredentialsRead": false,
+    "externalRequests": 0,
+    "deployed": false,
+    "reportSha256": "452ac7df46c36345be70b3223aae1209da14be44c6b326cfdd9c922da2e80c40"
+  },
+  "independent": {
+    "status": "independent-review-complete-no-blocking-defect",
+    "sourcePins": {
+      "scripts/deploy-vps.mjs": "e1144970c528c500f8aa0b5a80241fd05c416620790253710427cedd2e35f3fe",
+      "tests/deploy-recovery.test.mjs": "39d47c44b78befd0df539adf2a9604fea0829e8f3abe1ccc4f655cb98b9a1bdf"
+    },
+    "validation": {
+      "spawnFailureCases": 10,
+      "cleanSpawnControl": "PASS",
+      "isolatedShellCases": 12,
+      "existingRegression": "17/17 PASS",
+      "realSshScpSystemctlExecuted": false,
+      "credentialsRead": false,
+      "externalRequests": 0,
+      "productionEdits": []
+    },
+    "artifacts": {
+      "REPORT.md": "23deeed343ed357665a2464f2b1a870096b12b252fed4b6ff9cd61558f369217",
+      "captured-reviewed-remote.sh": "103264aecafb16ad4952f565e6bef147c6f77ac31dab653ec8bcaebc81028f59",
+      "existing.log": "cb138e264559a0813e1836ad10b6e615d67ab98442a4346fbddd524ddb492de6",
+      "result.json": "1d69d923ab7a060134d5adc631aadf30a505339644651f2015771094bb041b08",
+      "review.log": "1d69d923ab7a060134d5adc631aadf30a505339644651f2015771094bb041b08",
+      "review.mjs": "8d012190de2b8944b1da8f805ac762dace60432aad9fc2a366d0f613e61ca148",
+      "reviewed/deploy-recovery.test.mjs": "39d47c44b78befd0df539adf2a9604fea0829e8f3abe1ccc4f655cb98b9a1bdf",
+      "reviewed/deploy-vps.mjs": "e1144970c528c500f8aa0b5a80241fd05c416620790253710427cedd2e35f3fe",
+      "source-pins.json": "d1ddf47e37226e1ad85d20274c3986d2ae62552f0873c1d808497d7abd3bdfcf"
+    }
+  },
+  "parentReproduced": {
+    "regressionTests": 17,
+    "commandFailureCases": 10,
+    "cleanCommandControl": true,
+    "isolatedShellCases": 12,
+    "releaseHashesAcrossDeploymentAndKeyboardAudits": 58
+  },
+  "evidenceRoots": [
+    ".mouselab-local/strengthen-goal-20261021/project-release-recovery-audit",
+    ".mouselab-local/strengthen-goal-20261021/project-release-recovery-independent"
+  ],
+  "limits": [
+    "Actual JavaScript VM with injected IO and actual emitted shell with temporary paths and explicit privileged/network/service stubs",
+    "No actual SSH, SCP, systemctl, deployment, production database or hardware executed",
+    "Application link recovery does not roll back preceding database migrations or catalog imports",
+    "No concurrent deployment isolation or recovered-service health guarantee"
+  ],
+  "deployed": false
+}

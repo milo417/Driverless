@@ -87,7 +87,11 @@ export function responseBytes(request: Uint8Array, report: InputReport): Uint8Ar
     requireValue(response[2] === request[2] && response[3] === request[3], 'RESPONSE_ADDRESS');
     requireValue(response[4] === request[4], 'RESPONSE_LENGTH');
   }
-  // The source does not establish an input-report checksum contract.
+  // Original Terra/Fantech x86 hidusb DLL, UsbReaderWriterServer 0x1000ea1d:
+  // checksum helper 0x1000c190 sums the first 16 Windows HID bytes (including
+  // report ID 8) and compares byte 16. WebHID separates that ID from this body.
+  // See docs/reverse-engineering/teevolution-info-admission-20261021.md.
+  requireValue(((REPORT_ID + response.reduce((total, byte) => total + byte, 0)) & 255) === 0x55, 'RESPONSE_CHECKSUM');
   return response;
 }
 

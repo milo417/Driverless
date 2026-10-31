@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "scope": "Existing X11 wired a8a4:2255 and receiver a8a5:2255; fixed observed count1..6 linked DPI; six stored words preserved",
+  "hardwareVerified": false,
+  "evidenceLevel": "original-source-reviewed-synthetic-tested",
+  "validation": {
+    "parentTests": 100,
+    "newTests": 74,
+    "sourceArithmeticCases": 42,
+    "independentChecks": 87,
+    "reactMounts": 2,
+    "types": "pass",
+    "lint": "pass"
+  },
+  "parentCopiedReplaysActuallyRun": true,
+  "postdatesWholeProjectWave14": true,
+  "codeHashes": {
+    "lib/protocols/ksnake-codec.ts": "571d798497b8a0dcf6e820b9e09d3847311676d07bee5864a7445e50e838ee4c",
+    "lib/protocols/ksnake-session.ts": "cc06850d3c9947a1cb1e991d70e95972ca5d8cd4fd4fad102356b330f8ad0750",
+    "tests/hid-ksnake-fixed-table.test.mjs": "0997f50faa51ac3cf0f9f6bd92888557d2c940c156b6379222c182edf6a25a9c"
+  },
+  "records": [
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source/build_evidence.py",
+      "sha256": "5bd83694dc5aea82da00d865130b66c9d3c695922c4bbeda365f906d611e086b",
+      "bytes": 2774
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source/report.md",
+      "sha256": "a5c0d03f94906b238889090920881c207dcaa713d1137b9d2e09469abac86a6f",
+      "bytes": 7415
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source/source-pins.json",
+      "sha256": "f518b74bec4ba73e5681bc220cf86d03134fd5596a12b821b1040b7293aa2cf2",
+      "bytes": 10643
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source/subject-pins.json",
+      "sha256": "f17c7770b26404713dd99d7bcc4cb4d276cfef8737a3f30bd80a1c7bc6954262",
+      "bytes": 724
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source/verification.json",
+      "sha256": "5ea30afd748516af362cd11088504a0b3bf533123a71ca27853ccf089b988ddc",
+      "bytes": 482
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source/verify.py",
+      "sha256": "2692741cf24545fa5d4370758fa368490b81ebb1997eba09bb8a078594b155aa",
+      "bytes": 3362
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source-parent-replay/build_evidence.py",
+      "sha256": "5bd83694dc5aea82da00d865130b66c9d3c695922c4bbeda365f906d611e086b",
+      "bytes": 2774
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source-parent-replay/parent-run.log",
+      "sha256": "5ea30afd748516af362cd11088504a0b3bf533123a71ca27853ccf089b988ddc",
+      "bytes": 482
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source-parent-replay/report.md",
+      "sha256": "a5c0d03f94906b238889090920881c207dcaa713d1137b9d2e09469abac86a6f",
+      "bytes": 7415
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source-parent-replay/source-pins.json",
+      "sha256": "f518b74bec4ba73e5681bc220cf86d03134fd5596a12b821b1040b7293aa2cf2",
+      "bytes": 10643
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source-parent-replay/subject-pins.json",
+      "sha256": "f17c7770b26404713dd99d7bcc4cb4d276cfef8737a3f30bd80a1c7bc6954262",
+      "bytes": 724
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source-parent-replay/verification.json",
+      "sha256": "5ea30afd748516af362cd11088504a0b3bf533123a71ca27853ccf089b988ddc",
+      "bytes": 482
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-source-parent-replay/verify.py",
+      "sha256": "2692741cf24545fa5d4370758fa368490b81ebb1997eba09bb8a078594b155aa",
+      "bytes": 3362
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/before-hashes.json",
+      "sha256": "04fefcf7a0bf0f5a0f376da075c4077957ce87acc7dc6f722dd9e2a8a9ded93e",
+      "bytes": 30925
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/implementation.patch",
+      "sha256": "d620146a1d93cf494e284469fe92d5206d80c789e9149393bdba623e8f285b04",
+      "bytes": 7671
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/report.md",
+      "sha256": "e11f203a9bacf305f4190164aa7c450e4491b1788ad1d9ce26785a7522d1a3a2",
+      "bytes": 5669
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/source-audit-replay.json",
+      "sha256": "5ea30afd748516af362cd11088504a0b3bf533123a71ca27853ccf089b988ddc",
+      "bytes": 482
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/staged-hashes.json",
+      "sha256": "fd945c4b36ae05a71dcbb907e3c83e0c3cd470edac311fa9962600b35b7307d7",
+      "bytes": 31076
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/table-tests.log",
+      "sha256": "f8510aa1a2a293a230b9aca26a2159192e39311e3a0730c43e93dea6e25a0503",
+      "bytes": 14839
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/tests.patch",
+      "sha256": "ea3d2f551b36e395f434afacf14c8c6482a26b21e1e0c08677d4921986d8d86d",
+      "bytes": 14875
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/verification-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/verification-tests.log",
+      "sha256": "75b1acc6123e1a0c64f0488f59e22d0afa66b95faa15e0ad652447029ee8f517",
+      "bytes": 33188
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/verification-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/verification.json",
+      "sha256": "8160c36733cbf5a3b932605595955a07c46e40b7986706e2708983fef9254830",
+      "bytes": 431
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-staged/verify_artifact.py",
+      "sha256": "2d8a1e209cf75af17b5236d4cc59217eb7afa6a60a4dd083c576019734c12a27",
+      "bytes": 2224
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-parent/applied.json",
+      "sha256": "b7665434d467f737f42190355a5670ca3ef418458d197fbe9764966d53e792cb",
+      "bytes": 441
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-parent/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-parent/static-verification.log",
+      "sha256": "8160c36733cbf5a3b932605595955a07c46e40b7986706e2708983fef9254830",
+      "bytes": 431
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-parent/tests.log",
+      "sha256": "1248356b7ffd0f92ef3c40f487eff12adbda1e23d4d41027eed821641a9cbef0",
+      "bytes": 20534
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-fixed-table-parent/types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-independent/artifact-hashes.json",
+      "sha256": "921c626f2fab644071cb54c1ee3adb7df309450f823a3ba2c2642d4fb7570b18",
+      "bytes": 504
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-independent/input-hashes.json",
+      "sha256": "9d3f80fa5641ef8024d0633753cf8069d9c7aa5b52d77bfb2bac4d3daec56be4",
+      "bytes": 1556
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-independent/replay.mjs",
+      "sha256": "2b868b1a11bf991a767161fff9e4190e47bb13204c6592c1152f731e6e218fdd",
+      "bytes": 11388
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-independent/report.md",
+      "sha256": "7714944aebe2076d17aa15231e15e04136097f4211d275af7e84f3c8065fe1ac",
+      "bytes": 5386
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-independent/results.json",
+      "sha256": "efdde092e32d951ee4c75c77fefa32fbd0a762181259fa92adaef774e72045cd",
+      "bytes": 4102
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-independent-parent-replay/input-hashes.json",
+      "sha256": "9d3f80fa5641ef8024d0633753cf8069d9c7aa5b52d77bfb2bac4d3daec56be4",
+      "bytes": 1556
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-independent-parent-replay/replay.log",
+      "sha256": "f56c55ea858b42251cde351f03b297f001a924c1d967253f7e680e1bc212ea2f",
+      "bytes": 63
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-independent-parent-replay/replay.mjs",
+      "sha256": "d1cc9d56c6c22421a00ccc9d4a14b6d3af661f8ae8770b52f91e0fc34416f64e",
+      "bytes": 11402
+    },
+    {
+      "path": ".mouselab-local/strengthen-goal-20261021/ksnake-table-independent-parent-replay/results.json",
+      "sha256": "efdde092e32d951ee4c75c77fefa32fbd0a762181259fa92adaef774e72045cd",
+      "bytes": 4102
+    }
+  ],
+  "limits": [
+    "No hardware, vendor application, firmware, deployment or commit operation.",
+    "Synthetic consistency does not establish physical acceptance, persistence, atomicity or arbitrary delayed reply correlation."
+  ]
+}

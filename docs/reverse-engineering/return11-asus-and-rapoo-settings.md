@@ -1,5 +1,7 @@
 # Return11: ASUS wired settings and Rapoo table status
 
+Later follow-up, 2026-10-21: [dedicated Rapoo table validation](rapoo-dpi-table-validation-20261021.md) now records 14 passing synthetic lifecycle checks and renewed original-source verification. The text below preserves this stage's historical authorization, results and limitations.
+
 This stage adds verified software paths for angle snapping and click debounce to the existing ASUS wired family. It also adds a Rapoo DPI-table implementation whose dedicated verification remains incomplete. No device admission, registry, firmware gate or candidate population was expanded. The current whole project still has the pre-existing Endgame unit TS2322.
 
 ## ASUS: exact applicability

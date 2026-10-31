@@ -5,7 +5,7 @@ import {ArrowRight, Download, FileJson, LoaderCircle, RefreshCw, Search, Unplug,
 import {PanelShell} from '@/components/panel/panel-shell';
 import {Button} from '@/components/ui/button';
 import {I18nProvider, useI18n} from '@/lib/i18n';
-import {downloadJson, getHid} from '@/lib/hid';
+import {downloadJson, getHid} from '@/lib/hid-browser';
 import {createViaSession, createVialSession, matchViaDevice, matchVialDevice, parseViaDefinition, type ViaDefinition, type ViaSession, type ViaState} from '@/lib/protocols/via-session';
 import {createDemoKeymap, DEMO_KEYBOARD_DEFINITION, KEYCODE_OPTIONS, keycodeLabel, parseKeyboardLayout, type KeyboardKey, type KeyboardLayout} from '@/lib/keyboard-layout';
 import {closeRetainedKeyboardSessions, retainedKeyboardSessions} from '@/lib/protocols/keyboard-session-cleanup';
@@ -133,12 +133,14 @@ function KeyboardContent({initialDemo = false}:{initialDemo?:boolean}) {
     lock.current = true; const token = ++generation.current; setOperation('close'); setError('');
     try {
       if (file.size > 256 * 1024) throw new Error(l('定义文件不能超过 256 KB。', 'Definition files must be 256 KB or smaller.'));
-      const raw:unknown = JSON.parse(await file.text()); const parsed = parseViaDefinition(raw); const geometry = parseKeyboardLayout(raw, parsed.matrix);
+      const contents = await file.text();
+      if (!alive.current || token !== generation.current) return;
+      const raw:unknown = JSON.parse(contents); const parsed = parseViaDefinition(raw); const geometry = parseKeyboardLayout(raw, parsed.matrix);
       await release();
       if (!alive.current || token !== generation.current) return;
       rememberDraft(); clearReadback(); setDemo(false); setDefinition(parsed); setLayout(geometry); setLayer(0); setSelected(geometry.keys[0]);
     } catch (cause) {if (alive.current && token === generation.current) setError(cause instanceof Error ? cause.message : l('无法读取定义文件。', 'Could not read the definition file.'));}
-    finally {if (alive.current && token === generation.current) {lock.current = false; setOperation(null);} if (fileInput.current) fileInput.current.value = '';}
+    finally {if (alive.current && token === generation.current) {lock.current = false; setOperation(null); if (fileInput.current) fileInput.current.value = '';}}
   }
 
   async function startDemo() {
@@ -241,7 +243,7 @@ function KeyboardContent({initialDemo = false}:{initialDemo?:boolean}) {
   const status = operation === 'connect' || operation === 'read' ? l('正在读取…', 'Reading…') : operation === 'write' ? l('正在保存…', 'Saving…') : operation === 'close' ? l('正在断开…', 'Disconnecting…') : pendingClose ? l('断开未完成', 'Disconnect incomplete') : demo ? l('本地演示', 'Local demo') : state ? l('已连接', 'Connected') : l('未连接', 'Disconnected');
 
   return <div className="app-shell kw-app">
-    <PanelShell title={title} status={status} statusTone={state ? 'connected' : ''} actions={<>{(demo || state || definition || pendingClose) && <button type="button" className="device-text-action" onClick={() => void disconnect()} disabled={operation === 'close'}>
+    <PanelShell title={title} status={status} statusTone={state ? 'connected' : ''} actions={<>{(demo || state || definition || pendingClose || operation === 'connect') && <button type="button" className="device-text-action" onClick={() => void disconnect()} disabled={operation === 'close'}>
       <Unplug size={15}/>{pendingClose ? l('重试断开', 'Retry disconnect') : demo ? l('退出演示', 'Exit demo') : l('断开', 'Disconnect')}
     </button>}<a className="device-text-action" href="/app">{l('鼠标', 'Mouse')}</a></>}>
       <main className="kw-workspace" id="main-content" aria-busy={busy}>

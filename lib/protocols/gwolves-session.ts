@@ -1,12 +1,9 @@
+import { type GwolvesAdapterMatch, matchGwolvesAdapter } from './gwolves-match';
+export { type GwolvesAdapterMatch, matchGwolvesAdapter } from './gwolves-match';
 import { createHidCloser } from './hid-close';
-import type {HidApi,HidDevice,HidReport} from '../hid';
-import {GWOLVES_CANDIDATES,GWOLVES_SOURCE} from './gwolves-candidates';
-import {GWOLVES_DPI_LIMITS,GWOLVES_PROFILE_BYTES,GWOLVES_RATES,GWOLVES_REPORT_ID,decodeGWolvesProfile,decodeGWolvesReply,encodeGWolvesDpi,encodeGWolvesPolling,encodeGWolvesRead,sameGWolvesProfile,validGWolvesDpiValue,type GWolvesDpiValue,type GWolvesProfile} from './gwolves-codec';
+import type { HidApi, HidDevice } from '../hid';
 
-export interface GwolvesAdapterMatch {
-  adapterId:'gwolves-htx-config'; model:string; vendorId:number; productId:number;
-  connection:'wired'; hardwareVerified:false; writeMode:'experimental-device'; evidence:string[];
-}
+import {GWOLVES_DPI_LIMITS,GWOLVES_PROFILE_BYTES,GWOLVES_RATES,GWOLVES_REPORT_ID,decodeGWolvesProfile,decodeGWolvesReply,encodeGWolvesDpi,encodeGWolvesPolling,encodeGWolvesRead,sameGWolvesProfile,validGWolvesDpiValue,type GWolvesDpiValue,type GWolvesProfile} from './gwolves-codec';
 export interface GwolvesDeviceState {
   adapterId:'gwolves-htx-config'; model:string; protocolVersion:string; connection:'wired';
   hardwareVerified:false; identityVerified:false; writeMode:'experimental-device';
@@ -30,31 +27,6 @@ interface OutputDevice extends HidDevice,EventTarget {
 }
 interface Pending {frame:Uint8Array; resolve(value:Uint8Array):void; reject(error:Error):void; timer:ReturnType<typeof setTimeout>}
 const OWNERS = new WeakMap<object,symbol>();
-function reportBytes(report:HidReport):number {
-  if (!report || !Array.isArray(report.items) || !report.items.length || report.items.length > 64) return -1;
-  let bits = 0;
-  for (const item of report.items) {
-    if (!item || !Number.isInteger(item.reportSize) || !Number.isInteger(item.reportCount) || item.reportSize < 1 || item.reportSize > 32 || item.reportCount < 1 || item.reportCount > 1024) return -1;
-    bits += item.reportSize * item.reportCount;
-  }
-  return bits % 8 ? -1 : bits / 8;
-}
-export function matchGwolvesAdapter(device:HidDevice):GwolvesAdapterMatch | null {
-  if (!device || device.vendorId !== 0x33e4 || device.productId !== 0x5618 || !Array.isArray(device.collections) || !device.collections.length || device.collections.length > 32) return null;
-  let channels = 0; let inputs = 0; let outputs = 0;
-  for (const top of device.collections) {
-    if (!top || !Array.isArray(top.inputReports) || !Array.isArray(top.outputReports) || !Array.isArray(top.children) || !Number.isInteger(top.usagePage) || top.usagePage < 0 || top.usagePage > 65535 || !Number.isInteger(top.usage) || top.usage < 0 || top.usage > 65535) return null;
-    const ins = top.inputReports.filter(report => report?.reportId === 8);
-    const outs = top.outputReports.filter(report => report?.reportId === 8);
-    inputs += ins.length; outputs += outs.length;
-    if (top.usagePage === 0xff02 && top.usage >= 0 && top.usage <= 65535 && ins.length === 1 && outs.length === 1 && reportBytes(ins[0]) === 16 && reportBytes(outs[0]) === 16) channels++;
-    // Reviewed descriptor shape has no nested control collections. Reject
-    // children until their protected usages and report flattening are reviewed.
-    if (top.children.length) return null;
-  }
-  if (channels !== 1 || inputs !== 1 || outputs !== 1) return null;
-  return {adapterId:'gwolves-htx-config',model:GWOLVES_CANDIDATES[0].model,vendorId:device.vendorId,productId:device.productId,connection:'wired',hardwareVerified:false,writeMode:'experimental-device',evidence:[GWOLVES_SOURCE,'https://github.com/OpenMouse-Project/mouse-protocol/pull/31']};
-}
 class Session extends EventTarget implements GwolvesSession {
   private closer?:()=>Promise<void>;
   private readonly token = Symbol('gwolves-session');
@@ -187,7 +159,7 @@ class Session extends EventTarget implements GwolvesSession {
       dpi:{current:active.x,...GWOLVES_DPI_LIMITS,axes:'x',editableStages:profile.stages.map((_,index)=>index+1)},pollingRate:{current:profile.pollingRateHz,options:[...GWOLVES_RATES]},
       telemetry:{dpiX:active.x,dpiY:active.y,dpiStages:profile.stages.map(stage => ({...stage})),activeStage:profile.activeStage+1,pollingRateHz:profile.pollingRateHz}};
     this.state = structuredClone(state); this.published = Uint8Array.from(profile.bytes);
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)})); return structuredClone(state);
+    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected(); return structuredClone(state);
   }
   connect():Promise<GwolvesDeviceState> {return this.enqueue(async () => {if (!this.state) await this.open(); return this.publish(await this.stableProfile());});}
   read():Promise<GwolvesDeviceState> {return this.enqueue(async () => this.publish(await this.stableProfile()));}

@@ -1,0 +1,22 @@
+# Firmware research, third batch — 2026-10-15
+
+This continues the [second batch](firmware-mining-round2-20261014.md) with new original-firmware results for ATK and Keychron, a Pulsar decoding breakthrough, and a complete MCHOSE native receive/command/DPI-store path. The depth differs by target; container recovery is kept separate from recovered MCU behavior.
+
+| Target | New result | Still unresolved |
+|---|---|---|
+| **Pulsar CX52660-labelled receivers**, 5501 V2.07 / 5502 V2.08 | Recovered two readable images by removing two framing bytes per 32 data bytes. **12,405 complete CRC records pass**; four metadata-shaped exceptions and five erased records remain explicit, with no unexplained complete-record mismatch. Direct REA proves coherent Thumb startup, data initialization, indirect calls and VTOR setup. | Nordic and CH32 payloads remain opaque. No mouse-settings command chain or physical chip identity claim. [Pulsar report](pulsar-firmware-decoding-20261015.md). |
+| **ATK F1 V2 Extreme V3.00** | Recovered exact radio and application images from nested CBOR; both match manifest payload hashes and declared memory maps. Native REA recovers configuration-event transport with four-byte headers and body limits of 116 bytes. **90 retained ATK containers / 144 images** pass framing checks. | The recovered DFU event handler is not a mouse-settings store. Sensor and settings persistence remain unresolved. The three ATK HEX files are keyboards and excluded from mouse findings. [ATK report](atk-firmware-mining-20261015.md). |
+| **Keychron M6 1K / PAW3395**, KFW 0.1.7 | Original updater REA proves reversible header nibble transformation, six TLVs, raw reflected CRC32 and transfer of the unchanged body. **All 19 saved KFW samples** pass header/body CRC and exact length checks. Selected firmware and updater match fresh official downloads. | The extracted M6 body remains opaque. Vendor Telink 8273 labeling does not justify importing it as guessed ARM code. [Keychron report](keychron-firmware-mining-20261015.md). |
+| **MCHOSE A5 V3 Pro V0004** | Connected registered receive callbacks to the `0x4d` frame parser, 45-row command table, `0x0103` full-axis DPI setter, sensor application and both 15-byte profile DPI records. `0x0104` can shift intervening stages and change the active stage. | External HID report ID/auxiliary-controller bridge and physical retention remain unresolved; this is not equated with the older inverted M HUB protocol. [MCHOSE report](mchose-native-command-path-20261015.md). |
+
+## Evidence checks and review
+
+Final integrity verification checked **172 unique referenced files, 81 native REA evidence IDs and 12 original CBOR byte spans**, with zero errors. These are evidence-integrity counts, not hardware tests or a count of supported controls. Per-target scripts additionally validate container structure, original/derived byte identities and applicable CRC/hash relationships.
+
+Independent review recomputed both Pulsar images' complete CRC records, extraction and wrapper identities. It corrected two descriptions: the startup assigns SP from a literal value, and explicit analyst entry labels must not be counted as vector-derived symbols. The final Pulsar report/artifact incorporates both corrections. Review of MCHOSE confirmed the DPI payload, active-profile source, table-shifting behavior, storage keys and response status. Its fixed-frame receive route copies before the conditional checksum-position length check; the report preserves this distinction from the compact route's explicit pre-copy bounds.
+
+All native evidence is tied to original input or explicitly derived, byte-preserving wrappers. Analyst symbols, partial/rejected analysis attempts and decompiler boundary limitations remain visible. No signature authenticity, boot acceptance, physical sensor performance or retention guarantee is inferred from successful parsing.
+
+Machine index: [firmware-mining-round3-20261015.json](../../research/artifacts/firmware-mining-round3-20261015.json). Repeatable final integrity check: `.mouselab-local/firmware-mining-round3-20261015/verify_round3.py` and its saved `integrity-validation.json`.
+
+This batch changed research documents/evidence only. It performed no physical HID traffic, firmware/vendor execution, flashing, production/test edits, commit or deployment. All owned REA sessions closed. Existing unrelated worktree changes were preserved; checks targeted the research rather than rerunning application suites.

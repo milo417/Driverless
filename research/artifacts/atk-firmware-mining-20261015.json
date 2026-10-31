@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-15",
+  "scope": "ATK original firmware static parsing and direct REA native analysis; no vendor/firmware execution, physical HID, flashing, production or tests changed",
+  "source": {
+    "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/atk/35d3de490dec-ATK-F1-EXTREME_IR_V3.00.bin",
+    "bytes": 213234,
+    "sha256": "ee48db9b6bb3c422073f7038f82bef65e39ac546ac26f198f77c27328c2df43f"
+  },
+  "sourceProvenance": {
+    "config": {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/atk/8e805ae9fedc-firmware.json",
+      "bytes": 69152,
+      "sha256": "be05e2b3025977753b6c0cabe11520a76bff63d1b5f77d53d298658b9a951852"
+    },
+    "configUrl": "https://bpcdn.atkgear.com/device/download/verb/firmware.json",
+    "configJsonPointer": "/1/children/7/firmware/1",
+    "model": "ATK 烈空 F1V2",
+    "type": "mouse",
+    "firmware": {
+      "title": "F1 V2 Extreme",
+      "version": "3.00",
+      "desc": "1、优化抗干扰能力 【注意：由于优化了设备底层，对应接收器固件版本需要同步升级到V3.00以上】",
+      "download": "https://cdn.atk.pro/device/download/mouse/f1v2/ATK-F1-EXTREME_IR_V3.00.bin"
+    },
+    "historicalSeed": {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/fourth-seeds.json",
+      "bytes": 83863,
+      "sha256": "ea910fe3b451819d60e383f67bc00916f6514418880360b8816b19a66aa749b7"
+    },
+    "historicalAcquisitionLog": {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/fourth.log",
+      "bytes": 29442,
+      "sha256": "7b1e9580b6412bc8592ef4ae39e759f8da679c9dd29d286ea85e227cd83adfdf"
+    },
+    "localNameUrlSha256PrefixMatches": true,
+    "freshNetworkRetrieval": false
+  },
+  "selectedContainer": {
+    "source": {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/atk/35d3de490dec-ATK-F1-EXTREME_IR_V3.00.bin",
+      "bytes": 213234,
+      "sha256": "ee48db9b6bb3c422073f7038f82bef65e39ac546ac26f198f77c27328c2df43f"
+    },
+    "status": "valid-bounded-container",
+    "images": [
+      {
+        "headerOffset": 0,
+        "headerSize": 720,
+        "headerChecksum": "0x5555286b",
+        "headerChecksumRecomputed": "0x5555286b",
+        "payloadFileOffset": 8192,
+        "payloadBytes": 205042,
+        "endExclusive": 213234,
+        "nextImageOffset": 0,
+        "fileId": "ComUsbUpgradeFile",
+        "chipLabel": "NRF54H20",
+        "typeCidMid": [
+          210,
+          0,
+          0
+        ],
+        "versionBytes": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "bootInputEndpoint": "vid_373b&pid_11e3&mi_02",
+        "bootOutputEndpoint": "vid_373b&pid_11e3&mi_02",
+        "normalInputEndpoint": "vid_373b&pid_11e3&mi_02",
+        "normalOutputEndpoint": "vid_373b&pid_11e3&mi_02",
+        "initialPacketLength": 49,
+        "dataPacketSelector": 6,
+        "addressFieldBigEndian": "0x2000",
+        "payloadSha256": "75f9dbc66e53bc61b39614d09c453dcac4d40581047cf723171f2ede0f51a4c2",
+        "payloadEntropyBitsPerByte": 7.071858,
+        "payloadPrefixHex": "d86ba4025827815824822f5820886192a9a27382c16c35aede8a12a5d0316bbb",
+        "aligned16ByteBlocks": 12815,
+        "distinctAligned16ByteBlocks": 11849,
+        "packetCount32BytePayload": 6408
+      }
+    ]
+  },
+  "containerValidation": {
+    "sources": 90,
+    "valid": 90,
+    "imageRecords": 144,
+    "allRecords": {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/container-validation.json",
+      "bytes": 220218,
+      "sha256": "5a5499a2dd20cd8c5090c105e692cc810ccb8a7c6642239187815c0a2f86e3fc"
+    },
+    "layoutAuthority": "docs/reverse-engineering/pulsar-firmware-container-20261014.md; prior REA updater-native evidence reused only for container layout"
+  },
+  "components": [
+    {
+      "name": "radio",
+      "sourceFileOffset": "0x25e3",
+      "bytes": 111524,
+      "sha256": "761dcd825c7ae9f56e0fb150aa3496ebc40df3f89ab64f04551e92b2560a2c83",
+      "runtimeBase": "0xe066000",
+      "memoryExtent": "0x40000",
+      "initialSP": "0x23007060",
+      "resetVector": "0xe0749cd",
+      "manifestDigestMatchesPayload": true,
+      "authenticationWrapperDigestMatchesEncodedManifestBstr": true,
+      "signatureAuthenticityEstablished": false
+    },
+    {
+      "name": "application",
+      "sourceFileOffset": "0x1dc0e",
+      "bytes": 91364,
+      "sha256": "873ff1d65e3e5c8adc33175189a0e5fd7143e60eea11b414164b5cb49ea0c113",
+      "runtimeBase": "0xe106000",
+      "memoryExtent": "0x4a000",
+      "initialSP": "0x2f0215a0",
+      "resetVector": "0xe10b2a1",
+      "manifestDigestMatchesPayload": true,
+      "authenticationWrapperDigestMatchesEncodedManifestBstr": true,
+      "signatureAuthenticityEstablished": false
+    }
+  ],
+  "cborSpans": {
+    "source": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/atk/35d3de490dec-ATK-F1-EXTREME_IR_V3.00.bin",
+    "sourceSha256": "ee48db9b6bb3c422073f7038f82bef65e39ac546ac26f198f77c27328c2df43f",
+    "end": 213234,
+    "sourceBytes": 213234,
+    "spans": [
+      {
+        "path": "outer.tag107[2]",
+        "offset": 8198,
+        "bytes": 39,
+        "sha256": "b7833edbe0c837d1b7c5ec0b8b1330101f0e3d4c33d1c535e4d9c37d1144c442",
+        "prefix": "815824822f5820886192a9a27382c16c35aede8a12a5d0316bbbdb1bf6d1e8e9"
+      },
+      {
+        "path": "outer.tag107[3]",
+        "offset": 8241,
+        "bytes": 849,
+        "sha256": "8e4453fce60bf59c88919fab4cb537497dcb0fa4cb4dd09215d8910985064e24",
+        "prefix": "a90101021a020800020358d7a30284824a6943414e445f4d4653544100824c6b"
+      },
+      {
+        "path": "outer.tag107['#radio']",
+        "offset": 9102,
+        "bytes": 112121,
+        "sha256": "07d669537f18d66bd95002eaca0167dbbf192c06721a0ed8bfd713c626ec0cc5",
+        "prefix": "d86ba4025827815824822f58206942fcb86b734aaaa2bb0426a8fbb36c13b9e3"
+      },
+      {
+        "path": "outer.tag107['#application']",
+        "offset": 121241,
+        "bytes": 91993,
+        "sha256": "d93679f6353c92d9c20ae5e40bea94b9bcf5b374962dc179eeafe8f275ef6ee4",
+        "prefix": "d86ba4025827815824822f5820e94d0dfcede40dc5416e3bc8e2e4d331185bf6"
+      },
+      {
+        "path": "outer.tag107['#radio'].embedded.tag107[2]",
+        "offset": 9108,
+        "bytes": 39,
+        "sha256": "07794d194a1f84124ef4093c9cb36afabe98edaaca84fd7d5ea04e5d519c0970",
+        "prefix": "815824822f58206942fcb86b734aaaa2bb0426a8fbb36c13b9e39af21e6082c6"
+      },
+      {
+        "path": "outer.tag107['#radio'].embedded.tag107[3]",
+        "offset": 9151,
+        "bytes": 392,
+        "sha256": "dfe9503cc9346f43926920139a3125e2e0d6629bf3d37c27187c84d57eec2fc8",
+        "prefix": "aa0101021a02080002035881a202828444634d454d4103451a0e066000451a00"
+      },
+      {
+        "path": "outer.tag107['#radio'].embedded.tag107[23]",
+        "offset": 9546,
+        "bytes": 141,
+        "sha256": "bf0372b674f71f5f3e9b158bdd18c866da41b2809afa0fb90d3af05937422a6c",
+        "prefix": "a162656ea18444634d454d4103451a0e066000451a00040000a60178184e6f72"
+      },
+      {
+        "path": "outer.tag107['#radio'].embedded.tag107['#radio']",
+        "offset": 9699,
+        "bytes": 111524,
+        "sha256": "761dcd825c7ae9f56e0fb150aa3496ebc40df3f89ab64f04551e92b2560a2c83",
+        "prefix": "60700023cd49070eedc6070eb949070eb949070eb949070eb949070eb949070e"
+      },
+      {
+        "path": "outer.tag107['#application'].embedded.tag107[2]",
+        "offset": 121247,
+        "bytes": 39,
+        "sha256": "d37583af45477096d269f519ae0b0ee47190afc6e667e79a16ef5cc15ec9c9d0",
+        "prefix": "815824822f5820e94d0dfcede40dc5416e3bc8e2e4d331185bf62a01694bb1a3"
+      },
+      {
+        "path": "outer.tag107['#application'].embedded.tag107[3]",
+        "offset": 121290,
+        "bytes": 404,
+        "sha256": "1a96f6be54df60c0bf3e89be04b8b4be0f95c2780cabec036ceff7a0f7ee05e2",
+        "prefix": "aa0101021a02080002035881a202828444634d454d4102451a0e106000451a00"
+      },
+      {
+        "path": "outer.tag107['#application'].embedded.tag107[23]",
+        "offset": 121697,
+        "bytes": 155,
+        "sha256": "1d4d2336702fad376a2de053870e8ddc4fac8e522c1a204ce05418ace3101439",
+        "prefix": "a162656ea18444634d454d4102451a0e106000451a0004a000a60178184e6f72"
+      },
+      {
+        "path": "outer.tag107['#application'].embedded.tag107['#application']",
+        "offset": 121870,
+        "bytes": 91364,
+        "sha256": "873ff1d65e3e5c8adc33175189a0e5fd7143e60eea11b414164b5cb49ea0c113",
+        "prefix": "a015022fa1b2100ed154110e8db2100e8db2100e8db2100e8db2100e8db2100e"
+      }
+    ]
+  },
+  "excludedKeyboardHex": {
+    "configurationIdentities": [
+      {
+        "model": "A98 Pro ",
+        "type": "keyboard",
+        "firmware": {
+          "title": "A98 Pro ",
+          "version": "1.18 ",
+          "desc": "",
+          "download": "https://cdn.atk.pro/device/download/keyboard/a98/A98_Pro_V118.hex"
+        }
+      },
+      {
+        "model": "A87 Pro ",
+        "type": "keyboard",
+        "firmware": {
+          "title": "A87 Pro ",
+          "version": "1.32 ",
+          "desc": "",
+          "download": "https://cdn.atk.pro/device/download/keyboard/a87/A87_Pro_V132.hex"
+        }
+      },
+      {
+        "model": "A87 Pro ",
+        "type": "keyboard",
+        "firmware": {
+          "title": "A87 Pro ",
+          "version": "1.19 ",
+          "desc": "",
+          "download": "https://cdn.atk.pro/device/download/keyboard/a87/A87_Pro_V119.hex"
+        }
+      }
+    ],
+    "freshValidation": {
+      "date": "2026-10-14",
+      "operation": "complete-structural-IntelHEX-validation",
+      "scope": "Three ATK keyboard HEX identities; source files remain outside mouse native analysis",
+      "parser": ".mouselab-local/firmware-mining-round3-20261015/atk/validate_all_hex.py",
+      "sourceInventory": "research/artifacts/firmware-inventory-20261014.json",
+      "summary": {
+        "sourceIdentities": 3,
+        "valid": 3,
+        "anomalous": 0,
+        "withHoles": 3,
+        "contiguous": 0,
+        "withConflictingOverlaps": 0,
+        "withRepeatedIdenticalBytes": 0,
+        "sourceHashMatches": 3,
+        "byRepresentativePath": [
+          {
+            "pathBucket": "web/atk",
+            "identities": 3,
+            "valid": 3,
+            "anomalous": 0,
+            "withHoles": 3,
+            "withRepeatedIdenticalBytes": 0
+          }
+        ]
+      },
+      "results": [
+        {
+          "sourcePath": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/atk/cfb84fcc6782-A98_Pro_V118.hex",
+          "sourceSha256": "2b0102e0fe632fb9c56f5405f8083258fa8eedd41f415092a959faa9a0a510fe",
+          "sourceBytes": 162118,
+          "observedSourceSha256Matches": true,
+          "pathBucket": "web/atk",
+          "status": "valid",
+          "records": 3606,
+          "dataRecords": 3602,
+          "recordTypeCounts": {
+            "4": 2,
+            "0": 3602,
+            "5": 1,
+            "1": 1
+          },
+          "blankLines": 0,
+          "recordLengthAndChecksumValid": true,
+          "EOFCount": 1,
+          "EOFLastRecord": true,
+          "startAddressRecords": [
+            {
+              "line": 3605,
+              "type": 5,
+              "rawHex": "000000c1",
+              "linearEntry": "0xc1",
+              "segmentEntry": null
+            }
+          ],
+          "populatedBytes": 57612,
+          "spanBytes": 65536,
+          "minAddress": "0x0",
+          "endExclusive": "0x10000",
+          "rangeCount": 2,
+          "ranges": [
+            {
+              "start": "0x0",
+              "endExclusive": "0xe108",
+              "bytes": 57608
+            },
+            {
+              "start": "0xfffc",
+              "endExclusive": "0x10000",
+              "bytes": 4
+            }
+          ],
+          "holeCount": 1,
+          "holeBytes": 7924,
+          "holes": [
+            {
+              "start": "0xe108",
+              "endExclusive": "0xfffc",
+              "bytes": 7924
+            }
+          ],
+          "repeatedDataBytes": 0,
+          "overlapConflicts": [],
+          "canonicalSparseAddressMapSha256": "e5f661039e97f7dfb152b894d5546bfeebb04cf553b33b8ac62b69ebdda2cc45",
+          "contiguousDecodedPayloadSha256": null,
+          "errors": []
+        },
+        {
+          "sourcePath": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/atk/b10e0c8c67b2-A87_Pro_V119.hex",
+          "sourceSha256": "f38f9ce661f2e2a5f9c338237b26b8fd64b43ae60565a60d69bc1b55efd8b8f2",
+          "sourceBytes": 160768,
+          "observedSourceSha256Matches": true,
+          "pathBucket": "web/atk",
+          "status": "valid",
+          "records": 3576,
+          "dataRecords": 3572,
+          "recordTypeCounts": {
+            "4": 2,
+            "0": 3572,
+            "5": 1,
+            "1": 1
+          },
+          "blankLines": 0,
+          "recordLengthAndChecksumValid": true,
+          "EOFCount": 1,
+          "EOFLastRecord": true,
+          "startAddressRecords": [
+            {
+              "line": 3575,
+              "type": 5,
+              "rawHex": "000000c1",
+              "linearEntry": "0xc1",
+              "segmentEntry": null
+            }
+          ],
+          "populatedBytes": 57132,
+          "spanBytes": 65536,
+          "minAddress": "0x0",
+          "endExclusive": "0x10000",
+          "rangeCount": 2,
+          "ranges": [
+            {
+              "start": "0x0",
+              "endExclusive": "0xdf28",
+              "bytes": 57128
+            },
+            {
+              "start": "0xfffc",
+              "endExclusive": "0x10000",
+              "bytes": 4
+            }
+          ],
+          "holeCount": 1,
+          "holeBytes": 8404,
+          "holes": [
+            {
+              "start": "0xdf28",
+              "endExclusive": "0xfffc",
+              "bytes": 8404
+            }
+          ],
+          "repeatedDataBytes": 0,
+          "overlapConflicts": [],
+          "canonicalSparseAddressMapSha256": "e1caef4671845216cebb80ce7ce1653c46df312c43b8c7a585dd51e7a80dc2d5",
+          "contiguousDecodedPayloadSha256": null,
+          "errors": []
+        },
+        {
+          "sourcePath": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/atk/d25aa253010a-A87_Pro_V132.hex",
+          "sourceSha256": "8c8d6b8631b702bc1c997db4d5d6e22bb46ab090c3736f453981c5eb3afc8f95",
+          "sourceBytes": 167211,
+          "observedSourceSha256Matches": true,
+          "pathBucket": "web/atk",
+          "status": "valid",
+          "records": 3719,
+          "dataRecords": 3715,
+          "recordTypeCounts": {
+            "4": 2,
+            "0": 3715,
+            "5": 1,
+            "1": 1
+          },
+          "blankLines": 0,
+          "recordLengthAndChecksumValid": true,
+          "EOFCount": 1,
+          "EOFLastRecord": true,
+          "startAddressRecords": [
+            {
+              "line": 3718,
+              "type": 5,
+              "rawHex": "000000c1",
+              "linearEntry": "0xc1",
+              "segmentEntry": null
+            }
+          ],
+          "populatedBytes": 59424,
+          "spanBytes": 65536,
+          "minAddress": "0x0",
+          "endExclusive": "0x10000",
+          "rangeCount": 2,
+          "ranges": [
+            {
+              "start": "0x0",
+              "endExclusive": "0xe81c",
+              "bytes": 59420
+            },
+            {
+              "start": "0xfffc",
+              "endExclusive": "0x10000",
+              "bytes": 4
+            }
+          ],
+          "holeCount": 1,
+          "holeBytes": 6112,
+          "holes": [
+            {
+              "start": "0xe81c",
+              "endExclusive": "0xfffc",
+              "bytes": 6112
+            }
+          ],
+          "repeatedDataBytes": 0,
+          "overlapConflicts": [],
+          "canonicalSparseAddressMapSha256": "63a2f6d68601586fe54fd078956ecd46c86f4a3416adc1d89e7aab6af6ca168a",
+          "contiguousDecodedPayloadSha256": null,
+          "errors": []
+        }
+      ],
+      "limitations": [
+        "Structural validity does not establish architecture, encryption, firmware authentication or hardware compatibility",
+        "Holes are valid sparse address maps, not validation failures; no zero/FF gap filling was performed",
+        "Source SHA-256 is exact transport-file identity; contiguous decoded payload SHA-256 and sparse address-map SHA-256 are separate semantic identities",
+        "Path buckets identify the retained representative path only, not inferred shared OEM ownership; native-package paths lacking a brand stay unbranded",
+        "Duplicate file paths per SHA were not reread; validation covers one representative for each source identity"
+      ]
+    }
+  },
+  "analysisWrappers": [
+    {
+      "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/atk/cbor-byte-string-11.bin",
+      "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/atk/f1v2-extreme-app.elf",
+      "inputSha256": "873ff1d65e3e5c8adc33175189a0e5fd7143e60eea11b414164b5cb49ea0c113",
+      "outputSha256": "914345a544f14d0ae3f2c88663ee9da37ef3ee02803f8af14532bf0622bfb4e1",
+      "payloadBytes": 91364,
+      "payloadFileOffset": 4096,
+      "runtimeBase": "0xe106000",
+      "entry": "0xe10b2a1",
+      "architecture": "ARM little-endian Thumb, caller-supplied",
+      "sourcePayloadUnchanged": true,
+      "sourceSymbolsRecovered": false,
+      "vectorDerivedSymbols": 6,
+      "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/cortex-m33-metadata.o",
+      "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+      "limitations": [
+        "Derived analysis container, not original firmware format",
+        "RAM and peripheral memory are not mapped",
+        "Entry/vector symbols are analyst annotations",
+        "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+      ]
+    },
+    {
+      "input": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/atk/cbor-byte-string-11.bin",
+      "output": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-round3-20261015/atk/f1v2-extreme-app-seeded.elf",
+      "inputSha256": "873ff1d65e3e5c8adc33175189a0e5fd7143e60eea11b414164b5cb49ea0c113",
+      "outputSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2",
+      "payloadBytes": 91364,
+      "payloadFileOffset": 4096,
+      "runtimeBase": "0xe106000",
+      "entry": "0xe10b2a1",
+      "architecture": "ARM little-endian Thumb, caller-supplied",
+      "sourcePayloadUnchanged": true,
+      "sourceSymbolsRecovered": false,
+      "vectorDerivedSymbols": 13,
+      "attributesObject": "/Users/milo/Projects/Repos/Driverless/.mouselab-local/firmware-mining-20261014/koone-native/cortex-m33-metadata.o",
+      "attributesObjectSha256": "0aef4b597598e1a7824de5928076752999c22b9790d1338c76fa630cfb1b5439",
+      "limitations": [
+        "Derived analysis container, not original firmware format",
+        "RAM and peripheral memory are not mapped",
+        "Entry/vector symbols are analyst annotations",
+        "Executable section includes embedded data; provider disassembly is not proof of code boundaries"
+      ]
+    }
+  ],
+  "wrapperSeedCorrection": "Seeded wrapper has6 unique vector-derived entries and7 analyst prologue/callback/startup seeds; provenance vectorDerivedSymbols13 counts both and does not mean13 recovered vectors",
+  "reaRecords": [
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/function-0x0e10b2a0.json",
+      "bytes": 38982,
+      "sha256": "17d2a14012125e3361a7bbd447612040cd5571a3c5f537b034643d50dcdfb528",
+      "evidenceId": "ev_9e71f4da2ac7a853c01eebf81beac066db402a8f222fafbe1db6b997b865a2a7",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0x0e10b2a0"
+      },
+      "subjectSha256": "914345a544f14d0ae3f2c88663ee9da37ef3ee02803f8af14532bf0622bfb4e1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/resolve_containing_procedure-0xe107e6a.json",
+      "bytes": 3826,
+      "sha256": "be97c039f11d8616bd39094e6a1471a2c1972957b0fa6c46aad729645a38e1c7",
+      "evidenceId": "ev_ec4654db8bfd0310c2c893d7183681728df9e09dcbdff37d6f2a4c74707ca915",
+      "operation": "resolve_containing_procedure",
+      "parameters": {
+        "address": "0xe107e6a"
+      },
+      "subjectSha256": "914345a544f14d0ae3f2c88663ee9da37ef3ee02803f8af14532bf0622bfb4e1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/resolve_containing_procedure-0xe108028.json",
+      "bytes": 3826,
+      "sha256": "aa80a989dcbebe9944aafe6b4509b40e9d7ae81f3a6c41a8fe44a6e1891d8ba1",
+      "evidenceId": "ev_25cf5b19feab409c10da70d72e81193068fa5d8e72bcab9e0136a9d6e1342923",
+      "operation": "resolve_containing_procedure",
+      "parameters": {
+        "address": "0xe108028"
+      },
+      "subjectSha256": "914345a544f14d0ae3f2c88663ee9da37ef3ee02803f8af14532bf0622bfb4e1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/xrefs-0xe11a9ce.json",
+      "bytes": 3691,
+      "sha256": "efcbd87d76747b35648fe098a981708c09705856ed534c48475e13c0dab6ad03",
+      "evidenceId": "ev_55560afc0ab1fb58fec36899e719c0a0b36fb5121a3a2597182a330a127a2a9f",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0xe11a9ce"
+      },
+      "subjectSha256": "914345a544f14d0ae3f2c88663ee9da37ef3ee02803f8af14532bf0622bfb4e1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/xrefs-0xe11a9db.json",
+      "bytes": 4299,
+      "sha256": "9bbc7b617859a032f66c2b9f158b311c5e6b098ba70e450f2932ada24945175a",
+      "evidenceId": "ev_648b0d998529ec1821063a4f36bb16b82326b0a2b900b2da12a423a89b0f40b6",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0xe11a9db"
+      },
+      "subjectSha256": "914345a544f14d0ae3f2c88663ee9da37ef3ee02803f8af14532bf0622bfb4e1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/xrefs-0xe11af23.json",
+      "bytes": 3645,
+      "sha256": "e29a32ebfcc528d5ed02c1b0e29afb590b695ada3113296aac9ba75cdb071dd0",
+      "evidenceId": "ev_3551a82703179225dc9e88359c431d15702a62d701de815b899abc9c43aa89e3",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0xe11af23"
+      },
+      "subjectSha256": "914345a544f14d0ae3f2c88663ee9da37ef3ee02803f8af14532bf0622bfb4e1"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe107dd0.json",
+      "bytes": 387121,
+      "sha256": "54420059dee15574fe9d6a39e52d76caa98cc5694c069f24fb491b76e74df4d4",
+      "evidenceId": "ev_9c027e81795b04cc55cb7fd7a0f82d149bbb8a5cda6c71f323618ee3ea3342ee",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe107dd0"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe107e60.json",
+      "bytes": 140739,
+      "sha256": "e5be5ffed71e7790d141ee3cf908d837b9b3b6e4fd53a641bae00882f4453955",
+      "evidenceId": "ev_8de938939107eecb3c20d709ed18b8134d2f170801548ab4cbc8d8a0deb46adc",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe107e60"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe107ea8.json",
+      "bytes": 217579,
+      "sha256": "0e719cd289f20f0a0916a6104669bb23ab80038e9a656acae975d193f16eee6a",
+      "evidenceId": "ev_af52637d8003031f1f947df05bb86214adb35dc5a7eadcdc731670e9bb33ee05",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe107ea8"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe107f64.json",
+      "bytes": 112131,
+      "sha256": "7fd0f8fe85b1e40527a87468f15f3d5f6cb0a9f0cdaed89da63298591d2e0373",
+      "evidenceId": "ev_9255393da300f19c6e0be3f877d18ab47dba4bdafb1ed6df058b2e30f676a8a4",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe107f64"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe107fa4.json",
+      "bytes": 260883,
+      "sha256": "2a16a6bd49d1d2076fd9fd4769c66f4a39d76664be6ff65a2d9143eb3dea312a",
+      "evidenceId": "ev_eeda41f0444f298b602e9f331380457da279252324bc50cde1ecb5c3ff18ffa8",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe107fa4"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe108038.json",
+      "bytes": 215881,
+      "sha256": "d1cc3b94c41505a94c1f47334241c25ea225246c0d7c6eba6f6252985a6a82b3",
+      "evidenceId": "ev_f28cd8ae93f196bb0fa936dca758143156b9e39264aa924c68940f540be4b9b0",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe108038"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe108130.json",
+      "bytes": 419529,
+      "sha256": "4137e4994de71667c7d12b4f4aa1010743c5f5540fa2a9f66d0a529fac62c4f6",
+      "evidenceId": "ev_d72fa8203572cfbf93bb20b9170878ee714a5c5150651b0f145294f9fa2992f8",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe108130"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe108408.json",
+      "bytes": 5717689,
+      "sha256": "058a4b6312c34c6f1c8a20fed4ee624bf57f81640d5956cabe7e23360428495c",
+      "evidenceId": "ev_1557d538b29c395bcd790b11bf834e80998a0b6c49c1a06d83b3e6b870f80c7f",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe108408"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe10b2bc.json",
+      "bytes": 14751,
+      "sha256": "f8328a6e6972083ce16760c7872c1409aa5f847862b827268b307482d17ce5a0",
+      "evidenceId": "ev_e50df3fb42ac4f2a0952b23fb08c72ca5395b191252c53aa2c9a64800df0f889",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe10b2bc"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe1146dc.json",
+      "bytes": 151307,
+      "sha256": "b346b652df1f3a2ab093540dc1d69598dc51646f45a30564fe473f666957229c",
+      "evidenceId": "ev_4914fa121e8234fd1b4a49d1cd1c2bc9a49660fab037aed64ce3e8f735317d2f",
+      "operation": "analyze_function",
+      "parameters": {
+        "procedure": "0xe1146dc"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/resolve_containing_procedure-0xe106c82.json",
+      "bytes": 3840,
+      "sha256": "b4e3a0c5d9ba8c28cfde86a31a40db4b6fbd57de6177d4cd484d22c7b82f8140",
+      "evidenceId": "ev_00d056f5901b687504839c49f3e7a5d68ec2908a0ca7ca151dfaf8b82cd50101",
+      "operation": "resolve_containing_procedure",
+      "parameters": {
+        "address": "0xe106c82"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/resolve_containing_procedure-0xe1085aa.json",
+      "bytes": 5402,
+      "sha256": "b453f20204c2b756d65683329e4e768f196f5f4787a6edc0e44c43c59a83a13d",
+      "evidenceId": "ev_8ac3eac3d02b26951bceae3884b4714f70bcec0608aadf1dd9fcc3654f29ea10",
+      "operation": "resolve_containing_procedure",
+      "parameters": {
+        "address": "0xe1085aa"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/xrefs-0xe107fa4.json",
+      "bytes": 3705,
+      "sha256": "7987c969fdef2b9f338a222e485490958b585104a7b4d70a8eef305bb7e91aa8",
+      "evidenceId": "ev_84e600726e018a298a18ffff9c7df8b5d1e0d78ce4426c4f2089a51fd8700b2a",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0xe107fa4"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/xrefs-0xe11c424.json",
+      "bytes": 4009,
+      "sha256": "661227128afaa1a132ac796f5fd229a4895532227287e2c237fc39cbd67e7e37",
+      "evidenceId": "ev_660462b4d96c2f4b60a6a6ab00abca1061a9ae28b4d6697558693034d75448dd",
+      "operation": "xrefs",
+      "parameters": {
+        "address": "0xe11c424"
+      },
+      "subjectSha256": "9fda50394a023d8d6d2b68dc9d76cf759909325bad190173b87fdef17b679dd2"
+    }
+  ],
+  "failedQueries": [
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/fn-0xe107e6a.json",
+      "bytes": 337,
+      "sha256": "1817a914dba727aaacb8ac6e90513aaf5fc38308a3b711edb79f69cdd78217bb",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe107e6a"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/fn-0xe107fb2.json",
+      "bytes": 337,
+      "sha256": "0c3d29768313dd7db0f6dd5588640829f6f39fdd9dcd77699958cab6b40aab8c",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe107fb2"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/fn-0xe108028.json",
+      "bytes": 337,
+      "sha256": "84b2122b127c81a0b59a4c3cd876be8a8df734ee5869a11f022428e015a99b15",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe108028"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app/fn-0xe1146da.json",
+      "bytes": 337,
+      "sha256": "85388ce74f18d3f4d9d12eb8b2af45d6e642b386de557b740415282a8d15538a",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe1146da"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea-app-seeded/fn-0xe106b24.json",
+      "bytes": 337,
+      "sha256": "976a1461402d5f1f2cb1f30019409a79b56429bf12524aacec38f5de319df977",
+      "error": {
+        "cleanupIncomplete": false,
+        "cleanupResources": [],
+        "operation": "analyze_function",
+        "issues": [
+          {
+            "path": [],
+            "reason": "invalid_value",
+            "message": "No procedure exists at the requested address: 0xe106b24"
+          }
+        ],
+        "_tag": "AnalysisInputError"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Structurally decoded mouse firmware CBOR tag107 envelopes contain separate original radio/application images; source component bytes and manifest digest agree",
+      "authority": "artifact-bytes",
+      "components": [
+        {
+          "name": "radio",
+          "sourceFileOffset": "0x25e3",
+          "bytes": 111524,
+          "sha256": "761dcd825c7ae9f56e0fb150aa3496ebc40df3f89ab64f04551e92b2560a2c83",
+          "runtimeBase": "0xe066000",
+          "memoryExtent": "0x40000",
+          "initialSP": "0x23007060",
+          "resetVector": "0xe0749cd",
+          "manifestDigestMatchesPayload": true,
+          "authenticationWrapperDigestMatchesEncodedManifestBstr": true,
+          "signatureAuthenticityEstablished": false
+        },
+        {
+          "name": "application",
+          "sourceFileOffset": "0x1dc0e",
+          "bytes": 91364,
+          "sha256": "873ff1d65e3e5c8adc33175189a0e5fd7143e60eea11b414164b5cb49ea0c113",
+          "runtimeBase": "0xe106000",
+          "memoryExtent": "0x4a000",
+          "initialSP": "0x2f0215a0",
+          "resetVector": "0xe10b2a1",
+          "manifestDigestMatchesPayload": true,
+          "authenticationWrapperDigestMatchesEncodedManifestBstr": true,
+          "signatureAuthenticityEstablished": false
+        }
+      ]
+    },
+    {
+      "claim": "Native configuration transport parser bounds total lengths to4..120 and declared payload to0..116; copies4headerbytes and declaredbody into config_event",
+      "procedures": [
+        "0xe1146dc",
+        "0xe107fa4",
+        "0xe107ea8",
+        "0xe108038"
+      ]
+    },
+    {
+      "claim": "Native info event handler returns literal nrf54h20dk; large config handler is explicitly dfu.c, not evidence of sensor settings",
+      "procedures": [
+        "0xe108130",
+        "0xe108408"
+      ]
+    }
+  ],
+  "analysisLimits": [
+    "Ghidra12.1.2 ARM:LE:32:v8-m stops reset at MSPLIM/MSP-related system instructions despite Cortex-M33 attributes; startup continuation0xe10b2bc was a rejected mid-instruction seed and supports no behavior claim",
+    "Native entrypoint discovery required analyst prologue/callback seeds; no source symbols recovered",
+    "Sensor register programming, DPI/settings semantics, persistent-settings backend and complete dispatch-to-sensor/storage chain remain unresolved",
+    "Config transport event fields and DFU operations are not established ATK EEPROM16 mouse setting commands",
+    "Digest agreement and container checksum do not authenticate vendor signatures or establish hardware compatibility",
+    "RAM/peripheral memory not synthesized; some inferred decompiler arguments and overlapping globals are unreliable",
+    "All owned REA sessions closed successfully"
+  ],
+  "files": [
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/cbor_probe.py",
+      "bytes": 2600,
+      "sha256": "f3f141141bf8d78a1f98b01e4ce9e1e5f5f67c90b5bd33feb5090f03f16c0a35"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/cbor-decoded.json",
+      "bytes": 7965,
+      "sha256": "a632bfc0d781d940160f2daf85cd97aeb3140dc57d8a87ceb54f8b35687f9c77"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/cbor-spans.json",
+      "bytes": 3621,
+      "sha256": "f9b3edffbd542d7a4cc61c1615d43bb8859965f28511040ddb47c756ebec9526"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/wrap.py",
+      "bytes": 5569,
+      "sha256": "9d6ae30b2bda3266abe9c60911c71fbff6b4b55ac119d1be25a57f780a359f3d"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/wrap_seeded.py",
+      "bytes": 5751,
+      "sha256": "aa4ff49d3a75303e8e4262f0255043b59068ba30fc890be669478a2fd2a3df89"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/validate_hex.py",
+      "bytes": 7854,
+      "sha256": "24c5bd0901a19c1cdd0d7f0ecce4de8f7c2dd3c012aab0ec4ddfbce31cfb675e"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/validate_containers.py",
+      "bytes": 1142,
+      "sha256": "97f8aa3dfe4df73942689fc2d59e508f759e7d768cdda1f510635c78cf23a4bc"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/rea_ops.mjs",
+      "bytes": 2060,
+      "sha256": "b80bc547018e03560b51f41f0b7911b933cd54a11350e0e8d244d3deb0d91a09"
+    },
+    {
+      "path": ".mouselab-local/firmware-mining-round3-20261015/atk/write_artifact.py",
+      "bytes": 6700,
+      "sha256": "8dfcc882bdfcf6ad8b4e1a6f07e0482a54cedd573b0674da85729e1c4c4f6776"
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Battery, CheckCircle2, Download, ExternalLink, Info, LoaderCircle, RefreshCw, Search, Unplug, Usb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { useI18n } from '@/lib/i18n';
-import { api, createMouseSession, downloadJson, matchRuntimeAdapter, type DeviceRuntimeState, type DeviceSnapshot, type HidDevice, type MouseSession } from '@/lib/hid';
+import { api, loadMouseSessionFactory, downloadJson, matchRuntimeAdapter, type DeviceRuntimeState, type DeviceSnapshot, type HidDevice, type MouseSession } from '@/lib/hid-client';
 import { HardwareControls } from '@/components/mouse-controls/hardware-controls';
+import { ProfileTransfer } from '@/components/mouse-controls/profile-transfer';
 import { canDispatchDpiOperation, canDispatchHardwareWrite, performDpiOperation, performHardwareWrite, type HardwareWriteKind } from '@/lib/protocols/control-actions';
 import { DpiOperationConflict, type DpiOperationRequest } from '@/lib/protocols/dpi-operations';
 import { retainedDpiDraftsFor } from '@/lib/protocols/dpi-drafts';
@@ -15,8 +16,8 @@ import { retainedButtonDraftsFor } from '@/lib/protocols/button-drafts';
 import { retainedSettingDraftsFor } from '@/lib/protocols/setting-drafts';
 import { canDispatchHardwareCommand, performHardwareCommand, type HardwareCommand } from '@/lib/protocols/hardware-commands';
 import { confirmMacroDraftWrite, retainedMacroDraftsFor } from '@/lib/protocols/macro-drafts';
-import { closeRetainedMouseSessions, retainedMouseSessionsFor } from '@/lib/protocols/session-cleanup';
 import { observeWriteProgress, type DeviceWritePhase } from '@/lib/protocols/write-progress';
+import { deviceHostFor, type HostEvent, type HostSnapshot, type OperationLabel, type OperationRecord } from '@/lib/device-app/session-host';
 import './hardware-session.css';
 
 export { performHardwareWrite } from '@/lib/protocols/control-actions';
@@ -74,6 +75,8 @@ export function hardwareSessionErrorMessage(cause: unknown, locale: 'zh' | 'en')
         : `${setting} 回读未确认：目标 ${error.expected}${unit}，设备返回 ${error.observed}${unit}。请重新读取确认当前值。`;
     }
   }
+  if (error?.code === 'MOUSE_DRIVER_LOAD_FAILED') return en ? 'The mouse driver could not be loaded. Check your connection, then reload this page and select the device again. Reloading clears drafts on this page; record any changes you need first.' : '鼠标驱动未能加载。请检查网络后重新载入页面，再选择设备。重新载入会清除本页草稿，请先记下需要保留的修改。';
+  if (error?.code === 'OVERLAPPING_INTERFACE_OPEN') return en ? 'Another selection of this device could not close its connection. Read again to retry closing it.' : '该设备的另一个接口连接未能关闭。请重新读取，会先重试关闭旧连接。';
   const message = cause instanceof Error ? cause.message : typeof cause === 'string' ? cause : '';
   if (message === 'Finalmouse setting readback mismatch.') return en ? 'The device returned a different setting value. Read again to confirm.' : '设备返回的设置值与目标不一致，请重新读取确认。';
   return message || (en ? 'The operation did not finish. Please retry.' : '操作未完成，请重试。');
@@ -95,6 +98,8 @@ export function ReadOnlyTelemetry({ telemetry, readOnly = true }: {
         <div><dt>DPI X / Y</dt><dd>{telemetry.dpiX} / {telemetry.dpiY}</dd></div>}
       {telemetry.dpiX !== undefined && telemetry.dpiY === undefined &&
         <div><dt>DPI X</dt><dd>{telemetry.dpiX}</dd></div>}
+      {telemetry.dpiX === undefined && telemetry.dpiY !== undefined &&
+        <div><dt>DPI Y</dt><dd>{telemetry.dpiY}</dd></div>}
       {telemetry.pollingRateHz !== undefined &&
         <div><dt>{l('回报率', 'Polling rate')}</dt><dd>{telemetry.pollingRateHz} Hz</dd></div>}
       {telemetry.batteryPercent != null &&
@@ -122,219 +127,186 @@ export function ReadOnlyTelemetry({ telemetry, readOnly = true }: {
   </>;
 }
 
-export function HardwareSession({ device, snapshot, connected, reportedSupport, onStatusChange, deviceTools }: {
+const EMPTY_HOST: HostSnapshot = { phase: { kind: 'idle' }, state: null, sessionId: 'unread', event: null, outcomes: [] };
+const noHostSubscription = () => () => {};
+const emptyHostSnapshot = () => EMPTY_HOST;
+
+/** Status line text for the host's latest event. The wording is unchanged from the view-owned session. */
+export function hostEventText(event: HostEvent | null, locale: 'zh' | 'en'): { error: string; notice: string } {
+  const l = (zh: string, en: string) => locale === 'en' ? en : zh;
+  if (!event) return { error: '', notice: '' };
+  switch (event.kind) {
+    case 'failed':
+      return {
+        error: hardwareSessionErrorMessage(event.cause, locale),
+        // Only the proven pre-write DPI conflict is reported as "not written".
+        notice: event.conflict
+          ? l('设备设置已改变，本次尚未写入。请重新读取并确认草稿。', 'Device settings changed before this edit was written. Read again and review your draft.')
+          : event.operation === 'write'
+            ? l('设置操作未完成，请重新读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Read it again to check its current values.')
+            : '',
+      };
+    case 'session-ended': {
+      const detail = event.detail as { reason?: string; error?: Error } | Error | undefined;
+      const reason = detail instanceof Error ? detail : detail?.error ?? detail?.reason ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.');
+      return {
+        error: hardwareSessionErrorMessage(reason, locale),
+        notice: event.interruptedWrite ? l('设置操作未完成，请重新连接并读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Reconnect and read it to check its current values.') : '',
+      };
+    }
+    case 'closed':
+      return { error: '', notice: event.interruptedWrite ? l('会话已停止，写入可能已经生效。请重新读取确认。', 'Session stopped. The write may have taken effect. Read again to confirm.') : '' };
+    case 'close-failed':
+      return {
+        error: event.cause instanceof Error ? event.cause.message : l('连接未能关闭，请重试。', 'The connection could not close. Please retry.'),
+        notice: l('连接未能关闭，重新读取会先重试关闭旧连接。', 'The connection could not close. Read again to retry closing it before reconnecting.'),
+      };
+    case 'unplugged':
+      return { error: '', notice: '' };
+  }
+}
+
+/** The phase the device panel shows for a host snapshot. */
+export function hostStatusPhase(snapshot: HostSnapshot, adapterFound: boolean): HardwareSessionPhase {
+  const { phase, event } = snapshot;
+  switch (phase.kind) {
+    case 'idle': return adapterFound ? 'usb-selected' : 'unsupported';
+    case 'busy': return phase.operation === 'write' ? phase.step ?? 'applying' : phase.operation === 'close' ? 'closing' : 'reading';
+    case 'ready': return 'ready';
+    case 'needs-read': return 'failed';
+    case 'closed':
+      if (event?.kind === 'close-failed') return 'failed';
+      return phase.by === 'user' || phase.by === 'released' || phase.by === 'unplugged' ? 'closed' : 'failed';
+  }
+}
+
+const OPERATION_NAMES: Record<string, readonly [string, string]> = {
+  dpi: ['DPI', 'DPI'], pollingRate: ['回报率', 'Polling rate'], liftOffDistance: ['抬升距离', 'Lift-off distance'],
+  debounce: ['按键去抖', 'Debounce'], activeDpiStage: ['活动档位', 'Active stage'], dpiStage: ['DPI 档位', 'DPI stage'],
+  motionSync: ['Motion Sync', 'Motion Sync'], angleSnapping: ['角度吸附', 'Angle snapping'], angleTuning: ['角度校正', 'Angle tuning'],
+  sleepTimeout: ['自动休眠', 'Automatic sleep'], buttonMapping: ['按键映射', 'Button mapping'], settingGroup: ['设置', 'Settings'],
+  dpiTable: ['DPI 档位表', 'DPI stage table'], dpiColor: ['档位颜色', 'Stage color'], buttonAction: ['按键功能', 'Button action'],
+  keyboardBinding: ['按键绑定', 'Key binding'], buttonParameters: ['按键参数', 'Button parameters'], macro: ['宏', 'Macro'],
+  deleteMacro: ['删除宏', 'Delete macro'], macroBinding: ['宏绑定', 'Macro binding'],
+};
+
+/** One sentence for a write that settled while the device page was not visible. */
+export function awayOutcomeText(record: OperationRecord, locale: 'zh' | 'en'): string {
+  const en = locale === 'en';
+  const name = OPERATION_NAMES[record.label.kind]?.[en ? 1 : 0] ?? (en ? 'Setting' : '设置');
+  const stage = record.label.stage === undefined ? '' : en ? ` (stage ${record.label.stage})` : `（档位 ${record.label.stage}）`;
+  const value = record.label.value === undefined ? '' : ` ${record.label.value}`;
+  const subject = `${name}${stage}${value}`;
+  if (record.outcome.kind === 'confirmed') return en ? `While you were away, ${subject} was written.` : `你离开设备页时，${subject} 已写入。`;
+  if (record.outcome.kind === 'conflict') return en ? `While you were away, ${subject} was not written: the device settings had changed. Read again and review your draft.` : `你离开设备页时，${subject} 未写入：设备设置已改变。请重新读取并确认草稿。`;
+  return en ? `While you were away, ${subject} did not finish. The device may have changed. Read it again to check its current values.` : `你离开设备页时，${subject} 未完成，设备可能已改变。请重新读取确认当前值。`;
+}
+
+export function HardwareSession({ device, snapshot, connected, reportedSupport, onStatusChange, deviceTools, visible = true }: {
   device: HidDevice;
   snapshot: DeviceSnapshot;
   connected: boolean;
   reportedSupport: SupportMatch | null;
   onStatusChange: (phase: HardwareSessionPhase) => void;
   deviceTools?: ReactNode;
+  /** False while the device page is hidden. The session keeps running either way. */
+  visible?: boolean;
 }) {
   const { locale, t } = useI18n();
   const l = useCallback((zh: string, en: string) => locale === 'en' ? en : zh, [locale]);
   const id = useId();
   const adapter = useMemo(() => matchRuntimeAdapter(device), [device]);
-  const session = useRef<MouseSession | null>(null);
+  // The session belongs to the device host, not to this view. Unmounting this
+  // component (another tab, another interface, a catalog connect) keeps it.
+  const host = useMemo(() => adapter ? deviceHostFor(device, { load: target => loadMouseSessionFactory(target, { confirmRead: true }) }) : null, [adapter, device]);
+  const hostSnapshot = useSyncExternalStore(host?.subscribe ?? noHostSubscription, host?.getSnapshot ?? emptyHostSnapshot, host?.getSnapshot ?? emptyHostSnapshot);
   const macroDraftCache = useMemo(() => retainedMacroDraftsFor(device), [device]);
   const dpiDraftStore = useMemo(() => retainedDpiDraftsFor(device), [device]);
   const buttonDraftCache = useMemo(() => retainedButtonDraftsFor(device), [device]);
   const settingDraftCache = useMemo(() => retainedSettingDraftsFor(device), [device]);
-  const sessionIdentity = useRef('unread');
-  const [dpiSessionId, setDpiSessionId] = useState('unread');
-  const closingSessions = useMemo(() => retainedMouseSessionsFor(device), [device]);
   const alive = useRef(true);
-  const generation = useRef(0);
-  const operationLock = useRef(false);
-  const activeOperation = useRef<Operation>(null);
-  const writeProgressCleanup = useRef<(() => void) | null>(null);
-  const initialRead = useRef(false);
-  const [operation, setOperation] = useState<Operation>(null);
-  const [writePhase, setWritePhase] = useState<DeviceWritePhase | null>(null);
-  const [state, setState] = useState<DeviceRuntimeState | null>(null);
-  const [sessionClosed, setSessionClosed] = useState(false);
-  const [notice, setNotice] = useState('');
-  const [error, setError] = useState('');
   const [lookupConsent, setLookupConsent] = useState(false);
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupError, setLookupError] = useState('');
   const [lookup, setLookup] = useState<SupportMatch | null>(null);
+  const [dpiTargetError, setDpiTargetError] = useState('');
   const lookupRequest = useRef(0);
   const lookupLock = useRef(false);
   const support = reportedSupport || lookup;
+  const phase = hostSnapshot.phase;
+  const operation: Operation = phase.kind === 'busy' ? phase.operation : null;
+  const writePhase = phase.kind === 'busy' && phase.operation === 'write' ? phase.step : null;
+  const state = hostSnapshot.state;
+  const dpiSessionId = hostSnapshot.sessionId;
+  const sessionClosed = phase.kind === 'closed';
+  const eventText = hostEventText(hostSnapshot.event, locale);
+  const error = eventText.error || dpiTargetError;
+  const driverLoadFailed = hostSnapshot.event?.kind === 'failed' && (hostSnapshot.event.cause as { code?: unknown } | null)?.code === 'MOUSE_DRIVER_LOAD_FAILED';
+  const notice = eventText.notice;
   const available = connected && !sessionClosed && !!adapter;
   const busy = operation !== null;
   const readbackStale = !!state && (!available || !!error || operation === 'connect');
-
-  useEffect(() => {
-    // This is the initial selection phase. Callback/dependency refreshes must
-    // not replace the ready, applying, or failed phase of an existing session.
-    if (!connected || initialRead.current) return;
-    onStatusChange(adapter ? 'usb-selected' : 'unsupported');
-  }, [adapter, connected, onStatusChange]);
+  const awayResult = visible ? hostSnapshot.outcomes.find(record => !record.seen && record.settledWhileUnobserved) : undefined;
 
   useEffect(() => {
     alive.current = true;
-    initialRead.current = false;
-    return () => {
-      alive.current = false;
-      generation.current += 1;
-      lookupRequest.current += 1;
-      writeProgressCleanup.current?.();
-      writeProgressCleanup.current = null;
-      if (session.current) closingSessions.add(session.current);
-      session.current?.cancel();
-      session.current = null;
-      void closeRetainedMouseSessions(closingSessions).catch(() => undefined);
-    };
-  }, [device, closingSessions]);
+    return () => { alive.current = false; lookupRequest.current += 1; };
+  }, [device]);
 
-  const handleDisconnect = useCallback((current: MouseSession, event: Event) => {
-    if (!alive.current || session.current !== current) return;
-    const interruptedWrite = activeOperation.current === 'write';
-    const detail = (event as CustomEvent<{ reason?: string; error?: Error } | Error | undefined>).detail;
-    const reason = detail instanceof Error ? detail.message : detail?.reason;
-    writeProgressCleanup.current?.();
-    writeProgressCleanup.current = null;
-    generation.current += 1;
-    operationLock.current = false;
-    activeOperation.current = null;
-    closingSessions.add(current);
-    session.current = null;
-    setOperation(null);
-    setWritePhase(null);
-    setSessionClosed(true);
-    setError(hardwareSessionErrorMessage(detail instanceof Error ? detail : detail?.error ?? reason ?? l('连接已停止，请重试。', 'The connection stopped. Please retry.'), locale));
-    setNotice(interruptedWrite ? l('设置操作未完成，请重新连接并读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Reconnect and read it to check its current values.') : '');
-    onStatusChange('failed');
-  }, [l, locale, closingSessions, onStatusChange]);
+  useEffect(() => {
+    // The panel ignores phases for a disconnected selection.
+    if (connected) onStatusChange(hostStatusPhase(hostSnapshot, !!adapter));
+  }, [adapter, connected, hostSnapshot, onStatusChange]);
 
-  const run = useCallback(async (kind: Operation, action: (current: MouseSession) => Promise<DeviceRuntimeState>, onAccepted?: (next: DeviceRuntimeState) => void) => {
-    if (!adapter || !connected || operationLock.current || (sessionClosed && kind !== 'connect')) return;
-    operationLock.current = true;
-    activeOperation.current = kind;
-    const token = ++generation.current;
-    let stopObserving: (() => void) | undefined;
-    setOperation(kind);
-    setWritePhase(null);
-    setError('');
-    setNotice('');
-    onStatusChange(kind === 'write' ? 'applying' : 'reading');
-    if (kind === 'connect') setSessionClosed(false);
-    try {
-      if (!session.current) {
-        if (kind !== 'connect') throw new Error(l('请重新读取设备。', 'Read the device again.'));
-        await closeRetainedMouseSessions(closingSessions);
-        if (!alive.current || token !== generation.current) return;
-        const current = createMouseSession(device, { confirmRead: true });
-        current.addEventListener('disconnect', event => handleDisconnect(current, event), { once: true });
-        session.current = current;
-        sessionIdentity.current = crypto.randomUUID();
-      }
-      const current = session.current;
-      if (kind === 'write') {
-        stopObserving = observeHardwareWriteProgress(current, token, () => ({
-          alive: alive.current, generation: generation.current, session: session.current, operation: activeOperation.current,
-        }), phase => { setWritePhase(phase); onStatusChange(phase); });
-        writeProgressCleanup.current = stopObserving;
-      }
-      const next = await action(current);
-      stopObserving?.();
-      if (!alive.current || token !== generation.current) return;
-      onAccepted?.(next);
-      setState(next);
-      setDpiSessionId(sessionIdentity.current);
-      onStatusChange('ready');
-      return next;
-    } catch (cause) {
-      stopObserving?.();
-      if (!alive.current || token !== generation.current) return;
-      setError(hardwareSessionErrorMessage(cause, locale));
-      onStatusChange('failed');
-      if (cause instanceof DpiOperationConflict) {
-        setNotice(l('设备设置已改变，本次尚未写入。请重新读取并确认草稿。', 'Device settings changed before this edit was written. Read again and review your draft.'));
-        return;
-      }
-      setSessionClosed(true);
-      if (kind === 'write') setNotice(l('设置操作未完成，请重新读取设备确认当前值。设备可能已改变。', 'The settings operation did not finish. The device may have changed. Read it again to check its current values.'));
-      // Detach before cancelling, so a cleanup event cannot replace the error.
-      const previous = session.current;
-      session.current = null;
-      if (previous) closingSessions.add(previous);
-      previous?.cancel();
-    } finally {
-      stopObserving?.();
-      if (writeProgressCleanup.current === stopObserving) writeProgressCleanup.current = null;
-      if (alive.current && token === generation.current) {
-        operationLock.current = false;
-        activeOperation.current = null;
-        setOperation(null);
-        setWritePhase(null);
-      }
-    }
-  }, [adapter, connected, device, handleDisconnect, l, locale, sessionClosed, closingSessions, onStatusChange]);
+  useEffect(() => host && visible ? host.observe() : undefined, [host, visible]);
 
   useEffect(() => {
     // The parent only mounts this after Connect / Restore chose an authorized
     // interface. Never enumerate or probe other devices to populate the UI.
-    if (initialRead.current || !adapter || !connected) return;
+    // A host that already holds a session (another tab, an earlier mount) is reused as is.
+    if (!host || !connected) return;
     const timer = setTimeout(() => {
-      initialRead.current = true;
-      void run('connect', current => current.connect());
+      if (host.reviveAfterUnplug() || host.getSnapshot().phase.kind === 'idle') void host.connect();
     }, 0);
     return () => clearTimeout(timer);
-  }, [adapter, connected, run]);
+  }, [host, connected]);
 
-  async function closeSession() {
-    if (activeOperation.current === 'close') return;
-    const interruptedWrite = activeOperation.current === 'write';
-    writeProgressCleanup.current?.();
-    writeProgressCleanup.current = null;
-    const token = ++generation.current;
-    operationLock.current = true;
-    activeOperation.current = 'close';
-    const previous = session.current;
-    session.current = null;
-    if (previous) closingSessions.add(previous);
-    setOperation('close');
-    setWritePhase(null);
-    setState(null);
-    setSessionClosed(true);
-    setError('');
-    setNotice(interruptedWrite ? l('会话已停止，写入可能已经生效。请重新读取确认。', 'Session stopped. The write may have taken effect. Read again to confirm.') : '');
-    onStatusChange('closing');
-    try { await closeRetainedMouseSessions(closingSessions); if (alive.current && generation.current === token) onStatusChange('closed'); }
-    catch (cause) {
-      if (alive.current && generation.current === token) {
-        setError(cause instanceof Error ? cause.message : l('连接未能关闭，请重试。', 'The connection could not close. Please retry.'));
-        setNotice(l('连接未能关闭，重新读取会先重试关闭旧连接。', 'The connection could not close. Read again to retry closing it before reconnecting.'));
-        onStatusChange('failed');
-      }
-    }
-    finally {
-      if (alive.current && generation.current === token) {
-        operationLock.current = false;
-        activeOperation.current = null;
-        setOperation(null);
-      }
-    }
+  /** Run one write through the host and hand the published state back to the control that asked. */
+  async function write(label: OperationLabel, action: (current: MouseSession) => Promise<DeviceRuntimeState>): Promise<DeviceRuntimeState | undefined> {
+    if (!host) return undefined;
+    setDpiTargetError('');
+    host.markSeen();
+    const result = await host.write(label, action);
+    return result?.record.outcome.kind === 'confirmed' ? result.state ?? undefined : undefined;
+  }
+
+  function closeSession() {
+    void host?.close();
+  }
+
+  function readSettings() {
+    setDpiTargetError('');
+    void host?.refresh();
   }
 
   function applySetting(kind: HardwareWriteKind, value: number, stage?: number) {
-    if (busy || !available || !session.current || !canDispatchHardwareWrite(state, session.current, kind, value, stage)) return;
+    const current = host?.activeSession ?? null;
+    if (busy || !available || !current || !canDispatchHardwareWrite(state, current, kind, value, stage)) return;
     // Apply (or the explicitly labelled stage radio) is the write instruction.
-    // Every operation uses the same lock, cancellation and verified readback path.
-    return run('write', current => performHardwareWrite(current, kind, value, stage));
+    // Every operation uses the host's single-flight lock and the session's readback path.
+    return write({ kind, value, ...(stage === undefined ? {} : { stage }) }, session => performHardwareWrite(session, kind, value, stage));
   }
 
   async function applyDpi(request: DpiOperationRequest) {
-    if (busy || !available || readbackStale || !session.current) return;
-    if (!canDispatchDpiOperation(state, session.current, request)) {
-      setError(l('DPI 编辑目标或设置已改变，请重新读取并确认草稿。', 'The DPI target or settings changed. Read again and review your draft.'));
+    const current = host?.activeSession ?? null;
+    if (busy || !available || readbackStale || !current) return;
+    if (!canDispatchDpiOperation(state, current, request)) {
+      setDpiTargetError(l('DPI 编辑目标或设置已改变，请重新读取并确认草稿。', 'The DPI target or settings changed. Read again and review your draft.'));
       return;
     }
     const captured = structuredClone(request);
-    return run('write', async current => {
-      const result = await performDpiOperation(current, captured);
+    return write({ kind: 'dpi' }, async session => {
+      const result = await performDpiOperation(session, captured);
       if (result.kind === 'conflict') throw new DpiOperationConflict(result.reason);
       if (result.kind !== 'confirmed') throw new Error(result.kind === 'uncertain'
         ? l(`DPI 结果未确认，设备可能已改变。${result.reason}`, `DPI is unconfirmed; the device may have changed. ${result.reason}`) : result.reason);
@@ -342,17 +314,16 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
     });
   }
 
-  function readSettings() {
-    const reconnect = !session.current;
-    void run(reconnect ? 'connect' : 'read', current => reconnect ? current.connect() : current.read());
-  }
-
-  function applyCommand(command: HardwareCommand) {
-    if (busy || !available || !session.current || !canDispatchHardwareCommand(state, session.current, command)) return;
-    // Structured multi-field writes use the same serialized lifecycle and
-    // verified readback path as scalar controls.
+  async function applyCommand(command: HardwareCommand) {
+    const current = host?.activeSession ?? null;
+    if (busy || !available || !current || !canDispatchHardwareCommand(state, current, command)) return;
+    // Structured multi-field writes use the same single-flight lifecycle and
+    // readback path as scalar controls.
     const captured = structuredClone(command);
-    return run('write', current => performHardwareCommand(current, captured), next => confirmMacroDraftWrite(macroDraftCache, captured, next, dpiSessionId));
+    const sessionId = dpiSessionId;
+    const next = await write({ kind: captured.kind }, session => performHardwareCommand(session, captured));
+    if (next) confirmMacroDraftWrite(macroDraftCache, captured, next, sessionId);
+    return next;
   }
 
   async function findCandidates() {
@@ -377,21 +348,29 @@ export function HardwareSession({ device, snapshot, connected, reportedSupport, 
   return <section className="hardware-session" aria-label={l('鼠标设置', 'Mouse settings')} data-hardware-session="true">
     {(busy || !connected || sessionClosed || error || notice) && <div className="hs-statusbar" aria-live="polite">
       <p className={error ? 'hs-error hs-error-visible' : undefined} role={error ? 'alert' : 'status'}>{busy ? <><LoaderCircle size={15} className="animate-spin"/>{operation === 'write' ? hardwareSessionPhaseLabel(writePhase ?? 'applying', locale) : operation === 'close' ? l('正在断开…', 'Disconnecting…') : l('正在读取设置…', 'Reading settings…')}</> : error ? <>{t(error)}{notice && <> {notice}</>}</> : !connected ? l('USB 设备已断开，设置操作已停止。', 'The USB device disconnected. Settings operations stopped.') : notice || l('配置连接已停止。', 'Configuration connection stopped.')}</p>
-      {adapter && connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={() => void run('connect', current => current.connect())}><RefreshCw size={15}/>{l('重新读取', 'Read again')}</button>}
+      {adapter && connected && !busy && (sessionClosed || error) && <button type="button" className="mc-button" onClick={driverLoadFailed ? () => window.location.reload() : readSettings}><RefreshCw size={15}/>{driverLoadFailed ? l('重新载入页面', 'Reload page') : l('重新读取', 'Read again')}</button>}
+    </div>}
+    {awayResult && <div className="hs-away-result" role="status" data-away-result={awayResult.outcome.kind}>
+      <p>{awayOutcomeText(awayResult, locale)}</p>
+      <button type="button" className="device-text-action" onClick={() => host?.markSeen()}>{l('知道了', 'Dismiss')}</button>
     </div>}
     {connected && !adapter && <div className="hs-unsupported" role="status"><Info size={18}/><div><h4>{l('当前接口没有可用的设置适配器', 'No settings adapter is available for this interface')}</h4><p>{l('USB 设备已选择，但 Driverless 无法读取此接口的设置。控件会保持无法使用；可以尝试该设备的其他 USB 接口、接收器或有线连接。', 'The USB device is selected, but Driverless cannot read settings from this interface. Controls remain unavailable; try another USB interface, receiver, or cable connection for this device.')}</p></div></div>}
     {available && state && !readbackStale && <div className="hs-devicebar">
       <div className="hs-devicebar-values"><span><Usb size={15}/>{(state.connection ?? adapter?.connection) === 'receiver' ? l('USB 接收器', 'USB receiver') : (state.connection ?? adapter?.connection) === 'wired' ? l('有线连接', 'Wired connection') : l('USB 连接', 'USB connection')}</span>{state.telemetry?.batteryPercent != null && <span><Battery size={16}/>{state.telemetry.batteryPercent}%{state.telemetry.charging ? l(' · 充电中', ' · Charging') : ''}</span>}</div>
-      <button type="button" className="device-text-action" disabled={busy} onClick={() => void run('read', current => current.read())}><RefreshCw size={14}/>{l('刷新设置', 'Refresh settings')}</button>
+      <button type="button" className="device-text-action" disabled={busy} onClick={readSettings}><RefreshCw size={14}/>{l('刷新设置', 'Refresh settings')}</button>
     </div>}
     {readbackStale && <p className="hs-stale-readback" role="status">{l('以下保留上次成功读取的设置，尚未确认设备当前值。重新读取后可继续修改。', 'The settings below are from the last successful read. Current device values are unconfirmed. Read again before making changes.')}</p>}
     <HardwareControls state={state} connected={available} readbackStale={readbackStale} busy={busy} onApply={applySetting} onApplyDpi={applyDpi} onApplyCommand={applyCommand} navigation="sidebar" macroDraftCache={macroDraftCache} buttonDraftCache={buttonDraftCache} settingDraftCache={settingDraftCache} dpiDraftStore={dpiDraftStore} dpiSessionId={dpiSessionId} deviceTools={<>
+{adapter && state && <ProfileTransfer device={device} state={state} sessionId={dpiSessionId}
+      fresh={available && !readbackStale && phase.kind === 'ready'} enabled={available && !busy && !readbackStale}
+      session={host?.activeSession ?? null} vendorId={snapshot.vendorId} productId={snapshot.productId}
+      dpiDraftStore={dpiDraftStore} settingDraftCache={settingDraftCache} onApply={applySetting} onApplyDpi={applyDpi}/>}
 <details className="hs-technical">
       <summary>{l('会话、回读与导出', 'Session, readback and export')}</summary>
       <div className="hs-technical-body">
         {adapter && <>
           <dl className="hs-identity"><div><dt>{l('适配器', 'Adapter')}</dt><dd><code>{adapter.adapterId}</code></dd></div><div><dt>{l('连接方式', 'Connection')}</dt><dd>{(state?.connection ?? adapter.connection) === 'receiver' ? l('接收器', 'Receiver') : (state?.connection ?? adapter.connection) === 'wired' ? l('有线', 'Wired') : l('未知', 'Unknown')}</dd></div><div><dt>{l('读写范围', 'Control scope')}</dt><dd>{(state?.writeMode ?? adapter.writeMode) === 'read-only' ? l('只读', 'Read only') : (state?.writeMode ?? adapter.writeMode) === 'experimental-device' ? l('设备当前配置', 'Current device configuration') : l('当前活动会话', 'Active session')}</dd></div></dl>
-          <div className="hs-toolbar"><Button variant="outline" disabled={!connected || busy} onClick={readSettings}><RefreshCw/>{l('重新读取设置', 'Read settings again')}</Button>{(state || busy) && <Button variant="outline" onClick={() => void closeSession()} disabled={operation === 'close'}><Unplug/>{busy ? l('取消并关闭', 'Cancel and close') : l('关闭会话', 'Close session')}</Button>}</div>
+          <div className="hs-toolbar"><Button variant="outline" disabled={!connected || busy} onClick={driverLoadFailed ? () => window.location.reload() : readSettings}><RefreshCw/>{driverLoadFailed ? l('重新载入页面', 'Reload page') : l('重新读取设置', 'Read settings again')}</Button>{(state || busy) && <Button variant="outline" onClick={closeSession} disabled={operation === 'close'}><Unplug/>{busy ? l('取消并关闭', 'Cancel and close') : l('关闭会话', 'Close session')}</Button>}</div>
         </>}
         {state && available && !readbackStale && <div className="hs-readback" aria-label={l('设备回读值', 'Device readback values')}>
           <p className="hs-readback-caption"><CheckCircle2 size={15}/>{l('本次设备响应', 'Current device response')}<span>{state.protocolVersion}</span></p>

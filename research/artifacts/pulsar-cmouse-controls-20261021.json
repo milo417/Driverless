@@ -1,0 +1,1692 @@
+{
+  "schema": 1,
+  "date": "2026-10-21",
+  "authority": "retained-original-vendor-web-static",
+  "hardwareObserved": false,
+  "vendorCodeExecuted": false,
+  "sources": [
+    {
+      "path": ".mouselab-local/official-web-full-20260909/pulsar/bcd4de344d48.js",
+      "bytes": 299467,
+      "sha256": "bcd4de344d48a5d6358fcfe05b2533d8a926c9f7ff5ee01b72c267d9042a4c94"
+    },
+    {
+      "path": ".mouselab-local/pulsar-cmouse-mainstream-20260909/cmouse-cfg.json",
+      "bytes": 99271,
+      "sha256": "dc85f446e4a3450d741c448ea59bc1eaf5cca61ba5f056924af33644053d9e11"
+    },
+    {
+      "path": ".mouselab-local/mainstream-drivers-20260911/gaming-brands/web/pulsar/d31d74e14888-en.json",
+      "bytes": 20318,
+      "sha256": "87051355690c845bf8f823207ad282667a3b0f14f1a5013f5774be0791a1b52c"
+    }
+  ],
+  "version": "1.3.12",
+  "anchors": [
+    {
+      "name": "lt",
+      "startByte": 35640,
+      "endByte": 36083,
+      "sha256": "8bdd4e70beba715422d82e4fbd352cc1d420682243e98f11738a4c94fc920bfb"
+    },
+    {
+      "name": "ct",
+      "startByte": 36084,
+      "endByte": 36255,
+      "sha256": "da7536706d0f0eb70b185e10a70984447e04f2b75678f007ce2d31a5e0bcf642"
+    },
+    {
+      "name": "ns",
+      "startByte": 46495,
+      "endByte": 46574,
+      "sha256": "b49911f7427a0a7cc7185c2f9dfe5b7ecee99e0139307cd8863b7fb985f8b8b5"
+    },
+    {
+      "name": "js",
+      "startByte": 52643,
+      "endByte": 53048,
+      "sha256": "6a8c558d8f6975f3428b8414e22a23df3848a9f9dd349be999c4ac6ec9c3c429"
+    },
+    {
+      "name": "zs",
+      "startByte": 53048,
+      "endByte": 53210,
+      "sha256": "ab73d895900cf950846c689027be944f5f9d6cf025b88488cb60ce44dd0ef6a7"
+    },
+    {
+      "name": "ai",
+      "startByte": 55637,
+      "endByte": 56807,
+      "sha256": "6ac45a58a84ce7c05f73bd641689b78c1c988bce8bfa6c0697a10cacb0505c14"
+    },
+    {
+      "name": "ri",
+      "startByte": 59211,
+      "endByte": 59892,
+      "sha256": "1d45c5831f4b7fddb19de5521ba013c85a710999631f8b96e4b28079f117d282"
+    },
+    {
+      "name": "_i",
+      "startByte": 61289,
+      "endByte": 62754,
+      "sha256": "ba18a5ba89d292d585b001c2e8fab6e6a766209355231cef08d1fa96f8158605"
+    },
+    {
+      "name": "Fi",
+      "startByte": 66257,
+      "endByte": 66335,
+      "sha256": "ca6d421b6482f8a7d77667c98457ba7d62366041a50bae08a82c5280523deb13"
+    },
+    {
+      "name": "Wi",
+      "startByte": 66760,
+      "endByte": 66840,
+      "sha256": "529153a8a929e0edd009c051749bdf1517916fd83c5a841111ca0465886476d5"
+    },
+    {
+      "name": "Ji",
+      "startByte": 67358,
+      "endByte": 67718,
+      "sha256": "7129512bac7783e1f812f51bd6238e10672fb1b1553df75ddc3e6f97b482d535"
+    },
+    {
+      "name": "handleSleepTimeChange",
+      "startByte": 241314,
+      "endByte": 241579,
+      "sha256": "898e176c054b685572f30991ca5fc63818fa407aa67b1de13efab99860b2200d"
+    }
+  ],
+  "layouts": [
+    {
+      "mid": 1,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 2,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 3,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 4,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 5,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 6,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 7,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 8,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 9,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 10,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 11,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 12,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 13,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 14,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 15,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 16,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 17,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 18,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 19,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 20,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 21,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 22,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 23,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 24,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 25,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 26,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 27,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 28,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 29,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 30,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 31,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 32,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 33,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 34,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 35,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 36,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 37,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 38,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 39,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 40,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 41,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 42,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 43,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 44,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 45,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 46,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 47,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 48,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 49,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 50,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 51,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 52,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 53,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 54,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 55,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 56,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 57,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 58,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 59,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 60,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 61,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 62,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 63,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 64,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 65,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 66,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 67,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 68,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 69,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 70,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 71,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 72,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 73,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 74,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 75,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 76,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 77,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 78,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 79,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 80,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 81,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 82,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 83,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 84,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 85,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 86,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 86,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 87,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 88,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 89,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 90,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 91,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 92,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 93,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 94,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 95,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 96,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 97,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 98,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 99,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 100,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 101,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 102,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 103,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 104,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 105,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 106,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 107,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 108,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 109,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 110,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 111,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "mid": 112,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 113,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 114,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 115,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 116,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 117,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 118,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 119,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 120,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 121,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 122,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 123,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 124,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 125,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 126,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 127,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 128,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 129,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 130,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 131,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 132,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mid": 133,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 134,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 135,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "mid": 136,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "fixedActions": [
+    {
+      "type": 1,
+      "parameter": 256,
+      "label": "LEFT CLICK"
+    },
+    {
+      "type": 1,
+      "parameter": 512,
+      "label": "RIGHT CLICK"
+    },
+    {
+      "type": 1,
+      "parameter": 1024,
+      "label": "WHEEL CLICK"
+    },
+    {
+      "type": 2,
+      "parameter": 256,
+      "label": "DPI Stage Cycle"
+    },
+    {
+      "type": 2,
+      "parameter": 512,
+      "label": "DPI Stage Up"
+    },
+    {
+      "type": 2,
+      "parameter": 768,
+      "label": "DPI Stage Down"
+    },
+    {
+      "type": 1,
+      "parameter": 4096,
+      "label": "FORWARD"
+    },
+    {
+      "type": 1,
+      "parameter": 2048,
+      "label": "BACK"
+    },
+    {
+      "type": 11,
+      "parameter": 256,
+      "label": "SCROLL UP"
+    },
+    {
+      "type": 11,
+      "parameter": 512,
+      "label": "SCROLL DOWN"
+    },
+    {
+      "type": 0,
+      "parameter": 0,
+      "label": "DISABLE"
+    }
+  ],
+  "sleepOptions": [
+    {
+      "value": 1,
+      "option": "10s"
+    },
+    {
+      "value": 3,
+      "option": "30s"
+    },
+    {
+      "value": 6,
+      "option": "1m"
+    },
+    {
+      "value": 12,
+      "option": "2m"
+    },
+    {
+      "value": 30,
+      "option": "5m"
+    },
+    {
+      "value": 60,
+      "option": "10m"
+    },
+    {
+      "value": 180,
+      "option": "30m"
+    }
+  ],
+  "publicSleepCodes": [
+    1,
+    3,
+    6,
+    30,
+    60,
+    180
+  ],
+  "facts": {
+    "buttonAddress": "96 + 4 * original physical slot",
+    "buttonRecord": "type, parameter big-endian high/low, checksum; sum modulo 256 = 0x55",
+    "sleep": "same original UI change writes raw ten-second code to address173 then address183; both rows must be readable",
+    "dpiTable": "existing original sensor-specific independent X/Y encodings, only changed enabled records; no stage-count edit"
+  },
+  "limits": [
+    "language acquisition is September11, app/config retained September9; do not claim a single acquisition build",
+    "136 CID87 internal model layouts are not 136 verified USB models",
+    "no hardware acceptance or power-cycle proof",
+    "keyboard, macros, DPI-lock and custom parameter actions excluded"
+  ]
+}

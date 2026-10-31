@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, {after} from 'node:test';
 import {readFile} from 'node:fs/promises';
+import {offlineFixturePath} from './helpers/offline-capture-fixtures.mjs';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
@@ -57,13 +58,13 @@ test('official Scyrox edits decode consistently and preserve unrelated virtual m
 test('actual official browser run agrees on all SET bytes with the independent state machine', async () => {
   const proof = capture.independentOracleValidation;
   for (const [path, hash] of [[proof.oracleModule, proof.oracleSha256], [proof.browserHook, proof.browserHookSha256], [proof.initialCapture, proof.initialSha256]]) {
-    const content = await readFile(new URL(`../${path}`, import.meta.url));
+    const content = await readFile(new URL(`../${offlineFixturePath(path)}`, import.meta.url));
     assert.equal(createHash('sha256').update(content).digest('hex'), hash, `Browser evidence is stale: ${path}`);
   }
-  const initial = JSON.parse(await readFile(new URL(`../${proof.initialCapture}`, import.meta.url), 'utf8'));
+  const initial = JSON.parse(await readFile(new URL(`../${offlineFixturePath(proof.initialCapture)}`, import.meta.url), 'utf8'));
   assert.equal(Buffer.from(initial.state.config).toString('hex'), capture.initial.configHex);
   assert.deepEqual(initial.writes, []);
-  const raw = await readFile(new URL(`../${proof.rawCapture}`, import.meta.url));
+  const raw = await readFile(new URL(`../${offlineFixturePath(proof.rawCapture)}`, import.meta.url));
   assert.equal(createHash('sha256').update(raw).digest('hex'), proof.sha256);
   const run = JSON.parse(raw);
   assert.equal(run.kind, 'independent-scyrox-virtual-hid');

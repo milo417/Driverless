@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-10-21T23:54:28.912430+00:00",
+  "scope": "global-architecture-session-profile-lazy-drivers-and-feature-explanations",
+  "state": "integrated-targeted-browser-and-whole-project-verified",
+  "architectureRecord": "docs/architecture/driverless-20261021.md",
+  "implemented": [
+    "Per-device session ownership independent of view mounting, single-flight writes, retained per-device results and drafts",
+    "Physical-interface overlap exclusion without collapsing separately restored same-ID devices",
+    "Strict portable profile v1 for current DPI, polling and registered stored DPI slots",
+    "Per-field destination preview, explicit selected draft staging and per-item host Apply",
+    "Latest-file request ordering, cancel/unmount/destination invalidation and UTF-8 size cap",
+    "58 pure matchers and generated synchronous discovery with lazy per-driver factories",
+    "Deferred loading preserves lifecycle invalidation and explicit read consent; load failures offer manual page reload",
+    "Versioned explanatory metadata trial in Rival 5, Sony INZONE and be quiet, without write authority"
+  ],
+  "validation": {
+    "firstSlice": {
+      "targetedFiles": 60,
+      "tests": 1533,
+      "passed": 1533,
+      "typescript": "pass",
+      "changedEslint": "pass-zero-warnings",
+      "productionBuild": "pass",
+      "renderedHtmlTests": 5,
+      "frozenManifest": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/integrated-slice1-20261021T223504Z/slice1-ready.json"
+    },
+    "profile": {
+      "tests": 122,
+      "passed": 122,
+      "newActualComponentTests": 10,
+      "typescript": "pass",
+      "changedEslint": "pass-zero-warnings",
+      "buildEdge": "pass",
+      "independentCoreReplay": {
+        "passed": 14,
+        "failed": 0,
+        "report": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/profile-core/parent-fixed-replay-20261021T2248/results.json",
+        "patchedSourceManifest": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/profile-core/parent-fixed-replay-20261021T2248/patched-source.json",
+        "sourceSha256": "d9ee02593019a64ee06de4e7d241071ce76ced16312e23e04cfccb8a2bcf0de1",
+        "note": "Copied verifier results retain a hard-coded historical moduleHash label; patched-source.json records the actual rebuilt fixed source."
+      },
+      "independentUiReplay": {
+        "passed": 9,
+        "failed": 0,
+        "report": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/profile-ui/parent-final-replay-20261021T2257/parent-final-results.json"
+      },
+      "logs": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/integrated-profile-20261021T225553Z/checks"
+    },
+    "browser": {
+      "engine": "Ego Lite",
+      "boundary": "Actual React/CSS with synthetic HID/session and local API; no hardware or deployed server",
+      "frozenSourceFiles": 464,
+      "productionBundleInputs": 137,
+      "liveSourceUnchanged": true,
+      "viewportChecks": [
+        1512,
+        740
+      ],
+      "unhandledErrors": 0,
+      "writesObserved": [
+        {
+          "device": "A",
+          "kind": "polling",
+          "value": 500
+        },
+        {
+          "device": "B",
+          "kind": "stored-slot",
+          "stage": 2,
+          "x": 2200,
+          "y": 2200,
+          "activeStageUnchanged": 1
+        }
+      ],
+      "report": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/browser/evidence-profile/REPORT.md"
+    },
+    "a5A2": {
+      "coreTests": 175,
+      "uiTests": 19,
+      "hostLoaderDiscoveryTests": 45,
+      "typecheck": "pass",
+      "productionBuild": "pass",
+      "stableBuildInputs": 593,
+      "browserReport": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/a2-browser/REPORT.md",
+      "browserBoundary": "Actual production UI/session with synthetic HID and local catalog API; final DOM checks, screenshot capture timed out",
+      "rawReductionPercent": 41.36,
+      "gzip9ReductionPercent": 25.36,
+      "brotli11ReductionPercent": 16.98,
+      "measurement": {
+        "before": {
+          "bytes": 2048620,
+          "gzip9": 520772,
+          "brotli11": 392406
+        },
+        "final": {
+          "bytes": 1201313,
+          "gzip9": 388702,
+          "brotli11": 325795
+        },
+        "percentReduction": {
+          "bytes": 41.36,
+          "gzip9": 25.36,
+          "brotli11": 16.98
+        },
+        "scope": "Same production build:edge workbench static closure including browser entry; fixed file compression; after unannotated-field guard correction, no timing claim"
+      },
+      "postIntegrationCorrection": {
+        "reason": "Existing native DPI isolation regression: unannotated legacy fields must not be read by explanation formatter",
+        "fix": "Inspect annotation presence before reading each field; no metadata yields no field reads",
+        "tests": 68,
+        "pass": 68,
+        "lint": "pass-zero-warnings",
+        "log": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/integrated-a5-a2/legacy-field-fix.log",
+        "inputs": {
+          "lib/device-app/feature-explanations.ts": "aa3ad2b0a47ce5269eb7722d82dec560c08d51bdffad56ed3a318b69470fcb8e",
+          "tests/feature-explanations.test.mjs": "283b6e38166bea45bfee7536452d45e2119217bb6943a7ff8e8b6bed2bb812e0"
+        },
+        "priorBuildAndBrowserEvidence": "Earlier 593-input build/browser precedes this guard-only correction; final integrated production build pending wave21",
+        "finalWholeProject": "research/artifacts/whole-project-verification-wave21-20261021.json"
+      },
+      "previousUiTests": 18,
+      "finalProductionBuild": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/a2-guard-final-production/build-result.json",
+      "finalBrowserReport": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/a2-guard-final-production/browser-summary.json"
+    },
+    "wholeProjectBaselineWave19": {
+      "kind": "whole-project-verify-with-isolated-real-postgresql",
+      "startedAt": "2026-10-21T22:57:11.601Z",
+      "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+      "steps": [
+        {
+          "name": "version",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "initdb",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "start",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "integration",
+          "exitCode": 0,
+          "signal": null
+        },
+        {
+          "name": "stop",
+          "exitCode": 0,
+          "signal": null
+        }
+      ],
+      "passed": true,
+      "stopped": true,
+      "removed": true,
+      "manifestFiles": 1388,
+      "changedFiles": [],
+      "manifestUnchanged": true,
+      "finishedAt": "2026-10-21T23:15:07.723Z",
+      "applicationTests": 11329,
+      "pythonTests": 35,
+      "excludes": "A5/A2 final integration"
+    }
+  },
+  "resolvedReviewFindings": [
+    {
+      "severity": "P3",
+      "issue": "UTF-16 length accepted more than64KiB UTF8",
+      "fix": "Byte-length guard plus exact-boundary regression"
+    },
+    {
+      "severity": "P2",
+      "issue": "Earlier file completion overwrote newer selected document",
+      "fix": "Monotonic request token; accepted result only from current read"
+    },
+    {
+      "severity": "P2",
+      "issue": "Pending read reopened explicitly closed preview",
+      "fix": "Cancel/close/unmount invalidates token; destination-key remount resets before paint"
+    }
+  ],
+  "limits": [
+    "No real HID, vendor executable, firmware execution, flashing, deployment or commit",
+    "Imported file never supplies authority, targets, revisions or consent",
+    "No bulk apply, table-count change, active-stage import, button/macro/keyboard profile import",
+    "Native bridge, game automation and evidence-report loop remain planned; capability annotations cover only three adapters",
+    "OpenMouse comparison is pinned static source; import and navigation continuity are parity, not universal superiority"
+  ],
+  "productionBuildBaseline": {
+    "path": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/a5-baseline/profile-edge.json",
+    "workbenchStaticJavascriptBytes": 2048620,
+    "gzip9": 520772,
+    "brotli11": 392406,
+    "limitation": "Build file closure including shared browser entries; not network traces or timings"
+  },
+  "sourceFilesHistorical": [
+    {
+      "path": "components/hardware-session.css",
+      "preimage": "b40cd17a2483dd8a406d78244089707c620eb5726401a26b5aeca0527db30bea",
+      "source": "be2ecda00aca3d669afcf295cb1a53db50a911594e466c54788c3aaf68bfb274"
+    },
+    {
+      "path": "components/hardware-session.tsx",
+      "preimage": "3e31dd6c780604e5541853ea35740635db0582c0965fc19037f974a37514e01e",
+      "source": "2d1a73db211fa4583e8bacd22ad9358538cf78724dc756583538e66810795733"
+    },
+    {
+      "path": "components/mouse-controls/profile-transfer.tsx",
+      "preimage": null,
+      "source": "6b4fea8d149f249c73526164b504863a3cdc2106371ae92be883f3090290f80b"
+    },
+    {
+      "path": "lib/device-app/profile-document.ts",
+      "preimage": null,
+      "source": "d9ee02593019a64ee06de4e7d241071ce76ced16312e23e04cfccb8a2bcf0de1"
+    },
+    {
+      "path": "tests/profile-document.test.mjs",
+      "preimage": null,
+      "source": "500ff8c5d255103e9cfa16b1c6618a303f76dd51058d5ccb672d73c2adf0a4bb"
+    },
+    {
+      "path": "tests/profile-transfer-ui.test.mjs",
+      "preimage": null,
+      "source": "2e87096c6410d483e0af3e02d2c15f051adf547eee29ee662b23bef9066751ec"
+    },
+    {
+      "path": "docs/architecture/driverless-20261021.md",
+      "preimage": null,
+      "source": "123d63f13a5a4f2708b9522e8c390988909c86aa2ba32fd0825c37f673be9e95"
+    }
+  ],
+  "integrationManifest": ".mouselab-local/strengthen-goal-20261021/claude-parent-review/integrated-a5-a2/integration.json",
+  "wholeProjectFinal": {
+    "artifact": "research/artifacts/whole-project-verification-wave21-20261021.json",
+    "passed": true,
+    "applicationTests": 11359,
+    "pythonTests": 35,
+    "manifestFiles": 1456,
+    "manifestUnchanged": true
+  }
+}

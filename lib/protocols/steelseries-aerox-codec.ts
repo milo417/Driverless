@@ -68,12 +68,16 @@ export function encodeAeroxActiveStage(config: AeroxConfig, stage: number): Aero
 }
 export function encodeAeroxTable(config: AeroxConfig, stages: {x: number; y: number}[]): AeroxEdit {
   if (!Array.isArray(stages) || stages.length < 1 || stages.length > 5 || stages.length <= config.table.active) throw new Error('Aerox requires 1 to 5 stages including the active stage.');
+  const captured = Array.from(stages);
+  if (captured.length < 1 || captured.length > 5 || captured.length <= config.table.active) throw new Error('Aerox requires 1 to 5 stages including the active stage.');
   const table = structuredClone(config.table);
-  table.count = stages.length;
-  for (let index = 0; index < stages.length; index++) {
-    const stage = stages[index];
-    if (!stage || stage.x !== stage.y) throw new Error('Aerox requires explicit linked X/Y DPI values.');
-    table.codes[index] = steelSeriesDpiCode(stage.x);
+  table.count = captured.length;
+  for (let index = 0; index < captured.length; index++) {
+    const stage = captured[index];
+    if (!stage) throw new Error('Aerox requires explicit linked X/Y DPI values.');
+    const { x, y } = stage;
+    if (x !== y) throw new Error('Aerox requires explicit linked X/Y DPI values.');
+    table.codes[index] = steelSeriesDpiCode(x);
   }
   return tableEdit(config, table);
 }

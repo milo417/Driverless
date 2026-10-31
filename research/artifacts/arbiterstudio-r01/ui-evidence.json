@@ -1,0 +1,368 @@
+{
+  "sources": [
+    {
+      "path": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "bytes": 1694594,
+      "url": "https://webapp.arbiterstudio.com/static/js/index-b6684ca8.js"
+    },
+    {
+      "path": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "bytes": 474314,
+      "url": "https://webapp.arbiterstudio.com/static/js/index-055117d9.js"
+    }
+  ],
+  "fragments": [
+    {
+      "id": "ui.el",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 338456,
+      "utf16End": 338551,
+      "byteStart": 339146,
+      "byteEnd": 339241,
+      "text": "el=i=>{i==32||i==64||i==128?(e.HighSpeedDisable=!0,e.HighSpeedActive=!1):e.HighSpeedDisable=!1}"
+    },
+    {
+      "id": "ui.pc",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 338552,
+      "utf16End": 338636,
+      "byteStart": 339242,
+      "byteEnd": 339326,
+      "text": "pc=i=>{i==128?(e.MotionSyncDisable=!0,e.MotionSyncActive=!1):e.MotionSyncDisable=!1}"
+    },
+    {
+      "id": "ui.Nl",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 338637,
+      "utf16End": 338828,
+      "byteStart": 339327,
+      "byteEnd": 339518,
+      "text": "Nl=(i,l)=>P(this,null,function*(){e.showSPinDetail||(e.showSPinDetail=!0,el(l),e.LODs.length==2&&pc(l),yield e.cardData.hidHelper.setPollingRate(e.profileSelectValue,l),e.showSPinDetail=!1)})"
+    },
+    {
+      "id": "ui.rs",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 338829,
+      "utf16End": 338931,
+      "byteStart": 339519,
+      "byteEnd": 339621,
+      "text": "rs=(i,l)=>P(this,null,function*(){yield e.cardData.hidHelper.setDebounceTime(e.profileSelectValue,l)})"
+    },
+    {
+      "id": "ui.ss",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 338932,
+      "utf16End": 339034,
+      "byteStart": 339622,
+      "byteEnd": 339724,
+      "text": "ss=(i,l)=>P(this,null,function*(){yield e.cardData.hidHelper.setSleepTime(e.profileSelectValue,l*60)})"
+    },
+    {
+      "id": "ui.ps",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 339035,
+      "utf16End": 339128,
+      "byteStart": 339725,
+      "byteEnd": 339818,
+      "text": "ps=(i,l)=>P(this,null,function*(){yield e.cardData.hidHelper.setLOD(e.profileSelectValue,l)})"
+    },
+    {
+      "id": "ui.gs",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 339129,
+      "utf16End": 339224,
+      "byteStart": 339819,
+      "byteEnd": 339914,
+      "text": "gs=i=>P(this,null,function*(){yield e.cardData.hidHelper.setAngleSnap(e.profileSelectValue,i)})"
+    },
+    {
+      "id": "ui.us",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 339225,
+      "utf16End": 339426,
+      "byteStart": 339915,
+      "byteEnd": 340116,
+      "text": "us=i=>P(this,null,function*(){e.showSPinDetail=!0,yield e.cardData.hidHelper.setTrackingMode(e.profileSelectValue,i),yield e.cardData.hidHelper.mySleep(100),e.trackingModeActive=i,e.showSPinDetail=!1})"
+    },
+    {
+      "id": "ui.As",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 340200,
+      "utf16End": 340587,
+      "byteStart": 340890,
+      "byteEnd": 341277,
+      "text": "As=i=>P(this,null,function*(){if(!i)yield e.cardData.hidHelper.setSleepTime(e.profileSelectValue,65535),e.sleepTimeDisabled=!0,e.SleepTimeActive=!1,e.sleepTimeSelectValue=0;else{e.sleepTimeDisabled=!1,e.SleepTimeActive=!0,yield e.cardData.hidHelper.setSleepTime(e.profileSelectValue,1*60);let l=yield e.cardData.hidHelper.getSleepTime(e.profileSelectValue);e.sleepTimeSelectValue=l/60}})"
+    },
+    {
+      "id": "ui.mc",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 340795,
+      "utf16End": 341148,
+      "byteStart": 341485,
+      "byteEnd": 341838,
+      "text": "mc=()=>P(this,null,function*(){e.DPIXYActive?yield e.cardData.hidHelper.setActiveDPIValue(e.profileSelectValue,e.DPIActiveStage,e.DPIActiveValue,e.DPIActiveValueY):(e.DPIActiveValueY=e.DPIActiveValue,yield e.cardData.hidHelper.setActiveDPIValue(e.profileSelectValue,e.DPIActiveStage,e.DPIActiveValue,e.DPIActiveValueY)),yield Jl(),setTimeout(()=>{},0)})"
+    },
+    {
+      "id": "ui.ws",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 344530,
+      "utf16End": 344814,
+      "byteStart": 345220,
+      "byteEnd": 345504,
+      "text": "ws=(i,l)=>P(this,null,function*(){e.showSPinDetail=!0,e.DPINtfDataReceiveEnable=!1,yield e.cardData.hidHelper.setDPIStageNum(e.profileSelectValue,e.DPIActiveStage,l,e.cardData.DPIMax),yield Jl(),yield e.cardData.hidHelper.mySleep(50),e.DPINtfDataReceiveEnable=!0,e.showSPinDetail=!1})"
+    },
+    {
+      "id": "ui._r",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 345274,
+      "utf16End": 345594,
+      "byteStart": 345964,
+      "byteEnd": 346284,
+      "text": "_r=i=>{let l=0;return i.includes(\"Left\")?l=W.LeftButton:i.includes(\"Right\")?l=W.RightButton:i.includes(\"Middle\")?l=W.MiddleButton:i.includes(\"Backward\")?l=W.BackwardButton:i.includes(\"Forward\")?l=W.ForwardButton:i.includes(\"PollingRate\")?l=W.PRLoopUp:i.includes(\"LOD\")?l=W.LODLoopUp:i.includes(\"DPI\")&&(l=W.DPILoopUp),l}"
+    },
+    {
+      "id": "ui.dr",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 345595,
+      "utf16End": 348714,
+      "byteStart": 346285,
+      "byteEnd": 349404,
+      "text": "dr=i=>{let l=0,c=[],t=0,r,b;switch(i){case\"disableToolStripMenuItem\":l=0,t=0;break;case\"ButtonCode\":l=1,t=1,c[0]=0;break;case\"lDoubleClickToolStripMenuItem\":l=2,t=5,c[0]=1,c[1]=1,c[2]=2,c[3]=0,c[4]=100;break;case\"leftButtonToolStripMenuItem\":l=1,t=1,c[0]=W.LeftButton;break;case\"rightButtonToolStripMenuItem\":l=1,t=1,c[0]=W.RightButton;break;case\"middleButtonToolStripMenuItem\":l=1,t=1,c[0]=W.MiddleButton;break;case\"backwardToolStripMenuItem\":l=1,t=1,c[0]=W.BackwardButton;break;case\"forwardToolStripMenuItem\":l=1,t=1,c[0]=W.ForwardButton;break;case\"scrollUpToolStripMenuItem\":l=1,t=1,c[0]=W.ScrollUp;break;case\"scrollDownToolStripMenuItem\":l=1,t=1,c[0]=W.ScrollDown;break;case\"profileLoopToolStripMenuItem\":l=8,t=1,c[0]=$r.LoopUp;break;case\"pollingRateLoopToolStripMenuItem\":l=13,t=1,c[0]=es.LoopUp;break;case\"lodLoopToolStripMenuItem\":l=14,t=1,c[0]=ls.LoopUp;break;case\"motionSyncLoopToolStripMenuItem\":l=11,t=1,c[0]=0;break;case\"dPILoopToolStripMenuItem\":l=7,t=1,c[0]=hl.DPIStageCycleUp;break;case\"dPILoopDownToolStripMenuItem\":l=7,t=1,c[0]=hl.DPIStageDown;break;case\"dPILoopUpToolStripMenuItem\":l=7,t=1,c[0]=hl.DPIStageUp;break;case\"dPILockToolStripMenuItem\":l=7,t=5,c[0]=hl.DPIStageLock,r=Oe(Le),c[1]=r[0],c[2]=r[1],c[3]=r[0],c[4]=r[1];break;case\"multiMediaPlayerToolStripMenuItem\":l=5,t=2,c[0]=L.MediaSelect>>8&255,c[1]=L.MediaSelect&255;break;case\"playPauseToolStripMenuItem\":l=5,t=2,c[0]=L.MediaPlayPause>>8&255,c[1]=L.MediaPlayPause&255;break;case\"nextToolStripMenuItem\":l=5,t=2,c[0]=L.NextTrack>>8&255,c[1]=L.NextTrack&255;break;case\"previousToolStripMenuItem\":l=5,t=2,c[0]=L.PreviousTrack>>8&255,c[1]=L.PreviousTrack&255;break;case\"volumeUpToolStripMenuItem\":l=5,t=2,c[0]=L.VolumeUp>>8&255,c[1]=L.VolumeUp&255;break;case\"volumeDownToolStripMenuItem\":l=5,t=2,c[0]=L.VolumeDown>>8&255,c[1]=L.VolumeDown&255;break;case\"muteToolStripMenuItem\":l=5,t=2,c[0]=L.MuteSound>>8&255,c[1]=L.MuteSound&255;break;case\"stopToolStripMenuItem\":l=5,t=2,c[0]=L.MediaStop>>8&255,c[1]=L.MediaStop&255;break;case\"calculatorToolStripMenuItem\":l=5,t=2,c[0]=L.Calc>>8&255,c[1]=L.Calc&255;break;case\"myPCToolStripMenuItem\":l=5,t=2,c[0]=L.MyComputer>>8&255,c[1]=L.MyComputer&255;break;case\"homeToolStripMenuItem\":l=5,t=2,c[0]=L.WWWHome>>8&255,c[1]=L.WWWHome&255;break;case\"refreshToolStripMenuItem\":l=5,t=2,c[0]=L.WWWRefresh>>8&255,c[1]=L.WWWRefresh&255;break;case\"emailToolStripMenuItem\":l=5,t=2,c[0]=L.MyMail>>8&255,c[1]=L.MyMail&255;break;case\"explorerToolStripMenuItem\":l=5,t=2,c[0]=L.MyExplorer>>8&255,c[1]=L.MyExplorer&255;break;case\"lightingUpToolStripMenuItem\":l=5,t=2,c[0]=L.LightingUp>>8&255,c[1]=L.LightingUp&255;break;case\"lightingDownToolStripMenuItem\":l=5,t=2,c[0]=L.LightingDown>>8&255,c[1]=L.LightingDown&255;break;case\"keyboardCodeToolStripMenuItem\":l=4,t=2,c[0]=e.modifierValue,c[1]=sr(e.bindKeyCodeValue);break;case\"Macro\":l=0,t=0;break;case\"Macro1\":l=16,t=3,b=Oe(e.macroSelectValue),c[0]=b[0],c[1]=b[1],c[2]=e.macroRunTimes;break;case\"Macro2\":l=17,t=2,b=Oe(e.macroSelectValue),c[0]=b[0],c[1]=b[1];break;case\"Macro3\":l=18,t=2,b=Oe(e.macroSelectValue),c[0]=b[0],c[1]=b[1];break;default:l=255,t=10;break}return[l,c,t]}"
+    },
+    {
+      "id": "ui.Pc",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 348715,
+      "utf16End": 349159,
+      "byteStart": 349405,
+      "byteEnd": 349849,
+      "text": "Pc=(i,l,c)=>P(this,null,function*(){let t=_r(Pe),[r,b,u]=dr(c),d=e.nAtLeastOneLeftClick,m=[],f=10,S=yield e.cardData.hidHelper.GetButton(i,t,255,m,f),M=S[12-e.cardData.hidHelper.hidIndex];S[10-e.cardData.hidHelper.hidIndex]==je.ButtonCode&&M==W.LeftButton&&c!=\"leftButtonToolStripMenuItem\"&&d--,r!=255&&(d>=1?(yield e.cardData.hidHelper.SetButton(i,t,r,b,u),yield Ar()):window.$message.error(g(\"project.AtLeastOneLeftButton\"),{duration:2e3}))})"
+    },
+    {
+      "id": "ui.vl",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 349160,
+      "utf16End": 352213,
+      "byteStart": 349850,
+      "byteEnd": 352909,
+      "text": "vl=(i,l,c)=>P(this,null,function*(){const t=window.$t;let r=_r(l),[b,u,d]=dr(c),m=[];m=yield e.cardData.hidHelper.GetButton(i,r,b,u,d);let f=m[10-e.cardData.hidHelper.hidIndex];if(f==je.ButtonCode){let S=m[12-e.cardData.hidHelper.hidIndex];return S==W.LeftButton?(e.nAtLeastOneLeftClick++,t(\"project.Left\")):S==W.RightButton?t(\"project.Right\"):S==W.MiddleButton?t(\"project.Middle\"):S==W.BackwardButton?t(\"project.Backward\"):S==W.ForwardButton?t(\"project.Forward\"):S==W.ScrollDown?t(\"project.ScrollDown\"):S==W.ScrollUp?t(\"project.ScrollUp\"):S.toString()}else{if(f==je.OFF)return\"OFF\";if(f==je.X_Click){let S=m[13-e.cardData.hidHelper.hidIndex],M;return S==W.LeftButton?t(\"project.Left\")+t(\"project.DoubleClick\"):S==W.RightButton?t(\"project.Right\")+t(\"project.DoubleClick\"):S==W.MiddleButton?t(\"project.Middle\")+t(\"project.DoubleClick\"):S==W.BackwardButton?t(\"project.Backward\")+t(\"project.DoubleClick\"):S==W.ForwardButton?t(\"project.Forward\")+t(\"project.DoubleClick\"):(M=S.toString(),M+t(\"project.XClick\"))}else if(f==je.KeyboardCode){let S=m[12-e.cardData.hidHelper.hidIndex],M=rr(m[13-e.cardData.hidHelper.hidIndex]);return S==ye.L_GUI?\"Win \"+M:S==ye.R_GUI?\"R_Win \"+M:S==ye.L_Alt?\"Alt \"+M:S==ye.R_Alt?\"R_Alt \"+M:S==ye.L_Ctrl?\"Ctrl \"+M:S==ye.R_Ctrl?\"R_Ctrl \"+M:S==ye.L_Shift?\"Shift \"+M:S==ye.R_Shift?\"R_Shift\"+M:S==0?M:S+\" \"+M}else if(f==je.ConsumerKeys){let S=(m[12-e.cardData.hidHelper.hidIndex]<<8)+m[13-e.cardData.hidHelper.hidIndex],M;return S==L.MediaSelect?M=t(\"project.MediaPlayer\"):S==L.MediaPlayPause?M=t(\"project.MediaPlayAndStop\"):S==L.NextTrack?M=t(\"project.NextTrack\"):S==L.PreviousTrack?M=t(\"project.PreviousTrack\"):S==L.VolumeUp?M=t(\"project.VolUp\"):S==L.VolumeDown?M=t(\"project.VolDown\"):S==L.MuteSound?M=t(\"project.Mute\"):S==L.MediaStop?M=t(\"project.MediaStop\"):S==L.Calc?M=t(\"project.Calc\"):S==L.MyComputer?M=t(\"project.MyPC\"):S==L.WWWHome?M=t(\"project.WWWHome\"):S==L.WWWRefresh?M=t(\"project.WWWRefresh\"):S==L.MyExplorer?M=\"浏览器\":S==L.MyMail?M=t(\"project.Email\"):S==L.LightingDown?M=t(\"project.LightingDown\"):S==L.LightingUp&&(M=t(\"project.LightingUp\")),M}else if(f==je.DPI){let S=m[12-e.cardData.hidHelper.hidIndex];if(S==hl.DPIStageLock){let M=Number((m[13-e.cardData.hidHelper.hidIndex]<<8)+m[14-e.cardData.hidHelper.hidIndex]);return t(\"project.DPILock\")+\" \"+M.toString()}else{if(S==hl.DPIStageCycleUp)return t(\"project.DPILoop\");if(S==hl.DPIStageDown)return t(\"project.DPIDown\");if(S==hl.DPIStageUp)return t(\"project.DPIUp\")}return S.toString()}else if(f==je.Profile){let S=m[12-e.cardData.hidHelper.hidIndex];return S==$r.LoopUp?t(\"project.Profile\"):S.toString()}else if(f==je.ReportRate){let S=m[12-e.cardData.hidHelper.hidIndex];return S==es.LoopUp?t(\"project.PollingRate\"):S.toString()}else if(f==je.LOD){let S=m[12-e.cardData.hidHelper.hidIndex];return S==ls.LoopUp?t(\"project.LOD\"):S.toString()}else return f==je.MotionSync?t(\"project.MotionSync\"):f==je.HPMode?t(\"project.GameMode\"):f==je.MacroI||f==je.MacroII||f==je.MacroIII?\"macro\"+((m[12-e.cardData.hidHelper.hidIndex]<<8)+m[13-e.cardData.hidHelper.hidIndex]):\"Error\"}})"
+    },
+    {
+      "id": "ui.fr",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 357777,
+      "utf16End": 358192,
+      "byteStart": 358473,
+      "byteEnd": 358888,
+      "text": "fr=()=>P(this,null,function*(){e.DPIActiveStage=yield e.cardData.hidHelper.getActiveDPI(e.profileSelectValue);for(let i=0;i<e.DPIGradeValue.length;i++)e.DPIGradeValue[i].ActiveStage=!1,e.DPIActiveStage==e.DPIGradeValue[i].stage&&(e.DPIGradeValue[i].ActiveStage=!0,e.DPIActiveValue=Number(e.DPIGradeValue[i].value),e.DPIActiveValueY=Number(e.DPIGradeValue[i].valueY),e.DPIActiveStageColor=e.DPIGradeValue[i].color)})"
+    },
+    {
+      "id": "ui.Jl",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 358193,
+      "utf16End": 358877,
+      "byteStart": 358889,
+      "byteEnd": 359573,
+      "text": "Jl=()=>P(this,null,function*(){let[i,l,c]=yield e.cardData.hidHelper.getDPIStageInfo(e.profileSelectValue,6);if(i==0)return;e.DPIGradeNumSelectValue=i;let t=[];e.DPIActiveStage=yield e.cardData.hidHelper.getActiveDPI(e.profileSelectValue);let r=yield e.cardData.hidHelper.GetDPIStageColors(e.profileSelectValue,6),b=8-e.cardData.hidHelper.hidIndex,u=\"\",d,m;for(let f=0;f<l.length;f++){d=l[f],m=c[f];let S=!1;u=\"rgb(\"+r[b]+\",\"+r[b+1]+\",\"+r[b+2]+\")\",f==e.DPIActiveStage-1&&(S=!0,e.DPIActiveValue=d,e.DPIActiveValueY=m,e.DPIActiveStageColor=u),t.push({label:g(\"project.DPIStageName\")+(f+1),stage:f+1,value:d.toString(),valueY:m.toString(),ActiveStage:S,color:u}),b+=3}e.DPIGradeValue=t})"
+    },
+    {
+      "id": "ui.Ar",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 359752,
+      "utf16End": 360236,
+      "byteStart": 360448,
+      "byteEnd": 360932,
+      "text": "Ar=()=>P(this,null,function*(){e.nAtLeastOneLeftClick=0,e.btnLeft=yield vl(e.profileSelectValue,\"Left\",\"\"),e.btnRight=yield vl(e.profileSelectValue,\"Right\",\"\"),e.btnMiddle=yield vl(e.profileSelectValue,\"Middle\",\"\"),e.btnBackward=yield vl(e.profileSelectValue,\"Backward\",\"\"),e.btnForward=yield vl(e.profileSelectValue,\"Forward\",\"\"),e.cardData.ExtraBtnKeyBinding==\"1\"&&(e.btnLOD=yield vl(e.profileSelectValue,\"LOD\",\"\"),e.btnPollingRate=yield vl(e.profileSelectValue,\"PollingRate\",\"\"))})"
+    },
+    {
+      "id": "ui.pollingRateMap",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 330764,
+      "utf16End": 331106,
+      "byteStart": 331454,
+      "byteEnd": 331796,
+      "text": "d $e()),b||(e.showSPinDetail=!1)}}}),Z=i=>{let l;switch(i){case 125:l={value:8,label:i};break;case 250:l={value:4,label:i};break;case 500:l={value:2,label:i};break;case 1e3:l={value:1,label:i};break;case 2e3:l={value:32,label:i};break;case 4e3:l={value:64,label:i};break;case 8e3:l={value:128,label:i};break}return l},ue=i=>{for(let l=0;l<e.p"
+    },
+    {
+      "id": "ui.profileChoices",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 317789,
+      "utf16End": 317946,
+      "byteStart": 318479,
+      "byteEnd": 318636,
+      "text": "{label:g(\"project.Profile\")+\"1\",value:\"1\",disabled:!1},{label:g(\"project.Profile\")+\"2\",value:\"2\"},{label:g(\"project.Profile\")+\"3\",value:\"3\"}]),pollingRateSel"
+    },
+    {
+      "id": "ui.debounceRange",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 414933,
+      "utf16End": 415507,
+      "byteStart": 415629,
+      "byteEnd": 416203,
+      "text": "eSelectValue==0?(_(),v(t,{key:0,class:\"item-tips_warn\"},{default:o(()=>[D(A(i.$t(\"project.DebounceTimeTips_0ms\")),1)]),_:1})):h(\"\",!0),n(r,{justify:\"space-between\"},{default:o(()=>[n(t,{class:\"item-header\"},{default:o(()=>[D(\" 0\"+A(i.$t(\"project.ms\")),1)]),_:1}),n(t,{class:\"item-header\"},{default:o(()=>[D(\" 15\"+A(i.$t(\"project.ms\")),1)]),_:1})]),_:1}),n(M,{value:a(e).debounceSelectValue,\"onUpdate:value\":[l[5]||(l[5]=p=>a(e).debounceSelectValue=p),l[6]||(l[6]=p=>rs(p,a(e).debounceSelectValue))],max:15,min:0,step:1},null,8,[\"value\"])]),_:1})]),_:1}),n(u,{style:j({displa"
+    },
+    {
+      "id": "ui.sleepRange",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 415961,
+      "utf16End": 416598,
+      "byteStart": 416657,
+      "byteEnd": 417294,
+      "text": "lass:\"item-tips\"},{default:o(()=>[D(A(i.$t(\"project.SleepTimeTips\")),1)]),_:1}),n(r,{justify:\"space-between\"},{default:o(()=>[n(t,{class:\"item-header\"},{default:o(()=>[D(\" 1\"+A(i.$t(\"project.mins\")),1)]),_:1}),n(t,{class:\"item-header\"},{default:o(()=>[D(\" 30\"+A(i.$t(\"project.mins\")),1)]),_:1})]),_:1}),n(M,{value:a(e).sleepTimeSelectValue,\"onUpdate:value\":[l[8]||(l[8]=p=>a(e).sleepTimeSelectValue=p),l[9]||(l[9]=p=>ss(p,a(e).sleepTimeSelectValue))],class:X({disabled:a(e).sleepTimeDisabled}),max:30,min:1,step:1},null,8,[\"value\",\"class\"])]),_:1})]),_:1},8,[\"style\"]),n(u,null,{default:o(()=>[n(r,{vertical:\"\"},{default:o(()=>[y(\"div\",t"
+    },
+    {
+      "id": "ui.dpiModelLimit",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 400457,
+      "utf16End": 400603,
+      "byteStart": 401153,
+      "byteEnd": 401299,
+      "text": "e.cardData.DPIMaxStageNum==5&&e.DPIGradeNumSelect.splice(5,1),e.cardData.DPIMaxStageNum==4&&e.DPIGradeNumSelect.splice(4,2),Y?e.title=i.ModelNameC"
+    },
+    {
+      "id": "ui.smallProtocolOverride",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 400979,
+      "utf16End": 401178,
+      "byteStart": 401675,
+      "byteEnd": 401874,
+      "text": "(l.replaceAll(\".\",\"\"));e.cardData.UIFolder==\"TD006\"&&(c>=90?e.cardData.hidHelper.isNewProtocol=!0:e.cardData.hidHelper.isNewProtocol=!1),yield lr(),e.showSPin=!1,e.isDetailPage=!0,e.NtfDataReceiveEna"
+    },
+    {
+      "id": "ui.modelCapabilityReads",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 398744,
+      "utf16End": 400310,
+      "byteStart": 399440,
+      "byteEnd": 401006,
+      "text": "d[m];let S=Z(f);e.pollingRateSelect.push(S)}}let l=yield e.cardData.hidHelper.getPollingRate(e.profileSelectValue);e.pollingRateSelectValue=ue(l),el(l);let c=yield e.cardData.hidHelper.getDebounceTime(e.profileSelectValue);e.debounceSelectValue=c;let t=yield e.cardData.hidHelper.getSleepTime(e.profileSelectValue);t==65535||t==65280||t==0?(e.sleepTimeDisabled=!0,e.sleepTimeSelectValue=0,e.SleepTimeActive=!1):(e.sleepTimeDisabled=!1,e.SleepTimeActive=!0,e.sleepTimeSelectValue=t/60),e.LODs.splice(0,e.LODs.length);let r=e.cardData.LOD.split(\";\");for(let d=0;d<r.length;d++){const m=r[d];e.LODs.push({label:m.toString()+\"mm\",value:Number(m)})}let b=yield e.cardData.hidHelper.getLOD(e.profileSelectValue);b<128?e.LODValue=b:e.LODValue=(b-128)/10,e.LODs.length==2&&pc(l);let u=yield e.cardData.hidHelper.getAngleSnap(e.profileSelectValue);e.AngleSnapActive=u,e.cardData.CombineKeyEnable&&(u=yield e.cardData.hidHelper.getButtonCombine(e.profileSelectValue),e.ButtonCombineActive=u),e.cardData.DPIXYEnable&&(u=yield e.cardData.hidHelper.getDPIXYOnOff(e.profileSelectValue),e.DPIXYActive=u),u=yield e.cardData.hidHelper.getMotionSync(e.profileSelectValue),e.MotionSyncActive=u,u=yield e.cardData.hidHelper.getRippleControl(e.profileSelectValue),e.RippleControlActive=u,e.cardData.HyperModeEnable&&(u=yield e.cardData.hidHelper.getHyperMode(e.profileSelectValue),e.HighSpeedActive=u),e.cardData._20KFPS?(u=yield e.cardData.hidHelper.getTrackingMode(e.profileSelectValue),e.trackingModeActive=u,e.trackingModeVisable=!0):e.trackingModeVisable=!1,e.cardData.isLightEnable"
+    },
+    {
+      "id": "enum.npe",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1642500,
+      "utf16End": 1643289,
+      "byteStart": 1644336,
+      "byteEnd": 1645125,
+      "text": "npe=(e=>(e[e.NA1=0]=\"NA1\",e[e.LeftButton=1]=\"LeftButton\",e[e.RightButton=2]=\"RightButton\",e[e.MiddleButton=3]=\"MiddleButton\",e[e.BackwardButton=4]=\"BackwardButton\",e[e.ForwardButton=5]=\"ForwardButton\",e[e.Button6=6]=\"Button6\",e[e.Button7=7]=\"Button7\",e[e.Button8=8]=\"Button8\",e[e.NA2=9]=\"NA2\",e[e.ScrollUp=16]=\"ScrollUp\",e[e.ScrollDown=17]=\"ScrollDown\",e[e.DPIUp=18]=\"DPIUp\",e[e.DPIDown=19]=\"DPIDown\",e[e.DPILoopUp=20]=\"DPILoopUp\",e[e.DPILoopDown=21]=\"DPILoopDown\",e[e.PRLoopUp=28]=\"PRLoopUp\",e[e.PRLoopDown=29]=\"PRLoopDown\",e[e.PRUp=30]=\"PRUp\",e[e.PRDown=31]=\"PRDown\",e[e.LODLoopUp=35]=\"LODLoopUp\",e[e.LODLoopDown=36]=\"LODLoopDown\",e[e.LODUp=33]=\"LODUp\",e[e.LODDown=34]=\"LODDown\",e[e.DongleBtn1=48]=\"DongleBtn1\",e[e.DongleBtn2=49]=\"DongleBtn2\",e[e.DongleBtn3=50]=\"DongleBtn3\",e))(npe||{})"
+    },
+    {
+      "id": "enum.ape",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1643499,
+      "utf16End": 1643604,
+      "byteStart": 1645335,
+      "byteEnd": 1645440,
+      "text": "ape=(e=>(e[e.Up=1]=\"Up\",e[e.Down=2]=\"Down\",e[e.LoopUp=3]=\"LoopUp\",e[e.LoopDown=4]=\"LoopDown\",e))(ape||{})"
+    },
+    {
+      "id": "enum.ipe",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1643605,
+      "utf16End": 1643710,
+      "byteStart": 1645441,
+      "byteEnd": 1645546,
+      "text": "ipe=(e=>(e[e.Up=1]=\"Up\",e[e.Down=2]=\"Down\",e[e.LoopUp=3]=\"LoopUp\",e[e.LoopDown=4]=\"LoopDown\",e))(ipe||{})"
+    },
+    {
+      "id": "enum.spe",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1643817,
+      "utf16End": 1644353,
+      "byteStart": 1645653,
+      "byteEnd": 1646189,
+      "text": "spe=(e=>(e[e.OFF=0]=\"OFF\",e[e.ButtonCode=1]=\"ButtonCode\",e[e.X_Click=2]=\"X_Click\",e[e.KeyboardCode=4]=\"KeyboardCode\",e[e.ConsumerKeys=5]=\"ConsumerKeys\",e[e.PowerKeys=6]=\"PowerKeys\",e[e.DPI=7]=\"DPI\",e[e.Profile=8]=\"Profile\",e[e.FN=9]=\"FN\",e[e.Tilt=10]=\"Tilt\",e[e.MotionSync=11]=\"MotionSync\",e[e.BatButton=12]=\"BatButton\",e[e.ReportRate=13]=\"ReportRate\",e[e.LOD=14]=\"LOD\",e[e.Paring=15]=\"Paring\",e[e.MacroI=16]=\"MacroI\",e[e.MacroII=17]=\"MacroII\",e[e.MacroIII=18]=\"MacroIII\",e[e.Lighting=19]=\"Lighting\",e[e.HPMode=20]=\"HPMode\",e))(spe||{})"
+    },
+    {
+      "id": "main.mouseClassChoice",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1648938,
+      "utf16End": 1648966,
+      "byteStart": 1650774,
+      "byteEnd": 1650802,
+      "text": "==14108?on=new _de:on=new lm"
+    },
+    {
+      "id": "main.hidHelperBinding",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1650346,
+      "utf16End": 1650373,
+      "byteStart": 1652182,
+      "byteEnd": 1652209,
+      "text": "Opened:Oe,hidHelper:on,poll"
+    },
+    {
+      "id": "main.protocolDeclaration",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1649831,
+      "utf16End": 1649878,
+      "byteStart": 1651667,
+      "byteEnd": 1651714,
+      "text": "h(M){}if(on.isNewProtocol=h.IsNewProtocol==\"1\","
+    },
+    {
+      "id": "enum.lodCycle",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-assets/index-b6684ca8.js",
+      "sourceSha256": "8165b52f3092e2e11f4b5f0cfba32416a5735d24eb38f04b70efbbd31228ad2d",
+      "utf16Start": 1643711,
+      "utf16End": 1643816,
+      "byteStart": 1645547,
+      "byteEnd": 1645652,
+      "text": "lpe=(e=>(e[e.Up=1]=\"Up\",e[e.Down=2]=\"Down\",e[e.LoopUp=3]=\"LoopUp\",e[e.LoopDown=4]=\"LoopDown\",e))(lpe||{})"
+    },
+    {
+      "id": "ui.dpiStep",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 424544,
+      "utf16End": 424644,
+      "byteStart": 425240,
+      "byteEnd": 425340,
+      "text": "s(p,a(e).DPIActiveValue))],max:Number(a(e).cardData.DPIMax),min:50,onDragend:mc,step:50},null,8,[\"va"
+    },
+    {
+      "id": "ui.smallProtocolOverrideComplete",
+      "source": ".mouselab-local/brand-acquisition-20260912/two-hour-195816/arbiterstudio/web-tree/static/js/index-055117d9.js",
+      "sourceSha256": "c031112f4d7b99b4b36bbe69e388999e6bdf05ee5fce8ea636e4dcec93794114",
+      "utf16Start": 400967,
+      "utf16End": 401115,
+      "byteStart": 401663,
+      "byteEnd": 401811,
+      "text": "let c=Number(l.replaceAll(\".\",\"\"));e.cardData.UIFolder==\"TD006\"&&(c>=90?e.cardData.hidHelper.isNewProtocol=!0:e.cardData.hidHelper.isNewProtocol=!1)"
+    }
+  ]
+}

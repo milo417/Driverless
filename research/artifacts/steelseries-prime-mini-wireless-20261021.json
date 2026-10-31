@@ -1,0 +1,1238 @@
+{
+  "date": "2026-10-21",
+  "model": "SteelSeries Prime Mini Wireless",
+  "adapterId": "steelseries-prime-mini-wireless",
+  "scope": "Own184A normal mouse USB read-only source and registered runtime; no physical verification",
+  "usb": {
+    "vendorId": 4152,
+    "productId": 6218,
+    "interface": 3,
+    "usagePage": 65472,
+    "usage": 1,
+    "reportId": 0,
+    "inputBytes": 64,
+    "outputBytes": 64,
+    "featureBytes": 512,
+    "excluded": [
+      "1848 receiver",
+      "1849 receiver boot",
+      "184b mouse boot",
+      "wired Prime Mini",
+      "Bluetooth",
+      "other identities"
+    ]
+  },
+  "firmware": {
+    "version": "1.1.7",
+    "build": "85efc2dabc03db0292911f605ebcf07323ac4871",
+    "sha256": "b0284d292c8d8b7dace7abfd51c1d884791ee1e258156da5dbc518cebcab9d94",
+    "imageAuthentication": false
+  },
+  "sourceAdmission": {
+    "decision": {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-source-admission-decision.json",
+      "sha256": "600957e3e5fe103d94c018dfeeb54c486c4cab47565b132d5f4b0dd14d974642"
+    },
+    "decisionContents": {
+      "at": "2026-10-21T16:59:07.748666+00:00",
+      "sourceDecision": "Own1038:184A ordinary Prime Mini Wireless mouse normal64 read-only source admitted for private implementation; runtime acceptance separate",
+      "firmware": "1.1.7",
+      "build": "85efc2dabc03db0292911f605ebcf07323ac4871",
+      "sourceSha256": "b0284d292c8d8b7dace7abfd51c1d884791ee1e258156da5dbc518cebcab9d94",
+      "releases": {
+        "host": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/release.json",
+          "sha256": "af9af90b0b2b734347b86400a46f0eb6e5172b8b740197aeacbb89955359bd16"
+        },
+        "parentNative": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-parent/release.json",
+          "sha256": "1eebd0b4e985b3a6cca8fad3a5a989043e01dce4d790e19cc5ab03c20e14c2b0"
+        },
+        "nativeIndependent": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/release.json",
+          "sha256": "771bcd1eb43e0663c82d570ea5eac7fe782be8ebe8e974547c83b6aca8783743"
+        },
+        "usbIndependent": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-usb-independent/release.json",
+          "sha256": "2ad8d9035065ad4e7fb0400a4a79d45aa8fe63d8c29a517408b5e0bbf5138537"
+        }
+      },
+      "parentActualReplays": {
+        "host": {
+          "static": 114,
+          "literal": 260,
+          "spans": 24,
+          "pairs": 180,
+          "reDecrypt": true
+        },
+        "parentNative": {
+          "static": 139,
+          "literal": 1541,
+          "spans": 24
+        },
+        "nativeIndependent": {
+          "static": 148,
+          "literal": 1598,
+          "spans": 29
+        },
+        "usbIndependent": {
+          "checks": 263,
+          "instructionAnchors": 130,
+          "dataAnchors": 55,
+          "spans": 51,
+          "literalCountPredicates": 65
+        }
+      },
+      "conditions": [
+        "Exact own sole childlessFFC0/1 ID0 Input64/Output64/Feature512; only normalOutput/Input, neverFeature.",
+        "Only zero-padded full64 GET90 selectors0/1,AB,AD,AC0..4,AE,92; noGET93 sampling or settings/init/reset/save writes.",
+        "Own noecho identity6/41 withNUL, allfullinput64; only meaningfulprefix compare, persistenttailretainedopaque. Two13queryrounds, identitybookends, independentall5AC/AD+AE checks; volatilebatteryexcludedfromsettings equality.",
+        "Own180explicitraw/DPI pairs100..18000; polling0..3=1000/500/250/125; unknownrawcodesremainunknown, no UI/driverapproximationfallback.",
+        "Own native low7codes1..21 withownhost5*(level-1), bit7reportedcharging;unknownlevelomitbothderivedfields;raw94=95%chargingtrue. NoGen2statuspairinterpretation.",
+        "Ownhostinitialsettle200ms/spacing10ms; no vendorinitexecution or physicaltimingguarantee.",
+        "Native shortterminalpackets can succeedswithretainedrequesttail; full64softwarepayloadnotphysicalactualcountproof. Nonzerocompletiondoesnotdispatchnormalapp, coreclearscallbackbeforeinvocation/newsetup.",
+        "All20writersrejectwithoutI/O; exactreportedlabelsareversiongatesnotimageauthentication; nofreshness/atomicity/physicalhardwareclaim.",
+        "Only own184A; exclude1848/1849 receiver,184B boot, othermodel PIDs. Own normal host200ms initialization and10ms spacing; boot1000ms/1ms excluded.",
+        "Own BSS initializes cache20003f20 to0 before later producer; code1 is supported, not a universal initial/read range. Initial producer samples once and seeds both signed ring slots from the same sample; unknown0 stays unknown.",
+        "Own normal reply lifecycleevent2 (not5) installs record818360 callback1e7d9 forcing64; alternate/radio record excluded. No guarantee callback installed immediately on open; missing reply times out without mode/init writes."
+      ],
+      "runtimeApplied": false,
+      "registered": false,
+      "hardwareVerified": false
+    },
+    "proofs": {
+      "host": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/release.json",
+          "sha256": "af9af90b0b2b734347b86400a46f0eb6e5172b8b740197aeacbb89955359bd16"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/REPORT.md",
+          "sha256": "a307842929515d5cf8177f72cdde311a89be0f7cab6f31e9a0768d132acda814"
+        },
+        "releaseContents": {
+          "status": "PASS",
+          "scope": "original Prime Mini Wireless own normal mouse host-source qualification only",
+          "staticChecks": 114,
+          "literalCases": 260,
+          "rawSpans": 24,
+          "explicitNominalPairs": 180,
+          "artifacts": {
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/REPORT.md": "a307842929515d5cf8177f72cdde311a89be0f7cab6f31e9a0768d132acda814",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/capture.py": "25e61d161352d11805c425adf3832e972878b1d985d9cd1daedbca5f6b1bc697",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/decrypt-own.py": "0342040ce6fe8ce41f25a314e7bfd48a6d33bf88bb70f7399a38cb10e3eb16b5",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/decryption-result.json": "caf33b1edccd1a731b7b83afec8160eb37d8d410f2ab96788a2cad1ce8ae7269",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/evidence.json": "0be2d28ea0037b027e4dd040058ccc6b40358844209d4e1df3c649937f3d9435",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/freeze.py": "b609f49d2a8499ef5b4fe5417cc1a760c215b76b82dada7b570fa549e2ae0a8b",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/module-18752.js": "273f5c81d2e8b527ba3078e5d1c1acaf7a03d5e7f0193910a6b9dc7ef0b5f3de",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/module-42928.js": "7450e4d28d11d7a20b31e6b43d652169b2a5c01793035cbf16e3977b1692127e",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/module-51034.js": "783c0f9a8dae1e5dcf39d9052af262d01737326009a5226b8fc4a528e3afadf3",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/module-56862.js": "69803961d861165f3b9ed9b1d09ca3237a9069619482c3fcf9388fe8149a50f3",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/module-75336.js": "6baf6cc7a602655c9782a0ff0b7f10172c11c734e9b86955881540860b2317ed",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/module-91262.js": "5e72b5004822694396b55cef821844ad435345a7db116d66d5f83c3de8a6527e",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/module-97514.js": "b7c29de87368f95690071179a4cd177e8f16a8da3db307c573aa0f75d260f0c0",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/module-97720.js": "2ae636b1d4155eda32ecdfe6edaeefb00711d29228d563997eae41057603ae3b",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/nominal-map.json": "ab42efd970fffe645a7ff5cdb8ed80b272439ef70587ff30a6fcf76f1dac19e9",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/prime_mini_wireless_mouse.scm": "c126b9cfea3f32d8ddcc82cae241c43a11433797732c4a3b1a89e563916c18d2",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/prime_mini_wireless_shared.scm": "805fa238510514b1eaf76054473f9e92a730e8fd59a85170cbca54b47a5378a6",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/prime_wireless_shared.scm": "14a6de5894f966c23c8c492e7cc3cb6fb109ae0d7da0fd5dce9c1b10f7506b6c",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/result.json": "cbc8a682e5c3e680b353be1e3e430f3a91f92af6adb629d0ca3db99d973fc003",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/settings.html": "5f1282884dd1271106e87483f22b860ae3744e13cf6960e516c61df38aa9bead",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/00-own-settings-template.bin": "5f1282884dd1271106e87483f22b860ae3744e13cf6960e516c61df38aa9bead",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/01-module-51034.bin": "783c0f9a8dae1e5dcf39d9052af262d01737326009a5226b8fc4a528e3afadf3",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/02-module-97514.bin": "b7c29de87368f95690071179a4cd177e8f16a8da3db307c573aa0f75d260f0c0",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/03-module-18752.bin": "273f5c81d2e8b527ba3078e5d1c1acaf7a03d5e7f0193910a6b9dc7ef0b5f3de",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/04-module-75336.bin": "6baf6cc7a602655c9782a0ff0b7f10172c11c734e9b86955881540860b2317ed",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/05-module-97720.bin": "2ae636b1d4155eda32ecdfe6edaeefb00711d29228d563997eae41057603ae3b",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/06-module-42928.bin": "7450e4d28d11d7a20b31e6b43d652169b2a5c01793035cbf16e3977b1692127e",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/07-module-56862.bin": "69803961d861165f3b9ed9b1d09ca3237a9069619482c3fcf9388fe8149a50f3",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/08-module-91262.bin": "5e72b5004822694396b55cef821844ad435345a7db116d66d5f83c3de8a6527e",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/09-own-mouse-id.bin": "59d97bef5cb39b9b6cabd082778ebae940d8f42b2c5ecd801329d20ad2f0858c",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/10-own-normal-include-init.bin": "9a77484b484a5bef00b59b600d8d17701c7146ce36f2cb9d1b45804bc409fa3f",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/11-own-firmware-noecho.bin": "71c4adfd94f8b85346799294c8b9758e16cef41fde9eaf6079c349e12c9cd830",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/12-bootloader-exclusion.bin": "9ff7fb5ab28b8ee6b287952918e1dd3e68ec23dbacffff51e759b8bed2c58e05",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/13-own-shared-include-version.bin": "805fa238510514b1eaf76054473f9e92a730e8fd59a85170cbca54b47a5378a6",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/14-selected-shared-includes-masks.bin": "a77acf3f4f188fb9119a7b7686a8b0a44fa91aaa4a5a15d0099432053cda488f",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/15-five-slot-cpi-and-read.bin": "d36d1844c306b6b961783cafa188de1d73d1f2b964e32a5555355885bd0d66f8",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/16-polling-scheme.bin": "1faf15fa5ce852fe877fd72ab86217e2ac9ba7d36b7af48aed98c55ae26c4ff6",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/17-battery-and-rewrite.bin": "c8f826cc7f6825abc490352790b7e5eb0c4014557afc9ff11d377f89b050c872",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/18-sync-cache-not-device-get.bin": "c344738efc032ea503bd4b6a902eafa0c26b50583e3872799fb7652d722974f4",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/19-explicit-cpi-map.bin": "3b3eb013584c44c72a8ba175f8060477d72e74bb33f59ce5d4fc48a372fb9583",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/20-normal-default-command-spacing.bin": "3d9d461f4fa8363436890fa3b6a6a11b984b55a25546414668661cf4b6ddd42b",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/21-host-hidconfig-init.bin": "c272840f6f388c7af8ba7920488a9674f4285c4f41033fe958d992fe3384dbf1",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/22-firmware-build-string.bin": "994ed98ed6f0a0659a3a35df6465d4e4de1c522d3e559e83349f64f7dc3387cc",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/spans/23-firmware-model-string.bin": "8e945612040c5145f8e2350332d792633f9fc0c7de3957288d24a26a0a8636c0",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/standard-boilerplate.scm": "a3f44979282a049636928501bf457b1651b8e6a9095d26abb4a2c98fcd6ba536",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/truemove-air.scm": "49b202d2272f3d9eb1613ce1901df68551d60b7b9bae74a0f64e9b51f48cff19",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/verify-release.py": "325deabda9afb1df96dcff088ca451814e9ab340c9b531f761f9d27051c2aec9",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/verify.py": "a20b96e2da1e2fb99dbf7aed3cd2c999452dee3db1b88e33ea27deb316071285",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/wireless-device-boilerplate.scm": "c1acddc7d4a330a65ff85314377f48df012de34e46180608e4f88a57d3593c3c"
+          },
+          "originalSources": {
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/steelpatcher/ggpatcher/descriptor.py": "5cfa02bbad7199a70a3932f7c89db4d65e9d71ae428aed7151941d8abcd50993",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/SteelSeriesEngine.exe": "57edf7615097fe9ce0a6f9ec1f2e1325513c706be7fe8219df7d7d0b6dcfc2ff",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/prime_mini_wireless_mouse.edevice": "aa2bc9a7d964826d36f7fe9bc8dabcee6822c02bd21225648baaba3a0386dd59",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/prime_mini_wireless_shared.edevice": "65d98731e3f7aa37cc96561fc6ee53317b3795f9a4d9c798b0ef04119ea91061",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/prime_wireless_shared.edevice": "662a06df7c43eb5dba72c5556e61767fc71911b4d39befba72d1c004cd74c44a",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/standard-boilerplate.edevice": "4d6cf12eff36d2f9a79bf6113fe903bbfbf2347da61fa7e4267f2a5f77af6f3c",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/truemove-air.edevice": "afff9304bfb47f0e43e770f686928b556ac23efbc572c175e5756579e98dc447",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/deviceSpecifications/wireless-device-boilerplate.edevice": "175917880a4399c42ab8aa2162b5b957abf9e88c0faaeefb3f482a7df3187114",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111690/firmware-prime-mini-wireless-mouse-1.1.7.bin": "b0284d292c8d8b7dace7abfd51c1d884791ee1e258156da5dbc518cebcab9d94",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111690/version.json": "110c941ec8d1d72b43769262317c0829e1a44b5479731720e3672a0ffce3c748",
+            ".mouselab-local/strengthen-goal-20261021/rival-sensei-units/original/resources/app.asar": "0b23b633e49c3b4cf2afb0bac9d12c2d8abb8631bab8b33fbb4d19b24a3ccd66"
+          },
+          "vendorCodeExecuted": false,
+          "firmwareExecutedOrEmulated": false,
+          "hardwareVerified": false
+        }
+      },
+      "parentNative": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-parent/release.json",
+          "sha256": "1eebd0b4e985b3a6cca8fad3a5a989043e01dce4d790e19cc5ab03c20e14c2b0"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-parent/REPORT.md",
+          "sha256": "1e53b6a0e9f8396bfcaecf940b8a91751c878c888ffc545bc861976556440532"
+        },
+        "releaseContents": {
+          "status": "source-only GET/reply/cache proof; ownhost/USB/independent gates separate",
+          "sourcePins": {
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111690/firmware-prime-mini-wireless-mouse-1.1.7.bin": "b0284d292c8d8b7dace7abfd51c1d884791ee1e258156da5dbc518cebcab9d94",
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111690/version.json": "110c941ec8d1d72b43769262317c0829e1a44b5479731720e3672a0ffce3c748"
+          },
+          "artifacts": {
+            "evidence.json": "01fabe6b865085bf5dacb9d22ba09e1a6b78b8d666d64cee4743e8dc56da8879",
+            "own-checked-spans.txt": "9e1d29abdeb92b9929829f9e5b07033c7147cfccbc5de4437efa53c7b58484f8",
+            "verify.log": "a66fa1c5bdbe60db8812df579f072bad9d848b5f406d2a1af341ad1c83bf2238",
+            "result.json": "844ae8d88445834f2ca8995362207609ec65e3496b7ca2753fbe2eb3ada68679",
+            "REPORT.md": "1e53b6a0e9f8396bfcaecf940b8a91751c878c888ffc545bc861976556440532",
+            "nav.py": "9124f36980fd8991b7101a5c4374eac4288a69b9901ae6e6d6ef6d607d3772db",
+            "verify.py": "fae4bcfdf947e23b6c5ed30d3a6a881a39aaac880e58e3213ef613de7abbf0a5"
+          },
+          "counts": {
+            "static": 139,
+            "literalProjections": 1541,
+            "rawSpans": 24
+          },
+          "hardwareIO": false,
+          "vendorCodeExecuted": false,
+          "firmwareExecutedOrEmulated": false
+        }
+      },
+      "nativeIndependent": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/release.json",
+          "sha256": "771bcd1eb43e0663c82d570ea5eac7fe782be8ebe8e974547c83b6aca8783743"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/REPORT.md",
+          "sha256": "af2269aa585d5b3454174551ebbe98eff7dbaa19230c76b1f516b5ccfe0e84ce"
+        },
+        "releaseContents": {
+          "status": "PASS",
+          "scope": "independent original-only native GET/reply/cache review; no complete USB or runtime admission",
+          "result": {
+            "status": "PASS",
+            "staticChecks": 148,
+            "instructionAnchors": 48,
+            "ownSpans": 29,
+            "literalArithmeticProjections": 1598,
+            "getterTable": [
+              [
+                0,
+                124305,
+                124305
+              ],
+              [
+                1,
+                124305,
+                120457
+              ],
+              [
+                2,
+                124305,
+                123749
+              ],
+              [
+                3,
+                123993,
+                123845
+              ],
+              [
+                4,
+                124137,
+                124305
+              ],
+              [
+                7,
+                8497449,
+                8497485
+              ],
+              [
+                9,
+                121053,
+                124305
+              ],
+              [
+                16,
+                126237,
+                124305
+              ],
+              [
+                17,
+                116553,
+                116429
+              ],
+              [
+                32,
+                119717,
+                119669
+              ],
+              [
+                33,
+                124305,
+                120189
+              ],
+              [
+                34,
+                124305,
+                120253
+              ],
+              [
+                35,
+                119849,
+                119777
+              ],
+              [
+                36,
+                124305,
+                120089
+              ],
+              [
+                37,
+                124305,
+                120145
+              ],
+              [
+                39,
+                119977,
+                119921
+              ],
+              [
+                41,
+                8490109,
+                8490069
+              ],
+              [
+                42,
+                8489429,
+                8489389
+              ],
+              [
+                43,
+                8490033,
+                8489969
+              ],
+              [
+                44,
+                8489613,
+                8489553
+              ],
+              [
+                45,
+                8489861,
+                8489789
+              ],
+              [
+                46,
+                8489753,
+                8489685
+              ],
+              [
+                47,
+                8489509,
+                8489469
+              ],
+              [
+                40,
+                8490301,
+                8490153
+              ],
+              [
+                10,
+                124305,
+                8490193
+              ],
+              [
+                48,
+                8504201,
+                8504217
+              ],
+              [
+                49,
+                8504253,
+                8504273
+              ],
+              [
+                50,
+                8504309,
+                8504329
+              ],
+              [
+                57,
+                124305,
+                8504365
+              ],
+              [
+                58,
+                120529,
+                120481
+              ],
+              [
+                59,
+                120577,
+                120613
+              ],
+              [
+                60,
+                120657,
+                124305
+              ],
+              [
+                18,
+                8501161,
+                124305
+              ],
+              [
+                19,
+                8501197,
+                124305
+              ],
+              [
+                8,
+                124305,
+                116213
+              ],
+              [
+                54,
+                124305,
+                120773
+              ],
+              [
+                55,
+                124305,
+                120813
+              ],
+              [
+                56,
+                124305,
+                120853
+              ]
+            ],
+            "ownBatteryTable": [
+              [
+                1,
+                0,
+                12500
+              ],
+              [
+                2,
+                0,
+                13623
+              ],
+              [
+                3,
+                0,
+                13810
+              ],
+              [
+                4,
+                0,
+                13969
+              ],
+              [
+                5,
+                0,
+                14073
+              ],
+              [
+                6,
+                0,
+                14165
+              ],
+              [
+                7,
+                0,
+                14247
+              ],
+              [
+                8,
+                0,
+                14372
+              ],
+              [
+                9,
+                0,
+                14488
+              ],
+              [
+                10,
+                0,
+                14592
+              ],
+              [
+                11,
+                0,
+                14694
+              ],
+              [
+                12,
+                0,
+                14832
+              ],
+              [
+                13,
+                0,
+                14966
+              ],
+              [
+                14,
+                0,
+                15081
+              ],
+              [
+                15,
+                0,
+                15186
+              ],
+              [
+                16,
+                0,
+                15293
+              ],
+              [
+                17,
+                0,
+                15391
+              ],
+              [
+                18,
+                0,
+                15498
+              ],
+              [
+                19,
+                0,
+                15623
+              ],
+              [
+                20,
+                0,
+                15820
+              ],
+              [
+                21,
+                0,
+                32767
+              ]
+            ],
+            "hardwareIO": false,
+            "firmwareExecutedOrEmulated": false
+          },
+          "inputs": [
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111690/firmware-prime-mini-wireless-mouse-1.1.7.bin",
+              "size": 159744,
+              "sha256": "b0284d292c8d8b7dace7abfd51c1d884791ee1e258156da5dbc518cebcab9d94"
+            },
+            {
+              "path": ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111690/version.json",
+              "size": 82,
+              "sha256": "110c941ec8d1d72b43769262317c0829e1a44b5479731720e3672a0ffce3c748"
+            }
+          ],
+          "parentComparisonPins": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-parent/release.json",
+              "size": 1336,
+              "sha256": "1eebd0b4e985b3a6cca8fad3a5a989043e01dce4d790e19cc5ab03c20e14c2b0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-parent/REPORT.md",
+              "size": 5863,
+              "sha256": "1e53b6a0e9f8396bfcaecf940b8a91751c878c888ffc545bc861976556440532"
+            }
+          ],
+          "artifacts": [
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/REPORT.md",
+              "size": 8428,
+              "sha256": "af2269aa585d5b3454174551ebbe98eff7dbaa19230c76b1f516b5ccfe0e84ce"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/__pycache__/nav.cpython-312.pyc",
+              "size": 2924,
+              "sha256": "f6c25dbb34a056efcee2d5254c70ece8e4f629a1ca8d8f9015926c24ef3f2946"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/battery-background.asm",
+              "size": 4414,
+              "sha256": "b5434f9069c1e0b3aa08f48798fde803cd50ec8674de8128884175c344bee0f0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/battery-get.asm",
+              "size": 1005,
+              "sha256": "3437f08eb4bbefebac382c95db2faf84a96179c4d7a8c4c7d381f97986d1a1a2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/battery-initial.asm",
+              "size": 1841,
+              "sha256": "0818099d7be0655d166fb35ecb0dbbaaed21b2ddfa7a46a54695feed44943b12"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/bithelpers.asm",
+              "size": 629,
+              "sha256": "19d8cd21feb05f3a15a50bd9f554908d9e8ebb3ccaa21abec52870731fecfedf"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/bridge.asm",
+              "size": 478,
+              "sha256": "4148764fdf2ad93ee6132df2eedefc17cee4f43905017e4116634ea88a847725"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/builder.asm",
+              "size": 1242,
+              "sha256": "f02ad30a6db42e8508864277822ee45ffe2a0eecc3d7a343f4c3489b5f0bb978"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/capture.py",
+              "size": 2155,
+              "sha256": "49ea778c7075156d26d9633230d2433777a5c35513d107f5afa8ed96283a8bcc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/dispatcher.asm",
+              "size": 1557,
+              "sha256": "8d10aaef2b617b993eba9a37efaf678ae4ba3d52d836ce0fa1e7e029f98c47cb"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/evidence.json",
+              "size": 10973,
+              "sha256": "4978c98867f0668cf265496ebce44125d13a8eeb3365f4df3d6be78ceda327f1"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/getters.asm",
+              "size": 7065,
+              "sha256": "34036c20898c305ed666c9b5a90c617b7c766303e2a00fed7ebb96bb9141d1a7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/identity.asm",
+              "size": 1496,
+              "sha256": "2319de5c661cccb603fb80f94e972eec646b6b93cdf8ef579a905772a1271bc3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/maincopy.asm",
+              "size": 1554,
+              "sha256": "5a5c8f7583f6508104885c6dc3347e51b34015dc660771f72e21b1abdae7a3c7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/nav.py",
+              "size": 942,
+              "sha256": "9124f36980fd8991b7101a5c4374eac4288a69b9901ae6e6d6ef6d607d3772db"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/reset.asm",
+              "size": 661,
+              "sha256": "396ee3ac13ff55537bdf3545d231241dd341f61ce7cf3160cd41c722327d1dbd"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/result.json",
+              "size": 3079,
+              "sha256": "8638644ded60959527475cf2b2a25ab5651aca67992def13705a319c4be1b723"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/AB.asm",
+              "size": 458,
+              "sha256": "f080b799e0e5329d4c502ec649832ed8318fc021a4c779be8fd12c0f808f95f9"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/AB.bin",
+              "size": 36,
+              "sha256": "ca5519c0a6a6e6a78825202a92f473dad53f5f669beb8a0c1f54f317636958ac"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/AC.asm",
+              "size": 1002,
+              "sha256": "208f4d66bf14e97d66beddafcf636f67e7117d25bae031afea7eba5c0cf13041"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/AC.bin",
+              "size": 72,
+              "sha256": "b8c6a753b75e53df4cd4eb6ffd289388b46a67748b4e613579e026a9dedffae2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/AD.asm",
+              "size": 1200,
+              "sha256": "3f26a35dff7802f7fe58bb95ecc428490c71f6dc130c1bb02793a99a431e4d06"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/AD.bin",
+              "size": 108,
+              "sha256": "fe37b6c2721094e86987d72f3a16b8e94f70076f5ef737ac1808124e2c5f26de"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/AE.asm",
+              "size": 458,
+              "sha256": "9cd43fa11aff70ba7a851be040ac8d81c01d927e98432222351b3769f83e67ed"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/AE.bin",
+              "size": 36,
+              "sha256": "dcf98b3da2faefe1ffe237b41d72c22ab8ad878e5adb70bde70b67d45983e17d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/accessor.asm",
+              "size": 142,
+              "sha256": "6c38351717dfec3c833044581730284523a4be71147c378cb6c9dbfc0796180d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/accessor.bin",
+              "size": 8,
+              "sha256": "321595457d04e4547a4c26c864fac3fe01309e0f116ad818640948e1443916f6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/battery-background.asm",
+              "size": 4970,
+              "sha256": "6979e8fa433af6ea4635dbc5c2698689135739992800f202782c2bb09890d065"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/battery-background.bin",
+              "size": 312,
+              "sha256": "799daa74b0a5c10e78ad17444d0a8f0e7d7412049c4931b02660853dce94a7b8"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/battery-bithelpers.asm",
+              "size": 713,
+              "sha256": "f9572e3a6604663289d45c6e87425db346b0d199804e06274575ea84f5bd7ca9"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/battery-bithelpers.bin",
+              "size": 52,
+              "sha256": "7ba0bcd9b1d198b98d3dc089aabcea695aefddfe76faeb6754ea55d2e47090bc"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/battery-get.asm",
+              "size": 529,
+              "sha256": "52d7ab61391228b0c7df2f6084519d987464e1152259623416622fc15e3b6c8e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/battery-get.bin",
+              "size": 36,
+              "sha256": "56db41d3e7b1c51f09e42968de5b447d4fc25b2f78b85dc53ff5e9e5304622c5"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/battery-initial.asm",
+              "size": 2303,
+              "sha256": "1ed89194eb4cb7e2aed08ce3280aec00c03fd5e287b52451725aed82ddffed3a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/battery-initial.bin",
+              "size": 148,
+              "sha256": "8f6b629fd8937beaffe252cde82e86d5e59de6a10cd8cee5cbc0dc0ac0114abd"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/bridge-install.asm",
+              "size": 192,
+              "sha256": "17200b5b469c82ca268020752a81f9b3d025cf498b4fb0dbe71da436ab8f0278"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/bridge-install.bin",
+              "size": 12,
+              "sha256": "661ff3d6e612c4d8cc9ff9a3a7ec22983f552aacb032861bd9a03ed20fcf69d3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/bridge.asm",
+              "size": 237,
+              "sha256": "f42374acb188183d6365efe77a2f0d14b5a0fc63fe3d36fcbfffe0bc86dc1404"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/bridge.bin",
+              "size": 16,
+              "sha256": "22e5a2407b99b977eac0fc7a8833200ee9c144403f2f2b227d3531509e5e4a6a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/build-source.asm",
+              "size": 1220,
+              "sha256": "7cc56758f43b24dc030a0393fef9022160aa3e3f3f3c9da7888208aa075b417c"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/build-source.bin",
+              "size": 64,
+              "sha256": "4c6aacc2253d081419bf407baa513e44bea1617deef9373c7686d251024df54b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/copy-trampolines.asm",
+              "size": 236,
+              "sha256": "b2d9216510cc507755c6be4c2921aa9b38b790191a1c0a9b1441e63455b54fa3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/copy-trampolines.bin",
+              "size": 16,
+              "sha256": "7e14268ab4e55e26602ea46f90b224873ca7085d9ca4a43dac0e48475cd11c2f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/dispatcher.asm",
+              "size": 1599,
+              "sha256": "f878a30187b74cf5953a408cfbd135869c5cdaa3feda71a0db81aa9f5c11ef12"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/dispatcher.bin",
+              "size": 92,
+              "sha256": "2fbb6281ba551bd61269ebe328e0536399df950dd74aa29ef79c45aac71b771b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/excluded-sample-get.asm",
+              "size": 1176,
+              "sha256": "3948727bcddec8fdf65a5de0e301549ba9f686c556eab054642a8a71463641ea"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/excluded-sample-get.bin",
+              "size": 80,
+              "sha256": "8bfd10e6780d2a9d01860845d03b0bb70c45a5ca6b5c1f9e8bb921e8025ac15f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/identity-get.asm",
+              "size": 1231,
+              "sha256": "b3f1190a3c5a5c562a0b95c090dbe809c32eafd4bb2ea6e84399b92753f670e4"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/identity-get.bin",
+              "size": 80,
+              "sha256": "c993179d21fe48c331de6af771a48c976aaf1f78f398ccbc0a27d08b5b8a240d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/main-copy.asm",
+              "size": 1596,
+              "sha256": "285e9a0e52f70bdc438512996248e026beee74ea7e49f83c1fa5d60291c83999"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/main-copy.bin",
+              "size": 132,
+              "sha256": "06cbf64d8d7a76a4271c9ae051135f651bfc1c0c65670054b65bdbb166adff36"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/own-threshold-table.asm",
+              "size": 1533,
+              "sha256": "3d88bd8c86c6975909e002b60a70405917e5ab3ef3bec80bc6246ed22328a0db"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/own-threshold-table.bin",
+              "size": 84,
+              "sha256": "e1f6ee9fabef08136001ac279415d6a9c552c37811cde014f89279f3435e8a7f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/own-vector.asm",
+              "size": 1,
+              "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/own-vector.bin",
+              "size": 8,
+              "sha256": "5d7cca190b42f6c62567fb3ce019930b921bdf846ca8465363fcd169520f4dfa"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/prefix-builder.asm",
+              "size": 908,
+              "sha256": "d26d9cc623b8de9a9ef71e682c6a8015c39051e44b5cee34800525668ff04d67"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/prefix-builder.bin",
+              "size": 52,
+              "sha256": "5491d373bed05c02f9c67a89ff1d20e8a248a7f5364c378c04e778ecbfc1e8e3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/ram-copy-zero.asm",
+              "size": 654,
+              "sha256": "423db3be9fd25accf3a375617137aeea1ab4a0724ab1950469660a3419750605"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/ram-copy-zero.bin",
+              "size": 44,
+              "sha256": "81294ee2968bc3030dbe8a3ef235c0f8587c6ef003fde5602d0f9be811a487d0"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/relocated-copy-trampoline.asm",
+              "size": 354,
+              "sha256": "cc0203ced949a766dfd763d8f8d6536ddc9f48165dca89a51980b1dd3488dc58"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/relocated-copy-trampoline.bin",
+              "size": 24,
+              "sha256": "67a5351ad6b09a7a277b387ef2ba6c2b25fbb2aeac33231abe33ddcf8bb7891f"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/reply-slot.asm",
+              "size": 420,
+              "sha256": "acb0c1e64e1f2ce18639fec8f692bdabab26214c6663940a5f9efc53c3a5cbb3"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/reply-slot.bin",
+              "size": 24,
+              "sha256": "dcb1178a4ceb58f404e64399cb5f6abb651ce3147c5647ea3f72b0fa122466a6"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/reset.asm",
+              "size": 679,
+              "sha256": "cec1b033ff06db375852196a90c699aa55bd9b04ca9f858fba52a48248c36d46"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/reset.bin",
+              "size": 40,
+              "sha256": "6355053a49fa56672ec4862d4aa7510217d2c2bcbf74f1549a33d5130073f133"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/startup-callback.asm",
+              "size": 931,
+              "sha256": "e431a0d6bb8c90e4919a3fa79080d81c7dff0c7e91018710aee24da63e775a82"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/startup-callback.bin",
+              "size": 76,
+              "sha256": "e46b88d64c2e740b96ab57083df4736a209baae9d56a1c1d5d71d65f00a50f40"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/startup-zero.asm",
+              "size": 1379,
+              "sha256": "76fce3f66c6378dd59cc33bbc33276fe37dacb02bd5626e8fb2d3d5ca5281197"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/startup-zero.bin",
+              "size": 116,
+              "sha256": "b816a5bda38e1f68058b97109c5f23c574c317a6f83ef11a2188814724e3f164"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/strlen.asm",
+              "size": 249,
+              "sha256": "e92dc3868dea6263526e04f52f56aed165a6269466a7ad3f14fdc6cf2b2db623"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/strlen.bin",
+              "size": 16,
+              "sha256": "c0c3db0df44bb4ee3d99315dedec65280495b2bbedd50455938c114e3fdd180d"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/table.asm",
+              "size": 7161,
+              "sha256": "c9a8dcf726433d3e4638341b89795ba478b143d7e4df047f9b882565dc7b0766"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/table.bin",
+              "size": 456,
+              "sha256": "78a3640ebb2100b2ccc019ba0699b450e2fa39d69be60a0a43a3e43b4ff64b84"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/version-source.asm",
+              "size": 1124,
+              "sha256": "82c297e45d2f82e3088a781cb47ceedcffec68b24b8e7217c6e779c1fd10fc4a"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/spans/version-source.bin",
+              "size": 64,
+              "sha256": "c287ebc6387551951ba0cbe9f47e2f75b0e2bafba2a64a48ef1e99b721ee2a5e"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/startupbss.asm",
+              "size": 1341,
+              "sha256": "16f361e60e05ac9c50388df77fa3e4408425d63be12da14b7bad2ebb73c768e2"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/verify.log",
+              "size": 75,
+              "sha256": "d5b99d1085e0c1ecec31c096c6f47db5fd50ebb24e56e08731f2ed6da5739db7"
+            },
+            {
+              "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-native-independent/verify.py",
+              "size": 7451,
+              "sha256": "80cc6a852725f14449def7e11ebdb65a9aba8beeb5b532a52d0b564971ccbd8a"
+            }
+          ],
+          "productionEdits": false,
+          "hardwareIO": false,
+          "firmwareExecutedOrEmulated": false
+        }
+      },
+      "usbIndependent": {
+        "release": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-usb-independent/release.json",
+          "sha256": "2ad8d9035065ad4e7fb0400a4a79d45aa8fe63d8c29a517408b5e0bbf5138537"
+        },
+        "report": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-usb-independent/REPORT.md",
+          "sha256": "1650083fe6cb01a048d1daf4ee6c15ba22c967583407a866228644e7e2a8d7ef"
+        },
+        "releaseContents": {
+          "verdict": "No demonstrated new blocker in bounded own184A full64 normal USB route; separate command/host/cache/runtime gates remain",
+          "checks": 263,
+          "instructionAnchors": 130,
+          "dataAnchors": 55,
+          "rawSpans": 51,
+          "literalCountPredicates": 65,
+          "sourcePins": {
+            ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111690/firmware-prime-mini-wireless-mouse-1.1.7.bin": "b0284d292c8d8b7dace7abfd51c1d884791ee1e258156da5dbc518cebcab9d94",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/release.json": "af9af90b0b2b734347b86400a46f0eb6e5172b8b740197aeacbb89955359bd16",
+            ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/prime_mini_wireless_mouse.scm": "c126b9cfea3f32d8ddcc82cae241c43a11433797732c4a3b1a89e563916c18d2"
+          },
+          "artifacts": {
+            "REPORT.md": "1650083fe6cb01a048d1daf4ee6c15ba22c967583407a866228644e7e2a8d7ef",
+            "evidence.json": "58f61375d0fc61a6fefbd54b9e2a885b18051dee18cd2f8c57cb95140be23e9f",
+            "freeze.py": "afc8d74c839c741a214c7697a9ee289a8762b5a174fa4856954fa562ff5a3242",
+            "nav.py": "199ac2880c529bffc66f7642ca1ca186e550b636acb15b099afe5d90cf539d40",
+            "result.json": "b5129115de950a3bcc9244e5d56b0719dedba95a7779708b5ae2cf5833696be6",
+            "spans/HAL_actualcount.bin": "10379f1afc9bfe6f7272a3d8aa99053a4319fc487a6778a0923feed0bb38175a",
+            "spans/HAL_actualcount.txt": "e78757eda15d2498fcddc1850f9bdaddd69246b1b795268463fe034fbb681426",
+            "spans/HAL_capacityinit.bin": "a36ac34585fc5a2c89081b6b1462d1520b5eb21244556b0f1861205e2b5b0da5",
+            "spans/HAL_capacityinit.txt": "6eebd2683accc81c046dbda378661ff0294e2a46918da6a600d27568a228130b",
+            "spans/HAL_overrun.bin": "1d58ce2b8e11016f29915eac71425318fb9b9c1b3ecd0b16a858aabf8697c5b0",
+            "spans/HAL_overrun.txt": "7477755803fc825ae52b6e140497a3a97b351ad636177254c055521b970e01d3",
+            "spans/HAL_packet.bin": "720bc45190dceabc0ce94263152dbe43ad10d6cbda54d0b1980b2c00d6dcb8f3",
+            "spans/HAL_packet.txt": "137b043478e6297d79ee115941e60bafac20e21a1301494024beada77402bf3c",
+            "spans/HAL_queue.bin": "4321f3267ed3c5ead79389d5fa36b87ef84c84a7293eb5f93d78b1207bc8549c",
+            "spans/HAL_queue.txt": "155006443e95504555c9ba1cb498e059c022e63a7947479689dcaba8cfd1071c",
+            "spans/HAL_successEND.bin": "207cfcfda903637620b9d0015f5829c303558786638f87c558924f78cae32bb7",
+            "spans/HAL_successEND.txt": "45019ba4283f5d278038f68f0fe0576b82d9eb25886f9081252d6b255e2013cd",
+            "spans/HIDdescriptor.bin": "e51c5af594903700a5efc5a76593a15680fd13497d6610b70be800c8a74dbcb9",
+            "spans/HIDdescriptor.txt": "f10b497d2240c81f250d847c4c38139dbff32ba50f870a03f468b15e27cfc1bb",
+            "spans/HIDfallback.bin": "e8f895422d92242c252f8d403113fc440c0031c6ef1a9b31e003dbb960e1c615",
+            "spans/HIDfallback.txt": "b03a6d9f2798e92f3626615fccfa85da6bd5b2272f4be4c49aacfe8118a755a9",
+            "spans/HIDwrapper.bin": "936d21580b5e4762436b89ae72669071faab07c78bdf644220d66070080875b9",
+            "spans/HIDwrapper.txt": "6e1a78db5fd3e9fb2c83c72122e0873bc406574051980f74908779c7b0cf388d",
+            "spans/RAMcopy.bin": "5db49e3e7f968b3c8dce559d8e60c4e7d049dc87fb91901a529d8d553d4fd274",
+            "spans/RAMcopy.txt": "8481b2543cdda36283602e54d99af9573d441a23ced0e673a6f05103196001c8",
+            "spans/SET_REPORT.bin": "460e78cff329215e629727ed452fe636f253f8a169d5a13cf9f37425d738a2ad",
+            "spans/SET_REPORT.txt": "5f3fce5a24cddd06d5d467d0fe77fa043a1e0fe7a8e8c3f0ca983c9fcea65ce5",
+            "spans/USBbackendinit.bin": "62907cd7d08cb8b51c50a0001691b9b35162d1295e77f6ec9682ee751d8957f7",
+            "spans/USBbackendinit.txt": "70dbd08575aa018afe50bd2d22c8482e7bc680d93670c96d34b549dbcc6d8e09",
+            "spans/USBsetup.bin": "f4bc1b82262125ca09b8840ef7a3e50e7b35a8c2f285e45d609978c717556495",
+            "spans/USBsetup.txt": "202a1766f26015f0aa753d6aed29f1232455315d65eade64c91b1c775e45b898",
+            "spans/application.bin": "b921c2f4106bb6b13202af08913adb252000b78a7673b389987b180039719e94",
+            "spans/application.txt": "c1ce50cc479afeb4394cdf979522cc41d5f77470a0f4ea2b0931c9647ad78147",
+            "spans/callbackinstall.bin": "207cd381a70b61a478ead88ce12bfc2aa790c0946a20f6a96d971182e8d675ff",
+            "spans/callbackinstall.txt": "ad9cb34dcf069c40a0ac3305e42dcc88e8da433ddade55233706454bb02b1cd1",
+            "spans/callbackrecords.bin": "ff42798bdff684f724ca3d48e73b1190dc33ccb8c03d43fefdd4fccbc7b71a4c",
+            "spans/callbackrecords.txt": "bdb7cd50a2f1c834e5fe8034321ff787e3dd8dc0e54b630c42df0bccc4137772",
+            "spans/classregistration.bin": "63eb3a5bc9201cf3b503a554dbfcf47465decd6a431e12af9ddd69fda101db38",
+            "spans/classregistration.txt": "a0ddf7f8fc094cc8a7a3be27ff40e6aaacf207b03a8627fd3a41eaefa8b29b42",
+            "spans/classtable.bin": "5b2cb33da6fbd55e4dbf700a07aec3bd2706eb8bd7da11b951c84cc9bc4ee54e",
+            "spans/classtable.txt": "aa60deacb3625b0e9f99f8f4f6182909187b814900ac5b228fd9cd048a0dfb88",
+            "spans/completion.bin": "9029ef2ebd6a0c10171f7aa0dab42a223ae1b00f1bb083b2fe3e2769a11db45c",
+            "spans/completion.txt": "9ca83d23cff12b98273c13745efa71fc34cca49ec4ab09e9bb22887c310b3992",
+            "spans/copytrampoline.bin": "7e14268ab4e55e26602ea46f90b224873ca7085d9ca4a43dac0e48475cd11c2f",
+            "spans/copytrampoline.txt": "24fde745042c96484eeff199326684440728e2232e75980b387493362edb1159",
+            "spans/corecallback.bin": "09fe5dcf9a5909cf65b4d42aba2cf197f5ecdaed7020d7f5d42f986106d73705",
+            "spans/corecallback.txt": "2d7eac153a673f9b3ffb49c4f0966c708fb7e75af2cb2e73594e8dc418fda3d4",
+            "spans/descriptorgetters.bin": "2221e39fb4e11d3c2411882e0ee11b18556aacb7c356c75d18305f6b81836558",
+            "spans/descriptorgetters.txt": "e2828f26003d661088ca67c0262e9f18d5f272014b515db492154f84596fb9a5",
+            "spans/device.bin": "3b1a7215a51c8296b48c68b9a78ee93b959061cc795de7f9df923f06ba0887f8",
+            "spans/device.txt": "da7aeee0fbbf5305d82d645c63ddb1e1574c709196aa1d5bd660714e0ed2c796",
+            "spans/deviceGET.bin": "11035fad7276edff9251bab929ecfb68d97b73c387b9360645b7ef5d97f1d9f3",
+            "spans/deviceGET.txt": "f6333dd3cb17bc03148df90c5858b349206f435a665618e0751ffebaea53d2b6",
+            "spans/forcesend64.bin": "392539a979be29f34724f17fa301fd6d1c79af2bab53032120cd9ea2b2b47729",
+            "spans/forcesend64.txt": "8ef8e4e1cf05daf98d387aaa8cecbdb609f0b29d78c42fd1013caa28e66ddb8f",
+            "spans/interfaceGET.bin": "f15e25c968a569354398de4a7eeae42fdf5273546040bbcc940f240d6cbd0f0f",
+            "spans/interfaceGET.txt": "52212d1667a26725ea59f70721cb21039dcdf99a3332d2311a1375aba494ae00",
+            "spans/interfacefinder.bin": "d5657efbef74bc259e82dd30f1b4cb5d7ab85549cadf21675f3a49d1aecebcab",
+            "spans/interfacefinder.txt": "dd467bee8e34bddc0d0a3cf9829c32f41fb6f9a31a1760a2c278079cf660a9b0",
+            "spans/lifecycleTBB.bin": "ce181f0cbb4c4e1e8a6da37a3d0bc706fac0735293fb12896227efd6f8f3d39b",
+            "spans/lifecycleTBB.txt": "86358e67a0874cb068ab8a72cd3865b93340cad29380b859196d411ffe0dad82",
+            "spans/lifecycleUSB.bin": "c2e73f06fcde1deecbc91763843bb3704f5e508923e0056bc32f71446f23c83b",
+            "spans/lifecycleUSB.txt": "7787628e663a1ac87282f22b3f0a664af4472188d461b4b1a348ebb0b068c6c8",
+            "spans/main.bin": "06cbf64d8d7a76a4271c9ae051135f651bfc1c0c65670054b65bdbb166adff36",
+            "spans/main.txt": "e9f023a12ebf657225a06f8496478fbbd9b31625adb8ea9730d4ab3865451dd1",
+            "spans/mode.bin": "d9bbfeb96b684e4f9e1e17747e6eaf851fd0adbbdcee595e55206a602fea65ac",
+            "spans/mode.txt": "5d1cf532f0d852ecb2a7baf46e2781b0a7d325cae1672c8fb4f097afc4b06d15",
+            "spans/modeentries.bin": "93bd2c39b7b02755e37911fa9c6bd0c60cf301c4710234d84872a47c9850a236",
+            "spans/modeentries.txt": "1c5ae3c41972ea2d2970a2b47423b224403cc53139a1644e941891fff5c22d9a",
+            "spans/modegetter.bin": "d9b38c8aae29e147d85337c2334b924e0159a99140a3ee0e817d784ff9752d2a",
+            "spans/modegetter.txt": "b9d15798f6e457b8696cdf96ca0b363cd34e16a2a38e41477e49a8650567c340",
+            "spans/normal_event.bin": "7356114ec495ac88822fcadf6f9c6c12e4861a19b9dda22c9cf7a40665253e88",
+            "spans/normal_event.txt": "f503c398f7a8f061b5db3b148517ca04005be370dbf14b68b9cb59efa3ed679a",
+            "spans/normalclass.bin": "e8530737b5f439dbbe9c317f957d6286b1ea285cc7893778db692b26244eecdf",
+            "spans/normalclass.txt": "c369b463d4cfb933716d98a2e3e24946f182bb3a4b4cae7119f84dcc7071b1f4",
+            "spans/normaldescriptorinit.bin": "8aa742580d96442c2af861f55dac4cb7440a0634cb14cf57fd3acb564eb0b936",
+            "spans/normaldescriptorinit.txt": "b41b8e441af23bb6ea64d65448f3c2cb606406ed8ac6ffccd64bc70c50394889",
+            "spans/normalheaderreport.bin": "f832094f56dd4b2479fa9b65bcafb25f5fe11254b44090149ed6f85953cac626",
+            "spans/normalheaderreport.txt": "4f6db9c1f6970ced91104aa2910e2183dc2ceeb44a59623081990e256a229ce7",
+            "spans/normalregister.bin": "000fa742ebd41e221bd29b665f766feee456198290fabdbb9b0e88beb536ef01",
+            "spans/normalregister.txt": "3caa73099a042839312614f7d8da8909326622e800616b99b2f4fc907e097b38",
+            "spans/normalreplyinstall.bin": "44f2032c0cc131896d68ef4795fa53749955f8173517f25cba1e881396635ec2",
+            "spans/normalreplyinstall.txt": "d8121dcb0508747788a236155efd2350ac63cc157af041596633eef531a34e94",
+            "spans/normalsend.bin": "55e5fb46d14667d54d53fe6db9b3a0159384a162123ab07209eb50769ae56a18",
+            "spans/normalsend.txt": "9b48f582bd1a0f97ab9911c4174325dc962c93fb295eeb0d9173c7fc63108b8d",
+            "spans/pairgetter.bin": "36b095f7632643c220fbd7f43359221fca4b40f180e795d6c3b1a2b0f50e5098",
+            "spans/pairgetter.txt": "df63235d5abfaa5d84f3cc0122634cb6f07af10f11ff20b07d3bf763fc9d5afc",
+            "spans/replybuilder.bin": "5491d373bed05c02f9c67a89ff1d20e8a248a7f5364c378c04e778ecbfc1e8e3",
+            "spans/replybuilder.txt": "431dad0e8d518503775c035760734ab28de9d9cfbe42cb41371ea3d6cbc2c483",
+            "spans/reset.bin": "6355053a49fa56672ec4862d4aa7510217d2c2bcbf74f1549a33d5130073f133",
+            "spans/reset.txt": "2eaffee3b4c75496c23814216a43ca910cd144477de99a7da50eb9387d467ac1",
+            "spans/startup.bin": "2acd9a142bfc24d9d87aff642c100fed1c6f2f34273aab4c7e1ccdca8633900e",
+            "spans/startup.txt": "3d835e2892c60ac60016b65554505196907d1f3541037a6f1ccd227f934b246a",
+            "spans/startupnormal.bin": "e46b88d64c2e740b96ab57083df4736a209baae9d56a1c1d5d71d65f00a50f40",
+            "spans/startupnormal.txt": "96b52f5e83f2333351d3a228494d8118f87e044484867115c263a875b39a63eb",
+            "spans/syncclass.bin": "5cd33d8ec6e97d1619a9fa0cde3ef6c0168e9a88d60e2974558be6e8d1109a55",
+            "spans/syncclass.txt": "251192d427662b3c07dbcdaea850e5b363f7c54fa7f1152b32439b902c714f74",
+            "spans/syncdescriptorinit.bin": "7956165c5123b9e41d0bf7783b31dc3a48160dcc978b8c4496c1664d47f18b29",
+            "spans/syncdescriptorinit.txt": "e54f0102b6f93dd27dbcd9bf14d4da21cf41988b2ed753bac4062fbc58ffdb31",
+            "spans/syncregister.bin": "3915b97fcf7f89501f20333236b4e47f6c41497ca2ac3f6f5b8fddb7aa79e818",
+            "spans/syncregister.txt": "43c0d44d30b5090ae236f47b9f49549a2fb5219c5a3858f9ffb70bb460b3b44d",
+            "spans/tablecopy.bin": "1cf5601d15211c362ed5bb9796ad718cd20c031434bd37264abeb8696c5a72b6",
+            "spans/tablecopy.txt": "332a847610424c9964800ac3d32f29b1e64749de3ef4e89922c26b3e5fcd8e4e",
+            "spans/upper_queue.bin": "0934b1d881597987f5f545e93cbb0e05423ae88ea30222d4a2e68a4da45329fd",
+            "spans/upper_queue.txt": "79d664dc882522409ebc00fb6f471e2b3f1551d63435981b60fe8d8b2621a8ac",
+            "spans/vectors.bin": "5d7cca190b42f6c62567fb3ce019930b921bdf846ca8465363fcd169520f4dfa",
+            "spans/vectors.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+            "verify-release.py": "1cbde09877eeeee3eb4e9c9ad39f0047d2a3a1c0ffd99de3db64128b9af22e92",
+            "verify.log": "3b518aaec5ede0f94321458be9bcf33df7ac2bda831b26cf5fba67d74e86e85c",
+            "verify.py": "ea24913a0928162ea92141c095beb7b99e73f940cccd4f6946da22900a3eb50f"
+          },
+          "hardwareIO": false,
+          "firmwareOrVendorExecutedOrEmulated": false,
+          "productionChanges": false
+        }
+      }
+    }
+  },
+  "nativeBinding": {
+    "configRam": "20003d14",
+    "table": "281a8",
+    "replyBuilder": "8193b8",
+    "batteryCache": "20003f20",
+    "batteryTable": "283e8",
+    "initialSampleCount": 1,
+    "initialRingSlotsSeeded": 2,
+    "bssCacheInitiallyZero": true,
+    "cacheZeroHostObservableBeforeInit": "not established"
+  },
+  "implementation": {
+    "registered": true,
+    "stageRelease": {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-staged/release.json",
+      "sha256": "339605fd71869fca06e9145edd765d5bfab5a7c2ec29256f809b63099e2beef3"
+    },
+    "appliedReceipt": {
+      "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-staged/applied.json",
+      "sha256": "c64377447cc7f0777f2c38a02dc09bbd595b41c5a8b36d1e2b133c1ec7b9dfa6"
+    },
+    "files": {
+      "lib/protocols/steelseries-prime-mini-wireless-codec.ts": "24c566b7620d7f50c219a2b784de60b25b57d4a4cb17e3c93bb4b5ecc69acdca",
+      "lib/protocols/steelseries-prime-mini-wireless-session.ts": "7390ea9c04858979fdf44b4d1710800846d5da5f8c4685a3227d7a3dc12e2e1a",
+      "tests/helpers/steelseries-prime-mini-wireless-device.mjs": "af7d00907b01c4eee0f616cd3e6c4cbbbcf05bc522d49da066b1dbda794dec18",
+      "tests/hid-steelseries-prime-mini-wireless-codec.test.mjs": "5acb7a447097f42cdae25c09fc478446d6e291b8334d5c9cf24409a6de60fd0a",
+      "tests/hid-steelseries-prime-mini-wireless-session.test.mjs": "ae9a91e55721a4a93900821b344b853492b6283900c21d7b917fac8f71155987",
+      "tests/hid-steelseries-prime-mini-wireless-battery.test.mjs": "7fafa923278d02662707bed3d86835d8f75e55a14fd96f29c6c122213eaf75aa"
+    },
+    "postApplicationTests": {
+      "protocolPassed": 95,
+      "integrationPassed": 77,
+      "typecheck": "PASS",
+      "lintErrors": 0,
+      "lintWarnings": 0,
+      "logs": [
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-parent-tests.log",
+          "sha256": "b92b157c836cbb9c9e7660f7b102cd6269d6be0bb57f4b8ec287cf9a0acc1a0b"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-parent-integration.log",
+          "sha256": "6b18683fce8449a6c7f41a33283a42c7af64f067d2941ec2aedce9cb93d43640"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-parent-types.log",
+          "sha256": "44119da212eeadfe94b9c25d1613c3ce0ed5b099c6dcde9c96e50a0c03bc15d1"
+        },
+        {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-parent-lint.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "independentRuntime": {
+      "release": {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-independent/release.json",
+        "sha256": "e046a671d81c2a5db7e989bf99cbcd07c4441ea8a62e9cbdc8e3a1f495d252c5"
+      },
+      "releaseContents": {
+        "status": "PASS",
+        "run": "node .mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-independent/replay.mjs",
+        "observations": 1051,
+        "domMounts": 14,
+        "sourceDictionaryPairs": 180,
+        "candidate": "registered-production",
+        "files": {
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-independent/REPORT.md": "d426b1f4c5621855aef89e50f6877eb8ee3edf831569ca190c1494f9c81fc749",
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-independent/replay.mjs": "89722e461267658467fca972de73cb65aa8ef85aa62a608049ca03b303a75186",
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-independent/result.json": "e198ae58cfe7518df86c24cdd1363d8179989eacb74312c6e49017728410c08c",
+          "lib/protocols/steelseries-prime-mini-wireless-codec.ts": "24c566b7620d7f50c219a2b784de60b25b57d4a4cb17e3c93bb4b5ecc69acdca",
+          "lib/protocols/steelseries-prime-mini-wireless-session.ts": "7390ea9c04858979fdf44b4d1710800846d5da5f8c4685a3227d7a3dc12e2e1a",
+          "lib/protocols/registry.ts": "b4b784bafcbd7d8520eb3a78b78e944da1bd6fef5d6670554dc17bdb7eeb8203",
+          "components/hardware-session.tsx": "8f5fa17c5b2210054e613890b2d37afe2670ccf76d5de9c9c55dc1013baa05df",
+          "components/mouse-controls/hardware-controls.tsx": "a168dda3c108700a56bdda90110243caa98173c30d6a2ffbfabbbe037dffc042",
+          "components/mouse-controls/hardware-dpi.tsx": "18b4766220a7074e7e8e73e0bef01fb03b435d672819dac6d179dadd80907b38",
+          "lib/i18n.tsx": "16f4000039c8b1e8dba53b01effe75593e7341186146f0239486e0c154f0e8d5",
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-source-admission-decision.json": "600957e3e5fe103d94c018dfeeb54c486c4cab47565b132d5f4b0dd14d974642",
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-staged/applied.json": "c64377447cc7f0777f2c38a02dc09bbd595b41c5a8b36d1e2b133c1ec7b9dfa6",
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/nominal-map.json": "ab42efd970fffe645a7ff5cdb8ed80b272439ef70587ff30a6fcf76f1dac19e9",
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/prime_mini_wireless_mouse.scm": "c126b9cfea3f32d8ddcc82cae241c43a11433797732c4a3b1a89e563916c18d2",
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/prime_mini_wireless_shared.scm": "805fa238510514b1eaf76054473f9e92a730e8fd59a85170cbca54b47a5378a6",
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/prime_wireless_shared.scm": "14a6de5894f966c23c8c492e7cc3cb6fb109ae0d7da0fd5dce9c1b10f7506b6c",
+          ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-host/standard-boilerplate.scm": "a3f44979282a049636928501bf457b1651b8e6a9095d26abb4a2c98fcd6ba536",
+          ".mouselab-local/pipelines/brand-round2-20260908/steelseries/unpacked/apps/engine/firmware/272111690/firmware-prime-mini-wireless-mouse-1.1.7.bin": "b0284d292c8d8b7dace7abfd51c1d884791ee1e258156da5dbc518cebcab9d94"
+        },
+        "physicalHardwareVerified": false,
+        "historicalReplyNegativeControl": "coherent historical full replies accepted; no freshness claim"
+      },
+      "parentReplay": {
+        "result": {
+          "status": "PASS",
+          "observations": 1051,
+          "domMounts": 14,
+          "candidate": "registered-production",
+          "sourceDictionaryPairs": 180
+        },
+        "log": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-parent-replay/parent-run.log",
+          "sha256": "c4515d00996c6449fb091c3e8e62f5e8c5d398690f5d1dce59f5249294006464"
+        },
+        "resultPin": {
+          "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-parent-replay/result.json",
+          "sha256": "e198ae58cfe7518df86c24cdd1363d8179989eacb74312c6e49017728410c08c"
+        }
+      },
+      "reviewedSnapshotReceipt": {
+        "path": ".mouselab-local/strengthen-goal-20261021/prime-mini-wireless-mouse-runtime-reviewed-snapshot/receipt.json",
+        "sha256": "462343c4be4ba56166dd5369128c05af89a7ade7edfb79b01dffe2525005c419"
+      }
+    }
+  },
+  "readOnlyConditions": [
+    "Exact own sole childlessFFC0/1 ID0 Input64/Output64/Feature512; only normalOutput/Input, neverFeature.",
+    "Only zero-padded full64 GET90 selectors0/1,AB,AD,AC0..4,AE,92; noGET93 sampling or settings/init/reset/save writes.",
+    "Own noecho identity6/41 withNUL, allfullinput64; only meaningfulprefix compare, persistenttailretainedopaque. Two13queryrounds, identitybookends, independentall5AC/AD+AE checks; volatilebatteryexcludedfromsettings equality.",
+    "Own180explicitraw/DPI pairs100..18000; polling0..3=1000/500/250/125; unknownrawcodesremainunknown, no UI/driverapproximationfallback.",
+    "Own native low7codes1..21 withownhost5*(level-1), bit7reportedcharging;unknownlevelomitbothderivedfields;raw94=95%chargingtrue. NoGen2statuspairinterpretation.",
+    "Ownhostinitialsettle200ms/spacing10ms; no vendorinitexecution or physicaltimingguarantee.",
+    "Native shortterminalpackets can succeedswithretainedrequesttail; full64softwarepayloadnotphysicalactualcountproof. Nonzerocompletiondoesnotdispatchnormalapp, coreclearscallbackbeforeinvocation/newsetup.",
+    "All20writersrejectwithoutI/O; exactreportedlabelsareversiongatesnotimageauthentication; nofreshness/atomicity/physicalhardwareclaim.",
+    "Only own184A; exclude1848/1849 receiver,184B boot, othermodel PIDs. Own normal host200ms initialization and10ms spacing; boot1000ms/1ms excluded.",
+    "Own BSS initializes cache20003f20 to0 before later producer; code1 is supported, not a universal initial/read range. Initial producer samples once and seeds both signed ring slots from the same sample; unknown0 stays unknown.",
+    "Own normal reply lifecycleevent2 (not5) installs record818360 callback1e7d9 forcing64; alternate/radio record excluded. No guarantee callback installed immediately on open; missing reply times out without mode/init writes."
+  ],
+  "normalPacing": {
+    "initialMs": 200,
+    "spacingMs": 10,
+    "physicalMinimumClaim": false
+  },
+  "fullVerificationStatus": "Applied after successful full12 snapshot; targeted checks recorded separately",
+  "hardwareVerified": false,
+  "vendorCodeExecuted": false,
+  "firmwareExecutedOrEmulated": false
+}

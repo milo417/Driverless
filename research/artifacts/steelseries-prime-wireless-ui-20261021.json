@@ -1,0 +1,170 @@
+{
+  "status": "pass",
+  "scenarios": [
+    {
+      "family": "prime-wireless",
+      "scene": "known-three-stages",
+      "currentNominalDpi": 200,
+      "nominalPollingHz": 250,
+      "active": 2,
+      "stages": [
+        100,
+        200,
+        10000
+      ],
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "raw-zero-is-known100",
+      "currentNominalDpi": 100,
+      "nominalPollingHz": 1000,
+      "active": 1,
+      "stages": [
+        100
+      ],
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "five-stages-active18000",
+      "currentNominalDpi": 18000,
+      "nominalPollingHz": 125,
+      "active": 5,
+      "stages": [
+        100,
+        200,
+        10000,
+        15100,
+        18000
+      ],
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "unknown-active255-known-table",
+      "currentNominalDpi": null,
+      "nominalPollingHz": 500,
+      "active": null,
+      "stages": [
+        100,
+        200,
+        10000
+      ],
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "active-outside-enabled-count",
+      "currentNominalDpi": null,
+      "nominalPollingHz": 500,
+      "active": null,
+      "stages": [
+        100,
+        200,
+        10000
+      ],
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "unknown-count-zero",
+      "currentNominalDpi": null,
+      "nominalPollingHz": 500,
+      "active": null,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "unknown-count255-poll255",
+      "currentNominalDpi": null,
+      "nominalPollingHz": null,
+      "active": null,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "unknown-current-code",
+      "currentNominalDpi": null,
+      "nominalPollingHz": 250,
+      "active": 1,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "known-current-unknown-other-enabled",
+      "currentNominalDpi": 100,
+      "nominalPollingHz": 250,
+      "active": 1,
+      "stages": null,
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "unknown-disabled-codes",
+      "currentNominalDpi": 200,
+      "nominalPollingHz": 250,
+      "active": 2,
+      "stages": [
+        100,
+        200
+      ],
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    },
+    {
+      "family": "prime-wireless",
+      "scene": "unknown-polling",
+      "currentNominalDpi": 100,
+      "nominalPollingHz": null,
+      "active": 1,
+      "stages": [
+        100,
+        200
+      ],
+      "applyCalls": 0,
+      "requests": 24,
+      "featureCalls": 0
+    }
+  ],
+  "sourceHashes": {
+    "lib/protocols/registry.ts": "8449ec85f014603fbee790e22ded0819a31283cb5f5ee18083c70cb41f171729",
+    "lib/protocols/adapter-metadata.ts": "3071c063ead2c536071edee0185d8077130d742151ffe43e58472375a70ddd34",
+    "components/hardware-session.tsx": "0cfd80987ee0d5b549134d149a79f918cbb7ec9ce5c649cca9876e543e197afe",
+    "components/mouse-controls/hardware-controls.tsx": "7ccab2ba08f39df989a519232283934e5f76011451d28e4611ee2c45fd142327",
+    "components/mouse-controls/hardware-dpi.tsx": "32f04ec970f8a6ae5c38d4f095959ec3e48a46562302c81a49bca09be87bb625",
+    "lib/protocols/hardware-commands.ts": "1a1cf967f8799d6528778a60098bcb22cd49ef3ebcc4685744c1bcf857f3fe08",
+    "lib/protocols/steelseries-prime-wireless-codec.ts": "8838c927031d9e81490f0bc82c7c81916457ea5e362608b398632b857c1321d5",
+    "lib/protocols/steelseries-prime-wireless-session.ts": "1b6cf1db6d5744ef8025d3b6b7d0be97048080623dc78fb626e3b46956bc75c9",
+    "tests/helpers/steelseries-prime-wireless-device.mjs": "d63ef7e75750d43b98f49a5846b340b1af5ba48edc1665c429a49242f4b002f5"
+  },
+  "hardwareIO": false,
+  "vendorCodeExecuted": false,
+  "browserE2E": false,
+  "environment": "Actual registered runtime -> source-derived synthetic devices -> actual React HardwareControls / ReadOnlyTelemetry SSR and mounted jsdom",
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "report": "docs/reverse-engineering/steelseries-prime-wireless-20261021.md"
+}

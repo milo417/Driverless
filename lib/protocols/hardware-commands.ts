@@ -1,5 +1,5 @@
 import type { DeviceRuntimeState, MouseSession } from './runtime';
-import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent, DeviceSettingGroup } from './settings-types';
+import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceMacroEvent, DeviceSettingGroup, DeviceDpiTable } from './settings-types';
 import { canDeleteMacro, canReplaceMacro, hasMacroDraftChange, isMacroEvent, validMacroBinding } from './macro-actions';
 
 export type HardwareCommand =
@@ -80,6 +80,19 @@ function validField(field: Omit<DeviceSettingGroup['fields'][number], 'current'>
   return value >= field.min && value <= field.max && Math.abs(steps - Math.round(steps)) < 1e-8;
 }
 
+/** Explicit DPI lists describe nonuniform hardware grids without rounding input. */
+export function validDpiTableValue(range: DeviceDpiTable | undefined, value: unknown): boolean {
+  if (!range || !integer(range.min) || !integer(range.max) || !integer(range.step)
+    || range.min <= 0 || range.min > range.max || range.step <= 0
+    || !integer(value) || value < range.min || value > range.max) return false;
+  if (range.values === undefined) return (value - range.min) % range.step === 0;
+  const values = range.values;
+  return Array.isArray(values) && values.length > 0
+    && Array.from(values).every((entry, index) => integer(entry) && entry >= range.min && entry <= range.max
+      && (index === 0 || entry > values[index - 1]))
+    && values.includes(value);
+}
+
 /** Validate complete semantic payloads against the most recent device capabilities. */
 export function canApplyHardwareCommand(state: DeviceRuntimeState | null, command: HardwareCommand): boolean {
   if (!state || state.writeMode === 'read-only' || !command) return false;
@@ -128,11 +141,19 @@ export function canApplyHardwareCommand(state: DeviceRuntimeState | null, comman
       || range.min <= 0 || range.min > range.max || range.step <= 0
       || !integer(range.minStages) || !integer(range.maxStages) || range.minStages < 1 || range.maxStages < range.minStages || range.maxStages > 32
       || !['independent', 'linked'].includes(range.axes)) return false;
-    const validAxis = (value: unknown) => integer(value) && value >= range.min && value <= range.max && (value - range.min) % range.step === 0;
+    const validAxis = (value: unknown) => validDpiTableValue(range, value);
     const validRows = (rows: { x: number; y: number }[]) => rows.length >= range.minStages && rows.length <= range.maxStages
-      && rows.every(row => !!row && validAxis(row.x) && validAxis(row.y) && (range.axes === 'independent' || row.x === row.y));
-    const active = state.activeDpiStage?.current ?? state.telemetry?.activeStage;
-    return validRows(current) && validRows(stages) && integer(active) && active >= 1 && active <= current.length && active <= stages.length;
+      && Array.from(rows).every(row => !!row && validAxis(row.x) && validAxis(row.y) && (range.axes === 'independent' || row.x === row.y));
+    if (!validRows(current) || !validRows(stages)) return false;
+    const observedActive = [];
+    if (state.activeDpiStage !== undefined) observedActive.push(state.activeDpiStage?.current);
+    if (state.telemetry?.activeStage !== undefined) observedActive.push(state.telemetry.activeStage);
+    // A fixed stored table cannot remove a possibly active slot. Missing active
+    // telemetry is therefore safe only when both tables retain that exact size.
+    // Supplied invalid observations remain invalid; never replace them with a default.
+    if (!observedActive.length) return range.minStages === range.maxStages
+      && current.length === range.minStages && stages.length === range.minStages;
+    return observedActive.every(active => integer(active) && active >= 1 && active <= current.length && active <= stages.length);
   }
   return false;
 }

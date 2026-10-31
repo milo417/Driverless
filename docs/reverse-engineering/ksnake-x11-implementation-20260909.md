@@ -2,6 +2,8 @@
 
 The shared mouse runtime now includes `ksnake-x11-config` for X11 USB (`a8a4:2255`) and 2.4 GHz receiver (`a8a5:2255`). It uses the vendor configuration collection `ff01:0010`, output report 0 with a 64-byte body, and input report 0. Matching requires one such collection, a 64-byte output declaration, and a 56–64-byte input declaration. The adapter exposes the existing controls for DPI stages, active stage, polling, LOD, and button actions; battery and firmware are optional telemetry. No firmware-version allowlist is imposed.
 
+The later [complete-table extension](ksnake-fixed-table-20261021.md) adds linked table editing at the observed fixed enabled count, preserving all six stored words. It does not add stage-count mutation.
+
 ## Source record
 
 The official scripts were downloaded as inert text and inspected without executing the vendor application or opening HID hardware.

@@ -3,7 +3,7 @@ import test, {after} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 
-const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.url)), configFile:false, appType:'custom', optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false}});
+const vite = await createServer({root:fileURLToPath(new URL('..', import.meta.url)), configFile:false, appType:'custom', optimizeDeps:{noDiscovery:true, include:[]}, server:{middlewareMode:true, hmr:false, ws:false, watch:null}});
 after(() => vite.close());
 const codec = await vite.ssrLoadModule('/lib/protocols/razer-codec.ts');
 const {matchRazerAdapter, createRazerSession} = await vite.ssrLoadModule('/lib/protocols/razer-session.ts');
@@ -1051,4 +1051,88 @@ test('classic first table GET rejects corrupt framing while an uninterpretable v
     };
     let events=0;s.addEventListener('statechange',()=>events++);await assert.rejects(s.connect());assert.equal(events,0);await tick();assert.equal(m.opened,false);await s.disconnect();
   }
+});
+
+for (const family of [false, true]) for (const operation of ['connect', 'read', 'write', 'no-op']) test('publication cancellation rejects '+operation+' after a state subscriber closes the session '+(family ? 'family' : 'captured'), async () => {
+  const device = family ? new FamilyMouse(getRazerCandidate(0x1532, 0x00c1)) : new Mouse(); let io = 0;
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device); device[method] = (...args) => { io++; return original(...args); };
+  }
+  const current = session(device, {timeoutMs: 1000});
+  try {
+    const state = operation === 'connect' ? undefined : await current.connect();
+    let published = 0, disconnected = 0;
+    current.addEventListener('disconnect', () => disconnected++);
+    current.addEventListener('statechange', () => { published++; current.cancel(); }, {once: true});
+    const pending = operation === 'connect' ? current.connect() : operation === 'read' ? current.read()
+      : current.setPollingRate(operation === 'no-op' ? state.pollingRate.current : state.pollingRate.current === 500 ? 1000 : 500, {confirm: true});
+    await assert.rejects(pending, /cancel/i);
+    const stoppedAt = io; await assert.rejects(current.read(), /cancel/i);
+    assert.equal(io, stoppedAt); assert.equal(published, 1); assert.equal(disconnected, 1);
+  } finally { await current.disconnect(); assert.equal(device.opened, false); }
+});
+
+for(const mode of ['capture','invalid','throws'])test(`DPI table capture-once razer: ${mode} uses one request tuple and rejects access errors asynchronously`,async()=>{
+  const d=new Mouse();const s=session(d);
+  try{
+    const before=await s.connect(),rows=structuredClone(before.telemetry.dpiStages),expected=structuredClone(rows);expected[0]={x:800,y:850};
+    const start=d.sends.length,writes=d.sends.filter(q=>q[6]===4&&q[7]===6).length;let xReads=0,yReads=0;
+    rows[0]={get x(){xReads++;if(mode==='throws')throw new Error('DPI accessor failed');return mode==='invalid'?50:xReads===1?800:50;},get y(){yReads++;return yReads===1?850:50;}};
+    let pending;assert.doesNotThrow(()=>{pending=s.setDpiTable(rows,{confirm:true});});assert.ok(pending instanceof Promise);
+    rows[1]={x:9999,y:9999};rows.push({x:50,y:50});
+    if(mode==='capture'){
+      const after=await pending;assert.deepEqual(after.telemetry.dpiStages,expected);assert.equal(xReads,1);assert.equal(yReads,1);
+      assert.equal(after.telemetry.activeStage,before.telemetry.activeStage);assert.equal(d.sends.filter(q=>q[6]===4&&q[7]===6).length,writes+1);
+    }else{
+      await assert.rejects(pending,mode==='throws'?/DPI accessor failed/:/Invalid/);assert.equal(xReads,1);assert.equal(d.sends.length,start);assert.equal(d.sends.filter(q=>q[6]===4&&q[7]===6).length,writes);assert.equal(d.opened,true);
+    }
+  }finally{await s.disconnect();}
+});
+
+
+// A completed close is observable during the operation; later asynchronous close is outside this check.
+function observedHandleFixture() {
+  const device = new Mouse(); let io = 0, closeAt, closes = 0;
+  device.close = async () => { closes++; device.opened = false; };
+  for (const method of ['sendReport', 'sendFeatureReport', 'receiveFeatureReport']) if (typeof device[method] === 'function') {
+    const original = device[method].bind(device);
+    device[method] = (...args) => { const ordinal = ++io; return Promise.resolve(original(...args)).then(reply => { if (ordinal === closeAt) void device.close(); return reply; }); };
+  }
+  const current = session(device, {timeoutMs:1000});
+  return {device, current, io:()=>io, closes:()=>closes, closeOn:ordinal=>{closeAt=ordinal;}};
+}
+for (const operation of ['connect', 'read']) for (const fault of ['none', 'final-reply', 'state-observer']) test('Razer observed handle '+operation+' '+fault, async () => {
+  let normalTraffic;
+  if (fault === 'final-reply') {
+    const probe = observedHandleFixture();
+    try { if (operation === 'read') await probe.current.connect(); const before = probe.io(); await probe.current[operation](); normalTraffic = probe.io() - before; }
+    finally { await probe.current.disconnect(); }
+  }
+  const h = observedHandleFixture(); let published = 0, disconnected = 0;
+  try {
+    if (operation === 'read') await h.current.connect();
+    h.current.addEventListener('disconnect',()=>disconnected++);
+    h.current.addEventListener('statechange',()=>{published++; if (fault === 'state-observer') void h.device.close();});
+    if (fault === 'final-reply') h.closeOn(h.io() + normalTraffic);
+    if (fault === 'none') { await h.current[operation](); assert.equal(published,1); assert.equal(disconnected,0); assert.equal(h.device.opened,true); }
+    else {
+      await assert.rejects(h.current[operation](), /closed before publication/);
+      assert.equal(published, fault === 'state-observer' ? 1 : 0); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+      const stopped = h.io(); await assert.rejects(h.current.read(), /closed before publication/); assert.equal(h.io(),stopped);
+    }
+  } finally { await h.current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
+});
+
+for (const changed of [true, false]) test('Razer observed handle subscriber '+(changed ? 'write' : 'no-op'), async () => {
+  const h = observedHandleFixture(), current = h.current; let published = 0, disconnected = 0;
+  try {
+    const state = await current.connect();
+    current.addEventListener('disconnect',()=>disconnected++);
+    current.addEventListener('statechange',()=>{published++; void h.device.close();},{once:true});
+    const [result] = await Promise.allSettled([current.setPollingRate(changed ? state.pollingRate.options.find(value => value !== state.pollingRate.current) : state.pollingRate.current, {confirm:true})]);
+    if (!changed && published === 0) { assert.equal(result.status,'fulfilled'); assert.equal(disconnected,0); assert.equal(h.device.opened,true); return; }
+    assert.equal(result.status,'rejected'); assert.match(result.reason.message,/closed before publication/);
+    assert.equal(published,1); assert.equal(disconnected,1); assert.equal(h.device.opened,false);
+    const stopped = h.io(); await assert.rejects(current.read(),/closed before publication/); assert.equal(h.io(),stopped);
+  } finally { await current.disconnect(); assert.equal(h.device.opened,false); assert.equal(h.closes(),1); }
 });

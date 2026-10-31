@@ -1,0 +1,88 @@
+{
+  "kind": "whole-project-verify-with-isolated-real-postgresql",
+  "startedAt": "2026-10-21T18:00:15.464Z",
+  "database": "temporary PostgreSQL 17 local Unix socket; no TCP listeners",
+  "steps": [
+    {
+      "name": "version",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "initdb",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "start",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "integration",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "stop",
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "passed": true,
+  "stopped": true,
+  "removed": true,
+  "manifestFiles": 1338,
+  "changedFiles": [],
+  "manifestUnchanged": true,
+  "finishedAt": "2026-10-21T18:16:51.998Z",
+  "javascriptTests": {
+    "tests": 9312,
+    "pass": 9312,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "offlinePythonTests": {
+    "kooneLiveCheck": 29,
+    "nativeProtocolExtract": 6,
+    "total": 35
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 18,
+    "exitCode": 0,
+    "separateLog": true
+  },
+  "scope": {
+    "included": [
+      "Aerox3Wireless DLE187A read-only runtime",
+      "Aerox9Wireless WE1876 read-only runtime",
+      "Aerox5Wireless Destiny2 185E read-only runtime",
+      "Aerox5Wireless Diablo4 1862 read-only runtime",
+      "Original Aerox3/Aerox5 GET93 documentation correction"
+    ],
+    "excludedLaterWork": [
+      "Rival5 Destiny2 183E candidate and registration",
+      "Prime R6/Neo Noir source followups",
+      "Prime ordinary USB receive followup"
+    ],
+    "sourceManifestDescription": "Application, protocol, test, build, migration SQL, data, public research artifact and generated JSON inputs; documentation and local evidence logs excluded"
+  },
+  "evidenceRoot": ".mouselab-local/strengthen-goal-20261021/full-verify-wave14",
+  "sourceManifestSha256": "1c349926ddd532edbff8a100d01a5a852e09f73de49563a7058fef9d96525c60",
+  "resultSha256": "026e8b6b33553c771b5d6d2edcde0f20598a47cab792040e1c5a9b9583998835",
+  "logSha256": {
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave14/initdb.log": "965f3080d193e9b68d42a83251c1e28e66d8f45cdb23adfa4492f473db7b2c39",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave14/integration.log": "e8909ccfbdb5d567e14680a2d9d04371a29d769b336503eb25138db6df734330",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave14/server.log": "cc23c7d5c5ccd4abbf062f0e6ad86ee071ae66d7b8a7ef871cc462b9711ebcb1",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave14/start.log": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave14/stop.log": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave14/version.log": "1fb2f20d9f998fb585cf5edb1878e8381f2e78c75597c8a18a19e50178f621b2",
+    ".mouselab-local/strengthen-goal-20261021/full-verify-wave14-lint.log": "afdb5ecf0f3e1745a247d9cf62e35a99d2f375d28f34cd1392c95d6a7d81ee3c"
+  },
+  "physicalHardwareVerified": false,
+  "firmwareFlashed": false,
+  "deployed": false
+}

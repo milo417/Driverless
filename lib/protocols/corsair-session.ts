@@ -1,28 +1,12 @@
-import type {HidApi,HidCollection,HidDevice} from '../hid';
-import type {DeviceRuntimeState,MouseSession,MouseSessionOptions,RuntimeAdapterMatch} from './runtime';
+import { matchCorsairAdapter } from './corsair-match';
+export { matchCorsairAdapter } from './corsair-match';
+import type { HidApi, HidDevice } from '../hid';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
 import {createHidCloser} from './hid-close';
 import {applyCorsairDpiEdit,corsairDpiSettingGroups,parseCorsairDpiEdit} from './corsair-dpi-settings';
-import {CORSAIR_NXP_CANDIDATES,CORSAIR_NXP_SOURCE,CorsairReplyMismatch,corsairIdentity,corsairPacket,corsairReply,corsairStage,corsairStageWrite,validCorsairDpi,type CorsairIdentity,type CorsairStage} from './corsair-codec';
+import { CorsairReplyMismatch, corsairIdentity, corsairPacket, corsairReply, corsairStage, corsairStageWrite, validCorsairDpi, type CorsairIdentity, type CorsairStage } from './corsair-codec';
 interface FeatureDevice extends HidDevice {opened:boolean;open():Promise<void>;close():Promise<void>;sendFeatureReport(id:number,data:BufferSource):Promise<void>;receiveFeatureReport(id:number):Promise<DataView>}
 export interface CorsairSessionOptions extends MouseSessionOptions {settleMs?:number}
-export function matchCorsairAdapter(device:HidDevice):RuntimeAdapterMatch|null {
-  const row=device&&CORSAIR_NXP_CANDIDATES.find(item=>item.vendorId===device.vendorId&&item.productId===device.productId);
-  if(!row||!Array.isArray(device.collections))return null;
-  const seen=new Set<HidCollection>(),queue=[...device.collections];let count=0;
-  while(queue.length){
-    const item=queue.shift()!;if(!item||seen.has(item)||seen.size>=64||!Array.isArray(item.children)||!Array.isArray(item.featureReports))return null;seen.add(item);
-    const reports=item.featureReports.filter(report=>report?.reportId===0);
-    if(reports.length){
-      if(item.usagePage!==0xffc2||item.usage!==4||reports.length!==1)return null;
-      const parts=reports[0].items;
-      if(!Array.isArray(parts)||parts.length>64)return null;
-      if(parts.length){let bits=0;for(const part of parts){if(!part||!Number.isInteger(part.reportSize)||!Number.isInteger(part.reportCount)||part.reportSize<1||part.reportSize>32||part.reportCount<1||part.reportCount>512)return null;bits+=part.reportSize*part.reportCount;}if(bits!==512)return null;}
-      count++;
-    }
-    queue.push(...item.children);
-  }
-  return count===1?{adapterId:'corsair-nxp-config',vendorId:row.vendorId,productId:row.productId,model:row.model,connection:row.connection,writeMode:'experimental-volatile',hardwareVerified:false,evidence:[CORSAIR_NXP_SOURCE]}:null;
-}
 interface Snapshot {identity:CorsairIdentity;mask:number;active:number;current:{x:number;y:number};stages:CorsairStage[];lift?:number;snap?:number}
 const key=(value:Snapshot)=>JSON.stringify(value);
 const OWNERS=new WeakMap<object,symbol>();
@@ -118,7 +102,7 @@ class CorsairSession extends EventTarget implements MouseSession {
       fields:(['r','g','b'] as const).map((key,index)=>({key,kind:'number' as const,label:{zh:key.toUpperCase(),en:key.toUpperCase()},current:snapshot.stages[slot].rgb[index],min:0,max:255,step:1})),
     }))];
     state.settingGroups=[...(state.settingGroups??[]),...corsairDpiSettingGroups(snapshot)];
-    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));return structuredClone(state);
+    this.dispatchEvent(new CustomEvent('statechange',{detail:structuredClone(state)}));this.connected();return structuredClone(state);
   }
   connect():Promise<DeviceRuntimeState> {return this.enqueue(async()=>{
     if(!this.owned){if(this.device.opened||OWNERS.has(this.device))throw new Error('Corsair device is already open or opening.');OWNERS.set(this.device,this.owner);this.owned=true;await this.io(()=>{this.opening=this.device.open();return this.opening;});}

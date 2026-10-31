@@ -19,14 +19,22 @@ export function roccatFeature(value: DataView, reportId: number, payloadBytes: n
 }
 
 export function roccatProfile(bytes: Uint8Array): number {
-  if (bytes.length !== 3 || bytes[0] !== 5 || bytes[1] !== 3 || bytes[2] > 4) {
+  if (bytes.length !== 4 || bytes[0] !== 5 || bytes[1] !== 4 || bytes[2] > 4) {
     throw new Error('ROCCAT returned an invalid active profile.');
   }
   return bytes[2];
 }
 
+/** The remaining identity byte is opaque and must be compared as part of the full packet. */
+export function roccatFirmware(bytes: Uint8Array): '1.17' {
+  if (bytes.length !== 6 || bytes[0] !== 9 || bytes[1] !== 6 || bytes[2] !== 117 || bytes[4] !== 6 || bytes[5] !== 1) {
+    throw new Error('Unsupported ROCCAT Kone EMP firmware identity.');
+  }
+  return '1.17';
+}
+
 export function roccatStatus(bytes: Uint8Array): number {
-  if (bytes.length !== 3 || bytes[0] !== 4 || bytes[1] > 3) {
+  if (bytes.length !== 3 || bytes[0] !== 4 || bytes[1] > 3 || bytes[2] !== 0) {
     throw new Error('ROCCAT returned an invalid ready status.');
   }
   return bytes[1];
@@ -80,7 +88,8 @@ export function patchRoccatSettings(original: Uint8Array, change: RoccatChange):
     else {
       if (!validRoccatDpi(change.value)) throw new Error('ROCCAT DPI must be 100–12,000 in steps of 100.');
       bytes[7 + index] = change.value / 100 - 1;
-      // Preserve an existing independent Y value; equal axes continue together.
+      // Preserve the second stored axis when different; equal stored values continue together.
+      // This preservation policy does not establish independent Y hardware behavior.
       if (decoded.stages[index].x === decoded.stages[index].y) bytes[12 + index] = change.value / 100 - 1;
     }
   }

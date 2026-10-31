@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-21",
+  "status": "bounded browser checks passed; screenshot unavailable",
+  "egoTaskSpace": 7,
+  "taskSpaceFinished": true,
+  "localOrigin": "http://127.0.0.1:52901",
+  "database": "isolated seeded SQLite",
+  "browser": "Ego Lite",
+  "routes320": [
+    {
+      "url": "http://127.0.0.1:52901/keyboard",
+      "width": 320,
+      "client": 305,
+      "scroll": 305,
+      "headings": [
+        "键盘"
+      ],
+      "errors": [],
+      "hardwareStub": true
+    },
+    {
+      "url": "http://127.0.0.1:52901/docs",
+      "width": 320,
+      "client": 305,
+      "scroll": 305,
+      "headings": [
+        "开始使用",
+        "当前可以做什么",
+        "体验设置",
+        "连接真实鼠标",
+        "连接 VIA 键盘",
+        "找不到设备"
+      ],
+      "errors": [],
+      "hardwareStub": true
+    },
+    {
+      "url": "http://127.0.0.1:52901/app",
+      "width": 320,
+      "client": 320,
+      "scroll": 320,
+      "headings": [
+        "我的设备",
+        "鼠标",
+        "设备支持"
+      ],
+      "errors": [],
+      "hardwareStub": true
+    }
+  ],
+  "keyboardDemo320": {
+    "width": 320,
+    "client": 305,
+    "scroll": 305,
+    "mode": "本地演示",
+    "key": "A",
+    "keyboardScroll": [
+      {
+        "width": 233,
+        "scroll": 570
+      }
+    ],
+    "hardwareStub": true
+  },
+  "englishKeyboard320": {
+    "width": 320,
+    "client": 305,
+    "scroll": 305,
+    "header": "Driverless\nKeyboard\nDisconnected\nMouse\nDevice support\n中文"
+  },
+  "catalog390": {
+    "query": "Prime",
+    "matchedRows": 6,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "observedVia": "browser DOM and snapshot"
+  },
+  "keyboardNavigation": "Focused catalog link + Enter reached /devices; demo A option + Enter and Apply + Enter changed row0/col0 from Esc to A",
+  "limitations": [
+    "No visual screenshot: browser window minimized",
+    "Initial demo wait expected wrong text and timed out; current snapshot established successful demo before continuing",
+    "CDP metrics are round-scoped; applied in each measured round",
+    "New-document HID guard installed within each navigation round; no native chooser or hardware controls used",
+    "Built asset snapshot predates click integration; no new protocol browser validation claimed"
+  ],
+  "buildManifest": ".mouselab-local/strengthen-goal-20261021/page-navigation-browser-audit/build-pins.json",
+  "buildManifestSha256": "26a0b90535a1ddb65da6b62abf27595e52e3d6ee9e7fa74032c928804a223fc6",
+  "productionChanges": false,
+  "hardwareVerified": false
+}
