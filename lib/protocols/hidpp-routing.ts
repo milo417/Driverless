@@ -1,7 +1,14 @@
+import { UnknownHidppPollingRate } from './hidpp-codec';
 import type {HidDevice} from '../hid';
 
 export const HIDPP_ROUTING_SOURCE='https://github.com/OpenMouse-Project/mouse-protocol/blob/afe443cbdd1f85fc629b998a4b06141078b91077/src/drivers/logitech/hidpp.ts';
 export const HIDPP_RECEIVER_SOURCE='https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base_usb.py';
+export const HIDPP_MODELS:Readonly<Record<number,string>> = Object.freeze({
+  0xc084:'Logitech G102 / G203 Prodigy',
+  0xc092:'Logitech G102 / G203 LIGHTSYNC',
+  0xc09d:'Logitech G102 / G103 / G203',
+});
+
 // These identify USB transports, not the mouse currently paired to them.
 export const HIDPP_RECEIVER_CANDIDATES=Object.freeze([
   {vendorId:0x046d,productId:0xc539,model:'Logitech LIGHTSPEED receiver',connection:'receiver' as const},
@@ -99,6 +106,7 @@ export function decodeHidppExtendedRates(bytes:Uint8Array):number[] {
   if(!options.length)throw new Error('No supported HID++ report rates.');return options;
 }
 export function decodeHidppExtendedRate(bytes:Uint8Array,options:readonly number[]):number {
+  if (!bytes.length) throw new Error('Incomplete HID++ report-rate response.');
   const rate=HIDPP_EXTENDED_RATES[bytes[0]];
-  if(!rate||!options.includes(rate))throw new Error('HID++ report rate is outside the device list.');return rate;
+  if(!rate||!options.includes(rate))throw new UnknownHidppPollingRate('HID++ report rate is outside the device list.');return rate;
 }

@@ -12,7 +12,7 @@ export const MOUSE_DRIVER_LOADERS: Readonly<Record<string, () => Promise<MouseSe
   "pwnage": () => import('./pwnage-session').then(module => module.createPwnageSession),
   "aula": () => import('./aula-session').then(module => module.createAulaSession),
   "koone": () => import('./koone-session').then(module => module.createKooneSession),
-  "hidpp": () => import('./runtime').then(module => module.createMouseSession),
+  "hidpp": () => import('./hidpp-session').then(module => module.createMouseSession),
   "compx": () => import('./compx-session').then(module => module.createCompxSession),
   "finalmouse": () => import('./finalmouse-session').then(module => module.createFinalmouseSession),
   "razer": () => import('./razer-session').then(module => module.createRazerSession),

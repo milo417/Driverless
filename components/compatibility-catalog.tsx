@@ -3,7 +3,7 @@
 import { useI18n } from "@/lib/i18n";
 import { Fragment, useEffect, useId, useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, LoaderCircle, ArrowUpRight, Check, Minus, CircleDashed, FlaskConical } from 'lucide-react';
-import { api } from '@/lib/hid-client';
+import { api } from '@/lib/api-client';
 import { adapterFunctions } from '@/lib/protocols/adapter-metadata';
 import { buildCatalogView, EMPTY_CATALOG_FILTERS, filterCatalogGroups, groupCatalogEntries, hex, isCompleteCatalog, loadCompleteCatalog, recordKey, type CatalogFilters, type CompatibilityRecord, type CompatibilityData, type SupportStatus, type CatalogGroup, type CatalogOption, type CatalogFeature } from '@/lib/catalog-view';
 import { getCatalogFeatureCoverage, getCatalogOptionStatus, getCatalogSupportCounts } from '@/lib/catalog-support-view';

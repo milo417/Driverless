@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { handleApi } from './api.mjs';
 import { openConfiguredDatabase } from './database.mjs';
 import { importCompatibility } from './compatibility.mjs';
-import { CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
+import { apiBodyLimit, isApiPath, isApiRead, responseSecurityHeaders } from '../shared/api-http.mjs';
 import { resolveSitePath } from '../shared/site-routes.mjs';
 
 const root=resolve(fileURLToPath(new URL('../dist-vps/',import.meta.url)));
@@ -29,17 +29,20 @@ if(process.env.SEED_PUBLIC_CATALOG==='1') {
 }
 const env={DB,ADMIN_TOKEN:process.env.ADMIN_TOKEN,RATE_LIMIT_SALT:process.env.RATE_LIMIT_SALT||process.env.ADMIN_TOKEN,PUBLIC_ORIGIN:origin.origin,STORAGE_LABEL:storage};
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2','.json':'application/json; charset=utf-8'};
-const securityHeaders={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Permissions-Policy':'hid=(self), camera=(), microphone=(), geolocation=()','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
+const securityHeaders = {
+  ...responseSecurityHeaders,
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+};
 const server=createServer({requestTimeout:20000,headersTimeout:10000},async(req,res)=>{
   try {
     const url=new URL(req.url||'/',origin.origin);
     if(url.origin!==origin.origin){res.writeHead(400,securityHeaders);res.end('Invalid request target');return;}
-    if(url.pathname.startsWith('/api/')) {
+    if(isApiPath(url.pathname)) {
       const suppliedSecret=req.headers['x-mouselab-origin-token'];
       const trustedEdge=Boolean(originSecret && typeof suppliedSecret==='string' && Buffer.byteLength(suppliedSecret)===Buffer.byteLength(originSecret) && timingSafeEqual(Buffer.from(suppliedSecret),Buffer.from(originSecret)));
       if(originSecret && !trustedEdge){res.writeHead(401,{'Content-Type':'application/json','Cache-Control':'no-store',...securityHeaders});res.end(JSON.stringify({error:'Origin authentication required.'}));return;}
       const chunks=[];let size=0;
-      const maxBody=url.pathname.replace(/\/$/,'')==='/api/v1/protocol-captures'?CAPTURE_MAX_BODY:65536;
+      const maxBody = apiBodyLimit(req.method, url.pathname);
       for await(const chunk of req){size+=chunk.length;if(size>maxBody){res.writeHead(413,{'Content-Type':'application/json',...securityHeaders});res.end(JSON.stringify({error:`上报内容超过 ${maxBody/1024} KB。`}));return;}chunks.push(chunk);}
       const headers=new Headers();
       for(const [name,value]of Object.entries(req.headers)){if(value&&name!=='host')headers.set(name,Array.isArray(value)?value.join(', '):value);}
@@ -48,7 +51,7 @@ const server=createServer({requestTimeout:20000,headersTimeout:10000},async(req,
       // CF headers nor arbitrary X-Forwarded-For values establish trust here.
       const address=trustedEdge ? (req.headers['x-mouselab-client-ip']||req.socket.remoteAddress) : req.socket.remoteAddress;
       headers.set('x-mouselab-client-ip',String(address).slice(0,128).split(',')[0].trim());
-      const request=new Request(url,{method:req.method,headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})});
+      const request=new Request(url,{method:req.method,headers,...(!isApiRead(req.method)?{body:Buffer.concat(chunks)}:{})});
       const response=await handleApi(request,env);
       res.writeHead(response.status,{...securityHeaders,...Object.fromEntries(response.headers)});res.end(Buffer.from(await response.arrayBuffer()));return;
     }

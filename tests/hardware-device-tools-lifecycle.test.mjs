@@ -15,7 +15,7 @@ const bundle=await build({absWorkingDir:root,bundle:true,write:false,format:'iif
  window.audit={act:React.act,render:()=>root.render(<I18nProvider><DevicePanel active={true} onSubmitted={()=>{throw Error('Unexpected submission')}} onNavigate={()=>{}}/></I18nProvider>),unmount:()=>root.unmount()};
 `},plugins:[{name:'device-tools-boundary',setup(b){
  if(process.env.DEVICE_TOOLS_BASELINE)b.onLoad({filter:/\/components\/mouse-controls\/hardware-controls\.tsx$/},async()=>({resolveDir:root+'/components/mouse-controls',loader:'tsx',contents:await readFile(process.env.DEVICE_TOOLS_BASELINE,'utf8')}));
- b.onResolve({filter:/^@\/lib\/hid(?:-client)?$/},()=>({path:'hid',namespace:'tools-test'}));
+ b.onResolve({filter:/^@\/lib\/(?:hid(?:-client)?|api-client|download-json)$/},()=>({path:'hid',namespace:'tools-test'}));
  b.onLoad({filter:/.*/,namespace:'tools-test'},()=>({resolveDir:root,contents:`
  export const getHid=()=>window.bridge.hid;export const snapshotDevice=device=>window.bridge.snapshot(device);
  export const matchRuntimeAdapter=device=>({adapterId:'fixture',model:device.productName,connection:'wired',writeMode:'read-only',evidence:[]});

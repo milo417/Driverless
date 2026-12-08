@@ -1,15 +1,9 @@
 import { hasLongChannel, HIDPP_DISCOVERY_SOURCE, isHidppDiscoveryIdentity } from './hidpp-discovery';
-import { HIDPP_MODELS } from './adapter-metadata';
 import type { HidDevice } from '../hid';
-import { HIDPP_DIRECT_MODELS, HIDPP_RECEIVER_SOURCE, HIDPP_ROUTING_SOURCE, hidppHasBluetoothEvidence, hidppReceiverCandidate, hidppUsbRoutingCandidate } from './hidpp-routing';
+import { HIDPP_DIRECT_MODELS, HIDPP_MODELS, HIDPP_RECEIVER_SOURCE, HIDPP_ROUTING_SOURCE, hidppHasBluetoothEvidence, hidppReceiverCandidate, hidppUsbRoutingCandidate } from './hidpp-routing';
 
-export interface RuntimeAdapterMatch {
-  adapterId:string; model:string; evidence:string[]; vendorId:number; productId:number;
-  /** Descriptor candidate: capabilities exist only after connect succeeds. */
-  discovery?:'protocol-handshake';
-  connection:'wired' | 'receiver' | 'unknown'; hardwareVerified:false;
-  writeMode:'experimental-volatile' | 'experimental-device' | 'read-only';
-}
+import type { RuntimeAdapterMatch } from './runtime';
+export type { RuntimeAdapterMatch } from './runtime';
 
 export const SOURCE = 'https://github.com/libratbag/libratbag/blob/b8d4d3ca1f4d6b23c664ffee2888b8eb669bee21/';
 

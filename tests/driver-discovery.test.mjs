@@ -118,7 +118,8 @@ test('all 58 frozen discovery definitions retain eager order, adapter IDs and ex
     assert.deepEqual(definitions[i].adapterIds, drivers[i].adapterIds, drivers[i].id);
     assert.equal(definitions[i].match, drivers[i].match, `${drivers[i].id} shares the actual matcher`);
     assert.ok(Object.isFrozen(definitions[i])); assert.ok(Object.isFrozen(definitions[i].adapterIds));
-    assert.deepEqual(Object.keys(definitions[i]), ['id', 'adapterIds', 'match'], 'discovery carries no constructor');
+    assert.equal(definitions[i].groupSelection, drivers[i].groupSelection);
+    assert.equal('create' in definitions[i], false, 'discovery carries no constructor');
   }
 });
 
@@ -283,9 +284,33 @@ test('browser mouse entry static value graphs exclude the eager registry, runtim
       const trace = [file]; let previous = parents.get(file); while (previous && !trace.includes(previous)) { trace.unshift(previous); previous = parents.get(previous); }
       assert.equal(forbidden.has(file), false, `implementation reached by static value imports: ${trace.join(' -> ')}`);
     }
-    if (entry !== 'vps/entry.tsx') {
+    if (entry === 'app/app/page.tsx') {
+      assert.ok(visited.has('components/mouse-home.tsx'));
+      assert.equal(visited.has('lib/protocols/driver-discovery.ts'), false);
+      assert.equal(visited.has('lib/protocols/driver-loaders.ts'), false);
+    } else if (entry !== 'vps/entry.tsx') {
       assert.ok(visited.has('lib/protocols/driver-discovery.ts')); assert.ok(visited.has('lib/protocols/driver-loaders.ts'));
+    }
+    if (entry !== 'vps/entry.tsx') {
       assert.equal([...visited].some(file => file.startsWith('scripts/')), false, 'AST generation is tooling-only');
     }
   }
+});
+
+test('browser discovery resolves devices without importing catalog metadata', async () => {
+  const source = await buildModule(`export {resolveMouseDriver} from './lib/protocols/driver-discovery';`, [{
+    name: 'forbid-catalog-metadata',
+    setup(builder) {
+      builder.onLoad({ filter: /\/adapter-metadata\.ts$/ }, ({ path }) => {
+        throw new Error(`Browser discovery imports catalog metadata: ${path}`);
+      });
+    },
+  }]);
+  const { resolveMouseDriver } = evaluate(source);
+  const calls = [];
+  for (const adapterId of ['logitech-hidpp20-wired', 'compx-page-config', 'finalmouse-xpanel-config', 'pulsar-vmouse-config']) {
+    const device = noIoDevice(descriptor(candidate(adapterId)), calls);
+    assert.equal(resolveMouseDriver(device)?.match.adapterId, adapterId);
+  }
+  assert.deepEqual(calls, []);
 });

@@ -1,5 +1,6 @@
-import { PULSAR_DEVICES } from './adapter-metadata';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
+
+export const PULSAR_DEVICES:Readonly<Record<number, 'wired' | 'receiver'>> = {0x9604:'wired', 0x5602:'receiver'};
 
 export interface PulsarVAdapterMatch {
   adapterId: 'pulsar-vmouse-config';

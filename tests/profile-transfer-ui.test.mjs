@@ -27,7 +27,7 @@ const bundle = await build({
       source:dpiScalarSource,key:dpiDraftKey,rememberSettingDraft,settingDraftScope,IMPORTED_POLLING_KEY,createDpiOperationRegistry};
   ` },
   plugins: [{ name: 'profile-file-and-hid-boundary', setup(builder) {
-    builder.onResolve({ filter: /^@\/lib\/hid(?:-client)?$/ }, () => ({ path: 'hid', namespace: 'fake' }));
+    builder.onResolve({ filter: /^@\/lib\/(?:hid(?:-client)?|api-client|download-json)$/ }, () => ({ path: 'hid', namespace: 'fake' }));
     builder.onLoad({ filter: /.*/, namespace: 'fake' }, () => ({ loader: 'js', contents: `
       export const loadMouseSessionFactory=async(device,options)=>{window.fakeHid.loads.push({device,options});if(window.fakeHid.loadFailure)throw window.fakeHid.loadFailure;return selected=>createMouseSession(selected,options);};
       export const createMouseSession=(device,options)=>window.fakeHid.create(device,options);
@@ -63,7 +63,8 @@ async function fixture({ device = mouse(), connectGate, loadFailure, locale = 'e
     assert.equal(options?.confirmRead, true, 'UI must carry explicit read confirmation to the protocol factory');
     const state = { adapterId: 'fixture', model: selected.productName, protocolVersion: 'fixture', hardwareVerified: false, writeMode: 'experimental-device', connection: 'wired',
       dpi: { current: 800, min: 100, max: 26000, step: 100, axes: 'xy' }, pollingRate: { current: 1000, options: [125, 500, 1000] },
-      telemetry: { pollingRateHz: 1000, dpiX: 800, dpiY: 800, firmware: '1.2.3' } };
+      telemetry: { pollingRateHz: 1000, dpiX: 800, dpiY: 800, firmware: '1.2.3' },
+      fixtureDeviceSpecificField: { raw: [0, null, 42] } };
     const session = new (class extends w.EventTarget {
       device = selected; calls = []; connects = 0; reads = 0; pendingWrite = null; readFailure = false; revision = 'c1';
       snapshot() { if (this.dpiOperations) state.dpiControl = this.dpiOperations.describe(); return structuredClone(state); }
@@ -136,11 +137,18 @@ test('fresh export uses observed settings despite dirty controls; first-read and
     await f.click('Export current settings', f.section());
     assert.equal(f.w.downloads.length, 1);
     assert.deepEqual(plain(f.w.downloads[0].value.settings), { dpi: { x: 800, y: 800 }, pollingRate: 1000 });
-    assert.doesNotMatch(JSON.stringify(f.w.downloads[0].value), /writeMode|hardwareVerified|sessionId|scope|binding|options|confirm/);
+    assert.doesNotMatch(JSON.stringify(f.w.downloads[0].value), /writeMode|hardwareVerified|sessionId|scope|binding|options|confirm|fixtureDeviceSpecificField/);
+    await f.click('Export this readback', f.w.document.querySelector('.hs-technical'));
+    const readback = f.w.downloads[1];
+    assert.equal(readback.name, 'driverless-readback.json');
+    assert.equal(readback.value.evidenceKind, 'user-readback-unreviewed');
+    assert.deepEqual(plain(readback.value.device), { vendorId: f.device.vendorId, productId: f.device.productId, collections: [] });
+    assert.deepEqual(plain(readback.value.state), plain(f.host().getSnapshot().state));
     assert.deepEqual(f.calls(), []);
     f.sessions[0].readFailure = true; await f.click('Refresh settings');
     assert.equal(f.findButton('Export current settings', f.section()).disabled, true);
-    assert.equal(f.w.downloads.length, 1); assert.deepEqual(f.calls(), []);
+    assert.equal(f.findButton('Export this readback'), undefined);
+    assert.equal(f.w.downloads.length, 2); assert.deepEqual(f.calls(), []);
   } finally { await f.close(); }
 });
 
@@ -337,6 +345,10 @@ test('driver chunk failure explains localized reload recovery without constructi
       assert.equal(f.sessions.length, 0, 'the failed code load never reaches the protocol constructor');
       assert.equal(f.host().getSnapshot().phase.kind, 'closed');
       const alert = f.w.document.querySelector('.hs-statusbar [role=alert]'); assert.ok(alert);
+      for (const selector of ['[data-hardware-controls]', '.hs-technical']) {
+        const controls = f.w.document.querySelector(selector);
+        assert.ok(controls && (alert.compareDocumentPosition(controls) & f.w.Node.DOCUMENT_POSITION_FOLLOWING), `status precedes ${selector}`);
+      }
       assert.match(alert.textContent, guidance); assert.match(alert.textContent, draftWarning);
       assert.doesNotMatch(alert.textContent, /Fixture stale chunk/, 'raw implementation errors are not the recovery guidance');
       const labels = [...f.w.document.querySelectorAll('button')].map(button => button.textContent.trim());

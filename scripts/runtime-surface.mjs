@@ -56,9 +56,9 @@ export function parseDriverRegistry(text, file = REGISTRY) {
   if (!array || !ts.isArrayLiteralExpression(array)) throw new Error(`MOUSE_DRIVERS literal array missing from ${file}`);
   const ids = new Set(), adapterIds = new Set();
   const drivers = array.elements.map(node => {
-    if (!ts.isCallExpression(node) || !ts.isIdentifier(node.expression) || node.expression.text !== 'driver' || node.arguments.length !== 4) throw new Error('Every registry entry must be an explicit driver(id, adapterIds, match, create) call');
-    const [id, adapters, matcher, factory] = node.arguments.map(unwrap);
-    if (!ts.isStringLiteralLike(id) || !ts.isArrayLiteralExpression(adapters) || adapters.elements.length === 0 || !adapters.elements.every(ts.isStringLiteralLike) || !ts.isIdentifier(matcher) || !ts.isIdentifier(factory)) throw new Error('Nonliteral driver ID/adapter IDs or indirect registry functions need explicit inventory support');
+    if (!ts.isCallExpression(node) || !ts.isIdentifier(node.expression) || node.expression.text !== 'driver' || ![4, 5].includes(node.arguments.length)) throw new Error('Every registry entry must be an explicit driver(id, adapterIds, match, create[, groupSelection]) call');
+    const [id, adapters, matcher, factory, groupSelection] = node.arguments.map(unwrap);
+    if (!ts.isStringLiteralLike(id) || !ts.isArrayLiteralExpression(adapters) || adapters.elements.length === 0 || !adapters.elements.every(ts.isStringLiteralLike) || !ts.isIdentifier(matcher) || !ts.isIdentifier(factory) || (groupSelection && !ts.isIdentifier(groupSelection))) throw new Error('Nonliteral driver ID/adapter IDs or indirect registry functions need explicit inventory support');
     if (!id.text || ids.has(id.text)) throw new Error(`Duplicate or empty driver ID: ${id.text}`);
     ids.add(id.text);
     const variants = adapters.elements.map(item => item.text);
@@ -72,7 +72,7 @@ export function parseDriverRegistry(text, file = REGISTRY) {
       const modulePath = imported.module.endsWith('.ts') ? imported.module : `${imported.module}.ts`;
       return { localName: identifier.text, exportName: imported.symbol, path: normalized(path.posix.normalize(path.posix.join(path.posix.dirname(file), modulePath))) };
     };
-    return { id: id.text, adapterIds: variants, ...location(source, node), matcher: resolve(matcher), factory: resolve(factory) };
+    return { id: id.text, adapterIds: variants, ...location(source, node), matcher: resolve(matcher), factory: resolve(factory), ...(groupSelection && { groupSelection: resolve(groupSelection) }) };
   });
   if (!drivers.length) throw new Error('Registered driver list is empty');
   return { path: file, sha256: sha256(text), drivers };
@@ -132,7 +132,7 @@ function factoryDeclaration(source, factoryName) {
   if (initializer && (ts.isArrowFunction(initializer) || ts.isFunctionExpression(initializer))) return initializer;
   throw new Error(`Missing concrete factory ${factoryName} in ${source.fileName}`);
 }
-function returnedClasses(source, factory, classes) {
+function returnedClasses(source, factory) {
   const constructors = new Set();
   const inspectExpression = node => {
     node = unwrap(node);
@@ -150,23 +150,63 @@ function returnedClasses(source, factory, classes) {
   if (ts.isBlock(factory.body)) visit(factory);
   else inspectExpression(factory.body);
   if (!constructors.size) throw new Error(`No session constructor returned by factory in ${source.fileName}`);
-  for (const name of constructors) if (!classes.has(name)) throw new Error(`Factory returns unresolved class ${name} in ${source.fileName}`);
   return [...constructors];
 }
 
-export function inspectFactorySource(text, factoryName, methodNames, file) {
-  const source = parse(file, text), classes = new Map(source.statements.filter(ts.isClassDeclaration).filter(node => node.name).map(node => [node.name.text, node]));
-  const factory = factoryDeclaration(source, factoryName), names = returnedClasses(source, factory, classes);
+function declaredClasses(source) {
+  return new Map(source.statements.filter(ts.isClassDeclaration).filter(node => node.name).map(node => [node.name.text, node]));
+}
+
+// Follow only the named constructor actually returned by the registered factory.
+function factoryConstructors(text, factoryName, file) {
+  const source = parse(file, text);
+  const factory = factoryDeclaration(source, factoryName);
+  const classes = declaredClasses(source);
+  const constructors = returnedClasses(source, factory).map(name => {
+    if (classes.has(name)) return { name, path: file };
+    for (const statement of source.statements) {
+      if (!ts.isImportDeclaration(statement) || statement.importClause?.isTypeOnly) continue;
+      const bindings = statement.importClause?.namedBindings;
+      if (!bindings || !ts.isNamedImports(bindings)) continue;
+      const binding = bindings.elements.find(node => !node.isTypeOnly && node.name.text === name);
+      if (!binding || !ts.isStringLiteralLike(statement.moduleSpecifier)) continue;
+      const module = statement.moduleSpecifier.text;
+      if (!module.startsWith('./') && !module.startsWith('../')) break;
+      const importedPath = path.posix.join(path.posix.dirname(file), module.endsWith('.ts') ? module : `${module}.ts`);
+      return { name: binding.propertyName?.text ?? name, path: importedPath };
+    }
+    throw new Error(`Factory returns unresolved class ${name} in ${file}`);
+  });
+  return { source, factory, classes, constructors };
+}
+
+function inspectConstructors({ source, factory, classes, constructors }, factoryName, methodNames, importedModules) {
   return {
-    path: file, sha256: sha256(text), factory: { exportName: factoryName, ...location(source, factory) },
-    classes: names.map(name => {
-      const declaration = classes.get(name), methods = classMethods(source, declaration, classes, new Set(methodNames));
-      return { name, ...location(source, declaration), methods: methodNames.map(method => {
-        const value = methods.get(method);
-        return value ? { name: method, ...classifyWriteBody(value.body, source), declaredIn: value.className, ...location(source, value.node) } : { name: method, status: 'absent' };
-      }) };
+    path: source.fileName, sha256: sha256(source.text), factory: { exportName: factoryName, ...location(source, factory) },
+    classes: constructors.map(({ name, path: classPath }) => {
+      const imported = classPath !== source.fileName;
+      const classSource = imported ? importedModules.get(classPath) : source;
+      if (!classSource) throw new Error(`Missing imported class source ${classPath}`);
+      const classMap = imported ? declaredClasses(classSource) : classes;
+      const declaration = classMap.get(name);
+      if (!declaration || (imported && (!declaration.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)
+        || declaration.modifiers.some(m => m.kind === ts.SyntaxKind.DefaultKeyword)))) {
+        throw new Error(`Unresolved exported session class ${name} in ${classPath}`);
+      }
+      const methods = classMethods(classSource, declaration, classMap, new Set(methodNames));
+      return {
+        name, ...(imported ? { path: classPath, sha256: sha256(classSource.text) } : {}), ...location(classSource, declaration),
+        methods: methodNames.map(method => {
+          const value = methods.get(method);
+          return value ? { name: method, ...classifyWriteBody(value.body, classSource), declaredIn: value.className, ...location(classSource, value.node) } : { name: method, status: 'absent' };
+        }),
+      };
     }),
   };
+}
+
+export function inspectFactorySource(text, factoryName, methodNames, file) {
+  return inspectConstructors(factoryConstructors(text, factoryName, file), factoryName, methodNames, new Map());
 }
 async function listFiles(root, directory, suffix) {
   const entries = await readdir(path.join(root, directory), { withFileTypes: true }), files = [];
@@ -209,9 +249,16 @@ export async function buildRuntimeSurface({ root = fileURLToPath(new URL('..', i
     const locations = testReferences(test.source, sourcePath);
     return locations.length ? [{ path: test.path, sha256: test.sha256, references: locations }] : [];
   });
+  const importedModules = new Map();
   const drivers = [];
   for (const driver of registry.drivers) {
-    const implementation = inspectFactorySource(await read(driver.factory.path), driver.factory.exportName, methodNames, driver.factory.path);
+    const context = factoryConstructors(await read(driver.factory.path), driver.factory.exportName, driver.factory.path);
+    for (const constructor of context.constructors) {
+      if (constructor.path === driver.factory.path || importedModules.has(constructor.path)) continue;
+      importedModules.set(constructor.path, parse(constructor.path, await read(constructor.path)));
+      registeredPaths.add(constructor.path);
+    }
+    const implementation = inspectConstructors(context, driver.factory.exportName, methodNames, importedModules);
     // Matchers are also registered executable entrypoints; missing source is a hard error.
     const matcherSource = parse(driver.matcher.path, await read(driver.matcher.path));
     const matcher = factoryDeclaration(matcherSource, driver.matcher.exportName);
@@ -250,7 +297,7 @@ export function runtimeSurfaceMarkdown(report) {
     lines.push(`| \`${driver.id}\` · ${link(driver.factory.path, driver.source.factory.line)} | ${codeList(driver.adapterIds)} | ${codeList(names('conditional-implementation'))} | ${codeList(names('unconditional-rejection'))} |`);
   }
   lines.push('', '## Direct rejection reasons', '', '| Driver | Method / source | Reason |', '|---|---|---|');
-  for (const driver of report.drivers) for (const cls of driver.source.classes) for (const method of cls.methods.filter(row => row.status === 'unconditional-rejection')) lines.push(`| \`${driver.id}\` | \`${method.name}\` · ${link(driver.factory.path, method.line)} | ${(method.reason ?? 'Direct unconditional rejection').replaceAll('|', '\\|').replaceAll('\n', ' ')} |`);
+  for (const driver of report.drivers) for (const cls of driver.source.classes) for (const method of cls.methods.filter(row => row.status === 'unconditional-rejection')) lines.push(`| \`${driver.id}\` | \`${method.name}\` · ${link(cls.path ?? driver.factory.path, method.line)} | ${(method.reason ?? 'Direct unconditional rejection').replaceAll('|', '\\|').replaceAll('\n', ' ')} |`);
   lines.push('', '## Unregistered session sources', '', 'These files are not returned by the formal driver registry. Their declarations are research/source inventory only; registration, device scope, read/write safety and product readiness require separate review.', '', '| Source | Declared classes | Explicit source references in tests |', '|---|---|---|');
   for (const row of report.unregisteredSessions) lines.push(`| ${link(row.path)} | ${codeList(row.declaredClasses.map(cls => cls.name))} | ${row.tests.map(test => link(test.path, test.references[0].line)).join(', ') || '—'} |`);
   lines.push('', 'The JSON includes SHA-256 source hashes, one-based method/factory lines, each contract method (including absences), exact factory/matcher imports and test reference locations. Source analysis never imports or executes a session module. Generic `setSettingGroup` paths do not enumerate the settings or models they permit.', '');

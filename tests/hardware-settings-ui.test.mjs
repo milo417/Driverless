@@ -18,6 +18,26 @@ const inputs = html => html.match(/<(?:input|select)\b[^>]*>/g) || [];
 const buttons = html => html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) || [];
 const stageButtons = html => buttons(html).filter(button => /aria-label="档位 \d+，[^\"]+ DPI"/.test(button));
 const choiceButtons = (html, label) => buttons(html.match(new RegExp(`<div[^>]*role="group"[^>]*aria-label="${label}"[^>]*>[\\s\\S]*?<\\/div>`))?.[0] ?? '');
+
+async function withMountedControls(check) {
+  const { JSDOM } = await import('jsdom');
+  const dom = new JSDOM('<!doctype html><html><body><main id="controls"></main></body></html>', { url: 'https://controls.invalid/' });
+  const globalKeys = ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'Event', 'Node', 'navigator', 'IS_REACT_ACT_ENVIRONMENT'];
+  const originals = new Map(globalKeys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  let mounted;
+  try {
+    for (const key of globalKeys) Object.defineProperty(globalThis, key, { configurable: true, writable: true, value: key === 'IS_REACT_ACT_ENVIRONMENT' ? true : dom.window[key] });
+    const { createRoot } = await import('react-dom/client');
+    const rootNode = dom.window.document.getElementById('controls');
+    mounted = createRoot(rootNode);
+    await check(rootNode, element => React.act(async () => mounted.render(element)), dom.window);
+  } finally {
+    if (mounted) await React.act(async () => mounted.unmount());
+    for (const [key, descriptor] of originals) { if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key]; }
+    dom.window.close();
+  }
+}
+
 const groups = [
   { id: 'debounce', label: { zh: '四段去抖', en: 'Click debounce' }, section: 'buttons', fields: [
     { key: 'pressBefore', label: { zh: '按下前', en: 'Before press' }, kind: 'number', current: 0, min: 0, max: 50, step: 1, unit: 'ms' },
@@ -384,14 +404,7 @@ test('fixed linked tables without active telemetry select stored rows without an
 });
 
 test('mounted fixed-table editor saves a selected stored stage without inventing active DPI', async () => {
-  const { JSDOM } = await import('jsdom');
-  const dom = new JSDOM('<!doctype html><html><body><main id="fixed-table"></main></body></html>', { url: 'https://fixed-table.invalid/' });
-  const globalKeys = ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'Event', 'Node', 'navigator', 'IS_REACT_ACT_ENVIRONMENT'];
-  const originals = new Map(globalKeys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
-  let mounted;
-  try {
-    for (const key of globalKeys) Object.defineProperty(globalThis, key, { configurable: true, writable: true, value: key === 'IS_REACT_ACT_ENVIRONMENT' ? true : dom.window[key] });
-    const { createRoot } = await import('react-dom/client');
+  await withMountedControls(async (rootNode, mount, window) => {
     const { DpiTableControl } = await vite.ssrLoadModule('/components/mouse-controls/hardware-settings.tsx');
     const state = { adapterId: 'asus-wired-config', model: 'Synthetic ASUS Keris', protocolVersion: 'fixture', hardwareVerified: false, writeMode: 'experimental-device',
       dpiTable: { min: 100, max: 16000, step: 100, minStages: 4, maxStages: 4, axes: 'linked' },
@@ -400,16 +413,15 @@ test('mounted fixed-table editor saves a selected stored stage without inventing
     const props = { state, enabled: true, onApply: async command => {
       commands.push(structuredClone(command)); return { ...state, telemetry: { dpiStages: structuredClone(command.stages) } };
     }, onApplyValue: (...args) => selections.push(args) };
-    const rootNode = dom.window.document.getElementById('fixed-table'); mounted = createRoot(rootNode);
-    await React.act(async () => mounted.render(React.createElement(DpiTableControl, props)));
+    await mount(React.createElement(DpiTableControl, props));
     const stage = rootNode.querySelector('[data-stage="3"]');
     await React.act(async () => stage.click());
     assert.equal(stage.getAttribute('aria-pressed'), 'true'); assert.equal(selections.length, 0);
     assert.ok([...rootNode.querySelectorAll('.mc-stage-state')].every(item => !/当前|Active/.test(item.textContent)));
     const input = rootNode.querySelector('input[aria-label="档位 3 X"]'); assert.ok(input); assert.equal(input.value, '1600'); assert.equal(input.disabled, false);
     await React.act(async () => {
-      Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, 'value').set.call(input, '2400');
-      input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, '2400');
+      input.dispatchEvent(new window.Event('input', { bubbles: true }));
     });
     const save = [...rootNode.querySelectorAll('button')].find(item => /保存全部|Save all/.test(item.textContent));
     assert.equal(save.disabled, false); assert.equal(commands.length, 0);
@@ -417,11 +429,58 @@ test('mounted fixed-table editor saves a selected stored stage without inventing
     assert.deepEqual(commands, [{ kind: 'dpiTable', stages: [400, 800, 2400, 3200].map(x => ({ x, y: x })) }]);
     assert.equal(selections.length, 0); assert.equal(save.disabled, true);
     assert.ok([...rootNode.querySelectorAll('.mc-stage-state')].every(item => !/当前|Active/.test(item.textContent)));
-  } finally {
-    if (mounted) await React.act(async () => mounted.unmount());
-    for (const [key, descriptor] of originals) { if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key]; }
-    dom.window.close();
-  }
+  });
+});
+
+test('selecting a stored stage inspects it and activation is a separate gated action in both editors', async () => {
+  await withMountedControls(async (rootNode, mount) => {
+    const activateButton = () => [...rootNode.querySelectorAll('button')].find(button => button.textContent.includes('激活档位'));
+    const stageTile = stage => rootNode.querySelector(`[data-stage="${stage}"]`);
+    const click = button => React.act(async () => button.click());
+
+    for (const [kind, state] of [
+      ['table', fixture],
+      ['scalar', { ...fixture, dpiTable: undefined, dpi: { current: 800, min: 100, max: 26000, step: 100, editableStages: [1, 2, 3] } }],
+    ]) {
+      const writes = [];
+      const show = (next = state, extra = {}) => mount(React.createElement(HardwareControls, {
+        key: kind, state: next, connected: true, onApply: (...args) => writes.push(args), onApplyCommand: neverWrite, ...extra,
+      }));
+
+      await show();
+      assert.equal(activateButton(), undefined);
+      await click(stageTile(3));
+      assert.equal(stageTile(3).getAttribute('aria-pressed'), 'true');
+      assert.equal(stageTile(2).querySelector('.mc-stage-state').textContent, '当前');
+      assert.equal(rootNode.querySelector('.mc-dpi-editor input[type="number"]').value, '1600');
+      assert.deepEqual(writes, []);
+      assert.equal(activateButton()?.textContent.trim(), '激活档位 3');
+
+      await show(state, { busy: true });
+      assert.equal(activateButton()?.disabled, true);
+      await click(activateButton());
+      assert.deepEqual(writes, []);
+      await show();
+      await click(activateButton());
+      assert.deepEqual(writes, [['activeDpiStage', 3]]);
+      assert.equal(stageTile(2).querySelector('.mc-stage-state').textContent, '当前');
+
+      await show({ ...state, writeMode: 'read-only' });
+      assert.equal(activateButton(), undefined);
+      await show({ ...state, activeDpiStage: undefined, telemetry: { ...state.telemetry, activeStage: undefined } });
+      assert.equal(activateButton(), undefined);
+      await show({ ...state, activeDpiStage: { current: 2, options: [1, 2] } });
+      assert.equal(activateButton(), undefined);
+
+      if (kind === 'table') {
+        await show({ ...state, activeDpiStage: { current: 2, options: [1, 2, 3, 4] } });
+        await click([...rootNode.querySelectorAll('button')].find(button => button.textContent.includes('添加档位')));
+        assert.equal(stageTile(4).getAttribute('aria-pressed'), 'true');
+        assert.equal(activateButton(), undefined);
+      }
+      assert.deepEqual(writes, [['activeDpiStage', 3]]);
+    }
+  });
 });
 
 

@@ -17,7 +17,7 @@ const bundle = await build({
   ` },
   plugins: [{ name: 'mouse-session-boundary', setup(builder) {
     if (process.env.MOUSE_TEST_BASELINE) builder.onLoad({ filter: /\/components\/device-panel\.tsx$/ }, async () => ({ contents: await readFile(process.env.MOUSE_TEST_BASELINE, 'utf8'), loader: 'tsx' }));
-    builder.onResolve({ filter: /^@\/lib\/hid(?:-client)?$/ }, () => ({ path: 'hid', namespace: 'mouse-test' }));
+    builder.onResolve({ filter: /^@\/lib\/(?:hid(?:-client)?|api-client|download-json)$/ }, () => ({ path: 'hid', namespace: 'mouse-test' }));
     builder.onResolve({ filter: /^@\/components\/panel\/device-research$/ }, () => ({ path: 'research', namespace: 'mouse-test' }));
     builder.onLoad({ filter: /.*/, namespace: 'mouse-test' }, args => ({ resolveDir: root, contents: args.path === 'research' ? 'export const DeviceResearch=()=>null;' : `
       export const getHid=()=>window.mouseBridge.hid;

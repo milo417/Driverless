@@ -1,7 +1,8 @@
 import { submissionSchema, reviewSchema, supportLookupSchema, featureEvidenceSchema, canonicalDevice, sha256, hex } from '../shared/device-schema.mjs';
 import { listCompatibility } from './compatibility.mjs';
 import {matchSupport,recordFeatureEvidence,researchQueue} from './support.mjs';
-import { captureSubmissionSchema, CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
+import { captureSubmissionSchema } from '../shared/protocol-capture-schema.mjs';
+import { apiBodyLimit, apiOriginError, isApiRead, isCaptureSubmission, normalizeApiPath } from '../shared/api-http.mjs';
 
 const json = (data,status=200,headers={}) => new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers}});
 const fail = (message,status=400) => Object.assign(new Error(message),{status});
@@ -9,7 +10,7 @@ const uuid = () => crypto.randomUUID();
 const PUBLIC_COLUMNS = 'fingerprint, vendor_id, product_id, display_name, status, reports_count, first_seen, last_seen, protocol, tested_firmware, tested_connection, version';
 const reportMatches=(saved,report)=>saved.product_name===report.device.productName&&saved.model===report.context.model&&saved.connection===report.context.connection&&saved.firmware===report.context.firmware&&saved.notes===report.context.notes&&saved.consent_version===report.consentVersion;
 
-async function parseBody(request,schema,maxBytes=65536) {
+async function parseBody(request,schema,maxBytes) {
   if(!request.headers.get('content-type')?.includes('application/json')) throw fail('请发送 JSON 数据。',415);
   if(Number(request.headers.get('content-length')||0)>maxBytes) throw fail(`上报内容超过 ${maxBytes / 1024} KB。`,413);
   const reader=request.body?.getReader();
@@ -21,12 +22,6 @@ async function parseBody(request,schema,maxBytes=65536) {
   const parsed=schema.safeParse(data);
   if(!parsed.success) throw fail('数据校验失败：'+parsed.error.issues.map(x=>x.message).slice(0,3).join('；'));
   return parsed.data;
-}
-function checkOrigin(request,env) {
-  const origin=request.headers.get('origin');
-  const allowed=env.PUBLIC_ORIGIN || new URL(request.url).origin;
-  if(!origin || origin!==allowed) throw fail('请求来源未获允许。',403);
-  if(request.headers.get('sec-fetch-site')==='cross-site') throw fail('拒绝跨站请求。',403);
 }
 async function isAdmin(request,env) {
   if(!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length<32) throw fail('管理员密钥尚未配置，请设置 ADMIN_TOKEN（至少 32 位）。',503);
@@ -49,19 +44,25 @@ async function listDevices(db,admin=false) {
   return {devices:rows.results,stats,limit:200,hardwareControlAvailable:false};
 }
 export async function handleApi(request,env) {
-  const url=new URL(request.url);const path=url.pathname.replace(/\/$/,'');const db=env.DB;
+  const url = new URL(request.url);
+  const path = normalizeApiPath(url.pathname);
+  const db = env.DB;
+  const parse = schema => parseBody(request, schema, apiBodyLimit(request.method, url.pathname));
   try {
     if(!db) throw fail('数据库暂不可用，请稍后重试。',503);
     if(request.method==='OPTIONS') return json({error:'本服务仅接受同源请求。'},403);
-    if(!['GET','HEAD'].includes(request.method)) checkOrigin(request,env);
+    if (!isApiRead(request.method)) {
+      const error = apiOriginError(request, env.PUBLIC_ORIGIN || url.origin);
+      if (error) throw fail(error, 403);
+    }
     if(path==='/api/v1/health' && request.method==='GET') {
       await db.prepare('SELECT COUNT(*) AS count FROM devices').first();
       return json({ok:true,version:'0.1.0',storage:env.STORAGE_LABEL || 'cloud-preview',mode:'read-only-hid'});
     }
     if(path==='/api/v1/devices' && request.method==='GET') return json(await listDevices(db));
-    if(path==='/api/v1/protocol-captures' && request.method==='POST') {
+    if (isCaptureSubmission(request.method, url.pathname)) {
       await limit(db,request,env,'protocol-captures',10,3600);
-      const {capture,consentVersion}=await parseBody(request,captureSubmissionSchema,CAPTURE_MAX_BODY);
+      const {capture,consentVersion}=await parse(captureSubmissionSchema);
       if(capture.device.vendorId===65535&&capture.device.productId===1) throw fail('演示设备不能提交真实录制。');
       const payload=JSON.stringify(capture),contentHash=await sha256(payload);
       const fingerprint=await sha256(canonicalDevice(capture.device));
@@ -73,13 +74,13 @@ export async function handleApi(request,env) {
     if(['/api/v1/compatibility','/api/compatibility'].includes(path) && request.method==='GET') return json(await listCompatibility(db,url.searchParams));
     if(path==='/api/v1/support/match'&&request.method==='POST') {
       await limit(db,request,env,'support-lookup',60,300);
-      const lookup=await parseBody(request,supportLookupSchema);
+      const lookup=await parse(supportLookupSchema);
       if(lookup.device.vendorId===65535&&lookup.device.productId===1) throw fail('演示设备不能查询真实支持状态。');
       return json(await matchSupport(db,lookup.device));
     }
     if(path==='/api/v1/reports' && request.method==='POST') {
       await limit(db,request,env,'reports',20,3600);
-      const report=await parseBody(request,submissionSchema);
+      const report=await parse(submissionSchema);
       if(report.device.vendorId===65535 && report.device.productId===1) throw fail('演示设备不能提交到真实数据库。');
       const fingerprint=await sha256(canonicalDevice(report.device));
       const existing=await db.prepare('SELECT fingerprint,product_name,model,connection,firmware,notes,consent_version FROM reports WHERE id=?').bind(report.submissionId).first();
@@ -119,7 +120,7 @@ export async function handleApi(request,env) {
       if(path==='/api/v1/admin/research-queue'&&request.method==='GET') return json(await researchQueue(db,url.searchParams),200,{'Content-Disposition':'attachment; filename="driverless-research-queue.json"'});
       const evidencePath=path.match(/^\/api\/v1\/admin\/devices\/([a-f0-9]{64})\/evidence$/);
       if(evidencePath&&request.method==='POST') {
-        const evidence=await parseBody(request,featureEvidenceSchema);
+        const evidence=await parse(featureEvidenceSchema);
         const result=await recordFeatureEvidence(db,evidencePath[1],evidence);
         return json(result,result.duplicate?200:201);
       }
@@ -133,7 +134,7 @@ export async function handleApi(request,env) {
         return json({device,reports:reports.results,history:audits.results,featureEvidence:evidence.results});
       }
       if(detail && request.method==='PATCH') {
-        const review=await parseBody(request,reviewSchema);
+        const review=await parse(reviewSchema);
         const old=await db.prepare('SELECT version,status FROM devices WHERE fingerprint=?').bind(detail[1]).first();
         if(!old) throw fail('设备记录不存在。',404);
         if(old.version!==review.version) throw fail('记录已被其他操作更新，请刷新后重试。',409);

@@ -1,6 +1,13 @@
-import { FINALMOUSE_DEVICES } from './adapter-metadata';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import { type FinalmouseFamily } from './finalmouse-codec';
+
+export const FINALMOUSE_DEVICES:Record<number, readonly [string, 'wired' | 'receiver', FinalmouseFamily]> = {
+  0x0100:['Finalmouse ULX receiver protocol candidate', 'receiver', 'ulx'],
+  0x0300:['Finalmouse SLX receiver protocol candidate', 'receiver', 'slx'],
+  0x0301:['Finalmouse SLX receiver protocol candidate', 'receiver', 'slx'],
+  0x0310:['Finalmouse SLX wired mouse protocol candidate', 'wired', 'slx'],
+  0x0311:['Finalmouse SLX wired mouse protocol candidate', 'wired', 'slx'],
+};
 
 export interface FinalmouseAdapterMatch {
   adapterId:'finalmouse-xpanel-config'; model:string; vendorId:number; productId:number;

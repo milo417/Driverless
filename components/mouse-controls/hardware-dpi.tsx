@@ -8,7 +8,7 @@ import { captureDpiSubmission, dpiDraftKey, dpiScalarSource, type DpiDraftSource
 import type { HardwareControlsProps } from './hardware-controls';
 import { SettingSection, useControlText } from './primitives';
 import { DpiDraftConflict, useDpiDrafts } from './dpi-draft-ui';
-import { DpiStagePicker } from './dpi-stage-picker';
+import { DpiStageActivation, DpiStagePicker } from './dpi-stage-picker';
 
 function bounds(domain: DpiDomain | undefined) {
   if (!domain) return undefined;
@@ -64,10 +64,7 @@ export function DpiControls({ state, enabled, fresh, onApply, onApplyDpi, store,
 
   return <SettingSection title="DPI" aside={range ? `${range.min.toLocaleString()}–${range.max.toLocaleString()}` : undefined}>
     <div className="mc-dpi-workspace">
-      {stages?.length ? <DpiStagePicker stages={stages.map((row, index) => ({ ...row, dirty: getDraft(stageSources[index]).dirty }))} selected={selected!} active={active} disabled={!enabled} onSelect={stage => {
-        setPicked(stage);
-        if (stage !== active && enabled && canApplyHardwareValue(state, 'activeDpiStage', stage)) void onApply('activeDpiStage', stage);
-      }}/> : null}
+      {stages?.length ? <DpiStagePicker stages={stages.map((row, index) => ({ ...row, dirty: getDraft(stageSources[index]).dirty }))} selected={selected!} active={active} disabled={!enabled} onSelect={setPicked}/> : null}
       <div className="mc-dpi-editor">
         {source && draft ? <>
           <div className="mc-field mc-number-field"><label htmlFor={`${prefix}-value`}>{label}</label><div className="mc-number-wrap">
@@ -79,6 +76,7 @@ export function DpiControls({ state, enabled, fresh, onApply, onApplyDpi, store,
           {row?.y !== undefined && (axes === 'x' || row.y !== row.x) && <span className="mc-muted">Y {row.y.toLocaleString()}</span>}
           {!row && state.telemetry?.dpiX === undefined && state.telemetry?.dpiY !== undefined && <span className="mc-muted">Y {state.telemetry.dpiY.toLocaleString()}</span>}
           <div className="mc-dpi-editor-actions">
+            <DpiStageActivation state={state} selected={selected} active={active} disabled={!enabled} onActivate={stage => void onApply('activeDpiStage', stage)}/>
             {draft.dirty && <button type="button" className="mc-button" disabled={!enabled} onClick={() => store.dispatch({ type: 'discard', key: dpiDraftKey(source) })}>{l('取消', 'Cancel')}</button>}
             <button type="button" className="mc-button mc-button-primary" disabled={!canEdit || !valid || !changed || draft.conflict} onClick={() => void apply(source)}>{l('保存', 'Save')}</button>
           </div>

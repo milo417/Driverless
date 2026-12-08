@@ -17,7 +17,7 @@ const bundle = await build({
   ` },
   plugins: [{ name: 'keyboard-session-boundary', setup(builder) {
     if (process.env.KEYBOARD_TEST_BASELINE) builder.onLoad({ filter: /\/components\/keyboard-workbench\.tsx$/ }, async () => ({ contents: await readFile(process.env.KEYBOARD_TEST_BASELINE, 'utf8'), loader: 'tsx' }));
-    builder.onResolve({ filter: /^@\/lib\/hid(?:-browser)?$/ }, () => ({ path: 'hid', namespace: 'keyboard-test' }));
+    builder.onResolve({ filter: /^@\/lib\/(?:hid(?:-browser)?|download-json)$/ }, () => ({ path: 'hid', namespace: 'keyboard-test' }));
     builder.onResolve({ filter: /^@\/lib\/protocols\/via-session$/ }, () => ({ path: 'session', namespace: 'keyboard-test' }));
     builder.onLoad({ filter: /.*/, namespace: 'keyboard-test' }, args => ({ resolveDir: root, contents: args.path === 'hid'
       ? 'export const getHid=()=>window.keyboardBridge.hid; export const downloadJson=(...args)=>window.keyboardBridge.downloads.push(args);'

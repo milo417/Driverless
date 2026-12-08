@@ -176,3 +176,34 @@ test('CLI returns nonzero for stale reports and errors, and zero only after succ
     assert.equal(await runtimeSurfaceCli({ root, args: ['--check'], stdout, stderr }), 1);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+test('a named imported constructor contributes its actual methods, source hash and line links', async () => {
+  const root = await fixture();
+  const sharedPath = 'lib/protocols/shared-session.ts';
+  const shared = `class LocalBase { setDpi(value) { return this.write(value); } }
+export class Reader extends LocalBase {
+  setPollingRate() { throw new Error('read-only'); }
+}`;
+  const factory = `import { Reader as Shared } from './shared-session';
+export function match() { return null; }
+export function make() { return new Shared(); }`;
+  try {
+    await writeFile(path.join(root, sharedPath), shared);
+    await writeFile(path.join(root, 'lib/protocols/alpha-session.ts'), factory);
+    const report = await buildRuntimeSurface({ root });
+    const [cls] = report.drivers[0].source.classes;
+    assert.equal(cls.name, 'Reader');
+    assert.equal(cls.path, sharedPath);
+    assert.equal(cls.sha256, report.inputs.find(input => input.path === sharedPath).sha256);
+    assert.equal(cls.methods[0].declaredIn, 'LocalBase');
+    assert.equal(cls.methods[1].status, 'unconditional-rejection');
+    assert.match(runtimeSurfaceMarkdown(report), /shared-session\.ts#L3/);
+    assert.ok(!report.unregisteredSessions.some(row => row.path === sharedPath));
+    for (const replacement of ['class Reader', 'export default class Reader']) {
+      await writeFile(path.join(root, sharedPath), shared.replace('export class Reader', replacement));
+      await assert.rejects(buildRuntimeSurface({ root }), /Unresolved exported session class Reader/);
+    }
+    await rm(path.join(root, sharedPath));
+    await assert.rejects(buildRuntimeSurface({ root }), /Missing inventory source/);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});

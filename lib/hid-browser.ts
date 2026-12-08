@@ -21,17 +21,7 @@ export function snapshotDevice(device:HidDevice):DeviceSnapshot {
   if(!collections.length) throw new Error('浏览器未暴露可用的 HID 集合。请尝试有线连接或 USB 接收器。');
   return {vendorId:device.vendorId,productId:device.productId,productName:device.productName.slice(0,120),collections};
 }
-export async function api<T>(path:string,options:RequestInit={}):Promise<T> {
-  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
-  try {
-    const res=await fetch(`/api/v1${path}`,{...options,signal:controller.signal,headers:{'Content-Type':'application/json',...options.headers}});
-    const body=await res.json();
-    if(!res.ok) throw new Error(body.error || `请求失败 (${res.status})`);
-    return body;
-  } catch(error) {if(error instanceof Error&&error.name==='AbortError') throw new Error('请求超时，输入已保留，可以安全重试。');throw error;}
-  finally{clearTimeout(timer);}
-}
-export function downloadJson(data:unknown,name:string) {
-  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-  const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
+
+// Preserve the original public imports for external callers.
+export { api } from './api-client';
+export { downloadJson } from './download-json';

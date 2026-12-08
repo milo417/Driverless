@@ -92,3 +92,13 @@ test('cancellation before queue starts prevents all table sends',async()=>{
 test('peer changing between the two preflight snapshots never reaches a SET',async()=>{
  const d=new Device(),s=session(d);try{await s.connect();let queries=0;d.onSend=packet=>{if(packet[1]===51&&++queries===8)d.activePages[1][20]^=1;};await assert.rejects(s.setDpiTable(rows(),yes),/changed/);assert.equal(d.writes,0);}finally{await s.disconnect();}
 });
+
+for (const raw of [800, 802]) test(`active disabled or unknown DPI encoding ${raw} has no current DPI`, () => {
+  const device = new Device();
+  setWord(device.activePages[0], 6, raw);
+  const state = endgameProfileState(decode(device), candidate(device));
+  assert.equal(state.dpi, undefined);
+  assert.equal(state.telemetry.dpiX, undefined);
+  assert.equal(state.telemetry.dpiY, undefined);
+  assert.equal(state.telemetry.dpiStages.length, 4);
+});

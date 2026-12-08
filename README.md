@@ -1,10 +1,10 @@
 # Driverless
 
-多品牌鼠标与 VIA 键盘工作台：浏览器直接连接本机 HID 接口，精确匹配实验协议适配器，读取配置，并在支持的设备上逐次确认写入。未知设备经用户同意进入支持数据库和研究队列。
+打开首页，连接鼠标，读取当前 DPI。输入新值并应用后，页面显示鼠标回读的结果。档位表和其他已适配功能在「更多鼠标设置」中。设备支持目录、VIA 键盘和资料上报保留独立入口。
 
 Driverless 是完全免费的公益项目，浏览、连接、使用已开放的功能与贡献设备资料均不收费。
 
-**接续开发先读 [Astra 交接](HANDOFF-ASTRA.md)**：9 月 7 日版本已发布到 [driverless.click](https://driverless.click)，发布和回退信息见 [发布记录](docs/releases/2026-09-07.md)。9 月 8–9 日新增协议、共用控件和驱动面板仍是主仓本地未提交、未部署的改动。当前范围与测试见下表和[验证记录](docs/verification.md)。
+设备连接、DPI 编辑、驱动加载与 API 的维护入口见[当前工作台架构及 OpenMouse 对照](docs/architecture/workbench-20261118.md)。9 月版本的部署与回退信息保存在[Astra 交接](HANDOFF-ASTRA.md)和[发布记录](docs/releases/2026-09-07.md)。
 
 **已有真实 WebHID 读写代码；硬件证据按型号、固件和功能限定。** KO-ONE 已有用户提供设备上的原生写入、回读、恢复及有限浏览器观察，详见 [实机记录](docs/reverse-engineering/koone-live-debug.md)。2026-09-08 至 2026-09-09 新增或扩展的其他控制仍只有源码分析与模拟传输验证，没有新增品牌的本地实机验收。本次改动仅在本地，尚未部署。当前 594 条公开目录资料不能当作已适配型号数；OpenMouse 来源矩阵保留 1,239 行、832 个严格型号标签，来源声明、代码候选与硬件观测分别记录。
 
@@ -87,6 +87,8 @@ WebHID 授权不等于鼠标与接收器的无线对码。鼠标已开放上述�
 已接入 Spec Kit 1.0.4 与 Codex 项目 skills，使用方式见 [Spec Kit 工作流](docs/spec-kit.md)，项目原则见 [.specify/memory/constitution.md](.specify/memory/constitution.md)。
 
 ## 本地开发
+
+单独体验鼠标设置可运行 `npm run dev:mouse`，打开终端给出的本机地址。选择「试用演示鼠标」，可在没有硬件时通过模拟 Rival 5 体验完整读写。此启动方式只提供前端。使用目录、上报与管理服务时运行下面的完整本地环境。
 
 需要 Node.js 22.13+；完整验证还需要 Python 3 和已安装的 Chrome/Chromium。浏览器回归会自动查找常见安装位置，也可用 `CHROME_PATH` 指定可执行文件；缺失时明确失败，不跳过。运行：
 

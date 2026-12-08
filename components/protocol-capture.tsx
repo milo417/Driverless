@@ -1,6 +1,8 @@
 "use client";
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {api, downloadJson, type HidDevice} from '@/lib/hid-client';
+import { api } from '@/lib/api-client';
+import { downloadJson } from '@/lib/download-json';
+import { type HidDevice } from '@/lib/hid-client';
 import {createProtocolRecorder, captureDescriptor, captureVendorFeatureUsages, vendorReportIds} from '@/lib/protocol-capture.mjs';
 import {createCaptureDraftStore} from '@/lib/protocol-capture-draft.mjs';
 import {captureSchema, CAPTURE_MAX_BODY} from '@/shared/protocol-capture-schema.mjs';

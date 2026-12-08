@@ -19,7 +19,7 @@ const bundle = await build({
   ` },
   plugins: [{ name: 'catalog-request-boundary', setup(builder) {
     if (process.env.CATALOG_TEST_BASELINE) builder.onLoad({ filter: /\/components\/catalog\.tsx$/ }, async () => ({ contents: await readFile(process.env.CATALOG_TEST_BASELINE, 'utf8'), loader: 'tsx' }));
-    builder.onResolve({ filter: /^@\/lib\/hid(?:-client)?$/ }, () => ({ path: 'catalog-http', namespace: 'catalog-test' }));
+    builder.onResolve({ filter: /^@\/lib\/(?:hid(?:-client)?|api-client|download-json)$/ }, () => ({ path: 'catalog-http', namespace: 'catalog-test' }));
     builder.onLoad({ filter: /.*/, namespace: 'catalog-test' }, () => ({ contents: 'export const api=(...args)=>window.catalogApi(...args); export const downloadJson=(...args)=>window.catalogDownloads.push(args);' }));
     builder.onResolve({ filter: /^@\// }, args => builder.resolve(`./${args.path.slice(2)}`, { resolveDir: root, kind: args.kind }));
   } }],

@@ -1,5 +1,4 @@
-import { COMPX_DEVICES } from './adapter-metadata';
-import { COMPX_CONFIG_CANDIDATES, type CompxConfigCandidate } from './compx-candidates';
+import { COMPX_CONFIG_CANDIDATES, COMPX_DEVICES, type CompxConfigCandidate } from './compx-candidates';
 import type { HidCollection, HidDevice, HidReport } from '../hid';
 import { type CompxDialect } from './compx-codec';
 

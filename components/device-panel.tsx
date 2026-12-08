@@ -37,6 +37,13 @@ export function rememberPageDevice(entries: readonly PageDevice[], list: HidDevi
   if (position < 0) return [...entries, next];
   return entries.map((entry, i) => i === position ? next : entry);
 }
+type DeviceSelection =
+  | { kind: 'empty' }
+  | { kind: 'demo' }
+  | { kind: 'device'; snapshot: DeviceSnapshot; devices: HidDevice[]; selected: number; identificationOnly: boolean; submissionId: string };
+
+const noDevices: HidDevice[] = [];
+
 type DevicePanelProps = { initialDemo?: boolean; active: boolean; onSubmitted: () => void; onNavigate: (tab: 'catalog' | 'guide') => void };
 
 export function acceptsHardwareStatus(currentEpoch: number, callbackEpoch: number, selectedDevice: HidDevice | null, callbackDevice: HidDevice | undefined, disconnected: boolean): boolean {
@@ -46,18 +53,20 @@ export function acceptsHardwareStatus(currentEpoch: number, callbackEpoch: numbe
 export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(function DevicePanel({ active, onSubmitted, onNavigate, initialDemo = false }, ref) {
   const { t, locale } = useI18n();
   const en = locale === 'en';
-  const [snapshot, setSnapshot] = useState<DeviceSnapshot | null>(initialDemo ? DEMO_DEVICE as DeviceSnapshot : null);
-  const [devices, setDevices] = useState<HidDevice[]>([]);
-  const [selected, setSelected] = useState(0);
-  const [demo, setDemo] = useState(initialDemo);
+  const [selection, setSelection] = useState<DeviceSelection>({ kind: initialDemo ? 'demo' : 'empty' });
+  const live = selection.kind === 'device' ? selection : null;
+  const demo = selection.kind === 'demo';
+  const snapshot = demo ? DEMO_DEVICE as DeviceSnapshot : live?.snapshot;
+  const devices = live?.devices ?? noDevices;
+  const selected = live?.selected ?? 0;
+  const identificationOnly = live?.identificationOnly ?? false;
+  const submissionId = demo ? 'demo-local-preview' : live?.submissionId ?? '';
   const supported = useSyncExternalStore(subscribeToEnvironment, readHidSupport, () => null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [fromCatalog, setFromCatalog] = useState(false);
-  const [identificationOnly, setIdentificationOnly] = useState(false);
   const [catalogSelectionUnresolved, setCatalogSelectionUnresolved] = useState(false);
   const [disconnected, setDisconnected] = useState(false);
-  const [submissionId, setSubmissionId] = useState(initialDemo ? 'demo-local-preview' : '');
   const [knownDevices, setKnownDevices] = useState(0);
   const [supportMatch, setSupportMatch] = useState<SupportMatch | null>(null);
   const [sessionEpoch, setSessionEpoch] = useState(0);
@@ -66,7 +75,6 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
   // Re-render the device switcher when any device host changes phase.
   useSyncExternalStore(subscribeDeviceHosts, deviceHostsVersion, deviceHostsVersion);
   const requestVersion = useRef(0);
-  const currentSubmission = useRef(submissionId);
   const current = useRef(true);
   const connectLock = useRef(false);
   const sessionEpochRef = useRef(0);
@@ -95,13 +103,19 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
   }, []);
   const choose = useCallback((list: HidDevice[], index: number, identifyOnly = false) => {
     const info = snapshotDevice(list[index]);
-    const sameDevice = !demo && list[index] === devices[selected];
-    selectedDeviceRef.current = list[index]; disconnectedRef.current = false;
-    const epoch = ++sessionEpochRef.current; setSessionEpoch(epoch); setHardwarePhase(identifyOnly ? null : 'usb-selected');
-    setDevices(list); setSelected(index); setSnapshot(info); setDemo(false); setDisconnected(false); setMessage(''); setIdentificationOnly(identifyOnly);
+    const device = list[index];
+    const sameDevice = live?.devices[live.selected] === device;
+    const submissionId = sameDevice ? live.submissionId : crypto.randomUUID();
+    selectedDeviceRef.current = device;
+    disconnectedRef.current = false;
+    setSessionEpoch(++sessionEpochRef.current);
+    setHardwarePhase(identifyOnly ? null : 'usb-selected');
+    setSelection({ kind: 'device', snapshot: info, devices: list, selected: index, identificationOnly: identifyOnly, submissionId });
+    setDisconnected(false);
+    setMessage('');
     if (!identifyOnly) setPageDevices(entries => rememberPageDevice(entries, list, index));
-    if (!sameDevice) { const nextId = crypto.randomUUID(); currentSubmission.current = nextId; setSubmissionId(nextId); setSupportMatch(null); }
-  }, [demo, devices, selected]);
+    if (!sameDevice) setSupportMatch(null);
+  }, [live]);
   async function connect(restore = false, target?: CatalogConnectTarget) {
     if (connectLock.current) return;
     setFromCatalog(!!target);
@@ -150,8 +164,28 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
     finally { if (current.current && version === requestVersion.current) { connectLock.current = false; setBusy(false); } }
   }
   useImperativeHandle(ref, () => ({ connectTarget: target => { void connect(false, target); } }));
-  function explore() { requestVersion.current += 1; connectLock.current = false; selectedDeviceRef.current = null; disconnectedRef.current = false; const epoch = ++sessionEpochRef.current; setSessionEpoch(epoch); setHardwarePhase(null); currentSubmission.current = 'demo-local-preview'; setBusy(false); setFromCatalog(false); setIdentificationOnly(false); setCatalogSelectionUnresolved(false); setSupportMatch(null); setSnapshot(DEMO_DEVICE as DeviceSnapshot); setDevices([]); setDemo(true); setDisconnected(false); setMessage(''); setSubmissionId('demo-local-preview'); }
-  function clear() { for (const host of activeDeviceHosts()) void releaseDeviceHost(host); setPageDevices([]); requestVersion.current += 1; connectLock.current = false; selectedDeviceRef.current = null; disconnectedRef.current = false; const epoch = ++sessionEpochRef.current; setSessionEpoch(epoch); setHardwarePhase(null); currentSubmission.current = ''; setBusy(false); setFromCatalog(false); setIdentificationOnly(false); setCatalogSelectionUnresolved(false); setSupportMatch(null); setSnapshot(null); setDevices([]); setDemo(false); setDisconnected(false); setMessage(''); }
+  function leaveDevice(kind: 'empty' | 'demo') {
+    requestVersion.current += 1;
+    connectLock.current = false;
+    selectedDeviceRef.current = null;
+    disconnectedRef.current = false;
+    setSessionEpoch(++sessionEpochRef.current);
+    setHardwarePhase(null);
+    setBusy(false);
+    setFromCatalog(false);
+    setCatalogSelectionUnresolved(false);
+    setSupportMatch(null);
+    setSelection({ kind });
+    setDisconnected(false);
+    setMessage('');
+  }
+
+  function clear() {
+    for (const host of activeDeviceHosts()) void releaseDeviceHost(host);
+    setPageDevices([]);
+    leaveDevice('empty');
+  }
+
   const device = devices[selected];
   const handleHardwareStatus = useCallback((phase: HardwareSessionPhase) => {
     if (!current.current || !acceptsHardwareStatus(sessionEpochRef.current, sessionEpoch, selectedDeviceRef.current, device, disconnectedRef.current)) return;
@@ -191,7 +225,7 @@ export const DevicePanel = forwardRef<DevicePanelHandle, DevicePanelProps>(funct
       <div className="device-connect__actions">
         <Button className="connect-button" onClick={() => connect()} disabled={busy || supported === false}>{busy ? <LoaderCircle className="animate-spin"/> : <Usb/>}{busy ? t("正在连接") : t("连接鼠标")}</Button>
         {knownDevices > 0 && <button className="device-text-action" onClick={() => connect(true)} disabled={busy}><RotateCcw size={13}/>{t("恢复已授权设备")}</button>}
-        <button className="device-text-action" onClick={explore}>{t("体验演示")}</button>
+        <button className="device-text-action" onClick={() => leaveDevice('demo')}>{t("体验演示")}</button>
         <button className="device-text-action" onClick={() => onNavigate('guide')}>{t("连接帮助")}</button>
       </div>
       <p>{t("接入 USB 接收器或数据线，即可读取设备资料。")}</p>

@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from 'react';
 import { AlertCircle, ArrowRight, Database, Mouse, RefreshCw } from 'lucide-react';
 import type { DeviceRecord } from '@/components/catalog';
-import { api } from '@/lib/hid-client';
+import { api } from '@/lib/api-client';
 import { STATUSES, hex } from '@/shared/device-schema.mjs';
 import './community-preview.css';
 

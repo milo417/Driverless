@@ -18,7 +18,7 @@ const bundle = await build({
     window.workbenchTest={act:React.act,render:()=>root.render(<Workbench/>),unmount:()=>root.unmount()};
   ` },
   plugins: [{ name: 'continuity-boundary', setup(builder) {
-    builder.onResolve({ filter: /^@\/lib\/hid(?:-client)?$/ }, () => ({ path: 'hid', namespace: 'fake' }));
+    builder.onResolve({ filter: /^@\/lib\/(?:hid(?:-client)?|api-client|download-json)$/ }, () => ({ path: 'hid', namespace: 'fake' }));
     builder.onResolve({ filter: /^@\/components\/panel\/device-research$/ }, () => ({ path: 'research', namespace: 'fake' }));
     builder.onResolve({ filter: /^@\/components\/compatibility-catalog$/ }, () => ({ path: 'catalog', namespace: 'fake' }));
     builder.onResolve({ filter: /^@\/lib\/catalog-connection$/ }, () => ({ path: 'catalog-connection', namespace: 'fake' }));

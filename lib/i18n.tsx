@@ -37,8 +37,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   } }), [locale]);
   useEffect(() => {
     document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
-    document.title = locale === 'zh' ? 'Driverless 鼠标与键盘设置' : 'Driverless Mouse and keyboard settings';
-    document.querySelector('meta[name="description"]')?.setAttribute('content', locale === 'zh' ? '在浏览器中识别鼠标、体验 DPI 与按键配置，查询设备兼容性资料。' : 'Read device information, try local settings demos and check device support.');
+    const mouse = ['/', '/app', '/app/'].includes(window.location.pathname) && new URLSearchParams(window.location.search).get('view') !== 'all';
+    document.title = mouse ? (locale === 'zh' ? 'Driverless · 鼠标灵敏度' : 'Driverless · Mouse sensitivity') : locale === 'zh' ? 'Driverless 鼠标与键盘设置' : 'Driverless Mouse and keyboard settings';
+    document.querySelector('meta[name="description"]')?.setAttribute('content', mouse ? (locale === 'zh' ? '连接鼠标，调整当前 DPI，查看设备回读结果。' : 'Connect your mouse, adjust its current DPI and check the readback.') : (locale === 'zh' ? '设备设置、使用帮助和设备支持。' : 'Device settings, help and support.'));
   }, [locale]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

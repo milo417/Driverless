@@ -4,12 +4,12 @@ import { useEffect, useId, useMemo, useState } from 'react';
 import { Check, Plus, Trash2 } from 'lucide-react';
 import type { DeviceRuntimeState } from '@/lib/hid';
 import type { DeviceKeyboardBinding, DeviceMacroBinding, DeviceSettingGroup } from '@/lib/protocols/settings-types';
-import { canApplyHardwareValue, type HardwareWriteKind } from '@/lib/protocols/control-actions';
+import type { HardwareWriteKind } from '@/lib/protocols/control-actions';
 import { canApplyHardwareCommand, hasHardwareCommandChange, validDpiTableValue, type HardwareCommand } from '@/lib/protocols/hardware-commands';
 import { ChoiceButtons, ChoiceField, NumberField, SettingRow, SettingSection, useControlText } from './primitives';
 import { captureDpiSubmission, createDpiDraftStore, dpiDraftKey, dpiTableSource, type DpiDraftStore, type DpiDraftSource } from '@/lib/protocols/dpi-drafts';
 import { DpiDraftConflict, useDpiDrafts } from './dpi-draft-ui';
-import { DpiStagePicker } from './dpi-stage-picker';
+import { DpiStageActivation, DpiStagePicker } from './dpi-stage-picker';
 import { buttonDraftHasConflict, buttonDraftScope, buttonDraftValues, confirmButtonDraftWrite, rememberButtonDraft, reviewButtonDraft, type ButtonDraftCache, type ButtonDraftValues } from '@/lib/protocols/button-drafts';
 import { useSettingDraft, SettingDraftReview } from './setting-draft-ui';
 import { settingGroupDraftState, type SettingDraftCache } from '@/lib/protocols/setting-drafts';
@@ -131,15 +131,13 @@ export function DpiTableControl({ state, enabled, onApply, onApplyValue, onDraft
 
   return <SettingSection title="DPI" aside={`${range.min.toLocaleString()}–${range.max.toLocaleString()}`}>
     <div className="mc-dpi-workspace">
-      <DpiStagePicker stages={stages.map((row, index) => ({ ...(current[index] ?? row), stage: index + 1, unsaved: !current[index], dirty: getDraft(rows[index].x).dirty || getDraft(rows[index].y).dirty }))} selected={selected} active={active} disabled={!enabled} onSelect={stage => {
-        setPicked(stage);
-        if (stage !== active && stage <= current.length && enabled && canApplyHardwareValue(state, 'activeDpiStage', stage)) onApplyValue('activeDpiStage', stage);
-      }}/>
+      <DpiStagePicker stages={stages.map((row, index) => ({ ...(current[index] ?? row), stage: index + 1, unsaved: !current[index], dirty: getDraft(rows[index].x).dirty || getDraft(rows[index].y).dirty }))} selected={selected} active={active} disabled={!enabled} onSelect={setPicked}/>
       <div className="mc-dpi-editor">
         {range.axes === 'independent' && <label className="mc-check"><input type="checkbox" checked={linked} disabled={!editable} onChange={event => { setLinked(event.target.checked); if (event.target.checked) visibleRows.forEach(row => store.dispatch({ type: 'edit', source: row.y, raw: getDraft(row.x).raw })); }}/><span>{l('同步 X / Y', 'Link X / Y')}</span></label>}
         {input(rows[selected - 1].x, l(`档位 ${selected} X`, `Stage ${selected} X`), !editable)}
         {(!linked || range.axes === 'independent') && input(rows[selected - 1].y, l(`档位 ${selected} Y`, `Stage ${selected} Y`), !editable || linked)}
         <div className="mc-dpi-editor-actions">
+          <DpiStageActivation state={state} selected={selected} active={active} disabled={!enabled} onActivate={stage => onApplyValue('activeDpiStage', stage)}/>
           {dirty && <button type="button" className="mc-button" disabled={!editable} onClick={() => { sources.forEach(source => store.dispatch({ type: 'discard', key: dpiDraftKey(source) })); setLinked(range.axes === 'linked' || current.every(stage => stage.x === stage.y)); }}>{l('取消全部', 'Cancel all')}</button>}
           <button type="button" className="mc-button mc-button-primary" disabled={!editable || !valid || !changed || conflicts.length > 0} onClick={() => void apply()}>{l('保存全部', 'Save all')}</button>
         </div>

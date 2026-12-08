@@ -1,7 +1,6 @@
-// USB candidates shared by the catalog and runtime matchers. Descriptor checks
-// and read/write consent remain in the session modules. A USB candidate alone
-// never establishes the connected firmware or hardware validation scope.
-import { COMPX_CONFIG_CANDIDATES } from './compx-candidates';
+// Catalog projection of reviewed USB candidates. A USB candidate alone never
+// establishes the connected firmware or hardware validation scope.
+import { COMPX_CONFIG_CANDIDATES, COMPX_DEVICES } from './compx-candidates';
 import { ATK_EEPROM_CANDIDATES } from './atk-eeprom-candidates';
 import { VGN_EEPROM_CANDIDATES } from './vgn-candidates';
 import { ENDGAME_CANDIDATES } from './endgame-candidates';
@@ -23,7 +22,9 @@ import { ZAUNKOENIG_CANDIDATES } from './zaunkoenig-candidates';
 import { CORSAIR_NXP_CANDIDATES } from './corsair-codec';
 import { MCHOSE_CANDIDATES } from './mchose-candidates';
 import { PULSAR_C_CANDIDATES } from './pulsar-cmouse-candidates';
-import { HIDPP_RECEIVER_CANDIDATES, HIDPP_USB_ROUTING_CANDIDATES } from './hidpp-routing';
+import { HIDPP_MODELS, HIDPP_RECEIVER_CANDIDATES, HIDPP_USB_ROUTING_CANDIDATES } from './hidpp-routing';
+import { FINALMOUSE_DEVICES } from './finalmouse-match';
+import { PULSAR_DEVICES } from './pulsar-vmouse-match';
 import { RAPOO_CANDIDATES } from './rapoo-candidates';
 import { ASUS_WIRED_CANDIDATES } from './asus-candidates';
 import { ROCCAT_CANDIDATES } from './roccat-candidates';
@@ -56,48 +57,17 @@ import { PRIME_MINI_WIRELESS } from './steelseries-prime-mini-wireless-codec';
 import { AEROX3_WIRELESS_GEN2 } from './steelseries-aerox3-wireless-gen2-codec';
 
 import { PRIME_WIRED } from './steelseries-prime-wired-codec';
-export const HIDPP_MODELS:Readonly<Record<number,string>> = Object.freeze({
-  0xc084:'Logitech G102 / G203 Prodigy',
-  0xc092:'Logitech G102 / G203 LIGHTSYNC',
-  0xc09d:'Logitech G102 / G103 / G203',
-});
 
-export const COMPX_DEVICES:Record<string, readonly [string, 'wired' | 'receiver', 0 | 2]> = {
-  '373e:6a':['CRDRAKO KO-ONE', 'wired', 2], '373e:6b':['CRDRAKO KO-ONE', 'receiver', 2],
-  '373e:1c':['LAMZU Maya X', 'wired', 2], '373e:1d':['LAMZU Maya X', 'receiver', 2], '373e:1e':['LAMZU Maya X', 'receiver', 2],
-  '37b0:9':['LAMZU INCA 8K', 'wired', 2], '37b0:10':['LAMZU INCA 8K', 'receiver', 2],
-};
-
-export const FINALMOUSE_DEVICES:Record<number, readonly [string, 'wired' | 'receiver', 'ulx' | 'slx']> = {
-  0x0100:['Finalmouse ULX receiver protocol candidate', 'receiver', 'ulx'],
-  0x0300:['Finalmouse SLX receiver protocol candidate', 'receiver', 'slx'],
-  0x0301:['Finalmouse SLX receiver protocol candidate', 'receiver', 'slx'],
-  0x0310:['Finalmouse SLX wired mouse protocol candidate', 'wired', 'slx'],
-  0x0311:['Finalmouse SLX wired mouse protocol candidate', 'wired', 'slx'],
-};
-
+export { COMPX_DEVICES, FINALMOUSE_DEVICES, HIDPP_MODELS, PULSAR_DEVICES };
 export const RAZER_DEVICES:Readonly<Record<number, 'wired' | 'receiver'>> = Object.freeze(Object.fromEntries(RAZER_BROWSER_CANDIDATES.map(row => [row.productId, row.connection])));
-export const PULSAR_DEVICES:Readonly<Record<number, 'wired' | 'receiver'>> = {0x9604:'wired', 0x5602:'receiver'};
 export type AdapterFeature = 'read-dpi' | 'read-polling' | 'read-battery' | 'read-firmware' | 'write-dpi' | 'write-polling';
 export type AdapterCandidate = {
   vendorId:number; productId:number; model:string; connection:'wired' | 'receiver' | 'unknown';
   adapterId:string; writeMode:'read-only' | 'experimental-volatile' | 'experimental-device'; hardwareVerified:false;
   features:readonly AdapterFeature[];
 };
-function featuresFor(adapterId:string, productId:number, writeMode:AdapterCandidate['writeMode']):readonly AdapterFeature[] {
-  const features:AdapterFeature[] = ['read-dpi','read-polling'];
-  if (['koone-wired-config','koone-receiver-config','compx-page-readonly','compx-page-config','razer-viper-v4-config','pulsar-vmouse-config','ninjutso-sora-v2','keychron-m6-config'].includes(adapterId)) features.push('read-battery');
-  if (['koone-wired-config','koone-receiver-config','compx-page-readonly','compx-page-config','pulsar-vmouse-config','ninjutso-sora-v2','steelseries-rival3','keychron-nape-pro'].includes(adapterId)) features.push('read-firmware');
-  if (writeMode !== 'read-only') {
-    features.push('write-dpi');
-    const pollingWritable=(adapterId !== 'ninjutso-sora-v2' || [0xae8c,0xae8a].includes(productId))
-      && (adapterId !== 'finalmouse-xpanel-config' || FINALMOUSE_DEVICES[productId]?.[2] === 'ulx');
-    if (pollingWritable) features.push('write-polling');
-  }
-  return Object.freeze(features);
-}
-const candidate = (vendorId:number, productId:number, model:string, connection:AdapterCandidate['connection'], adapterId:string, writeMode:AdapterCandidate['writeMode'] = 'read-only', features?:readonly AdapterFeature[]):AdapterCandidate =>
-  ({vendorId, productId, model, connection, adapterId, writeMode, hardwareVerified:false, features:features ? Object.freeze([...features]) : featuresFor(adapterId, productId, writeMode)});
+const candidate = (vendorId:number, productId:number, model:string, connection:AdapterCandidate['connection'], adapterId:string, writeMode:AdapterCandidate['writeMode'], features:readonly AdapterFeature[]):AdapterCandidate =>
+  ({vendorId, productId, model, connection, adapterId, writeMode, hardwareVerified:false, features:Object.freeze([...features])});
 export const ADAPTER_CANDIDATES:readonly AdapterCandidate[] = [
   ...VALKYRIE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'valkyrie-m5-config','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
   ...SCYROX_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'scyrox-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
@@ -111,30 +81,34 @@ export const ADAPTER_CANDIDATES:readonly AdapterCandidate[] = [
   ...CORSAIR_NXP_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'corsair-nxp-config','experimental-volatile',['read-dpi','read-polling','read-firmware','write-dpi'])),
   ...MCHOSE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'mchose-mhub-config','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])),
   ...PULSAR_C_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'pulsar-cmouse-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
-  ...HIDPP_RECEIVER_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-receiver','experimental-volatile')),
-  ...HIDPP_USB_ROUTING_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-discovered','experimental-volatile')),
+  ...HIDPP_RECEIVER_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-receiver','experimental-volatile',['read-dpi','read-polling','write-dpi','write-polling'])),
+  ...HIDPP_USB_ROUTING_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'logitech-hidpp20-discovered','experimental-volatile',['read-dpi','read-polling','write-dpi','write-polling'])),
   ...ZAUNKOENIG_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'zaunkoenig-m2k-m3k-config','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
-  ...Object.entries(HIDPP_MODELS).map(([pid, model]) => candidate(0x046d, Number(pid), model, 'wired', 'logitech-hidpp20-wired', 'experimental-volatile')),
+  ...Object.entries(HIDPP_MODELS).map(([pid, model]) => candidate(0x046d, Number(pid), model, 'wired', 'logitech-hidpp20-wired', 'experimental-volatile',['read-dpi','read-polling','write-dpi','write-polling'])),
   ...Object.entries(COMPX_DEVICES).filter(([id]) => ['373e:6a','373e:6b'].includes(id)).map(([id, [model, connection]]) => {
     const [vid, pid] = id.split(':').map(value => parseInt(value, 16));
     const koone = vid === 0x373e && [0x006a,0x006b].includes(pid);
-    return candidate(vid, pid, model, connection, koone ? `koone-${connection}-config` : 'compx-page-readonly', koone ? 'experimental-device' : 'read-only');
+    return koone
+      ? candidate(vid, pid, model, connection, `koone-${connection}-config`, 'experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])
+      : candidate(vid, pid, model, connection, 'compx-page-readonly', 'read-only',['read-dpi','read-polling','read-battery','read-firmware']);
   }),
-  ...COMPX_CONFIG_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'compx-page-config','experimental-device')),
-  ...Object.entries(FINALMOUSE_DEVICES).map(([pid, [model, connection]]) => candidate(0x361d, Number(pid), model.replace(/ (receiver|wired mouse) protocol candidate$/, ''), connection, 'finalmouse-xpanel-config','experimental-device')),
+  ...COMPX_CONFIG_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'compx-page-config','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])),
+  ...Object.entries(FINALMOUSE_DEVICES).map(([pid, [model, connection, family]]) => candidate(0x361d, Number(pid), model.replace(/ (receiver|wired mouse) protocol candidate$/, ''), connection, 'finalmouse-xpanel-config','experimental-device',
+    family === 'ulx' ? ['read-dpi','read-polling','write-dpi','write-polling'] : ['read-dpi','read-polling','write-dpi'])),
   ...RAZER_BROWSER_CANDIDATES.map(row => candidate(row.vendorId, row.productId, row.model, row.connection, row.adapterId, 'experimental-device',
     ['read-dpi','read-polling','write-dpi','write-polling',...(row.battery ? ['read-battery' as const] : [])])),
-  ...Object.entries(PULSAR_DEVICES).map(([pid, connection]) => candidate(0x3710, Number(pid), 'Pulsar eS Xlite', connection, 'pulsar-vmouse-config','experimental-device')),
-  ...[0xae11,0xae12,0xae13,0xae14,0xae15,0xae16].map(pid=>candidate(0x1915,pid,'Ninjutso Sora V2','wired','ninjutso-sora-v2','experimental-device')),
-  ...[0xae1c,0xae8c,0xae8a].map(pid=>candidate(0x1915,pid,'Ninjutso Sora V2 receiver','receiver','ninjutso-sora-v2','experimental-device')),
-  ...ATK_EEPROM_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'atk-eeprom-config','experimental-device')),
-  ...VGN_EEPROM_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'vgn-eeprom-config','experimental-device')),
-  ...ENDGAME_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,'wired','endgame-op1-config','experimental-device')),
+  ...Object.entries(PULSAR_DEVICES).map(([pid, connection]) => candidate(0x3710, Number(pid), 'Pulsar eS Xlite', connection, 'pulsar-vmouse-config','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])),
+  ...[0xae11,0xae12,0xae13,0xae14,0xae15,0xae16].map(pid=>candidate(0x1915,pid,'Ninjutso Sora V2','wired','ninjutso-sora-v2','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi'])),
+  candidate(0x1915,0xae1c,'Ninjutso Sora V2 receiver','receiver','ninjutso-sora-v2','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi']),
+  ...[0xae8c,0xae8a].map(pid=>candidate(0x1915,pid,'Ninjutso Sora V2 receiver','receiver','ninjutso-sora-v2','experimental-device',['read-dpi','read-polling','read-battery','read-firmware','write-dpi','write-polling'])),
+  ...ATK_EEPROM_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'atk-eeprom-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
+  ...VGN_EEPROM_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'vgn-eeprom-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
+  ...ENDGAME_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,'wired','endgame-op1-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
   ...ENDGAME_PROFILE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,'wired','endgame-profile-config','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
-  ...KEYCHRON_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'keychron-m6-config','experimental-device')),
-  ...GWOLVES_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'gwolves-htx-config','experimental-device')),
+  ...KEYCHRON_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'keychron-m6-config','experimental-device',['read-dpi','read-polling','read-battery','write-dpi','write-polling'])),
+  ...GWOLVES_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'gwolves-htx-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling'])),
   ...HTM_ENDPOINTS.map(row=>candidate(row.vendorId,row.productId,row.model,'wired','gwolves-htm-readback','read-only',['read-dpi','read-polling'])),
-  candidate(STEELSERIES_CANDIDATE.vendorId,STEELSERIES_CANDIDATE.productId,STEELSERIES_CANDIDATE.model,'wired','steelseries-rival3','experimental-device'),
+  candidate(STEELSERIES_CANDIDATE.vendorId,STEELSERIES_CANDIDATE.productId,STEELSERIES_CANDIDATE.model,'wired','steelseries-rival3','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling']),
   candidate(AEROX3.vendorId,AEROX3.productId,AEROX3.model,'wired','steelseries-aerox3','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling']),
   candidate(PRIME_MINI.vendorId,PRIME_MINI.productId,PRIME_MINI.model,'wired','steelseries-prime-mini','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling']),
   candidate(RIVAL5.vendorId,RIVAL5.productId,RIVAL5.model,'wired','steelseries-rival5','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling']),
@@ -158,8 +132,8 @@ export const ADAPTER_CANDIDATES:readonly AdapterCandidate[] = [
   candidate(PRIME_MINI_WIRELESS.vendorId,PRIME_MINI_WIRELESS.productId,PRIME_MINI_WIRELESS.model,'wired','steelseries-prime-mini-wireless','read-only',['read-dpi','read-polling','read-firmware','read-battery']),
   candidate(AEROX3_WIRELESS_GEN2.vendorId,AEROX3_WIRELESS_GEN2.productId,AEROX3_WIRELESS_GEN2.model,'wired','steelseries-aerox3-wireless-gen2','read-only',['read-dpi','read-polling','read-firmware','read-battery']),
 
-  ...NAPE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'keychron-nape-pro','experimental-device')),
-  candidate(GLORIOUS_ETERNAL_CANDIDATE.vendorId,GLORIOUS_ETERNAL_CANDIDATE.productId,GLORIOUS_ETERNAL_CANDIDATE.model,'wired','glorious-eternal-config','experimental-device'),
+  ...NAPE_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,row.connection,'keychron-nape-pro','experimental-device',['read-dpi','read-polling','read-firmware','write-dpi','write-polling'])),
+  candidate(GLORIOUS_ETERNAL_CANDIDATE.vendorId,GLORIOUS_ETERNAL_CANDIDATE.productId,GLORIOUS_ETERNAL_CANDIDATE.model,'wired','glorious-eternal-config','experimental-device',['read-dpi','read-polling','write-dpi','write-polling']),
   ...GLORIOUS_V2PRO_INFO_CANDIDATES.map(row=>candidate(row.vendorId,row.productId,row.model,'wired','glorious-v2pro-info','read-only',['read-firmware','read-battery'])),
   candidate(WALLHACK_INFO_CANDIDATE.vendorId,WALLHACK_INFO_CANDIDATE.productId,WALLHACK_INFO_CANDIDATE.model,'unknown','wallhack-info','read-only',['read-firmware']),
   candidate(INZONE_INFO_CANDIDATE.vendorId,INZONE_INFO_CANDIDATE.productId,INZONE_INFO_CANDIDATE.model,'wired','sony-inzone-info','read-only',['read-firmware','read-dpi','read-polling']),

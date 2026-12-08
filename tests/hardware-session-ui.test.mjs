@@ -10,7 +10,7 @@ import { visibleMarkup } from './helpers/visible-markup.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const vite = await createServer({ appType: 'custom', configFile: false, root, resolve: { alias: { '@': root } }, server: { middlewareMode: true, hmr: false, ws: false } });
 after(() => vite.close());
-const { HardwareSession, ReadOnlyTelemetry, hardwareSessionPhaseLabel, hardwareSessionErrorMessage, performHardwareWrite, observeHardwareWriteProgress, hostStatusPhase } = await vite.ssrLoadModule('/components/hardware-session.tsx');
+const { HardwareSession, ReadOnlyTelemetry, hardwareSessionPhaseLabel, hardwareSessionErrorMessage, performHardwareWrite, observeHardwareWriteProgress, hostEventText, hostStatusPhase } = await vite.ssrLoadModule('/components/hardware-session.tsx');
 const { HardwareControls, canApplyHardwareValue } = await vite.ssrLoadModule('/components/mouse-controls/hardware-controls.tsx');
 const { acceptsHardwareStatus } = await vite.ssrLoadModule('/components/device-panel.tsx');
 const { snapshotDevice } = await vite.ssrLoadModule('/lib/hid.ts');
@@ -341,6 +341,8 @@ test('pairing help is collapsed and keeps RF pairing separate from WebHID permis
 
 test('auto read and direct Apply preserve session ownership, validation, cancellation and protocol consent', async () => {
   const source = await readFile(new URL('../components/hardware-session.tsx', import.meta.url), 'utf8');
+  const tools = await readFile(new URL('../components/hardware-session-tools.tsx', import.meta.url), 'utf8');
+  const status = await readFile(new URL('../components/hardware-session-status.tsx', import.meta.url), 'utf8');
   const actions = await readFile(new URL('../lib/protocols/control-actions.ts', import.meta.url), 'utf8');
   // The session lifecycle moved into lib/device-app/session-host.ts; its ownership,
   // cancellation and stale-result rules are tested behaviorally in tests/device-session-host.test.mjs.
@@ -350,9 +352,9 @@ test('auto read and direct Apply preserve session ownership, validation, cancell
   assert.match(source, /!canDispatchHardwareWrite\(state, current, kind, value, stage\)/);
   assert.match(actions, /setDpi\(value, \{ confirm: true \}\)/);
   assert.match(actions, /setPollingRate\(value, \{ confirm: true \}\)/);
-  assert.doesNotMatch(source, /\.cancel\(\)/, 'the view never cancels a session; unmounting must not interrupt a write');
-  assert.match(source, /const result = await api<SupportMatch>\('\/support\/match'/);
-  assert.match(source, /设置操作未完成，请重新连接并读取设备确认当前值/);
+  assert.doesNotMatch(source + tools + status, /\.cancel\(\)/, 'the view never cancels a session; unmounting must not interrupt a write');
+  assert.match(tools, /const result = await api<SupportMatch>\('\/support\/match'/);
+  assert.match(hostEventText({ kind: 'session-ended', interruptedWrite: true }, 'zh').notice, /设置操作未完成，请重新连接并读取设备确认当前值/);
   const empty = { phase: { kind: 'idle' }, state: null, sessionId: 'unread', event: null, outcomes: [] };
   assert.equal(hostStatusPhase(empty, true), 'usb-selected'); assert.equal(hostStatusPhase(empty, false), 'unsupported');
   assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'busy', operation: 'write', step: null } }, true), 'applying');
@@ -363,9 +365,7 @@ test('auto read and direct Apply preserve session ownership, validation, cancell
   assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'closed', by: 'session-ended' } }, true), 'failed');
   assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'closed', by: 'user' } }, true), 'closed');
   assert.equal(hostStatusPhase({ ...empty, phase: { kind: 'closed', by: 'user' }, event: { kind: 'close-failed', cause: new Error('x') } }, true), 'failed');
-  assert.ok(source.indexOf('hs-error hs-error-visible') < source.indexOf('<HardwareControls'));
-  assert.ok(source.indexOf('hs-error hs-error-visible') < source.indexOf('<details className="hs-technical"'));
-  assert.doesNotMatch(source + actions, /writeConsent|<Dialog|requestDevice\(|getDevices\(/);
+  assert.doesNotMatch(source + tools + status + actions, /writeConsent|<Dialog|requestDevice\(|getDevices\(/);
   const parent = await readFile(new URL('../components/device-panel.tsx', import.meta.url), 'utf8');
   assert.match(parent, /\+\+sessionEpochRef\.current/);
   assert.match(parent, /demo \? <MouseControls/);

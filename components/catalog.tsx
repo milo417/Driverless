@@ -10,7 +10,8 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogTitle, DialogHeader, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
-import { api, downloadJson } from '@/lib/hid-client';
+import { api } from '@/lib/api-client';
+import { downloadJson } from '@/lib/download-json';
 import { STATUSES, CONNECTIONS, hex } from '@/shared/device-schema.mjs';
 import './catalog-guide.css';
 

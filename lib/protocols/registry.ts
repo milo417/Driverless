@@ -1,5 +1,7 @@
+import { createDriverResolver, type MouseDriverDefinition } from './driver-resolution';
 import type { HidDevice } from '../hid';
-import { createMouseSession as createHidppSession, type MouseSession, type MouseSessionOptions, type RuntimeAdapterMatch } from './runtime';
+import type { MouseSession, MouseSessionOptions } from './runtime';
+import { createMouseSession as createHidppSession } from './hidpp-session';
 import { matchRuntimeAdapter as matchHidppAdapter } from './hidpp-match';
 import { createCompxSession } from './compx-session';
 import { matchCompxAdapter } from './compx-match';
@@ -86,7 +88,7 @@ import { matchBequietInfoAdapter } from './bequiet-info-match';
 import { createDellMs3220InfoSession } from './dell-ms3220-info-session';
 import { matchDellMs3220InfoAdapter } from './dell-ms3220-info-match';
 import { createHtmSession } from './gwolves-htm-session';
-import { groupHtmChooserSelection, matchHtmAdapter } from './gwolves-htm-match';
+import { matchHtmAdapter, groupHtmChooserSelection } from './gwolves-htm-match';
 import { createZaunkoenigSession } from './zaunkoenig-session';
 import { matchZaunkoenigAdapter } from './zaunkoenig-match';
 import { createKsnakeSession } from './ksnake-session';
@@ -120,14 +122,11 @@ import { matchAulaAdapter } from './aula-match';
  * common MouseSession contract; model differences belong inside that driver.
  * Matchers inspect IDs and descriptors only, never open a device or send I/O.
  */
-export interface MouseDriverComponent {
-  id:string;
-  adapterIds:readonly string[];
-  match:(device:HidDevice)=>RuntimeAdapterMatch | null;
+export interface MouseDriverComponent extends MouseDriverDefinition {
   create:(device:HidDevice, options:MouseSessionOptions)=>MouseSession;
 }
-const driver = (id:string, adapterIds:string[], match:MouseDriverComponent['match'], create:MouseDriverComponent['create']):MouseDriverComponent =>
-  Object.freeze({id, adapterIds:Object.freeze(adapterIds), match, create});
+const driver = (id:string, adapterIds:string[], match:MouseDriverComponent['match'], create:MouseDriverComponent['create'], groupSelection?:MouseDriverComponent['groupSelection']):MouseDriverComponent =>
+  Object.freeze({id, adapterIds:Object.freeze(adapterIds), match, create, ...(groupSelection && { groupSelection })});
 
 export const MOUSE_DRIVERS:readonly MouseDriverComponent[] = Object.freeze([
   driver('valkyrie', ['valkyrie-m5-config'], matchValkyrieAdapter, createValkyrieSession),
@@ -155,7 +154,7 @@ export const MOUSE_DRIVERS:readonly MouseDriverComponent[] = Object.freeze([
   driver('endgame-profile', ['endgame-profile-config'], matchEndgameProfileAdapter, createEndgameProfileSession),
   driver('keychron-m6', ['keychron-m6-config'], matchKeychronAdapter, createKeychronSession),
   driver('gwolves', ['gwolves-htx-config'], matchGwolvesAdapter, createGwolvesSession),
-  driver('gwolves-htm', ['gwolves-htm-readback'], matchHtmAdapter, createHtmSession),
+  driver('gwolves-htm', ['gwolves-htm-readback'], matchHtmAdapter, createHtmSession, groupHtmChooserSelection),
   driver('steelseries', ['steelseries-rival3'], matchSteelSeriesAdapter, createSteelSeriesSession),
   driver('steelseries-aerox3', ['steelseries-aerox3'], matchSteelSeriesAerox3Adapter, createSteelSeriesAerox3Session),
   driver('steelseries-prime-mini', ['steelseries-prime-mini'], matchSteelSeriesPrimeMiniAdapter, createSteelSeriesPrimeMiniSession),
@@ -180,7 +179,7 @@ export const MOUSE_DRIVERS:readonly MouseDriverComponent[] = Object.freeze([
   driver('steelseries-prime-mini-wireless', ['steelseries-prime-mini-wireless'], matchSteelSeriesPrimeMiniWirelessAdapter, createSteelSeriesPrimeMiniWirelessSession),
   driver('steelseries-aerox3-wireless-gen2', ['steelseries-aerox3-wireless-gen2'], matchSteelSeriesAerox3WirelessGen2Adapter, createSteelSeriesAerox3WirelessGen2Session),
   driver('keychron-nape', ['keychron-nape-pro'], matchNapeAdapter, createNapeSession),
-  driver('glorious', ['glorious-eternal-config'], matchGloriousAdapter, createGloriousSession),
+  driver('glorious', ['glorious-eternal-config'], matchGloriousAdapter, createGloriousSession, groupGloriousChooserSelection),
   driver('glorious-v2pro-info', ['glorious-v2pro-info'], matchGloriousV2ProInfo, createGloriousV2ProInfoSession),
   driver('wallhack-info', ['wallhack-info'], matchWallhackInfoAdapter, createWallhackInfoSession),
   driver('moddomouse-config', ['moddomouse-config'], matchModdoNativeAdapter, createModdoNativeSession),
@@ -191,24 +190,7 @@ export const MOUSE_DRIVERS:readonly MouseDriverComponent[] = Object.freeze([
   driver('zaunkoenig', ['zaunkoenig-m2k-m3k-config'], matchZaunkoenigAdapter, createZaunkoenigSession),
 ]);
 
-/** Apply only to one requestDevice() result, never the restored getDevices() list. */
-export function prepareMouseChooserSelection(devices:readonly HidDevice[]):HidDevice[] {
-  const grouped=groupGloriousChooserSelection(devices)??groupHtmChooserSelection(devices);
-  return grouped ? [grouped,...devices] : [...devices];
-}
-
-export function resolveMouseDriver(device:HidDevice):{driver:MouseDriverComponent; match:RuntimeAdapterMatch} | null {
-  if (!device || ![device.vendorId, device.productId].every(id => Number.isInteger(id) && id >= 0 && id <= 0xffff)) return null;
-  for (const driver of MOUSE_DRIVERS) {
-    const match = driver.match(device);
-    if (match) return {driver, match};
-  }
-  return null;
-}
-
-export function matchRuntimeAdapter(device:HidDevice):RuntimeAdapterMatch | null {
-  return resolveMouseDriver(device)?.match ?? null;
-}
+export const { resolveMouseDriver, matchRuntimeAdapter, prepareMouseChooserSelection } = createDriverResolver(MOUSE_DRIVERS);
 
 export function createMouseSession(device:HidDevice, options:MouseSessionOptions = {}):MouseSession {
   const resolved = resolveMouseDriver(device);

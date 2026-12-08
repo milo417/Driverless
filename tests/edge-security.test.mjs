@@ -5,9 +5,9 @@ import ts from 'typescript';
 import { CAPTURE_MAX_BODY, captureSubmissionSchema } from '../shared/protocol-capture-schema.mjs';
 
 // Exercise the real Worker without loading Vinext's build-time router module.
-// Only the unrelated SSR handler import is replaced with a response stub.
+// Stub SSR and resolve shared imports relative to this test for the data URL.
 const source = (await readFile(process.env.EDGE_TEST_BASELINE || new URL('../worker/edge.ts',import.meta.url),'utf8'))
-  .replace("from '../shared/protocol-capture-schema.mjs';", `from '${new URL('../shared/protocol-capture-schema.mjs',import.meta.url).href}';`)
+  .replace(/from '(\.\.\/shared\/[^']+)'/g, (_, path) => `from '${new URL(path,import.meta.url).href}'`)
   .replace("import handler from 'vinext/server/app-router-entry';", "const handler = {async fetch() {return new Response('<html>SSR</html>', {headers: {'content-type':'text/html'}});}};");
 const output = ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
 const {default:worker,proxyApi} = await import(`data:text/javascript;base64,${Buffer.from(output).toString('base64')}`);

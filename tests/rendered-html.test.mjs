@@ -98,16 +98,27 @@ test("backend failure leaves a usable server-rendered device catalog shell", asy
   assert.doesNotMatch(html, /fixture-backend-unavailable|fixture-only-origin-secret/);
 });
 
-test('home, demo and documentation have distinct server-rendered entry points', async () => {
-  const home = await render('/');
-  const homeHtml = await home.text();
-  assert.equal(home.status, 200);
-  assert.match(homeHtml, /href="\/app"/);
-  assert.match(homeHtml, /<img[^>]+src="\/images\/devices\/logitech-pro-x-superlight-2-se-white\.png"/);
-  assert.match(homeHtml, /在网页中使用的鼠标与键盘设置工具/);
-  assert.doesNotMatch(homeHtml, /role="tablist" aria-label="设置分类"/);
+test('mouse entry renders the local DPI flow without contacting the catalog service', async () => {
+  let backendRequests = 0;
+  env.BACKEND_ORIGIN = 'http://mouselab-api.test';
+  env.ORIGIN_SHARED_SECRET = 'fixture-only-origin-secret-32-characters';
+  env.BACKEND = { async fetch() { backendRequests++; return new Response(null, { status: 503 }); } };
 
-  const demo = await render('/app?demo=1');
+  for (const path of ['/', '/app', '/?demo=1']) {
+    const page = await render(path);
+    assert.equal(page.status, 200, path);
+    const markup = (await page.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    assert.match(markup, /<h1>鼠标灵敏度<\/h1>/, path);
+    assert.match(markup, /连接鼠标/, path);
+    assert.match(markup, /试用演示鼠标/, path);
+    assert.match(markup, /href="\/devices"/, path);
+    assert.doesNotMatch(markup, /role="tablist"|设备支持目录|href="\/admin"|data-hardware-controls="true"/, path);
+  }
+  assert.equal(backendRequests, 0);
+});
+
+test('full workspace demo is opt-in and keyboard and docs retain their entry points', async () => {
+  const demo = await render('/app?view=all&demo=1');
   const demoHtml = await demo.text();
   assert.equal(demo.status, 200);
   assert.match(demoHtml, /配置演示/);

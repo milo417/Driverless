@@ -1,6 +1,5 @@
 // The eager registry remains the reviewed inventory and synchronous tooling API.
 // Generate its browser discovery/loader views without importing implementations.
-import ts from 'typescript';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -14,42 +13,18 @@ const importPath = file => './' + path.posix.basename(file, '.ts');
 
 export function discoveryArtifacts(text) {
   const registry = parseDriverRegistry(text);
-  const source = ts.createSourceFile(REGISTRY, text, ts.ScriptTarget.Latest, true);
-  const imports = new Map();
-  for (const statement of source.statements) {
-    if (!ts.isImportDeclaration(statement) || !statement.importClause?.namedBindings || !ts.isNamedImports(statement.importClause.namedBindings)) continue;
-    for (const binding of statement.importClause.namedBindings.elements) {
-      imports.set(binding.name.text, { module: statement.moduleSpecifier.text, exported: binding.propertyName?.text ?? binding.name.text });
-    }
-  }
-  const functionText = name => {
-    const declaration = source.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
-    if (!declaration) throw new Error(`Missing registry function ${name}`);
-    return declaration.getText(source);
-  };
-  const matcherImports = registry.drivers.map(({ matcher }) => `import { ${matcher.exportName}${matcher.localName === matcher.exportName ? '' : ` as ${matcher.localName}`} } from '${importPath(matcher.path)}';`);
-  const chooserImports = ['groupGloriousChooserSelection', 'groupHtmChooserSelection'].map(name => {
-    const imported = imports.get(name);
-    if (!imported) throw new Error(`Missing chooser import ${name}`);
-    return `import { ${imported.exported}${imported.exported === name ? '' : ` as ${name}`} } from '${imported.module}';`;
-  });
-  const definitions = registry.drivers.map(driver => `  Object.freeze({ id: ${JSON.stringify(driver.id)}, adapterIds: Object.freeze(${JSON.stringify(driver.adapterIds)}), match: ${driver.matcher.localName} }),`);
-  const discovery = banner + `import type { HidDevice } from '../hid-browser';\nimport type { RuntimeAdapterMatch } from './runtime';\n` + [...new Set([...matcherImports, ...chooserImports])].join('\n') + `
+  const matcherImports = registry.drivers.flatMap(driver => [driver.matcher, driver.groupSelection].filter(Boolean)).map(binding =>
+    `import { ${binding.exportName}${binding.localName === binding.exportName ? '' : ` as ${binding.localName}`} } from '${importPath(binding.path)}';`);
+  const definitions = registry.drivers.map(driver => `  Object.freeze({ id: ${JSON.stringify(driver.id)}, adapterIds: Object.freeze(${JSON.stringify(driver.adapterIds)}), match: ${driver.matcher.localName}${driver.groupSelection ? `, groupSelection: ${driver.groupSelection.localName}` : ''} }),`);
+  const discovery = banner + `import { createDriverResolver, type MouseDriverDefinition } from './driver-resolution';
+export type { MouseDriverDefinition } from './driver-resolution';
+` + [...new Set(matcherImports)].join('\n') + `
 
-export interface MouseDriverDefinition {
-  readonly id: string;
-  readonly adapterIds: readonly string[];
-  readonly match: (device: HidDevice) => RuntimeAdapterMatch | null;
-}
 export const MOUSE_DRIVER_DEFINITIONS: readonly MouseDriverDefinition[] = Object.freeze([
 ${definitions.join('\n')}
 ]);
 
-${functionText('prepareMouseChooserSelection')}
-
-${functionText('resolveMouseDriver').replaceAll('MouseDriverComponent', 'MouseDriverDefinition').replaceAll('MOUSE_DRIVERS', 'MOUSE_DRIVER_DEFINITIONS')}
-
-${functionText('matchRuntimeAdapter')}
+export const { resolveMouseDriver, matchRuntimeAdapter, prepareMouseChooserSelection } = createDriverResolver(MOUSE_DRIVER_DEFINITIONS);
 `;
   const loaders = banner + `import type { HidDevice } from '../hid-browser';
 import type { MouseSession, MouseSessionOptions } from './runtime';

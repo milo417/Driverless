@@ -1,8 +1,9 @@
 import { matchSteelSeriesRival5Adapter } from './steelseries-rival5-match';
 export { matchSteelSeriesRival5Adapter } from './steelseries-rival5-match';
+import { DpiOperationConflict } from './dpi-operations';
 import { createHidCloser } from './hid-close';
 import type { HidApi, HidDevice } from '../hid';
-import type { DeviceRuntimeState, MouseSession, MouseSessionOptions } from './runtime';
+import type { DeviceRuntimeState, MouseSession, MouseSessionOptions, VerifiedCurrentDpiConsent } from './runtime';
 import type { FeatureExplanationV1 } from './feature-meta';
 import {
   RIVAL5, RIVAL5_POLLING_RATES, copyRival5Bytes, rival5Read,
@@ -58,6 +59,7 @@ class Rival5Session extends EventTarget implements MouseSession {
   private owned = false;
   private failure?: Error;
   private displayed?: Rival5Config;
+  private lastReading?: DeviceRuntimeState;
   private pending?: { command: number; resolve: (bytes: Uint8Array) => void; reject: (error: Error) => void };
 
   constructor(private readonly device: OutputDevice, private readonly options: MouseSessionOptions) {
@@ -144,7 +146,7 @@ class Rival5Session extends EventTarget implements MouseSession {
     const task = this.tail.then(async () => {
       try { this.check(); return await operation(); }
       catch (error) {
-        if (error instanceof EditNeedsRead) this.displayed = undefined;
+        if (error instanceof EditNeedsRead || error instanceof DpiOperationConflict) this.displayed = undefined;
         else this.end(error instanceof Error ? error : new Error(String(error)));
         throw error;
       }
@@ -152,10 +154,11 @@ class Rival5Session extends EventTarget implements MouseSession {
     this.tail = task.catch(() => undefined);
     return task;
   }
-  private async exchange(frame: Uint8Array): Promise<Uint8Array> {
+  private async exchange(frame: Uint8Array, beforeSend?: () => void): Promise<Uint8Array> {
     this.connected();
     await this.delay(10);
     return this.io(async () => {
+      beforeSend?.();
       const reply = new Promise<Uint8Array>((resolve, reject) => { this.pending = { command: frame[0], resolve, reject }; });
       void reply.catch(() => undefined);
       await this.device.sendReport(0, Uint8Array.from(frame));
@@ -182,14 +185,13 @@ class Rival5Session extends EventTarget implements MouseSession {
     if (!firmware.every((value, index) => value === afterFirmware[index])) throw new Error('Rival 5 full firmware identity changed during the read.');
     return { firmware, table: table.frame, polling: polling.frame, buttons: buttons.frame };
   }
-  private async stableConfig(): Promise<Rival5Config> {
+  private async stableConfig(Changed = EditNeedsRead): Promise<Rival5Config> {
     const first = await this.readConfig();
     const second = await this.readConfig();
-    if (!sameConfig(first, second)) throw new EditNeedsRead('Rival 5 settings changed during read. Read again before editing.');
+    if (!sameConfig(first, second)) throw new Changed('Rival 5 settings changed during read. Read again before editing.');
     return second;
   }
-  private publish(config: Rival5Config): DeviceRuntimeState {
-    this.connected();
+  private describe(config: Rival5Config): DeviceRuntimeState {
     const table = rival5DecodeDpi(config.table), polling = rival5DecodePolling(config.polling);
     const stages = table.dpi.slice(0, table.count);
     const stageIds = stages.map((_, index) => index + 1);
@@ -227,10 +229,16 @@ class Rival5Session extends EventTarget implements MouseSession {
       feature: 'buttons', message: 'A Rival 5 button has an unreviewed action. Its complete raw record is preserved and cannot be edited.',
     });
     state.telemetry!.buttonAssignments = records.map((record, index) => ({ id: index + 1, type: record[0], data: [...record.slice(1)] }));
+    return state;
+  }
+  private publish(config: Rival5Config): DeviceRuntimeState {
+    this.connected();
+    const state = this.describe(config);
     this.displayed = structuredClone(config);
     this.dispatchEvent(new CustomEvent('statechange', { detail: structuredClone(state) }));
     this.connected();
-    return structuredClone(state);
+    this.lastReading = state;
+    return state;
   }
   connect(): Promise<DeviceRuntimeState> {
     return this.enqueue(async () => {
@@ -246,26 +254,34 @@ class Rival5Session extends EventTarget implements MouseSession {
     });
   }
   read(): Promise<DeviceRuntimeState> { return this.enqueue(async () => this.publish(await this.stableConfig())); }
-  private edit(consent: { confirm: true } | undefined, build: (config: Rival5Config) => Rival5Edit): Promise<DeviceRuntimeState> {
+  private edit(consent: { confirm: true } | undefined, build: (config: Rival5Config) => Rival5Edit, verified?: VerifiedCurrentDpiConsent): Promise<DeviceRuntimeState> {
     try {
       if (consent?.confirm !== true) throw new Error('Explicit confirmation is required for Rival 5 writes.');
       if (!this.displayed) throw this.failure ?? new Error('Read Rival 5 settings before editing.');
       const snapshot = structuredClone(this.displayed);
       const edit = build(snapshot);
-      return this.enqueue(() => this.write(snapshot, edit));
+      return this.enqueue(() => this.write(snapshot, edit, verified));
     } catch (error) { return Promise.reject(error); }
   }
-  private async write(snapshot: Rival5Config, edit: Rival5Edit): Promise<DeviceRuntimeState> {
+  private async write(snapshot: Rival5Config, edit: Rival5Edit, verified?: VerifiedCurrentDpiConsent): Promise<DeviceRuntimeState> {
+    if (verified && this.lastReading !== verified.displayed) throw new DpiOperationConflict('The Rival 5 reading belongs to another session or has been superseded.');
     if (!this.displayed) throw new EditNeedsRead('Read Rival 5 settings before editing.');
-    const before = await this.stableConfig();
-    if (!sameConfig(before, snapshot)) throw new EditNeedsRead('Rival 5 settings changed since display. Read again before editing.');
-    if (sameConfig(before, edit.expected)) return this.publish(before);
-    rival5Acknowledgement(await this.exchange(edit.frame), edit.frame);
+    const Changed = verified ? DpiOperationConflict : EditNeedsRead;
+    const before = await this.stableConfig(Changed);
+    if (!sameConfig(before, snapshot)) throw new Changed('Rival 5 settings changed since display. Read again before editing.');
+    const authorized = () => !verified || verified.acceptsBaseline(this.describe(before));
+    const checkBeforeSet = () => {
+      if (!authorized()) throw new DpiOperationConflict('The Rival 5 current DPI or its session changed before writing.');
+    };
+    if (sameConfig(before, edit.expected)) { checkBeforeSet(); return this.publish(before); }
+    rival5Acknowledgement(await this.exchange(edit.frame, checkBeforeSet), edit.frame);
     await this.delay(50);
     if (!sameConfig(await this.stableConfig(), edit.expected)) throw new EditNeedsRead('Rival 5 live readback mismatch. No save was sent. Read again before editing.');
     // Native SAVE commits configuration records; its ACK cannot prove power-cycle persistence.
     const save = rival5Command(0x11);
-    rival5Acknowledgement(await this.exchange(save), save);
+    rival5Acknowledgement(await this.exchange(save, () => {
+      if (!authorized()) throw new EditNeedsRead('The Rival 5 session changed after SET. No save was sent.');
+    }), save);
     await this.delay(200);
     const after = await this.stableConfig();
     if (!sameConfig(after, edit.expected)) throw new EditNeedsRead('Rival 5 post-save readback mismatch. Read again before editing.');
@@ -277,6 +293,9 @@ class Rival5Session extends EventTarget implements MouseSession {
     const expected = structuredClone(config);
     expected.table = frame.slice(); expected.table[0] = 0xad;
     return { frame, expected };
+  }
+  setVerifiedCurrentDpi(value: number, consent: VerifiedCurrentDpiConsent): Promise<DeviceRuntimeState> {
+    return this.edit(consent, config => this.dpiEdit(config, rival5DecodeDpi(config.table).active + 1, value), consent);
   }
   setDpi(value: number, consent?: { confirm: true }): Promise<DeviceRuntimeState> {
     return this.edit(consent, config => this.dpiEdit(config, rival5DecodeDpi(config.table).active + 1, value));

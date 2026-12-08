@@ -5,148 +5,163 @@
   "counts": {
     "registeredDrivers": 58,
     "adapterIds": 64,
-    "contractWriteMethods": 20,
+    "contractWriteMethods": 21,
     "unregisteredSessionSources": 21,
-    "scannedTestFiles": 307
+    "scannedTestFiles": 308
   },
   "contract": {
     "path": "lib/protocols/runtime.ts",
-    "sha256": "e562bc201250e779587df5841056341ee238da448d6b9eb73658e2d01d654955",
-    "line": 67,
-    "endLine": 93,
+    "sha256": "57cdadd5fd9df6fa70fe8c13446e8d2cce923365997cf272e0cf76dfccdbdf86",
+    "line": 82,
+    "endLine": 109,
     "methods": [
       {
-        "name": "setDpi",
-        "optional": false,
-        "line": 71,
-        "endLine": 71
-      },
-      {
-        "name": "setPollingRate",
-        "optional": false,
-        "line": 72,
-        "endLine": 72
-      },
-      {
-        "name": "setDpiStage",
-        "optional": true,
-        "line": 73,
-        "endLine": 73
-      },
-      {
-        "name": "setDpiTable",
-        "optional": true,
-        "line": 74,
-        "endLine": 74
-      },
-      {
-        "name": "setDpiColor",
-        "optional": true,
-        "line": 75,
-        "endLine": 75
-      },
-      {
-        "name": "setSettingGroup",
-        "optional": true,
-        "line": 76,
-        "endLine": 76
-      },
-      {
-        "name": "setActiveDpiStage",
-        "optional": true,
-        "line": 77,
-        "endLine": 77
-      },
-      {
-        "name": "setLiftOffDistance",
-        "optional": true,
-        "line": 78,
-        "endLine": 78
-      },
-      {
-        "name": "setDebounce",
-        "optional": true,
-        "line": 79,
-        "endLine": 79
-      },
-      {
-        "name": "setMotionSync",
-        "optional": true,
-        "line": 80,
-        "endLine": 80
-      },
-      {
-        "name": "setAngleSnapping",
-        "optional": true,
-        "line": 81,
-        "endLine": 81
-      },
-      {
-        "name": "setAngleTuning",
-        "optional": true,
-        "line": 82,
-        "endLine": 82
-      },
-      {
-        "name": "setSleepTimeout",
-        "optional": true,
-        "line": 83,
-        "endLine": 83
-      },
-      {
-        "name": "setButtonMapping",
-        "optional": true,
-        "line": 84,
-        "endLine": 84
-      },
-      {
-        "name": "setButtonAction",
-        "optional": true,
-        "line": 85,
-        "endLine": 85
-      },
-      {
-        "name": "setKeyboardBinding",
+        "name": "setVerifiedCurrentDpi",
         "optional": true,
         "line": 86,
         "endLine": 86
       },
       {
-        "name": "setButtonParameters",
-        "optional": true,
+        "name": "setDpi",
+        "optional": false,
         "line": 87,
         "endLine": 87
       },
       {
-        "name": "setMacro",
-        "optional": true,
+        "name": "setPollingRate",
+        "optional": false,
         "line": 88,
         "endLine": 88
       },
       {
-        "name": "deleteMacro",
+        "name": "setDpiStage",
         "optional": true,
         "line": 89,
         "endLine": 89
       },
       {
-        "name": "setMacroBinding",
+        "name": "setDpiTable",
         "optional": true,
         "line": 90,
         "endLine": 90
+      },
+      {
+        "name": "setDpiColor",
+        "optional": true,
+        "line": 91,
+        "endLine": 91
+      },
+      {
+        "name": "setSettingGroup",
+        "optional": true,
+        "line": 92,
+        "endLine": 92
+      },
+      {
+        "name": "setActiveDpiStage",
+        "optional": true,
+        "line": 93,
+        "endLine": 93
+      },
+      {
+        "name": "setLiftOffDistance",
+        "optional": true,
+        "line": 94,
+        "endLine": 94
+      },
+      {
+        "name": "setDebounce",
+        "optional": true,
+        "line": 95,
+        "endLine": 95
+      },
+      {
+        "name": "setMotionSync",
+        "optional": true,
+        "line": 96,
+        "endLine": 96
+      },
+      {
+        "name": "setAngleSnapping",
+        "optional": true,
+        "line": 97,
+        "endLine": 97
+      },
+      {
+        "name": "setAngleTuning",
+        "optional": true,
+        "line": 98,
+        "endLine": 98
+      },
+      {
+        "name": "setSleepTimeout",
+        "optional": true,
+        "line": 99,
+        "endLine": 99
+      },
+      {
+        "name": "setButtonMapping",
+        "optional": true,
+        "line": 100,
+        "endLine": 100
+      },
+      {
+        "name": "setButtonAction",
+        "optional": true,
+        "line": 101,
+        "endLine": 101
+      },
+      {
+        "name": "setKeyboardBinding",
+        "optional": true,
+        "line": 102,
+        "endLine": 102
+      },
+      {
+        "name": "setButtonParameters",
+        "optional": true,
+        "line": 103,
+        "endLine": 103
+      },
+      {
+        "name": "setMacro",
+        "optional": true,
+        "line": 104,
+        "endLine": 104
+      },
+      {
+        "name": "deleteMacro",
+        "optional": true,
+        "line": 105,
+        "endLine": 105
+      },
+      {
+        "name": "setMacroBinding",
+        "optional": true,
+        "line": 106,
+        "endLine": 106
       }
     ]
   },
   "registry": {
     "path": "lib/protocols/registry.ts",
-    "sha256": "183052ada5d6ab172e5e71968044635db7c8f2f33eda52bb82413b73b413e387"
+    "sha256": "6fb8ee2f0c482e07b7c923f59288fc937561aef5a20dc5ba5252d2dfb6e61cc9"
   },
   "methodCounts": [
     {
+      "name": "setVerifiedCurrentDpi",
+      "drivers": {
+        "conditional-implementation": 1,
+        "unconditional-rejection": 0,
+        "declaration-only": 0,
+        "absent": 57
+      }
+    },
+    {
       "name": "setDpi",
       "drivers": {
-        "conditional-implementation": 47,
-        "unconditional-rejection": 11,
+        "conditional-implementation": 37,
+        "unconditional-rejection": 21,
         "declaration-only": 0,
         "absent": 0
       }
@@ -154,8 +169,8 @@
     {
       "name": "setPollingRate",
       "drivers": {
-        "conditional-implementation": 48,
-        "unconditional-rejection": 10,
+        "conditional-implementation": 38,
+        "unconditional-rejection": 20,
         "declaration-only": 0,
         "absent": 0
       }
@@ -163,8 +178,8 @@
     {
       "name": "setDpiStage",
       "drivers": {
-        "conditional-implementation": 45,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 35,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 13
       }
@@ -172,8 +187,8 @@
     {
       "name": "setDpiTable",
       "drivers": {
-        "conditional-implementation": 36,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 26,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 22
       }
@@ -181,8 +196,8 @@
     {
       "name": "setDpiColor",
       "drivers": {
-        "conditional-implementation": 20,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 10,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 38
       }
@@ -190,8 +205,8 @@
     {
       "name": "setSettingGroup",
       "drivers": {
-        "conditional-implementation": 37,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 27,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 21
       }
@@ -199,8 +214,8 @@
     {
       "name": "setActiveDpiStage",
       "drivers": {
-        "conditional-implementation": 42,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 32,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 16
       }
@@ -208,8 +223,8 @@
     {
       "name": "setLiftOffDistance",
       "drivers": {
-        "conditional-implementation": 33,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 23,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 25
       }
@@ -217,8 +232,8 @@
     {
       "name": "setDebounce",
       "drivers": {
-        "conditional-implementation": 23,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 13,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 35
       }
@@ -226,8 +241,8 @@
     {
       "name": "setMotionSync",
       "drivers": {
-        "conditional-implementation": 28,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 18,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 30
       }
@@ -235,8 +250,8 @@
     {
       "name": "setAngleSnapping",
       "drivers": {
-        "conditional-implementation": 29,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 19,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 29
       }
@@ -244,8 +259,8 @@
     {
       "name": "setAngleTuning",
       "drivers": {
-        "conditional-implementation": 20,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 10,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 38
       }
@@ -253,8 +268,8 @@
     {
       "name": "setSleepTimeout",
       "drivers": {
-        "conditional-implementation": 22,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 12,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 36
       }
@@ -262,8 +277,8 @@
     {
       "name": "setButtonMapping",
       "drivers": {
-        "conditional-implementation": 18,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 8,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 40
       }
@@ -271,8 +286,8 @@
     {
       "name": "setButtonAction",
       "drivers": {
-        "conditional-implementation": 30,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 20,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 28
       }
@@ -280,8 +295,8 @@
     {
       "name": "setKeyboardBinding",
       "drivers": {
-        "conditional-implementation": 25,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 15,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 33
       }
@@ -289,8 +304,8 @@
     {
       "name": "setButtonParameters",
       "drivers": {
-        "conditional-implementation": 15,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 5,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 43
       }
@@ -298,8 +313,8 @@
     {
       "name": "setMacro",
       "drivers": {
-        "conditional-implementation": 18,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 8,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 40
       }
@@ -307,8 +322,8 @@
     {
       "name": "deleteMacro",
       "drivers": {
-        "conditional-implementation": 18,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 8,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 40
       }
@@ -316,8 +331,8 @@
     {
       "name": "setMacroBinding",
       "drivers": {
-        "conditional-implementation": 19,
-        "unconditional-rejection": 0,
+        "conditional-implementation": 9,
+        "unconditional-rejection": 10,
         "declaration-only": 0,
         "absent": 39
       }
@@ -329,8 +344,8 @@
       "adapterIds": [
         "valkyrie-m5-config"
       ],
-      "line": 133,
-      "endLine": 133,
+      "line": 132,
+      "endLine": 132,
       "matcher": {
         "localName": "matchValkyrieAdapter",
         "exportName": "matchValkyrieAdapter",
@@ -358,6 +373,10 @@
             "line": 19,
             "endLine": 206,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -517,8 +536,8 @@
       "adapterIds": [
         "scyrox-config"
       ],
-      "line": 134,
-      "endLine": 134,
+      "line": 133,
+      "endLine": 133,
       "matcher": {
         "localName": "matchScyroxAdapter",
         "exportName": "matchScyroxAdapter",
@@ -546,6 +565,10 @@
             "line": 21,
             "endLine": 463,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -806,8 +829,8 @@
       "adapterIds": [
         "darmoshark-config"
       ],
-      "line": 135,
-      "endLine": 135,
+      "line": 134,
+      "endLine": 134,
       "matcher": {
         "localName": "matchDarmosharkAdapter",
         "exportName": "matchDarmosharkAdapter",
@@ -835,6 +858,10 @@
             "line": 24,
             "endLine": 353,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -1062,8 +1089,8 @@
       "adapterIds": [
         "incott-gseries-config"
       ],
-      "line": 136,
-      "endLine": 136,
+      "line": 135,
+      "endLine": 135,
       "matcher": {
         "localName": "matchIncottAdapter",
         "exportName": "matchIncottAdapter",
@@ -1091,6 +1118,10 @@
             "line": 73,
             "endLine": 219,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -1219,8 +1250,8 @@
       "adapterIds": [
         "pwnage-stormbreaker-v2"
       ],
-      "line": 137,
-      "endLine": 137,
+      "line": 136,
+      "endLine": 136,
       "matcher": {
         "localName": "matchPwnageAdapter",
         "exportName": "matchPwnageAdapter",
@@ -1248,6 +1279,10 @@
             "line": 23,
             "endLine": 319,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -1411,8 +1446,8 @@
       "adapterIds": [
         "aula-native-eeprom"
       ],
-      "line": 138,
-      "endLine": 138,
+      "line": 137,
+      "endLine": 137,
       "matcher": {
         "localName": "matchAulaAdapter",
         "exportName": "matchAulaAdapter",
@@ -1440,6 +1475,10 @@
             "line": 18,
             "endLine": 217,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -1611,8 +1650,8 @@
         "koone-wired-config",
         "koone-receiver-config"
       ],
-      "line": 140,
-      "endLine": 140,
+      "line": 139,
+      "endLine": 139,
       "matcher": {
         "localName": "matchKooneAdapter",
         "exportName": "matchKooneAdapter",
@@ -1640,6 +1679,10 @@
             "line": 88,
             "endLine": 799,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -1856,43 +1899,47 @@
         "logitech-hidpp20-discovered",
         "logitech-hidpp20-receiver"
       ],
-      "line": 141,
-      "endLine": 141,
+      "line": 140,
+      "endLine": 140,
       "matcher": {
         "localName": "matchHidppAdapter",
         "exportName": "matchRuntimeAdapter",
         "path": "lib/protocols/hidpp-match.ts",
-        "sha256": "f1c5b56362816c177fb1ab5e6249f35229644e93e0939c1a95d7af853c64fb2a",
-        "line": 16,
-        "endLine": 28
+        "sha256": "f16ff3740c60b395b624831c0b8c610dfe6840101e0f66e4881547748ca3c571",
+        "line": 10,
+        "endLine": 22
       },
       "factory": {
         "localName": "createHidppSession",
         "exportName": "createMouseSession",
-        "path": "lib/protocols/runtime.ts"
+        "path": "lib/protocols/hidpp-session.ts"
       },
       "source": {
-        "path": "lib/protocols/runtime.ts",
-        "sha256": "e562bc201250e779587df5841056341ee238da448d6b9eb73658e2d01d654955",
+        "path": "lib/protocols/hidpp-session.ts",
+        "sha256": "f30b502196bd0ec35bee78dc6dd137bfc203d2b759b482dc0eb1446a8821bb4c",
         "factory": {
           "exportName": "createMouseSession",
-          "line": 554,
-          "endLine": 560
+          "line": 476,
+          "endLine": 482
         },
         "classes": [
           {
             "name": "HidppSession",
-            "line": 105,
-            "endLine": 552,
+            "line": 22,
+            "endLine": 474,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
                 "hasLocalBranch": true,
                 "bodySha256": "ddf93ddd1ebbfbc89157d87ccdb61a2adbf438864325db3d63ca48f6f73dcba4",
                 "declaredIn": "HidppSession",
-                "line": 453,
-                "endLine": 474
+                "line": 375,
+                "endLine": 396
               },
               {
                 "name": "setPollingRate",
@@ -1900,8 +1947,8 @@
                 "hasLocalBranch": true,
                 "bodySha256": "8c0c8ef5ed3658e471847c39819025793cd202d0f5b7749a705fabb5ae067e78",
                 "declaredIn": "HidppSession",
-                "line": 529,
-                "endLine": 548
+                "line": 451,
+                "endLine": 470
               },
               {
                 "name": "setDpiStage",
@@ -1921,8 +1968,8 @@
                 "hasLocalBranch": true,
                 "bodySha256": "f582906407476ffcf0d3a33d634592856a0de706fbb8ecafbf2c6d6a1cc30b2f",
                 "declaredIn": "HidppSession",
-                "line": 500,
-                "endLine": 518
+                "line": 422,
+                "endLine": 440
               },
               {
                 "name": "setActiveDpiStage",
@@ -1934,8 +1981,8 @@
                 "hasLocalBranch": true,
                 "bodySha256": "2fc0ab1e0285525ab5b12bc0daaee8314373f8e8a04867dff8ae7b214dca7f62",
                 "declaredIn": "HidppSession",
-                "line": 520,
-                "endLine": 527
+                "line": 442,
+                "endLine": 449
               },
               {
                 "name": "setDebounce",
@@ -1989,30 +2036,7 @@
           }
         ]
       },
-      "tests": [
-        {
-          "path": "tests/driver-pipeline.test.mjs",
-          "sha256": "3b3db12b78386e87026765cb1cdce9aea9a9cc4eda0914488e639d8735146a86",
-          "references": [
-            {
-              "kind": "source-literal",
-              "line": 122,
-              "endLine": 122
-            }
-          ]
-        },
-        {
-          "path": "tests/runtime-surface.test.mjs",
-          "sha256": "e255bab200f078f38542b37720be7d0d38c15e0d8fe36ddc8c052b6f34927853",
-          "references": [
-            {
-              "kind": "source-literal",
-              "line": 37,
-              "endLine": 37
-            }
-          ]
-        }
-      ]
+      "tests": []
     },
     {
       "id": "compx",
@@ -2020,15 +2044,15 @@
         "compx-page-config",
         "compx-page-readonly"
       ],
-      "line": 142,
-      "endLine": 142,
+      "line": 141,
+      "endLine": 141,
       "matcher": {
         "localName": "matchCompxAdapter",
         "exportName": "matchCompxAdapter",
         "path": "lib/protocols/compx-match.ts",
-        "sha256": "ea7720f6605e3bc538125c18c9fdfec5a21a1749871e917ee68223e4234707ca",
-        "line": 24,
-        "endLine": 50
+        "sha256": "233ad9a01475877f8e31a11868e76e4cbfae8d2df8cdb33e20717d6f9902c99b",
+        "line": 23,
+        "endLine": 49
       },
       "factory": {
         "localName": "createCompxSession",
@@ -2049,6 +2073,10 @@
             "line": 79,
             "endLine": 987,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -2274,15 +2302,15 @@
       "adapterIds": [
         "finalmouse-xpanel-config"
       ],
-      "line": 143,
-      "endLine": 143,
+      "line": 142,
+      "endLine": 142,
       "matcher": {
         "localName": "matchFinalmouseAdapter",
         "exportName": "matchFinalmouseAdapter",
         "path": "lib/protocols/finalmouse-match.ts",
-        "sha256": "9e9af4c9ae05631115550fc10e1011de952b47c1f1828a9f7a199228b35da4c3",
-        "line": 23,
-        "endLine": 45
+        "sha256": "bb72dd847d383e04d180b485d82d66c0577f22ef393c1b44e093f982f94e294b",
+        "line": 30,
+        "endLine": 52
       },
       "factory": {
         "localName": "createFinalmouseSession",
@@ -2303,6 +2331,10 @@
             "line": 57,
             "endLine": 460,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -2465,8 +2497,8 @@
         "razer-viper-v4-config",
         "razer-mouse-config"
       ],
-      "line": 144,
-      "endLine": 144,
+      "line": 143,
+      "endLine": 143,
       "matcher": {
         "localName": "matchRazerAdapter",
         "exportName": "matchRazerAdapter",
@@ -2494,6 +2526,10 @@
             "line": 59,
             "endLine": 542,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -2632,15 +2668,15 @@
       "adapterIds": [
         "pulsar-vmouse-config"
       ],
-      "line": 145,
-      "endLine": 145,
+      "line": 144,
+      "endLine": 144,
       "matcher": {
         "localName": "matchPulsarVAdapter",
         "exportName": "matchPulsarVAdapter",
         "path": "lib/protocols/pulsar-vmouse-match.ts",
-        "sha256": "589c6db810f003f1b962469f9c061cda6c8f478f569fddb8ed37ff4a04f39b72",
-        "line": 35,
-        "endLine": 84
+        "sha256": "613506e68208cea5d287118bbcc5582e8b920ab9c068d6750a03d1895d460bbd",
+        "line": 36,
+        "endLine": 85
       },
       "factory": {
         "localName": "createPulsarVSession",
@@ -2661,6 +2697,10 @@
             "line": 99,
             "endLine": 571,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -2819,8 +2859,8 @@
       "adapterIds": [
         "pulsar-cmouse-config"
       ],
-      "line": 146,
-      "endLine": 146,
+      "line": 145,
+      "endLine": 145,
       "matcher": {
         "localName": "matchPulsarCAdapter",
         "exportName": "matchPulsarCAdapter",
@@ -2848,6 +2888,10 @@
             "line": 23,
             "endLine": 286,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -3016,8 +3060,8 @@
       "adapterIds": [
         "mchose-mhub-config"
       ],
-      "line": 147,
-      "endLine": 147,
+      "line": 146,
+      "endLine": 146,
       "matcher": {
         "localName": "matchMchoseAdapter",
         "exportName": "matchMchoseAdapter",
@@ -3045,6 +3089,10 @@
             "line": 19,
             "endLine": 307,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -3224,8 +3272,8 @@
       "adapterIds": [
         "corsair-nxp-config"
       ],
-      "line": 148,
-      "endLine": 148,
+      "line": 147,
+      "endLine": 147,
       "matcher": {
         "localName": "matchCorsairAdapter",
         "exportName": "matchCorsairAdapter",
@@ -3253,6 +3301,10 @@
             "line": 14,
             "endLine": 167,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -3407,8 +3459,8 @@
       "adapterIds": [
         "rapoo-vt-config"
       ],
-      "line": 149,
-      "endLine": 149,
+      "line": 148,
+      "endLine": 148,
       "matcher": {
         "localName": "matchRapooAdapter",
         "exportName": "matchRapooAdapter",
@@ -3436,6 +3488,10 @@
             "line": 23,
             "endLine": 191,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -3575,8 +3631,8 @@
       "adapterIds": [
         "asus-wired-config"
       ],
-      "line": 150,
-      "endLine": 150,
+      "line": 149,
+      "endLine": 149,
       "matcher": {
         "localName": "matchAsusAdapter",
         "exportName": "matchAsusAdapter",
@@ -3604,6 +3660,10 @@
             "line": 20,
             "endLine": 192,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -3764,8 +3824,8 @@
       "adapterIds": [
         "roccat-kone-emp-config"
       ],
-      "line": 151,
-      "endLine": 151,
+      "line": 150,
+      "endLine": 150,
       "matcher": {
         "localName": "matchRoccatAdapter",
         "exportName": "matchRoccatAdapter",
@@ -3793,6 +3853,10 @@
             "line": 26,
             "endLine": 225,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -3927,8 +3991,8 @@
       "adapterIds": [
         "ninjutso-sora-v2"
       ],
-      "line": 152,
-      "endLine": 152,
+      "line": 151,
+      "endLine": 151,
       "matcher": {
         "localName": "matchNinjutsoAdapter",
         "exportName": "matchNinjutsoAdapter",
@@ -3956,6 +4020,10 @@
             "line": 50,
             "endLine": 465,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -4146,8 +4214,8 @@
         "atk-eeprom-config",
         "vgn-eeprom-config"
       ],
-      "line": 153,
-      "endLine": 153,
+      "line": 152,
+      "endLine": 152,
       "matcher": {
         "localName": "matchEeprom16Adapter",
         "exportName": "matchEeprom16Adapter",
@@ -4175,6 +4243,10 @@
             "line": 28,
             "endLine": 432,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -4353,8 +4425,8 @@
       "adapterIds": [
         "endgame-op1-config"
       ],
-      "line": 154,
-      "endLine": 154,
+      "line": 153,
+      "endLine": 153,
       "matcher": {
         "localName": "matchEndgameAdapter",
         "exportName": "matchEndgameAdapter",
@@ -4382,6 +4454,10 @@
             "line": 42,
             "endLine": 347,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -4595,8 +4671,8 @@
       "adapterIds": [
         "endgame-profile-config"
       ],
-      "line": 155,
-      "endLine": 155,
+      "line": 154,
+      "endLine": 154,
       "matcher": {
         "localName": "matchEndgameProfileAdapter",
         "exportName": "matchEndgameProfileAdapter",
@@ -4624,6 +4700,10 @@
             "line": 22,
             "endLine": 223,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -4793,8 +4873,8 @@
       "adapterIds": [
         "keychron-m6-config"
       ],
-      "line": 156,
-      "endLine": 156,
+      "line": 155,
+      "endLine": 155,
       "matcher": {
         "localName": "matchKeychronAdapter",
         "exportName": "matchKeychronAdapter",
@@ -4822,6 +4902,10 @@
             "line": 33,
             "endLine": 282,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -5018,8 +5102,8 @@
       "adapterIds": [
         "gwolves-htx-config"
       ],
-      "line": 157,
-      "endLine": 157,
+      "line": 156,
+      "endLine": 156,
       "matcher": {
         "localName": "matchGwolvesAdapter",
         "exportName": "matchGwolvesAdapter",
@@ -5047,6 +5131,10 @@
             "line": 30,
             "endLine": 194,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -5165,8 +5253,8 @@
       "adapterIds": [
         "gwolves-htm-readback"
       ],
-      "line": 158,
-      "endLine": 158,
+      "line": 157,
+      "endLine": 157,
       "matcher": {
         "localName": "matchHtmAdapter",
         "exportName": "matchHtmAdapter",
@@ -5179,6 +5267,11 @@
         "localName": "createHtmSession",
         "exportName": "createHtmSession",
         "path": "lib/protocols/gwolves-htm-session.ts"
+      },
+      "groupSelection": {
+        "localName": "groupHtmChooserSelection",
+        "exportName": "groupHtmChooserSelection",
+        "path": "lib/protocols/gwolves-htm-match.ts"
       },
       "source": {
         "path": "lib/protocols/gwolves-htm-session.ts",
@@ -5194,6 +5287,10 @@
             "line": 11,
             "endLine": 99,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -5305,8 +5402,8 @@
       "adapterIds": [
         "steelseries-rival3"
       ],
-      "line": 159,
-      "endLine": 159,
+      "line": 158,
+      "endLine": 158,
       "matcher": {
         "localName": "matchSteelSeriesAdapter",
         "exportName": "matchSteelSeriesAdapter",
@@ -5334,6 +5431,10 @@
             "line": 32,
             "endLine": 190,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -5506,8 +5607,8 @@
       "adapterIds": [
         "steelseries-aerox3"
       ],
-      "line": 160,
-      "endLine": 160,
+      "line": 159,
+      "endLine": 159,
       "matcher": {
         "localName": "matchSteelSeriesAerox3Adapter",
         "exportName": "matchSteelSeriesAerox3Adapter",
@@ -5535,6 +5636,10 @@
             "line": 29,
             "endLine": 274,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -5706,8 +5811,8 @@
       "adapterIds": [
         "steelseries-prime-mini"
       ],
-      "line": 161,
-      "endLine": 161,
+      "line": 160,
+      "endLine": 160,
       "matcher": {
         "localName": "matchSteelSeriesPrimeMiniAdapter",
         "exportName": "matchSteelSeriesPrimeMiniAdapter",
@@ -5735,6 +5840,10 @@
             "line": 41,
             "endLine": 301,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -5879,8 +5988,8 @@
       "adapterIds": [
         "steelseries-rival5"
       ],
-      "line": 162,
-      "endLine": 162,
+      "line": 161,
+      "endLine": 161,
       "matcher": {
         "localName": "matchSteelSeriesRival5Adapter",
         "exportName": "matchSteelSeriesRival5Adapter",
@@ -5896,26 +6005,35 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-rival5-session.ts",
-        "sha256": "ab478528be024c967e233427d85072ad4dd05daadd6097604cf94adf116d4af4",
+        "sha256": "905370e8d4a78422b95abbe6b175c22299482f7c3989ccb821ad220ea87831aa",
         "factory": {
           "exportName": "createSteelSeriesRival5Session",
-          "line": 321,
-          "endLine": 325
+          "line": 340,
+          "endLine": 344
         },
         "classes": [
           {
             "name": "Rival5Session",
-            "line": 50,
-            "endLine": 319,
+            "line": 51,
+            "endLine": 338,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "conditional-implementation",
+                "hasLocalBranch": false,
+                "bodySha256": "9cab70d97316786219ff40a9c39985964016ec377d48d36e22bde5303a5f0e84",
+                "declaredIn": "Rival5Session",
+                "line": 297,
+                "endLine": 299
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
                 "hasLocalBranch": false,
                 "bodySha256": "7102672a81ae44b08d5cd6da23a1bc384e0a80d3bf2ef36b75add998a92a9c3a",
                 "declaredIn": "Rival5Session",
-                "line": 281,
-                "endLine": 283
+                "line": 300,
+                "endLine": 302
               },
               {
                 "name": "setPollingRate",
@@ -5923,8 +6041,8 @@
                 "hasLocalBranch": true,
                 "bodySha256": "1b01011604f7edf119df69eeef18252277bab1d5129256fdb3a027a4b37eee57",
                 "declaredIn": "Rival5Session",
-                "line": 302,
-                "endLine": 309
+                "line": 321,
+                "endLine": 328
               },
               {
                 "name": "setDpiStage",
@@ -5932,8 +6050,8 @@
                 "hasLocalBranch": false,
                 "bodySha256": "cefb6cb45620571432d3ca09c92c67125b21618e47fc07538ae39d24bc7c07bd",
                 "declaredIn": "Rival5Session",
-                "line": 284,
-                "endLine": 286
+                "line": 303,
+                "endLine": 305
               },
               {
                 "name": "setDpiTable",
@@ -5941,8 +6059,8 @@
                 "hasLocalBranch": false,
                 "bodySha256": "89b0c1440dc3cec1063b639f4477f85ed4a86c9f0ba66d05a33f3d32a8f8d640",
                 "declaredIn": "Rival5Session",
-                "line": 287,
-                "endLine": 294
+                "line": 306,
+                "endLine": 313
               },
               {
                 "name": "setDpiColor",
@@ -5958,8 +6076,8 @@
                 "hasLocalBranch": false,
                 "bodySha256": "d7d129bdbfafafcd728218c1a6c8048bb766e98be8c783a554f6dc46aad2d40d",
                 "declaredIn": "Rival5Session",
-                "line": 295,
-                "endLine": 301
+                "line": 314,
+                "endLine": 320
               },
               {
                 "name": "setLiftOffDistance",
@@ -5995,8 +6113,8 @@
                 "hasLocalBranch": false,
                 "bodySha256": "bf47271a52c6e018f0aa0e961685e958b67758f531338b712ccfd99b7659fd85",
                 "declaredIn": "Rival5Session",
-                "line": 310,
-                "endLine": 316
+                "line": 329,
+                "endLine": 335
               },
               {
                 "name": "setKeyboardBinding",
@@ -6023,6 +6141,17 @@
         ]
       },
       "tests": [
+        {
+          "path": "tests/current-mouse-dpi.test.mjs",
+          "sha256": "c4435dd4502162f2d3838451e8fe65cdc6e4cbf35fdf9e7949dc6a9217499e85",
+          "references": [
+            {
+              "kind": "source-literal",
+              "line": 12,
+              "endLine": 12
+            }
+          ]
+        },
         {
           "path": "tests/hid-steelseries-linked-tables.test.mjs",
           "sha256": "92ff1ae6331e453e9724e121d9b06114366dce1055d1e20d574344aa4ae4d2b3",
@@ -6063,8 +6192,8 @@
       "adapterIds": [
         "steelseries-rival5-destiny2"
       ],
-      "line": 163,
-      "endLine": 163,
+      "line": 162,
+      "endLine": 162,
       "matcher": {
         "localName": "matchSteelSeriesRival5Destiny2Adapter",
         "exportName": "matchSteelSeriesRival5Destiny2Adapter",
@@ -6092,6 +6221,10 @@
             "line": 11,
             "endLine": 125,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -6295,8 +6428,8 @@
       "adapterIds": [
         "steelseries-rival3-gen2"
       ],
-      "line": 164,
-      "endLine": 164,
+      "line": 163,
+      "endLine": 163,
       "matcher": {
         "localName": "matchSteelSeriesRival3Gen2Adapter",
         "exportName": "matchSteelSeriesRival3Gen2Adapter",
@@ -6324,6 +6457,10 @@
             "line": 40,
             "endLine": 301,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -6479,8 +6616,8 @@
       "adapterIds": [
         "steelseries-prime-wired"
       ],
-      "line": 165,
-      "endLine": 165,
+      "line": 164,
+      "endLine": 164,
       "matcher": {
         "localName": "matchSteelSeriesPrimeWiredAdapter",
         "exportName": "matchSteelSeriesPrimeWiredAdapter",
@@ -6508,6 +6645,10 @@
             "line": 39,
             "endLine": 287,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -6647,8 +6788,8 @@
       "adapterIds": [
         "steelseries-prime-plus"
       ],
-      "line": 166,
-      "endLine": 166,
+      "line": 165,
+      "endLine": 165,
       "matcher": {
         "localName": "matchSteelSeriesPrimePlusAdapter",
         "exportName": "matchSteelSeriesPrimePlusAdapter",
@@ -6676,6 +6817,10 @@
             "line": 39,
             "endLine": 287,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -6826,8 +6971,8 @@
       "adapterIds": [
         "steelseries-rival310"
       ],
-      "line": 167,
-      "endLine": 167,
+      "line": 166,
+      "endLine": 166,
       "matcher": {
         "localName": "matchSteelSeriesRival310Adapter",
         "exportName": "matchSteelSeriesRival310Adapter",
@@ -6855,6 +7000,10 @@
             "line": 14,
             "endLine": 130,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -6966,8 +7115,8 @@
       "adapterIds": [
         "steelseries-sensei310"
       ],
-      "line": 168,
-      "endLine": 168,
+      "line": 167,
+      "endLine": 167,
       "matcher": {
         "localName": "matchSteelSeriesSensei310Adapter",
         "exportName": "matchSteelSeriesSensei310Adapter",
@@ -6995,6 +7144,10 @@
             "line": 14,
             "endLine": 130,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -7106,8 +7259,8 @@
       "adapterIds": [
         "steelseries-sensei-ten"
       ],
-      "line": 169,
-      "endLine": 169,
+      "line": 168,
+      "endLine": 168,
       "matcher": {
         "localName": "matchSteelSeriesSenseiTenAdapter",
         "exportName": "matchSteelSeriesSenseiTenAdapter",
@@ -7135,6 +7288,10 @@
             "line": 11,
             "endLine": 107,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -7246,8 +7403,8 @@
       "adapterIds": [
         "steelseries-aerox5"
       ],
-      "line": 170,
-      "endLine": 170,
+      "line": 169,
+      "endLine": 169,
       "matcher": {
         "localName": "matchSteelSeriesAerox5Adapter",
         "exportName": "matchSteelSeriesAerox5Adapter",
@@ -7275,6 +7432,10 @@
             "line": 14,
             "endLine": 147,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -7478,8 +7639,8 @@
       "adapterIds": [
         "steelseries-rival600"
       ],
-      "line": 171,
-      "endLine": 171,
+      "line": 170,
+      "endLine": 170,
       "matcher": {
         "localName": "matchSteelSeriesRival600Adapter",
         "exportName": "matchSteelSeriesRival600Adapter",
@@ -7507,6 +7668,10 @@
             "line": 11,
             "endLine": 122,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -7710,8 +7875,8 @@
       "adapterIds": [
         "steelseries-prime-wireless"
       ],
-      "line": 172,
-      "endLine": 172,
+      "line": 171,
+      "endLine": 171,
       "matcher": {
         "localName": "matchSteelSeriesPrimeWirelessAdapter",
         "exportName": "matchSteelSeriesPrimeWirelessAdapter",
@@ -7727,197 +7892,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-prime-wireless-session.ts",
-        "sha256": "4d3c5e28f9e72537c2f7aa4711e2694ae8f7e07658a908a21b572e4bc4b2b6ec",
+        "sha256": "6e1e07b871fe3aa5d09fbb2571b12cc30331777c92f85430a63375869aa0d9fd",
         "factory": {
           "exportName": "createSteelSeriesPrimeWirelessSession",
-          "line": 129,
-          "endLine": 133
+          "line": 36,
+          "endLine": 40
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 128,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 125,
-                "endLine": 125
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -7953,8 +8084,8 @@
       "adapterIds": [
         "steelseries-aerox9-wireless"
       ],
-      "line": 173,
-      "endLine": 173,
+      "line": 172,
+      "endLine": 172,
       "matcher": {
         "localName": "matchSteelSeriesAerox9WirelessAdapter",
         "exportName": "matchSteelSeriesAerox9WirelessAdapter",
@@ -7970,197 +8101,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-aerox9-wireless-session.ts",
-        "sha256": "8a04c47abc82154c462c0ce8947ef7a6192fb933be8a0295aace095082b1d9f0",
+        "sha256": "fc562c4fbf61abcb155c3fde908948eba81f0308c40f0deb5803fbac3b3d7abb",
         "factory": {
           "exportName": "createSteelSeriesAerox9WirelessSession",
-          "line": 129,
-          "endLine": 133
+          "line": 36,
+          "endLine": 40
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 128,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 125,
-                "endLine": 125
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -8196,8 +8293,8 @@
       "adapterIds": [
         "steelseries-aerox9-wireless-we"
       ],
-      "line": 174,
-      "endLine": 174,
+      "line": 173,
+      "endLine": 173,
       "matcher": {
         "localName": "matchSteelSeriesAerox9WirelessWeAdapter",
         "exportName": "matchSteelSeriesAerox9WirelessWeAdapter",
@@ -8213,197 +8310,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-aerox9-wireless-we-session.ts",
-        "sha256": "8c72a5de9a947851203682c14cd6eebfc78dfc23feef7b3fbc6d7026fc04f8af",
+        "sha256": "82b7e7a100358d12e0ecbb232ef2b7d73e8ec2e42c6b32f265fb3fcb09668e25",
         "factory": {
           "exportName": "createSteelSeriesAerox9WirelessWeSession",
-          "line": 129,
-          "endLine": 133
+          "line": 36,
+          "endLine": 40
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 128,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 125,
-                "endLine": 125
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -8439,8 +8502,8 @@
       "adapterIds": [
         "steelseries-aerox5-wireless"
       ],
-      "line": 175,
-      "endLine": 175,
+      "line": 174,
+      "endLine": 174,
       "matcher": {
         "localName": "matchSteelSeriesAerox5WirelessAdapter",
         "exportName": "matchSteelSeriesAerox5WirelessAdapter",
@@ -8456,197 +8519,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-aerox5-wireless-session.ts",
-        "sha256": "8723986f93a86aed2cbc5961ee0eee2e47d3f658ab851e49e0096f952f8c3e94",
+        "sha256": "328e439e177759ab8f9b2b4e3634e4ee5c73c434dee472d71d5a78675cc75a49",
         "factory": {
           "exportName": "createSteelSeriesAerox5WirelessSession",
-          "line": 129,
-          "endLine": 133
+          "line": 36,
+          "endLine": 40
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 128,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 125,
-                "endLine": 125
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -8682,8 +8711,8 @@
       "adapterIds": [
         "steelseries-aerox5-wireless-diablo4"
       ],
-      "line": 176,
-      "endLine": 176,
+      "line": 175,
+      "endLine": 175,
       "matcher": {
         "localName": "matchSteelSeriesAerox5WirelessDiablo4Adapter",
         "exportName": "matchSteelSeriesAerox5WirelessDiablo4Adapter",
@@ -8699,197 +8728,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-aerox5-wireless-diablo4-session.ts",
-        "sha256": "0978086629fbff5379e04759f97ae8ba5ccada621e861783cff176d2cbcd425f",
+        "sha256": "d8c12f71cbb9c567abc299b1bfe793efdf9bfae2fffdb1417eb8547557426df3",
         "factory": {
           "exportName": "createSteelSeriesAerox5WirelessDiablo4Session",
-          "line": 129,
-          "endLine": 133
+          "line": 36,
+          "endLine": 40
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 128,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 125,
-                "endLine": 125
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -8925,8 +8920,8 @@
       "adapterIds": [
         "steelseries-aerox5-wireless-destiny2"
       ],
-      "line": 177,
-      "endLine": 177,
+      "line": 176,
+      "endLine": 176,
       "matcher": {
         "localName": "matchSteelSeriesAerox5WirelessDestiny2Adapter",
         "exportName": "matchSteelSeriesAerox5WirelessDestiny2Adapter",
@@ -8942,197 +8937,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-aerox5-wireless-destiny2-session.ts",
-        "sha256": "b37c7f6efbae938fdd279c758e508317bb4cd137c9f90100f96ec39d171974a7",
+        "sha256": "bd443767dd687c06719fd5a8f3bb66e5cb8c9881a89b3f713dd560e5d9c8b740",
         "factory": {
           "exportName": "createSteelSeriesAerox5WirelessDestiny2Session",
-          "line": 129,
-          "endLine": 133
+          "line": 36,
+          "endLine": 40
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 128,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 125,
-                "endLine": 125
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -9168,8 +9129,8 @@
       "adapterIds": [
         "steelseries-aerox3-wireless"
       ],
-      "line": 178,
-      "endLine": 178,
+      "line": 177,
+      "endLine": 177,
       "matcher": {
         "localName": "matchSteelSeriesAerox3WirelessAdapter",
         "exportName": "matchSteelSeriesAerox3WirelessAdapter",
@@ -9185,197 +9146,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-aerox3-wireless-session.ts",
-        "sha256": "e1d5e274d987327708d3de5ede4fa27eb660cb1f2a4b2a8c031e7d8cc8f9f745",
+        "sha256": "c7e858075a94700ce67db816923129d9c71b3085035f57bd9a10e6ba8a72f962",
         "factory": {
           "exportName": "createSteelSeriesAerox3WirelessSession",
-          "line": 129,
-          "endLine": 133
+          "line": 36,
+          "endLine": 40
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 128,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 125,
-                "endLine": 125
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -9411,8 +9338,8 @@
       "adapterIds": [
         "steelseries-aerox3-wireless-dle"
       ],
-      "line": 179,
-      "endLine": 179,
+      "line": 178,
+      "endLine": 178,
       "matcher": {
         "localName": "matchSteelSeriesAerox3WirelessDleAdapter",
         "exportName": "matchSteelSeriesAerox3WirelessDleAdapter",
@@ -9428,197 +9355,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-aerox3-wireless-dle-session.ts",
-        "sha256": "b033de089d3a7087b029212737f1b88e85c2d4315786fb83112de3df7e0b8c1a",
+        "sha256": "e29db5247010e3a7fde9f541d156ea43482d2d34b263a2e6414d5dfcac4d72bb",
         "factory": {
           "exportName": "createSteelSeriesAerox3WirelessDleSession",
-          "line": 129,
-          "endLine": 133
+          "line": 36,
+          "endLine": 40
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 128,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 125,
-                "endLine": 125
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -9654,8 +9547,8 @@
       "adapterIds": [
         "steelseries-prime-mini-wireless"
       ],
-      "line": 180,
-      "endLine": 180,
+      "line": 179,
+      "endLine": 179,
       "matcher": {
         "localName": "matchSteelSeriesPrimeMiniWirelessAdapter",
         "exportName": "matchSteelSeriesPrimeMiniWirelessAdapter",
@@ -9671,197 +9564,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-prime-mini-wireless-session.ts",
-        "sha256": "8bb7792b0a83177ca0e5369a0f7ff25f8cbd2d85acde58d91ec39caf424f58c1",
+        "sha256": "3494770af14e159ba1f470fb9782c05ea417c44c9a67b79a60cb7af0f7bccc4f",
         "factory": {
           "exportName": "createSteelSeriesPrimeMiniWirelessSession",
-          "line": 129,
-          "endLine": 133
+          "line": 36,
+          "endLine": 40
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 128,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 125,
-                "endLine": 125
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -9897,8 +9756,8 @@
       "adapterIds": [
         "steelseries-aerox3-wireless-gen2"
       ],
-      "line": 181,
-      "endLine": 181,
+      "line": 180,
+      "endLine": 180,
       "matcher": {
         "localName": "matchSteelSeriesAerox3WirelessGen2Adapter",
         "exportName": "matchSteelSeriesAerox3WirelessGen2Adapter",
@@ -9914,197 +9773,163 @@
       },
       "source": {
         "path": "lib/protocols/steelseries-aerox3-wireless-gen2-session.ts",
-        "sha256": "cfcecbf004a32104ebed1b81ab3f2ebd798efebd670a03453430de745728d4aa",
+        "sha256": "3df53567629724d3903a9b6f5f4d3d92cf2f02f228b1846042228454e71d0ce6",
         "factory": {
           "exportName": "createSteelSeriesAerox3WirelessGen2Session",
-          "line": 128,
-          "endLine": 132
+          "line": 38,
+          "endLine": 42
         },
         "classes": [
           {
-            "name": "Session",
-            "line": 11,
-            "endLine": 127,
+            "name": "SteelSeriesWirelessReader",
+            "path": "lib/protocols/steelseries-wireless-reader.ts",
+            "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1",
+            "line": 30,
+            "endLine": 283,
             "methods": [
               {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
+              {
                 "name": "setDpi",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 105,
-                "endLine": 105
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 256,
+                "endLine": 256
               },
               {
                 "name": "setPollingRate",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 106,
-                "endLine": 106
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 257,
+                "endLine": 257
               },
               {
                 "name": "setDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 107,
-                "endLine": 107
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 258,
+                "endLine": 258
               },
               {
                 "name": "setDpiTable",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 108,
-                "endLine": 108
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 259,
+                "endLine": 259
               },
               {
                 "name": "setDpiColor",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 109,
-                "endLine": 109
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 260,
+                "endLine": 260
               },
               {
                 "name": "setSettingGroup",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 110,
-                "endLine": 110
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 261,
+                "endLine": 261
               },
               {
                 "name": "setActiveDpiStage",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 111,
-                "endLine": 111
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 262,
+                "endLine": 262
               },
               {
                 "name": "setLiftOffDistance",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 112,
-                "endLine": 112
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 263,
+                "endLine": 263
               },
               {
                 "name": "setDebounce",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 113,
-                "endLine": 113
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 264,
+                "endLine": 264
               },
               {
                 "name": "setMotionSync",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 114,
-                "endLine": 114
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 265,
+                "endLine": 265
               },
               {
                 "name": "setAngleSnapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 115,
-                "endLine": 115
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 266,
+                "endLine": 266
               },
               {
                 "name": "setAngleTuning",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 116,
-                "endLine": 116
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 267,
+                "endLine": 267
               },
               {
                 "name": "setSleepTimeout",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 117,
-                "endLine": 117
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 268,
+                "endLine": 268
               },
               {
                 "name": "setButtonMapping",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 118,
-                "endLine": 118
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 269,
+                "endLine": 269
               },
               {
                 "name": "setButtonAction",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 119,
-                "endLine": 119
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 270,
+                "endLine": 270
               },
               {
                 "name": "setKeyboardBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 120,
-                "endLine": 120
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 271,
+                "endLine": 271
               },
               {
                 "name": "setButtonParameters",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 121,
-                "endLine": 121
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 272,
+                "endLine": 272
               },
               {
                 "name": "setMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 122,
-                "endLine": 122
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 273,
+                "endLine": 273
               },
               {
                 "name": "deleteMacro",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 123,
-                "endLine": 123
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 274,
+                "endLine": 274
               },
               {
                 "name": "setMacroBinding",
-                "status": "conditional-implementation",
-                "hasLocalBranch": false,
-                "bodySha256": "448685672eac73c4a7fdd30d5effb002f10a01e28c12f46c44fb70045867b091",
-                "declaredIn": "Session",
-                "line": 124,
-                "endLine": 124
+                "status": "unconditional-rejection",
+                "declaredIn": "SteelSeriesWirelessReader",
+                "line": 275,
+                "endLine": 275
               }
             ]
           }
@@ -10140,8 +9965,8 @@
       "adapterIds": [
         "keychron-nape-pro"
       ],
-      "line": 182,
-      "endLine": 182,
+      "line": 181,
+      "endLine": 181,
       "matcher": {
         "localName": "matchNapeAdapter",
         "exportName": "matchNapeAdapter",
@@ -10169,6 +9994,10 @@
             "line": 39,
             "endLine": 478,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -10324,8 +10153,8 @@
       "adapterIds": [
         "glorious-eternal-config"
       ],
-      "line": 183,
-      "endLine": 183,
+      "line": 182,
+      "endLine": 182,
       "matcher": {
         "localName": "matchGloriousAdapter",
         "exportName": "matchGloriousAdapter",
@@ -10338,6 +10167,11 @@
         "localName": "createGloriousSession",
         "exportName": "createGloriousSession",
         "path": "lib/protocols/glorious-session.ts"
+      },
+      "groupSelection": {
+        "localName": "groupGloriousChooserSelection",
+        "exportName": "groupGloriousChooserSelection",
+        "path": "lib/protocols/glorious-match.ts"
       },
       "source": {
         "path": "lib/protocols/glorious-session.ts",
@@ -10353,6 +10187,10 @@
             "line": 17,
             "endLine": 142,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -10486,8 +10324,8 @@
       "adapterIds": [
         "glorious-v2pro-info"
       ],
-      "line": 184,
-      "endLine": 184,
+      "line": 183,
+      "endLine": 183,
       "matcher": {
         "localName": "matchGloriousV2ProInfo",
         "exportName": "matchGloriousV2ProInfo",
@@ -10515,6 +10353,10 @@
             "line": 13,
             "endLine": 88,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -10626,8 +10468,8 @@
       "adapterIds": [
         "wallhack-info"
       ],
-      "line": 185,
-      "endLine": 185,
+      "line": 184,
+      "endLine": 184,
       "matcher": {
         "localName": "matchWallhackInfoAdapter",
         "exportName": "matchWallhackInfoAdapter",
@@ -10655,6 +10497,10 @@
             "line": 15,
             "endLine": 92,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -10766,8 +10612,8 @@
       "adapterIds": [
         "moddomouse-config"
       ],
-      "line": 186,
-      "endLine": 186,
+      "line": 185,
+      "endLine": 185,
       "matcher": {
         "localName": "matchModdoNativeAdapter",
         "exportName": "matchModdoNativeAdapter",
@@ -10795,6 +10641,10 @@
             "line": 20,
             "endLine": 249,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -10960,8 +10810,8 @@
       "adapterIds": [
         "sony-inzone-info"
       ],
-      "line": 187,
-      "endLine": 187,
+      "line": 186,
+      "endLine": 186,
       "matcher": {
         "localName": "matchInzoneInfoAdapter",
         "exportName": "matchInzoneInfoAdapter",
@@ -10989,6 +10839,10 @@
             "line": 15,
             "endLine": 108,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -11100,8 +10954,8 @@
       "adapterIds": [
         "bequiet-info"
       ],
-      "line": 188,
-      "endLine": 188,
+      "line": 187,
+      "endLine": 187,
       "matcher": {
         "localName": "matchBequietInfoAdapter",
         "exportName": "matchBequietInfoAdapter",
@@ -11129,6 +10983,10 @@
             "line": 13,
             "endLine": 93,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -11240,8 +11098,8 @@
       "adapterIds": [
         "dell-ms3220-info"
       ],
-      "line": 189,
-      "endLine": 189,
+      "line": 188,
+      "endLine": 188,
       "matcher": {
         "localName": "matchDellMs3220InfoAdapter",
         "exportName": "matchDellMs3220InfoAdapter",
@@ -11269,6 +11127,10 @@
             "line": 14,
             "endLine": 85,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "unconditional-rejection",
@@ -11380,8 +11242,8 @@
       "adapterIds": [
         "ksnake-x11-config"
       ],
-      "line": 190,
-      "endLine": 190,
+      "line": 189,
+      "endLine": 189,
       "matcher": {
         "localName": "matchKsnakeAdapter",
         "exportName": "matchKsnakeAdapter",
@@ -11409,6 +11271,10 @@
             "line": 17,
             "endLine": 214,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -11558,8 +11424,8 @@
       "adapterIds": [
         "zaunkoenig-m2k-m3k-config"
       ],
-      "line": 191,
-      "endLine": 191,
+      "line": 190,
+      "endLine": 190,
       "matcher": {
         "localName": "matchZaunkoenigAdapter",
         "exportName": "matchZaunkoenigAdapter",
@@ -11587,6 +11453,10 @@
             "line": 20,
             "endLine": 153,
             "methods": [
+              {
+                "name": "setVerifiedCurrentDpi",
+                "status": "absent"
+              },
               {
                 "name": "setDpi",
                 "status": "conditional-implementation",
@@ -12387,7 +12257,7 @@
     },
     {
       "path": "tests/driver-discovery.test.mjs",
-      "sha256": "338151f58c2457dc0ed3c458eece80ca45ef048de18b25529f008d9a66b62251",
+      "sha256": "d38ed03ce093c48f4fb3837aec25eb8816c769ee66bbb1159d36845032d63078",
       "references": [
         {
           "kind": "source-literal",
@@ -12396,8 +12266,8 @@
         },
         {
           "kind": "source-literal",
-          "line": 279,
-          "endLine": 279
+          "line": 280,
+          "endLine": 280
         }
       ]
     },
@@ -12447,7 +12317,7 @@
     },
     {
       "path": "tests/hid-endgame-profile-fixed-four.test.mjs",
-      "sha256": "503d6ebfc8ad1d48fd6e0a78082c51a1e3c754f4d5246073366aeca3b6fcf929",
+      "sha256": "26716f1127811ab6ceb54215cf577da4bca3358859b50211afd1db17104f0558",
       "references": [
         {
           "kind": "source-literal",
@@ -12689,7 +12559,7 @@
     },
     {
       "path": "tests/runtime-surface.test.mjs",
-      "sha256": "e255bab200f078f38542b37720be7d0d38c15e0d8fe36ddc8c052b6f34927853",
+      "sha256": "455db3b689b7f5b403c31b6e44967d7579dc015d550c20ef870ac563d7fc6f1c",
       "references": [
         {
           "kind": "source-literal",
@@ -12734,7 +12604,7 @@
     },
     {
       "path": "lib/protocols/compx-match.ts",
-      "sha256": "ea7720f6605e3bc538125c18c9fdfec5a21a1749871e917ee68223e4234707ca"
+      "sha256": "233ad9a01475877f8e31a11868e76e4cbfae8d2df8cdb33e20717d6f9902c99b"
     },
     {
       "path": "lib/protocols/compx-session.ts",
@@ -12802,7 +12672,7 @@
     },
     {
       "path": "lib/protocols/finalmouse-match.ts",
-      "sha256": "9e9af4c9ae05631115550fc10e1011de952b47c1f1828a9f7a199228b35da4c3"
+      "sha256": "bb72dd847d383e04d180b485d82d66c0577f22ef393c1b44e093f982f94e294b"
     },
     {
       "path": "lib/protocols/finalmouse-session.ts",
@@ -12854,7 +12724,11 @@
     },
     {
       "path": "lib/protocols/hidpp-match.ts",
-      "sha256": "f1c5b56362816c177fb1ab5e6249f35229644e93e0939c1a95d7af853c64fb2a"
+      "sha256": "f16ff3740c60b395b624831c0b8c610dfe6840101e0f66e4881547748ca3c571"
+    },
+    {
+      "path": "lib/protocols/hidpp-session.ts",
+      "sha256": "f30b502196bd0ec35bee78dc6dd137bfc203d2b759b482dc0eb1446a8821bb4c"
     },
     {
       "path": "lib/protocols/incott-match.ts",
@@ -12962,7 +12836,7 @@
     },
     {
       "path": "lib/protocols/pulsar-vmouse-match.ts",
-      "sha256": "589c6db810f003f1b962469f9c061cda6c8f478f569fddb8ed37ff4a04f39b72"
+      "sha256": "613506e68208cea5d287118bbcc5582e8b920ab9c068d6750a03d1895d460bbd"
     },
     {
       "path": "lib/protocols/pulsar-vmouse-session.ts",
@@ -13002,7 +12876,7 @@
     },
     {
       "path": "lib/protocols/registry.ts",
-      "sha256": "183052ada5d6ab172e5e71968044635db7c8f2f33eda52bb82413b73b413e387"
+      "sha256": "6fb8ee2f0c482e07b7c923f59288fc937561aef5a20dc5ba5252d2dfb6e61cc9"
     },
     {
       "path": "lib/protocols/roccat-match.ts",
@@ -13014,7 +12888,7 @@
     },
     {
       "path": "lib/protocols/runtime.ts",
-      "sha256": "e562bc201250e779587df5841056341ee238da448d6b9eb73658e2d01d654955"
+      "sha256": "57cdadd5fd9df6fa70fe8c13446e8d2cce923365997cf272e0cf76dfccdbdf86"
     },
     {
       "path": "lib/protocols/scyrox-match.ts",
@@ -13046,7 +12920,7 @@
     },
     {
       "path": "lib/protocols/steelseries-aerox3-wireless-dle-session.ts",
-      "sha256": "b033de089d3a7087b029212737f1b88e85c2d4315786fb83112de3df7e0b8c1a"
+      "sha256": "e29db5247010e3a7fde9f541d156ea43482d2d34b263a2e6414d5dfcac4d72bb"
     },
     {
       "path": "lib/protocols/steelseries-aerox3-wireless-gen2-match.ts",
@@ -13054,7 +12928,7 @@
     },
     {
       "path": "lib/protocols/steelseries-aerox3-wireless-gen2-session.ts",
-      "sha256": "cfcecbf004a32104ebed1b81ab3f2ebd798efebd670a03453430de745728d4aa"
+      "sha256": "3df53567629724d3903a9b6f5f4d3d92cf2f02f228b1846042228454e71d0ce6"
     },
     {
       "path": "lib/protocols/steelseries-aerox3-wireless-match.ts",
@@ -13062,7 +12936,7 @@
     },
     {
       "path": "lib/protocols/steelseries-aerox3-wireless-session.ts",
-      "sha256": "e1d5e274d987327708d3de5ede4fa27eb660cb1f2a4b2a8c031e7d8cc8f9f745"
+      "sha256": "c7e858075a94700ce67db816923129d9c71b3085035f57bd9a10e6ba8a72f962"
     },
     {
       "path": "lib/protocols/steelseries-aerox5-match.ts",
@@ -13078,7 +12952,7 @@
     },
     {
       "path": "lib/protocols/steelseries-aerox5-wireless-destiny2-session.ts",
-      "sha256": "b37c7f6efbae938fdd279c758e508317bb4cd137c9f90100f96ec39d171974a7"
+      "sha256": "bd443767dd687c06719fd5a8f3bb66e5cb8c9881a89b3f713dd560e5d9c8b740"
     },
     {
       "path": "lib/protocols/steelseries-aerox5-wireless-diablo4-match.ts",
@@ -13086,7 +12960,7 @@
     },
     {
       "path": "lib/protocols/steelseries-aerox5-wireless-diablo4-session.ts",
-      "sha256": "0978086629fbff5379e04759f97ae8ba5ccada621e861783cff176d2cbcd425f"
+      "sha256": "d8c12f71cbb9c567abc299b1bfe793efdf9bfae2fffdb1417eb8547557426df3"
     },
     {
       "path": "lib/protocols/steelseries-aerox5-wireless-match.ts",
@@ -13094,7 +12968,7 @@
     },
     {
       "path": "lib/protocols/steelseries-aerox5-wireless-session.ts",
-      "sha256": "8723986f93a86aed2cbc5961ee0eee2e47d3f658ab851e49e0096f952f8c3e94"
+      "sha256": "328e439e177759ab8f9b2b4e3634e4ee5c73c434dee472d71d5a78675cc75a49"
     },
     {
       "path": "lib/protocols/steelseries-aerox9-wireless-match.ts",
@@ -13102,7 +12976,7 @@
     },
     {
       "path": "lib/protocols/steelseries-aerox9-wireless-session.ts",
-      "sha256": "8a04c47abc82154c462c0ce8947ef7a6192fb933be8a0295aace095082b1d9f0"
+      "sha256": "fc562c4fbf61abcb155c3fde908948eba81f0308c40f0deb5803fbac3b3d7abb"
     },
     {
       "path": "lib/protocols/steelseries-aerox9-wireless-we-match.ts",
@@ -13110,7 +12984,7 @@
     },
     {
       "path": "lib/protocols/steelseries-aerox9-wireless-we-session.ts",
-      "sha256": "8c72a5de9a947851203682c14cd6eebfc78dfc23feef7b3fbc6d7026fc04f8af"
+      "sha256": "82b7e7a100358d12e0ecbb232ef2b7d73e8ec2e42c6b32f265fb3fcb09668e25"
     },
     {
       "path": "lib/protocols/steelseries-match.ts",
@@ -13130,7 +13004,7 @@
     },
     {
       "path": "lib/protocols/steelseries-prime-mini-wireless-session.ts",
-      "sha256": "8bb7792b0a83177ca0e5369a0f7ff25f8cbd2d85acde58d91ec39caf424f58c1"
+      "sha256": "3494770af14e159ba1f470fb9782c05ea417c44c9a67b79a60cb7af0f7bccc4f"
     },
     {
       "path": "lib/protocols/steelseries-prime-plus-match.ts",
@@ -13154,7 +13028,7 @@
     },
     {
       "path": "lib/protocols/steelseries-prime-wireless-session.ts",
-      "sha256": "4d3c5e28f9e72537c2f7aa4711e2694ae8f7e07658a908a21b572e4bc4b2b6ec"
+      "sha256": "6e1e07b871fe3aa5d09fbb2571b12cc30331777c92f85430a63375869aa0d9fd"
     },
     {
       "path": "lib/protocols/steelseries-rival3-gen2-match.ts",
@@ -13186,7 +13060,7 @@
     },
     {
       "path": "lib/protocols/steelseries-rival5-session.ts",
-      "sha256": "ab478528be024c967e233427d85072ad4dd05daadd6097604cf94adf116d4af4"
+      "sha256": "905370e8d4a78422b95abbe6b175c22299482f7c3989ccb821ad220ea87831aa"
     },
     {
       "path": "lib/protocols/steelseries-rival600-match.ts",
@@ -13215,6 +13089,10 @@
     {
       "path": "lib/protocols/steelseries-session.ts",
       "sha256": "7b360e7794579d039f51dcd3e8054bf0f3e939c2b5393f677ffc276161ea32db"
+    },
+    {
+      "path": "lib/protocols/steelseries-wireless-reader.ts",
+      "sha256": "f01ed1572871bb6593c0784bf875446c65b8d8265b6d00e9301efe51b0621bf1"
     },
     {
       "path": "lib/protocols/teevolution-controlhub-session.ts",
@@ -13266,7 +13144,7 @@
     },
     {
       "path": "tests/catalog-admin-session.test.mjs",
-      "sha256": "25af97f9b8b28f3359331bab93698bc73751ac6efe19bf9a657fe7038657c27a"
+      "sha256": "d85e684e1b1e7d26d846e86a5b96a5be573f5481586d9d86fc02b3e7795a4ae1"
     },
     {
       "path": "tests/catalog-connection.test.mjs",
@@ -13287,6 +13165,10 @@
     {
       "path": "tests/control-actions.test.mjs",
       "sha256": "7e283871c6206ce990ee4899b5fa204d852b40242a45e1e77e983317e7a4ddbf"
+    },
+    {
+      "path": "tests/current-mouse-dpi.test.mjs",
+      "sha256": "c4435dd4502162f2d3838451e8fe65cdc6e4cbf35fdf9e7949dc6a9217499e85"
     },
     {
       "path": "tests/deploy-recovery.test.mjs",
@@ -13318,7 +13200,7 @@
     },
     {
       "path": "tests/driver-discovery.test.mjs",
-      "sha256": "338151f58c2457dc0ed3c458eece80ca45ef048de18b25529f008d9a66b62251"
+      "sha256": "d38ed03ce093c48f4fb3837aec25eb8816c769ee66bbb1159d36845032d63078"
     },
     {
       "path": "tests/driver-inspect.test.mjs",
@@ -13330,7 +13212,7 @@
     },
     {
       "path": "tests/edge-security.test.mjs",
-      "sha256": "e8eb7f24a442766a2ba48fc3e183024ba6d3db4437847b603491f5f316f9641e"
+      "sha256": "481030955ed1aff21d589eef9f9c1c56e801be430548c86af51c03f9e8a429e6"
     },
     {
       "path": "tests/eeprom16-extract.test.mjs",
@@ -13354,7 +13236,7 @@
     },
     {
       "path": "tests/hardware-device-tools-lifecycle.test.mjs",
-      "sha256": "18b1edacc0c7ff01234972eb3d51ba414a7c02cb4e596cbb8c5c2d0009d446ed"
+      "sha256": "21a47ff89367d95af8e95b644edf7dc9d0db1bfd572545f56924709a8fd239a5"
     },
     {
       "path": "tests/hardware-macros-ui.test.mjs",
@@ -13362,7 +13244,7 @@
     },
     {
       "path": "tests/hardware-session-ui.test.mjs",
-      "sha256": "7ced89a87fd8c3d8a4e02bcf7a9b8fad9f08dfeeebb53975a4b7370c4fe26607"
+      "sha256": "eac6bdb1fd4d315abdcbe36bd97ff92e16577b318e5d6dfcb74cecdcf7ef916e"
     },
     {
       "path": "tests/hardware-setting-options.test.mjs",
@@ -13370,7 +13252,7 @@
     },
     {
       "path": "tests/hardware-settings-ui.test.mjs",
-      "sha256": "a01e1c58e3e209a1b7d99c334ff497ea2957b56cb97fe36d6af5bc05f63c40d1"
+      "sha256": "376185730c456a0bd00514294f684a709e3e7d3f5e97ad40fae77a37dcb64b9e"
     },
     {
       "path": "tests/hid-abko-r01.test.mjs",
@@ -13598,7 +13480,7 @@
     },
     {
       "path": "tests/hid-endgame-profile-fixed-four.test.mjs",
-      "sha256": "503d6ebfc8ad1d48fd6e0a78082c51a1e3c754f4d5246073366aeca3b6fcf929"
+      "sha256": "26716f1127811ab6ceb54215cf577da4bca3358859b50211afd1db17104f0558"
     },
     {
       "path": "tests/hid-endgame-profile-key-vocabulary.test.mjs",
@@ -13974,7 +13856,7 @@
     },
     {
       "path": "tests/hid-runtime.test.mjs",
-      "sha256": "5ea51ec3f0d2501765597874be1d3822b719607556efc1e0ccc8f4902d2220d6"
+      "sha256": "e8f9a664a3c15da6c4592d915a73aa467c001aa4fd09defbe6146cc456638cc6"
     },
     {
       "path": "tests/hid-scyrox-dpi-colors.test.mjs",
@@ -14354,7 +14236,7 @@
     },
     {
       "path": "tests/keyboard-workbench-session.test.mjs",
-      "sha256": "3ce594cb6e1fe40d5623a2574d3a197f354d3b65457c2601b6bf5ee5d9023bcd"
+      "sha256": "8e4cb00b3be6a7f632886f595e6a50138ae3e9c5f52a428f6b29807126886fd2"
     },
     {
       "path": "tests/macro-actions.test.mjs",
@@ -14370,7 +14252,7 @@
     },
     {
       "path": "tests/mouse-workbench-session.test.mjs",
-      "sha256": "147a75003fc46c3c7759c1d3545ad1f8861b8916d6a00ff5984f7368ebbf8128"
+      "sha256": "dd709474b892c2d8e917d9ba6e494ac80aae1ad05d0b988268d3e6751b8aa876"
     },
     {
       "path": "tests/openmouse-import.test.mjs",
@@ -14386,7 +14268,7 @@
     },
     {
       "path": "tests/profile-transfer-ui.test.mjs",
-      "sha256": "78c81188f41205b780d0853331a65d73c002841104799e7c254aa320d481c36d"
+      "sha256": "e6adfd26c1e7edb4e70b545ce7b1237a4f77864e8d214ec08914f0912713b111"
     },
     {
       "path": "tests/protocol-capture-draft.test.mjs",
@@ -14406,7 +14288,7 @@
     },
     {
       "path": "tests/rendered-html.test.mjs",
-      "sha256": "855f768ba0283a81351f827f32c70b55bc9878923a6dedccccb6da73271e7023"
+      "sha256": "01d2db3337d240a1f14afe36cc9750997b617159bdbfc48a8690107a75ab02fa"
     },
     {
       "path": "tests/research-harness-inventory.test.mjs",
@@ -14434,7 +14316,7 @@
     },
     {
       "path": "tests/runtime-surface.test.mjs",
-      "sha256": "e255bab200f078f38542b37720be7d0d38c15e0d8fe36ddc8c052b6f34927853"
+      "sha256": "455db3b689b7f5b403c31b6e44967d7579dc015d550c20ef870ac563d7fc6f1c"
     },
     {
       "path": "tests/setting-drafts.test.mjs",
@@ -14478,7 +14360,7 @@
     },
     {
       "path": "tests/workbench-device-continuity.test.mjs",
-      "sha256": "57944f8dbd15d7ecaefc20ca44d56b871737c11de449072ce58ac72035f280dc"
+      "sha256": "48c6d5c0907bae027b0789f69c0c51c05bfaeb684a9e467ae452ba83e86ca095"
     }
   ]
 }

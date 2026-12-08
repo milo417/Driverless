@@ -5,7 +5,8 @@ import {ArrowRight, Download, FileJson, LoaderCircle, RefreshCw, Search, Unplug,
 import {PanelShell} from '@/components/panel/panel-shell';
 import {Button} from '@/components/ui/button';
 import {I18nProvider, useI18n} from '@/lib/i18n';
-import {downloadJson, getHid} from '@/lib/hid-browser';
+import { downloadJson } from '@/lib/download-json';
+import { getHid } from '@/lib/hid-browser';
 import {createViaSession, createVialSession, matchViaDevice, matchVialDevice, parseViaDefinition, type ViaDefinition, type ViaSession, type ViaState} from '@/lib/protocols/via-session';
 import {createDemoKeymap, DEMO_KEYBOARD_DEFINITION, KEYCODE_OPTIONS, keycodeLabel, parseKeyboardLayout, type KeyboardKey, type KeyboardLayout} from '@/lib/keyboard-layout';
 import {closeRetainedKeyboardSessions, retainedKeyboardSessions} from '@/lib/protocols/keyboard-session-cleanup';

@@ -1,0 +1,55 @@
+.mouse-home {
+  --ink: #202621;
+  --muted: #526159;
+  --line: #d5dbd5;
+  --accent: #225d45;
+  min-height: 100svh;
+  background: #f4f6f3;
+  color: var(--ink);
+  font-family: "Geist Variable", "PingFang SC", system-ui, sans-serif;
+}
+.mouse-home__header {
+  max-width: 1152px;
+  padding: 20px clamp(22px, 5vw, 64px);
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mouse-home__brand {display: inline-flex; align-items: center; gap: 10px; font-size: 21px; letter-spacing: -.06em; font-weight: 650; text-decoration: none; color: inherit}
+.mouse-home__language {background: none; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; font-size: 13px}
+.mouse-home__main {width: min(600px, calc(100% - 40px)); margin: clamp(32px, 8vh, 92px) auto 0; padding-bottom: 40px}
+.mouse-home__main > h1 {margin: 0 0 22px; font-size: clamp(28px, 4vw, 40px); font-weight: 620; line-height: 1.16; letter-spacing: -.055em}
+.mouse-home__panel {padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 8px 32px #263b2c08}
+.mouse-home__connect {display: grid; justify-items: start; gap: 12px}
+.mouse-home__usb {display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: #e9f1ea; color: var(--accent); margin-bottom: 10px}
+.mouse-home__connect h2 {margin: 0; font-size: 24px; line-height: 1.4; font-weight: 610; letter-spacing: -.035em}
+.mouse-home__connect p, .mouse-home__error {margin: 0; color: var(--muted); line-height: 1.6; font-size: 15px}
+.mouse-home__actions {display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 17px}
+.mouse-home .mouse-home__primary, .current-dpi__apply {display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 0; border-radius: 8px; color: #fff; background: var(--accent); min-height: 44px; padding: 8px 19px; font-size: 15px; font-weight: 600}
+.mouse-home button:disabled {cursor: default}
+.mouse-home__primary:disabled, .current-dpi__apply:disabled {opacity: .55}
+.mouse-home :is(button,a,input,select):focus-visible {outline: 3px solid #357857; outline-offset: 3px}
+.mouse-home__text, .current-dpi__retry {border: 0; padding: 6px 0; background: transparent; font-size: 14px; font-weight: 520; color: var(--accent); display: inline-flex; align-items: center; gap: 8px}
+.mouse-home__text:hover, .current-dpi__retry:hover, .mouse-home__footer a:hover {text-decoration: underline; text-underline-offset: 4px}
+.mouse-home__device {display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 24px}
+.mouse-home__device > svg {flex-shrink: 0; color: var(--accent)}
+.mouse-home__device > div {flex: 1; min-width: 0}
+.mouse-home__device strong {display: block; overflow-wrap: anywhere; font-weight: 600}
+.mouse-home__device span {display: block; font-size: 13px; color: var(--muted); margin-top: 3px}
+.mouse-home__device button {flex-shrink: 0}
+.current-dpi__label {color: var(--muted); font-weight: 500; font-size: 15px; margin: 0}
+.current-dpi__reading {display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin: 4px 0 26px; font-variant-numeric: tabular-nums}
+.current-dpi__reading strong {font-size: clamp(58px, 9vw, 80px); line-height: 1.08; font-weight: 520; letter-spacing: -.065em}
+.current-dpi__reading span {font-size: 23px; color: var(--muted)}
+.current-dpi__reading small {font-size: 14px; color: var(--muted); flex-basis: 100%}
+.current-dpi__form {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 10px; max-width: 410px}
+.current-dpi__form label {grid-column: 1/-1; font-size: 14px; font-weight: 540}
+.current-dpi__input {border: 1px solid #99a69d; border-radius: 8px; padding: 8px 12px; min-width: 0; font-size: 18px; font-variant-numeric: tabular-nums; background: white}
+.current-dpi__hint {grid-column: 1/-1; font-size: 13px; color: var(--muted); margin: 0}
+.current-dpi__status:not(:empty), .mouse-home__error {font-size: 14px; margin: 18px 0 8px; padding: 10px 13px; border-radius: 6px; background: #edf3ee; color: #254731}
+.current-dpi__retry {margin-top: 8px}
+.mouse-home__more {border-top: 1px solid var(--line); margin-top: 22px; padding-top: 14px}
+.mouse-home__footer {display: flex; justify-content: flex-end; gap: 20px; padding: 13px 2px; font-size: 13px; color: var(--muted)}
+.mouse-home__panel:has(.hardware-session) {padding: clamp(14px, 2.5vw, 26px)}
+.mouse-home__main:has(.hardware-session) {width: min(900px, calc(100% - 32px))}

@@ -10,7 +10,8 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ChangeEvent, type ReactNode } from 'react';
 import { Download, FileUp } from 'lucide-react';
-import { downloadJson, type DeviceRuntimeState, type MouseSession } from '@/lib/hid-client';
+import { downloadJson } from '@/lib/download-json';
+import { type DeviceRuntimeState, type MouseSession } from '@/lib/hid-client';
 import { canApplyHardwareValue, hasHardwareValueChange, type HardwareWriteKind } from '@/lib/protocols/control-actions';
 import { captureDpiSubmission, dpiDraftKey, dpiScalarSource, projectDpiDraft, type DpiDraftStore } from '@/lib/protocols/dpi-drafts';
 import { dpiDomainContains, dpiSlotHasChange, dpiSlotOffer, makeDpiSlotRequest, type DpiOperationRequest } from '@/lib/protocols/dpi-operations';

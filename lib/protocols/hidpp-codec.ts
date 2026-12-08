@@ -58,8 +58,11 @@ export function decodePollingOptions(bitmask:number):number[] {
   return options;
 }
 
+/** A valid response whose current value has no matching published option. */
+export class UnknownHidppPollingRate extends Error {}
+
 export function decodePollingRate(milliseconds:number, options:readonly number[]):number {
   const rate = 1000 / milliseconds;
-  if (!options.includes(rate)) throw new Error('Polling readback is outside the reported options.');
+  if (!options.includes(rate)) throw new UnknownHidppPollingRate('Polling readback is outside the reported options.');
   return rate;
 }

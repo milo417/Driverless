@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Landing } from '../components/site/landing';
+import { MouseHome } from '../components/mouse-home';
 import { resolveSitePath } from '../shared/site-routes.mjs';
 import { RouteBoundary, RouteNotFound, RouteStatus } from './route-status';
 import '../app/globals.css';
@@ -10,7 +10,9 @@ const KeyboardWorkbench = lazy(() => import('../components/keyboard-workbench').
 const Documentation = lazy(() => import('../components/site/documentation').then(module => ({ default: module.Documentation })));
 const route = resolveSitePath(location.pathname);
 const params = new URLSearchParams(location.search);
-const content = route.kind === 'home' ? <Landing/>
+const initialDemo = params.get('demo') === '1';
+const mouseHome = route.kind === 'home' || (route.kind === 'workbench' && route.tab === 'device' && params.get('view') !== 'all' && !['#catalog', '#admin', '#guide'].includes(location.hash));
+const content = mouseHome ? <MouseHome initialDemo={initialDemo}/>
   : route.kind === 'keyboard' ? <KeyboardWorkbench initialDemo={params.get('demo') === '1'}/>
   : route.kind === 'docs' ? <Documentation slug={route.slug}/>
   : route.kind === 'workbench' ? <Workbench initialTab={route.tab} initialDemo={params.get('demo') === '1'} initialQuery={(params.get('query') || '').slice(0, 200)}/>

@@ -732,6 +732,7 @@ test('receiver edits enter software mode, preserve saved profile choice and inde
   const mouse=new ReceiverMouseMock(),session=sessionFor(mouse);const before=await session.connect();
   const state=await session.setDpi(1600,{confirm:true});
   assert.equal(state.dpi.current,1600);assert.notEqual(state.settingsTarget,before.settingsTarget);
+  assert.equal(before.dpi.softwareControlTarget,state.settingsTarget);assert.equal(state.dpi.softwareControlTarget,undefined);
   assert.equal(state.settingGroups.find(group=>group.id==='hidpp-profile-mode').fields[0].current,2);
   assert.deepEqual(receiverWrites(mouse).map(p=>[p[0],p[1],p[2]&0xf0,p[3]]),[[2,8,0x10,2],[2,10,0x30,0]]);
   assert.equal((await session.setPollingRate(8000,{confirm:true})).pollingRate.current,8000);
@@ -1080,6 +1081,29 @@ test('polling GET rejection leaves independently validated wired and receiver DP
       const changed = await session.setDpi(1600, {confirm:true});
       assert.equal(changed.dpi.current, 1600); assert.equal(changed.hardwareVerified, false);
       assert.equal(changed.pollingRate, undefined); assert.equal(mouse.opened, true);
+    } finally { await session.disconnect(); }
+  }
+});
+
+test('unknown polling value removes only rate controls and recovers on a fresh read', async () => {
+  for (const mouse of [new MouseMock(), new LinkRateMouseMock()]) {
+    const session = sessionFor(mouse);
+    try {
+      await session.connect();
+      if (mouse instanceof LinkRateMouseMock) mouse.rateCodes[1] = 255;
+      else mouse.interval = 3;
+      const partial = await session.read();
+      assert.equal(partial.dpi.current, 800);
+      assert.equal(partial.pollingRate, undefined);
+      assert.deepEqual(partial.featureIssues.map(issue => issue.feature), ['polling-rate']);
+      const before = mouse instanceof LinkRateMouseMock ? receiverWrites(mouse).length : writes(mouse).length;
+      await assert.rejects(session.setPollingRate(500, { confirm: true }), /选项/);
+      assert.equal(mouse instanceof LinkRateMouseMock ? receiverWrites(mouse).length : writes(mouse).length, before);
+      if (mouse instanceof LinkRateMouseMock) mouse.rateCodes[1] = 3;
+      else mouse.interval = 1;
+      const recovered = await session.read();
+      assert.equal(recovered.pollingRate.current, 1000);
+      assert.equal(recovered.featureIssues?.length ?? 0, 0);
     } finally { await session.disconnect(); }
   }
 });

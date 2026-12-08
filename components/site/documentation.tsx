@@ -39,17 +39,15 @@ function Table({ headers, children, label }: { headers: string[]; children: Reac
 function GettingStarted({ l }: { l: Localize }) {
   return <>
     <Section id="available" title={l('当前可以做什么', 'What is available')}>
-      <p>{l('Driverless 提供鼠标工作台和 VIA 键盘工作台。设备目录按品牌列出已验证支持、实验性调节、实验性只读和未适配状态，并可以按连接方式、功能及资料来源筛选。', 'Driverless provides mouse and VIA keyboard workspaces. The device catalog groups records by brand and separates supported, experimental controls, experimental read-only and not-adapted states, with connection, function and source filters.')}</p>
-      <p>{l('匹配的鼠标可读取当前设置，并使用适配器已开放的 DPI、回报率、传感器、按键或灯光控件。实际出现的选项取决于设备身份、连接方式、固件与读回结果。部分 KO-ONE 操作已有实机验证记录；本轮新增控件仍需逐项实机验证。VIA 键盘可读取键位层并确认单键修改。', 'Matching mice can read current settings and use the DPI, polling, sensor, button or lighting controls exposed by their adapter. Available options depend on the device identity, connection, firmware and readback. Some KO-ONE operations have hardware validation records; newly added controls still need individual hardware validation. VIA keyboards can read layers and confirm a single-key edit.')}</p>
-      <p><a href="/devices">{l('查看设备支持', 'Check device support')}</a>{l('，先确认具体 USB 编号和可尝试功能。完整鼠标控件也可以通过本地演示体验。', ' to check the exact USB IDs and functions available to try. The complete mouse controls can also be explored in the local demo.')}</p>
+      <p>{l('首页可以直接连接鼠标，查看当前 DPI。连接后可用的设置取决于鼠标型号、固件和实际读回值。需要编辑档位表或回报率时，选择「更多鼠标设置」。', 'Connect your mouse on the home page to see its current DPI. Available controls depend on the model, firmware and values read from the mouse. Open More mouse settings to edit stages or polling rate when supported.')}</p>
+      <p><a href="/devices">{l('按型号查看设备支持', 'Check support for a model')}</a></p>
     </Section>
     <Section id="try" title={l('体验设置', 'Try the controls')}>
       <ol>
-        <li>{l('打开工作台，选择「体验演示」。不需要连接鼠标。', 'Open the workspace and choose Try demo. No mouse connection is needed.')}</li>
-        <li>{l('在「完整功能演示」中切换性能、按键、宏、灯光和电源，调整你想了解的选项。', 'In Full feature demo, explore Performance, Buttons, Macros, Lighting and Power, and change the options you want to understand.')}</li>
-        <li>{l('在「配置」中查看修改，选择「应用到演示」。也可以撤销修改或导出配置文件。', 'Review changes under Configuration and choose Apply to demo. You can also revert changes or export a configuration file.')}</li>
+        <li>{l('选择「试用演示鼠标」，页面会读取模拟 Rival 5 的当前灵敏度。', 'Choose Try a demo mouse to read the simulated Rival 5’s current sensitivity.')}</li>
+        <li>{l('把 800 改成 1600，点击「应用 DPI」。', 'Change 800 to 1600 and choose Apply DPI.')}</li>
+        <li>{l('等到当前 DPI 显示 1,600，并查看回读结果。退出演示后即可连接自己的鼠标。', 'Wait for Current DPI to show 1,600 and check the confirmation. Exit the demo to connect your own mouse.')}</li>
       </ol>
-      <p>{l('这些修改只保留在当前页面，刷新后重置，不会改变鼠标。选择某个真实型号时，看到的是它的待验证功能清单。', 'These changes stay on the current page and reset on refresh. They do not change your mouse. Selecting a real model shows its list of features awaiting verification.')}</p>
       <a className="site-text-link docs-action" href="/app?demo=1">{l('打开演示', 'Open demo')}<ArrowRight size={16}/></a>
     </Section>
     <Section id="connect" title={l('连接真实鼠标', 'Connect a mouse')}>
@@ -310,7 +308,7 @@ function Contributing({ l }: { l: Localize }) {
         <li>{l('查看完整上报内容，确认不含个人信息后勾选同意并提交。', 'Review the full report, check that it contains no personal information, then give consent and submit.')}</li>
       </ol>
       <p>{l('第一次提交不需要注册账号。相同设备结构的上报会归并，提交次数不等于独立鼠标型号数或独立用户数。', 'No account is needed for a first submission. Reports with the same device structure are grouped together. Report counts are not counts of unique mouse models or unique users.')}</p>
-      <a className="site-text-link docs-action" href="/app">{l('连接设备', 'Connect a device')}<ArrowRight size={16}/></a>
+      <a className="site-text-link docs-action" href="/app?view=all">{l('打开设备资料工作台', 'Open the device reporting workspace')}<ArrowRight size={16}/></a>
     </Section>
     <Section id="useful-report" title={l('什么信息最有帮助', 'What makes a useful report')}>
       <ul>
@@ -363,7 +361,7 @@ function About({ l }: { l: Localize }) {
       </ul>
     </Section>
     <Section id="images" title={l('产品图片', 'Product images')}>
-      <p>{l('首页使用以下品牌的产品图片，部分图片来自 EloShapes，型号按原产品页标注。图片用于展示对应硬件，不会被当作已连接设备的识别结果。', 'The homepage uses product images of the following brands, including images sourced through EloShapes, labeled with the models listed on their original product pages. Images illustrate that hardware and are not treated as identification of a connected device.')}</p>
+      <p>{l('项目收录的产品图片按原产品页标注型号，部分图片来自 EloShapes。', 'Product images in the project use model names from their source pages. Some images are sourced through EloShapes.')}</p>
       <ul className="docs-source-list">
         <li><Source href="https://www.logitechg.com/en-us/shop/p/pro-x-superlight-2-se.910-006628">Logitech G PRO X SUPERLIGHT 2 SE</Source><span>{l('白色，顶部视图。', 'White, top view.')}</span></li>
         <li><Source href="https://www.razer.com/gaming-mice/Razer-Viper-V3-Pro/RZ01-05120200-R3G1">Razer Viper V3 Pro</Source><span>{l('白色，顶部视图。', 'White, top view.')}</span></li>

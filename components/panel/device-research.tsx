@@ -10,7 +10,9 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ProtocolCapturePanel } from '@/components/protocol-capture';
 import type { SupportMatch } from '@/components/hardware-session';
-import { api, downloadJson, type DeviceSnapshot, type HidDevice } from '@/lib/hid-client';
+import { api } from '@/lib/api-client';
+import { downloadJson } from '@/lib/download-json';
+import { type DeviceSnapshot, type HidDevice } from '@/lib/hid-client';
 import { useI18n } from '@/lib/i18n';
 import { CONNECTIONS, canonicalDevice, hex, sha256 } from '@/shared/device-schema.mjs';
 

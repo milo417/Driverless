@@ -1,6 +1,12 @@
 // Independently transcribed device/transport facts from official LAMZU,
 // WLMOUSE and G-Wolves model JSONs. See the brand reverse-engineering notes.
 // These are protocol candidates, never a hardware-verification claim.
+export const COMPX_DEVICES:Record<string, readonly [string, 'wired' | 'receiver', 0 | 2]> = {
+  '373e:6a':['CRDRAKO KO-ONE', 'wired', 2], '373e:6b':['CRDRAKO KO-ONE', 'receiver', 2],
+  '373e:1c':['LAMZU Maya X', 'wired', 2], '373e:1d':['LAMZU Maya X', 'receiver', 2], '373e:1e':['LAMZU Maya X', 'receiver', 2],
+  '37b0:9':['LAMZU INCA 8K', 'wired', 2], '37b0:10':['LAMZU INCA 8K', 'receiver', 2],
+};
+
 export interface CompxConfigCandidate {
   vendorId:number; productId:number; model:string; connection:'wired' | 'receiver';
   target:2; dialect:'lamzu' | 'wlmouse' | 'gwolves'; dpiMax:number; maxStages:number;

@@ -80,7 +80,7 @@ export function endgameProfileState(snapshot:EndgameProfileSnapshot, candidate:E
     dpiColors:{colors:stages.map((_,index) => ({r:base[27+index],g:base[31+index],b:base[35+index]}))},
     buttonActions:{actions,keyboard:{actionId:'keyboard',usages:ENDGAME_PROFILE_KEYS,modifierMask:255},buttons},
     telemetry:{...(firmware ? {firmware} : {}),activeProfile:snapshot.profile+1,activeStage:snapshot.activeStage+1,
-      dpiStages:stages.map(({x,y}) => ({x,y})),...(active ? {dpiX:active.x,dpiY:active.y} : {}),
+      dpiStages:stages.map(({x,y}) => ({x,y})),...(selected ? {dpiX:active.x,dpiY:active.y} : {}),
       buttonAssignments:Array.from({length:7},(_,index) => ({id:index+1,type:base[39+index],data:[pages[1][4+index*2],pages[1][5+index*2],pages[1][18+index]]}))},
     featureIssues:stages.every(stage => stage.recognized) ? [] : [{feature:'dpi',kind:'limitation',message:'Some stored DPI slots have an unrecognized encoding.',label:label('部分档位的原始编码尚未确认，其他配置仍可编辑。','Some stored DPI encodings are unrecognized; other settings remain editable.')}],
   };

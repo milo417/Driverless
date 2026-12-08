@@ -1,3 +1,5 @@
+const wirelessReadSources = ['lib/protocols/steelseries-wireless-reader.ts', 'lib/protocols/steelseries-wireless-telemetry.ts'];
+
 const STEELSERIES_FIRMWARE_FAMILIES = ['prime-mini', 'prime-wired', 'prime-plus', 'rival5', 'rival3-gen2'];
 const STEELSERIES_FIRMWARE_INPUTS = STEELSERIES_FIRMWARE_FAMILIES.flatMap(slug => [
   `lib/protocols/steelseries-${slug}-session.ts`, `lib/protocols/steelseries-${slug}-codec.ts`, `tests/helpers/steelseries-${slug}-device.mjs`,
@@ -12,7 +14,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Aerox 9 Wireless own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-aerox9-wireless'],
-    files: ['lib/protocols/steelseries-aerox9-wireless-session.ts','lib/protocols/steelseries-aerox9-wireless-codec.ts','tests/helpers/steelseries-aerox9-wireless-device.mjs','docs/reverse-engineering/steelseries-aerox9-wireless-20261021.md','research/artifacts/steelseries-aerox9-wireless-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-aerox9-wireless-session.ts','lib/protocols/steelseries-aerox9-wireless-codec.ts','tests/helpers/steelseries-aerox9-wireless-device.mjs','docs/reverse-engineering/steelseries-aerox9-wireless-20261021.md','research/artifacts/steelseries-aerox9-wireless-20261021.json'],
     tests: ['tests/hid-steelseries-aerox9-wireless-codec.test.mjs','tests/hid-steelseries-aerox9-wireless-session.test.mjs','tests/hid-steelseries-aerox9-wireless-battery.test.mjs'],
   },
   {
@@ -20,7 +22,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Aerox 9 Wireless WE own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-aerox9-wireless-we'],
-    files: ['lib/protocols/steelseries-aerox9-wireless-we-session.ts','lib/protocols/steelseries-aerox9-wireless-we-codec.ts','tests/helpers/steelseries-aerox9-wireless-we-device.mjs','docs/reverse-engineering/steelseries-aerox9-wireless-we-20261021.md','research/artifacts/steelseries-aerox9-wireless-we-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-aerox9-wireless-we-session.ts','lib/protocols/steelseries-aerox9-wireless-we-codec.ts','tests/helpers/steelseries-aerox9-wireless-we-device.mjs','docs/reverse-engineering/steelseries-aerox9-wireless-we-20261021.md','research/artifacts/steelseries-aerox9-wireless-we-20261021.json'],
     tests: ['tests/hid-steelseries-aerox9-wireless-we-codec.test.mjs','tests/hid-steelseries-aerox9-wireless-we-session.test.mjs','tests/hid-steelseries-aerox9-wireless-we-battery.test.mjs'],
   },
   {
@@ -28,7 +30,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Aerox 5 Wireless own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-aerox5-wireless'],
-    files: ['lib/protocols/steelseries-aerox5-wireless-session.ts','lib/protocols/steelseries-aerox5-wireless-codec.ts','tests/helpers/steelseries-aerox5-wireless-device.mjs','docs/reverse-engineering/steelseries-aerox5-wireless-20261021.md','research/artifacts/steelseries-aerox5-wireless-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-aerox5-wireless-session.ts','lib/protocols/steelseries-aerox5-wireless-codec.ts','tests/helpers/steelseries-aerox5-wireless-device.mjs','docs/reverse-engineering/steelseries-aerox5-wireless-20261021.md','research/artifacts/steelseries-aerox5-wireless-20261021.json'],
     tests: ['tests/hid-steelseries-aerox5-wireless-codec.test.mjs','tests/hid-steelseries-aerox5-wireless-session.test.mjs','tests/hid-steelseries-aerox5-wireless-battery.test.mjs'],
   },
   {
@@ -36,7 +38,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Aerox 5 Wireless Diablo IV own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-aerox5-wireless-diablo4'],
-    files: ['lib/protocols/steelseries-aerox5-wireless-diablo4-session.ts','lib/protocols/steelseries-aerox5-wireless-diablo4-codec.ts','tests/helpers/steelseries-aerox5-wireless-diablo4-device.mjs','docs/reverse-engineering/steelseries-aerox5-wireless-diablo4-20261021.md','research/artifacts/steelseries-aerox5-wireless-diablo4-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-aerox5-wireless-diablo4-session.ts','lib/protocols/steelseries-aerox5-wireless-diablo4-codec.ts','tests/helpers/steelseries-aerox5-wireless-diablo4-device.mjs','docs/reverse-engineering/steelseries-aerox5-wireless-diablo4-20261021.md','research/artifacts/steelseries-aerox5-wireless-diablo4-20261021.json'],
     tests: ['tests/hid-steelseries-aerox5-wireless-diablo4-codec.test.mjs','tests/hid-steelseries-aerox5-wireless-diablo4-session.test.mjs','tests/hid-steelseries-aerox5-wireless-diablo4-battery.test.mjs'],
   },
   {
@@ -44,7 +46,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Aerox 5 Wireless Destiny 2 own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-aerox5-wireless-destiny2'],
-    files: ['lib/protocols/steelseries-aerox5-wireless-destiny2-session.ts','lib/protocols/steelseries-aerox5-wireless-destiny2-codec.ts','tests/helpers/steelseries-aerox5-wireless-destiny2-device.mjs','docs/reverse-engineering/steelseries-aerox5-wireless-destiny2-20261021.md','research/artifacts/steelseries-aerox5-wireless-destiny2-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-aerox5-wireless-destiny2-session.ts','lib/protocols/steelseries-aerox5-wireless-destiny2-codec.ts','tests/helpers/steelseries-aerox5-wireless-destiny2-device.mjs','docs/reverse-engineering/steelseries-aerox5-wireless-destiny2-20261021.md','research/artifacts/steelseries-aerox5-wireless-destiny2-20261021.json'],
     tests: ['tests/hid-steelseries-aerox5-wireless-destiny2-codec.test.mjs','tests/hid-steelseries-aerox5-wireless-destiny2-session.test.mjs','tests/hid-steelseries-aerox5-wireless-destiny2-battery.test.mjs'],
   },
   {
@@ -52,7 +54,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Aerox 3 Wireless own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-aerox3-wireless'],
-    files: ['lib/protocols/steelseries-aerox3-wireless-session.ts','lib/protocols/steelseries-aerox3-wireless-codec.ts','tests/helpers/steelseries-aerox3-wireless-device.mjs','docs/reverse-engineering/steelseries-aerox3-wireless-20261021.md','research/artifacts/steelseries-aerox3-wireless-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-aerox3-wireless-session.ts','lib/protocols/steelseries-aerox3-wireless-codec.ts','tests/helpers/steelseries-aerox3-wireless-device.mjs','docs/reverse-engineering/steelseries-aerox3-wireless-20261021.md','research/artifacts/steelseries-aerox3-wireless-20261021.json'],
     tests: ['tests/hid-steelseries-aerox3-wireless-codec.test.mjs','tests/hid-steelseries-aerox3-wireless-session.test.mjs','tests/hid-steelseries-aerox3-wireless-battery.test.mjs'],
   },
   {
@@ -60,7 +62,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Aerox 3 Wireless DLE own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-aerox3-wireless-dle'],
-    files: ['lib/protocols/steelseries-aerox3-wireless-dle-session.ts','lib/protocols/steelseries-aerox3-wireless-dle-codec.ts','tests/helpers/steelseries-aerox3-wireless-dle-device.mjs','docs/reverse-engineering/steelseries-aerox3-wireless-dle-20261021.md','research/artifacts/steelseries-aerox3-wireless-dle-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-aerox3-wireless-dle-session.ts','lib/protocols/steelseries-aerox3-wireless-dle-codec.ts','tests/helpers/steelseries-aerox3-wireless-dle-device.mjs','docs/reverse-engineering/steelseries-aerox3-wireless-dle-20261021.md','research/artifacts/steelseries-aerox3-wireless-dle-20261021.json'],
     tests: ['tests/hid-steelseries-aerox3-wireless-dle-codec.test.mjs','tests/hid-steelseries-aerox3-wireless-dle-session.test.mjs','tests/hid-steelseries-aerox3-wireless-dle-battery.test.mjs'],
   },
   {
@@ -68,7 +70,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Prime Mini Wireless own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-prime-mini-wireless'],
-    files: ['lib/protocols/steelseries-prime-mini-wireless-session.ts','lib/protocols/steelseries-prime-mini-wireless-codec.ts','tests/helpers/steelseries-prime-mini-wireless-device.mjs','docs/reverse-engineering/steelseries-prime-mini-wireless-20261021.md','research/artifacts/steelseries-prime-mini-wireless-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-prime-mini-wireless-session.ts','lib/protocols/steelseries-prime-mini-wireless-codec.ts','tests/helpers/steelseries-prime-mini-wireless-device.mjs','docs/reverse-engineering/steelseries-prime-mini-wireless-20261021.md','research/artifacts/steelseries-prime-mini-wireless-20261021.json'],
     tests: ['tests/hid-steelseries-prime-mini-wireless-codec.test.mjs','tests/hid-steelseries-prime-mini-wireless-session.test.mjs','tests/hid-steelseries-prime-mini-wireless-battery.test.mjs'],
   },
 
@@ -77,7 +79,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Aerox 3 Wireless Gen 2 own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-aerox3-wireless-gen2'],
-    files: ['lib/protocols/steelseries-aerox3-wireless-gen2-session.ts','lib/protocols/steelseries-aerox3-wireless-gen2-codec.ts','tests/helpers/steelseries-aerox3-wireless-gen2-device.mjs','docs/reverse-engineering/steelseries-aerox3-wireless-gen2-20261021.md','research/artifacts/steelseries-aerox3-wireless-gen2-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-aerox3-wireless-gen2-session.ts','lib/protocols/steelseries-aerox3-wireless-gen2-codec.ts','tests/helpers/steelseries-aerox3-wireless-gen2-device.mjs','docs/reverse-engineering/steelseries-aerox3-wireless-gen2-20261021.md','research/artifacts/steelseries-aerox3-wireless-gen2-20261021.json'],
     tests: ['tests/hid-steelseries-aerox3-wireless-gen2-codec.test.mjs','tests/hid-steelseries-aerox3-wireless-gen2-session.test.mjs','tests/hid-steelseries-aerox3-wireless-gen2-battery.test.mjs'],
   },
   {
@@ -158,7 +160,7 @@ export const FAMILIES = Object.freeze([
     kind: 'runtime-implementation',
     adapterIds: ['logitech-hidpp20-wired', 'logitech-hidpp20-discovered', 'logitech-hidpp20-receiver'],
     files: [
-      'lib/protocols/runtime.ts',
+      'lib/protocols/hidpp-session.ts',
       'lib/protocols/hidpp-codec.ts',
       'lib/protocols/hidpp-extended-codec.ts',
       'lib/protocols/hidpp-discovery.ts',
@@ -449,7 +451,7 @@ export const FAMILIES = Object.freeze([
     label: 'SteelSeries Prime Wireless own USB mouse read-only native GETs',
     kind: 'runtime-implementation',
     adapterIds: ['steelseries-prime-wireless'],
-    files: ['lib/protocols/steelseries-prime-wireless-session.ts', 'lib/protocols/steelseries-prime-wireless-codec.ts', 'tests/helpers/steelseries-prime-wireless-device.mjs', 'docs/reverse-engineering/steelseries-prime-wireless-20261021.md', 'research/artifacts/steelseries-prime-wireless-20261021.json', 'docs/reverse-engineering/steelseries-prime-wireless-native-20261021.md', 'research/artifacts/steelseries-prime-wireless-native-20261021.json','docs/reverse-engineering/steelseries-prime-wireless-battery-20261021.md','research/artifacts/steelseries-prime-wireless-battery-20261021.json'],
+    files: [...wirelessReadSources, 'lib/protocols/steelseries-prime-wireless-session.ts', 'lib/protocols/steelseries-prime-wireless-codec.ts', 'tests/helpers/steelseries-prime-wireless-device.mjs', 'docs/reverse-engineering/steelseries-prime-wireless-20261021.md', 'research/artifacts/steelseries-prime-wireless-20261021.json', 'docs/reverse-engineering/steelseries-prime-wireless-native-20261021.md', 'research/artifacts/steelseries-prime-wireless-native-20261021.json','docs/reverse-engineering/steelseries-prime-wireless-battery-20261021.md','research/artifacts/steelseries-prime-wireless-battery-20261021.json'],
     tests: ['tests/hid-steelseries-prime-wireless-codec.test.mjs', 'tests/hid-steelseries-prime-wireless-session.test.mjs','tests/hid-steelseries-prime-wireless-battery.test.mjs'],
   },
   {

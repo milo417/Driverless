@@ -1,6 +1,6 @@
 import handler from 'vinext/server/app-router-entry';
 import { timingSafeEqual } from 'node:crypto';
-import { CAPTURE_MAX_BODY } from '../shared/protocol-capture-schema.mjs';
+import { apiBodyLimit, apiOriginError, isApiPath, isApiRead, responseSecurityHeaders } from '../shared/api-http.mjs';
 
 interface StoredObject {body: ReadableStream; size: number; httpEtag: string;}
 export interface EdgeEnv {
@@ -18,7 +18,6 @@ export interface EdgeEnv {
   BACKUP_TOKEN: string;
 }
 const json = (value: unknown, status = 200) => Response.json(value, {status, headers: {'Cache-Control': 'no-store'}});
-const API_BODY_LIMIT = 64 * 1024;
 const BACKUP_BODY_LIMIT = 32 * 1024 * 1024;
 class BodyError extends Error {
   constructor(message: string, readonly status: number) {super(message);}
@@ -60,8 +59,8 @@ function matches(actual: string, expected?: string) {
 }
 export async function proxyApi(request: Request, env: EdgeEnv) {
   if (!env.BACKEND_ORIGIN || !env.ORIGIN_SHARED_SECRET || env.ORIGIN_SHARED_SECRET.length < 32) return json({error: '服务尚未配置。'}, 503);
-  const writes = !['GET','HEAD'].includes(request.method);
-  if (writes && (!env.PUBLIC_ORIGIN || request.headers.get('origin') !== env.PUBLIC_ORIGIN || request.headers.get('sec-fetch-site') === 'cross-site')) return json({error: '请求来源未获允许。'}, 403);
+  const writes = !isApiRead(request.method);
+  if (writes && apiOriginError(request, env.PUBLIC_ORIGIN)) return json({error: '请求来源未获允许。'}, 403);
   const input = new URL(request.url);
   const target = new URL(input.pathname + input.search, env.BACKEND_ORIGIN);
   const headers = new Headers(request.headers);
@@ -69,9 +68,7 @@ export async function proxyApi(request: Request, env: EdgeEnv) {
   headers.set('x-mouselab-origin-token', env.ORIGIN_SHARED_SECRET);
   headers.set('x-mouselab-client-ip', request.headers.get('cf-connecting-ip') || 'unknown');
   try {
-    const path = input.pathname.replace(/\/$/, '');
-    const maximum = request.method === 'POST' && path === '/api/v1/protocol-captures' ? CAPTURE_MAX_BODY : API_BODY_LIMIT;
-    const body = writes ? await boundedBody(request, maximum) : undefined;
+    const body = writes ? await boundedBody(request, apiBodyLimit(request.method, input.pathname)) : undefined;
     const response = await (env.BACKEND ? env.BACKEND.fetch.bind(env.BACKEND) : fetch)(target, {method: request.method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(15000)});
     const output = new Headers(response.headers);
     output.set('Cache-Control', 'no-store');
@@ -108,18 +105,16 @@ const edge = {
   async fetch(request: Request, env: EdgeEnv, ctx: {waitUntil(p: Promise<unknown>): void; passThroughOnException(): void}) {
     const url = new URL(request.url);
     const path = url.pathname;
-    if ([env.LEGACY_PUBLIC_ORIGIN, ...(env.LEGACY_PUBLIC_ORIGINS || "").split(",")].includes(url.origin) && env.PUBLIC_ORIGIN && !path.startsWith('/api/') && !path.startsWith('/internal/')) {
+    const api = isApiPath(path);
+    if ([env.LEGACY_PUBLIC_ORIGIN, ...(env.LEGACY_PUBLIC_ORIGINS || "").split(",")].includes(url.origin) && env.PUBLIC_ORIGIN && !api && !path.startsWith('/internal/')) {
       return Response.redirect(new URL(path + url.search, env.PUBLIC_ORIGIN), 308);
     }
     let response: Response;
     if (path.startsWith('/internal/backups/')) response = await backup(request, env);
-    else if (path.startsWith('/api/')) response = await proxyApi(request, env);
+    else if (api) response = await proxyApi(request, env);
     else response = await handler.fetch(request, env, ctx);
     const headers = new Headers(response.headers);
-    headers.set('X-Content-Type-Options', 'nosniff');
-    headers.set('Referrer-Policy', 'no-referrer');
-    headers.set('Permissions-Policy', 'hid=(self), camera=(), microphone=(), geolocation=()');
-    headers.set('X-Frame-Options', 'DENY');
+    for (const [name, value] of Object.entries(responseSecurityHeaders)) headers.set(name, value);
     if (headers.get('content-type')?.includes('text/html')) headers.set('Cache-Control', 'no-store');
     return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
   },
